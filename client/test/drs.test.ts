@@ -20,7 +20,7 @@ class Banc {
     this.c.ph = 'course'; this.c.t = 200; this.c.pilotes.length = ecarts.length + 1;
     this.c.pilotes.forEach((p, k) => { p.tour = tour; p.s = DETECTION - avant + (k ? ecarts[k - 1] * V : 0); });
   }
-  pas(): number { this.c.t += DT; this.c.pilotes.forEach((p, k) => { p.s = (p.s + this.v[k] * DT + LONGUEUR) % LONGUEUR; }); stepDrs(this.d, this.c, this.gaz, this.frein, DT); return this.d.etat[0]; }
+  pas(): number { this.c.t += DT; this.c.pilotes.forEach((p, k) => { p.s = (p.s + this.v[k] * DT + LONGUEUR) % LONGUEUR; }); stepDrs(this.d, this.c, [], this.gaz, this.frein, DT); return this.d.etat[0]; }
   /** jusqu'à l'abscisse `s` de ma voiture ; rend tous les états traversés */
   jusqua(s: number): Set<number> { const vus = new Set<number>(); while (this.c.pilotes[0].s < s) vus.add(this.pas()); return vus; }
   ouvrir = () => ouvrirDrs(this.d, 0, this.gaz[0], this.frein[0]);

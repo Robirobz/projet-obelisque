@@ -12,6 +12,7 @@ dans nos T20 (coup de pied), T19 (riposte), T16 (détails) et T17 (conduite au j
 Dans le texte des rangées `-main`, les numéros sont ceux de `main` d'avant la fusion.
 
 ## Done (one line per merged task, newest first)
+- 29 Dec: T761 to T765, B1133, B1144 (PR #345 and #348, reviewed), Grand Prix: « back to Paris » card, three stretches twice as wide, AI racers about 10 s a lap faster, race of 2 to 8 online with a waiting room, absolute record. Server redeployed the same day. Not run: rendering tests, `multi`, frame time, iPhone, two real phones, a first record in the real database.
 - T766 (29 déc.) : sur une PR, seuls les essais concernés (les 41 à sous-processus toujours), construction à côté, sept lots ; `main` fait tout. Mesuré 3 min 52 à 5 min 30, pas sous 2 min.
 - 29 Dec: T733 to T737b, T756, T759 (PR #335), Grand Prix on the Champs-Élysées: circuit, places, lights, mini-map, DRS, public, flags. Follow-ups: T761 to T765 (B1063 is now T764). Not run: rendering tests (B1064), frame time, iPhone.
 - 29 Dec: T757, README, CONTRIBUTING and `design.md` brought up to date for players and contributors. Not checked: live page, server.

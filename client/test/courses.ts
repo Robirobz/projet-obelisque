@@ -90,7 +90,8 @@ export function courseStade(e: Epreuve, v = 9, fautes = 1, egares = 0): Course {
 /** Trois tours de Grand Prix conduits à la limite : volet ouvert partout, à `bord` de la piste (-1 : le muret de droite, 0 : l'axe,
  *  1 : celui de gauche ; 'zigzag' : d'un bord à l'autre), `audace` fois l'adhérence des concurrents les plus adroits dans les virages.
  *  `pas` : après chaque pas de course, comme jeu/gp.ts. */
-export function courseGp(bord: number | 'zigzag', audace: number, pas: (c: CourseGp, s: { x: number; y: number; vx: number; vy: number }, dt: number) => void): CourseGp {
+export function courseGp(bord: number | 'zigzag', audace: number, pas: (c: CourseGp, s: { x: number; y: number; vx: number; vy: number }, dt: number) => void,
+  reglage: (tour: number, s: number) => CarConfig = () => F1_DRS): CourseGp {
   const c = nouvelleCourse(), autos = c.grille.map(r => { const g = grille(r); return makeCar(g.x, g.y, g.h); }), a = autos[0];
   const inp = { steer: 0, throttle: 0, brake: 0, handbrake: false }, lat = 15 * audace;
   STATICS.push(...BARRIERES); inscrire(COULOIR);
@@ -102,10 +103,11 @@ export function courseGp(bord: number | 'zigzag', audace: number, pas: (c: Cours
       let e = Math.atan2(vise.y - a.y, vise.x - a.x) - a.h; e = Math.atan2(Math.sin(e), Math.cos(e));
       const roues = Math.atan2(2 * F1_DRS.wheelbase * Math.sin(e), Math.max(3, Math.hypot(vise.x - a.x, vise.y - a.y)));
       inp.steer = Math.max(-1, Math.min(1, roues * (1 + v / F1_DRS.steerFalloff) / F1_DRS.steerMax));
-      let sure = F1_DRS.maxSpeed;
+      const f = reglage(c.pilotes[0].tour, n.s);
+      let sure = f.maxSpeed;
       for (let d = 0; d < 150; d += 5) { const k = Math.abs(courbure(n.s + d + 6)); if (k > 1e-3) sure = Math.min(sure, Math.sqrt(lat / k + 2 * 22 * Math.max(0, d - 4))); }
       inp.throttle = v < sure ? 1 : 0; inp.brake = v > sure + 1.5 ? 1 : 0;
-      if (c.ph !== 'feux') stepCar(a, inp, F1_DRS, DT);
+      if (c.ph !== 'feux') stepCar(a, inp, f, DT);
       stepCourse(c, autos, DT); pas(c, a, DT);
     }
   } finally {
@@ -115,7 +117,7 @@ export function courseGp(bord: number | 'zigzag', audace: number, pas: (c: Cours
   return c;
 }
 /** Les tours d'une course conduite ainsi, chacun avec sa trace. */
-export function toursGp(bord: number | 'zigzag' = 0, audace = 1): Course[] {
+export function toursGp(bord: number | 'zigzag' = 0, audace = 1, reglage?: (tour: number, s: number) => CarConfig): Course[] {
   const tr = makeTrace(), tours: Course[] = []; let depuis = 0, tour = 0, parti = false;
   courseGp(bord, audace, (c, a) => {
     if (c.ph === 'feux') return;
@@ -124,6 +126,6 @@ export function toursGp(bord: number | 'zigzag' = 0, audace = 1): Course[] {
       const t = c.t - depuis; tour = c.pilotes[0].tour; depuis = c.t;
       tours.push({ s: Math.round(t * 100) / 100, tr: finir(tr, t, a.x, a.y)! }); debut(tr, a.x, a.y);
     } else noter(tr, c.t - depuis, a.x, a.y);
-  });
+  }, reglage);
   return tours;
 }
