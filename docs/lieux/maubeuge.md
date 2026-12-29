@@ -57,15 +57,14 @@ Six lieux. La porte est celle par où l'on entre ; la normale va du parent vers 
 
 ## Restes
 
-Relus ligne par ligne contre les paquets du 29 déc. (T710, suites). Clos et ôtés d'ici, le détail est dans la fiche de chaque lieu ou dans `PROGRESS.md` : B951, B956, B959 (« BUS »), B960, B962, B970, B974 à B977, B979 à B983, B1012, B1013, B1016 à B1020, B1023, B1025, B1026, B1047, B1049, B1050.
+Relus ligne par ligne contre les paquets du 29 déc. (T710, suites). Clos et ôtés d'ici, le détail est dans la fiche de chaque lieu ou dans `PROGRESS.md` : B951, B956, B959 (« BUS »), B960, B962, B970, B974 à B977, B979 à B983, B1012, B1013, B1016 à B1020, B1023, B1025, B1026, B1047, B1049, B1050, B1024 (église, refaite en B1080), milieu du carrefour Magenta (B1081).
 
 Ce qu'un joueur peut voir, du plus au moins visible :
 
-- B1024 : Notre-Dame-de-Lorette n'est pas reconnaissable (`peletier`, `maubeuge1`) ; invisible du bas de la rue Laffitte (685 ; 1424, cap 99,5, regardé).
-- B978 : milieu du carrefour Magenta nu ; panneau du refuge sud-est, kiosque de s 84, magasin de cycles, second front d'Orvia Emploi, n° 55 et 76 non posés ; deux mâts à crosse refusés rive nord, aucun n'a de lueur la nuit.
+- B978 : carrefour Magenta, kiosque de s 84, magasin de cycles, second front d'Orvia Emploi, n° 55 et 76 non posés ; deux mâts à crosse refusés rive nord, aucun n'a de lueur la nuit.
 - B959, reste : croix de livraison, zigzag d'un arrêt à gauche, « PAYANT » : aucune source ne donne leur place.
 - B1014, B973 : `fayette` / `opera`, porte fermée, le sol passé la ligne est celui d'`opera` et change à l'ouverture ; trois points de bordure sur 25 à la ligne.
-- B958 : `maubeuge1`, pan clair sous la tour au bout de la rue Lamartine ; arêtes sans façade au-delà de 47 m.
+- B958 : `maubeuge1`, pan clair au bout de la rue Lamartine (non repris en B1080) ; arêtes sans façade au-delà de 47 m.
 - B985, B984 : métiers sans pièce de vitrine (boucherie, cycles, cordonnier, auto-école, timbres) ; `etaler` réduit une pièce trop large au lieu d'en choisir une qui tient ; vitrines de fleuriste peu garnies.
 - B975 : le nom sur le lambrequin d'un store côté soleil ne se lit pas à 8 m. B974 : aucune vitrine à 1,3 m dans `maubeuge1`. B981 : terrasses de s 505 à 550 non dessinées.
 - B971 : `maubeuge2`, places des deux-roues côté impair (trottoir de 5 m pour 3).

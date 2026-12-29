@@ -89,3 +89,7 @@ Huit arceaux (six avant T710, cinq après) et trois vélos à prendre. À l'oues
 
 - **Vitres** : les baies de l'annexe et du flanc est étaient d'un seul bleu nuit à l'ombre. Chaque baie montre maintenant une salle sombre en bas et un ciel pâle renvoyé en haut, carreau par carreau ; un store baissé sur sept aux étages (`gare_nord.py`). La grande verrière du pignon n'a pas changé.
 - `variantes` et `voisines_distinctes` "fronts" allumés : ils manquaient. Pas vérifié : iPhone, temps d'image.
+
+## B1081 (29 déc., paquet v10)
+
+Rebâti parce qu'il montre le sol de `maubeuge3` v13 à sa porte ; rien d'autre ne change.
