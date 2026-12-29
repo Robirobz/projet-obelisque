@@ -3,6 +3,8 @@ import type { ZoneCat } from '../zones';
 import { lieu as amsterdam } from './amsterdam';
 import { lieu as arts } from './arts';
 import { lieu as augustin } from './augustin';
+import { lieu as bonnenouvelle } from './bonnenouvelle';
+import { lieu as capucines } from './capucines';
 import { lieu as carree } from './carree';
 import { lieu as carrousel } from './carrousel';
 import { lieu as champs } from './champs';
@@ -25,18 +27,23 @@ import { lieu as maubeuge1 } from './maubeuge1';
 import { lieu as maubeuge2 } from './maubeuge2';
 import { lieu as maubeuge3 } from './maubeuge3';
 import { lieu as maubeuge4 } from './maubeuge4';
+import { lieu as montmartre } from './montmartre';
 import { lieu as notredame } from './notredame';
 import { lieu as opera } from './opera';
 import { lieu as orfevres } from './orfevres';
 import { lieu as paix } from './paix';
 import { lieu as peletier } from './peletier';
 import { lieu as pepiniere } from './pepiniere';
+import { lieu as poissonniere } from './poissonniere';
 import { lieu as pontneuf } from './pontneuf';
 import { lieu as quai } from './quai';
+import { lieu as republique } from './republique';
 import { lieu as rivoli } from './rivoli';
 import { lieu as rohan } from './rohan';
 import { lieu as rondpoint } from './rondpoint';
 import { lieu as royale } from './royale';
+import { lieu as saintdenis } from './saintdenis';
+import { lieu as saintmartin } from './saintmartin';
 import { lieu as tronchet } from './tronchet';
 import { lieu as tuileries } from './tuileries';
 import { lieu as vendome } from './vendome';
@@ -82,9 +89,16 @@ export const LIEUX: ZoneCat[] = [
 
 export const HORS_JEU: ZoneCat[] = [
   arts,
+  bonnenouvelle,
+  capucines,
   colonnade,
+  montmartre,
   notredame,
   orfevres,
   paix,
+  poissonniere,
   pontneuf,
+  republique,
+  saintdenis,
+  saintmartin,
 ].sort((a, b) => a.rang - b.rang).map(l => l.zone);

@@ -206,3 +206,9 @@ Restés dans leur lieu (propres à lui, ou mêlés à ses tirages) : église, se
 `style.institut` { `centre`, `axe` } (`commun/institut.py`, avec `fleuve`) : le palais de l'Institut, `centre` sous la coupole, `axe` le long de la façade ; atlas à lui, deux maillages. Propre à `arts`.
 
 Avec `facade_seine` : `une_page` (une seule page de textures de sol). L'aire doit frôler le parapet à moins de 1,2 m (`marche-mur-invisible`) ; des boîtes tournées se recouvrent d'au moins 1,5 m.
+
+**Constructeur `republique` (T806)** : le brouillon, plus les murs dessinés au dedans de l'aire rendus solides (le café de l'esplanade, les avancées des fronts) et `solides_plus` `[[x, y, demi-long, demi-large, angle]]` (jeu) pour ce que le relevé dessine sans mur et les recoins fermés derrière les fronts (`commun/republique.py`).
+
+**Hauteurs, sol et lignes d'un boulevard (T828, `capucines`), tous éteints d'office, dans `style`.** `hauteurs` "mesurees" (`commun/hauteurs.py`) : chaque maison est étirée de ses étages entiers jusqu'à l'égout du relevé (au-delà de 6 m), sans triangle ni texel de plus ; `rangees.json` garde la hauteur en étages entiers, sur laquelle les graines des façades sont tirées. `sans_verandas` (m) : une emprise de moins de 60 m² à l'égout plus bas (terrasse vitrée) n'est pas un immeuble. `trottoir_enrobe` { `ton` [r, v, b], `route` (facteurs r, v, b de la chaussée), `reprises` } : trottoir d'enrobé gris à la place des dalles ; `pieds_ronds` (rayon, m) : pied d'arbre rond en terre, sans grille, 16 triangles ; `lignes` [[x, y0, y1, demi-largeur, plein, vide]] (0, 0 : continue), coupées aux passages (`commun/trottoirs.py`).
+
+**Aire d'une rue aux angles arrondis (T828).** Deux boîtes de l'aire doivent se recouvrir de 0,8 m au moins : le joueur reste à 0,35 m du bord de chacune, deux boîtes bord à bord font un mur invisible (745 cases d'arrêt mesurées, 0 une fois recouvertes).
