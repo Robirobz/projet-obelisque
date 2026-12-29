@@ -115,11 +115,10 @@ Fichier : `commun/bourbon_decor.py`. Essai : `client/test/t783-decor.test.mjs`.
 - **Avancement de T788** : premier brief sur trois fini (géométrie, budgets, voitures, porte). Reste au deuxième : les traversées à pied dans les deux sens et leurs essais. `esplanade` et `invalides` restent fermés ; leur `proto` 2 est à monter à l'ouverture.
 - **`--raccord` refuse la place comme parent** (« parent inconnu ») : raccord vérifié à l'image seulement.
 - **Limite, bout ouest** (−262 ; −450) : aucune barrière dessinée, une haie basse et un immeuble ferment la vue (B1241).
-- **Limite, à l'ouverture** : le palais du lointain (`palaisRive`), 62 m de large et 33 m plus près, paraît 1,5 fois plus grand que le vrai (42 m), et plus pâle ; il change donc d'un coup (B1240).
+- **Raccord à l'ouverture (B1240, fait)** : porte fermée, le lointain a le palais, le quai en biais et les platanes à leur vraie place et au même ton ; restent un saut de détail et, à l'est, des immeubles plus bruns. Le sol « plus sombre » est l'ombre des nuages, qui dérive : à la même heure, il est identique.
 
 ## Backlog
 
-- B1240 : T788 : mettre `palaisRive` à la place, à la taille et à la teinte du vrai palais ; change la vue porte fermée, donc accord du propriétaire.
 - B1241 : T788 : barrière `porte-esplanade` au bout ouest, dans le paquet de `bourbon` (relevé à refaire), au raccord d'`esplanade`.
 - B1177 : T782 : halos et flaques de nuit des lampadaires du pont de la Concorde (`lampesPont`) ne se replient pas avec `pont-loin` : à faire si `bourbon` ouvre la nuit.
 - B1183 : à l'ouverture d'`esplanade`, relancer `caches.py bourbon` puis `lieu.py bourbon`, sinon des trous se voient.
