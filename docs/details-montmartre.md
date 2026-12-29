@@ -1,6 +1,6 @@
 # `montmartre` : fin du bd des Italiens, carrefour Richelieu-Drouot, bd Montmartre (T801)
 
-Relevé du 29 déc. 2026. Coordonnées en mètres du jeu. Brouillon hors jeu (`horsJeu`), paquet v2 depuis T847.
+Relevé du 29 déc. 2026. Coordonnées en mètres du jeu. Brouillon hors jeu (`horsJeu`), paquet v3 depuis T873.
 
 ## Cadre et portes
 
@@ -33,7 +33,7 @@ Relevé du 29 déc. 2026. Coordonnées en mètres du jeu. Brouillon hors jeu (`h
 - Musée de cire : porche en arc ocre et or, bandeau rouge, devanture rouge à affiches.
 - Théâtre des Variétés : petit fronton, deux niveaux de colonnes, enseigne rouge.
 - Passage Jouffroy : arche sous un hôtel clair, nom du passage au-dessus ; café à banne grise à sa gauche.
-- Passage des Panoramas : entrée **non identifiée** ; Wikimedia Commons : accès refusé (trop de requêtes), rien vu.
+- Passage des Panoramas : arche au 11, nom lu (T866). Wikimedia Commons : accès refusé, rien vu.
 
 ## Droits
 
@@ -43,8 +43,7 @@ Relevé du 29 déc. 2026. Coordonnées en mètres du jeu. Brouillon hors jeu (`h
 
 ## Reste
 
-- Travées et teintes à relever photo par photo ; façades notables (`tools/lieux/montmartre/notables.json`).
-- Commerces à recouper (`qui_est_la.py`, photos).
+- Façades notables (`tools/lieux/montmartre/notables.json`) ; devantures propres (`docs/lieux/montmartre-commerces.md`).
 - Raccord sur `capucines` ; voisins `peletier` et `fayette` non modifiés.
 
 ## Volumes, lumière et sol (T847, paquet v2)
@@ -58,11 +57,22 @@ Relevé du 29 déc. 2026. Coordonnées en mètres du jeu. Brouillon hors jeu (`h
 | Montmartre, nord | 24 ; 21 ; 25,5 ; 20 ; 22 |
 | Montmartre, sud | 19,5 ; 21,5 ; 23, puis 25 ; 29 ; 28 après la rue Vivienne |
 
-- **Petites emprises** : terrasses vitrées et kiosques sans égout au relevé (18 à 53 m²) ne sont plus montés en immeuble (`sans_edicules` 60) ; vraies vérandas à faire avec les devantures.
+- **Petites emprises** : terrasses vitrées et kiosques sans égout au relevé (18 à 53 m²) ne sont plus montés en immeuble (`sans_edicules` 60) ; vraies vérandas à faire.
 - **Pignons** : deux pans coupés ajoutés aux angles arrondis Drouot et Haussmann, où les deux fronts s'arrêtaient à 2,3 m l'un de l'autre.
 - **Rues latérales** : sept, remontées à pied sur 29 à 36 m depuis le nu des façades, 25 au moins par essai (`t847-montmartre.test.mjs`), fermées au fond par des façades lointaines et des barrières basses ; bornes au fond de la première à droite, car `_barrer` ne pose rien à moins de 4,5 m de la ligne de porte.
 - **Murs (B1203)** : les immeubles n'ont pas de solide ; l'aire seule arrête le joueur. Elle suit l'angle exact de chaque mur, on passe d'une boîte à l'autre sans mur invisible, et aucun mur dessiné n'y entre.
 - **Sol** : bordures et passages de la Ville ; trottoirs d'enrobé gris, arbres en pied de terre rond, mêmes teintes que `capucines`. Largeur des lignes, tirets, bandes cyclables et teintes : estimés à l'œil sur photos. Voitures garées du bd Montmartre ramenées hors des bandes cyclables.
 - **Coût** (contrôle du lieu, avant puis après) : 1 295 820 puis 1 158 492 octets ; 41 259 puis 23 079 triangles au pire ; 21 puis 22 appels ; textures 16,7 puis 17,9 Mio ; aucun programme nouveau.
-- **Reste à l'œil** : rez-de-chaussée répétés (façades, devantures) ; horizon pâle au bout du bd Montmartre et petit mur invisible sur la ligne de porte, tous deux à fermer au raccord ; une barrière basse devant une porte rue Vivienne.
-- **Rue de Marivaux (T865)** : la première rue à droite. `capucines` y dressait deux façades nues de bord de cadre (19 m et 13 m, en travers de la chaussée) : ôtées de son paquet v4, `t715-murs` ne compte plus aucun point entre les deux lieux. Rien n'a changé ici : tracé, aire et paquet v2 sont ceux de T847.
+- **Reste à l'œil** : horizon pâle au bout du bd Montmartre et petit mur invisible sur la ligne de porte, tous deux à fermer au raccord.
+- **Rue de Marivaux (T865)** : la première rue à droite. `capucines` y dressait deux façades nues de bord de cadre (19 m et 13 m, en travers de la chaussée) : ôtées de son paquet v4, `t715-murs` ne compte plus aucun point entre les deux lieux. Tracé et aire d'ici inchangés.
+
+## Façades (T873, paquet v3)
+
+- **Où** : `tools/lieux/commun/boutiques_montmartre.py`, constructeur du lieu, sur le modèle de `capucines` (T853). `MAISONS` : une ligne par maison des deux boulevards (découpe et étages lus sur photo : estimés ; corniches mesurées) ; `PATINE` : celles à la seconde pierre.
+- **Relief** : croisées du premier et baies du rez-de-chaussée sobre à 0,36 m derrière le mur (`CREUX`) ; vitrines des commerces à environ 0,2 à 0,3 m, leurs portes à 0,6 m ; encadrements, corniches, balcons en saillie. Consoles sous balcons peintes seulement. Tableaux à l'ombre quand le soleil rase le mur.
+- **Commerces** : 36 devantures sans nom, dont deux fermées et bouchées (5 It., 14 Mont.). Six places corrigées d'après les photos contre le tableau (Marivaux et son caviste, Zéphyr, Kilo Chop, Mezzencore, Ox).
+- **Laissés sobres** : musée de cire, théâtre des Variétés, passages Jouffroy et des Panoramas ; siège blanc du 16-18 It. à pilastres.
+- **Rue Vivienne** : les barrières basses posées le long des murs sont ôtées (`sans_fermeture`), celle qui ferme la rue reste.
+- **Reste** : rez-de-chaussée répétés et plats dans les rues latérales (sobres, ils coûtaient environ 7 000 triangles) ; terrasses ôtées (`terrasses` 0) ; étages tirés de trois dessins ; ni premier rang de lucarnes ni garde-corps d'attique sur les boulevards (`lucarnes`, `maisons.py`) : `t847-montmartre` mesure l'égout au plus haut du front.
+- **Essai** : `t873-facades-montmartre`.
+- **Coût** (contrôle du lieu, v2 puis v3) : 1 158 492 puis 1 355 816 octets ; 863 353 puis 1 010 050 téléchargés ; 23 079 puis 35 043 triangles au pire ; 22 puis 23 appels ; textures 17,9 puis 19,1 Mio ; aucun programme nouveau.
