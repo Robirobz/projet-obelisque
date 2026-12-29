@@ -146,6 +146,8 @@ Le code et les visuels faits dans ce dépôt sont sous licence MIT (`LICENSE`). 
 
 **Arbres de la rue Tronchet (T382) et du boulevard Haussmann jusqu'à la place Saint-Augustin (T454)** — positions et hauteurs : © Ville de Paris, opendata.paris.fr, jeu `les-arbres`, licence ODbL ; le relevé brut n'est pas versionné.
 
+**Boulevard des Capucines et des Italiens (T800)** — arbres, bordures et volumes : © Ville de Paris (ODbL) ; hauteurs : IGN BD TOPO (Licence Ouverte 2.0) ; commerces : © les contributeurs d'OpenStreetMap (ODbL).
+
 **Boulevard Malesherbes (T583)** — plan, bâtiments, voies et mobilier : © les contributeurs d'OpenStreetMap (ODbL) ; arbres, bordures, kiosques, murs et portes : © Ville de Paris, opendata.paris.fr (ODbL) ; le relevé brut n'est pas versionné.
 
 **Rues Vignon, des Mathurins, Godot-de-Mauroy et de Sèze (T589)** — plan, bâtiments, voies, commerces et mobilier : © les contributeurs d'OpenStreetMap (ODbL) ; volumes bâtis, arbres, bordures, kiosques, murs et portes : © Ville de Paris, opendata.paris.fr (ODbL) ; le relevé brut n'est pas versionné.

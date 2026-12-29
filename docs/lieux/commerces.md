@@ -248,6 +248,14 @@ Relevé du 26 décembre 2026. Bâtis : rue Tronchet (T553, `tronchet.md`), rue d
 
 Même commerce, même nom partout. Noms déjà pris par un vrai commerce, à ne pas reprendre : Herbemont, Herbelune, Payotine, Bolinette, Morgane, Tempora, Maillon, Kenzou, La Malletterie, Damaris, Clerks, Burger Baron, Heima, Prêt à Goûter, Prêt à Croquer, Le Comptoir du Malt, Mariella, L'Échappée, L'Arceau, Le Mirador, Le Moussaillon.
 
+### Grands Boulevards (T800)
+| Réel | Jeu | Réel | Jeu | Réel | Jeu |
+|---|---|---|---|---|---|
+| Maty | Mati | Huawei | Huawey | Burma | Birma |
+| Nocibé | Nocibay | Vorwerk | Vorwerc | Hippopotamus | Hippopotamos |
+| Boggi | Bogi | Calzedonia | Calzédonio | UGC | UGS |
+| Noura | Nourra | Le Paradis du Fruit | Le Parady du Fruit | Paradox Museum | Paradoxe Museum |
+
 ## Les enseignes
 `tools/lieux/commun/enseignes_rue.py` : un alphabet au trait, capitales et bas de casse, en trois genres (bâton, plume à empattements, penché), les enseignes (une ligne chacune : texte, fond, lettres, graisse, part du bandeau) et seize drapeaux à pictogramme de métier. `python3 enseignes_rue.py planche.png` les dessine ; la construction refuse des lettres sous 60 % du bandeau ou un trait sous 0,16.
 - **Emblèmes à nous** : petit gâteau (T722, à la place de la baleine, qui disait l'ancien nom), macaron, cadran, javelot, beignet, comète, lune, quartier de mandarine, grappe. Retirés à la relecture, trop près d'une forme déposée : voilier (T571), montagne, double chevron, carré orange. Interdits de même : couronne, losange, trois bandes, sirène, lettres croisées ou dos à dos, damier.
@@ -304,6 +312,46 @@ Appels : 2 à 3 par lieu (une feuille par bloc de rue, une vitre) ; 0 sur le bou
 3. **Royale et Madeleine** : faits (T566). Aucune photo plus récente trouvée.
 4. **Haussmann** (ouest) et **Augustin** : faits (T570) ; l'est du boulevard est T569, dans `opera`.
 5. **Vendôme** : place et rue de Castiglione faites (T659, `vendome_decor.py` ; vitrines en volume T690, `vendome_vitrines.py` ; noms dans `details-vendome-commerces.md`) ; rue Saint-Honoré : à faire.
+
+## Capucines (T800, 29 déc. 2026)
+
+Lieu `capucines` (boulevard des Capucines et début du boulevard des Italiens), premier jet : aucune devanture n'est encore dessinée. Position : y le long du boulevard depuis la porte (0 à 362 m), rive nord ou sud. Qui est là : OpenStreetMap (OpenCities) ; rives et noms non recoupés sur photo, sauf les stores rouges du Grand Café. Longueurs de façade, teintes, enseignes et vitrines : non relevées (à faire avec les devantures, `devantures.md`). Une banque garde son nom de métier.
+
+| position | métier | nom réel | nom du jeu | source |
+|---|---|---|---|---|
+| y 9, nord | grand magasin | Lancel | Lancelot | OSM 2026-01-28 |
+| y 10, sud | bijouterie | Maty | Mati | OSM 2026-06-10 |
+| y 15, nord | kiosque | Le Kiosque de Paris | Kiosque | OSM 2026-01-17 |
+| y 23, sud | téléphonie | Huawei | Huawey | OSM 2025-08-08 |
+| y 25, nord | vêtements | Burma | Birma | OSM 2025-10-17 |
+| y 32, nord | vêtements | Zara | Zaza | OSM 2025-10-17 |
+| y 37, sud | téléphonie | Orange | Oranje | OSM 2025-08-08 |
+| y 44, nord | parfumerie | Nocibé | Nocibay | OSM 2025-10-17 |
+| y 50, sud | maison | Vorwerk | Vorwerc | OSM 2025-08-08 |
+| y 60, nord | vêtements | Mango | Mangue | OSM 2025-10-17 |
+| y 64, sud | café | Starbucks | Starbocks | OSM 2025-08-08 |
+| y 78, nord | café | Le Grand Café Capucines | Le Grand Café Capucines (réel) | OSM 2026-11-22 |
+| y 89, sud | restaurant | Hippopotamus | Hippopotamos | OSM 2026-11-22 |
+| y 89, nord | cinéma | Pathé Palace | Épathé Palace | OSM sans date |
+| y 124, sud | kiosque | Kiosque de Paris | Kiosque | OSM 2025-08-08 |
+| y 129, sud | cinéma | Pathé BNP Paribas | Épathé | OSM sans date |
+| y 132, nord | vêtements | Boggi | Bogi | OSM 2025-08-26 |
+| y 144, sud | banque | BNP Paribas | Banque | OSM 2025-10-17 |
+| y 151, nord | vêtements | Calzedonia | Calzédonio | OSM 2025-08-26 |
+| y 177, nord | restauration rapide | Burger King | Burger Kinq | OSM 2026-07-15 |
+| y 187, sud | restaurant | Noura | Nourra | OSM 2025-08-26 |
+| y 189, nord | restauration rapide | McDonald's | McDonard's | OSM 2025-10-17 |
+| y 199, sud | restauration rapide | Quick | Quik | OSM 2025-08-26 |
+| y 207, nord | cinéma | UGC Opéra | UGS Opéra | OSM 2025-08-26 |
+| y 213, sud | restaurant | Shinko | Shinko (réel) | OSM 2025-08-26 |
+| y 218, nord | pub | Jōyō | Jōyō (réel) | OSM 2025-08-26 |
+| y 222, sud | restaurant | La Brigade | La Brigade (réel) | OSM 2025-08-26 |
+| y 228, nord | restaurant | Le Paradis du Fruit | Le Parady du Fruit | OSM 2025-08-26 |
+| y 230, sud | bar | Le Vénitien | Le Vénitien (réel) | OSM 2025-08-05 |
+| y 236, sud | restaurant | Noodle inn | Noodle inn (réel) | OSM sans date |
+| y 254, sud | information, hôtel de la banque | L'hôtel du Crédit Lyonnais | L'Hôtel du Crédit Lionnais | OSM sans date |
+| y 271, nord | restaurant | Ma! Le Bouillon Chic Italien | Ma! Le Bouillon Chic Italien (réel) | OSM sans date |
+| y 335, sud | café | Le Gramont | Le Gramont (réel) | OSM 2025-10-17 |
 
 ## Maubeuge nord (`maubeuge3`, T712, 27 déc.)
 
