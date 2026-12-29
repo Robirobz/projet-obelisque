@@ -157,7 +157,7 @@ How a named character (`docs/personnages-memorables.md`; conduct: `comportements
 - **Bubble**: mesh `bulle-caracteres`, one quad in screen space, look of the emote bubbles. `placer` first keeps it off the edges and the interface corners (`COINS`), then slides it beside the head rather than over it.
 - **Furniture of a post** goes in the ornaments mesh (`decor/terrasse.ts`), not in the props: no call at all.
 
-**Cost.** Usual view at the obelisk: 0 call, 0 triangle. Near a played character: +1 call, 656 triangles (waiter); +1 call, 2 triangles while someone speaks. Table and chair: 0 call. Page: +PAGE bytes, +GZIP compressed. Frame time: not measured.
+**Cost.** Usual view at the obelisk: 0 call, 0 triangle. Near a played character: +1 call, 656 triangles (waiter); +1 call, 2 triangles while someone speaks. Table and chair: 0 call. Page: +19,740 bytes, +9,223 compressed (parent 4,666,068). Frame time: not measured.
 
 **Limits.** Without the pack the waiter has a plain grey top instead of the waistcoat (shirt front, bow tie, apron, tray are there). Brown cuffs of the body's own trousers show under the apron. Shape and outfit do not fit a child. From straight behind, the player hides part of the character. The bubble can cover part of the player's own emote bubble when they are in line.
 

@@ -194,7 +194,8 @@ describe('T171 (B181) : la garde-robe des promeneurs', () => {
       for (let k = 0; k < i; k++) expect(b.P.silhouette(i) === b.P.silhouette(k)).toBe(modelePlace(p) === modelePlace(PLACES[k])); }
     const lire = (f: string): string => readFileSync(new URL(`../src/${f}`, import.meta.url), 'utf8'), src = lire('personnages/rendu.ts'), jeu = lire('jeu/pnj.ts') + lire('jeu/monde.ts');
     // une seule ligne habille un promeneur, pour les trois niveaux (ajouter), et elle lit pl[i] ; cible aussi
-    expect(src.match(/hautPlace\(pl\[i\], m\.joueur\), b = basPlace\(pl\[i\]\), v = m\.vari!, q = variante\(pl\[i\]/g)?.length).toBe(1);
+    expect(src.match(/hautPlace\(pl\[i\], m\.joueur\), b = basPlace\(pl\[i\]\), v = m\.vari!, q = coiffe\(i, v, m\.joueur/g)?.length).toBe(1);
+    expect(src).toMatch(/habit\[i\] \? .* : variante\(pl\[i\], v, joueur\)/);
     expect(src).toMatch(/parRang\[habit\[i\]\?\.corps \?\? modelePlace\(pl\[i\], nbModeles\)\]/); expect(src).not.toMatch(/parRang\[i % nbModeles\]/);
     expect(jeu).toMatch(/people\.places\(PLACES\)/); expect(jeu).toMatch(/sosieGroupe\(peds, crepes, i, corpsDe, corpsFile\)/);
   });

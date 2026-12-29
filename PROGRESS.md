@@ -9843,3 +9843,13 @@ Reproduit : voiture prise, emmenée, abandonnée hors de vue et rentrée, la pla
 - Premier passage au banc : maison trop pâle, plateaux du comptoir délavés, rochers sans contraste. Corrigé : bruns plus profonds, niches moins jaunes, fonds de plateau champagne.
 - Vues de près (démonstrations provisoires, 1,15 m puis 0,75 m de la façade). Refaits : macarons (crème et collerette au lieu d'un disque plat), sucettes (spirale entière), rochers (caissette et feuille froissée), cabosse (deux rangs de plus), couvercle du coffret ; ruban tombé devant le coffret retiré, il semblait flotter.
 - Sonde de T850 : démonstrations sans défaut ; dans le modèle, un coffret entrait dans un socle, écarté de 5 cm.
+## T856b : l'allure des personnages à caractère, et le serveur vexé (29 déc.)
+
+- Recette et noms exacts : `docs/domaines/personnages.md`, « Look of a character ».
+- Objets d'abord en `SkinnedMesh` : invisibles. Les morceaux de nuanceur des os de Three sont retirés à la construction ; remplacé par un maillage simple qui lit ses matrices dans une petite texture.
+- La main s'arrêtait 15 à 20 cm au-dessus de la table chez un promeneur sur deux : son appui au repos reculait le bassin. Buste à 0,86 rad et même jambe d'appui pour tous (`APPUI`). Poignet mesuré ensuite pour huit promeneurs : 0,78 à 0,84 m en essuyant, 0,86 m en servant, plateau à 0,74 m.
+- Ses cheveux changeaient avec le promeneur (blancs, bruns) : `Habit.coiffure`.
+- Regardé dans le jeu, conduite réelle du bonjour manqué au café : la table derrière lui cachait la chute au joueur venu de face. Poste reculé de 0,4 m vers la façade (y 169,6), table à sa gauche, à 0,72 m.
+- `GOLD` et `TRACES` refaits exprès : tout vient du recul du poste ; poste remis à 169,2 avec table et chaise pleines, les anciennes empreintes reviennent.
+- Appels et triangles mesurés à la caméra du jeu : 89 appels et 131 967 triangles à l'obélisque, sans rien de plus ; 58 à 65 appels et 60 000 à 74 000 triangles devant lui.
+- Pas fait : temps d'image, essais de rendu, vitest entier, iPhone, écoute du bruit de tasse.
