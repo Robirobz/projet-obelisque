@@ -1,6 +1,6 @@
 {
  "paquet": {
-  "version": 25,
+  "version": 26,
   "constructeur": "brouillon",
   "releve": {
    "bbox": [
@@ -1719,12 +1719,68 @@
      ]
     ]
    }
-  ]
+  ],
+  "pres": [
+   {
+    "cle": "madeleine",
+    "metier": "cafe",
+    "version": 1,
+    "x": -11.558,
+    "y": 679.0,
+    "nx": 0.999972,
+    "ny": -0.007433,
+    "demi": 6.0,
+    "haut": 3.9,
+    "devant": 1.6
+   },
+   {
+    "cle": "croizel",
+    "metier": "chocolatier",
+    "version": 1,
+    "x": -14.3,
+    "y": 696.8,
+    "nx": 1,
+    "ny": 0,
+    "demi": 4.4,
+    "haut": 3.36
+   },
+   {
+    "cle": "jamais",
+    "metier": "vetements",
+    "version": 1,
+    "x": -14.3,
+    "y": 706.3,
+    "nx": 1,
+    "ny": 0,
+    "demi": 4.5,
+    "haut": 3.88
+   }
+  ],
+  "pres_coupe": {
+   "entiers": [
+    "tronchet-boutiques-ombre",
+    "tronchet-boutiques-verre",
+    "tronchet-mobilier1"
+   ],
+   "tailles": [],
+   "fonds": [
+    "tronchet-sol"
+   ],
+   "cede": [
+    "eglise",
+    "magasins"
+   ]
+  }
  },
- "sha256": "07edf8d6bd31b34a9e76ea49a2394f4998619d24899b67ce42d3ee970e7b4b60",
+ "sha256": "59decef2410b216b8e0e00d07301af2fd7e07739f1470fa930b621e196e6e820",
  "annexes": {
   "tronchet-mathurins-v4.txt": "a005358026d32158302187372011ecd0f1135f5953665ed281364e29538d2d04",
   "tronchet-vignon-v5.txt": "551863c963a35ca00b53958326a61e3e9b7c9713e2331bf5c95ee4ebc86152a0",
   "tronchet-vignon-vignon-v3.txt": "171c70321e05226860da3758cd09125064f4fc1abca81c05a7fd74808bc27c03"
+ },
+ "pres": {
+  "tronchet-pres-madeleine-v1.txt": "58aea134d1ad574ab6c8a054d6b7aca6b1a455c658962e8522bd54f5f6d893cb",
+  "tronchet-pres-croizel-v1.txt": "a794faf1254a70bc2d230b3d2ab15afd62cba3a7a9455a86cceddcdbb8c15f21",
+  "tronchet-pres-jamais-v1.txt": "b62a23330194dce198f34347fb15cde6a01ca71d017dc25de22ce94fc2ca64df"
  }
 }
