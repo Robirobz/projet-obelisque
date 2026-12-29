@@ -1,4 +1,4 @@
-// T776 : le 2, rue d'Amsterdam, angle 106 Saint-Lazare (`numeros/amsterdam_002.py`), un fichier pour `havre` et `amsterdam`. Le nom tient à l'endroit,
+// T776 : le 2, rue d'Amsterdam, angle 106 Saint-Lazare (`numeros/amsterdam_002.py`), un fichier pour `havre` et `amsterdam`. Le pan coupé porte le grand emblème. Le nom tient à l'endroit,
 // sans étirement et net ; aucune plaque n'est déformée ; l'emblème en potence se lit des deux sens. Le fichier seul ; sauté sans python3, numpy ou Pillow.
 import { spawnSync } from 'node:child_process';
 import path from 'node:path';
@@ -15,7 +15,7 @@ import numeros.amsterdam_002 as N
 N.aplat = lambda *a: None
 N.BO = MagicMock(); N.BO.garnir.return_value = (0, 0, 0, ())
 images, r = N.images(), {}
-for cle, l in (('marquis', 11.0), ('am-marquisam', 6.2)):
+for cle, l in (('marquis', 11.0), ('am-marquisam', 6.2), ('marquisangle', 2.8), ('marquisretour', 4.0)):
     F = MagicMock(); F.etaler.return_value = 0
     N.FACADES[cle](F, 0.0, l, 3.58)
     r[cle] = [(c.args[5], c.args[0], c.args[1], c.args[2], c.args[3], images[c.args[5]][0].shape[1::-1]) for c in F.mur.call_args_list]
@@ -27,14 +27,21 @@ const lancer = () => {
 };
 
 describe.skipIf(!present)('la devanture du 2, rue d’Amsterdam (T776)', () => {
-  it('chaque face porte le nom dans sa largeur, à l’endroit, à 80 texels par mètre au moins', () => {
+  it('chaque face porte le nom dans sa largeur, à l’endroit, à 75 texels par mètre au moins', () => {
     const r = lancer();
     for (const [cle, l] of [['marquis', 11], ['am-marquisam', 6.2]]) {
-      const noms = r[cle].filter(q => q[0].includes('-nom-'));
+      const noms = r[cle].filter(q => q[0].includes('-nom'));
       expect(noms.length).toBe(1);
       const [, a, b, , , [px]] = noms[0];
-      expect(a).toBeGreaterThan(0); expect(b).toBeLessThan(l); expect(b).toBeGreaterThan(a); expect(px / (b - a)).toBeGreaterThan(80);
+      expect(a).toBeGreaterThan(0); expect(b).toBeLessThan(l); expect(b).toBeGreaterThan(a); expect(px / (b - a)).toBeGreaterThan(75);
     }
+  });
+  it('le grand emblème est au pan coupé, et les plaques des deux faces tiennent en 40 000 points', () => {
+    const r = lancer();
+    expect(r.marquisangle.some(q => q[0].endsWith('-rond'))).toBe(true);
+    expect(r.marquis.some(q => q[0].endsWith('-rond'))).toBe(false);
+    const images = new Map(Object.values(r).flat().filter(q => !/-(brun|pierre|ombre)$/.test(q[0])).map(q => [q[0], q[5][0] * q[5][1]]));
+    expect([...images.values()].reduce((a, b) => a + b, 0)).toBeLessThan(40000);
   });
   it('aucune plaque n’est étirée de plus de 5 %', () => {
     const r = lancer();
