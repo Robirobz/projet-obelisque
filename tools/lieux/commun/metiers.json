@@ -1,5 +1,6 @@
 {
  "boulangerie": {"version": 1, "sha256": "d5270eb3cfe92b58ba96580e34966d62119b9ee09ce31e6ace59685097561080"},
+ "cafe": {"version": 1, "sha256": "335320143df2649f936364deef6d1d3ae9e922a3fce2fdb26a5e01064dedb68d"},
  "restaurant": {"version": 1, "sha256": "1ddf5de27061d0afaef9712dd4e0b3c72b3d9b1bf5c3d44b13c3f3fb54a46af2"},
  "//": "une ligne par métier (lieu.py --metier)"
 }

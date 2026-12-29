@@ -9719,3 +9719,10 @@ Préalable à T777–T780. Détail d'usage : `docs/lieux/devantures-hd.md`, « U
 - Mesure sur 100 graines, réseau lent, main → T702 : courses au-delà d'une limite 24 → 16 ; médiane des 99es centiles 5,20 → 5,10 m (max 6,92 → 7,62) ; pas le plus irrégulier médian 0,81 → 0,75 m (max 3,17 → 1,92). Réseau courant : 10 → 12 courses sur 100.
 - L'essai juge désormais la course médiane de neuf avec les mêmes limites, et la pire avec un plafond nouveau, plus large qu'une course isolée (1 / 3 / 1 m ; 3 / 10 / 4 m). Sans prolongement des états ou sans lissage, les deux cas échouent. Aucun code du jeu changé.
 - Pilotes, 24 grilles, piste de main → T702 (simulation) : passages dans les larges 5,13 → 4,88, en tout 34,3 → 35,1, chocs > 3 m/s 4,96 → 3,67, > 8 m/s 0,88 → 0,58, coups de barrière 5,96 → 3,54, marge d'asphalte 0,68 → 0,67 m (s = 787), personne coincé.
+## T778 : l'intérieur partagé des cafés et salons de thé (29 déc.)
+
+- `tools/lieux/commun/metier_cafe.py` ; pièces, emploi et défauts : `docs/lieux/devantures-hd.md`, « Le café et le salon de thé ». Repris du restaurant par import, sans le changer : chaise de bois courbé, machine, tireuse, bouteilles.
+- Première version trop lourde : 13 326 triangles, 456 472 octets, 7 733 triangles dedans pour la boutique large. Ramenée à 10 341 et 390 428 par moins de facettes et sans l'intérieur des tasses empilées ; la boutique large a perdu une étagère, une plante et un abat-jour, son mur est peint à la place.
+- Banc, trois manches, plus une galerie à 1 m des pièces absentes des démonstrations (script jetable). Corrigé : percolateur en « robot » (cuivre rose, deux cadrans), coins carrés de la pendule, cannelures invisibles du comptoir remplacées par des panneaux à filet de laiton, jour sous le comptoir, lampe devant le titre de la carte, velours trop orange.
+- Les taches sombres des murs vues à travers la glace sont le reflet peint de la vitre (`voiles`, commun) : la lumière cuite du mur, relevée sommet par sommet, y est lisse.
+- Étroite : 4 675 triangles (4 325 dedans) ; large : 4 966 (4 500 dedans). Aucun essai de rendu lancé.

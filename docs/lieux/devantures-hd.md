@@ -298,6 +298,38 @@ Les autres sont neutres. Trattoria : `table-vichy`, `bougie`, `carafe`. Brasseri
 
 **Défauts** : nappes blanches du fond presque nues ; reflets des miroirs peints, donc fixes ; l'ardoise cache un peu le comptoir ; comptoir et banquette clairs, unis ; chaises aux tubes anguleux de très près ; `table-ronde`, `table-bois`, `bouteilles-1`, `tireuse` vues dans le jeu au seul essai de 11 m ; `verres`, `bougie`, `cadre-3` jamais vues dans le jeu telles que publiées. À l'échange, le dedans change d'un coup ; le dehors garde ses teintes (B1108), à un peu près : le store HD fonce sous un nuage, le simple non.
 
+### Le café et le salon de thé (T778)
+Pas encore d'adresse : `metier-cafe-v1.txt`, 38 pièces, 10 341 triangles, 390 428 octets, atlas de 2,19 Mio (`tools/lieux/commun/metier_cafe.py`). Le paquet est près des 400 000 octets : une pièce de plus se paie d'une autre, ou va dans la recette de l'adresse.
+- **Trois genres, un atlas.** Café au zinc : damier, lambris vert, miroir et sirops, percolateur, guéridons, rotin tressé vert et crème. Coffee shop : lames et tasseaux de chêne, zelliges, machine et moulin, ardoise. Salon de thé : papier sauge, niches à théières, fauteuils, gâteaux.
+- **Mur du fond choisi morceau par morceau** : `murs=((s0, s1, 'zinc' | 'coffee' | 'salon', départ),)`, large de 2,84, 2,76 et 2,68 m ; plus long, il repart en miroir. Le reste est un mur nu (`ton`), à garnir de `carte`, `horloge`, `cadre`, `journaux`, `etagere-*`, posés à `d` = `CA.FOND`. Deux cafés voisins : ni le même morceau, ni le même comptoir.
+- **Salle** : `CA.salle(A, comptoir=(s0, s1), facade='zinc' | 'chene' | 'metro', dessus='zinc' | 'c-marbre', murs=…, ton='c-creme', lambris=('vert', 1.05) ou None, sol='carreau' | 'chene', banquettes=((s0, s1),), coussins=(…))`, avant les pièces.
+- **Tables** : `CA.dresser(s, d, table, gauche, droite, milieu, jeu)` rend la table, ses chaises et ce qui est dessus. Hauteurs : `CA.T` sur la table, `CA.C` sur le comptoir, 1,95 pour une lampe. Le comptoir tient de `d` = -2,2 à -1,55 : pièces vers -1,85.
+
+| Pièce | Triangles | Largeur × hauteur × profondeur (m) |
+|---|---|---|
+| `chaise-rotin`, `-chene`, `-bois` | 212, 86, 256 | 0,42 × 0,85 à 0,90 × 0,44 à 0,50 |
+| `fauteuil`, `tabouret` | 191, 200 | 0,65 × 0,78 × 0,63 ; 0,41 × 0,78 × 0,41 |
+| `gueridon`, `table-chene` | 180, 68 | 0,61 × 0,73 × 0,60 ; 0,68 × 0,73 × 0,68 |
+| `creme`, `express`, `flat-white` | 192, 198, 138 | 0,26 × 0,10 × 0,36 ; 0,36 × 0,05 × 0,26 ; 0,19 × 0,06 × 0,29 |
+| `the`, `gouter` | 305, 111 | 0,39 × 0,13 × 0,31 ; 0,23 × 0,08 × 0,19 |
+| `journal`, `bouquet` | 8, 138 | 0,25 × 0,01 × 0,30 ; 0,12 × 0,29 × 0,12 |
+| `machine-cafe`, `percolateur`, `moulin` | 392, 427, 161 | 0,73 × 0,53 × 0,48 ; 0,50 × 0,69 × 0,53 ; 0,19 × 0,55 × 0,25 |
+| `piles-tasses`, `tireuse`, `sirops` | 533, 196, 260 | 0,50 × 0,22 × 0,22 ; 0,40 × 0,47 × 0,18 ; 0,36 × 0,32 × 0,14 |
+| `vitrine-viennoiseries`, `-gateaux` | 622, 622 | 0,93 × 0,43 × 0,40 |
+| `gateau-carotte`, `-chocolat`, `cloche` | 266, 266, 415 | 0,34 × 0,24 × 0,33 ; 0,34 × 0,37 × 0,33 |
+| `bocaux` | 474 | 0,38 × 0,22 × 0,15 |
+| `plante-haute`, `plante-tombante` | 272, 340 | 0,60 × 1,27 × 0,42 ; 0,36 × 0,53 × 0,26 |
+| `carte`, `chevalet`, `cadre` | 36, 40, 36 | 1,16 × 0,82 ; 0,53 × 1,13 ; 0,52 × 0,70 |
+| `horloge`, `journaux` | 124, 48 | 0,38 × 0,38 ; 0,72 × 0,40 |
+| `etagere-tasses`, `-theieres` | 970, 894 | 0,96 × 0,68 × 0,21 |
+| `globe`, `cone`, `abat-jour` | 212, 142, 310 | 0,25, 0,38 et 0,47 de large, tige jusqu'au plafond |
+
+**11 m** : la démonstration large (10,6 m) atteint juste les 4 500 triangles du dedans. Y préférer un mur peint aux `etagere-*`, `cone` à `abat-jour`, `table-chene` et `chaise-chene` au bistrot, une seule vitrine.
+
+**Au soleil (B1087)** : pièces de mur et de comptoir dessinées des deux côtés, à tourner de 180° ; jamais essayé au soleil. **Intérieur à part** : `CA.MATIERES` (8 bandes), `CA.COULEURS` (2 bandes), `CA.peindre(A)` ; il ne reste que deux bandes au dehors, à fondre avec `vert`, `chene`, `laiton`. Non essayé.
+
+**Défauts** : mur peint du fond un peu flou à 3 m ; viennoiseries sombres et peu lisibles à 3 m ; cloche de verre rendue par ses arêtes (l'atlas est opaque) ; anses et pieds anguleux de très près ; mur nu derrière la porte si l'adresse n'y met rien.
+
 ## Intérieurs à part
 Un intérieur demandé par le propriétaire pour une adresse précise, différent du standard de son métier. Il n'appartient qu'à cette adresse.
 - **Il ne dépend plus du métier** : tout est dans le paquet de l'adresse (pas de `metier`), comme Théma et Edenne. Tant qu'on ne la rebâtit pas, rien de ce qui change ailleurs ne l'atteint. La rebâtir, en revanche, relance sa recette avec le code du moment, métier compris : l'outil le dit et s'arrête (ci-dessous). Prix : son propre téléchargement et son propre atlas, comptés dans les mêmes bornes.
