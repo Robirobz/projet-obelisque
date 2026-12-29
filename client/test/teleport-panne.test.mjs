@@ -1,12 +1,16 @@
 // T753 : la raison d'un échec de téléportation, et la charge à la finesse minimale (moteur des zones réel, sans rendu).
 import { describe, expect, it } from 'vitest';
-import { autreVersion, messagePanne, panneZone } from '../src/jeu/teleport-panne';
+import { aRecharger, autreVersion, messagePanne, panneZone } from '../src/jeu/teleport-panne';
 
 const z = (etat, raison = '') => ({ nom: 'clichy', etat, raison });
 describe('la raison dite', () => {
   it.each([
-    ['paquet retiré par une publication', z('echec', 'paquet absent (404)'), false, 'absent', /introuvable.*Recharge/],
-    ['serveur du jeu en panne', z('echec', 'paquet absent (503)'), false, 'reseau', /réseau ne répond pas/],
+    ['paquet retiré par une publication', z('echec', 'paquet absent (404)'), false, 'absent', /introuvable.*recharge le jeu/],
+    ['serveur du jeu en panne', z('echec', 'paquet absent (503)'), false, 'refus', /serveur répond une erreur/],
+    ['accès refusé', z('echec', 'paquet absent (403)'), false, 'refus', /serveur répond une erreur/],
+    ['pas un octet au bout de 15 s', { ...z('charge'), recu: 0 }, false, 'reseau', /réseau ne répond pas/],
+    ['abandonné en route', z('repos', 'abandonné'), false, 'interrompu', /interrompu, réessaie/],
+    ['redemandé mais pas reparti', z('repos'), false, 'interrompu', /interrompu, réessaie/],
     ['téléphone hors ligne (Chrome)', z('echec', 'Failed to fetch'), true, 'horsligne', /pas de connexion/],
     ['transfert coupé (Safari)', z('echec', 'Load failed'), false, 'reseau', /réseau ne répond pas/],
     ['encore en route au bout de 15 s', z('charge'), false, 'lent', /trop faible/],
@@ -20,6 +24,9 @@ describe('la raison dite', () => {
   it('courte, et le retour au départ se dit', () => {
     const p = { quoi: 'autre', technique: 'x'.repeat(300) };
     expect(messagePanne(p).length).toBeLessThan(90); expect(messagePanne({ ...p, auDepart: true })).toMatch(/Retour au départ\.$/);
+  });
+  it('la carte de rechargement : seulement quand recharger est le remède', () => {
+    expect(['absent', 'ancienne', 'refus', 'reseau', 'lent', 'interrompu'].filter(quoi => aRecharger({ quoi, technique: '' }))).toEqual(['absent', 'ancienne']);
   });
   it('« nouvelle version » seulement si on le sait', () => {
     expect(autreVersion('abc1234', 'def5678')).toBe(true);
