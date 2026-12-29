@@ -9766,4 +9766,5 @@ Préalable à T777–T780. Détail d'usage : `docs/lieux/devantures-hd.md`, « U
 - **Colle en deux fichiers** : `caracteres.ts` n'importe presque rien, parce qu'une vingtaine d'essais remplacent `monde` ou `explosions` par des versions partielles ; les chocs des voitures sont branchés par `explosions.ts`.
 - `sosies.ts` : `PLACES` recalculée (les voisinages ont changé). `t390` : 104, 109 et 118 dessins au lieu de 102, 107 et 116 : aucun maillage de plus, un corps de plus dans le champ de ces vues.
 - Essais voisins : les rangs épinglés qu'ils prenaient au hasard sont remplacés par un autre du même rôle (rang + 9).
+- La caméra est notée par `rendu.ts` après le tracé (`noteCamera`) : cette ligne-là n'est couverte par aucun essai sans navigateur.
 - Non fait : essais de rendu (`npc`, `ami`, `multi`, `ballon`, `t5`, `ausol`, `proches`, `playa`, `batte-personnes` prennent par endroits les rangs 3 à 7 : à adapter avant de les lancer), vitest entier, temps par image, iPhone.

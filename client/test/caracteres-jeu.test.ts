@@ -3,8 +3,8 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 const jeu = vi.hoisted(() => ({ mode: 'foot', driving: 0, noel: false, trott: false }));
 vi.mock('../src/jeu/monde', async () => {
-  const { makePeds } = await import('@shared/peds'), { makeCar } = await import('@shared/car'), { CAR_SLOTS } = await import('@shared/proto'), T = await import('three');
-  return { AI_N: 14, camera: new T.PerspectiveCamera(), cars: CAR_SLOTS.map(([x, y, h]) => ({ s: makeCar(x, y, h) })), DT: 1 / 60,
+  const { makePeds } = await import('@shared/peds'), { makeCar } = await import('@shared/car'), { CAR_SLOTS } = await import('@shared/proto');
+  return { AI_N: 14, cars: CAR_SLOTS.map(([x, y, h]) => ({ s: makeCar(x, y, h) })), DT: 1 / 60,
     pedGo: new Array(42).fill(null), peds: makePeds(42), pedVus: 42, walker: { x: 0, y: 0, h: 0, vx: 0, vy: 0 } };
 });
 vi.mock('../src/jeu/voiture', () => ({ get mode() { return jeu.mode; }, get driving() { return jeu.driving; } }));
@@ -17,9 +17,10 @@ import { type Conduite, type Entree, V_COURSE, V_MOTO, V_PIED, V_TROTT, V_VOITUR
 import { POSTES, RANGS, SERVEUR, TAXI, TAXI_GAREE } from '@shared/comportements/caracteres/postes';
 import { F1_SLOT, MOTO_SLOT } from '@shared/proto';
 import { PARKED } from '@shared/world';
-import { caracteres, degats, entree, noteEmote, noteKlaxon, silence } from '../src/jeu/caracteres';
+import { PerspectiveCamera } from 'three';
+import { caracteres, degats, entree, noteCamera, noteEmote, noteKlaxon, silence } from '../src/jeu/caracteres';
 import { pasCaracteres } from '../src/jeu/caracteres-pas';
-import { AI_N, camera, cars, pedGo, walker } from '../src/jeu/monde';
+import { AI_N, cars, pedGo, walker } from '../src/jeu/monde';
 
 /** Ce que le taxi a reçu au dernier pas : sa conduite est remplacée par une oreille. */
 let recu: Entree | null = null;
@@ -47,9 +48,9 @@ describe('ce que le jeu leur passe', () => {
     noteEmote(E_HELLO); noteKlaxon(); noteKlaxon(); expect(pas()).toMatchObject({ emote: E_HELLO, klaxon: 2 }); expect(pas()).toMatchObject({ emote: -1, klaxon: 0 });
   });
   it('la caméra : où elle est, et où elle regarde', () => {
-    camera.position.set(10, 5, -20); camera.lookAt(10, 5, -120); camera.updateMatrixWorld();
+    const camera = new PerspectiveCamera(); camera.position.set(10, 5, -20); camera.lookAt(10, 5, -120); camera.updateMatrixWorld(); noteCamera(camera.matrixWorld.elements);
     const e = pas()!; expect(e.cx).toBeCloseTo(10); expect(e.cy).toBeCloseTo(20); expect(e.cdx).toBeCloseTo(0); expect(e.cdy).toBeCloseTo(1);
-    camera.lookAt(110, 5, -20); camera.updateMatrixWorld(); expect(pas()!.cdx).toBeCloseTo(1);
+    camera.lookAt(110, 5, -20); camera.updateMatrixWorld(); noteCamera(camera.matrixWorld.elements); expect(pas()!.cdx).toBeCloseTo(1);
   });
   it('chaque place a sa consigne, celles des autres promeneurs ne sont pas touchées', () => {
     pedGo.fill(null); pas(); expect(pedGo.map((g, i) => (g ? i : -1)).filter(i => i >= 0)).toEqual([...RANGS].sort((a, b) => a - b));

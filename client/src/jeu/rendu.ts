@@ -46,6 +46,7 @@ import { remotes } from './reseau';
 import { posee } from './poses';
 import { eclaircirPromeneurs, concertClock, someoneNear } from './foule';
 import { mainsSelfie, poseEmote, renderEmotes } from './emoticones';
+import { noteCamera } from './caracteres';
 import { cameraSelfie, oublierSelfie } from './selfie';
 import { cameraLecture, oublierLecture } from './feuilles';
 import { poseActions } from './actions';
@@ -400,5 +401,5 @@ export function render(alpha: number, dt: number): void {
   cadrerZones();   // T706 : après la caméra, avant le tracé
   // T263 : rien ne cache le joueur (decor/devant.ts) ; caméra posée et tournée, juste avant le tracé
   regarderDevant(camera, dt, renderer.domElement.width, renderer.domElement.height); jumeler(renderer, camera, scene);
-  renderer.render(scene, camera);
+  renderer.render(scene, camera); noteCamera(camera.matrixWorld.elements);
 }
