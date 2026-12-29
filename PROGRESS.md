@@ -9043,3 +9043,13 @@ Détail dans `docs/lieux/maubeuge3.md` (« B1082 »).
 - **Piège** : le GPS d'une photo à 360° se trompe de 2 à 3 m. Recaler les objets lus sur la bordure du plan de voirie avant de les poser ; `p_feux` ne refuse pas la chaussée, un feu y était tombé.
 - **Piège** : deux lieux qui se montrent l'un l'autre (`maubeuge3`, `maubeuge4`) ne se bâtissent pas à une version neuve : copier l'ancien paquet sous le nouveau numéro, puis rebâtir en alternance jusqu'à ce que rien ne change.
 - **Essai** : `b1082.test.mjs` (4), rouges sur le paquet v13.
+
+## B1070 / T580 : entrée du pont du Carrousel vue du Louvre, porte fermée (29 déc., builder-visual)
+
+Détail dans `docs/lieux/louvre.md` (« B1070 »).
+
+- **Fait** : `louvre` v11, lanternes, deux statues, 35 traits du passage piéton, fonte verte, copiés de `galerie`. 59 975 → 59 798 triangles au pire, 40 appels, 1 909 056 → 1 918 952 octets. Deux constructions de suite : même fichier.
+- **Piège** : une teinte « au plus près » cherchée sur une feuille de façades rend une vitre pour un vert sombre, puis un brun une fois les vitres écartées. Une teinte absente se peint dans un coin libre, elle ne se cherche pas.
+- **Piège** : la clé de `caches.py` tombait pile entre deux pas d'arrondi pour un modèle posé (55 triangles reconnus sur 520) ; elle est deux fois plus fine pour les modèles.
+- **Essais** : `b1070.test.mjs` (9), `b1066`, `louvre` ; le cas B1052 de `louvre.test.mjs` est retiré, B1066 garde mieux la même chose (rouge avec une seule teinte : écart 28,1 pour 10 admis).
+- **Pas vérifié** : iPhone, nuit, temps d'image ; aucun essai de rendu lancé.
