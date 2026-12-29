@@ -1,6 +1,6 @@
 # La Colonnade et la place du Louvre (`colonnade`, T823)
 
-Relevé du 29 décembre 2026. Hors jeu (`horsJeu`), étapes 1 à 4 dessinées (paquet v6 : palais, église et mairie, arbres, grille et mobilier). `[O]` mesuré sur OpenStreetMap, `[P]` vu sur photo, `[S]` supposé, non vérifié.
+Relevé du 29 décembre 2026. Hors jeu (`horsJeu`), étapes 1 à 6 dessinées (paquet v8 : palais, église et mairie, arbres, grille et mobilier, horizon sud, arcs-boutants, barrières des pelouses). `[O]` mesuré sur OpenStreetMap, `[P]` vu sur photo, `[S]` supposé, non vérifié.
 
 ## Repère et ouvertures
 
@@ -76,7 +76,7 @@ Wikipédia, « Église Saint-Germain-l'Auxerrois de Paris » (dates, architectes
 - Peints : portails, statues sous dais, réseaux des vitraux et des roses, pilastres, frise, ajours des balustrades (le ciel y est peint).
 - Ombres : corniches et contreforts portent un liseré d'ombre sur le mur au couchant, calculé sur le soleil du jeu ; l'ombre du porche sur le bas-côté est un pan oblique.
 - Jusqu'à la v4 les murs du beffroi mis à l'ombre se dessinaient à l'envers, donc pas du tout : on voyait au travers. `Masses.face` juge le dessous d'une face sur sa vraie normale ; `test/t823-eglise.test.mjs` tire des rayons depuis la place, ses quatre essais échouent sur la v4.
-- Limites : dos non bâtis (invisibles de la place) ; flancs de la nef et de la mairie peints ; arcs-boutants absents ; décor sculpté simplifié [S] ; pas de niveau de détail.
+- Limites : dos non bâtis (invisibles de la place) ; flancs de la nef et de la mairie peints ; décor sculpté simplifié [S] ; pas de niveau de détail.
 - Budget v5 : 1 359 120 octets (65 %), 37 797 triangles, 19 appels, textures 20,8 Mio (87 %).
 
 ## Étape 4 : les arbres et la vie de la place
@@ -91,12 +91,12 @@ Wikipédia, « Église Saint-Germain-l'Auxerrois de Paris » (dates, architectes
 - **Vitres peintes** : rugosité 26 puis 78, métal 235 puis 96 (`RUGUEUX_VERRE`, `METAL_VERRE`) : elles ne sont plus un miroir du ciel en vue rasante. Vaut aussi pour les vitres de la Colonnade.
 - Piège : l'aire est la réunion de boîtes rétrécies chacune du rayon du corps ; deux boîtes qui se recouvrent de moins d'un mètre laissent un mur invisible à la couture.
 - Essais : `client/test/t823-place.test.mjs`, six, tous en échec sur la v5.
-- Limites : dessous des feuillages étiré quand on lève les yeux de près ; autocars sans intérieur ni reflet ; barrières basses des pelouses absentes ; passants des vingt premiers mètres rares (le pont est étroit).
+- Limites : dessous des feuillages étiré quand on lève les yeux de près ; autocars sans intérieur ni reflet ; passants des vingt premiers mètres rares (le pont est étroit).
 - Budget v6 : 1 413 260 octets (67 %), 46 321 triangles instances comprises, 23 appels, textures 21,5 Mio (89 %). Reste de l'étape pour les boutiques et le raccord : 13 679 triangles, 17 appels, 683 892 octets.
 
 ## Reste à dessiner
 
-Arcs-boutants, barrières basses des pelouses, boutiques (branchement fait, étape 5), raccord.
+Boutiques (le 6, rue de l'Amiral-de-Coligny est fait), trémie du parking (B1294), raccord.
 
 ## Étape 5 : l'horizon au sud et le branchement des boutiques
 
@@ -106,7 +106,7 @@ Arcs-boutants, barrières basses des pelouses, boutiques (branchement fait, éta
 - **Au raccord, ôter `horizon_sud`** : `arts` et `pontneuf` dessinent les mêmes quais.
 - Feuilles allégées : une seule page de chaussée au lieu de deux (`une_page` ; la seconde servait douze triangles cachés) ; façades de 1560 à 1544 rangs, que rien ne lisait (`atlas_vide` [1072, 1576]).
 - Essais : `client/test/t823-horizon.test.mjs`, cinq (les deux de l'image échouent sur la v6).
-- Limites : troncs nus sur le quai à l'angle sud-est (B1286) ; loin, les maisons sont des façades plates ; liseré clair du ciel derrière elles, d'avant l'étape.
+- Limites : loin, les maisons sont des façades plates ; liseré clair du ciel derrière elles, d'avant l'étape.
 - Budget v7 : 1 482 540 octets (71 %), 48 806 triangles, 24 appels, textures 21,0 Mio (88 % ; 21,005 au calcul exact, les rangs libres sont épuisés).
 
 **Boutiques** (`commun/boutiques_colonnade.py`, clefs et places imprimées en le lançant). Un fichier `numeros/<rue>_<numéro>.py` de `LIEU = 'colonnade'` ouvre la façade à sa clef ; sans fichier, le paquet est le même à l'octet près. Clef dessinée sans façade : la construction s'arrête.
@@ -124,3 +124,16 @@ Arcs-boutants, barrières basses des pelouses, boutiques (branchement fait, éta
 - Largeurs [S] : à reprendre sur photo dans `LIGNES` du numéro.
 - Coût de la première, mesuré avec une devanture provisoire de 60 triangles, ôtée depuis : +13 780 octets, +3 appels, +1,7 Mio de textures (feuille `boutiques`, verre), 36 triangles de moins en tout (le relief peint s'en va). Les sept avec ce même dessin : +17 940 octets, +172 triangles, aucun appel de plus que la première.
 - `v_ripaille`, `v_ocaras`, `v_qj` et `v_cafearts` ne se voient que de loin ou de biais : derrière une barrière, une grille ou hors de l'aire. Commencer par la rue de l'Amiral.
+
+## Étape 6 : arcs-boutants, chapelles et barrières des pelouses
+
+- Fichier : `commun/colonnade_arcs.py` (classe `Arcs`), posé dans le repère de l'église, tourné de 6,5° sur celui du lieu [O] (`Masses.vers`).
+- **Flancs** : quatre travées de 6,25 m [S], de chaque côté. Culée à talus et pinnacle à crochets (12,2 m sans lui), pile intermédiaire (environ 15,6 m), deux volées à jour jusqu'au mur haut de la nef. Hauteurs lues sur photo, à 1 ou 2 m près [P].
+- **Chapelles du sud**, rue des Prêtres : mur à 9,8 m, baies en creux, balustrade, pignon du bras à 14,6 m [P]. Le nord reprend le même dessin, relevé de 2,1 m pour rejoindre le bas-côté de 12 m déjà dessiné [S].
+- **Chevet** : arcs et pinnacles allégés ; il ne se voit d'aucun point qu'on atteint [S]. Les faces est ne sont pas bâties.
+- **Pelouses** : bordure de pierre claire de 0,28 m, clôture verte à arceaux de 0,85 m côté place et de 0,5 m côté esplanade [P]. Peinte sur la feuille `grille-fer`, sans matière de plus. Closes et pleines : on ne les enjambe pas ; les deux pelouses sont déclarées dans `vie.pelouses`.
+- **Troncs nus du quai** (B1286) : un tronc que `chez_voisin` laisse sans feuilles à moins de 1,5 m part aussi (`troncs_nus`) : 10 platanes.
+- `Horizon` n'appelle pas `Fleuve.__init__` : tout champ neuf du fleuve demande chez lui une valeur de classe (`SC`), sinon la construction casse ; essai dans `t823-horizon`.
+- Essais : `client/test/t823-arcs.test.mjs`, quatre, tous en échec sur la v7.
+- Limites : lisses et arceaux plats, sans épaisseur ; faces des culées unies ; depuis la place, on ne voit des arcs que ce qui dépasse des bas-côtés ; trémie du parking absente (B1294).
+- Budget v8 : 1 542 516 octets (74 %), 49 974 triangles instances comprises, 27 appels, textures 22,7 Mio (94 %), devantures du 6, rue de l'Amiral comprises. L'étape seule, mesurée avant elles : 1 516 872 octets, 49 970 triangles, 24 appels, 21,0 Mio.
