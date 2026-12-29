@@ -23,8 +23,10 @@ import { COTES, type PorteBarree } from '@shared/portes';
 import { deBase64, decompresser, lirePaquet, solPlat, type MailleZone, type MatZone, type PaquetZone, type TexZone } from './paquet';
 import { boutsCaches, decouper, garder, joindreAnnexe, type Decoupe } from './annexes';
 import { assembler, distancePres, menageNeuf, menager, noterEchec, noterPage, pese, peseMetier, refusMetier, refusPres, reglerPres, type Partage, type Proche } from './pres';
+import { auSoleil, BASE_DEDANS, CIEL_BAS, lumiereDedans, OEIL } from './pres-lumiere';
+import { LUM } from '../personnages/lum';
 import { hdBase } from '../hd';
-import { vitreSansPalais } from '../decor/vitrages';
+import { VITRE_LEVEE, VITRE_REFLET, vitreSansPalais } from '../decor/vitrages';
 
 /** Un paquet nomme ses matériaux ; ce sont ceux de la place, retrouvés par leur nom sur un maillage simple déjà dans la scène
  *  (donc déjà compilés pour cette forme : aucun programme de plus). Toujours le matériau d'origine, jamais sa variante du paquet
@@ -449,8 +451,8 @@ function recouper(a: Active, cle?: string): void {
 interface Devanture extends Proche { metier: Metier | null; a: Active; cat: PresCat; coupe: AbortController | null; raison: string; /** Temps de jeu (s) passé à télécharger. */ duree: number; /** Son propre paquet est arrivé. */ arrivee: boolean; recue: Recue; chantier: Generator<true | void, void, void> | null; mailles: THREE.Mesh[]; textures: THREE.Texture[]; materiaux: THREE.Material[] }
 /** T741 : un métier, le dedans commun à ses devantures de tous les lieux : un téléchargement, un atlas en mémoire, une matière. `gens` : celles qui
  *  s'en servent ou l'attendent ; `attendu` : la raison de son échec, '' s'il est là ; `pret` : envoyé à la carte graphique, donc gardé un temps sans personne. */
-interface Metier extends Partage { nom: string; gens: Set<Devanture>; coupe: AbortController | null; attendu: Promise<string> | null; recue: Recue; pret: boolean; modeles: Map<string, MailleZone>; tex: Map<string, THREE.Texture>; mats: Map<string, THREE.Material> }
-const METIERS: Metier[] = [...new Set(ZONES.flatMap(z => (z.pres ?? []).flatMap(p => p.metier ?? [])))].map(nom => ({ nom, octets: 0, gens: new Set(), vu: 0, ordre: '', echecs: 0, attente: 0, absente: false, coupe: null, attendu: null, recue: null, pret: false, modeles: new Map(), tex: new Map(), mats: new Map() }));
+interface Metier extends Partage { nom: string; gens: Set<Devanture>; coupe: AbortController | null; attendu: Promise<string> | null; recue: Recue; pret: boolean; modeles: Map<string, MailleZone>; tex: Map<string, THREE.Texture>; mats: Map<string, THREE.Material>; /** T743 : de quoi les refaire sans éclairage, et le masque dont leur lumière est tirée. */ plans: Map<string, MatZone>; masque: { l: number; h: number; data: Uint8Array } | null }
+const METIERS: Metier[] = [...new Set(ZONES.flatMap(z => (z.pres ?? []).flatMap(p => p.metier ?? [])))].map(nom => ({ nom, octets: 0, gens: new Set(), vu: 0, ordre: '', echecs: 0, attente: 0, absente: false, coupe: null, attendu: null, recue: null, pret: false, modeles: new Map(), tex: new Map(), mats: new Map(), plans: new Map(), masque: null }));
 const DEVANTURES: Devanture[] = zones.flatMap(a => (a.cat.pres ?? []).map((cat): Devanture => ({ a, cat, metier: METIERS.find(m => m.nom === cat.metier) ?? null, octets: 0, d: Infinity, etat: 'repos', montree: false, ordre: '', voulue: false, coupe: null, raison: '', duree: 0, arrivee: false, echecs: 0, attente: 0, absente: false, recue: null, chantier: null, mailles: [], textures: [], materiaux: [] })));
 const menage = menageNeuf();
 /** `presPeine` : la finesse est au minimum ; `presDt` : secondes de jeu depuis la dernière image. */
@@ -466,7 +468,7 @@ function rendreMetier(m: Metier): void {
   m.coupe?.abort(); m.coupe = null; m.attendu = null; fermer(m.recue); m.recue = null; m.pret = false; m.octets = 0; m.modeles.clear();
   for (const x of m.mats.values()) { desinscrire(x); x.dispose(); }
   for (const x of m.tex.values()) x.dispose();
-  m.mats.clear(); m.tex.clear();
+  m.mats.clear(); m.plans.clear(); m.tex.clear(); m.masque = null;
 }
 /** Une devanture s'en va ; après la dernière, le métier reste s'il était prêt (la règle le rendra : RESERVE, MEMOIRE), sinon il part aussi. */
 function quitterMetier(p: Devanture): void { const m = p.metier; if (m?.gens.delete(p) && !m.gens.size) { m.vu = E.t; if (!m.pret) rendreMetier(m); } }
@@ -518,6 +520,16 @@ function chargerPres(p: Devanture): void {
 }
 /** T741 (B1085) : une texture envoyée à la carte ne se relit pas (contexte perdu : la page se recharge) : son image décodée et ses octets sont rendus. */
 function lacher(r: NonNullable<Recue>, t: TexZone, x: THREE.Texture): void { r.images.get(t.nom)?.close(); r.images.delete(t.nom); t.data = new Uint8Array(0); x.source.data = null; }
+/** T743 : la matière sans éclairage du dedans d'un métier, et sa lumière posée sur ses sommets à la place des normales ; `null` : il garde la
+ *  matière éclairée (tout autre maillage, une salle où entre le soleil, un masque absent). */
+function* dedansPlat(p: Devanture, m: MailleZone): Generator<void, THREE.Material | null, void> {
+  const M = p.metier, plan = M?.plans.get(m.mat), base = materiau(hote!.scene, BASE_DEDANS), c = p.cat, vers = LUM.uSunDir.value.toArray(), de = (v: THREE.Color) => [v.r, v.g, v.b] as const;
+  if (!M || !plan || !base || !M.masque || !CIEL_BAS.px.length || !m.att.normal || auSoleil(m.att.normal.a, vers)) return null;
+  const lumiere = { ciel: de(LUM.uSky.value), sol: de(LUM.uGround.value), soleil: de(LUM.uSun.value), vers, env: hote!.scene.environmentIntensity };
+  const { couleurs, voile } = yield* lumiereDedans(m, M.masque, CIEL_BAS, lumiere, { levee: VITRE_LEVEE, reflet: VITRE_REFLET }, [c.x + c.nx * OEIL.recul, OEIL.haut, -(c.y + c.ny * OEIL.recul)]);
+  m.att.color = { a: couleurs, t: 3 }; delete m.att.normal; delete m.att.aFen;
+  const plat = variante(base, { ...plan, base: BASE_DEDANS, tex: { map: plan.tex.map }, uni: { uVoile: voile } }, M.tex); p.materiaux.push(plat); return plat;
+}
 /** Son chantier : une texture par image, jamais dans celle où un autre paquet envoie les siennes. Rien à compiler : ses matériaux sont des
  *  variantes de ceux de la place, déjà liés ; un nom qu'elle ne porte pas est pris au lieu, puis à la place. T741 : l'atlas du métier d'abord,
  *  s'il n'est pas déjà là (un chantier interrompu se reprend où il en était), et ses pièces posées dans la salle. */
@@ -526,17 +538,18 @@ function* chantierPres(p: Devanture): Generator<true | void, void, void> {
   for (const [t, de] of [...(M?.recue?.paquet.tex ?? []).map(t => [t, M!.recue!] as const), ...q.tex.map(t => [t, r] as const)]) {
     const partage = de !== r; if (partage && M!.tex.has(t.nom)) continue;
     while (envoiEnCours && attendu < ATTENTE_MAX) { attendu++; yield true; }
+    if (partage && t.c === 4) M!.masque = { l: t.l, h: t.h, data: t.data };
     const x = textureDe(t, de.images.get(t.nom)); if (partage) M!.tex.set(t.nom, x); else { p.textures.push(x); tex.set(t.nom, x); } h.renderer.initTexture(x); lacher(de, t, x); yield true;
   }
   if (M && !M.pret) {
-    for (const d of M.recue!.paquet.mats) { const base = materiau(h.scene, d.base); if (!base) throw new Error(`matériau inconnu : ${d.base}`); M.mats.set(d.nom, variante(base, d, M.tex)); }
+    for (const d of M.recue!.paquet.mats) { const base = materiau(h.scene, d.base); if (!base) throw new Error(`matériau inconnu : ${d.base}`); M.mats.set(d.nom, variante(base, d, M.tex)); M.plans.set(d.nom, d); }
     M.pret = true;
   }
   for (const [nom, c] of M?.mats ?? []) mats.set(nom, c);
   for (const d of q.mats) { const base = materiau(h.scene, d.base); if (!base) throw new Error(`matériau inconnu : ${d.base}`); const c = variante(base, d, tex); p.materiaux.push(c); mats.set(d.nom, c); }
   for (const brute of q.mailles) {
     const m = M?.mats.has(brute.mat) ? yield* assembler(brute, M.modeles, q.pieces!, p.cat) : brute;
-    const mat = mats.get(m.mat) ?? materiau(h.scene, m.mat); if (!mat) throw new Error(`matériau inconnu : ${m.mat}`);
+    const mat = (yield* dedansPlat(p, m)) ?? mats.get(m.mat) ?? materiau(h.scene, m.mat); if (!mat) throw new Error(`matériau inconnu : ${m.mat}`);
     const g = geometrieDe(m); g.setIndex(new THREE.BufferAttribute(traiteur(a, m, [...q.mats, ...a.paquet!.mats])(m.idx), 1)); g.computeBoundingSphere(); g.computeBoundingBox();
     const o = mailleDe(m, `zone-${a.cat.nom}-pres-${p.cat.cle}-${m.nom}`, g, mat); o.userData.eteint = o.userData.tue = true; inscrire(o); p.mailles.push(o);
   }
@@ -1040,7 +1053,7 @@ export function gareesOuvertes(): Garee[] | undefined {
 }
 /** État lisible de chaque zone (rapport iPhone, crochets de test). */
 export const etatZones = () => zones.map(a => ({ nom: a.cat.nom, etat: a.cycle.etat, echecs: a.cycle.echecs, raison: a.raison, mesures: a.mes, mailles: a.mailles.length, vue: a.montree, recu: a.recu, enMain: a.enMain, debut: a.t0, annexes: a.annexes.map(x => ({ cle: x.cle, etat: x.etat, vue: x.vue, coupee: x.coupee })),
-  pres: DEVANTURES.filter(p => p.a === a).map(p => ({ cle: p.cat.cle, etat: p.etat, montree: p.montree, d: p.d, raison: p.raison, attente: p.attente, appels: p.mailles.length, textures: p.textures.length, octets: p.octets, metier: p.metier && { nom: p.metier.nom, pret: p.metier.pret, attente: p.metier.attente, gens: p.metier.gens.size, octets: p.metier.octets } })) }));
+  pres: DEVANTURES.filter(p => p.a === a).map(p => ({ cle: p.cat.cle, etat: p.etat, montree: p.montree, d: p.d, raison: p.raison, attente: p.attente, appels: p.mailles.length, textures: p.textures.length, octets: p.octets, metier: p.metier && { nom: p.metier.nom, pret: p.metier.pret, attente: p.metier.attente, gens: p.metier.gens.size, octets: p.metier.octets, plans: p.metier.plans.size, masque: p.metier.masque?.data.length ?? 0 } })) }));
 let jointes: ZoneSim['aire'] = [], jointesDe: ZoneSim['aire'] | null = null, jointesCle = '';
 /** T381 : à une porte ouverte entre deux zones, l'aire de la voisine (T582 : de chacune du carrefour) n'est pas un mur pour la caméra. */
 function airesJointes(a: ZoneSim['aire']): ZoneSim['aire'] {

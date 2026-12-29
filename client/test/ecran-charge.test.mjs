@@ -3,6 +3,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import fs from 'node:fs';
 import { scriptsCourts } from '../vite.config.ts';
+import { PAGE } from '../src/jeu/textes.ts';
 
 const page = fs.readFileSync(new URL('../index.html', import.meta.url), 'utf8');
 const style = page.slice(page.indexOf('<style>'), page.indexOf('</style>')).replace(/\/\*[\s\S]*?\*\//g, '');
@@ -81,6 +82,23 @@ describe('T458, T473 : phrases', () => {
   });
 });
 
+/** Largeur en em, estimée large : chaque sorte de lettre au-dessus de sa largeur en gras (mesures : PROGRESS.md, T760), et 10 % de plus pour une autre police. */
+const largeur = t => [...t].reduce((s, x) => s + (/[\u2e80-\uffef]/.test(x) ? 1.05 : /[mwMW@%жшщюыфмШЩЖЮМ…]/.test(x) ? 0.98 : /[iljtfrI.,:;'’ ]/.test(x) ? 0.42 : /[A-ZÀ-ÞА-Я]/.test(x) ? 0.8 : 0.65), 0) * 1.1;
+/** Nombre de lignes, coupées aux espaces (à chaque signe en chinois), dans `max` em. */
+const nbLignes = (t, max) => { let n = 1, l = 0; for (const m of t.match(/[\u2e80-\uffef]|[^\s\u2e80-\uffef]+\s*|\s+/g)) { const w = largeur(m); if (l && l + largeur(m.trimEnd()) > max) { n++; l = 0; } l += w; } return n; };
+describe('T760 : toutes les phrases tiennent dans la fenêtre, dans les dix langues', () => {
+  const regle = s => style.match(new RegExp(`\\n${s}\\{([^}]*)\\}`))[1], corps = +style.match(/#charge\{[^}]*font-size:(\d+)px/)[1];
+  const place = { '320 px en portrait': [320, +style.match(/orientation:portrait\)\{\.dits\{--l:(\d)\}/)?.[1]], '568 px en paysage': [568, +regle('\\.dits').match(/--l:(\d)/)?.[1]] };
+  const cotes = [...regle('\\.bas').match(/padding:(.*)/)[1].matchAll(/calc\((\d+)px \+ var\(--s[lr]\)\)/g)].reduce((s, m) => s + +m[1], 0);
+  it('la fenêtre et chaque ligne de la bande ont la hauteur de --l lignes de texte', () => {
+    expect(cotes).toBe(28); for (const s of ['\\.dits', '\\.dits span']) expect(regle(s)).toContain('height:calc(var(--l)*1.25em + .3em)'); expect(regle('\\.dits')).toContain('line-height:1.25;');
+  });
+  for (const [nom, [px, l]] of Object.entries(place)) for (const langue of Object.keys(PAGE.phrases)) it(`${nom}, ${langue} : ${l} lignes au plus`, () => {
+    const toutes = PAGE.phrases[langue].split('\n').flatMap(x => { const [k, v] = x.split(':'); return v.split('|').map(y => (k === 'astuce' ? PAGE.astuce[langue].replace('{x}', y) : `${langue === 'fr' ? 'On ' : ''}${y}…`)); });
+    expect(toutes.length).toBe(63); const trop = toutes.filter(x => !(nbLignes(x, (px - cotes) / corps) <= l)); expect(trop).toEqual([]);
+  });
+});
+
 describe('T458 : avancement', () => {
   it('la barre et la place n\'ont jamais de recul ; valeurs hors bornes et clé inconnue sans effet', () => {
     let b = 0, p = 0;
@@ -91,6 +109,8 @@ describe('T458 : avancement', () => {
     expect(page.slice(page.indexOf('<div id="charge"'), page.indexOf('<canvas id="gl"'))).not.toMatch(/class="barre|\.barre/); expect(style).not.toMatch(/\.barre\b/);
     expect(dessin.match(/class="rue"/g).length).toBe(1); expect(dessin).toMatch(/<div class="rue"><i><\/i>.*class="but".*#q-dra.*<s><div>.*#q-car.*<\/s><\/div>$/);
     expect(style).toMatch(/\.rue i,\.rue s\{left:var\(--d\);right:var\(--f\);transform:translateX\(calc\(var\(--p,0\)\*100%\)\)/); expect(style).toMatch(/\.rue\{[^}]*left:0;right:0;[^}]*--d:calc\(var\(--sl\)[^}]*--f:calc\(var\(--sr\)/);
+    // la chaussée prend la lumière du soir : posée dans le dessin avant le voile, et .rue par-dessus n'a pas de fond à elle
+    expect(script.indexOf(' chau\n')).toBeGreaterThan(0); expect(script.indexOf(' chau\n')).toBeLessThan(script.indexOf(' soir\n')); expect(style.match(/\n\.rue\{([^}]*)\}/)[1]).not.toContain('background');
     // aucune autre voiture sur la chaussée (dessus à 6 unités) : celle du looping mise à part, plus aucune ne roule
     const autos = script.match(/^[\d.]+ -?\d+ -?\d+ \d+ \w{3} .*\bauto\b.*$/gm); expect(autos.length).toBeGreaterThan(0); for (const l of autos) { expect(l).not.toContain(' car '); expect(+l.split(' ')[2]).toBeGreaterThan(6); }
   });
