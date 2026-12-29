@@ -9769,6 +9769,17 @@ Préalable à T777–T780. Détail d'usage : `docs/lieux/devantures-hd.md`, « U
 - La caméra est notée par `rendu.ts` après le tracé (`noteCamera`) : cette ligne-là n'est couverte par aucun essai sans navigateur.
 - Non fait : essais de rendu (`npc`, `ami`, `multi`, `ballon`, `t5`, `ausol`, `proches`, `playa`, `batte-personnes` prennent par endroits les rangs 3 à 7 : à adapter avant de les lancer), vitest entier, temps par image, iPhone.
 
+## T856c : un poste dans une zone (29 déc., B1228)
+
+- Règles et chiffres : `docs/domaines/comportements.md`, « Caractères » ; postes vérifiés : `docs/personnages-memorables.md`.
+- **`fouleDort` n'était pas le problème** : il n'arrête que le concert et la foule d'ambiance. Les 42 promeneurs marchent et se dessinent toujours ; ce qui manquait était de naître, de partir et de rentrer dans une zone.
+- **Aucune ligne dans `client/src/personnages/`** : la montée passe par le facteur de distance de `rendu.ts` (`sortie`), l'absence par `shown` (`monde.ts`).
+- **Retour** : `chemin.ts` a sa grille sur la place ; `detour.ts` éprouve les cases à la demande dans une fenêtre. Dans un cul-de-sac de 8 m sur 6, il rentre en moins de 25 s ; sans détour il reste à 4,5 m de son poste.
+- **Essais vus échouer** en ôtant, un à un : le détour, la fermeture, les distances d'apparition, l'absence simulée, le retour de dernier recours, la coupure.
+- Non fait : essais de rendu, vitest entier, temps par image, iPhone ; aucun personnage du jeu n'a encore de `lieu`, donc rien ne se voit.
+## T857a, T859a : conduite du touriste perdu et des deux boulistes (29 déc.)
+
+`shared/comportements/caracteres/touriste.ts` et `boulistes.ts`, sans dessin (détail : `docs/domaines/comportements.md`, « Caractères »). Deux phrases ajoutées (31, 32), aucun geste. `caracteres-pas.ts` appelle `stepBoules` avec le joueur et les voitures. Essais : `caractere-touriste.test.ts`, `caractere-boulistes.test.ts`, un cas dans `caracteres-jeu.test.ts` ; 21 règles retirées une à une font chacune tomber au moins un essai. Non vérifié : rien vu à l'écran, aucun essai de rendu, aucun coût d'image mesuré.
 ## T858a, T860a : conduite du taxi qui râle et du voiturier (29 décembre)
 
 `caracteres/taxi.ts` et `voiturier.ts` (règles : `comportements.md`, « Caractères »). Dix champs ajoutés à l'état, neuf phrases à la fin de `PHRASES`, un geste (`GARDE_PLACE`), le klaxon du taxi câblé dans `jeu/caracteres-pas.ts` (volume nul à 40 m).

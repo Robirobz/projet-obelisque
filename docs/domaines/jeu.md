@@ -293,7 +293,7 @@ One rule for every body in `shared/escalade.ts` (deterministic, no rendering): `
 - `jeu/coups.ts` (punches, kicks, impacts)
 - `jeu/plaquage.ts` (ground takedown for two, hold, its camera)
 - `jeu/pnj.ts` (pedestrian decisions)
-- `jeu/caracteres.ts` (T856a: state of the named characters, my emote and horn noted for them, `silence`) and `jeu/caracteres-pas.ts` (fills their `Entree`, runs their step after `stepNpcs`): `comportements.md`, "Caractères"
+- `jeu/caracteres.ts` (T856a: state of the named characters, my emote, horn and image cuts noted for them, `silence`, `sortie`, `deZone`) and `jeu/caracteres-pas.ts` (fills their `Entree`, runs their step after `stepNpcs`): `comportements.md`, "Caractères"
 - `jeu/emoticones.ts` (emote bubbles, pedestrian reactions, relay)
 - `jeu/feuilles-plan.ts` (T775: what each records sheet says, when it is drawn, where REGARDER is offered, the camera's progress; no rendering), `jeu/feuilles.ts` (wired to the board, the camera and the people in the way) and `jeu/actions/feuilles.ts` (the button)
 - `jeu/selfie-vue.ts` (B322: the selfie camera's move, no rendering) and `jeu/selfie.ts` (what interrupts it, what is free around me)

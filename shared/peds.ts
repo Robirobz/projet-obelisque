@@ -10,7 +10,7 @@ import { RISE_RATE, TAKE_IMMUNE, TAKE_RISE } from './takedown';
 import { stepLunge, tickActor } from './actor';
 import { coteChute, TILT_CHUTE } from './chute';
 import { inTruck, TRUCK, VENDOR } from './camion';
-import { poser, POSTES, RANGS } from './comportements/caracteres/postes';
+import { AILLEURS, auDepart, poser, POSTES, RANGS } from './comportements/caracteres/postes';
 import { barreLaNuit, flane, quitteChaussee, suitMeneur } from './comportements/groupe';
 import { capRetour, oublie, pietine, surveille, conduitGrimpe, enHauteur, tenteGrimpe, type Grimpeurs } from './comportements/grimpe';
 import { occupe } from './escalade';
@@ -27,7 +27,7 @@ import { aloft, driftFlight, endFlight, flightFloor, FLY_NONE, holding, lowBody,
 // sur : hauteur du dessus (scène, toit, bloc) où il tient, hors geste d'escalade (tenue par escalade.ts) ; 0 : au sol, en plein geste ou au ballon.
 // duo : 1 auteur, 2 personne tenue d'un plaquage au sol à deux (duo.ts), conduit par le jeu, 0 sinon ;
 // tk : 1 pendant un plaquage (jusqu'au relevé) ; safe : secondes d'immunité restantes après un plaquage (voir takedown.ts).
-export interface Ped { st: WalkerState; tx: number; ty: number; zone: number; speed: number; wait: number; phase: number; amp: number; z: number; vz: number; tilt: number; down: number; spin: number; stag: number; pc: PunchCount; tk: number; duo: number; safe: number; lull: number; lead: number; slot: number; grp: number; pcd: number; tcd: number; kcd: number; lock: number; lg: Lunge; fly: Flight; roue: boolean; av: number; sur: number; /** T482 : un enfant (comportements/enfants.ts) */ enf?: boolean }
+export interface Ped { st: WalkerState; tx: number; ty: number; zone: number; speed: number; wait: number; phase: number; amp: number; z: number; vz: number; tilt: number; down: number; spin: number; stag: number; pc: PunchCount; tk: number; duo: number; safe: number; lull: number; lead: number; slot: number; grp: number; pcd: number; tcd: number; kcd: number; lock: number; lg: Lunge; fly: Flight; roue: boolean; av: number; sur: number; /** T482 : un enfant (comportements/enfants.ts) */ enf?: boolean; /** T856c : place de personnage que personne ne tient (`absenter`) */ absent?: boolean }
 // Pas vers la cible : de (x0, y0) à (x1, y1) en dur s (t : écoulé) ; v : vitesse affichée
 export interface Lunge { x0: number; y0: number; x1: number; y1: number; t: number; dur: number; v: number }
 const actorInit = () => ({ duo: 0, pcd: 0, tcd: 0, kcd: 0, lock: 0, lg: { x0: 0, y0: 0, x1: 0, y1: 0, t: 0, dur: 0, v: 0 }, fly: makeFlight(), roue: false, av: 0, sur: 0 });
@@ -71,7 +71,8 @@ export function makePeds(n: number, seed = 77): Ped[] {
   }
   // Les personnages à caractère (T856) : les six premiers, posés après le tirage, qui ne bouge donc pas (le groupe d'où vient l'un d'eux
   // continue sans lui)
-  for (let k = 0; k < RANGS.length; k++) if (n > RANGS[k]) poser(out[RANGS[k]], POSTES[k]);
+  const depart = auDepart(POSTES);
+  for (let k = 0; k < RANGS.length; k++) if (n > RANGS[k]) { if (k < depart.length) poser(out[RANGS[k]], POSTES[depart[k]]); else absenter(out[RANGS[k]]); }
   return out;
 }
 
@@ -107,6 +108,12 @@ export function stepFlightBody(p: Ped, dt: number): boolean {
   return holding(p.fly);
 }
 export function makeBody(st: WalkerState): Ped { return { st, tx: 0, ty: 0, zone: 0, speed: 0, wait: 0, phase: 0, amp: 0, z: 0, vz: 0, tilt: 0, down: 0, spin: 0, stag: 0, pc: { n: 0, t: -1e9 }, tk: 0, safe: 0, lull: 0, lead: -1, slot: 0, grp: -1, ...actorInit() }; }
+
+/** Personne ne tient ce rang en ce moment (T856c) : un corps neuf, rangé loin de tout, ni simulé ni dessiné, jusqu'à ce que `poser` (postes.ts) le reprenne. */
+export function absenter(p: Ped): void {
+  Object.assign(p, makeBody(p.st), { zone: p.zone, speed: p.speed, wait: Infinity, absent: true });
+  p.st.x = p.st.y = p.tx = p.ty = AILLEURS; p.st.vx = p.st.vy = 0;
+}
 
 /** Repousse s à SOLID m du corps en (x, y) ; rend l'allure (m/s) à laquelle ce corps venait sur lui, 0 sans contact. */
 function solidFrom(s: WalkerState, x: number, y: number, vx: number, vy: number): number {
@@ -159,7 +166,7 @@ export function stepPeds(peds: Ped[], avoid: readonly Autre[], dt: number, go?: 
 export const BODY_R = 0.36;              // m : rayon d'un corps contre le mobilier (le joueur : 0,42)
 function stepPedsInner(peds: Ped[], avoid: readonly Autre[], dt: number, go: readonly (PedGo | null)[] | undefined, shown: number, cars: readonly CarState[], esc?: Grimpeurs, props?: Prop[]): void {
   for (let i = 0; i < peds.length; i++) {
-    const p = peds[i], s = p.st, z = ZONES[p.zone];
+    const p = peds[i], s = p.st, z = ZONES[p.zone]; if (p.absent) continue;
     if (p.safe > 0) p.safe = Math.max(0, p.safe - dt);
     if (p.lull > 0) p.lull = Math.max(0, p.lull - dt);
     tickActor(p, dt);

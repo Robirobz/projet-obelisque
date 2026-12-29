@@ -206,6 +206,6 @@ describe('les règles de tous', () => {
     expect(b.dit.length).toBeGreaterThan(8);
     for (let k = 1; k < b.dit.length; k++) { expect(b.dit[k].t - b.dit[k - 1].t).toBeGreaterThanOrEqual(8 - 1e-6); expect(b.dit[k].id).not.toBe(b.dit[k - 1].id); }
     for (const d of b.dit) expect(PHRASES[d.id].qui).toContain(TAXI);
-    expect(P.POUET).toBe(PHRASES.length - 1);
+    expect(PHRASES[P.POUET].texte).toBe('Pouet pouet !');
   });
 });
