@@ -1,6 +1,6 @@
-# Des piétons avec du caractère : cinq têtes de Paris
+# Des piétons avec du caractère : treize têtes de Paris
 
-Fiche de conception, 29 décembre 2026. Tâches T856 à T860 (`PLAN.md`), lancées le jour même : « Lance les cinq » (propriétaire).
+Fiche de conception, 29 décembre 2026. Tâches T856 à T860 (`PLAN.md`), lancées le jour même : « Lance les cinq » (propriétaire). Huit de plus demandés ensuite : T865 à T872, section 6.
 
 Demande (29 déc.) : « Mieux vaut 5 personnages mémorables que 36 un peu bavards : le serveur vexé, le touriste perdu, le chauffeur de taxi qui râle. […] des comportements spécifiques, des actions particulières, qui seraient rigolotes, mais propres à Paris. […] Ça doit rester léger. »
 
@@ -147,9 +147,84 @@ Les promeneurs ne vivent que sur la place : trois postes sont donc plus près qu
 
 Le propriétaire les juge ensemble sur son iPhone. Numéros de réserve pour ce qu'on trouve en route : B1228 à B1239, donnés dans les briefs.
 
-## 6. Réserve
+## 6. Les huit suivants (T865 à T872)
 
-Dans l'ordre de préférence : la gardienne qui vient de laver (« Je viens de laver ! ») ; le cycliste furieux (« La piste ! ») ; la dame du banc qui juge votre style à chaque passage ; le bouquiniste (« C'est pas un musée. ») ; l'agent au sifflet (« Circulez ! ») ; l'influenceur qui refait la même photo ; la chaisière d'autrefois qui réclame dix sous ; la dame aux pigeons, en guerre contre qui les fait s'envoler.
+Demandés par le propriétaire le 29 décembre : « Une fois que tu auras mis en place les 5 premiers, je veux bien que tu bosses sur les 8 suivants et que tu les mettes en place et que tu merges dans la foulée. » Mêmes règles (sections 2 et 4), même socle. Numéros de réserve : B1261 à B1276.
+
+Quatorze personnes en tout, mais **six au plus tenues à la fois** : les plus proches du joueur. Sinon la place perdrait ses passants. Quatre des huit vivent hors de la place, dans des lieux chargés à l'approche. Les emplacements viennent du code et n'ont pas été regardés dans le jeu.
+
+### La gardienne qui vient de laver (T865) : rue Royale, première porte cochère
+
+- **Obsession** : son seuil mouillé. **Objet** : serpillière et seau. **Silhouette** : blouse à fleurs, gants de ménage.
+- **Quand on ne fait rien** : elle lave, recule, admire, voit une trace, recommence.
+- **Le jeu** : vous marchez sur le mouillé et vos semelles marquent. Elle regarde les traces, les suit des yeux jusqu'à vos chaussures. « Je viens de laver ! » La deuxième fois, « Levez les pieds. » Si vous faites le tour : « Merci. » Elle n'en revient pas.
+- **Geste signature** : elle vous suit à un pas et efface chaque trace à mesure que vous marchez.
+- **Chute** : elle plante la serpillière devant vous, s'assied sur son seau, bras croisés. « À vous. »
+
+### Le cycliste furieux (T866) : la piste cyclable au sud de l'obélisque
+
+- **Obsession** : sa piste. **Objet** : la sonnette. **Silhouette** : casque, gilet jaune fluo, pinces au pantalon.
+- **Quand on ne fait rien** : il va et vient sur sa piste, et sonne même quand elle est vide.
+- **Le jeu** : quelqu'un ou quelque chose est sur la piste. Il freine à un mètre et demi, pied à terre, et sonne de plus en plus vite. « La piste ! » Il a toute la place de la Concorde pour passer à côté : il n'y pense pas. Vous arrivez à vélo : « Ah ! Enfin. »
+- **Geste signature** : le bras tendu vers le petit vélo peint par terre.
+- **Chute** : il descend, vous contourne à pied en poussant son vélo, remonte un mètre plus loin. « Je descends. Content ? »
+
+### La dame du banc (T867) : Champs-Élysées, premier banc après la place
+
+- **Obsession** : votre style. **Objet** : ses lunettes noires. **Silhouette** : tailleur, foulard, sac sur les genoux.
+- **Quand on ne fait rien** : elle suit un passant des yeux et fait non de la tête.
+- **Le jeu** : elle juge ce que vous faites et portez, jamais votre corps. Vous marchez : « Hm. » Vous courez : « On court, maintenant. » En trottinette : « À cette heure-ci ? » La batte en main : « Avec ces chaussures ? »
+- **Geste signature** : un doigt baisse les lunettes, le regard va des chaussures à la tête, les lunettes remontent.
+- **Chute** : au troisième passage, elle se pousse et tapote le banc. Asseyez-vous : elle juge les autres avec vous. « Et celui-là, alors. »
+
+### Le bouquiniste qui raconte la fin (T868) : quai, devant le Louvre
+
+- **Obsession** : dire la fin des livres. Il n'en vend donc aucun. **Objet** : un roman ouvert. **Silhouette** : gros pull, écharpe, lunettes oubliées sur le front.
+- **Quand on ne fait rien** : il lit, mouille son doigt, tourne la page, cherche ses lunettes.
+- **Le jeu** : vous vous arrêtez devant une boîte. « C'est le mari. » Une autre boîte : « À la fin, il meurt. » Vous restez planté : « C'est pas un musée. »
+- **Geste signature** : l'index levé, sans quitter sa page des yeux.
+- **Chute** : il arrive au bout de son propre roman, le retourne, le secoue. « Il manque la fin. »
+
+### L'agent au sifflet (T869) : passage piéton de la place
+
+- **Obsession** : le passage piéton. **Objet** : le sifflet à roulette. **Silhouette** : képi, gants blancs, bâton blanc ; aucun insigne réel.
+- **Quand on ne fait rien** : il règle à grands gestes une circulation qui ne le regarde pas.
+- **Le jeu** : vous traversez à côté du passage : sifflet, doigt sur vous, doigt sur les bandes. « Et le passage ? » Puis : « Revenez. On recommence. » En voiture sur le trottoir : « C'est un trottoir, ça ? » Sur les bandes : il arrête pour vous une file imaginaire. « Circulez ! »
+- **Geste signature** : la main gantée qui arrête tout, même quand il n'y a rien.
+- **Chute** : il remplit une contravention, recule pour la relire et se retrouve sur la chaussée, hors du passage. Il se siffle lui-même et se la donne. « C'est pour moi. »
+
+### L'influenceur (T870) : devant une fontaine de la place
+
+- **Obsession** : la même photo, « naturelle ». **Objet** : un téléphone sur trépied. **Silhouette** : grand chapeau, lunettes de soleil, veste claire.
+- **Quand on ne fait rien** : trois pas l'air de rien, regard au loin, puis il court vérifier l'écran, et recommence.
+- **Le jeu** : vous passez entre lui et le téléphone. « On la refait. » Puis : « Encore une. » Il déplace le trépied d'un doigt.
+- **Geste signature** : marcher « naturellement » pour la dixième fois.
+- **Chute** : la seule bonne photo est celle où vous êtes. Il regarde l'écran, vous, l'écran. « En fait… restez. » Vous partez : il vous suit avec le trépied.
+
+### La chaisière (T871) : Tuileries, chaises du bassin rond
+
+- **Obsession** : dix sous la chaise, comme autrefois. **Objet** : un rouleau de tickets. **Silhouette** : chapeau d'un autre temps, sacoche en bandoulière.
+- **Quand on ne fait rien** : elle aligne une chaise, compte les autres, note.
+- **Le jeu** : vous vous asseyez. Elle arrive toujours par derrière, sans un bruit. « Dix sous. » Vous changez de chaise : « Dix sous, l'autre. » Le ruban de tickets s'allonge.
+- **Geste signature** : le ticket déchiré d'un coup sec, sous votre nez.
+- **Chute** : à la troisième chaise, le ruban traîne dans le sable. « Trente sous. » Elle compte sur ses doigts. « En euros… rien. »
+
+### La dame aux pigeons (T872) : près de l'obélisque
+
+- **Obsession** : ses pigeons, qui ont tous un prénom. **Objet** : un sac de miettes. **Silhouette** : manteau et chapeau assortis, très élégante.
+- **Quand on ne fait rien** : elle sème des miettes. « Gérard, laisse Monique. »
+- **Le jeu** : quelqu'un les fait s'envoler. Elle se tourne lentement vers le coupable, qui n'est pas toujours vous. « Gérard avait pas fini. » Au retour du vol, elle compte sur ses doigts : « Il manque Monique. »
+- **Geste signature** : l'index qui compte les pigeons un à un et s'arrête sur vous.
+- **Chute** : elle jette ses miettes à vos pieds. Tout le vol vous suit pendant 30 secondes. « Bon courage. »
+
+### Ordre et état des huit
+
+| Tâches | Livrable | État |
+|---|---|---|
+| T866a, T869a, T870a, T872a | Conduite des quatre de la place : cycliste, agent, influenceur, pigeons | après les cinq |
+| T865a, T867a, T868a, T871a | Conduite des quatre d'ailleurs : gardienne, banc, bouquiniste, chaisière | après les cinq |
+| T866b, T869b, T870b, T872b | Allure des quatre de la place | après leur conduite |
+| T865b, T867b, T868b, T871b | Allure des quatre d'ailleurs | après leur conduite |
 
 Gestes sans paroles, pour tous : épaules levées et paumes ouvertes avec « pff » ; « mon œil » ; la main molle de « oh là là » ; la main à plat au-dessus de la tête, « j'en ai marre » ; la bise à deux.
 
