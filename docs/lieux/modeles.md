@@ -38,3 +38,17 @@ Malesherbes, Pépinière, Mathurins, Vignon : environ 704 M de jetons (relecture
 3. **Quatre rues voisines à la fois.** Elles rebâtissaient les mêmes parents (`tronchet`, `madeleine`, `haussmann`, `augustin`). Deux rues qui partagent un parent se raccordent **l'une après l'autre** ; leurs relevés et leurs dessins peuvent aller ensemble.
 
 **Le compactage à 200 k n'a pas agi sur les agents.** Mesuré : la session principale se compacte vers 170 à 235 k, mais T715 et T725, lancés après le réglage, ont attendu 367 k. Cause non établie (session ouverte avant le réglage, ou réglage ignoré par les agents). À vérifier au premier long agent d'une session neuve ; d'ici là, seul un brief court protège : à la fin d'un livrable, rendre la suite à un agent neuf.
+
+## Effort de `builder-visual` : `high` contre `medium` (essai du 29 déc., T739)
+Les n° 1, 3 et 5 de la rue de la Paix, dessinés deux fois : même brouillon, même brief, `opus` (modèle d'office à sa limite), relecture à l'aveugle sur les mêmes vues.
+
+| | `medium` | `high` |
+|---|---|---|
+| Durée, appels d'outils | 28 min, 61 | 37 min, 97 |
+| Jetons écrits, relus en cache | 90 k, 3,4 M | 120 k, 6,5 M |
+| Octets, triangles ajoutés | 225 552, 10 536 | 225 332, 8 725 |
+| Fidélité au relevé, finitions, code | 8, 7,5, 8,5 | 7, 5, 7 |
+| Relief, devantures | 6, 6 | 8, 7,5 |
+| Total sur 60 (budget : 9 chacun) | 45 | 43,5 |
+
+`high` coûte environ 40 % de plus au tarif de l'API et donne plus de matière (moulures, cariatides, vitrines), avec un défaut grave (pointillés aux fenêtres) ; `medium` est plus propre et plus exact, mais plus lisse. Le relecteur garde `high`, de peu, après correction. **Un seul essai : une tendance, pas une preuve**, et rien sur le modèle d'office de l'agent, à refaire après le 2 janvier si le propriétaire le veut. Réglage de l'agent inchangé.
