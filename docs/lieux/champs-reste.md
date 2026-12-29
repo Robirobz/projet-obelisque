@@ -21,7 +21,7 @@ Attend le propriétaire : redéployer le serveur ; dessiner ou non les fontaines
 - ~~B928 : façades, commerces et notables de `georgev`.~~
 - B929 : corniches à la hauteur mesurée et vrai nombre d'étages, au lieu d'étages de 3,1 m (`opencities.md`).
 - ~~B935 : abri du relevé dessiné en immeuble dans le jardin sud du Rond-Point.~~
-- B936 : les îlots lointains remplacés par `rondpoint` ne suivent pas ses fronts (exception `raccord`).
+- ~~B936 : les îlots lointains remplacés par `rondpoint` ne suivent pas ses fronts (exception `raccord`).~~ Exception retirée avec T701b : plus aucun mur en commun avec le lointain remplacé.
 - B937 : une case d'arrêt sans dessin au bout ouest du front en retrait d'`elysees` (-1376,6 ; -36,4), en exception (quatre autres réglées).
 - ~~B938 : flanc nu à la bouche de la rue Pierre-Charron.~~
 - ~~B939 : hôtels de l'Étoile en aplats.~~
