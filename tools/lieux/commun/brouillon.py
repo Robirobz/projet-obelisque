@@ -34,6 +34,7 @@ import voirie as V
 import atlas_magasins as AM
 import fermetures as FR
 import angle_deco as AD
+import facades_paix as FP
 import boutiques_garnier  # noqa: F401  (T622 : ses lignes entrent dans `BOUTIQUES`)
 import garnier as GAR
 import limite as LM
@@ -345,6 +346,7 @@ class Brouillon:
             if isinstance(self.st.get('repli'), dict) and all(au_voisin(g) for g in G if any(m[2] == q for m in g[8])): continue   # T402 : derrière la porte en biais, le parent dessine tout l'immeuble
             if abs(aire_s(c)) > 100: VO.noyau(self.V, c, FC.haut_maison(max(2, min(self.st['etages_max'], self.etages(q)))) - 0.3, lambda x, y: p.lire(vue, x, y), couvert, bas, mitoyen if self.st.get('sans_mitoyens') else None)
         deco = AD.batir(self, G, graine) if 'angle_deco' in self.st else ()                # T631 : l'immeuble d'angle Art déco dessine lui-même ses fronts
+        propres = FP.batir(self, G, N) if 'facades_propres' in self.st else {}              # T739 : {front: maisons} dessinées d'après leur relevé
         for i, (x0, y0, x1, y1, nx, ny, genre, relief, M) in enumerate(G):
             if au_voisin(G[i]) or i in deco: continue
             FA.vitrines = sorted(v for b in self.commerces for v in b.sur(*G[i][:6]))      # T553 : les commerces de la fiche sur ce front ; T569 : ceux de l'est, sur leur propre feuille
@@ -360,7 +362,7 @@ class Brouillon:
                 plat = self.st.get('rdc_plat') and relief < 2                     # T570 : le front garde son dessin, percé aux seuls commerces
                 if FA.vitrines and not plat and (relief < 2 or toit <= 7): relief, FA.perces = 2, 0            # T557 : le rez-de-chaussée d'un front à commerces est en volume, ses étages restent à plat
                 if FA.vitrines and plat: FA.nu = FA.mur_nu = FA.refends(x0, y0, x1, y1, nx, ny)
-                FA.rangee(x0, y0, x1, y1, nx, ny, 'N', relief if toit > 7 or FA.vitrines or i in self.cotes else 0, graine[i], K, maisons=m or None, toit=toit); FA.nu = None
+                FA.propres = propres.get(i, ()); FA.rangee(x0, y0, x1, y1, nx, ny, 'N', relief if toit > 7 or FA.vitrines or i in self.cotes else 0, graine[i], K, maisons=m or None, toit=toit); FA.nu = None; FA.propres = ()
                 FA.perces = tenu
                 if plat: FA.vides = None
                 self.rangees.append((x0, y0, x1, y1, nx, ny, graine[i], [(*v[:3], v[3] % 3) for v in m] if self.recents else m, toit)); GT.pilastres(self, G[i][:6], m, relief) if 'ordonnance' in self.st else None      # T622
@@ -1239,6 +1241,7 @@ class Brouillon:
         else: couper(self.F, 'mobilier', 'vcFlat', self.st.get('blocs_mobilier'), portee=200); couper(self.V, 'volumes', 'vcFlat', self.st.get('blocs_volumes'))
         if self.BO: a, b, c = self.BO.rendre(nom, not self.rl); mailles += a; textures += b; mats += c      # T553
         if self.BE: a, b, c = self.BE.rendre(nom); mailles += a; textures += b; mats += c      # T569
+        if 'facades_propres' in self.st: a, b, c = FP.rendre(self, nom, FC.RENVOI); mailles += a; textures += b; mats += c      # T739
         if self.OP: mailles.append(dict(nom=nom + '-opera', mat='z-mur-opera', m=self.OP.M)); textures += OP.textures(); mats += OP.MATS      # T452
         if getattr(self, 'GAR', None): mailles.append(dict(nom=nom + '-palais', mat='z-mur-garnier', m=self.GAR.M)); textures += GAR.textures(); mats += GAR.MATS      # T623
         if self.EA.eau.tri():

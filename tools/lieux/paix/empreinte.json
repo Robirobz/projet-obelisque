@@ -1,6 +1,6 @@
 {
  "paquet": {
-  "version": 1,
+  "version": 3,
   "constructeur": "brouillon",
   "releve": {
    "bbox": [
@@ -49,6 +49,12 @@
      100
     ]
    ],
+   "facades_propres": {
+    "front": [
+     -12.4,
+     68.5
+    ]
+   },
    "garees": true,
    "garees_plus": [
     [
@@ -70,5 +76,5 @@
    ]
   }
  },
- "sha256": "79486bdf4f2432b8198f8d81d3d6fd92d4edeb9cd0960122a24b00e4a8d946cc"
+ "sha256": "22ec91c61133edd2daedd32cfd8f2d1589838f8e588dcb5eea642ab7363945c0"
 }
