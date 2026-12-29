@@ -4,6 +4,7 @@ import * as THREE from 'three';
 import * as det from '@shared/maths';
 import { GENS, poserVitrines, VITRINES } from '@shared/comportements/enfants';
 import { CHARGES_MAX, zoneOuverte } from '@shared/zones';
+import { hauteurPlateau } from '@shared/pentes';
 import { accorder, fermer, haltes, installer, placer, rangsDe, tenue, ZGAREES_PAR, ZGENS_N, type Garee, type Peuple } from '@shared/comportements/vie-zones';
 import { rangsGarees, viesOuvertes } from '../zones/zones';
 import { AI_N, cars, concertView, crowd, DT, fleet, fleetColors, parked } from './monde';
@@ -100,7 +101,7 @@ export function imageVieZone(camera: THREE.Camera, dt: number): void {
     const i = fin + k; if (!t.de[k]) continue;
     if (attente[k]) {
       if (loin[k] >= portee || montres >= MONTRES) continue;
-      corps.center.set(crowd.hx[i], 0.9, -crowd.hy[i]);
+      corps.center.set(crowd.hx[i], 0.9 + hauteurPlateau(crowd.hx[i], crowd.hy[i]), -crowd.hy[i]);
       const vu = cadre.intersectsSphere(corps);
       if (vu && loin[k] < APPARAIT_D) continue;
       montres++; attente[k] = 0; crowd.out[i] = 0; m[i] = vu ? 0 : 1;
