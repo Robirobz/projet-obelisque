@@ -9806,7 +9806,7 @@ Ce qui est dessiné, photos vues et estimes : `docs/details-esplanade.md`, « Fa
 - **Code commun** : `maisons.py` et `brouillon.py`, derrière `style.cadres_rdc` et `creux_baies` (défauts inchangés), et `Maisons.fin` (défaut `None`). `bourbon` rebâti : paquet identique à l'octet. Les autres lieux à `rdc_sobre` n'ont pas été rebâtis (relevés absents).
 - **Porte d'`invalides`** : l'aire finit à 0,4 m de la porte, `porte-invalides` dessine la barrière ; t715, `--lieu esplanade` et `lieu.mjs invalides` passent ensemble.
 - **`marche-mur-invisible`** : élargir toute l'aire à la façade de Fabert la faisait traverser ailleurs (`marche-corps`) ; une boîte de plus là où les fronts reculent, 0 case aux deux règles.
-- **Rang** : 45. `zones-boucle` et `zones-chaine` restent rouges tant que `bourbon` garde le 37 de `poissonniere`.
+- **Rang** : 45 (le 38 est à `montmartre`) ; plus aucun rang en double une fois `bourbon` (44) et `invalides` (46) fusionnés.
 - **Non vérifié** : iPhone, temps d'image, nuit et Noël, passage de la porte lieu ouvert, fondu des reliefs en mouvement. Aucune suite de rendu, vitest entier non lancé.
 
 ## T786 : relevé et brouillon fermé des Invalides (29 déc.)
