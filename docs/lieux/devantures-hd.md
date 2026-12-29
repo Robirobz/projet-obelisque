@@ -47,6 +47,7 @@ Précisions du contrat, posées par le moteur :
 | Edenne | 4 346 | 166 012 | 3,88 Mio | 2 |
 | Paulo (v1, avant T741) | 5 968 | 197 624 | 3,88 Mio | 2 |
 | Paulo, bd Malesherbes (T742) | 5 987 | 78 184, plus le métier (131 132) | 3,34 Mio, dont métier 1,95 | 3 |
+| Le Roi du Pot-au-Feu, rue Vignon (T750) | 5 982 | 63 624, plus le métier (184 220) | 3,48 Mio, dont métier 1,95 | 3 |
 
 `havre` v22 : 2 017 708 octets (v21 : 2 015 724). **Éteintes, 80 triangles de plus qu'avant** (59 867 au pire endroit, 59 787 en v21) : les murs et la toile qui passent d'une boutique à l'autre sont partagés au bord de chaque pièce. L'image éteinte est celle de `origin/main` aux cinq poses : seuls passants, voitures, ombres et personnage diffèrent, comme entre deux photos de `main`.
 
@@ -132,6 +133,35 @@ Changer une matière ou une pièce du métier : nouvelle `version` dans `metiers
 
 **À savoir** : Paulo est à 30 triangles du plafond, une boutique de 11 m devra compter ses pièces. Le fil des suspensions est fait pour un plafond de 2,95 m. La lumière d'une pièce est la moyenne de ses places dans la boutique modèle : près d'une porte ou au fond, elle ne varie plus.
 
+### Le restaurant (T750)
+Deuxième métier : `metier-restaurant-v1.txt`, 26 pièces, 4 160 triangles, 184 220 octets, atlas de 1,95 Mio (`tools/lieux/commun/metier_restaurant.py`, essais `t750-restaurant.test.mjs`). Première adresse : `tools/lieux/vignon/pres.py`.
+- **Se lit de loin** par les tables mises, la banquette rouge sous les miroirs, les bouteilles sur trois étagères, le comptoir, les cloches et les appliques, l'ardoise.
+- **Mur du fond peint**, tous les 8,28 m : miroirs à 0,6, 2,2 et 3,8 m, bouteilles de 5,0 à 8,28. `depart` choisit ce qui tombe derrière la vitrine ; le comptoir se met sous les bouteilles, la banquette sous les miroirs.
+- **Salle** : `RE.salle(A, banquettes=((s0, s1),), comptoir=(s0, s1), ardoises=((s0, s1, z0, z1),), depart=…)`, toujours avant les pièces (le damier du sol se cale sur la première matière).
+- **Tables** : `RE.dresser(s, d, table, couvert_gauche, couvert_droit, milieu, chaises=(g, d))` rend la table, ses couverts et ses chaises ; `chaises=(0, 0)` contre la banquette. `RE.appliques(depart, largeur)` les met entre les miroirs. Hauteurs : `RE.T` sur la table, `RE.C` sur le comptoir, 1,95 pour une cloche.
+
+| Pièce | Triangles | Largeur × hauteur × profondeur (m) |
+|---|---|---|
+| `table-vichy` (typée : bistrot, trattoria) | 164 | 0,80 × 0,73 × 0,80 |
+| `table-nappe` | 98 | 0,82 × 0,73 × 0,82 |
+| `table-bois`, `table-ronde` | 68, 124 | 0,72 × 0,73 × 0,72 ; 0,61 × 0,73 × 0,61 |
+| `chaise` (bois courbé) | 256 | 0,42 × 0,90 × 0,44 |
+| `couvert-1` et `-3`, `couvert-2` et `-4` | 160, 138 | 0,33 × 0,17 × 0,35 |
+| `carafe`, `pain`, `bouteille` | 90, 195, 117 | 0,10 × 0,24 ; 0,18 × 0,10 ; 0,08 × 0,31 |
+| `epices`, `bougie` | 84, 24 | 0,08 × 0,08 ; 0,07 × 0,07 |
+| `suspension`, `applique` | 148, 130 | 0,34 × 1,00 × 0,34 ; 0,39 × 0,22 × 0,21 |
+| `cadre-1` à `-3`, `chevalet` | 22, 28 | 0,40 × 0,50 ; 0,60 × 1,16 |
+| `machine-cafe` | 392 | 0,73 × 0,53 × 0,48 |
+| `bouteilles-1`, `-2`, `verres` | 364, 260, 326 | 0,51 × 0,34 ; 0,37 × 0,32 ; 0,48 × 0,15 |
+| `tireuse` (typée : brasserie, café) | 196 | 0,40 × 0,47 × 0,18 |
+| `marmite` (typée : cuisine française) | 434 | 0,44 × 0,25 × 0,34 |
+
+Les autres sont neutres. Trattoria : `table-vichy`, `bougie`, `carafe`. Brasserie : `table-nappe` ou `-ronde`, `tireuse`, `verres`. L'ardoise « LE MIDI » du `chevalet` porte des plats français : ailleurs, une ardoise de l'adresse. Le damier du sol, la banquette rouge et les boiseries sont communs à tous.
+
+**11 m** : un essai non gardé (trois tables à la vitre, une au fond, une ronde, comptoir, tireuse) tient en 5 847 triangles et 52 236 octets, sans trou aux murs ni au plafond ; photographié avec des pièces un peu plus légères (5 711), refusées ensuite. La chaise coûte le plus : quatre suffisent, et une grande salle paraît alors un peu vide.
+
+**Défauts** : nappes blanches du fond presque nues ; reflets des miroirs peints, donc fixes ; l'ardoise cache un peu le comptoir ; comptoir et banquette clairs, unis ; chaises aux tubes anguleux de très près ; `table-ronde`, `table-bois`, `bouteilles-1`, `tireuse` vues dans le jeu au seul essai de 11 m ; `verres`, `bougie`, `cadre-3` jamais vues dans le jeu telles que publiées. À l'échange, le rouge du store s'éclaircit et le dedans change d'un coup.
+
 ## Intérieurs à part
 Un intérieur demandé par le propriétaire pour une adresse précise, différent du standard de son métier. Il n'appartient qu'à cette adresse.
 - **Il ne dépend plus du métier** : tout est dans le paquet de l'adresse (pas de `metier`), comme Théma et Edenne. Un changement du métier ne peut donc pas l'atteindre. Prix : son propre téléchargement et son propre atlas, comptés dans les mêmes bornes.
@@ -152,7 +182,7 @@ En ligne depuis la PR #322 (29 déc.). Relue à froid après la fusion : rien à
 | T744 (B1089) | Un échec réseau est définitif jusqu'à 45 m : réessayer après un délai, et au retour au premier plan, comme les lieux (`absente`, T441). Un téléphone qui peine garde la vitrine affichée (`presPermis` ne bloque que le chargement) : la retirer s'il peine de façon prolongée, sans clignotement | avant toute autre boutique |
 | T744 (B1090) | Un joueur qui court (6 m/s) ne lance aucun chargement : l'échange se fait à 4 m, sous ses yeux, quand il s'arrête. À pied, charger quelle que soit la vitesse ; la limite de 15 km/h reste pour les véhicules | avant toute autre boutique |
 | T745 | Une boulangerie d'un autre nom, sur le même métier, façade au soleil | en cours |
-| T750 | Deuxième métier partagé : le restaurant (`builder-interieur`) | en cours |
+| T750 | Relecture du restaurant à l'œil frais, puis son dehors repris d'après photo (`builder-devanture`) | après la fusion |
 | T743 | Matière sans éclairage pour l'intérieur (lumière déjà cuite), **à image égale**, puis refaire la mesure des deux vues (accord du propriétaire pour la mesure) | avant d'équiper des rues entières |
 | B1087 | Les pièces ont la normale de la façade : sur une façade au soleil, le dedans pourrait s'éclairer comme le mur. Non vu rue du Havre (trottoir à l'ombre) ni boulevard Malesherbes, dont ce côté tourne toujours le dos au soleil du jeu (T742) : à regarder sur la première boutique au soleil | avec T745, si sa façade est au soleil |
 | B1086 | Les murs de `havre-volumes2` passent devant la toile peinte des trois devantures simples : fond gris derrière la marchandise. Autres boutiques de la rue non regardées | gain visible même sans HD |

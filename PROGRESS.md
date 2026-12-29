@@ -9051,3 +9051,12 @@ Mode d'emploi et chiffres : `docs/lieux/devantures-hd.md`, « Une seconde boulan
 **Essais.** 4 dans `t742-paulo-malesherbes.test.mjs` ; cinq altérations essayées (pièce devant la porte, vitrine vidée, coupe retirée, ligne du catalogue retirée, paquet de la rue du Havre mis à sa place), chacune en fait échouer.
 
 Non vérifié : iPhone, nuit, temps d'image, paquet absent pour cette boutique (seule la HD éteinte a été vue). Non lancés : `regression`, `multi`, `ab`, `perf`, vitest entier.
+
+## T750 : le restaurant, deuxième intérieur partagé (29 déc., builder-interieur)
+Métier `restaurant` v1 et sa première adresse, Le Roi du Pot-au-Feu (`vignon` v12). Pièces, emploi et défauts : `docs/lieux/devantures-hd.md`, « Le restaurant » ; l'adresse : `docs/lieux/vignon.md`.
+
+**Mesuré** (banc local, 29 déc.) : 5 982 triangles, 3 appels, 3 textures, `montree: true` ; 123 programmes avant et après ; image entière à 11,5, 8, 3 m et 45° : 76, 75, 65 et 77 appels, contre 73, 72, 62 et 74 avant. `metier-boulangerie-v1` identique à l'octet.
+
+**Quatre tours de photos.** Taches de patine sur les miroirs, lumière brûlée, store pâle ; puis miroirs cachés par leur cadre, tons orange, assiettes invisibles ; puis reflets illisibles, repeints en vitrine vue de la salle. Pour l'essai de 11 m, des pièces avaient été amincies (cloche, tasses, sol) : remises entières, il tient quand même.
+
+Non vérifié : iPhone, nuit, temps d'image, paquet absent pour cette boutique (seule la HD éteinte a été vue), façade au soleil (B1087). Non lancés : `regression`, `multi`, `ab`, `perf`, vitest entier.

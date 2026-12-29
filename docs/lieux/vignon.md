@@ -119,3 +119,10 @@ Mêmes numéros de paquets que T709 (jamais publiés) : `vignon` v8, `madeleine`
 - **Reste** : porte fermée, les rez-de-chaussée au-delà de x 40 sont ceux de l'atlas, sans les commerces de `vignon` ; les étages n'ont pas ses balcons ; la chaussée y relit la feuille peinte de l'amorce, une reprise se devine.
 - **Trajets, dans le jeu, paquets photo et personnages actifs, aucune erreur de page** (au plus appels / triangles) : en voiture, Tronchet → Vignon → Sèze → place 126 / 310 542 ; place → Sèze → Godot → Mathurins → Tronchet 121 / 212 794 ; place → Sèze → Vignon → Tronchet 140 / 257 177 ; tous arrivés, ni arrêt ni choc. Tronchet → Mathurins → Godot → Sèze → place, sur la construction d'avant les quatre derniers noms : 129 / 308 749, de même. À pied, les quatre trajets arrivent sans choc : 130 à 141 appels, sauf **151 au pire à (58 ; 659)**, cap à la place, un de trop (T726, 28 déc. ; 150 au passage d'avant ; 116 sur place sans la foule de ce moment) ; 325 058 triangles au plus. Le trottoir est de Godot a deux arrêts brefs contournés, l'un contre une chaise (89,4 ; 884,2).
 - **Portes**, fermées puis ouvertes : Mathurins 70 puis 88 appels au plus, Madeleine vue de Sèze 33 puis 95.
+
+## T750 (29 déc.) : Le Roi du Pot-au-Feu en haute définition (v12)
+Première adresse du métier `restaurant` (`devantures-hd.md`, « Le restaurant »). Recette : `tools/lieux/vignon/pres.py`, clé `marmite`, façade est de 6 m ; paquet `vignon-pres-marmite-v1`.
+- **Choix** : vrai petit restaurant français de la rue, façade déjà relevée sur photo (`docs/details-vignon.md`), place restante dans le lieu.
+- **Dehors** : la façade simple refaite au propre (menuiserie brune, deux glaces, porte à droite, store rouge, nom blanc penché), rien d'inventé sauf deux feuilles sur la porte (« CARTE », « OUVERT MIDI ET SOIR ») et l'ardoise.
+- **Lieu** : `vignon` v11 → v12 pour les coupes, 1 596 696 octets, 55 117 triangles ; la façade simple reste entière sans la HD.
+- **Reste** : porte de `tronchet` fermée, la copie simple de cette partie de la rue est inchangée ; une voiture garée cache le bas de la vitrine vue de la chaussée.
