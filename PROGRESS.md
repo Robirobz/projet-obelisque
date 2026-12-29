@@ -8968,4 +8968,6 @@ Détail dans `docs/lieux/peletier.md` (« B1080 ») et `docs/lieux/maubeuge3.md`
 - **Carrefour** : l'orthophoto redressée dans le repère du lieu a montré que la colonne d'affichage occupait la place du panneau.
 - **Piège** : une vue prise d'un endroit interdit montre des trous (la construction ôte les faces invisibles de l'aire) ; pour savoir d'où un édifice se voit, lancer des rayons depuis l'aire sur les triangles du paquet, puis regarder.
 - **Piège** : `lieu.py` sans relevé s'arrête (code 1) en laissant l'ancien paquet : une comparaison d'octets après coup dit « identique » pour rien. Lire le code de sortie.
+- **Voisins**, rebâtis par l'outil de 9d1ad773 et par le nouveau sur le même relevé : `fayette` v16 et `maubeuge2` v12 identiques au dépôt ; `havre` et `haussmann` identiques d'un outil à l'autre (différents du dépôt, B1078) ; `maubeuge4` montre `maubeuge3`, donc v10.
+- **Trouvé par les essais, corrigé** : un feu posé sur la ligne droite des voitures, une corbeille à 0,68 m d'un mât.
 - **Essais** : `b1080.test.mjs` (5), rouges sur les anciens paquets ; `t653-etape2.test.mjs` suit les vraies mesures de la tour (rouge aussi).

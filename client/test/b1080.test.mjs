@@ -57,7 +57,7 @@ describe('B1081 : centre du carrefour Magenta', () => {
   });
   it('un feu sur le terre-plein, un sur l’îlot, un à l’angle sud-ouest, et une place libre autour', async () => {
     const { paquet: P } = await charger('maubeuge3'), F = P.sim.solides.filter(s => s.tag === 'zone-feu').map(s => lieu(s.x, s.y));
-    for (const [x, y] of [[-3.5, 363.45], [-2.9, 373.4], [-6, 354.7]]) expect(F.filter(q => Math.hypot(q[0] - x, q[1] - y) < 0.05).length, `${x}, ${y}`).toBe(1);
+    for (const [x, y] of [[-3.5, 363.45], [-1.5, 374], [-6, 354.7]]) expect(F.filter(q => Math.hypot(q[0] - x, q[1] - y) < 0.05).length, `${x}, ${y}`).toBe(1);
     const dur = P.sim.solides.filter(s => s.z > 0.3).map(s => [...lieu(s.x, s.y), Math.max(s.hw, s.hh)]);
     // on traverse le carrefour du passage sud à l'îlot sans rien toucher
     for (let y = 357; y <= 369; y++) expect(dur.filter(q => Math.hypot(q[0] - 1.2, q[1] - y) < q[2] + 0.6).length, `passage ${y}`).toBe(0);
