@@ -18,3 +18,4 @@ import './siege';
 import './feuilles';
 import './foire';
 import './patinoire';
+import './train';
