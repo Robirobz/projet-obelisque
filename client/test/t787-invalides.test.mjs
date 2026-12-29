@@ -1,4 +1,4 @@
-// T787, étapes 1 et 2 : volumes et sol d'`invalides` (façade sud du Dôme, arcades creuses et marchables, fossé creusé, palier du voile de la place).
+// T787, étapes 1 à 3 : volumes, façades et notables d'`invalides` (façade sud du Dôme, arcades creuses et marchables, fossé creusé, palier du voile de la place).
 // Contre-essai : T787_PAQUET=<invalides-v1.txt sorti de Git> T787_VERSION=1, six des neuf échouent ; celui du ciel derrière l'arcade échoue sans « la joue du fond » de `invalides.py`.
 import { beforeAll, expect, it } from 'vitest';
 import * as THREE from 'three';
@@ -135,5 +135,49 @@ it('au bout nord des corridors, l’aile de la cour a son revers et son dessous 
   for (const s of [-1, 1]) for (const x of [33.2, 35, 36.8]) for (const z of [7.4, 9, 11, 13]) {
     const h = tirer([s * x, 300, 1.7], [0, -24, z - 1.7], 60)[0], y = h && 300 - h[1] * 24 / Math.hypot(24, z - 1.7);
     expect(y, `${s * x}, ${z} m`).toBeGreaterThan(275.5);
+  }
+});
+
+// Étape 3 : les notables. Contre-essai sur le paquet de l'étape 2 (T787_VERSION=3) : tous ceux d'ici échouent.
+/** Le même tir qu'à l'écran : une face vue de dos ne compte pas. Rend la distance du premier triangle peint. */
+const peint = ([x, y, z], [X, Y, Z], loin) => {
+  const [a, b] = jeu(x, y), [c, d] = jeu(X, Y), r = new THREE.Raycaster(new THREE.Vector3(a, z, -b), new THREE.Vector3(c - a, Z - z, -(d - b)).normalize(), 0, loin);
+  return Math.min(...objets.flatMap(o => { o.material.side = THREE.FrontSide; const h = r.intersectObject(o); o.material.side = THREE.DoubleSide; return h.map(q => q.distance); }), Infinity);
+};
+/** Les hauteurs, tous les 10 cm, où une statue tient devant `fond` (y) entre `a` et `b` m, vue du nord depuis `de`. */
+const debout = (x, l, de, fond, a, b) => { const Z = []; for (let z = a; z < b; z += 0.1) for (let d = -l; d <= l; d += 0.1) { const h = tirer([x + d, de, z], [0, 1, 0], 40)[0]; if (h && de + h[1] < fond) { Z.push(z); break; } } return Z; };
+
+it('grand portail : le cavalier tient entier sous le cintre, les deux gardiens sont assis sur leur piédestal et l’on bute dessus', () => {
+  const Z = debout(0, 1.2, 145, 148.4, 17, 23.5); expect(Z[0]).toBeLessThan(17.3); expect(Math.max(...Z)).toBeGreaterThan(20.8); expect(Math.max(...Z)).toBeLessThan(23);
+  for (const s of [-1, 1]) {
+    const G = debout(s * 8.85, 0.5, 143, 148, 3, 8); expect(Math.max(...G), `${s}`).toBeGreaterThan(5.6); expect(Math.max(...G), `${s}`).toBeLessThan(7);
+    for (const d of [-1, 0, 1]) expect(pris(s * (8.85 + d), 146), `piédestal ${s} ; ${d}`).toBe(true);
+  }
+  for (let y = 140; y < 172; y += 0.5) for (const x of [-2.5, 0, 2.5]) expect(pris(x, y), `passage ${x} ; ${y}`).toBe(false);
+});
+
+it('portail de l’église des Soldats : la statue est debout dans sa niche, plus haute qu’un homme, la tête sous l’arc', () => {
+  const Z = debout(0, 0.6, 262, 271, 9.1, 13.4); expect(Z[0]).toBeLessThan(9.3); expect(Math.max(...Z)).toBeGreaterThan(12.2); expect(Math.max(...Z)).toBeLessThan(12.9);
+});
+
+it('Dôme : d’en bas, aucun jour sous les corniches du tambour, de l’attique et du stylobate', () => {
+  for (const [ox, oy] of [[-30, 466], [30, 466], [0, 460], [45, 400]]) for (let z = 33; z < 57; z += 0.15) for (const c of [-7, -3.5, 0, 3.5, 7]) {
+    const l = Math.hypot(ox, oy - 382), X = c * (oy - 382) / l, Y = 382 - c * ox / l, d = Math.hypot(ox - X, oy - Y, z - 2);
+    expect(peint([ox, oy, 2], [X, Y, z], 160), `${ox} ; ${oy} ; ${c} ; ${z.toFixed(2)} m`).toBeLessThan(d);
+  }
+});
+
+it('façade sud du Dôme : un roi dans chaque niche du bas, à hauteur d’homme ou plus', () => {
+  for (const s of [-1, 1]) {
+    const devant = z => Math.max(...[-0.3, -0.15, 0, 0.15, 0.3].map(d => nu(s * 10.05 + d, z))), fond = nu(s * (10.05 + 0.75), 7);
+    for (const z of [4.6, 5.4, 6.2, 7]) expect(devant(z) - fond, `${s} ; ${z} m`).toBeGreaterThan(0.2);
+  }
+});
+
+it('chaque canon arrête le joueur, et l’on passe entre deux canons et derrière ceux de la cour', () => {
+  const C = p.sim.solides.filter(s => s.tag === 'zone-canon'); expect(C.length).toBeGreaterThan(16);
+  for (const s of [-1, 1]) for (const x of [16, 22, 28, 34]) {
+    expect(pris(s * x, 28.4), `canon ${s * x}`).toBe(true); expect(peint([s * x, 24, 0.86], [s * x, 29, 0.86], 6), `bouche ${s * x}`).toBeLessThan(4);
+    if (x < 34) for (let y = 28; y < 38; y += 0.5) expect(pris(s * (x + 3), y), `entre ${s * x} ; ${y}`).toBe(false);
   }
 });

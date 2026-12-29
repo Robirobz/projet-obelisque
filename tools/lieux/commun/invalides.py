@@ -12,7 +12,9 @@ import facades as FC
 import gare as GA
 import invalides_atlas as AT
 import zones_outils as ZO
+from invalides_dome import Dome
 from invalides_facades import ARDOISE, BOIS, BRONZE, COUR, FOND, HAUT, IF, NORD, OCRE, OR, PALE, PIERRE, PLOMB, QUAI, SALE, SUD, Facades, Feuille
+from invalides_notables import Notables
 from repere import Repere, oreilles
 from zones_outils import ReliefRenvoi, lin
 
@@ -21,8 +23,6 @@ O, D = (-200.0, -965.0), (0.36488, -0.93106)
 BRIQUE, HERBE_FOSSE = (150, 96, 76), (112, 134, 66)
 # les murs du fossé et les parapets prennent les joints et le grain des quais ; aux façades les mêmes joints, plus gros que nature, faisaient de la brique
 PIERRES = {QUAI}
-# centre du Dôme
-DOME = 382.0
 # le fossé à l'est de l'axe (l'autre est son miroir) : contrescarpe relevée, escarpe redressée le long de l'aire ; fond à l'estime
 FOSSE = [(6.6, 15.5), (50.0, 15.5), (50.0, 23.4), (109.0, 33.0), (109.0, 150.0), (102.0, 150.0), (102.0, 40.0), (41.0, 40.0), (41.0, 26.0), (11.8, 26.0), (11.8, 25.0), (6.6, 25.0)]
 FOND_FOSSE = -4.0
@@ -34,7 +34,6 @@ PELOUSES = [
     [(16.0, 431.0), (32.8, 431.0), (35.5, 434.0), (35.5, 474.0), (13.0, 474.0), (13.0, 434.0)]]
 DIAGONALE = [(6.0, 52.0), (57.0, 141.0), (60.0, 151.0), (68.0, 151.0), (64.0, 141.0), (11.0, 47.0)]
 # échelle du tambour : douze travées ; les huit paires de colonnes hors des axes portent sur un contrefort
-TRAVEE = math.pi / 6
 
 
 def miroir(P): return [(-x, y) for x, y in P]
@@ -102,10 +101,11 @@ class Aiguille(Lit):
         self.parts[cle].poser(pts, uvs, n, ks)
 
     def plan(self, pts, c, vers=None, k=1.0, normales=None, ks=None):
-        if c == PIERRE and not normales and self.assises(pts, vers, k, ks): return
-        cle = (self.ici, 't111-quai' if c in PIERRES else 'vcFlatP')
-        if cle not in self.parts: self.parts[cle] = Lit(self.o, self.gain, self.renvoi, self.sol)
-        self.parts[cle].plan(pts, c, vers, k, normales, ks)
+        if c != PIERRE or normales or not self.assises(pts, vers, k, ks): self.maille('t111-quai' if c in PIERRES else 'vcFlatP').plan(pts, c, vers, k, normales, ks)
+
+    def maille(self, mat):
+        if (self.ici, mat) not in self.parts: self.parts[self.ici, mat] = Lit(self.o, self.gain, self.renvoi, self.sol)
+        return self.parts[self.ici, mat]
 
     def assises(self, pts, vers, k, ks):
         """Une face droite de pierre nue : ses assises continuent d'une face à l'autre, elles viennent de la place du point (5,12 × 4 m)."""
@@ -114,9 +114,9 @@ class Aiguille(Lit):
         s = -1 / l if vers and sum(p * q for p, q in zip(n, vers)) < 0 else 1 / l; n = [q * s for q in n]; U = [(p[1] * n[0] - p[0] * n[1]) / 5.12 for p in pts]; m = math.floor(min(U)); self.poser('assises', pts, [(q - m, p[2] / 4.0) for q, p in zip(U, pts)], n, [k * q for q in ks or [1.0] * len(pts)]); return True
 
 
-class Invalides(Facades, B.Brouillon):
+class Invalides(Dome, Notables, Facades, B.Brouillon):
     def __init__(self, nom, fiche, d):
-        super().__init__(nom, fiche, d); self.Q = Aiguille(self.O); self.murs_dessines = []
+        super().__init__(nom, fiche, d); self.Q = Aiguille(self.O); self.murs_dessines = []; self.ebauche = False
 
     def fermer_rue(self, u, w):
         """Une barrière sur les seules parts du bord de l'aire qui ne touchent aucun mur dessiné ici."""
@@ -242,12 +242,6 @@ class Invalides(Facades, B.Brouillon):
             Q.plan([P(u, z0, d), P(m, z1, d), P(m, z1, d + saillie), P(u, z0, d + saillie)], SALE, (0, 0, -1), 0.7)
             Q.plan([P(u, z0 + h, d + saillie), P(m, z1 + h, d + saillie), P(m, z1 + h, d - 2.5), P(u, z0 + h, d - 2.5)], PLOMB, (0, 0, 1))
 
-    def canon(self, x, y, dx, dy):
-        """Un canon sur son affût, la bouche vers (dx, dy)."""
-        Q = self.Q; lx, ly = (1.5, 0.28) if dx else (0.28, 1.5)
-        Q.bloc(x - lx * 0.55, y - ly * 0.55, x + lx * 0.55, y + ly * 0.55, 0, 0.55, BOIS, 'hsnoe')
-        Q.bloc(x - lx + 0.5 * dx, y - ly + 0.5 * dy, x + lx + 0.5 * dx, y + ly + 0.5 * dy, 0.6, 1.05, BRONZE, 'hsnoe')
-
     def souche(self, x, y, z, lx=1.6, ly=0.8, h=3.0):
         self.Q.bloc(x - lx / 2, y - ly / 2, x + lx / 2, y + ly / 2, z, z + h, BRIQUE, 'snoe'); self.Q.bloc(x - lx / 2 - 0.15, y - ly / 2 - 0.15, x + lx / 2 + 0.15, y + ly / 2 + 0.15, z + h, z + h + 0.35, PALE, 'snoe')
 
@@ -278,8 +272,8 @@ class Invalides(Facades, B.Brouillon):
             Q.bloc(x0, y0, x1, y1, 0, 0.95, QUAI, 'snoe', 0.95); Q.bloc(x0 - 0.12, y0 - 0.12, x1 + 0.12, y1 + 0.12, 0.95, 1.2, PALE, 'hsnoe'); self.murs_dessines.append((x0, y0, x1, y1))
         # les parapets du pont sur le fossé, de la porte aux pavillons
         for x0, x1 in ((-6.6, -6.0), (6.0, 6.6)): Q.bloc(x0, 8.0, x1, 25.0, 0, 1.2, QUAI, 'hsnoe'); self.murs_dessines.append((x0, 8.0, x1, 25.0))
-        for x, y in [(s * x, 28.0) for s in (-1, 1) for x in range(16, 40, 6)] + [(s * x, 42.0) for s in (-1, 1) for x in range(46, 100, 18)]:
-            self.canon(x, y, 0, -1); self.solide(x, y - 0.3, 0.5, 1.5, 'zone-canon', 1.1)
+        for x, y in [(s * x, 29.1) for s in (-1, 1) for x in range(16, 40, 6)] + [(s * x, 43.1) for s in (-1, 1) for x in range(46, 100, 18)]:
+            self.canon(x, y, 0, -1); self.solide(x, y - 0.1, 0.5, 1.9, 'zone-canon', 1.1)
         for x in (-9.0, 9.0):
             self.masse(x - 2.8, 25.0, x + 2.8, 29.5, 5.2, 2.6)
             self.solide(x, 27.25, 2.8, 2.25, 'zone-pavillon', 5.0)
@@ -296,7 +290,10 @@ class Invalides(Facades, B.Brouillon):
 
     def eglise_soldats(self):
         """La nef de l'église des Soldats et ses bas-côtés, les corridors de Metz et de Nîmes et les ailes basses autour d'eux."""
-        self.masse(-7.5, SUD + 4, 7.5, 345.0, 25.8, 9.5, faces='oe'); self.masse(-14.0, SUD + 6, 14.0, 342.0, 15.0, 0, faces='oe')
+        self.masse(-7.5, SUD + 8, 7.5, 345.0, 25.8, 9.5, faces='oe'); self.masse(-14.0, SUD + 6, 14.0, 342.0, 15.0, 0, faces='oe')
+        # la croupe de la nef descend jusqu'au comble de l'aile sud : depuis la cour, on ne voit que de l'ardoise sous la coupole
+        self.Q.plan([(-11.5, SUD + 3.6, 14.5), (11.5, SUD + 3.6, 14.5), (8.0, SUD + 7.9, 25.8), (-8.0, SUD + 7.9, 25.8)], ARDOISE, (0, -1, 0.4), ks=[1.05, 1.05, 1.2, 1.2])
+        for s in (-1, 1): self.Q.plan([(s * 11.5, SUD + 3.6, 14.5), (s * 7.5, SUD + 10.0, 14.5), (s * 8.0, SUD + 7.9, 25.8)], ARDOISE, (s, 0.6, 0.3))
         for s in (-1, 1):
             Q = self.Q; Q.plan([(s * 14, SUD + 6, 15.0), (s * 14, 342, 15.0), (s * 7.5, 342, 18.6), (s * 7.5, SUD + 6, 18.6)], ARDOISE, (s, 0, 1))
             self.travees((s * 14.0, SUD + 8), (0, 1), (s, 0), 62.0, [(8.0, 12.0, 1.2, 1.2, 'eglise')], 7.0, seg=5); self.travees((s * 7.5, SUD + 8), (0, 1), (s, 0), 62.0, [(19.4, 22.8, 1.1, 1.1, 'eglise')], 7.0, seg=4)
@@ -314,119 +311,6 @@ class Invalides(Facades, B.Brouillon):
             a, b = sorted((s * 8.0, s * 39.4)); self.masse(a, SUD + 5, b, 276.0, 14.2, 4.0, z0=7.0, mur=False, faces='n')
             a, b = sorted((s * 31.0, s * 39.0)); Q.plan([(a, SUD - 0.9, 6.95), (b, SUD - 0.9, 6.95), (b, 276.0, 6.95), (a, 276.0, 6.95)], PIERRE, (0, 0, -1), 0.7)
 
-    def dome(self):
-        """Le Dôme : bloc carré de 28 m à deux ordres superposés, portique sud en trois plans, tambour de douze travées et huit contreforts à colonnes
-        jumelées, attique, coupole de plomb à douze côtes dorées, lanterne et flèche à 101 m."""
-        Q = self.Q; cy = DOME; X, NU, CENTRE = 27.4, 407.6, 410.2; T, N = (-1, 0), (0, 1)
-        self.O.boite(-X + 0.3, 345.7, X - 0.3, NU - 0.3, 0, 28.0); self.O.boite(-13.2, NU - 1, 13.2, CENTRE - 1.8, 0, 31.0); self.O.boite(-11, cy - 11, 11, cy + 11, 28, 57); self.O.boite(-7, cy - 7, 7, cy + 7, 57, 70)
-        self.murs_dessines += [(-X, 345.4, X, NU + 0.4), (-21.6, NU, 21.6, 410.4)]; self.ombres_poly.append(([(-X, 345.4), (X, 345.4), (X, NU), (-X, NU)], 29.5))
-        R = 14.0; self.ombres_poly.append(([(R * math.cos(math.pi * i / 6), cy + R * math.sin(math.pi * i / 6)) for i in range(12)], 62.0))
-        bande = lambda o, t, n, a, b, m=0.0, bouts='gd': (self.entablement(o, t, n, a, b, 13.1, 15.4, 0.0, 0.95, bouts, m), self.entablement(o, t, n, a, b, 26.2, 28.4, 0.0, 0.95, bouts, m))
-        # flancs est et ouest : cinq travées par étage, avant-corps à fronton
-        for s in (-1, 1):
-            o, t, n = (s * X, 345.4), (0, 1), (s, 0); L = NU - 345.4; bas = [(u, 1.5, 4.2, 9.4, 0.9) for u in (7.5, 19.0, 54.0)]; haut = [(u, 1.5, 17.6, 22.6, 0.9) for u in (7.5, 19.0, 54.0)]
-            self.panneau(o, t, n, 0, 28.6, 0, 13.1, bas[:2]); self.panneau(o, t, n, 45.1, L, 0, 13.1, bas[2:]); self.panneau(o, t, n, 0, 28.6, 15.4, 26.2, haut[:2]); self.panneau(o, t, n, 45.1, L, 15.4, 26.2, haut[2:])
-            o2 = (s * (X + 0.9), 345.4); self.panneau(o2, t, n, 28.6, 45.1, 0, 13.1, [(36.85, 1.8, 2.3, 9.0, 1.8)]); self.panneau(o2, t, n, 28.6, 45.1, 15.4, 26.2, [(36.85, 1.8, 17.6, 22.2, 1.8)])
-            for u, e in ((28.6, 'g'), (45.1, 'd')): self.boite_mur(o, t, n, u, 0, u, 28.0, 0, 0.9, PIERRE, e)
-            bande(o, t, n, 0, 28.6, 0, 'g'); bande(o, t, n, 45.1, L, 0, 'd'); bande(o2, t, n, 28.6, 45.1); self.fronton(o2, t, n, 28.6, 45.1, 28.4, 32.6)
-            for u in (1.0, 13.2, 25.0, 48.0, 60.6): self.pilastre(o, t, n, u, 0.75, 1.4, 13.1); self.pilastre(o, t, n, u, 0.65, 16.6, 26.2)
-            for u in (30.2, 43.5): self.pilastre(o2, t, n, u, 0.75, 1.4, 13.1); self.pilastre(o2, t, n, u, 0.65, 16.6, 26.2)
-            self.boite_mur(o, t, n, 0, 0, L, 1.4, 0, 0.35, PALE, 'fh'); self.boite_mur(o2, t, n, 28.6, 0, 45.1, 1.4, 0, 0.35, PALE, 'fhgd')
-            for a, b in ((0.8, 27.0), (46.5, L - 0.8)): self.balustrade(o, t, n, a, b, 28.4, 1.4, -0.1, 1.1)
-            self.solide(s * (X + 0.65), 345.4 + 36.85, 0.65, 8.5, 'zone-pavillon', 8.0)
-        self.pan((-X, 345.4), (1, 0), (0, -1), 0, 0, 2 * X, 28.4, PIERRE)
-        # façade sud, ailes : une fenêtre par étage, colonnes au rez-de-chaussée, pilastres au-dessus, balustrade
-        for s in (-1, 1):
-            o, t = (0, NU), (s, 0); f = [(17.4, 1.65, 4.0, 10.2, 0.7)]; g = [(17.4, 1.65, 17.8, 23.6, 0.7)]
-            self.panneau(o, t, N, 13.4, X, 0, 13.1, f, prof=0.8, seg=6); self.panneau(o, t, N, 13.4, X, 15.4, 26.2, g, prof=0.8, seg=6)
-            self.entablement(o, t, N, 13.4, 21.6, 13.1, 15.4, 1.9, 0.95, 'd', 2.0); self.entablement(o, t, N, 21.6, X, 13.1, 15.4, 0, 0.95, 'd', 2.0); self.entablement(o, t, N, 13.4, X, 26.2, 28.4, 0, 0.95, 'd', 2.0)
-            for z, m in ((13.1, -1), (15.4, 1)): Q.plan([(s * 13.4, NU, z), (s * 21.6, NU, z), (s * 21.6, NU + 1.4, z), (s * 13.4, NU + 1.4, z)], SALE, (0, 0, m), 0.65 if m < 0 else 1.0)
-            self.boite_mur(o, t, N, 13.4, 0, 21.6, 2.3, 0, 2.3, PALE, 'fdh'); self.boite_mur(o, t, N, 21.6, 0, X, 1.4, 0, 0.35, PALE, 'fdh')
-            for u in (14.6, 20.2): self.colonne(s * u, 408.7, 2.3, 13.1, 0.72); self.pilastre(o, t, N, u, 0.68, 2.3, 13.1, 0, 0.2); self.pilastre(o, t, N, u, 0.6, 16.4, 26.2); self.boite_mur(o, t, N, u - 0.85, 15.4, u + 0.85, 16.4, 0, 0.5, PALE, 'fgdh')
-            self.boite_mur(o, t, N, 26.0, 0, X, 13.1, 0, 0.12, PALE, 'fg'); self.balustrade(o, t, N, 14.2, X - 0.5, 28.4, 1.4, -0.1, 1.1)
-            for u in (14.6, 20.2): self.rond(s * u, 408.9, 0.42, 0.16, 15.4, 17.9, 5, PALE)
-            self.solide(s * 17.5, 408.9, 4.1, 1.5, 'zone-portique', 8.0)
-        # façade sud, milieu : deux plans de colonnes, niche profonde, porte dorée et grand arc
-        o, t = (0, CENTRE), (1, 0)
-        for z0, z1, zb, zn in ((0.0, 13.1, 4.2, 8.2), (15.4, 28.4, 18.0, 24.0)):
-            for s in (-1, 1):
-                u = (s, 0); self.panneau(o, u, N, 7.0, 13.4, z0, z1, [(10.05, 1.0, zb, zn, 1.0)] if z0 == 0 else [(10.05, 1.35, zb, zn, 0)], prof=0.9 if z0 == 0 else 0.25, fond=SALE, seg=6)
-                self.boite_mur((0, NU), u, N, 13.4, z0, 13.4, z1, 0, CENTRE - NU, PIERRE, 'd'); self.pan((0, 408.6), u, N, 2.9, z0, 7.0, z1, PIERRE, bas=0.6, haut=0.7)
-                Q.plan([(s * 7.0, 408.6, z0), (s * 7.0, CENTRE, z0), (s * 7.0, CENTRE, z1), (s * 7.0, 408.6, z1)], SALE, (-s, 0, 0), 0.7)
-                if z0 == 0: self.rond(s * 10.05, CENTRE - 0.4, 0.5, 0.22, 4.3, 7.4, 6, PALE)
-        q = (0, 408.6); self.panneau(q, t, N, -2.9, 2.9, 0, 13.1, [(0, 2.1, 2.3, 9.9, 0)], PALE, 0.7, OR, 4, bas=0.7); self.panneau(q, t, N, -2.9, 2.9, 15.4, 28.4, [(0, 2.45, 17.2, 22.9, 2.45)], PALE, 1.4, OCRE, 8)
-        for a in (-1.95, 0.1):
-            for z0, z1 in ((2.6, 4.4), (4.7, 7.6), (7.9, 9.6)): self.face(q, t, N, a + 0.22, z0, a + 1.63, z1, BRONZE, -0.66, 0.55); self.face(q, t, N, a + 0.5, z0 + 0.25, a + 1.35, z1 - 0.25, OR, -0.62)
-        self.rect('eglise', q, t, N, -2.2, 17.2, 2.2, 22.6, -1.32, 0.85); self.boite_mur(q, t, N, -2.45, 22.6, 2.45, 23.0, -1.4, -1.1, PALE, 'fb')
-        for z0, z1, m in ((13.1, 15.4, 1.8), (28.0, 31.0, 1.8)):
-            for s in (-1, 1): self.entablement(o, (s, 0), N, 7.35, 13.5, z0, z1, 2.1, 0.95, 'd', m)
-            self.entablement(o, t, N, -7.25, 7.25, z0, z1, 4.1, 0.95, 'gd', m); Q.plan([(-7.25, 408.6, z0), (7.25, 408.6, z0), (7.25, 414.3, z0), (-7.25, 414.3, z0)], SALE, (0, 0, -1), 0.6)
-            for s in (-1, 1): a, b = sorted((s * 7.25, s * 13.5)); Q.plan([(a, CENTRE, z0), (b, CENTRE, z0), (b, 412.3, z0), (a, 412.3, z0)], SALE, (0, 0, -1), 0.65)
-        for s in (-1, 1):
-            for x, y in ((3.6, 413.5), (6.3, 413.5), (7.9, 411.6), (12.3, 411.6)): self.colonne(s * x, y, 2.3, 13.1, 0.74, 8); self.colonne(s * x, y, 17.0, 28.0, 0.66, 7, base=False, haute=True)
-            u = (s, 0); self.boite_mur(o, u, N, 2.7, 0, 7.2, 2.3, 0, 4.4, PALE, 'fgdh'); self.boite_mur(o, u, N, 7.2, 0, 13.4, 2.3, 0, 2.4, PALE, 'fdh')
-            self.boite_mur(o, u, N, 2.7, 15.4, 7.2, 17.0, 0, 4.2, PALE, 'fgdh'); self.boite_mur(o, u, N, 7.2, 15.4, 13.2, 17.0, 0, 2.2, PALE, 'fdh')
-            self.boite_mur((s * 13.5, 402.0), (0, 1), (s, 0), 0, 28.0, 10.0, 31.0, 0, 0, PIERRE, 'f'); self.pan((s * 7.25, CENTRE), (0, 1), (s, 0), 0, 28.0, 4.0, 31.0, PIERRE)
-        Q.bloc(-13.5, 402.0, 13.5, 412.3, 31.0, 31.0, PLOMB, 'h'); self.fronton(o, t, N, -7.0, 7.0, 31.0, 34.4, 4.1, 0.85)
-        # degrés en demi-hexagone (plan ancien), portique et degrés fermés au joueur
-        for i, (l, y1) in enumerate(((9.6, 419.4), (8.3, 418.4), (7.0, 417.4), (5.7, 416.4), (4.4, 415.4))):
-            z0, z1 = i * 0.46, (i + 1) * 0.46; P = [(-l - 2.2, 414.0), (-l, y1), (l, y1), (l + 2.2, 414.0)]
-            for a, b in zip(P, P[1:]): Q.plan([(*a, z0), (*b, z0), (*b, z1), (*a, z1)], PALE, ((a[0] + b[0]) / 2, 4.0, 0), 0.88)
-            Q.plan([(x, y, z1) for x, y in P], PALE, (0, 0, 1))
-        Q.bloc(-2.7, CENTRE - 1.8, 2.7, 414.2, 2.28, 2.28, PALE, 'h')
-        self.solide(0, 410.3, 13.5, 2.4, 'zone-portique', 8.0); self.solide(0, 413.6, 7.3, 1.2, 'zone-portique', 8.0); self.solide(0, 414.9, 11.6, 0.9, 'zone-portique', 1.4); self.solide(0, 416.4, 10.5, 0.7, 'zone-portique', 1.4); self.solide(0, 418.1, 9.9, 1.1, 'zone-portique', 1.4)
-        # terrasse de plomb, six petites coupoles, stylobate
-        Q.bloc(-X, 345.4, X, NU, 28.4, 28.4, PLOMB, 'h')
-        for x, y in ((-22.2, 372.8), (22.7, 391), (-9.3, 405.0), (22.7, 372.6), (9.9, 405.0), (-22.3, 391.2)): self.rond(x, y, 2.2, 1.9, 28.4, 30.0, 8, PLOMB); self.rond(x, y, 1.9, 0.1, 30.0, 31.6, 8, PLOMB)
-        A = lambda r, w: (r * math.cos(w), cy + r * math.sin(w))
-        self.rond(0, cy, 16.6, 16.6, 28.4, 33.6, 24, PIERRE); self.rond(0, cy, 17.1, 17.1, 33.6, 34.2, 24, PALE); Q.prisme(0, cy, 17.1, 17.1, 34.2, 34.2, 20, PALE, True)
-        # tambour et attique : douze baies cintrées, une paire de colonnes entre deux
-        def anneau(r, z0, z1, l, zb, zn, prof, seg):
-            c = 2 * r * math.tan(TRAVEE / 2)
-            for i in range(12):
-                w = TRAVEE * (i + 0.5); m = (math.cos(w), math.sin(w)); t = (-m[1], m[0]); p = (r * m[0] - t[0] * c / 2, cy + r * m[1] - t[1] * c / 2)
-                self.panneau(p, t, m, 0, c, z0, z1, [(c / 2, l, zb, zn, l)], PIERRE, prof, 'eglise', seg); yield p, t, m, c
-        def couronne(r0, z0, z1, c=PALE, r1=None, n=20): self.rond(0, cy, r0, r1 or r0, z0, z1, n, c)
-        for p, t, m, c in anneau(13.7, 34.2, 45.6, 1.35, 36.2, 42.4, 0.7, 5): self.boite_mur(p, t, m, c / 2 - 1.7, 35.5, c / 2 + 1.7, 36.2, 0, 0.25, PALE, 'fhgd')
-        for i in range(12):
-            w = TRAVEE * i; m = (math.cos(w), math.sin(w)); t = (-m[1], m[0]); fort = i % 3 != 0; rc = 15.9 if fort else 14.9; p = (0.0, cy)
-            if fort: self.boite_mur(p, t, m, -1.9, 34.2, 1.9, 45.6, 13.5, 15.0, PIERRE, 'fgd')
-            for s in (-0.95, 0.95): self.colonne(m[0] * rc + t[0] * s, cy + m[1] * rc + t[1] * s, 34.2, 45.6, 0.62, 6, base=False, haute=True)
-            if fort: self.boite_mur(p, t, m, -2.0, 45.6, 2.0, 47.0, 13.5, 16.7, PALE, 'fgdb'); self.boite_mur(p, t, m, -2.4, 47.0, 2.4, 47.8, 13.5, 17.3, PALE, 'fgdbh')
-            # contrefort en volute de l'attique et son pot à feu
-            V = [(12.9, 48.0), (16.0, 48.0), (15.6, 49.4), (14.1, 50.6), (13.6, 53.6), (12.9, 54.4)]
-            for s in (-0.5, 0.5): Q.plan([(m[0] * r + t[0] * s, cy + m[1] * r + t[1] * s, z) for r, z in V], PIERRE, (t[0] * s, t[1] * s, 0))
-            for (r0, z0), (r1, z1) in zip(V[1:], V[2:]): Q.plan([(m[0] * r + t[0] * s, cy + m[1] * r + t[1] * s, z) for r, z, s in ((r0, z0, -0.5), (r0, z0, 0.5), (r1, z1, 0.5), (r1, z1, -0.5))], PALE, (*m, 0.5))
-            x, y = A(13.7, w); self.rond(x, y, 0.5, 0.3, 56.0, 57.0, 5, PLOMB); self.rond(x, y, 0.55, 0.08, 57.0, 58.6, 5, PLOMB)
-        couronne(15.2, 45.6, 46.4); couronne(14.95, 46.4, 47.0, PIERRE); couronne(15.3, 47.0, 47.4, PALE, 16.1); couronne(16.1, 47.4, 47.8); Q.prisme(0, cy, 16.1, 16.1, 47.8, 47.8, 20, PALE, True)
-        couronne(15.0, 47.8, 49.0); Q.prisme(0, cy, 15.15, 15.15, 49.0, 49.2, 20, PALE, True)
-        for _ in anneau(13.0, 48.0, 55.0, 0.95, 50.0, 52.6, 0.5, 4): pass
-        couronne(13.4, 55.0, 55.4, PALE, 14.2); couronne(14.2, 55.4, 56.0); Q.prisme(0, cy, 14.2, 14.2, 56.0, 56.0, 20, PALE, True)
-        # coupole : plomb, bague d'or, côtes doubles, trophées empilés entre deux côtes
-        prof = [(13.1, 56.0), (13.0, 58.6), (12.4, 61.6), (11.1, 64.8), (9.0, 67.8), (6.6, 70.0), (4.6, 71.2)]; pente = [math.atan2(b[0] - a[0], b[1] - a[1]) for a, b in zip(prof, prof[1:])]
-        for (r0, z0), (r1, z1) in zip(prof, prof[1:]): self.rond(0, cy, r0, r1, z0, z1, 24, PLOMB)
-        self.rond(0, cy, 13.3, 13.25, 56.0, 57.0, 24, OR); rayon = lambda z: float(np.interp(z, [q[1] for q in prof], [q[0] for q in prof]))
-        for i in range(12):
-            w = TRAVEE * i; m = (math.cos(w), math.sin(w))
-            for ((r0, z0), (r1, z1)), e in zip(zip(prof, prof[1:]), pente):
-                for l0, l1, d, c in ((-1.0, -0.55, 0.14, OR), (-0.55, 0.55, 0.28, PLOMB), (0.55, 1.0, 0.14, OR)):
-                    f0, f1 = 0.35 + 0.65 * r0 / 13.1, 0.35 + 0.65 * r1 / 13.1; K = lambda r, l, z: (m[0] * (r + d) - m[1] * l, cy + m[1] * (r + d) + m[0] * l, z)
-                    Q.plan([K(r0, l0 * f0, z0), K(r0, l1 * f0, z0), K(r1, l1 * f1, z1), K(r1, l0 * f1, z1)], c, (m[0], m[1], -math.sin(e)), 1.35 if c is PLOMB else 1.0)
-            w += TRAVEE / 2; m = (math.cos(w), math.sin(w))
-            for z0, z1, l in ((57.6, 61.2, 1.25), (61.5, 64.6, 1.05), (64.9, 67.2, 0.75), (67.5, 69.4, 0.45)):
-                K = lambda l, z, d: (m[0] * (rayon(z) + d) - m[1] * l, cy + m[1] * (rayon(z) + d) + m[0] * l, z); zm = z0 + 0.6 * (z1 - z0); P = [K(-0.35 * l, z0, 0.1), K(0.35 * l, z0, 0.1), K(l, zm, 0.1), K(0, z1, 0.1), K(-l, zm, 0.1)]
-                for a, b in zip(P, P[1:] + P[:1]): Q.plan([a, b, K(0, zm, 0.55)], OR, (*m, 0.3))
-        # lanterne ajourée, flèche et croix
-        for a, b in zip([(4.0, 71.2), (4.9, 72.6), (4.9, 74.4), (3.9, 74.5)], [(4.9, 72.6), (4.9, 74.4), (3.9, 74.5), (3.9, 75.2)]): self.rond(0, cy, a[0], b[0], a[1], b[1], 16, OR)
-        Q.prisme(0, cy, 3.9, 3.9, 75.2, 75.2, 16, OR, True)
-        for i in range(8): x, y = A(3.2, math.pi / 4 * i + math.pi / 8); self.rond(x, y, 0.42, 0.36, 75.2, 81.4, 5, OR)
-        for a, b in zip([(3.0, 80.6), (3.7, 81.4), (3.7, 82.6), (2.6, 83.6), (1.7, 85.6), (1.0, 87.2), (0.8, 88.4)], [(3.7, 81.4), (3.7, 82.6), (2.6, 83.6), (1.7, 85.6), (1.0, 87.2), (0.8, 88.4), (0.12, 98.4)]): self.rond(0, cy, a[0], b[0], a[1], b[1], 12, OR)
-        for i in range(4): x, y = A(3.4, math.pi / 2 * i + math.pi / 4); self.rond(x, y, 0.35, 0.1, 82.6, 85.2, 5, OR)
-        Q.bloc(-0.12, cy - 0.12, 0.12, cy + 0.12, 98.0, 101.0, OR, 'hsnoe'); Q.bloc(-0.8, cy - 0.1, 0.8, cy + 0.1, 99.6, 99.9, OR, 'hsnoe')
-        # parterre sud : pelouses bordées, deux ifs
-        self.bordurer(PELOUSES[3]); self.bordurer(miroir(PELOUSES[3]))
-        for x in (-19.0, 19.0): self.rond(x, 426.0, 1.7, 1.2, 0, 2.0, 9, IF, ks=[0.7, 0.7, 1, 1]); self.rond(x, 426.0, 1.2, 0.1, 2.0, 4.2, 9, IF); self.solide(x, 426.0, 1.3, 1.3, 'zone-if', 3.5)
-
     def dresser(self):
         for nom, faire in (('nord', (self.fosse, self.facade_nord)), ('cour', (self.cour_honneur,)), ('dome', (self.eglise_soldats, self.dome, self.fond_sud))):
             self.Q.suivre(nom)
@@ -435,7 +319,7 @@ class Invalides(Facades, B.Brouillon):
     def immeubles_pierre(self):
         """Deux passes : la première ne garde que les volumes qui font de l'ombre, la seconde dessine avec tous les autres déjà là."""
         garde = self.ombres_poly, self.murs_dessines; self.ombres_poly, self.murs_dessines, self.solide = [], [], lambda *a, **k: None
-        self.dresser(); del self.solide; self.ombres_poly, self.murs_dessines = garde
+        self.ebauche = True; self.dresser(); self.ebauche = False; del self.solide; self.ombres_poly, self.murs_dessines = garde
         self.Q = Aiguille(self.O); self.O.boite = lambda *a, **k: None; self.dresser(); del self.O.boite
         super().immeubles_pierre()
 
@@ -488,7 +372,10 @@ class Invalides(Facades, B.Brouillon):
         self.vertes = [c for c, _ in self.p.contours(self.p.herbe, 0.5, 25.0)]
 
     def fond_sud(self):
-        """Les immeubles de l'avenue de Tourville, derrière le parterre sud : un seul front du relevé, hauteur commune, fenêtres posées (il portait à lui seul la feuille de façades)."""
+        """Le parterre sud et, derrière lui, les immeubles de l'avenue de Tourville : un seul front du relevé, hauteur commune, fenêtres posées (il portait à lui seul la feuille de façades)."""
+        # parterre sud : pelouses bordées, deux ifs
+        self.bordurer(PELOUSES[3]); self.bordurer(miroir(PELOUSES[3]))
+        for x in (-19.0, 19.0): self.rond(x, 426.0, 1.7, 1.2, 0, 2.0, 9, IF, ks=[0.7, 0.7, 1, 1]); self.rond(x, 426.0, 1.2, 0.1, 2.0, 4.2, 9, IF); self.solide(x, 426.0, 1.3, 1.3, 'zone-if', 3.5)
         o, t, n = (112.5, 469.7), (-1, 0), (0, -1); self.masse(-112.5, 469.7, 112.5, 482.0, 19.9, 4.5, faces='s')
         for i in range(45):
             s = 5.0 * (i + 0.5); self.rect('grand', o, t, n, s - 1.2, 0.1, s + 1.2, 3.9, 0.03, 0.85)
