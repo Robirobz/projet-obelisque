@@ -22,7 +22,7 @@ const boude: Geste = (p, tg) => { enHaut(p); droite(p, 0.03, 1.0, 0.24, 1.2, 0.5
 const gestes: Record<number, Geste> = {
   [G.REPOS]: p => sousBras(p),
   // la main fait de petits ronds sur une table déjà propre
-  [G.ESSUIE]: (p, _tg, t) => { sousBras(p); droite(p, 0.52 + 0.06 * Math.cos(t * 5), TABLE.z + 0.07, 0.05 + 0.08 * Math.sin(t * 5), 0.3, 0, 0.35); buste(p, 0.5, 0.12); tete(p, 0.12); },
+  [G.ESSUIE]: (p, _tg, t) => { sousBras(p); droite(p, 0.52 + 0.06 * Math.cos(t * 5), TABLE.z + 0.07, 0.05 + 0.08 * Math.sin(t * 5), 0.3, 0, 0.35); buste(p, 0.86, 0.2); tete(p, -0.1); },
   [G.PLATEAU]: attend,
   // un client lève la main : il regarde ailleurs, menton haut
   [G.DETOURNE]: (p, tg, t) => { attend(p, tg, t); tete(p, -0.28, 0.35, 0.05); },
@@ -36,7 +36,7 @@ const gestes: Record<number, Geste> = {
     const va = sm(EN_CAFE.prend, EN_CAFE.pose - 0.1, tg), fin = sm(EN_CAFE.lache + 0.2, EN_CAFE.lache + 1, tg);
     devant(p);
     if (tg < EN_CAFE.lache + 0.3) droite(p, 0.33 + 0.2 * va, 1.2 + (TABLE.z + 0.14 - 1.2) * va + 0.08 * Math.sin(va * Math.PI), -0.12 + 0.16 * va, 0.5, 0, 0.2); else dansLeDos(p);
-    buste(p, 0.5 * va * (1 - fin) - 0.05 * fin, 0.1 * va * (1 - fin)); tete(p, 0.15 * (1 - fin) - 0.2 * fin);
+    buste(p, 0.86 * va * (1 - fin) - 0.05 * fin, 0.2 * va * (1 - fin)); tete(p, 0.05 * (1 - fin) - 0.2 * fin);
   },
   // relevé : il se penche, ramasse ce qui a roulé, puis tire sur son gilet
   [G.RAMASSE]: (p, tg) => { const k = 1 - sm(1, 1.6, tg); sousBras(p); droite(p, 0.2 + 0.3 * k, 1.02 - 0.5 * k, 0.08, 0.4); buste(p, 1.05 * k); tete(p, 0.15 * k); },

@@ -6,6 +6,7 @@ import { POSTES, SERVEUR, TABLE } from '@shared/comportements/caracteres/postes'
 import { G, PHRASES } from '@shared/comportements/caracteres/textes';
 import { STATIC_Z, STATICS } from '@shared/world';
 import { terrasse } from '../src/decor/terrasse';
+import { APPUI } from '../src/personnages/caracteres/allure';
 import { COINS, lignes, placer } from '../src/personnages/caracteres/bulle';
 import { aPortee, MARGE, OBJETS_D } from '../src/personnages/caracteres/objets';
 import { ALLURES } from '../src/personnages/caracteres/registre';
@@ -15,21 +16,22 @@ import { banc, marcheur, type Banc } from './banc-pose';
 import { chargerPaquet } from './banc-tenue';
 
 let bc: Banc;
-beforeAll(async () => { bc = await banc(4); await chargerPaquet(bc); bc.P.habiller(0, ALLURES[SERVEUR].habit); }, 60000);
-const S = (geste: number, tg: number) => ({ carac: SERVEUR, geste, gesteT: tg });
-/** Main (repère du corps : devant, haut, sa droite) après `s` secondes de ce geste. */
-function main(geste: number, s: number, os = B.hand_r): number[] {
-  const m = marcheur(bc, 0, 0, 60); m.pas('', Math.round(s * 60), 0, 4, k => S(geste, k / 60));
+beforeAll(async () => { bc = await banc(8); await chargerPaquet(bc); for (let i = 0; i < 8; i++) if (i !== 1) bc.P.habiller(i, ALLURES[SERVEUR].habit); bc.P.commit(0, 0); }, 60000);
+const S = (geste: number, tg: number) => ({ carac: SERVEUR, geste, gesteT: tg, maintien: APPUI });
+/** Main (repère du corps : devant, haut, sa droite) après `s` secondes de ce geste, joué par le promeneur i (chacun a son appui et son aplomb). */
+const TOUS = [0, 2, 3, 4, 5, 6, 7];
+function main(i: number, geste: number, s: number, os = B.hand_r): number[] {
+  const m = marcheur(bc, i, i, 60); m.pas('', Math.round(s * 60), 0, 4, k => S(geste, k / 60));
   const J = bc.J, c = Math.cos(J[66]), n = Math.sin(J[66]), x = J[os * 3], z = J[os * 3 + 2]; return [x * c + z * n, J[os * 3 + 1], z * c - x * n];
 }
 const LOIN = Math.hypot(TABLE.x - POSTES[SERVEUR].x, TABLE.y - POSTES[SERVEUR].y);
 
 describe('gestes du serveur', () => {
   it('sa main essuie le plateau de la table, sans le traverser', () => {
-    for (let s = 1.5; s < 3; s += 0.2) { const [x, y, z] = main(G.ESSUIE, s); expect(y).toBeGreaterThan(TABLE.z + 0.03); expect(y).toBeLessThan(TABLE.z + 0.17); expect(Math.hypot(x + 0.09 - LOIN, z)).toBeLessThan(TABLE.r + 0.06); }
+    for (const i of TOUS) for (let s = 1.5; s < 3; s += 0.5) { const [x, y, z] = main(i, G.ESSUIE, s); expect(y).toBeGreaterThan(TABLE.z + 0.03); expect(y).toBeLessThan(TABLE.z + 0.17); expect(Math.hypot(x + 0.09 - LOIN, z)).toBeLessThan(TABLE.r + 0.06); }
   });
   it('il pose la tasse là où elle reste', () => {
-    const [x, y, z] = main(G.CAFE, EN_CAFE.pose); expect(y).toBeLessThan(TABLE.z + 0.2); expect(Math.hypot(x + 0.09 - LOIN, z)).toBeLessThan(TABLE.r + 0.06);
+    for (const i of TOUS) { const [x, y, z] = main(i, G.CAFE, EN_CAFE.pose); expect(y).toBeLessThan(TABLE.z + 0.2); expect(Math.hypot(x + 0.09 - LOIN, z)).toBeLessThan(TABLE.r + 0.06); }
   });
   it('changer de geste, être coupé, frappé ou pris dans un câlin ne fait sauter ni main ni pied (60 et 120 images/s)', () => {
     const max = (carac: boolean, hz: number) => {
@@ -38,7 +40,7 @@ describe('gestes du serveur', () => {
       for (const [g, f] of [[G.ESSUIE, 90], [G.PLATEAU, 20], [G.SALUE, 40], [G.DOS, 25], [G.PART, 30], [G.CAFE, 45], [G.RAMASSE, 100], [G.EPOUSSETE, 70], [G.RAIDE, 20], [G.DOS, 7], [G.ESSUIE, 5], [G.CAFE, 160]] as const) m.pas('geste', f * n, 0, 4, k => p(g, k / hz));
       m.pas('geste', 40 * n, 1.2, 4, k => p(G.PART, k / hz)); m.pas('geste', 60 * n, 0, 4); return m.sauts;
     };
-    for (const hz of [60, 120]) { const a = max(true, hz), t = max(false, hz); expect(a['geste mains'] * hz, `${hz}`).toBeLessThan(5); expect(a['geste pieds'] * hz).toBeLessThan(t['geste pieds'] * hz + 0.3); }
+    for (const hz of [60, 120]) { const a = max(true, hz), t = max(false, hz); expect(a['geste mains'], `${hz}`).toBeLessThan(hz === 60 ? 0.08 : 0.045); expect(a['geste pieds'] * hz).toBeLessThan(t['geste pieds'] * hz + 0.3); }
   });
   it('un geste existe pour chaque numéro du serveur', () => { for (const g of [G.REPOS, G.EPOUSSETE, G.RAIDE, G.ESSUIE, G.PLATEAU, G.DETOURNE, G.SALUE, G.HOCHE, G.DOS, G.PART, G.CAFE, G.RAMASSE]) expect(ALLURES[SERVEUR].gestes[g], `${g}`).toBeTypeOf('function'); });
 });

@@ -322,7 +322,8 @@ function longue(graine: number, escalade: boolean) {
 // les six places (T856a) sans la conduite de personne : en ajouter ou en changer une ne touche pas TRACES
 const MUETS = POSTES.map(() => () => {});
 // T856a : les trois refaites exprès, deux lancers identiques : six promeneurs tiennent leur poste (rangs 3 à 7 et 11).
-const TRACES = ['8a44e525', 'a77537bd', 'acac8281'];
+// T856b : relevées de même, le serveur recule de 0,4 m ; à son ancienne place, table et chaise gardées, les trois d'avant reviennent (vérifié).
+const TRACES = ['2526a781', 'bbc5acd1', '69effb15'];
 describe('longue simulation', () => {
   for (const graine of [0, 1, 2]) it(`graine ${graine} : personne dans le décor, hors carte, resté là-haut ou enfermé`, () => {
     const a = longue(graine, true);

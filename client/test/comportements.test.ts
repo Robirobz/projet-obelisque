@@ -155,10 +155,12 @@ async function run(seed: number, seconds: number): Promise<string[]> {
 // l'angle sud-est, touche en (104,4, -171) le coffret de la nouvelle barrière ; tous les autres suivent le même chemin jusque-là.
 // T856a : les trois graines relevées exprès, deux lancers identiques : six promeneurs (RANGS) tiennent leur poste. Le tirage des autres
 // n'a pas bougé (caracteres-postes.test.ts).
+// T856b : relevées exprès, deux lancers identiques : le serveur recule de 0,4 m vers sa table. Remis à y = 169,2, table et chaise pleines gardées,
+// les empreintes d'avant reviennent toutes (vérifié) : elles ne gênent personne.
 const S = 100, GOLD: Record<number, string[]> = {
-  0: ['b4388fbf', '4a9bbd05', 'b4cf94a0', 'b37939ba', 'e8264f15', '852621ad', '99293daf', 'f639cf95', '9980d78f', '54201be9'],
-  1: ['bd8ab776', '3e50d5f6', '32675781', '8c8fe769', '21c422ee', 'b164b1af', '60fb6e71', '5bf27e9a', 'b67cd3e2', 'a5183112'],
-  2: ['a99c4105', '615bce55', 'b4e3ac11', '7d236eb6', '929627c0', '4317677a', '46091b48', 'cc3c0ffa', '25a6b9f6', '9f80b0f5'],
+  0: ['0d5e1ad9', '21e8e4cf', 'cf9cf366', '2729be80', '9a5019db', 'c1f2c883', 'e2517f69', '7394280f', '278cd769', '13413f6b'],
+  1: ['8b85e1d4', '67b69550', 'fdedec6f', 'a66b86b3', 'cf50b10c', 'b2b08045', '7b00bb03', 'bfc000c4', '2d4f7690', '5b9c2ce4'],
+  2: ['94a64a9b', 'c3bb73c2', '3adb64a7', 'e2ce23c8', '9b2e4996', 'b2e6d4b4', '0f7f3ce6', '6f9de488', 'd1300b00', '63b85d47'],
 };
 
 describe('comportements des promeneurs : simulation inchangée (T59c)', () => {

@@ -172,7 +172,7 @@ await etape('concert-vue');
 export const concertView = buildConcertView(people, crowd, corpsFoule, SLOT_SINGER, SLOT_SPEC, NEAR_SPEC);
 goals.public = crowd;   // T311 : des promeneurs vont se joindre au public
 export const promo = new Int16Array(PROMO_N).fill(-1), promoCalm = new Float32Array(PROMO_N), pedOn = new Uint8Array(PED_N);
-export const shown = (i: number) => pedOn[i] === 1;
+export const shown = (i: number) => pedOn[i] === 1 && !peds[i].absent;
 export function refreshPedOn(): void { for (let i = 0; i < PED_N; i++) pedOn[i] = i < PED_AMB ? (i < pedVus ? 1 : 0) : promo[i - PED_AMB] >= 0 ? 1 : 0; }
 export const specPos = Array.from({ length: crowd.n }, (_, i) => ({ x: crowd.hx[i], y: crowd.hy[i] }));
 // Promeneurs, spectateurs et personnes d'ambiance affichés (le garde-fou de fluidité les réduit à 12, 60 et un tiers ; boucle.ts)

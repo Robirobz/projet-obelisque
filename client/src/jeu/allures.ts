@@ -5,6 +5,7 @@ import { PARLE } from '@shared/comportements/caracteres/etat';
 import { epingle, RANGS } from '@shared/comportements/caracteres/postes';
 import { enNoel } from '../decor/noel';
 import type { Pose } from '../people';
+import { APPUI } from '../personnages/caracteres/allure';
 import { buildBulle } from '../personnages/caracteres/bulle';
 import { aPortee, buildObjets, lecteur } from '../personnages/caracteres/objets';
 import { ALLURES } from '../personnages/caracteres/registre';
@@ -19,7 +20,7 @@ const pres = new Uint8Array(qui.length), dernier = new Int16Array(caracteres.c.l
 
 /** Ajoute à la pose du promeneur i le geste du personnage qu'il joue. */
 export function poseCaractere(i: number, q: Pose): void {
-  if (epingle(i) && !enNoel()) for (const c of caracteres.c) if (c.rang === i) { q.carac = c.qui; q.geste = c.geste; q.gesteT = c.tg; }
+  if (epingle(i) && !enNoel()) for (const c of caracteres.c) if (c.rang === i) { q.carac = c.qui; q.geste = c.geste; q.gesteT = c.tg; q.maintien = APPUI; }
 }
 /** Après toutes les poses, caméra placée. */
 export function renderAllures(dt: number): void {

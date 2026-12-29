@@ -169,7 +169,7 @@ describe('T171 (B181) : la garde-robe des promeneurs', () => {
     const lire = (f: string): string => readFileSync(new URL(`../src/${f}`, import.meta.url), 'utf8'), src = lire('personnages/rendu.ts'), jeu = lire('jeu/pnj.ts') + lire('jeu/monde.ts');
     // une seule ligne habille un promeneur, pour les trois niveaux (ajouter), et elle lit pl[i] ; cible aussi
     expect(src.match(/hautPlace\(pl\[i\], m\.joueur\), b = basPlace\(pl\[i\]\), v = m\.vari!, q = variante\(pl\[i\]/g)?.length).toBe(1);
-    expect(src).toMatch(/parRang\[modelePlace\(pl\[i\], nbModeles\)\]/); expect(src).not.toMatch(/parRang\[i % nbModeles\]/);
+    expect(src).toMatch(/parRang\[habit\[i\]\?\.corps \?\? modelePlace\(pl\[i\], nbModeles\)\]/); expect(src).not.toMatch(/parRang\[i % nbModeles\]/);
     expect(jeu).toMatch(/people\.places\(PLACES\)/); expect(jeu).toMatch(/sosieGroupe\(peds, crepes, i, corpsDe, corpsFile\)/);
   });
 });

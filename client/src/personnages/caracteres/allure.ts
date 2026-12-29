@@ -54,3 +54,6 @@ export interface Allure {
   objets?(a: Atelier): (c: Caractere, k: Corps, p: Ped, dt: number) => void;
   /** Son bruit : appelé quand le geste commence, avec le volume (0 à 1, distance comprise). */ son?(geste: number, volume: number): void;
 }
+/** Jambe d'appui (Pose.maintien) de tous les personnages à l'arrêt : la même quel que soit le promeneur, sinon le bassin recule d'une
+ *  dizaine de centimètres chez un sur deux et la main n'atteint plus la table. */
+export const APPUI = 1;
