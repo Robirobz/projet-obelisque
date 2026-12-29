@@ -51,6 +51,8 @@ it('rues Fabert et de Constantine : au rez-de-chaussée, fenêtres et portes en 
     const us = serie(260, 485, 0.1), bas = us.map(u => mur(x, u, 1.8, sens)), etage = us.map(u => mur(x, u, 6.5, sens)), t = creux(us, bas, i => etage[i] ?? 1e3, 0.1);
     expect(t.length, nom).toBeGreaterThan(40);
     for (const [u, l, r] of t) { expect(l, `${nom} ${u}`).toBeLessThan(2.9); expect(r, `${nom} ${u}`).toBeGreaterThan(0.3); expect(r, `${nom} ${u}`).toBeLessThan(0.46); }
-    const portes = t.filter(([u, l]) => l > 1.7 && mur(x, u + l / 2, 0.3, sens) - mur(x, u - 0.7, 0.3, sens) > 0.3); expect(portes.length, `portes ${nom}`).toBeGreaterThan(5);
+    // étape 3 : entre 333 et 364 côté Constantine, les portes des deux édifices notables ont des vantaux en relief, leur creux se lit en morceaux
+    const notable = u => nom === 'Constantine' && u > 333 && u < 364;
+    const portes = t.filter(([u, l]) => (l > 1.7 || notable(u)) && mur(x, u + l / 2, 0.3, sens) - mur(x, u - 0.7, 0.3, sens) > 0.3); expect(portes.length, `portes ${nom}`).toBeGreaterThan(5);
   }
 });

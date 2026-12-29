@@ -8,6 +8,7 @@ from PIL import Image, ImageFilter
 import bourbon as BB
 import brouillon as B
 import facade_aerogare as FA
+import notables_esplanade as NE
 import facades as FC
 import gare as GA
 import plan_lieu as PLN
@@ -22,11 +23,19 @@ from zones_outils import Maille, ReliefRenvoi, trancher
 PAS_BARRIERE = 8.0                 # m
 FONTE = (58, 66, 62)
 PORTEE = 80                        # m : au-delà, ni les encadrements des rez-de-chaussée d'une rue, ni les joints et menuiseries de l'aérogare et du pavillon
+COUPE_SUD = 215.0                  # m : les édifices, coupés entre l'ambassade d'Autriche et le centre canadien : au nord on ne dessine plus la rue de Constantine dans son dos
 COUPE_RUE, COUPE_GARE = 265.0, 46.0   # m : les reliefs fins d'une rue, ou de l'aérogare, en deux bouts ; d'un seul tenant, la boîte (droite dans le repère du jeu) atteindrait l'autre rue
+PROCHE = 10.5                      # m : les voisins qui ferment un houppier
 ECART_ARBRES = 6.9                 # m : les quinconces sont à 5 m, leurs diagonales à 7 m restent
 # un point de chaque bâtiment dessiné ici : (point, dessin). Les hauteurs sans égout relevé sont des estimes
-EDIFICES = [((-98.0, 80.0), 'aerogare'), ((-85.0, 100.0), None), ((-140.0, 20.0), 'pavillon'), ((-145.0, 100.0), 'ministere'), ((90.0, 68.0), 5.5), ((90.0, 99.0), 5.5),
-            ((-24.0, -27.0), None), ((24.0, -22.5), None), ((-9.5, 515.5), 'poste'), ((9.5, 515.5), 'poste')]
+EDIFICES = [((-98.0, 80.0), 'aerogare'), ((-85.0, 100.0), None), ((-140.0, 20.0), 'pavillon'), ((-145.0, 100.0), 'ministere'), ((90.0, 68.0), 'terrasse'), ((90.0, 99.0), 'commissariat'),
+            ((-24.0, -27.0), None), ((24.0, -22.5), None), ((-9.5, 515.5), 'poste'), ((9.5, 515.5), 'poste'),
+            ((140.0, 90.0), 'finlande'), ((140.0, 176.0), 'autriche'), ((-140.0, 246.0), 'canada'), ((-140.0, 340.0), 'strategie'), ((-140.0, 357.0), 'justice')]
+# les édifices notables à façade sur rue : (faîte, forme et hauteur du comble, sens de la rue sur x) ; l'égout est celui du relevé, sauf l'Autriche (photo)
+HOTELS = {'finlande': (24.5, 'flat', 0, -1), 'autriche': (16.3, 'mansard', 4.2, -1), 'canada': (20.7, 'mansard', 3.2, 1), 'strategie': (16.5, 'mansard', 3.0, 1), 'justice': (15.8, 'mansard', 2.8, 1)}
+# les fronts de la rue latérale, prolongés de l'arrêt des façades du relevé à l'écran du fond (x = −169,7) : (de, à, corniche)
+RUE_LATERALE = [((-164.4, 305.62), (-170.2, 305.16), 14.5), ((-170.2, 314.04), (-164.7, 314.32), 13.0)]
+GUERITE = (113.6, 110.4)
 # deux petits corps accolés à l'aérogare, trop petits pour les immeubles du plan (relevé, égout 7 m)
 ANNEXE = [(-79.4, 122.9), (-66.6, 122.9), (-66.6, 126.5), (-68.3, 126.5), (-68.3, 129.7), (-79.4, 129.7)]
 QUAI = 2.0                         # y où s'arrête le pavillon bas : devant, c'est le quai praticable de `bourbon` (T715)
@@ -131,14 +140,29 @@ class Esplanade(B.Brouillon):
         for a in sorted(self.d['ville']['arbres'], key=lambda a: (round(a['p'][1]), a['p'][0])):
             if all(math.dist(a['p'], b['p']) >= ECART_ARBRES for b in gardes) and not self.p.lire(self.p.elargir(self.trou, 2.0), *a['p']): gardes.append(a)
         self.d = {**self.d, 'ville': {**self.d['ville'], 'arbres': gardes}}
-        super().arbres_releve(x0, x1, y0, y1)
+        super().arbres_releve(x0, x1, y0, y1); self.alleger_houppiers()
+        NE.feuillages(self.H, [((113.7, 62.2), (113.7, 75.6), (1, 0), 1.7), ((113.7, 75.6), (67.0, 74.9), (0, 1), 1.7), ((70.95, 61.6), (113.7, 62.2), (0, -1), 1.7), ((66.95, 74.9), (66.95, 47.8), (-1, 0), 1.7),
+                               ((70.7, 107.1), (70.7, 91.7), (-1, 0), 1.8), ((136.0, 196.0), (136.0, 184.8), (-1, 0), 3.4)])
         self.vertes = [c for c, _ in self.p.contours(self.p.herbe, 0.5, 25.0)]
         # l'aire ne s'arrête que sur ses bords : un bâtiment pris dedans se traverserait
         for c, _ in self.p.immeubles:
             x0, x1, y0, y1 = (f(q[i] for q in c) for i in (0, 1) for f in (min, max))
             x, y = (x0 + x1) / 2, (y0 + y1) / 2
             # une boîte à la boîte englobante (les emprises sont dans l'axe), leurs murs débordent les bandes de `remplir`
-            if any(PLN.dans_boite(b, x, y, -3) for b in self.aire): self.solide(x, y, (x1 - x0) / 2 + 0.2, (y1 - y0) / 2 + 0.2, 'zone-pavillon', 8.0)
+            if any(PLN.dans_boite(b, x, y, -3) for b in self.aire): self.solide(x, y, (x1 - x0) / 2 + 0.2, (y1 - y0) / 2 + 0.2, 'zone-pavillon', 3.0 if any(c is q and k in ('commissariat', 'terrasse') for _, q, k in self.edifices) else 8.0)
+
+    def alleger_houppiers(self):
+        """Le dessus de la nappe basse, que personne ne voit d'en dessous, s'en va partout ; la carte du coeur, dès deux voisins à moins de `PROCHE` ; une charpentière
+        aussi, dès quatre. Les tirages, eux, sont déjà faits : les autres cartes ne bougent pas."""
+        H, P = self.H, [q[:2] for q in self.troncs]; n = 60
+        if H.n() != n * len(P): raise SystemExit('esplanade : %d sommets de houppiers pour %d arbres' % (H.n(), len(P)))
+        ote = lambda v: {4 * f + k for f in (12,) + (10, 11) * (v > 1) + (2, 3) * (v > 3) for k in range(4)}; A = {q: [] for q in H.a}; o = 0; I = []
+        for i, p in enumerate(P):
+            x = ote(sum(math.dist(p, q) < PROCHE for q in P) - 1); S = [k for k in range(n) if k not in x]; m = {i * n + k: o + j for j, k in enumerate(S)}; o += len(S)
+            for q, c in H.attrs.items():
+                for k in S: A[q] += H.a[q][(i * n + k) * c:(i * n + k + 1) * c]
+            I += [m[k] for k in H.idx[i * 90:(i + 1) * 90] if k in m]
+        H.a, H.idx = A, I
 
     # --------------------------------------------------------------- volumes
     def acrotere(self, c, z, h=0.9):
@@ -177,6 +201,17 @@ class Esplanade(B.Brouillon):
         if n[0] < 0.9 and n[1] > -0.9 or L < 3 or a[0] < -170: return False
         FA.ministere(self.nu, a, b, e, 130 - a[1] if n[0] > 0.9 else 1e9, self.fin_min); return True
 
+    def hotel(self, c, nom):
+        """Un notable à façade sur rue ; ses mitoyens restent nus, les côtés libres (la cour et le jardin d'Autriche, l'angle de Finlande) ont des croisées à fleur."""
+        z, toit, hr, rue = HOTELS[nom]
+        def habit(a, b, n, L, e):
+            if n[0] * rue > 0.9 and abs(a[0]) < 137: getattr(NE, nom)(self.nu, a, b, e, self.fin_min); return True
+            if L < 2 or nom not in ('finlande', 'autriche') or a[0] > 165.5 and n[0] > 0: return False
+            if nom == 'finlande': NE.finlande(self.nu, a, b, e, self.fin_min, False)
+            else: NE.flanc(FA.Mur(self.nu, a, b, self.fin_min), e, NE.NIVEAUX_AUTRICHE)
+            return True
+        self.masse(self.simple(c), 0, z, toit, hr, habit=habit)
+
     def immeubles_pierre(self):
         FA_, tout, vide = self.FA, self.FA.poser_rez_plat, ReliefRenvoi(None)
         def rez_plat(m, p, N, G, sa, sb, *k):
@@ -188,9 +223,13 @@ class Esplanade(B.Brouillon):
             if k == 'aerogare': self.aerogare(c)
             elif k == 'ministere': self.masse(c, 0, 14.2, 'mansard', 3.2, habit=self.ministere)
             elif k == 'pavillon': self.masse(net(couper(c, 1, QUAI, 1)), 0, 5.0, habit=lambda a, b, n, L, e: FA.pavillon(self.nu, a, b, e, self.fin_gare) if n[0] > 0.9 or n[1] < -0.9 else False)
-            elif k == 'poste': x, y = (round(sum(v[i] for v in c) / len(c)) for i in (0, 1)); self.masse([(x - 2.4, y - 2.4), (x + 2.4, y - 2.4), (x + 2.4, y + 2.4), (x - 2.4, y + 2.4)], 0, 5.0, socle=True)
-            elif k: self.masse(c, 0, k, socle=True); self.acrotere(c, k, 0.5)
-        self.masse(ANNEXE, 0, 7.0, socle=True); self.acrotere(ANNEXE, 7.0, 0.5); self.solide(-73.0, 124.7, 6.6, 2.0, 'zone-pavillon', 7.0); self.solide(-73.85, 128.2, 5.75, 1.7, 'zone-pavillon', 7.0)
+            elif k == 'poste': NE.poste(self, math.copysign(9.0, c[0][0]), 515.5)
+            elif k == 'commissariat': NE.commissariat(self, self.simple(c)); NE.guerite(self, *GUERITE)
+            elif k == 'terrasse': NE.terrasse(self, self.simple(c))
+            elif k in HOTELS: self.hotel(c, k)
+        NE.annexe(self, ANNEXE); NE.cloture(self, 136.0, 148.6, 167.0, 184.7, 196.0)
+        for a, b, h in RUE_LATERALE: NE.cote_de_rue(self.nu, a, b, h, self.fin_min)
+        self.solide(-73.0, 124.7, 6.6, 2.0, 'zone-pavillon', 7.0); self.solide(-73.85, 128.2, 5.75, 1.7, 'zone-pavillon', 7.0)
         for y, e in RAMPES: self.rampe(y, e)
         super().immeubles_pierre()
 
@@ -237,13 +276,13 @@ class Esplanade(B.Brouillon):
         tour = flou(L(p.masque(self.pelouses)), 1.1); Fe.ombre = np.maximum(Fe.ombre, np.round(np.clip(tour * ~herbe * 0.55, 0, 0.3) * 24) / 24); self.profil = Bordures(self.pelouses)
 
     def _matieres(self, mailles, textures, mats, copies):
-        super()._matieres(mailles, textures, mats, copies); mailles.append(dict(nom=self.nom + '-edifices', mat='vcFlatP', m=self.nu))
+        super()._matieres(mailles, textures, mats, copies); BB.BR.VS.joindre(self.nu, self.Q)
+        for bout, q in zip(('', '-sud'), trancher(self.nu, 'y', COUPE_SUD)): mailles.append(dict(nom=self.nom + '-edifices' + bout, mat='vcFlatP', m=q))
         BB.BR.VS.joindre(self.fin, self.fin_min); rues = trancher(self.fin, 'x', 0.0)
         fins = [(k + bout, q) for k, m, v in (('gare', self.fin_gare, COUPE_GARE), ('constantine', rues[0], COUPE_RUE), ('fabert', rues[1], COUPE_RUE)) for bout, q in zip('12', trancher(m, 'y', v))]
         for k, m in fins: mailles.append(dict(nom='%s-fin-%s' % (self.nom, k), mat='vcFlatP', m=m, portee=PORTEE))
         # la barrière que le jeu lève et couche à la porte d'`invalides`, sans solide : elle dessine ce qui arrête au bout du passage
         P = ReliefRenvoi(self.O, (1, 1, 1), FC.RENVOI, 0.4); RA.barriere(Repere(P, 0.0, PORTE, 0.0), -7.4, 7.0, 0.0, False, 4.8); mailles.append(dict(nom='porte-invalides', mat='vcFlat', m=P))
-        BB.BR.VS.joindre(self.nu, self.Q)
 
 
 def construire(nom, fiche):
