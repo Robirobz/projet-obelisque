@@ -291,13 +291,13 @@ export function solidesRame(): { fixes: SolidShape[]; portes: SolidShape[]; quai
   // Barrière invisible au bord est du quai 1-2 uniquement quand la rame est partie (empêche de marcher dans le vide voie 2)
   const quaiVide: SolidShape[] = [boiteLocale(xO - 0.14, y0, xO + 0.06, y1, zH, 'zone-train-vide')];
 
-  // Aire marchable couvrant le seuil quai 1-2 ↔ intérieur de la rame (x = -11,35..-8,05)
-  const { x, y } = lazareMonde(xVoie - 0.1, (y0 + y1) / 2);
+  // Aire marchable recouvrant largement le bord du quai 1-2 (x = -11,72) et l'intérieur de la rame (x = -12,60..-8,00)
+  const { x, y } = lazareMonde(xVoie - 0.7, (y0 + y1) / 2);
   const aire: BoxShape = {
     kind: 'box',
     x: Math.round(x * 100) / 100,
     y: Math.round(y * 100) / 100,
-    hw: 1.65,
+    hw: 2.3,
     hh: Math.round((longueur / 2) * 100) / 100,
     ca: LAZARE_O.ca,
     sa: LAZARE_O.sa,
