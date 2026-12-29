@@ -1,8 +1,8 @@
 """T750 (docs/lieux/devantures-hd.md, « Le restaurant ») : le dedans des restaurants français, bistrots et brasseries, téléchargé une fois pour toutes les adresses.
 
 Même contrat que `metier_boulangerie.py` : un atlas (matières, mur du fond, images), des pièces à taille réelle dans leur repère (`PIECES`), une salle
-dessinée à l'adresse (`salle`), une boutique modèle où la lumière des pièces est cuite (`modele`). Une table se compose : le plateau (`table-…`), deux
-couverts, ce qu'il y a au milieu, les chaises ; deux adresses n'ont donc jamais la même. Pièces neutres et typées : tableau de la fiche."""
+dessinée à l'adresse (`salle`), une boutique modèle où la lumière des pièces est cuite (`modele`). Une table réunit le plateau (`table-…`), deux
+couverts, ce qu'il y a au milieu et les chaises ; deux adresses n'ont donc jamais la même. Pièces neutres et typées : tableau de la fiche."""
 import math, random
 
 import numpy as np

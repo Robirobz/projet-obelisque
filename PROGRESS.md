@@ -9123,6 +9123,17 @@ Mode d'emploi et chiffres : `docs/lieux/devantures-hd.md`, « Une seconde boulan
 
 Non vérifié : iPhone, nuit, temps d'image, paquet absent pour cette boutique (seule la HD éteinte a été vue). Non lancés : `regression`, `multi`, `ab`, `perf`, vitest entier.
 
+## B1108 : dehors de Land&Donkeys et du Roi du Pot-au-Feu repris après relecture (29 déc., builder-devanture)
+Règles tirées : `docs/lieux/devantures-hd.md`, « Les bouts et la teinte ». Même version (v1) : ces deux paquets ne sont pas dans `origin/main`. Paquets des métiers et des deux lieux identiques à l'octet, dedans non touché.
+
+**Land&Donkeys.** Jour de 4 cm à chaque bout, du sol au bandeau : retours arrêtés à - 0,03 m, pierre à - 0,063 à - 0,071. Ils vont à - 0,1. Bouts des deux moulures fermés (on voyait la pierre à travers). 5 613 triangles (5 601), 86 680 octets.
+
+**Le Roi du Pot-au-Feu.** Store aux cotes du simple (tombant de 44 cm), enseigne redessinée avec sa graisse, son espacement et sa hauteur (29,9 cm) : nom de 128 à 931 px à 11 m, contre 128 à 929 en simple et 218 à 1 062 avant (cadrage de 844 px à x2). Pixels médians, simple / avant / après : lambrequin (113, 16, 21) / (181, 34, 36) / (91, 3, 17) sous un nuage ; un essai presque de la même teinte donnait (128, 11, 19) en pleine clarté. Poteau (22, 2, 2) / (79, 46, 29) / (25, 11, 13). Cran de la joue fermé : le dessous suit la pente. 5 984 triangles (5 982), 65 492 octets.
+
+**Essai** `b1108-retours` (6 adresses) : rouge sur l'ancien paquet d'Amsterdam (26 hauteurs à chaque bout), vert sur le nouveau et sur les cinq autres. `t553-commerces` était rouge pour « se compose » dans une docstring du métier restaurant.
+
+Non vérifié : iPhone, nuit. Non lancés : `regression`, `multi`, `ab`, `perf`, vitest entier.
+
 ## T750 : le restaurant, deuxième intérieur partagé (29 déc., builder-interieur)
 Métier `restaurant` v1 et sa première adresse, Le Roi du Pot-au-Feu (`vignon` v12, puis v14 une fois réuni à T732). Pièces, emploi et défauts : `docs/lieux/devantures-hd.md`, « Le restaurant » ; l'adresse : `docs/lieux/vignon.md`.
 

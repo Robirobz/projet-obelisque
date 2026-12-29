@@ -44,14 +44,20 @@ Précisions du contrat, posées par le moteur :
 
 **Une autre boutique** : une recette dans `tools/lieux/<nom>/pres.py` ; une ligne de `paquet.pres` (`cle`, `version`, `x`, `y`, `nx`, `ny`, `demi`, `haut` : plafond de la pièce) ; les maillages qui cèdent dans `paquet.pres_coupe` : `entiers` (triangle par triangle), `tailles` (murs coupés aux côtés et au plafond), `fonds` (toile cachée derrière ces murs, sur toute sa hauteur). Le lieu change de version.
 
+**Les bouts et la teinte (B1108)**, à vérifier à chaque adresse :
+- **Le retour de chaque bout entre de 3 cm dans la pierre voisine**, du sol au haut du bandeau. La pierre n'est pas partout au même fond : à zéro rue du Havre, rue Vignon et boulevard Malesherbes, à 6 ou 7 cm derrière la façade rue d'Amsterdam (`PIERRE`), où des retours arrêtés à 3 cm laissaient voir le ciel. Le bout des moulures se ferme aussi (`A.face`). Essai : `b1108-retours.test.mjs` lit toutes les adresses de `pres`, une nouvelle y entre seule ; il ne voit ni les moulures ni un jour de moins de 5 cm de haut.
+- **Les teintes se règlent sur photo**, HD éteinte puis allumée à la même pose, jamais d'après le RVB de la fiche : l'affichage éclaircit les tons sombres. Comparer sous le même ciel : le lambrequin simple ne bouge pas avec les nuages, la HD si.
+- **L'enseigne reprend `LETTRES` de `enseignes_rue.py`** (graisse, espacement) et la hauteur de lettre du simple : sinon le nom change de largeur à l'échange.
+- **Dessous de store** : le faire suivre la pente. À plat, il dépasse sous la joue et y ouvre un cran, vu de côté ; les deux Paulo ont ce même dessin (lu dans leurs recettes, pas photographié), non repris.
+
 | | Triangles | Octets | Textures | Appels |
 |---|---|---|---|---|
 | Théma | 5 842 | 223 948 | 3,88 Mio | 2 |
 | Edenne | 4 346 | 166 012 | 3,88 Mio | 2 |
 | Paulo (v1, avant T741) | 5 968 | 197 624 | 3,88 Mio | 2 |
 | Paulo, bd Malesherbes (T742) | 5 987 | 78 184, plus le métier (131 132) | 3,34 Mio, dont métier 1,95 | 3 |
-| Le Roi du Pot-au-Feu, rue Vignon (T750) | 5 982 | 63 624, plus le métier (184 220) | 3,48 Mio, dont métier 1,95 | 3 |
-| Land&Donkeys, rue d'Amsterdam (T745) | 5 601 | 86 200, plus le métier (131 132) | 3,34 Mio, dont métier 1,95 | 3 |
+| Le Roi du Pot-au-Feu, rue Vignon (T750) | 5 984 | 65 492, plus le métier (184 220) | 3,48 Mio, dont métier 1,95 | 3 |
+| Land&Donkeys, rue d'Amsterdam (T745) | 5 613 | 86 680, plus le métier (131 132) | 3,34 Mio, dont métier 1,95 | 3 |
 
 `havre` v22 : 2 017 708 octets (v21 : 2 015 724). **Éteintes, 80 triangles de plus qu'avant** (59 867 au pire endroit, 59 787 en v21) : les murs et la toile qui passent d'une boutique à l'autre sont partagés au bord de chaque pièce. L'image éteinte est celle de `origin/main` aux cinq poses : seuls passants, voitures, ombres et personnage diffèrent, comme entre deux photos de `main`.
 
@@ -172,7 +178,7 @@ Les autres sont neutres. Trattoria : `table-vichy`, `bougie`, `carafe`. Brasseri
 
 **11 m** : un essai non gardé (trois tables à la vitre, une au fond, une ronde, comptoir, tireuse) tient en 5 847 triangles et 52 236 octets, sans trou aux murs ni au plafond ; photographié avec des pièces un peu plus légères (5 711), refusées ensuite. La chaise coûte le plus : quatre suffisent, et une grande salle paraît alors un peu vide.
 
-**Défauts** : nappes blanches du fond presque nues ; reflets des miroirs peints, donc fixes ; l'ardoise cache un peu le comptoir ; comptoir et banquette clairs, unis ; chaises aux tubes anguleux de très près ; `table-ronde`, `table-bois`, `bouteilles-1`, `tireuse` vues dans le jeu au seul essai de 11 m ; `verres`, `bougie`, `cadre-3` jamais vues dans le jeu telles que publiées. À l'échange, le rouge du store s'éclaircit et le dedans change d'un coup.
+**Défauts** : nappes blanches du fond presque nues ; reflets des miroirs peints, donc fixes ; l'ardoise cache un peu le comptoir ; comptoir et banquette clairs, unis ; chaises aux tubes anguleux de très près ; `table-ronde`, `table-bois`, `bouteilles-1`, `tireuse` vues dans le jeu au seul essai de 11 m ; `verres`, `bougie`, `cadre-3` jamais vues dans le jeu telles que publiées. À l'échange, le dedans change d'un coup ; le dehors garde ses teintes (B1108), à un peu près : le store HD fonce sous un nuage, le simple non.
 
 ## Intérieurs à part
 Un intérieur demandé par le propriétaire pour une adresse précise, différent du standard de son métier. Il n'appartient qu'à cette adresse.

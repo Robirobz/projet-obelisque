@@ -28,6 +28,7 @@ Bounds per shop: 6,000 triangles, 2 meshes (3 when its inside is a shared trade'
 
 Self-check before handing back:
 - Photos at 11.5 m and 12.5 m (switch), 3 m facing, 3 m at 45 degrees, and the neighbours in frame: no doubled letters seen from the side, no lamp or shelf over a title, no repeated board, no gap at the joints with the wall, the ceiling or the next shop, no grey wall through the glass.
+- Both ends seen from the side, ground to top: the returns enter the stone by 3 cm (its depth changes with the street, measure it), mouldings are capped, no slit of sky; `npx vitest run b1108`. Tints and sign width compared with the simple front at the same pose, under the same sky.
 - Goods read as their trade at a glance, with irregular shapes and shades: smooth identical ones look like toys (the pilot's main flaw).
 - No real brand, logo or advert: game names only. No readable text in the shape of a phone number, address or web site.
 - With HD off, or its pack missing, the simple front is whole and unchanged.
