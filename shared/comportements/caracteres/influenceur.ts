@@ -18,9 +18,16 @@ export const ECRAN = { x: POSTE.x - 1.2, y: POSTE.y - 3.3 }, PIED = { x: POSTE.x
 /** Là où il accepte de vous suivre : à moins de SUIT_MAX du trépied, sans passer le bord du bassin derrière lui. */
 export const SUIT_MAX = 14, SUIT_Y = 54.5, SUIT_ECART = 2.2;
 const COURSE = 3, FLANE = 0.9, SUIT_S = 25;
+/** Il ne touche au trépied (pousser, prendre, poser) qu'à portée de bras ; il s'arrête à BRAS m. */
+export const PORTEE = 0.8, POUSSE = 0.3; const BRAS = 0.62;
 
 function marche(c: Caractere, x: number, y: number, allure: number): void { c.allure = allure; va(c, x, y); }
 const arrive = (c: Caractere, p: Ped): boolean => det.hypot(p.st.x - c.bx, p.st.y - c.by) < 0.5;
+/** S'approche du trépied, ou de sa place, par le côté où il est ; vrai : sa main l'atteint. */
+function aPortee(c: Caractere, p: Ped, x: number, y: number, allure: number): boolean {
+  const dx = p.st.x - x, dy = p.st.y - y, d = det.hypot(dx, dy), k = d > 0.1 ? BRAS / d : 0;
+  marche(c, x + dx * k, y + dy * k, allure); return d < PORTEE;
+}
 function pose(c: Caractere, x: number): void {
   const libre = STATICS.every(o => staticGap(o, x, PIED.y) > 0.5);
   c.ax = libre ? x : PIED.x; c.ay = PIED.y; c.ah = Math.PI / 2; c.cas = 0;
@@ -38,7 +45,7 @@ export const conduiteInfluenceur: Conduite = (s: Caracteres, c: Caractere, p: Pe
   c.pivot = 5;
   if (c.e === INIT) {
     // au début, ou après un câlin : le trépied sous le bras, il le rapporte d'abord
-    if (c.ah && c.cas) { etape(c, RENTRE); marche(c, ECRAN.x, ECRAN.y, PAS); } else { pose(c, c.ah ? c.ax : PIED.x); reprend(c); }
+    if (c.ah && c.cas) { etape(c, RENTRE); aPortee(c, p, PIED.x, PIED.y, PAS); } else { pose(c, c.ah ? c.ax : PIED.x); reprend(c); }
     return;
   }
   if (c.e === MARCHE && !c.reste && gene(c, p, e)) {
@@ -77,15 +84,15 @@ export const conduiteInfluenceur: Conduite = (s: Caracteres, c: Caractere, p: Pe
     geste(c, G.REFAIT);
     const id = c.temps < 2 ? P.ON_LA_REFAIT : P.ENCORE_UNE, dit = c.derniere === id && s.t - c.dite <= c.te;
     if (!dit) dire(s, c, id, p, e);
-    if (c.te > (dit ? 2.2 : 6)) { if (c.temps === 2) { etape(c, TREPIED); marche(c, ECRAN.x, ECRAN.y, PAS); } else reprend(c); }
+    if (c.te > (dit ? 2.2 : 6)) { if (c.temps === 2) etape(c, TREPIED); else reprend(c); }
     return;
   }
   if (c.e === TREPIED) {
-    marche(c, ECRAN.x, ECRAN.y, PAS);
-    if (!arrive(c, p) && c.te < 8) return;
     c.face = cap(p, c.ax, c.ay);
+    if (c.geste !== G.TREPIED && !(aPortee(c, p, c.ax, c.ay, PAS) && tourne(c, p)) && c.te < 8) { geste(c, G.REPOS); return; }
+    va(c, p.st.x, p.st.y);
     if (c.geste !== G.TREPIED) { geste(c, G.TREPIED); c.te = 0; return; }
-    if (c.te > 1) { pose(c, c.ax === PIED.x ? PIED.x + 0.3 : PIED.x); reprend(c); }
+    if (c.te > 1) { pose(c, c.ax === PIED.x ? PIED.x + POUSSE : PIED.x); reprend(c); }
     return;
   }
   if (c.e === RESTE) {
@@ -97,22 +104,25 @@ export const conduiteInfluenceur: Conduite = (s: Caracteres, c: Caractere, p: Pe
       return;
     }
     c.face = cap(p, e.x, e.y); dire(s, c, P.RESTEZ, p, e);
-    if (det.hypot(e.x - c.k, e.y - c.note) > 3) { etape(c, SUIT); c.cas = 1; }
+    if (det.hypot(e.x - c.k, e.y - c.note) > 3) etape(c, SUIT);
     else if (c.te > 12) { c.reste = 1; reprend(c); }
     return;
   }
   if (c.e === SUIT) {
     const dx = e.x - p.st.x, dy = e.y - p.st.y, d = det.hypot(dx, dy);
-    c.cas = 1; c.ax = p.st.x; c.ay = p.st.y; c.ah = p.st.h; geste(c, G.TREPIED_PORTE);
+    // il va d'abord prendre le trépied
+    if (!c.cas && aPortee(c, p, c.ax, c.ay, COURSE)) c.cas = 1;
+    if (c.cas) { c.ax = p.st.x; c.ay = p.st.y; c.ah = p.st.h; geste(c, G.TREPIED_PORTE); } else geste(c, G.REPOS);
     // il ne vous suit ni trop loin (la chaussée est au-delà), ni derrière le bassin, ni au volant
     if (c.te > SUIT_S || e.y > SUIT_Y || det.hypot(e.x - PIED.x, e.y - PIED.y) > SUIT_MAX || (e.vehicule !== V_PIED && e.v > 2)) {
-      c.reste = 1; etape(c, RENTRE); marche(c, ECRAN.x, ECRAN.y, PAS); return;
+      c.reste = 1; etape(c, RENTRE); return;
     }
+    if (!c.cas) return;
     if (d > SUIT_ECART + (c.marche ? 0 : 0.8)) marche(c, e.x - dx / d * SUIT_ECART, e.y - dy / d * SUIT_ECART, 1.8);
     else { va(c, p.st.x, p.st.y); c.face = cap(p, e.x, e.y); }
     return;
   }
-  marche(c, ECRAN.x, ECRAN.y, PAS);
+  const la = aPortee(c, p, PIED.x, PIED.y, PAS);
   if (c.cas) { c.ax = p.st.x; c.ay = p.st.y; c.ah = p.st.h; geste(c, G.TREPIED_PORTE); }
-  if (arrive(c, p) || c.te > 25) { pose(c, PIED.x); reprend(c); }
+  if (la || c.te > 25) { pose(c, PIED.x); reprend(c); }
 };

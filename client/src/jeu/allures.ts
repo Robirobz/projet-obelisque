@@ -39,7 +39,7 @@ export function renderAllures(dt: number): void {
   for (let k = 0; k < qui.length; k++) {
     const c = caracteres.c[qui[k]], slot = SLOT_PED + c.rang, lot = objets.lots[k]; lot.vider();
     enPlace[k] = la && aPortee(hypot(c.poste.x - camera.position.x, c.poste.y + camera.position.z), enPlace[k] === 1) ? 1 : 0;
-    if (enPlace[k]) fixes[k](c);
+    if (enPlace[k]) fixes[k](c, dt);
     const p = la && c.rang >= 0 && shown(c.rang) ? peds[c.rang] : null, corps = p ? people.habille(slot) : -1;
     pres[k] = p && corps >= 0 && aPortee(hypot(p.st.x - camera.position.x, p.st.y + camera.position.z), pres[k] === 1) ? 1 : 0;
     if (!pres[k] || !os.lire(slot)) continue;

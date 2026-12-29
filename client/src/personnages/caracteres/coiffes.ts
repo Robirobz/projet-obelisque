@@ -1,5 +1,6 @@
 // Les couvre-chefs des personnages à caractère (T857b, T859b) : béret, casquette plate, bob. Une grille recousue sur le tour de tête du
 // corps affiché, cheveux compris, et portée par l'os de la tête : elle suit chaque hochement et ne laisse rien dépasser.
+import type * as THREE from 'three';
 import { B } from '../squelette';
 import type { Atelier, Mesures } from './allure';
 
@@ -19,10 +20,10 @@ function tour(m: Mesures): Tour {
 interface Rang { r: number; y: number; dx?: number; dz?: number; visiere?: number }
 const COLS = 21;
 /** Coud une coiffe, du centre du dessus vers le bord ; `couleur` par rang. */
-function coiffe(at: Atelier, rangs: readonly Rang[], couleur: (rang: number) => number): void {
+function coiffe(at: Atelier, rangs: readonly Rang[], couleur: (rang: number) => number, forme?: (o: THREE.Vector3, t: Tour, rang: number) => void): void {
   at.vetement({ large: COLS, haut: rangs.length, os: [B.head], couleur: (_i, j) => couleur(j), coudre(m, i, j, out, w) {
     const t = tour(m), q = rangs[j], a = (i / (COLS - 1) - 0.5) * 2 * Math.PI, c = Math.cos(a), av = Math.max(0, c) ** 1.5;
-    out.set(t.x + (q.dx ?? 0) + (t.a + 0.012) * q.r * c + (q.visiere ?? 0) * av, t.haut + q.y - (q.visiere ? 0.02 * av : 0), (q.dz ?? 0) - (t.b + 0.012) * q.r * Math.sin(a)); w[0] = 1;
+    out.set(t.x + (q.dx ?? 0) + (t.a + 0.012) * q.r * c + (q.visiere ?? 0) * av, t.haut + q.y - (q.visiere ? 0.02 * av : 0), (q.dz ?? 0) - (t.b + 0.012) * q.r * Math.sin(a)); w[0] = 1; forme?.(out, t, j);
   } });
 }
 /** Béret : large galette qui tombe sur l'oreille droite, bord roulé, petite queue au milieu. */
@@ -37,4 +38,10 @@ export function casquette(at: Atelier, teinte: number, visiere: number): void {
 /** Bob : calotte droite, ruban, bord qui tombe tout autour. */
 export function bob(at: Atelier, teinte: number, ruban: number): void {
   coiffe(at, [{ r: 0.02, y: 0.03 }, { r: 0.7, y: 0.028 }, { r: 0.98, y: 0.008 }, { r: 1.05, y: -0.045 }, { r: 1.07, y: -0.05 }, { r: 1.09, y: -0.078 }, { r: 1.1, y: -0.08 }, { r: 1.42, y: -0.118 }, { r: 1.68, y: -0.162 }], j => j === 4 || j === 5 ? ruban : teinte);
+}
+/** Grand chapeau de feutre : calotte pincée de `haut` m au-dessus du crâne, ruban, bord de `bord` fois le tour de tête qui plonge devant et
+ *  derrière (m) ; `penche` : relevé à gauche, bas sur l'oreille droite (m par m). */
+export function capeline(at: Atelier, teinte: number, ruban: number, { bord, haut, plonge, penche = 0 }: { bord: number; haut: number; plonge: number; penche?: number }): void {
+  const rangs: Rang[] = [{ r: 0.03, y: haut - 0.022 }, { r: 0.55, y: haut }, { r: 0.92, y: haut - 0.02 }, { r: 1.04, y: -0.03 }, { r: 1.07, y: -0.034 }, { r: 1.09, y: -0.074 }, { r: 1.09, y: -0.078 }, { r: bord * 0.75, y: -0.08 }, { r: bord, y: -0.07 }, { r: bord - 0.05, y: -0.079 }];
+  coiffe(at, rangs, j => j === 4 || j === 5 ? ruban : teinte, (o, t, j) => { const u = Math.max(0, rangs[j].r - 1.1) / (bord - 1.1), c = (o.x - t.x) / ((t.a + 0.012) * bord); o.y -= plonge * u * 2.4 * c * c + penche * o.z; });
 }
