@@ -1,16 +1,24 @@
 // Le pas des personnages à caractère (T856a) : le seul endroit où leur est passé ce que fait le joueur (`Entree`).
 import { V_COURSE, V_MOTO, V_PIED, V_TROTT, V_VOITURE } from '@shared/comportements/caracteres/etat';
 import { stepCaracteres } from '@shared/comportements/caracteres/pas';
-import { TAXI_GAREE } from '@shared/comportements/caracteres/postes';
+import { TAXI, TAXI_GAREE } from '@shared/comportements/caracteres/postes';
 import { hypot } from '@shared/maths';
 import { F1_SLOT, MOTO_SLOT } from '@shared/proto';
 import { PARKED } from '@shared/world';
+import { honk } from '../audio';
 import { enNoel } from '../decor/noel';
 import { caracteres, degats, entree as e } from './caracteres';
 import { AI_N, cars, DT, pedGo, peds, pedVus, walker } from './monde';
 import { enTrott } from './trottinette';
 import { driving, mode } from './voiture';
 
+/** Coups de klaxon du taxi déjà joués (son compteur, `Caractere.klaxons`). */
+let sonnes = 0;
+/** À sa voiture, plus faible avec la distance (comme les voitures automatiques). */
+function klaxonTaxi(): void {
+  const n = caracteres.c[TAXI].klaxons; if (n === sonnes) return;
+  sonnes = n; const a = PARKED[TAXI_GAREE]; honk(Math.max(0, 1 - hypot(a.x - e.x, a.y - e.y) / 40), 1.08);
+}
 /** Juste après stepNpcs (pas.ts) : leur consigne passe avant toute autre. */
 export function pasCaracteres(): void {
   if (!enNoel()) {
@@ -20,6 +28,7 @@ export function pasCaracteres(): void {
     e.voiture = auVolant ? driving : -1; e.chocs = auVolant ? degats.de(driving) : 0;
     e.taxiChocs = degats.de(cars.length + AI_N + TAXI_GAREE); e.taxiLa = !PARKED[TAXI_GAREE].vide;
     stepCaracteres(caracteres, peds, pedVus, pedGo, e, DT);
+    klaxonTaxi();
   }
   e.emote = -1; e.klaxon = 0;
 }
