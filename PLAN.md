@@ -24,7 +24,6 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 | ID | Task | Status | Owner | Notes |
 |---|---|---|---|---|
 | T785 | **`esplanade`** | review | builder-visual | 1-3 (`docs/details-esplanade.md`) |
-| T785 | **`esplanade`** | review | builder-visual | 1-2 (`docs/details-esplanade.md`) |
 | T787 | **`invalides`** | review | builder-visual | 1, 2 (`docs/details-invalides.md`) |
 | T783 | **`bourbon`** | review | builder-visual | 1-4 (`docs/details-bourbon.md`) |
 | T856–T860 | **Cinq piétons mémorables** (propriétaire, 29 déc. : « Lance les cinq ») ; état, ordre, réserve B1228–B1239 : `docs/personnages-memorables.md` | doing | | |
