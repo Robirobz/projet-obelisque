@@ -326,7 +326,6 @@ Owner, 23 Dec: everything about multiplayer and the server deployment is for lat
 | B1112 | (B1101) Loose leaf tufts, small trees: shared model, 19 packs | todo |
 | B1113 | (B1101) Façade piece drawn twice, 8 cm apart, `maubeuge3` (-58; 417) | todo |
 | B1085 | (T738) Ouvrir `paix` : raccord avec `vendome` (`docs/lieux/paix.md`), bras Capucines/Casanova et hôtels d'angle | todo |
-| B1125 | (B1100, review of PR #330) A car relaunched onto the big pyramid can stay trapped on the glass by the basin rim (5 of 199); it rears up 50° on a relaunch; the B1100 test never drives away; `jeu.md:64` outdated | in progress |
 | B1111 | (B1100) Finding the free place of a bounce: 40 to 65 ms at the Louvre, now under 2 ms, same places over 4,992 flights. Not seen on an iPhone | review |
 | B1125 | (B1100) A car could stay trapped on the Louvre glass or between two basins, and reared 50 degrees on a small bounce: it hops free after 0.6 s of throttle or brake (away in 5 s at most), stays near level, no 28 m jump. Not seen on an iPhone | review |
 | B925 | T650: a place added after a server redeploy at `ZONES_PROTO` 12 opens on a server that lacks it: redeploy after all six, or raise the level | todo |
