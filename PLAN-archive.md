@@ -12,6 +12,7 @@ dans nos T20 (coup de pied), T19 (riposte), T16 (détails) et T17 (conduite au j
 Dans le texte des rangées `-main`, les numéros sont ceux de `main` d'avant la fusion.
 
 ## Done (one line per merged task, newest first)
+- **T873** (29 déc.) : `montmartre`, façades : une ligne par maison, 36 devantures ordinaires sans nom, `numeros/` branché, rue Vivienne ouverte jusqu’aux murs ; +12 011 triangles, +198 076 octets. Reste : B1261, B1262. Non vu sur iPhone.
 - 29 Dec: T776–T780 (PR #365) : quatre intérieurs partagés de plus (vêtements, café, beauté, bijoux) et le banc d'un métier sans adresse ; relecture à froid après la fusion.
 - **T828** (29 déc.) : `capucines`, dessin 1 : hauteurs mesurées, pignons fermés, terrasses vitrées ôtées des immeubles, neuf rues latérales ouvertes (B1201), trottoirs d'enrobé. Lieu fermé, pas relu ; rendu non mesuré, rien vu sur iPhone. Plafond connu `garnier > capucines` de `t715-murs` relevé de 159 à 164 : même mur, à ôter au raccord (B1216).
 - 29 Dec: T767 (PR #353, reviewed), HD shop fronts: the room of Edenne and Théma, and of any future lone shop, has its light computed once on arrival; same picture by eye, extra frame time at 3 m from 20-26 to 4-7 % (software renderer, hidden pixels skipped). After the review, tests pin the room's brightness and « no HD front in the Grand Prix places ». Not run: rendering tests, iPhone, night. Open: B1142.

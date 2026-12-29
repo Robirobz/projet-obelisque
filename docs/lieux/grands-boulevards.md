@@ -21,6 +21,8 @@ Ordre par lieu : volumes et sol, commerces recoupés, façades, devantures (un n
 | B1200 | `brouillon.py` (about line 120): `genre: boulevard` with `repere` loses the hand-kept `aire` and buildings; the new places use `genre: rue` (T800, T801, T805) |
 | B1217, B1226 | `capucines`: 13 glazed terraces (tried as plain volumes in T853: opaque boxes, removed; positions in `capucines-commerces.md`) and the open-air tables, removed too, to put back in front of the real cafés |
 | B1248 | `capucines`: the far façade of rue de Marivaux (T865) floats 0 to 20 m beyond the end of the ground: extend the ground before `capucines` opens alone, remove façade and ground when `montmartre` is connected |
+| B1261 | `boutiques_capucines.py` and `boutiques_montmartre.py` share duplicated code: one common file |
+| B1262 | `montmartre`: side streets repeat their ground floors (about 7,000 triangles to vary them), no dormers on the boulevards (t847 should measure at the cornice); thin slit of sky between two houses at 8 bd Montmartre; 16-18 Italiens reads as an ordinary house, the real one is white with tall pilasters |
 | B1225 | `_barrer` puts no barrier within 4.5 m of the gate line, even far from the gate (worked around with bollards in `montmartre`) |
 | B1227 | `capucines`: street lamps nearly black, side streets flat, painted windows above the first floor; `style.caches` once the place is finished |
 | B1218 | `capucines` → `montmartre`: empty horizon at the east end, to close when connecting |
