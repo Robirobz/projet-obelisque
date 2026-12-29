@@ -9441,6 +9441,16 @@ Demande du propriétaire : que l'échange à 12 m se voie moins, sans alourdir l
 - **Automatique** : `lieu.py --metier <métier>` ; une version en ligne dont le paquet change monte seule, en `--pres` aussi (ferme B1106). Essais `t749` (dernier) et `t758` : ce dernier tombe si seul le paquet du métier change, si le paquet du lieu est l'ancien, si une joue manque (les trois cassés exprès).
 - **Nuit** : tous les lieux sont fermés la nuit, aucune boutique n'est dessinée ; pas de photo possible.
 
+**Reprise après la relecture (B1161, B1162, B1163), 29 déc.** Règle et format : `devantures-hd.md`, même section.
+
+- **B1161** : refaire repartait du paquet livré, donc d'une feuille déjà encodée et de densités déjà baissées. `commun/avant_photos.py` garde le lieu d'avant ses photos (`avant-photos.zon`, 1,30 Mo pour les quatre), repris des paquets d'avant T758 dans l'historique (`havre` v22, `amsterdam` v14, `vignon` v15, `malesherbes` v13). Essai t758 : deux reprises à HD égale, et HD A, B, A, rendent les mêmes octets ; rouges sur les outils d'avant, verts sur ceux-ci.
+- **B1162** : la référence est ce lieu-là, coupé et sans photo ; la recherche part de 42 à chaque fois, et finit par trois essais à mi-chemin (`vignon` 32,5 → 34,2 texels/m, `amsterdam` 39,9 → 40,4). Le numéro de version, qui change la taille de 4 à 8 octets, est posé après coup.
+- **B1163** : t758 ne fige plus de poids. Il refait en Node le lieu sans photo et compare. Vu : un immeuble de 6 305 triangles ajouté à `amsterdam` le laisse vert (l'ancien tombait), 3 000 octets de plus dans la feuille le font tomber.
+- **Bâti entier** essayé sur une copie de `vignon` avec ses relevés : `--pres`, `--annexes`, bâti entier, `--pres` ; le bâti entier rend le paquet livré, au numéro de version près, et refait sa source. Les trois autres lieux : relevés absents, seule l'étape des photos a tourné depuis un lieu sans photo.
+- **Cadre clair autour de LAND&DONKEYS** : les nuances de la toile HD étaient dans la carte du nom, le reste du bandeau est uni ; la carte prend le ton de la toile, les lettres ne bougent pas.
+- **Piège du cache, vu sur la planche avant toute mise en ligne** : la vue gardée d'une boutique servait au nom d'une autre, et à `havre`, seul lieu à trois boutiques, THÉMA perdait son nom et EDENNE s'appelait « Paulo ». Aucun essai ne le voyait ; t758 compare maintenant chaque nom peint à celui de sa HD (rouge sur ce paquet, vert après).
+- **Temps** : les vues de la HD et les trous de la feuille sont gardés d'un essai à l'autre ; `vignon`, huit essais, 27 s au lieu de 98 pour six.
+
 Au passage sur `main` (29 déc.), l'essai t553 prenait pour un nom un morceau de la photo du dedans de Paulo (rue du Havre, 61 cm derrière la glace, large comme un bandeau) et le disait caché par le mobilier. `noms` ne garde que ce qui est sur la façade ou devant : un rectangle écarté sur 204 dans les cinq lieux, et un écran posé devant un vrai nom fait toujours tomber l'essai. Les agents de l'intérieur et de la devanture HD lancent désormais aussi les essais `commerces`.
 
 ## T761 — carte « Retour à Paris » (29 déc., branche `claude/epic-carson-ct45j9-t761`)
