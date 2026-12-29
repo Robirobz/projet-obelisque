@@ -71,7 +71,7 @@ Précisions du contrat, posées par le moteur :
 - Bien au-delà des 5 % de la règle 3b. Cause lue dans les matériaux, pas isolée par une mesure : derrière la glace, un mur gris sans texture (`vcFlat`) laisse la place à la matière des façades (`t38-vitres`), sur plusieurs couches de marchandises.
 - Avant le tri des triangles de la rue vers le fond : ×2,08 et ×1,14 (une passe). Une seule passe aussi après le tri : l'écart entre les deux n'est pas confirmé.
 - Le rendu logiciel peint tout au processeur ; la part d'un iPhone n'est pas connue, **rien n'y a été mesuré**.
-- Piste suivie par T743 (section suivante) ; ces deux rapports n'ont pas été remesurés depuis.
+- Piste suivie par T743 (section suivante) ; elle y donne les rapports remesurés.
 
 **Limites** : à 12 m, contour, bandeau et enseigne ne bougent pas, mais **l'intérieur de la vitrine change d'un coup** (Edenne : rideau sombre, puis rayonnages éclairés) ; pas de store (ces trois devantures n'en ont pas), pas de version de nuit propre, intérieur sans vendeur ni client. Première arrivée devant les trois : 8 à 9 s avant que tout soit montré, en rendu logiciel.
 
@@ -94,7 +94,17 @@ L'atlas du métier porte déjà lampes et ombres ; la matière éclairée du jeu
 
 - Écart maximal, de face à 3 m : 80 (Paulo `havre`), 45 (Paulo `malesherbes`), 62 (Land&Donkeys), sur la tige en laiton des présentoirs, dont le reflet ne suit plus l'œil. Autre reste visible seulement sur l'écart amplifié : les fruits de Land&Donkeys, 10 à 15 au plus de près.
 - Avec le paquet photo (Paulo `havre` et Land&Donkeys) : de 0,2 à 1,6 aux trois poses proches, comme sans.
-- **Pas vérifié** : temps d'image (accord du propriétaire attendu), iPhone. `ab.mjs` ne sait pas aller devant une devanture : la mesure demande une sonde à part.
+- **Temps d'image, mesuré le 29 déc. avec l'accord du propriétaire** (Paulo `havre`, rendu logiciel, 844 × 390 à x1, sans les paquets photo ni personnes, avant et après en paires alternées, l'autre page gelée ; deux passages de 10 et 7 paires, pages neuves à chaque fois ; médiane en ms) :
+
+| Vue | Avant | Après | Rapport (passage 1, passage 2) |
+|---|---|---|---|
+| Paulo plein cadre | 122 | 105 | **×0,858, ×0,859** |
+| Trois boutiques à 10 m | 116 | 111 | **×0,958, ×0,958** |
+| Témoin, devantures éteintes, mêmes vues | 78 ; 99 | 77 ; 99 | ×1,003 à ×1,006 |
+
+- Le surcoût d'une devanture allumée sur la même vue éteinte passe d'environ ×1,57 à ×1,36 plein cadre et de ×1,17 à ×1,13 à 10 m. **Il reste donc au-dessus des 5 % de la règle 3b** : à compter avant d'équiper des rues entières. Machine et version du jeu différentes de T737 : comparer les rapports, pas les millisecondes.
+- `ab.mjs` ne sait pas aller devant une devanture : la mesure demande une sonde à part (hors dépôt).
+- **Pas vérifié** : iPhone, nuit, temps d'image de Land&Donkeys et de Paulo `malesherbes`.
 
 ## Décisions du propriétaire (29 déc.)
 - **En ligne** : les trois boutiques du pilote sont publiées telles quelles, malgré le coût mesuré ci-dessus (« Oui pour la mise en ligne de ces trois boutiques »).
@@ -226,7 +236,6 @@ En ligne depuis la PR #322 (29 déc.). Relue à froid après la fusion : rien à
 | B1106 | Une adresse en ligne dont la recette change sans nouvelle `version` est réécrite sous le même nom, sans un mot : la refuser comme un métier en ligne | à décider |
 | B1107 | Intérieur à part pour un restaurant : `metier_restaurant.py` n'expose pas encore `MATIERES`, `COULEURS` et `peindre(A)`, les étapes ci-dessus ne valent que pour la boulangerie | à faire avant la première demande |
 | B1114 | Joue du store des deux Paulo : même entaille que celle fermée au Roi du Pot-au-Feu (B1108), lue dans la recette, pas photographiée | avec la prochaine reprise d'un Paulo |
-| T743 | Fait, image jugée identique par le propriétaire sur la planche de Land&Donkeys (29 déc.) ; reste la mesure du temps d'image des deux vues (sonde prête, à lancer après l'accord du propriétaire) | avant d'équiper des rues entières |
 | B1087 | Façade au soleil : vu et corrigé dans le paquet de l'adresse (T745) ; reste la marque « au soleil » pour les gradins et les baguettes | avant une seconde boulangerie au soleil |
 | B1102 | Land&Donkeys : d'après des vues de rue d'octobre 2026, le vrai commerce est la devanture noire voisine (s 362 à 371) ; la bleu clair (s 374 à 382) en est un autre. Dessin du jeu gardé | décision du propriétaire |
 | B1086 | Les murs de `havre-volumes2` passent devant la toile peinte des trois devantures simples : fond gris derrière la marchandise. Autres boutiques de la rue non regardées | gain visible même sans HD |

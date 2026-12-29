@@ -9434,4 +9434,5 @@ Deux demandes de fusion portaient chacune un `vignon-v14.txt` différent : coupe
 - Calcul à l'arrivée, par tranches : 66 à 77 ms en tout, pire tranche 8 à 9 ms (Node, maillage fictif de 7 600 sommets, machine partagée ; mesuré avant deux coupes de plus). Pas mesuré en jeu.
 - Page : 4 507 074 à 4 511 942 octets (+4 868), contre 6aa7ff9b.
 - Essais : `t743-sans-eclairage`, `t743-paquets-reels` (11) ; ils tombent si la salle redevient éclairée, si la règle du soleil saute, si la clé partagée ou le format de `color` change. Ciblés : 164 passés ; `--lieu` havre, amsterdam, malesherbes, vignon verts.
-- Pas lancés : vitest entier (GitHub), `ab`, `perf`, `regression`, `multi`. Pas vérifié : temps d'image, iPhone.
+- Pas lancés : vitest entier (GitHub), `ab`, `perf`, `regression`, `multi`. Pas vérifié : iPhone.
+- **Temps d'image** (accord du propriétaire, sonde hors dépôt, deux passages) : ×0,86 plein cadre, ×0,96 à 10 m ; témoin éteint ×1,00. Geler l'autre page (SIGSTOP) pendant chaque mesure resserre les quartiles à 1 ou 2 %.
