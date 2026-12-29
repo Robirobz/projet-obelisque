@@ -438,7 +438,7 @@ Vus et absents du tableau :
 | 58 (1046,2140) | pharmacie | (pharmacie) | Pharmacie (métier) |
 | 43 (1031,2161) | restaurant | Tibet Kitchen | Tibet Kitchen (réel) |
 | 60 (1053,2153) | intérim | BGI | Emploi (métier) |
-| 45 (1039,2166) | publicité (bureau) | Publi Provence | plaque lisse, posée (métier) |
+| 45 (1039,2166) | publicité (bureau) | Publi Provence | (plaque discrète) (métier) |
 | 60 (1065,2162) | supermarché, chaîne | Franprix | Franpris (repris) |
 | 47 (1048,2178) | caviste, table | Taverna Baraonda | Taverna Baraonda (réel) |
 | 47 (1054,2185) | quincaillerie | Au Forum du Bâtiment | Au Forum du Bâtimant (repris) |
@@ -493,7 +493,7 @@ Vus et absents du tableau :
 | 92 (1253,2392) | beauté | Priya Indienne Esthétique | Priya Indienne Esthétique (réel) |
 | 92 (1259,2399) | restaurant | Wiloo | Wiloo (réel) |
 | 94 (1274,2407) | supérette | Shalu City Market | Shalu City Market (réel) |
-| 75 (1250,2428) | logistique (bureau) | ManPro | plaque lisse, posée (métier) |
+| 75 (1250,2428) | logistique (bureau) | ManPro | (plaque discrète) (métier) |
 | 94 (1275,2415) | coiffeur | Miss Fairouz | Miss Fairouz (réel) |
 | 94 (1279,2422) | intérim | SPI Travail Temporaire | Intérim (métier) |
 | 77 (1265,2439) | intérim | Vox Spi Intérim | Intérim (métier) |
@@ -557,7 +557,7 @@ Futurs `fayette` (jusqu'à s 311) et `peletier`. Qui est là : OpenStreetMap du 
 | 553 D (761,1544) | | beauté | Color Forever | Color Fever ✓ |
 | 567 D (770,1562) | | restauration | mongoo | Mangoo (repris) |
 | 581 D (757,1573) | 38 Le Peletier | supérette | PrimaPrix | Primapris (repris) |
-| 586 G (733,1573) | | administration | DRAC Île-de-France | plaque lisse, posée (métier) |
+| 586 G (733,1573) | | administration | DRAC Île-de-France | plaque lisse (métier) |
 | 621 D (748,1611) | | reprographie | Copy-Top | Copy-Stop (repris) |
 | 622 G (730,1610) | | restauration | Goutu | Goutu (réel) |
 | 625 G (729,1613) | | opticien | Krys | Kriss (repris) |
