@@ -9596,6 +9596,25 @@ Propriétaire : « réduire le temps à moins de 2 minutes, si c'est possible »
 - **Essais :** `gp-b1144.test.ts` (B1141) : tour aspiré à la limite accepté, rouge sur l'ancienne borne (`vitesse`) ; forgé sous 59 s le long de la corde refusé.
 - **Déploiement :** le serveur doit être redéployé. **Non fait :** vitest entier, essais navigateur.
 
+## T768 : essais les plus longs découpés (29 déc.)
+
+**Où allait le temps** (profil V8, machine locale à 4 cœurs) : presque tout en simulation. Gaspillages dans les bancs :
+- `vi.mock` de `jeu/monde` rendait un `Proxy` autour du module, traversé à chaque lecture : `module-souple.ts` met l'attrape-tout au bout de la chaîne de prototypes. Local, sans découpage : `t401` 79,9 s puis 35,4, `t413` 52,8 puis 30,2, `t400` 26,3 puis 15,7, `camion-porte` 68,4 puis 44,6.
+- 33 fichiers rejouaient les 3 essais de `main-tenue.test.ts`, d'où ils importaient `chargerPaquet` : maintenant `banc-tenue.ts`.
+- `t573` cherchait les solides proches parmi tous (`solides-pres.mjs`) ; `t1084` et `b1091` recalculaient les mêmes places et bords (mémoire par lieu).
+
+**Découpage** (durées locales avant, puis par morceau, en s) : `la-haut` 107,4 : 5,9, 34,7, 20, 19,4 ; `t352` 139,6 : 35,7, 44 ; `t573` 133,3 : 49,8, 38,4 ; `t423` 103,4 : 59,8, 47,8 ; `t550-portes` 135,6 : 27,1, 49,6, 57,9 ; `t1084` 143,1 : 66,5, 23,5, 35,5 ; `b1091` 161,7 : 29,9, 34,2, 33,6 ; `lieu` 133,8 : 32,7, 28,4, 52,7, 45 ; `gp` 84,6 : 34,7, 51,9 ; `file-joueur` 59,8 : 40,1, 20,3 ; `t652` 62,1 : 38,2, 20,3 ; `alloc-nuit` 61,7 : 21,4, 42,3 ; `t245-corps` 70 : 36,9, 30,9 ; `t311` 74,2 : 57,7, 27,1. Coûtent plus en total qu'avant : `lieu` (158,8 : la préparation de quatre lieux est refaite), `t423`, `gp`, `t311`, `alloc-nuit`. Les 22 fichiers d'origine mesurés : 1846 s puis 1516.
+
+**Mêmes résultats.** Empreinte de chaque valeur reçue et attendue, et, pour les bancs à monde factice, de tout son état après chaque essai, avant et après, sur les fichiers touchés. Identiques, sauf explication vérifiée :
+- hasard ou mesure de mémoire, qui change aussi d'un passage à l'autre sans T768 : `camera.uuid`, `scene.uuid`, un essai de `t241-alloc`, `t398` et `t437-yeux` ;
+- état hérité des essais précédents du fichier (`t352` graine 1, `t550` T625, `t652` à 14 m/s, festival, groupes de `t311`, un essai de `t262`) : lancé seul sur l'ancien code, l'essai donne la même empreinte ;
+- `t423` et `file-joueur`, qui partagent une liste : avec une seule part, même empreinte que l'ancien.
+
+**Aucun essai perdu** (`vitest list --no-static-parse`, sur le même `main`) : 5013 noms distincts avant et après, 550 fichiers puis 571, 5113 exécutions puis 5016 (99 répétitions de `main-tenue` en moins, 2 noms en double pour les listes partagées).
+**Mutations** (essais rouges avant, puis par morceau) : sortie de bassin coupée (`walker.ts`) 10, puis 4 + 1 + 5 ; pilote sans gaz (`gp-pilote.ts`) 4, puis 3 + 1 ; la file n'expire jamais (`file-crepes.ts`) 2, puis 2 + 1 (l'essai partagé rougit dans ses deux parts) ; barrières sans frein (`portes.ts`) 2, puis 2 + 0 + 0 (les deux morceaux de traversée n'y étaient pas sensibles avant non plus).
+**Sélection** : 1379 fichiers changés un à un ; chaque morceau est retenu partout où l'original l'était, sauf `gp-tours` pour ce que la course ne lit pas (paquets des lieux) et `alloc-nuit` pour le décor du festival, que garde `alloc-festival`.
+**Prévu, non mesuré sur GitHub** : plus long lot d'un passage entier 215 s puis 199 ; sur les 40 dernières PR rejouées, 14 trient et leur plus long lot médian passe de 214 à 112 s (137 au plus), hors installation.
+**Mesuré sur GitHub** (passage 52537429702, 571 fichiers verts) : 5792 s, contre 6107 et 6260 sur deux passages de `main` (52522206645, 52532353771) où les fichiers non touchés allaient à la même vitesse (écart d'environ 1 %) ; les fichiers touchés passent de 2982 et 3068 s à 2635. Un troisième passage (52524678384) avait des machines 19 % plus rapides : comparer deux passages sans cette correction ne veut rien dire. Plus long lot, installation comprise : 270 s, contre 284 et 337 sur 52524678384 et 52532353771. La baisse de 5604 à 5163 s prévue plus haut mêlait des mesures de passages différents.
 ## B1160 — signe « ASPIRATION » et aspiration dans l'essai en ligne (29 déc)
 
 - Signe : `client/src/jeu/gp-aspi.ts` (hystérésis 0,3 / 0,1, attentes 0,25 s et 1,2 s). Simulation 8 voitures, 200 s : part brute 540 changements, signe 209, 553 s allumé. Réglages mesurés (changements, secondes allumé) : 0,15/0,8 : 280, 517 ; 0,25/0,8 : 267, 487 ; 0,25/1,2 : 209, 553 (retenu) ; 0,3/1,5 : 175, 594.
