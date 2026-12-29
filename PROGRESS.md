@@ -9776,3 +9776,7 @@ Préalable à T777–T780. Détail d'usage : `docs/lieux/devantures-hd.md`, « U
 Choix non prévus par la fiche : la voix « Pouet pouet ! » quand sa voiture est partie ne compte pas comme un coup de klaxon ; une joute laissée en suspens le laisse reprendre ses occupations au bout de 6 s ; au-delà de 6 012 la somme reste écrite dans la paume et la phrase alterne ; le voiturier ne juge pas qui était déjà là quand on l'a câliné ou quand il commence.
 
 Essais : `caractere-taxi.test.ts` et `caractere-voiturier.test.ts`, plus un cas dans `caracteres-jeu.test.ts`. Chaque règle retirée du code (41 retraits, plus le câblage du klaxon) a fait échouer un essai. Aucun rendu, rien sur iPhone.
+
+## B1234 (suite de T858a) : la voiture du taxi revient à sa place (29 décembre)
+
+Reproduit : voiture prise, emmenée, abandonnée hors de vue et rentrée, la place restait vide tant que le taxi était à sa portière. Correction : `riverain` dans `suivre` (`shared/garees.ts`), branché par `jeu/garees.ts` : lui seul, pour sa seule place, debout et à plus de `BODY_R` des ronds de la voiture, ne compte pas. Les autres conditions (hors de vue, voitures à 5 m, autres personnes à 3,5 m) sont inchangées. `caractere-taxi-place.test.ts` (les deux cas échouaient avant) et un cas de `garees.test.ts`. Aucun rendu.

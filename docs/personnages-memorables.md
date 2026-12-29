@@ -232,7 +232,7 @@ Trouvé en route :
 
 - **B1228** : un poste dans une zone (terrasse de la rue Royale, chaises des Tuileries, quai) : garder les six places éveillées quand la foule de la place dort (`fouleDort`), et un chemin de retour pour qui y est projeté.
 - **B1229** : deux essais dépendent du rang du promeneur choisi, déjà avant T856a : `camion-sortie` (« sans danser », rang 15 : 66 s) et `t413` (« qui cale passe la main » : 3 coups pour six départs sur huit).
-- **B1234** : le poste du taxi est à 1,5 m de sa voiture, et `suivre` (`shared/garees.ts`) ne rend une place à sa voiture qu'à 3,5 m de toute personne : une fois prise, elle peut ne jamais revenir tant qu'il la garde.
+- **B1234** (fait, 29 décembre) : le taxi, à 1,5 m de sa voiture, ne la retient plus tant qu'il se tient debout hors de sa carrosserie ; prise, elle revient comme les autres et il garde sa note. Reproduit avant de corriger (`caractere-taxi-place.test.ts`).
 
 ## 7. Sources sur Paris
 
