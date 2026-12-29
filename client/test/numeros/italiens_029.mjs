@@ -25,6 +25,7 @@ export const essais = ({ it, expect, lancer, tenir }) => {
       for (const [n, a, b, z0, z1, [h, l]] of noms) {
         tenir([a, b, z0, z1], [l, h], { densite: n.endsWith('lambrequin') ? 20 : 27, ecart: 0.1 });
         expect(a).toBeGreaterThanOrEqual(0); expect(b).toBeLessThanOrEqual(w);
+        if (n.endsWith('lambrequin')) expect(z1 - z0).toBeGreaterThanOrEqual(0.5); // les arches tiennent toute sa hauteur
         if (n.endsWith('-nom')) { expect((a + b) / 2 / w).toBeCloseTo(0.43, 1); expect((b - a) / w).toBeLessThan(0.29); }
       }
     }
