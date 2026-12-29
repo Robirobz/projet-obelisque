@@ -1,8 +1,8 @@
 {
-  "//": "T781 : brouillon de relevé (pont de la Concorde, palais Bourbon, quai d'Orsay ; docs/details-bourbon.md). Fermé (`horsJeu`) tant que T783 n'a pas dessiné ; `remplace` : les pièces du lointain de T782 ; porte ouest vers `esplanade` prévue vers (-262 ; -450), à garder dégagée. `aire`, `voile`, `coiffes`, `ecran` sont réécrits à chaque construction, sauf ceux que nomme `style.main`.",
+  "//": "T781, T783 : volumes, lumière et sol dessinés, façades et décor à venir (pont de la Concorde, palais Bourbon, quai d'Orsay ; docs/details-bourbon.md). Fermé (`horsJeu`) jusqu'au raccord T788 ; `remplace` : les pièces du lointain de T782 ; porte ouest vers `esplanade` prévue vers (-262 ; -450), à garder dégagée. `aire`, `voile`, `coiffes`, `ecran` sont réécrits à chaque construction, sauf ceux que nomme `style.main`.",
   "rang": 37,
   "paquet": {
-    "version": 2,
+    "version": 3,
     "constructeur": "bourbon",
     "releve": {
       "bbox": [
@@ -28,34 +28,97 @@
       "aire": [
         [
           -17.9,
-          -343.0,
+          -343,
           17.9,
           -170.3
         ],
         [
-          -102.0,
-          -377.0,
-          75.0,
-          -337.8
+          -91,
+          -380.45,
+          75,
+          -338.8
         ],
         [
-          -283.2,
-          -421.9,
-          -85.2,
-          -398.9,
-          26.57
+          -275.69,
+          -422.06,
+          -85.69,
+          -392.06,
+          27.78
         ],
         [
-          60.5,
-          -440.0,
+          -235.85,
+          -415.52,
+          -67.85,
+          -402.32,
+          23.15
+        ],
+        [
+          40,
+          -383.2,
+          60,
+          -377
+        ],
+        [
+          50.6,
+          -393,
+          60,
+          -380
+        ],
+        [
+          53.6,
+          -416,
           75.5,
-          -372.0
+          -372
+        ],
+        [
+          62.3,
+          -440,
+          75.5,
+          -372
+        ],
+        [
+          -106.32,
+          -374.87,
+          -79.32,
+          -342.87,
+          35.22
+        ],
+        [
+          -74.8,
+          -382.04,
+          -64.8,
+          -374.04,
+          15.2
+        ],
+        [
+          46.6,
+          -388,
+          60,
+          -380
         ]
       ],
       "sol": [
         640,
         1024
-      ]
+      ],
+      "paves": [
+        0,
+        0
+      ],
+      "route_neutre": 0.8,
+      "ombre_chaude": [
+        0.1,
+        0.02,
+        -0.1
+      ],
+      "pied": [
+        0.35,
+        1.2
+      ],
+      "main": [
+        "voile"
+      ],
+      "enrobe_lisse": true
     }
   },
   "catalogue": {
@@ -75,23 +138,68 @@
         86.35
       ],
       [
-        -13.5,
-        -357.4,
-        88.5,
-        19.6
+        -8.0,
+        -359.625,
+        83.0,
+        20.825
       ],
       [
-        -184.2,
-        -410.4,
-        99.0,
-        11.5,
-        26.57
+        -180.69,
+        -407.06,
+        95.0,
+        15.0,
+        27.78
       ],
       [
-        68.0,
+        -151.85,
+        -408.92,
+        84.0,
+        6.6,
+        23.15
+      ],
+      [
+        50.0,
+        -380.1,
+        10.0,
+        3.1
+      ],
+      [
+        55.3,
+        -386.5,
+        4.7,
+        6.5
+      ],
+      [
+        64.55,
+        -394.0,
+        10.95,
+        22.0
+      ],
+      [
+        68.9,
         -406.0,
-        7.5,
+        6.6,
         34.0
+      ],
+      [
+        -92.82,
+        -358.87,
+        13.5,
+        16.0,
+        35.22
+      ],
+      [
+        -69.8,
+        -378.04,
+        5.0,
+        4.0,
+        15.2
+      ],
+      [
+        53.3,
+        -384.0,
+        6.7,
+        4.0
       ]
     ],
     "carte": {
@@ -122,9 +230,7 @@
           "t244-traces",
           "ombres-mobilier",
           "bordure",
-          "eau-bassin",
-          "t111-quai",
-          "t38-seine"
+          "eau-bassin"
         ]
       },
       {
@@ -153,5 +259,5 @@
     },
     "pietons": true
   },
-  "horsJeu": "T781 : brouillon de relevé, non dessiné (T783)"
+  "horsJeu": "T783 : volumes et sol dessinés, façades et décor à venir ; ouvert au raccord T788"
 }

@@ -38,9 +38,20 @@ Pierre du pont et des colonnes `#d8d2c2`, pierre salie en pied `#9a907c`, mur de
 
 - **Sol et tablier à fournir par le lieu** : `remplace` éteint `pont-loin`, `bourbon-loin`, `bourbon-massifs`, `esplanade-loin` ; derrière, il n'y a que le socle nu. Le tablier doit rester **exactement à la hauteur actuelle** : les voitures du trafic y roulent encore.
 - Trafic : la file 0 passe sur le pont en x = ±5 et saute à y ≈ −302 (`LANE_END`), soit au milieu du pont, dans l'aire (B1175). Lu dans `shared/world.ts`, pas vu en jeu.
-- Le brouillon ne dessine ni arches, ni eau, ni port, ni parapets du pont, ni colonnade : sol plat (au-dessus de la Seine aussi), volumes, mobilier, arbres.
 - Porte ouest vers `esplanade` : vers (−262 ; −450), à garder dégagée ; rien d'ouvert. L'aire du quai va jusqu'à x ≈ −272.
-- Réserve pour ce raccord : 4 000 triangles, 6 appels, 62 Ko. Au 29 déc. : 1 117 304 octets (53 %), 21 749 triangles au pire, 20 appels, textures 16,5 Mio (69 % ; feuille de sol réduite à 640 × 1024).
+- Réserve pour ce raccord : 4 000 triangles, 6 appels, 62 Ko. Après l'étape 1 : 902 916 octets (43 %), 12 273 triangles au pire, 19 appels, textures 16,1 Mio (67 %).
 - Commerces : aucun sur les fronts de l'aire. Le bar flottant Rosa Bonheur (−266 ; −395), indépendant, se verra du quai.
-- Droits : Albert Ier (Armand Martial, † 1960, protégé jusqu'à fin 2030), monument Briand (Landowski † 1961, Bouchard † 1960), « La sphère des droits de l'homme » (Walter De Maria † 2013), « Promesse de Bonheur » (M. Papa Rostkowska † 2008) : à évoquer par une silhouette générique ou à omettre (au propriétaire).
-- Bords du cadre (T783) : façades de bout de rue sur la rive gauche seulement (y < −338, `tools/lieux/commun/bourbon.py`) ; au nord elles barraient les rues de `quai` et de `champs` (T715).
+- Droits, « Silhouettes génériques » (propriétaire, 29 déc.) : Albert Ier (Armand Martial, † 1960), monument Briand (Landowski † 1961, Bouchard † 1960), « La sphère des droits de l'homme » (Walter De Maria † 2013), « Promesse de Bonheur » (M. Papa Rostkowska † 2008). Un volume simple à leur place, sans copier l'œuvre : ni pose, ni visage, ni détail reconnaissable. À dessiner à l'étape 3 (`notables.json`, champ `droits`).
+- Bords du cadre (T783) : aucune façade de bout de rue au-dessus du fleuve, qui compte comme bâti (`p.bati`) ; elles barraient `quai` et `champs` (T715).
+
+## Dessiné à l'étape 1 (T783, 29 déc.)
+
+Tout est dans `tools/lieux/commun/bourbon.py` ; l'aire est écrite à la main dans la fiche (11 boîtes, au ras des parapets et des grilles).
+
+- **Pont** : tablier à 0, demi-largeur 19, chaussée 21 m (web), trottoirs de 7,85 m jusqu'au parapet. Cinq arches de 25, 28, 31, 28, 25 m, quatre piles, un dé par pile. Parapet plein de 1,1 m.
+- **Hauteurs resserrées** : l'eau de la place est à −2,6 m (environ 6 m en vrai). Naissance des arches à −2,35, clef à −0,55, port à −1,9. Les arches sont donc plus plates qu'en vrai.
+- **Seine** : celle de la place, plus une nappe de même matière au sud-ouest, où la vraie rive s'écarte. `pont-loin` caché retire aussi le coin de sol lointain qui la couvrait (`decor.md`, « The far south in named pieces »).
+- **Palais et hôtels** : volumes, toits, perron de 30 marches, douze fûts lisses, entablement et fronton nus, en pierre lisse (`vcFlatP`) ; pont, quais et grilles en pierre appareillée (`t111-quai`).
+- **Socles nus** des quatre statues assises entre les grilles, aux places OSM.
+- **Photos** : aucune nouvelle vue. Commons a répondu 429 à chaque essai du 29 déc. ; les cotes « estime » restent donc des estimations.
+- **Reste** : étape 2, façades, baies, balustres, barreaux et portes des grilles ; étape 3, chapiteaux, frise, fronton, statues, silhouettes génériques ; étape 4, arbres (ceux du brouillon sont restés), mobilier, bateaux du port, drapeaux.
