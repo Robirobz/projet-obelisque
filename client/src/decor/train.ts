@@ -239,7 +239,9 @@ export function* monterRame(): Generator<void, RameDecors, void> {
     blocLocal(voyTas, xO - 0.04, yp - 0.18, xOi + 0.03, yp + 0.18, zPorteH + 0.06, zPorteH + 0.18, 0xffffff, false);
   }
 
-  const matVoyants = new THREE.MeshBasicMaterial({ color: 0x3ee880, vertexColors: true });
+  const matVoyants = new THREE.MeshBasicMaterial({ color: 0x3ee880, vertexColors: true, fog: false });
+  matVoyants.name = 'train-voyants';
+  matVoyants.userData.devant = false;
   const caisse = new THREE.Mesh(caisseTas.geo(), vcFlat);
   const vantauxSud = new THREE.Mesh(sudTas.geo(), vcFlat);
   const vantauxNord = new THREE.Mesh(nordTas.geo(), vcFlat);
