@@ -3,7 +3,7 @@ import { garderZones, zonesGardees } from '../src/zones/zones';
 import { decorGp } from '../src/decor/gp';
 import { describe, expect, it } from 'vitest';
 import { collideCars, F1_CAR, makeCar, stepCar, type CarInput, type CarState } from '@shared/car';
-import { AXE, BARRIERE, BARRIERE_EP, BARRIERES, COULOIR, courbure, distancePiste, LIEUX, classement, DECOMPTE, DEPART_S, feuxAllumes, grille, LONGUEUR, nouvelleCourse, piloter, PILOTES, PISTE, PISTE_DEMI, pose, projeter, stepCourse, TOURS } from '@shared/gp';
+import { AXE, BARRIERE, BARRIERE_EP, BARRIERES, COULOIR, courbure, distancePiste, LIEUX, classement, DECOMPTE, DEPART_S, feuxAllumes, grille, LONGUEUR, nouvelleCourse, piloter, PILOTES, PISTE, PISTE_DEMI, pose, projeter, stepCourse, TOURS, ATTENTE_LIEUX, LIEUX_MIN, peutPartir, texteAttente } from '@shared/gp';
 import { laneDist, LANES, makeProps, staticGap, STATICS } from '@shared/world';
 import { inscrire, desinscrire, horsAire, ZONES, nomPaquet } from '@shared/zones';
 import { deBase64, decompresser, lirePaquet, POSE } from '../src/zones/paquet';
@@ -140,6 +140,13 @@ describe('grand prix : la course', () => {
     expect([c.ph, c.t, feuxAllumes(c)]).toEqual(['feux', -DECOMPTE, 0]);
     for (let i = 0; i < (DECOMPTE - 0.1) / DT; i++) stepCourse(c, autos, DT, true); expect(c.ph).toBe('feux');
     for (let i = 0; i < 0.2 / DT; i++) stepCourse(c, autos, DT, true); expect(c.ph).toBe('course');
+  });
+  it('T736 : l’attente des lieux est bornée : départ avec tous, sinon au bout du délai avec la moitié au moins, sinon un message', () => {
+    const n = LIEUX.length;
+    expect(peutPartir(n, 0)).toBe(true); expect(peutPartir(n - 1, ATTENTE_LIEUX - DT)).toBe(false);
+    expect(peutPartir(n - 1, ATTENTE_LIEUX)).toBe(true); expect(peutPartir(LIEUX_MIN, ATTENTE_LIEUX)).toBe(true); expect(peutPartir(LIEUX_MIN - 1, 1e6)).toBe(false);
+    expect(texteAttente(3, 10, 'etoile : x')).toEqual([`CIRCUIT 3/${n}`, `Chargement du décor, encore ${ATTENTE_LIEUX - 10} s au plus (etoile : x)`]);
+    const [titre, sous] = texteAttente(0, ATTENTE_LIEUX, ''); expect(titre).toBe('CIRCUIT INDISPONIBLE'); expect(sous).toContain('revenez à Paris'); expect(sous).not.toContain('(');
   });
   it('rien ne bouge avant le vert', () => {
     const { autos } = courir(DECOMPTE - 0.1);

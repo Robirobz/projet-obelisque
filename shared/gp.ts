@@ -12,6 +12,17 @@ export const TOURS = 3, PILOTES = 8;
 /** Les lieux que court le circuit : chargés et gardés ouverts le temps de la course. */
 export const LIEUX = ['rondpoint', 'elysees', 'georgev', 'etoile'];
 /** Feux de départ : secondes de décompte avant le vert (les cinq feux s'allument un à un, un par seconde, puis s'éteignent). */
+/** T736 : attente des lieux (s de jeu) au bout de laquelle la course part sans ceux qui manquent, et combien il en faut alors au moins :
+ *  avec moins de la moitié du décor, on roulerait dans le blanc (T735). */
+export const ATTENTE_LIEUX = 45, LIEUX_MIN = 2;
+/** La course peut partir : tous ses lieux sont là, ou l'attente est finie et il y en a assez. */
+export const peutPartir = (prets: number, attente: number): boolean => prets >= LIEUX.length || (attente >= ATTENTE_LIEUX && prets >= LIEUX_MIN);
+/** Ce que l'écran dit pendant l'attente : le titre et la ligne dessous (`souci` : le dernier échec, '' si aucun). */
+export function texteAttente(prets: number, attente: number, souci: string): [string, string] {
+  const reste = Math.ceil(ATTENTE_LIEUX - attente), fin = souci && ` (${souci})`;
+  return reste > 0 ? [`CIRCUIT ${prets}/${LIEUX.length}`, `Chargement du décor, encore ${reste} s au plus${fin}`]
+    : ['CIRCUIT INDISPONIBLE', `Le décor n'arrive pas : revenez à Paris, ou patientez, il est redemandé${fin}`];
+}
 export const DECOMPTE = 6, FEUX = 5;
 /** Le joueur arrivé, la course se clôt au plus tard tant de secondes après son drapeau. */
 export const ATTENTE_FIN = 20;

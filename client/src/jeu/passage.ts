@@ -6,7 +6,7 @@
 import { flying } from '@shared/balloon';
 import { GEL } from '../zones/cycle';
 import { inWorld } from '@shared/world';
-import { ARRET, CABINE_DEMI, COURSE, TOUTES_CABINES, devantPorte, ENGAGE, ETAPES, etapeA, GIVREE, presPorte, SECRETE, type Etape } from '@shared/passage';
+import { ARRET, CABINE_DEMI, COURSE, TOUTES_CABINES, devantPorte, ENGAGE, ETAPES, etapeA, finDirecte, GIVREE, presPorte, SECRETE, type Etape } from '@shared/passage';
 import { body, camera, DT, el, fx, meBody, renderer, scene, walker, wPrev } from './monde';
 import { mode, ajouterUsageMonter, enEntree } from './voiture';
 import { setAbri, setVerrou } from './etat';
@@ -94,7 +94,7 @@ export function stepPassage(): boolean {
   }
   t += DT;
   const s = etapeA(t);
-  if (!s) { finir(); walker.vx = walker.vy = 0; return false; }
+  if (!s || finDirecte(ici.cab, monde !== 'jour', s.e)) { finir(); walker.vx = walker.vy = 0; return false; }
   if (rang(s.e) < rang(ENGAGE) && (meBody.down > 0 || meBody.stag > 0 || meBody.duo > 0 || flying(meBody.fly))) { finir(); return false; }   // dérangé avant le seuil
   setAbri(rang(s.e) >= rang(ENGAGE));   // le seuil franchi, plus rien ne m'atteint (etat.ts)
   const k = doux(s.k), { seuil, dedansP } = ici, VERS_CABINE = ici.vers, out = ici.cab.h;

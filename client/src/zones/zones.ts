@@ -111,7 +111,7 @@ async function lireCorps(avance: (recu: number) => void, r: Response, max: numbe
   }
 }
 /** Le texte d'un paquet, du cache ou du réseau ; null si l'essai est abandonné entre-temps. */
-async function telecharger(cat: Fichier, url: string, coupe: AbortController, avance: (recu: number) => void): Promise<{ texte: string; duCache: boolean } | null> {
+async function telecharger(cat: Fichier, url: string, coupe: AbortController, avance: (recu: number) => void, cache: RequestCache = 'default'): Promise<{ texte: string; duCache: boolean } | null> {
   const nom = CACHE_ZONES + nomPaquet(cat);
   try {
     for (const k of await caches.keys()) if (k !== nom && k.startsWith(CACHE_ZONES + cat.nom + '-') && /^\d+\.txt$/.test(k.slice(CACHE_ZONES.length + cat.nom.length + 2)) && k[CACHE_ZONES.length + cat.nom.length + 1] === 'v') await caches.delete(k);
@@ -119,7 +119,7 @@ async function telecharger(cat: Fichier, url: string, coupe: AbortController, av
   } catch { /* pas de cache ici (cadre isolé) */ }
   if (coupe.signal.aborted) return null;
   // T196 : priorité basse (ignorée là où elle n'existe pas) : le paquet d'une zone ne passe pas devant les paquets photo et personnes
-  const r = await fetch(url, { signal: coupe.signal, credentials: 'same-origin', priority: 'low' } as RequestInit);
+  const r = await fetch(url, { signal: coupe.signal, credentials: 'same-origin', priority: 'low', cache } as RequestInit);
   if (!r.ok) throw new Error(`paquet absent (${r.status})`);
   if (Number(r.headers.get('content-length') ?? 0) > cat.octetsMax) throw new Error('paquet au-dessus du budget');
   avance(0); return { texte: await lireCorps(avance, r, cat.octetsMax), duCache: false };
@@ -193,7 +193,7 @@ async function recuperer(a: Active, essai: number): Promise<void> {
   if (v) { avance = null; v.bruit = progres; a.recu = v.octets; } else if (avance && zones[avance.k] === a) oublier();
   // T600 : les annexes partent avec le paquet, et le lieu ne se montre qu'avec elles (ou sans, leur échec connu)
   const annexes = a.annexes.map(chargerAnnexe);
-  const coupe = a.coupe = v?.coupe ?? new AbortController(), r = await (v?.recu ?? telecharger(cat, url, coupe, progres));
+  const coupe = a.coupe = v?.coupe ?? new AbortController(), r = await (v?.recu ?? telecharger(cat, url, coupe, progres, a.cycle.echecs ? 'reload' : 'default'));   // T736 : un nouvel essai ne relit pas la réponse ratée dans le cache du navigateur
   if (perime() || !r) return;
   const { texte, duCache } = r;
   const images = new Map<string, ImageBitmap>();
@@ -684,11 +684,19 @@ export type Deblai = (p: PaquetZone) => void;
 let deblai: Deblai | null = null;
 const deblaiDe = (k: number): Deblai | null => (gardees.has(k) ? deblai : null);
 export function garderZones(noms: readonly string[], d: Deblai | null = null): void { gardees.clear(); deblai = d; for (const n of noms) gardees.add(ZONES.findIndex(z => z.nom === n)); }
-/** T735 : combien de zones gardées sont montées, déblayées et praticables ; -1 : l'une vient d'échouer, elle sera redemandée. */
+/** T736 : les zones gardées manquantes sont redemandées de près (avant le départ) ou à la cadence ordinaire (en course). */
+let insister = true;
+export function insisterGardees(on: boolean): void { insister = on; }
+/** T735 : combien de zones gardées sont montées, déblayées et praticables. T736 : l'échec de l'une n'efface pas le compte des autres. */
 export function gardeesPretes(): number {
   let n = 0;
-  for (const k of gardees) { const a = zones[k]; if (a.cycle.etat === 'echec') return -1; if (a.inscrite && a.deblai === deblai) n++; }
+  for (const k of gardees) { const a = zones[k]; if (a.inscrite && a.deblai === deblai) n++; }
   return n;
+}
+/** T736 : la première zone gardée en échec et pourquoi, '' si aucune ne l'est. */
+export function gardeeRatee(): string {
+  for (const k of gardees) { const a = zones[k]; if (a.cycle.etat === 'echec') return `${a.cat.nom} : ${a.raison}`; }
+  return '';
 }
 /** `mobiles` : les zones ouvertes où quelque chose de mobile (hors mon joueur) se trouve au-delà du bord de la place, une case par
  *  rang dans `ZONES`, 1 si oui (jeu/zones-mobiles.ts ; tableau vide : rien nulle part). */
@@ -722,7 +730,7 @@ export function pasZones(t: number, x: number, y: number, vx: number, vy: number
     situer(k);
     // T735 : une zone gardée ne dépend ni du serveur (la course est à ce téléphone), ni du nombre de ses échecs
     const garde = gardees.has(k), retour = E.retour === true || garde, monte = cycle.etat === 'chantier' || cycle.etat === 'ouverte' || cycle.etat === 'dedans', sourd = !retour && niveau < cat.proto, permis = retour || (peutCharger && !sourd);
-    E.retour = retour; E.insiste = garde;
+    E.retour = retour; E.insiste = garde && insister;
     // choisi avant le chantier : plusieurs pas passent avant l'image qui le commence
     if (!monte) a.deblai = deblaiDe(k);
     E.doitFermer = (monte && a.deblai !== deblaiDe(k)) || (!retour && (doitFermer || sourd)); E.peutCharger = permis;

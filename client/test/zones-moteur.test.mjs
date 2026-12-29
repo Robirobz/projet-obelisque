@@ -12,9 +12,9 @@ import { spawnPoint } from '@shared/proto';
 import { collideCars, DEFAULT_CAR, IDLE_INPUT, makeCar, stepCar } from '@shared/car';
 import { arbreCache, cacherArbres } from '../src/zones/masque';
 import { MARGES, NIVEAUX, niveauArbre } from '../src/zones/inst';
-import { LIEUX } from '@shared/gp';
+import { ATTENTE_LIEUX, grille, LIEUX, peutPartir } from '@shared/gp';
 import { avancer, cycleNeuf } from '../src/zones/cycle';
-import { brancherZones, ecranZones, etatZones, garderZones, gardeesPretes, imageZones, pasZones, viesOuvertes } from '../src/zones/zones';
+import { brancherZones, ecranZones, etatZones, gardeeRatee, garderZones, gardeesPretes, insisterGardees, imageZones, pasZones, viesOuvertes } from '../src/zones/zones';
 
 const DT = 1 / 60, T = ZONES.find(z => z.nom === 'tuileries');
 const sim = pietons => ({ nom: T.nom, pietons, aire: [[116, 0, 14, 2.9]].map(boiteAire), solides: [], trottoirs: [] });
@@ -246,16 +246,32 @@ describe('moteur', () => {
     vi.stubGlobal('location', { search: '?zonebase=http://essai/', protocol: 'http:' }); vi.stubGlobal('document', { baseURI: 'http://essai/' });
     vi.stubGlobal('fetch', async u => (u.includes('/etoile-') && refus-- > 0 ? new Response('', { status: 404 }) : new Response(packs[u.split('/').pop()])));
     brancherZones({ scene, renderer: { initTexture() {}, compileAsync: async () => {} }, camera: new THREE.PerspectiveCamera(), veille() {} });
-    let t = 5000; const passes = [], vus = new Set(), degager = p => { passes.push(p.nom); };
+    let t = 5000; const passes = [], vus = new Set(), rates = new Set(), degager = p => { passes.push(p.nom); };
     // serveur d'avant (niveau 1), rien de permis, joueur à la cabine : la course n'en dépend pas ; trois pas par image, comme un téléphone
     // qui peine : les lieux se rechargeaient alors sans fin, le chantier refermé avant sa première image
-    const jouer = async (n, dt = DT) => { for (let i = 0; i < n; i++) { for (let q = 0; q < 3; q++) pasZones(t += dt / 3, -95, 0, 0, 0, false, false, [], 1); imageZones(false); vus.add(gardeesPretes()); await new Promise(r => setTimeout(r, 1)); } };
+    const jouer = async (n, dt = DT) => { for (let i = 0; i < n; i++) { for (let q = 0; q < 3; q++) pasZones(t += dt / 3, -95, 0, 0, 0, false, false, [], 1); imageZones(false); vus.add(gardeesPretes()); if (gardeeRatee()) rates.add(gardeeRatee()); await new Promise(r => setTimeout(r, 1)); } };
     garderZones(LIEUX, degager);
-    await jouer(150); expect(vus.has(4)).toBe(false); expect(vus.has(-1)).toBe(true);
+    await jouer(150); expect(vus.has(4)).toBe(false); expect([...rates]).toEqual(['etoile : paquet absent (404)']);
     await jouer(700, 0.05); expect(gardeesPretes()).toBe(4); expect(passes.sort()).toEqual([...LIEUX].sort());
     // la course finie, les lieux déblayés s'en vont tout de suite : on ne se promène pas dans une avenue sans arbres
     garderZones([]); await jouer(3); expect(LIEUX.map(n => etatZones().find(z => z.nom === n).etat)).toEqual(['repos', 'repos', 'repos', 'repos']);
     vi.unstubAllGlobals();
+  }, 20000);
+  it('T736 : un lieu refusé pour toujours ne cache pas les trois autres : la course part sans lui au bout de l’attente, et le redemande de loin', async () => {
+    const L = LIEUX.map(n => ZONES.find(z => z.nom === n)), scene = place(), packs = Object.fromEntries(L.map(z => [nomPaquet(z), paquet(z, [])])), demandes = [];
+    vi.stubGlobal('location', { search: '?zonebase=http://essai/', protocol: 'http:' }); vi.stubGlobal('document', { baseURI: 'http://essai/' });
+    vi.stubGlobal('fetch', async (u, o) => { if (!u.includes('/etoile-')) return new Response(packs[u.split('/').pop()]); demandes.push({ t, cache: o.cache }); return new Response('', { status: 404 }); });
+    brancherZones({ scene, renderer: { initTexture() {}, compileAsync: async () => {} }, camera: new THREE.PerspectiveCamera(), veille() {} });
+    let t = 9000, attente = 0, depart = -1; const g = grille(7);
+    // comme jeu/gp.ts : un pas compte l'attente, sur la grille
+    const jouer = async s => { for (let i = 0; i < s / 0.1; i++) { pasZones(t += 0.1, g.x, g.y, 0, 0, false, false, [], 1); imageZones(false); attente += 0.1; if (depart < 0 && peutPartir(gardeesPretes(), attente)) depart = attente; await new Promise(r => setTimeout(r, 1)); } };
+    insisterGardees(true); garderZones(LIEUX, () => {});
+    await jouer(ATTENTE_LIEUX - 1); expect(depart).toBe(-1); expect(gardeesPretes()).toBe(3);
+    // redemandé toutes les 4 s environ, et jamais deux fois à la même réponse gardée par le navigateur
+    expect(demandes.length).toBeGreaterThanOrEqual(9); expect(demandes.map(d => d.cache)).toEqual(demandes.map((_, i) => (i ? 'reload' : 'default')));
+    await jouer(2); expect(depart).toBeCloseTo(ATTENTE_LIEUX, 0);
+    insisterGardees(false); await jouer(6); const n = demandes.length; await jouer(24); expect(demandes.length - n).toBeLessThanOrEqual(1);
+    insisterGardees(true); garderZones([]); await jouer(1); vi.unstubAllGlobals();
   }, 20000);
   it('T288 : dans la rue, ce que ses murs cachent de la place sort de la couche dessinée, et y revient', async () => {
     const R = ZONES[0], scene = place(), camera = new THREE.PerspectiveCamera();

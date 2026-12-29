@@ -8,7 +8,11 @@ import * as det from './maths';
 export const CABINE_R = 0.72;
 /** Demi-côté du corps de la cabine (m) et hauteur du toit. */
 export const CABINE_DEMI = 0.56, CABINE_H = 2.32;
-export interface Cabine { x: number; y: number; h: number }   // h : cap vers lequel la porte regarde (0 = est, sens trigonométrique)
+export interface Cabine {
+  x: number; y: number;
+  /** Cap vers lequel la porte regarde (0 = est, sens trigonométrique). */ h: number;
+  /** T736 : le monde de cette cabine donne sa place au joueur dès l'écran noir levé (la course : au volant) ; à l'aller, il n'en ressort pas à pied. */ direct?: true;
+}
 
 // Bord sud-ouest du fossé, de (84,2 ; −101,4) vers (52,7 ; −84,8) : les cabines sont alignées à 2 m à l'intérieur, portes
 // tournées vers la demi-place, de travers (écart et cap tirés une fois pour toutes), le premier candélabre du bord laissé libre.
@@ -25,7 +29,7 @@ export const GIVREE = 4;
 /** La cabine du Grand Prix (T733) : à part du rang, au bas des Champs-Élysées (demande du propriétaire), porte vers la place. */
 export const COURSE = 5;
 /** Toutes les cabines : le rang, puis celle du Grand Prix. */
-export const TOUTES_CABINES: Cabine[] = [...CABINES, { x: -96, y: 14, h: 0.05 }];
+export const TOUTES_CABINES: Cabine[] = [...CABINES, { x: -96, y: 14, h: 0.05, direct: true }];
 
 /** Point devant la porte d'une cabine, à d m de la façade (0 : sur le seuil). */
 export function devantPorte(c: Cabine, d: number): { x: number; y: number } {
@@ -54,6 +58,8 @@ export type Etape = typeof ETAPES[number][0];
 export const DUREE_PASSAGE = ETAPES.reduce((s, e) => s + e[1], 0);
 /** Avant cette étape, un coup ou une chute annule le passage ; ensuite on est dans la cabine. */
 export const ENGAGE: Etape = 'entre';
+/** T736 : le passage par `c` s'arrête à l'étape `e`, le monde changé (`arrive` : on va vers son monde ; le retour à Paris se joue en entier). */
+export const finDirecte = (c: Cabine, arrive: boolean, e: Etape): boolean => !!c.direct && arrive && e === 'revele';
 /** Étape et avancement (0..1) au temps t (s) depuis le début ; null une fois fini. */
 export function etapeA(t: number): { e: Etape; k: number } | null {
   for (const [e, d] of ETAPES) { if (t < d) return { e, k: t / d }; t -= d; }

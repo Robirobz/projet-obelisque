@@ -1,7 +1,7 @@
 // T64a : toilettes de chantier du passage secret. Disposition (dans le fossé, hors de tout le reste), porte atteignable, solides
 // (on ne traverse pas une cabine), séquence de durée fixe.
 import { describe, expect, it } from 'vitest';
-import { ARRET, CABINE_R, CABINES, devantPorte, DUREE_PASSAGE, TOUTES_CABINES, ENGAGE, ETAPES, etapeA, PORTEE, presPorte, SECRETE } from '@shared/passage';
+import { ARRET, CABINE_R, CABINES, COURSE, GIVREE, devantPorte, DUREE_PASSAGE, TOUTES_CABINES, ENGAGE, ETAPES, etapeA, finDirecte, PORTEE, presPorte, SECRETE } from '@shared/passage';
 import { staticGap, CHANTIERS, STATICS, surfaceAt } from '@shared/world';
 import { makeWalker, stepWalker, WALKER_R } from '@shared/walker';
 import { STAGE } from '@shared/concert';
@@ -51,6 +51,14 @@ describe('passage secret : cabines', () => {
 });
 
 describe('passage secret : séquence', () => {
+  it('T736 : seule la cabine de la course mène droit au volant ; festival, Noël et tout retour à Paris ressortent à pied', () => {
+    const jouees = (n: number, arrive: boolean) => { const l = ETAPES.map(e => e[0]), i = l.findIndex(e => finDirecte(TOUTES_CABINES[n], arrive, e)); return i < 0 ? l : l.slice(0, i); };
+    const tout = ETAPES.map(e => e[0]);
+    expect(jouees(COURSE, true)).toEqual(['approche', 'ouvre', 'entre', 'ferme', 'noir', 'titre']);
+    expect(jouees(COURSE, false)).toEqual(tout);
+    for (const n of [SECRETE, GIVREE]) for (const a of [true, false]) expect(jouees(n, a)).toEqual(tout);
+    expect(TOUTES_CABINES.filter(c => c.direct)).toEqual([TOUTES_CABINES[COURSE]]);
+  });
   it('durée fixe, étapes dans l\'ordre, fin bornée', () => {
     expect(DUREE_PASSAGE).toBeGreaterThan(8); expect(DUREE_PASSAGE).toBeLessThan(13);
     let t = 0; const vues: string[] = [];

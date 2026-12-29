@@ -505,6 +505,7 @@ body.passage #plan,body.ailleurs #plan{display:none}
 body.gp #gp{display:block}body.passage #gp{display:none}body.gp #enter,body.gp #exit,body.gp #lap{display:none!important}
 #gpHaut{position:absolute;top:calc(env(safe-area-inset-top) + 8px);left:50%;transform:translateX(-50%);display:flex;gap:14px;white-space:nowrap;background:#0009;border-radius:999px;padding:6px 14px;font-size:clamp(12px,2.6vw,17px);font-variant-numeric:tabular-nums}
 #gpFeux{position:absolute;top:22%;left:0;right:0;text-align:center;font-size:clamp(44px,12vw,96px);letter-spacing:.08em}
+#gpNote{position:absolute;bottom:22%;left:22%;right:22%;text-align:center;font-size:clamp(12px,2.4vw,16px);font-weight:600}
 #gp button{pointer-events:auto;border:1px solid #fff6;border-radius:999px;background:#000a;color:#fff;font:inherit;padding:8px 16px}
 #gpQuitter{position:absolute;top:calc(env(safe-area-inset-top) + 44px);left:50%;transform:translateX(-50%);font-size:12px!important;font-weight:600!important}
 #gpFin{display:none;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);pointer-events:auto;background:#000c;border-radius:16px;padding:12px 22px;text-align:center;max-height:80vh;overflow:auto}
@@ -658,7 +659,7 @@ body.trott .pedal:not(#enter){display:none!important}body.trott #enter{font-size
 <div id="fade"></div>
 <div id="tele" role="dialog" aria-labelledby="teleNom"><div><b id="teleNom"></b><span>S'y téléporter ?</span><button id="teleNon">ANNULER</button><button id="teleOui">ALLER</button></div></div>
 <div id="tele-mot" role="status"></div><div id="saut" aria-hidden="true"></div>
-<div id="gp"><div id="gpHaut"><span id="gpTour"></span><span id="gpPlace"></span><span id="gpTemps"></span></div><div id="gpFeux"></div><button id="gpQuitter">RETOUR À PARIS</button><div id="gpFin">ARRIVÉE<ol id="gpListe"></ol><button id="gpEncore">RECOMMENCER</button><button id="gpRentrer">RETOUR À PARIS</button></div></div>
+<div id="gp"><div id="gpHaut"><span id="gpTour"></span><span id="gpPlace"></span><span id="gpTemps"></span></div><div id="gpFeux"></div><div id="gpNote"></div><button id="gpQuitter">RETOUR À PARIS</button><div id="gpFin">ARRIVÉE<ol id="gpListe"></ol><button id="gpEncore">RECOMMENCER</button><button id="gpRentrer">RETOUR À PARIS</button></div></div>
 <div id="passage" aria-hidden="true"><b></b><span></span></div>
 <div id="murmure" aria-live="polite"></div>
 
