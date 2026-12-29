@@ -10024,6 +10024,13 @@ Essais : `client/test/t788-traversee.test.mjs` (échoue avec le paquet v7 pour l
 - Appels et triangles, avant puis après (rendu logiciel, vue du jeu) : ouvert face 71/102 346 puis 70/100 212 ; trottoir x = 14, 66/91 679 puis 65/90 233 ; trottoir x = -14, 65/89 630 puis 65/90 368 ; retour 94/247 577 puis 94/243 687 ; fermé face 34/54 129 puis 32/51 211. Aucun programme de shader ajouté.
 - Contre-épreuves : sans `pasPont`, 4 essais de `t788-traversee` échouent ; avec le paquet v8, 3.
 - Bornes : `rv` 0,55 laissait passer la moto (0,40 m de demi-vide pour un rayon de 0,42 m, elle se faufilait), d'où 0,75.
+
+## T788 (corrections après relecture) : grilles, bassin, bout ouest (29 déc.)
+
+- Reconstruction de v9 à l'identique avec le relevé avant tout changement, puis v10 (`caches.py` refait). `candidats.json` régénéré par `--notables` : 18 candidats, 0 à remplir.
+- `zone-terrasse` attire des gens dans `vie-zones.ts`, mais pas dans un lieu `pietons` comme `bourbon`.
+- Vues avant et après, mêmes points (appels) : (-10 ; -379) cap 90, 41 puis 37 ; (-103 ; -393) cap -90, 40 puis 40. `t788-corr` : sans les solides de la grille, la caméra finit derrière elle (témoin).
+
 ## B1230 : la sonde des intérieurs partagés, suites de la relecture (29 déc.)
 
 - La sonde est sortie de `banc_metier.py` dans `sonde_metier.py`. Sièges, pièces murales, pièces en l'air : déclarés par chaque module, un oubli de siège est un défaut. Règles et angles morts : `devantures-hd.md`, « Un métier sans adresse ».
