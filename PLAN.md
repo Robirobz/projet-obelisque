@@ -27,7 +27,7 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 |---|---|---|---|---|
 | T743 | HD fronts: unlit inside, same picture | todo | builder-devanture | T737 |
 | T740 | `paix`: the other façades | todo | builder-visual | Textures full (`docs/lieux/paix.md`) |
-| T758 | Simple front made from its HD front, always (owner, 29 Dec): colours and pixels close, not heavier. `havre` first, then the three others | doing | builder-devanture | T737 |
+| T758 | Simple front made from its HD front, always (owner, 29 Dec): `lieu.py <place> --pres` now photographs the HD room into the simple front. `havre` v23 done: colour gap at 12.5 m halved (Théma 22.7 → 12.0, Edenne 16.5 → 8.3, Paulo 19.0 → 9.4), 13,140 bytes and 290 triangles less. Rule in `devantures-hd.md`, test `t758`. To do: the three other places (B1127; `malesherbes` +2 to +21 KB, owner's choice). Not run: rendering tests, iPhone | review | builder-devanture | T737 |
 | T757 | README, CONTRIBUTING, `design.md` brought up to date for players and contributors | review | builder | Not checked: live page, server |
 | T580 | Louvre follow-ups (owner, 27 Dec) | review | builder-visual | PR #319, #320 reviewed; B1070 last. What is left for a player: B1120, B1121, B1122, the rest in `louvre.md`. iPhone, frame time not verified. B876: evocations kept unless the owner says otherwise |
 | T731 | Rue d'Amsterdam open again (`havre.md`) | review | builder-visual | - |

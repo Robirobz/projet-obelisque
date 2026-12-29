@@ -16,6 +16,7 @@ import numpy as np
 
 import annexe as AN
 import fiches
+import simple_pres
 import zones as Z
 from zones_outils import Maille
 
@@ -133,7 +134,7 @@ def construire(nom, paquets=True, refaire=(), accepter=False):
         recettes, l = charger(nom), [p for p in fiche['paquet']['pres'] if p['cle'] not in gardees]; noms = sorted({p['metier'] for p in l if p.get('metier')})
         for n in noms: fiches.verifier_versions(n)                                # avant d'écrire quoi que ce soit
         m = {n: metier(n) for n in noms}; [paquet(nom, p, recettes, m) for p in l]
-    couper(nom, fiche); fiches.empreinte(nom, fiche)
+    couper(nom, fiche); simple_pres.peindre(nom, fiche); fiches.empreinte(nom, fiche)      # T758 : la devanture simple suit la HD
 
 
 if __name__ == '__main__': construire(sys.argv[1], '--coupe' not in sys.argv, [a.split('=', 1)[1] for a in sys.argv if a.startswith('--refaire-a-part=')], '--accepter-les-changements' in sys.argv)

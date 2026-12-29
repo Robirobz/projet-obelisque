@@ -1,4 +1,4 @@
-# Devantures en haute définition (T736, T737, T741, T744)
+# Devantures en haute définition (T736, T737, T741, T744, T758)
 
 Demande du propriétaire, 28 déc. : « autoriser chaque devanture de magasin / rez-de-chaussée à se charger en haute définition indépendamment si le joueur s'en approche », pour contourner le plafond par quartier (19 lieux sur 35 à 95 % ou plus d'au moins un plafond). Essai accepté le 28 déc. sur trois boutiques, avec photos avant et après.
 
@@ -195,6 +195,34 @@ Un intérieur demandé par le propriétaire pour une adresse précise, différen
 |---|---|---|---|
 | (aucune pour l'instant) | | | |
 
+## La devanture simple suit la HD (T758)
+
+**Règle (propriétaire, 29 déc.) : « à chaque fois ».** Au-delà de 12 m, une boutique qui a une devanture HD montre une photo de cette HD, faite par l'outil. On ne la dessine ni ne la retouche plus à la main : on change la HD, puis on relance. L'enseigne, le relief et les affiches du dehors restent ceux du constructeur du lieu.
+
+**Commande.** Monter `paquet.version` du lieu dans sa fiche, puis `python3 tools/lieux/lieu.py <lieu> --pres`. Un rebâti entier le fait aussi. L'outil (`tools/lieux/commun/simple_pres.py`, après la coupe) relit les paquets HD livrés, sans y toucher :
+
+1. photo de la salle vue de la rue (œil à 14 m), sur un plan à 0,60 m derrière chaque glace, juste derrière le verre aux portes (vantail et affiches compris) ;
+2. rangée en morceaux dans les trous de la feuille `boutiques` du lieu ; les cartes dessinées à la main, leurs rampes et l'huisserie de porte s'en vont ; joues, sol et plafond des baies prennent la teinte du bord de la photo, le relief peint du dehors celle de la HD ;
+3. l'enseigne peinte est refaite d'après la HD, aux mêmes texels, si elle ne sert qu'à cette boutique ;
+4. au soleil (B1087), les photos passent d'elles-mêmes dans la maille à l'ombre, dos tourné ;
+5. si le paquet pèse plus qu'avant, il recommence moins fin, de 42 à 28 texels par mètre, puis écrit `ATTENTION`.
+
+`tools/lieux/<lieu>/simple.json` (à commiter) garde l'empreinte de chaque paquet HD photographié : `client/test/t758-devantures-simples.test.mjs` tombe dès qu'une HD change sans que sa devanture simple suive. `pres_coupe.cede` (facultatif) nomme une feuille à trous du même paquet, resserrée pour donner ses rangées à `boutiques` (`magasins` au Havre) : pas un texel de plus.
+
+Écart de couleur entre simple et HD, surface de la façade, 12,5 m de face, sans passants ni voitures (ΔE CIE76 moyen ; entre parenthèses, RVB sur 255) :
+
+| Boutique | Avant | Après |
+|---|---|---|
+| Théma | 22,7 (39,0) | 12,0 (21,2) |
+| Edenne | 16,5 (31,0) | 8,3 (15,7) |
+| Paulo, rue du Havre | 19,0 (34,4) | 9,4 (17,5) |
+
+`havre` v22 puis v23 : 2 017 708 puis 2 004 568 octets, 65 119 puis 64 829 triangles dans le paquet, textures 13 312 octets de moins une fois décodées ; ni maille, ni matière, ni programme de plus. Voisins : leur feuille est encodée une fois de plus, 2,3 sur 255 d'écart moyen, 26 au pire.
+
+**Limites.** La photo est plate : de biais à 45°, étagères et lampes glissent encore à l'échange. Les affiches collées devant la glace HD n'y sont pas (B1128). La glace simple garde ses propres reflets.
+
+**Essayé sans être livré** (29 déc.) : `amsterdam` 28,7 texels/m, 28 octets et 62 triangles de moins ; `vignon` 37,0 texels/m, 188 octets et 68 triangles de moins (sur la v15 : une version de plus a pu paraître depuis) ; `malesherbes` 304 octets de trop même à 20 texels/m, 1 768 à 28,7, 20 944 à 42 (B1127).
+
 ## Reste à faire
 
 En ligne depuis la PR #322 (29 déc.). Relue à froid après la fusion : rien à annuler ; ses points sur le réseau, le téléphone qui peine et le joueur qui court sont faits (T744). Dix allers-retours sans fuite, collisions inchangées. Rien vu sur iPhone.
@@ -208,6 +236,8 @@ En ligne depuis la PR #322 (29 déc.). Relue à froid après la fusion : rien à
 | T743 | Matière sans éclairage pour l'intérieur (lumière déjà cuite), **à image égale**, puis refaire la mesure des deux vues (accord du propriétaire pour la mesure) | avant d'équiper des rues entières |
 | B1087 | Façade au soleil : vu et corrigé dans le paquet de l'adresse (T745) ; reste la marque « au soleil » pour les gradins et les baguettes | avant une seconde boulangerie au soleil |
 | B1102 | Land&Donkeys : d'après des vues de rue d'octobre 2026, le vrai commerce est la devanture noire voisine (s 362 à 371) ; la bleu clair (s 374 à 382) en est un autre. Dessin du jeu gardé | décision du propriétaire |
-| B1086 | Les murs de `havre-volumes2` passent devant la toile peinte des trois devantures simples : fond gris derrière la marchandise. Autres boutiques de la rue non regardées | gain visible même sans HD |
+| B1086 | Les murs de `havre-volumes2` passent devant la toile peinte : réglé pour Théma, Edenne et Paulo (T758) ; autres boutiques de la rue non regardées | gain visible même sans HD |
+| B1127 | Photos de la HD pour `amsterdam`, `vignon` et `malesherbes` : la commande, puis ôter le lieu de `A_REFAIRE` (`t758`). `malesherbes` : accepter 2 à 21 Ko de plus, ou lui trouver une feuille à trous (`cede`) | suite de T758 ; `malesherbes` : décision |
+| B1128 | Devanture simple : affiches collées devant la glace absentes, pas de parallaxe de biais | si l'échange se voit encore |
 
-Défauts vus sur les photos : marchandises lisses, un peu jouet ; ardoise « PAINS » en double chez Paulo, une suspension cache son titre ; lettres en relief d'Edenne dédoublées vues de biais ; drapeau de Théma, sac en simple et panier en HD ; voisins restés simples plus pauvres à côté. Paulo du boulevard Malesherbes : pas de terrasse et store qui ne tourne pas au coin, contrairement à la vraie boutique ; marchandise basse dans la vitrine ; à l'échange, l'intérieur change d'un coup (comptoir rouge en simple, étagères de pain en HD). Land&Donkeys : même changement à l'échange (gâteaux à étages en simple) ; un réverbère passe devant l'enseigne vue de face ; même mur de pain que les Paulo ; mur de droite nu.
+Défauts vus sur les photos : marchandises lisses, un peu jouet ; ardoise « PAINS » en double chez Paulo, une suspension cache son titre ; lettres en relief d'Edenne dédoublées vues de biais ; drapeau de Théma, sac en simple et panier en HD ; voisins restés simples plus pauvres à côté. Paulo du boulevard Malesherbes : pas de terrasse et store qui ne tourne pas au coin, contrairement à la vraie boutique ; marchandise basse dans la vitrine ; à l'échange, l'intérieur change d'un coup tant que B1127 n'est pas fait, comme chez Land&Donkeys (gâteaux à étages en simple) ; un réverbère passe devant l'enseigne vue de face ; même mur de pain que les Paulo ; mur de droite nu.

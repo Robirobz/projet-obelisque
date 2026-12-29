@@ -9295,3 +9295,13 @@ Fermés (relecture de T749). Ni l'un ni l'autre ne pouvait arriver sur une bouti
 ## B1116 : `vignon` v15, deux v14 réunies (29 déc.)
 
 Deux demandes de fusion portaient chacune un `vignon-v14.txt` différent : coupe du Roi du Pot-au-Feu (T750) et 41, rue Godot-de-Mauroy (T751). Réunies sous un numéro neuf, v15 : un téléphone qui garde l'une des deux v14 en cache redemande le paquet. Construction entière (`--releve`) et `--pres` posé sur la v14 du 41 : même fichier, à l'octet près. Paquets `vignon-pres-marmite-v1`, `metier-*` et annexes inchangés. Mesures : `docs/lieux/vignon.md`, « B1116 ».
+
+## T758 (29 déc.) : la devanture simple suit la HD
+
+Demande du propriétaire : que l'échange à 12 m se voie moins, sans alourdir la devanture simple, « à chaque fois ». `simple_pres.py` photographie le paquet HD livré et range la photo dans la feuille `boutiques` du lieu, à la fin de `lieu.py <lieu> --pres`. Règle, chiffres et limites : `docs/lieux/devantures-hd.md`, « La devanture simple suit la HD ».
+
+- **`havre` v23** : 2 004 568 octets (2 017 708), 64 829 triangles dans le paquet (65 119), textures décodées 13 312 octets de moins ; photos à 42 texels/m en 24 morceaux, 10,6 % de points trop clairs, écrêtés. Paquets HD inchangés à l'octet près. Relancé, l'outil répond « à jour ».
+- **Écart de couleur** (ΔE moyen à 12,5 m de face) : Théma 22,7 → 12,0 ; Edenne 16,5 → 8,3 ; Paulo 19,0 → 9,4. Flouté sur 8 pixels : 11,3 → 6,0 ; 8,6 → 4,3 ; 9,4 → 4,6.
+- **Essais ratés, pour ne pas les refaire** : reflets de la glace HD cuits comme des affiches (seuil d'opacité 0,75 aux vitrines, 0,5 aux portes) ; vantail absent de la photo de porte (plan à 0,06 m derrière lui) ; salle au soleil trop claire (normales retournées : ne pas compter celles des pièces posées en copies) ; `--pres` relit puis réécrit le paquet du lieu, ce qui faisait dire « à refaire » à `lieu.py` (corrigé : ce qu'il a écrit lui-même ne compte plus).
+- **B1086** : le mur gris qui passait devant la toile ne se voit plus dans ces trois boutiques, la photo est devant lui.
+- **Trois autres lieux** : essayés à blanc, remis en l'état, aucun fichier livré (B1127).

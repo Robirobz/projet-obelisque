@@ -15,6 +15,7 @@ Méthode gardée de l'essai T732 (8, rue Godot-de-Mauroy, 28 déc. 2026) : passe
 ## Rue à refaire (« refais les devantures de la rue X »)
 
 - C'est toujours cette méthode et `builder-devanture-simple`, sans lui demander comment faire. `builder-devanture` (haute définition) ou `builder-interieur` : seulement s'il demande la vue de près ou l'intérieur.
+- Une boutique qui a une devanture HD (`paquet.pres` de la fiche) ne se redessine pas à la main : sa vitrine est la photo de la HD (`devantures-hd.md`, T758) ; on change la HD.
 - Numéros : ceux qu'il cite ; sinon tous ceux de la rue qui ont un commerce, dans le jeu ou d'après `qui_est_la.py`, les plus vus d'abord. Une rue qu'il n'a pas demandée ne se refait pas.
 - Avant le premier dessinateur : le budget qui reste au lieu (`vignon` : 59 101 triangles sur 60 000 le 29 déc.), et `numeros/` branché si le lieu n'est pas `vignon` (« Pourquoi », « Autre lieu que `vignon` »).
 
