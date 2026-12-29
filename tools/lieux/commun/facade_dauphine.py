@@ -247,13 +247,18 @@ class Maisons:
     def __init__(self, B, cfg):
         self.B, self.c = B, cfg; self.NU = BD.Numeros(B, B.st['fleuve']['masses'])
 
-    def rendre(self, nom):
-        """(mailles, textures, matières) : le mur au soleil et le mur à l'ombre, en deux paquets de part et d'autre de `coupe` (abscisse du jeu)."""
-        AR.H = HAUTEUR; AR.preparer(nom, PIECES); L = [Palais(self.B.O), Palais(self.B.O)]; coupe = self.c.get('coupe', 0.0); Q = self.B.FL.fronts; fronts = {}
-        for q in Q: F = q['F'] = RU.Pan(q['a'], q['b']); fronts[q['a']] = q
-        for q in Q:                                                            # deux côtés voisins d'une même maison se suivent en onglet
+    @staticmethod
+    def raccorder(Q):
+        """Pose le front de chaque côté ; deux côtés voisins d'une même maison se suivent en onglet."""
+        fronts = {}
+        for q in Q: q['F'] = RU.Pan(q['a'], q['b']); fronts[q['a']] = q
+        for q in Q:
             o = fronts.get(q['b'])
             if o is not None and o is not q and o['suite'][0] == q['suite'][0] and isinstance(o['de'], dict) and isinstance(q['de'], dict): q['F'].apres, o['F'].avant = o['F'], q['F']
+
+    def rendre(self, nom):
+        """(mailles, textures, matières) : le mur au soleil et le mur à l'ombre, en deux paquets de part et d'autre de `coupe` (abscisse du jeu)."""
+        AR.H = HAUTEUR; AR.preparer(nom, PIECES); L = [Palais(self.B.O), Palais(self.B.O)]; coupe = self.c.get('coupe', 0.0); Q = self.B.FL.fronts; self.raccorder(Q)
         for i, q in enumerate(Q):
             F, de = q['F'], q['de']; x = self.B.rl.jeu((q['a'][0] + q['b'][0]) / 2, (q['a'][1] + q['b'][1]) / 2)[0] if self.B.rl else q['a'][0]; P = L[int(x > coupe)]
             if de == 'loin' or isinstance(de, str):

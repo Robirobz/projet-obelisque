@@ -128,7 +128,7 @@ class Eglise:
 
     def ombres_eglise(self):
         """Volumes qui font de l'ombre, en retrait des faces dessinées : une façade ne s'assombrit pas elle-même."""
-        m = self.masse; m(47.4, -32.2, 118.0, -0.8, 11.8); m(47.4, -26.2, 118.0, -15.0, 25.5); m(42.7, -31.4, 47.0, -9.8, 10.0); m(85.5, -26.2, 90.5, -21.0, 33.0)
+        m = self.masse; self.ombres_corps(); m(42.7, -31.4, 47.0, -9.8, 10.0); m(85.5, -26.2, 90.5, -21.0, 33.0)
         m(41.7, 5.9, 49.0, 13.1, 19.4); m(42.2, 6.4, 48.5, 12.6, 38.0)
         m(45.4, 19.0, 84.0, 65.7, 16.8); m(43.0, 28.3, 45.4, 50.7, 12.8); m(45.4, 33.6, 84.0, 45.4, 21.0)
 
@@ -223,13 +223,13 @@ class Eglise:
             for p in self.tour(M, 47.3, y, 1.9, 0, 0, 8, e, math.pi / 8): self.garde(M, p.P(0, 0)[:2], p.P(p.L, 0)[:2], 22.62, 1.1, 'bal-t', e)
             self.anneau(M, 47.3, y, 1.6, 22.15, CORNICHE, e); self.pinacle(M, 47.4, y + s * 0.9, 0.9, 22.6, 24.2, 27.0)
             for z in (12.2, 17.2): M.bloc(45.79, y - 0.09, 45.83, y + 0.09, z, z + 1.1, 'porche-l', 'o', '-creux')
-        # le reste : bas-côtés, nef, et le clocher roman derrière le bras sud du transept
-        h = Pan(M, (47.0, -0.5), (47.0, a), e); t = brise(4.6, 1.2, 3.0, 7.0, 2.2); h.mur(0, 12.0, [t], ou=''); h.poly([(7.0, 0), (9.0, 0), (9.0, 10.0), (7.0, 7.0)], 0.03, '-dos'); h.creux(t, 0.4, 0.15, 'verr'); h.archivolte(t, 0.3, 0.14, pied=0.3); self.suivre(M, [(60.0, -0.5), (47.0, -0.5), (47.0, a)], 11.8, CORNICHE, e); self.garde(M, (46.8, -0.3), (46.8, a), 12.25, 1.2, 'bal-g', e)
-        M.bloc(47.0, -32.5, 118.0, -0.5, 0, 12.0, e, 'sn', nb={'s': (12, 'ogive'), 'n': (12, 'ogive')}); M.plat(47.0, -32.5, 118.0, -0.5, 12.0, 'toit', pas=16.0); M.bloc(47.4, -26.6, 118.0, -14.6, 12.0, 20.0, e, 'sn', nb={'s': (12, 'ogive'), 'n': (12, 'ogive')}); M.toit(47.8, -27.0, 118.0, -14.2, 19.9, 6.4)
+        # le bas-côté du nord sur la place, le corps et ses arcs-boutants (`colonnade_arcs.py`), le clocher roman derrière le bras sud du transept
+        h = Pan(M, (47.0, -0.5), (47.0, a), e); t = brise(6.2, 1.2, 3.0, 7.0, 2.2); h.mur(0, 12.0, [t], ou=''); h.poly([(7.0, 0), (9.0, 0), (9.0, 10.0), (7.0, 7.0)], 0.03, '-dos'); h.creux(t, 0.4, 0.15, 'verr'); h.archivolte(t, 0.3, 0.14, pied=0.3); self.suivre(M, [(60.0, -0.5), (47.0, -0.5), (47.0, a)], 11.8, CORNICHE, e); self.garde(M, (46.8, -0.3), (46.8, a), 12.25, 1.2, 'bal-g', e)
+        self.corps(M)
         x, y, w = 88.0, -23.6, 2.85; q = [(x + w, y + w), (x - w, y + w), (x - w, y - w), (x + w, y - w)]
-        for g, h in zip(q, q[1:]): p = Pan(M, g, h, e); p.mur(12.0, 32.4); [p.image(c - 0.6, c + 0.6, 26.0, 30.6, 'abat', 0.04, st=(0, 0.35, 1, 1)) for c in (1.7, 4.0)]
+        for g, h in zip(q, q[1:]): p = Pan(M, g, h, e); p.mur(9.8, 32.4); [p.image(c - 0.6, c + 0.6, 26.0, 30.6, 'abat', 0.04, st=(0, 0.35, 1, 1)) for c in (1.7, 4.0)]
         self.suivre(M, q, 32.1, CORNICHE, e); k = 0.2; q = [(q[0][0], q[0][1] + k), (q[1][0] - k, q[1][1] + k), (q[2][0] - k, q[2][1] - k), (q[3][0], q[3][1] - k)]; [self.garde(M, g, h, 32.55, 1.3, 'bal-g', e) for g, h in zip(q, q[1:])]
-        self.arret((82.0, -32.5), (82.0, -0.5), 70.0, 20.0); self.arret((44.6, b), (44.6, a), 4.7, 11.7)
+        self.arret_corps(); self.arret((44.6, b), (44.6, a), 4.7, 11.7)
 
     def fleuron(self, M, x, y, z, h): r = h * 0.2; M.prisme(x, y, r * 0.35, r * 0.35, z, z + h * 0.4, 4, 'mur-e'); M.prisme(x, y, r * 0.4, r, z + h * 0.35, z + h * 0.55, 4, 'mur-e'); M.prisme(x, y, r, 0.02, z + h * 0.55, z + h, 4, 'mur-e')
 

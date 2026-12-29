@@ -1,4 +1,4 @@
-# Orfèvres : de la sortie du Pont Neuf au parvis (T825, étape 1 faite)
+# Orfèvres : de la sortie du Pont Neuf au parvis (T825, étapes 1 et 2 faites)
 
 29 déc. 2026. Lieu `orfevres`, `horsJeu` : ni `parent` (`pontneuf` sans fiche) ni barrière. Repère du jeu en mètres (obélisque, x est, y nord, tourné de 25,8°). « OSM » : OpenStreetMap ; « Ville » : données de la Ville de Paris ; « (s) » : supposé ; le reste mesuré sur ces données.
 
@@ -32,10 +32,20 @@ Pierre #736a5c, pavillon gris #626157, toit de la chapelle #808483, flèche #5c6
 - Budgets au pire : 30 851 triangles, 20 appels, 627 260 octets, 4,2 Mio de textures (brouillon : 33 170, 26, 1 227 576, 17,8).
 - Supposé : hauteur de la plupart des masses, bâtiment de la fontaine Saint-Michel (place et volume), rampe vers la berge à x 1943 à 1952, fermée par le parapet. « Dôme » du boulevard : fait en pavillon central à comble carré, sans coupole.
 - Vues : la chapelle se voit du boulevard par-dessus la grille, sa flèche sort du haut de l'image ; du quai des Orfèvres les façades du Palais la cachent (calcul). Notre-Dame se voit du pont et de la moitié est du Marché-Neuf, pas de son entrée ouest, où la caserne la cache.
-- Faible : baies plates et grises, façades nues, joints du sol sans usure marquée.
 - Notre-Dame touche l'aire de `notredame` : un relief de plus de 0,5 m sur sa façade serait ôté par `chez_voisin`. À ôter d'ici quand ce lieu montrera la sienne au loin.
 
-## À dessiner à la main (vu du brouillon ; 1, 2, 4 et 6 faits en volume, 3 sans l'or, 5 sans décor)
+## État après l'étape 2 (façades, paquet v4)
+- `style.facade_cite` (`tools/lieux/commun/facade_cite.py`) : travées entières peintes (feuille de 1024 x 1280), baies découpées et reculées de 0,38 m, encadrements en saillie de 7 cm aux étages nobles, bandeaux et corniches en relief.
+- Palais : six ordonnances côté quai (corps courant à niches, deux avant-corps à baies cintrées, aile à bossages, tour, pan coupé à porte et deux tourelles, face ouest), boulevard à arcades et colonnes engagées aux deux bouts, cour du Mai avec pavillon à dôme, horloge et perron. Grille à pointes et frise dorées, écu couronné sur le portail.
+- Caserne, tribunal, annexe : mêmes outils. Huit modèles de maisons, deux voisines jamais du même modèle ni de la même teinte.
+- **Boutiques** : 29 devantures ordinaires à clef, `orfevres-5` à `-15`, `palais-1` à `-10`, `marche-1` à `-8` ; un fichier de `tools/lieux/commun/numeros/` avec `LIEU = "orfevres"` prend leur place. Place, métier et teinte (s), à caler sur le tableau des commerces.
+- Rive gauche : immeubles peints, combles tirés au sort, aucun relief. Pont : refends, corniche à modillons, médaillons à N couronné devant les piles.
+- Le parapet du Marché-Neuf, de x 2265 à la porte, est à `notredame` (v5) : il n'en reste ici qu'une assise de 55 cm et le solide. Trou de l'étape 1 fermé dans le mur de la rive gauche, au bout du pont.
+- Budgets au pire : 40 334 triangles, 24 appels, 990 016 octets, 11,4 Mio de textures (avant : 30 851 triangles, 20 appels, 627 260 octets, 4,2 Mio).
+- Supposé : hauteurs d'étage, nombre de travées, ailes et fond de la cour du Mai, dôme (forme et hauteur), rez-de-chaussée des maisons.
+- Faible : piliers de la grille sans décor, tourelles du pan coupé peu lisibles de la rue, pilastres et frontons peints à plat, étages hauts des ailes de la cour sans relief, sol à l'usure peu marquée (`grain_vrai` seul), Sainte-Chapelle encore en masse grise au-dessus de la cour.
+
+## À dessiner à la main (vu du brouillon ; 1, 2, 3, 5 faits, 4 et 6 en volume)
 1. Parapet, mur de quai, eau, berge : `tools/lieux/commun/quais.py` (matières `t111-quai`, `t38-seine`, candélabres, bouquinistes).
 2. Pont Saint-Michel.
 3. Grille dorée et cour du Mai.
