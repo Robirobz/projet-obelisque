@@ -23,6 +23,7 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 
 | ID | Task | Status | Owner | Notes |
 |---|---|---|---|---|
+| B1160 | Grand Prix, review of PR #349: discreet « ASPIRATION » sign while in the slipstream; slipstream and DRS in the online test (`gp-enligne`); correct the "no jump" sentence in `jeu.md` | doing | builder-gameplay | Backlog IDs reserved: B1161, B1162 |
 | T758 | Simple front = photo of its HD front, always (owner, 29 Dec), made by `lieu.py <place> --pres`; shared inside: `lieu.py --metier <trade>`. All six done, no pack heavier (`devantures-hd.md`). Not run: rendering tests, iPhone | review | builder-devanture | T737 |
 | T740 | `paix`: the other façades | todo | builder-visual | Textures full (`docs/lieux/paix.md`) |
 | B961 | `fayette`: step 3b leftovers (`fayette.md`) | todo | | T651 |
