@@ -9719,3 +9719,12 @@ B716 : avant `bourbon`, `esplanade` et `invalides`, il fallait pouvoir éteindre
 - **Mesuré** (rendu logiciel, build de 5d9c3c4 contre celui-ci ; vues obélisque, entrée du pont, quai, pont, ouest, ballon) : 0 pixel de différence sur les six ; appels 80, 29, 29, 20, 21, 44 et triangles 119 255, 25 079, 21 091, 12 437, 12 023, 43 459, identiques ; 123 programmes ; page 4 611 145 → 4 613 691 octets. Pièces cachées, les comptes ne baissent pas : un repli garde ses triangles, réduits à un point.
 - **Essai** `t782.test.ts` (7) : rougit quand `bourbon-loin` perd son nom (3 échecs) et quand les images d'arbres ne se replient plus (1).
 - **Non vérifié** : iPhone, temps d'image, nuit et Noël pièces cachées. Aucune suite de rendu.
+
+## T781 : relevé et brouillon de `bourbon` (29 déc.)
+
+- `tools/lieux/bourbon/` (fiche, notables), `client/public/zones/bourbon-v1.txt`, `shared/lieux/bourbon.ts` ; `docs/details-bourbon.md`. Fermé par `horsJeu` : rien ne change en jeu.
+- Aire : pont (x ±17,9, y −170 à −343), quai devant le palais (x −102 à 75), quai en biais de 26,57° vers l'ouest (jusqu'à x ≈ −272), bout de la rue Aristide-Briand (x 60,5 à 75,5). Porte sud 1, `lisses`, piétons. `remplace` : `pont-loin`, `bourbon-loin`, `bourbon-massifs`, `esplanade-loin` (T782).
+- Mesures (`npm run check -- --lieu bourbon`, OK 5 étapes, 293/293) : 1 117 304 octets (832 488 téléchargés), 21 749 triangles au pire, 20 appels, textures 16,5 Mio ; feuille de sol 640 × 1024 (86 % puis 69 %).
+- `tools/lieux/commun/brouillon.py` : `dehors` plantait pour un lieu à `style.aire` sans `repere` (`self.porte` absent).
+- Trafic : lieu fermé, rien à la porte aujourd'hui. Ouvert : la porte 1 est celle du pont, les files IA (x = ±5) traversent l'aire piétonne et un joueur sur la chaussée se ferait renverser ; saut à y ≈ −302 (B1175). Lu dans le code.
+- Non vérifié : rien n'a été vu en jeu (lieu fermé), ni sur iPhone ; aucun essai de rendu ni vitest entier.
