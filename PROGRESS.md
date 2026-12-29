@@ -9040,7 +9040,7 @@ Non lancés : `regression`, `multi`, `ab`, `perf`, vitest entier.
 
 - Marque `aPart` (`demande`, `date`, `sha256`) sur une entrée de `paquet.pres` ; absente du catalogue (`CHAMPS_PRES` inchangé). Règle dans `fiches.py` (`verifier_a_part`, `noter_a_part`, python3 seul) ; `lieu.py` la vérifie avant d'écrire, `pres_paquets.py` saute la boutique, `--refaire-a-part <cle>` (avec `--pres`, un lieu) la rebâtit et note son empreinte.
 - Passer d'une standard à part ne marchait pas : sans métier, `Atelier.mailles()` laissait les pièces posées hors du paquet. Corrigé ; `metier_boulangerie.py` expose `MATIERES`, `COULEURS`, `peindre(A)`. Essayé sur une copie : Paulo à part, au plus 6 000 triangles, plus de 5 500.
-- Vérifié sur une copie : `havre --pres` refait les trois paquets, le métier et `havre-v22.txt` à l'octet près. Aucun paquet suivi par Git ne change.
+- Vérifié sur une copie, après fusion de T742 : `havre --pres` et `malesherbes --pres` refont paquets proches, métier et paquets des lieux à l'octet près. Aucun paquet suivi par Git ne change.
 - Essai `t749-interieurs-a-part.test.mjs` (9) : sur GitHub, les fiches publiées et la règle sur une fiche d'essai ; les deux essais de l'outil entier sont sautés sans numpy ni pillow. Huit protections ôtées une à une : au moins un essai tombe à chaque fois.
 - Limites : ôter la marque elle-même n'est pas gardé (cela se voit au diff) ; aucun essai de rendu ; une boutique à part n'a jamais été vue dans le jeu.
 ## T742 : Paulo du boulevard Malesherbes en haute définition (29 déc., builder-devanture)
