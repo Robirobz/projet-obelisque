@@ -1,4 +1,4 @@
-// T787, étape 1 : volumes et sol d'`invalides` (façade sud du Dôme, arcades creuses et marchables, fossé creusé, palier du voile de la place).
+// T787, étapes 1 et 2 : volumes et sol d'`invalides` (façade sud du Dôme, arcades creuses et marchables, fossé creusé, palier du voile de la place).
 // Contre-essai : T787_PAQUET=<invalides-v1.txt sorti de Git> T787_VERSION=1, six des neuf échouent ; celui du ciel derrière l'arcade échoue sans « la joue du fond » de `invalides.py`.
 import { beforeAll, expect, it } from 'vitest';
 import * as THREE from 'three';
@@ -9,6 +9,8 @@ import { charger } from './lieu/index.mjs';
 
 /** Repère de la fiche (x vers l'ouest, y vers le Dôme) vers la simulation. */
 const jeu = (x, y) => [-200 + 0.36488 * y - 0.93106 * x, -965 - 0.93106 * y - 0.36488 * x];
+/** Long côté de la cour (étape 2) : dix travées de `W` m, l'avant-corps de 13 m, dix travées ; le bord sud de la travée `i` est l'axe de sa pile. */
+const W = 3.85, pile = i => i < 10 ? 174.8 + i * W : 226.3 + (i - 10) * W;
 let p, cat, objets;
 /** Ce qu'un rayon tiré dans le repère de la fiche rencontre : [nom, distance], du plus près au plus loin. */
 const tirer = ([x, y, z], [dx, dy, dz], loin) => {
@@ -41,22 +43,22 @@ it('chaque ordre porte son entablement, en saillie sur les colonnes, et le front
 });
 
 it('cour : chaque arcade est creuse de 3 m ou plus aux deux étages, la pile reste au nu', () => {
-  const w = 99.6 / 19;
   for (const s of [-1, 1]) for (const z of [2, 10]) for (const i of [2, 5, 13]) {
     const d = y => tirer([0, y, z], [s, 0, 0], 60)[0][1];
-    expect(d(170 + (i + 0.5) * w), `travée ${i}, ${z} m`).toBeGreaterThan(34.7); expect(d(170 + i * w), `pile ${i}, ${z} m`).toBeLessThan(32);
+    expect(d(pile(i) + W / 2), `travée ${i}, ${z} m`).toBeGreaterThan(34.7); expect(d(pile(i)), `pile ${i}, ${z} m`).toBeLessThan(32);
   }
 });
 
 it('à côté des avant-corps, aucun rayon oblique ne passe entre les deux murs du fond : la galerie ne montre pas le ciel', () => {
-  for (const s of [-1, 1]) for (const z of [3, 9.5, 10.5]) for (let y = 206; y < 212; y += 0.25) {
-    const l = Math.hypot(35, y - 185), h = tirer([0, 185, 1.7], [s * 35 / l, (y - 185) / l, (z - 1.7) / l], 50);
+  // le mur du fond est à 34,6–36,6 m de l'axe : la portée s'arrête à 37,2 m, avant le mur extérieur de l'aile
+  for (const s of [-1, 1]) for (const z of [3, 9.5, 10.5]) for (const y0 of [206, 211, 223]) for (let y = y0; y < y0 + 6; y += 0.25) {
+    const l = Math.hypot(35, y - 185), h = tirer([0, 185, 1.7], [s * 35 / l, (y - 185) / l, (z - 1.7) / l], 37.2 * l / 35);
     expect(h.length, `${s} ; ${y} ; ${z}`).toBeGreaterThan(0);
   }
 });
 
 it('sous la corniche des pavillons de la grille, le débord a un dessous : on ne voit pas les arbres au travers', () => {
-  for (const x of [-9, 9]) for (const [px, py] of [[x, 24.8], [x - 3, 27], [x + 3, 27]]) {
+  for (const x of [-9, 9]) for (const [px, py] of [[x, 24.8], [x - 3, 26.4], [x + 3, 26.4]]) {
     const h = tirer([px, py, 1.7], [0, 0, 1], 3.2); expect(h.map(q => q[1]), `${px} ; ${py}`).toHaveLength(1); expect(h[0][1]).toBeCloseTo(3, 1);
   }
 });
@@ -64,7 +66,7 @@ it('sous la corniche des pavillons de la grille, le débord a un dessous : on ne
 it('les galeries de la cour se marchent, leurs piles et leurs bouts arrêtent', () => {
   for (const s of [-1, 1]) {
     for (let y = 172; y < 208; y += 0.5) expect(pris(s * 34, y), `galerie ${s} ; ${y}`).toBe(false);
-    for (const q of [3, 5, 14]) expect(pris(s * 32.2, 170 + q * 99.6 / 19), `pile ${s} ; ${q}`).toBe(true);
+    for (const q of [3, 5, 14]) expect(pris(s * 32.2, pile(q)), `pile ${s} ; ${q}`).toBe(true);
     expect(pris(s * 7, 168)).toBe(true);
   }
 });
@@ -89,4 +91,49 @@ it('dernier palier du voile : jamais avant la cour, toujours au Dôme, et sa mar
   let etat = false, bascules = 0; const pas = d => { const e = voilee(recul + d, etat, recul); bascules += e !== etat; etat = e; };
   pas(MARGE_VOILE + 0.1); for (let i = 0; i < 20; i++) pas(MARGE_VOILE + 0.1 + (i % 2 ? 0.2 : -0.2));
   expect([etat, bascules]).toEqual([true, 1]);
+});
+
+// Étape 2 : les façades. Contre-essai sur le paquet de l'étape 1 (T787_VERSION=2) : tous ceux d'ici échouent.
+/** Façade nord vue de l'avant-cour : le nu (y) rencontré en `x`, à `z` m ; aile gauche, 17 travées de 13,5 à 83 m. */
+const nord = (x, z) => { const h = tirer([x, 145, z], [0, 1, 0], 40)[0]; return h && 145 + h[1]; };
+const TN = 69.5 / 17, fenetre = i => 13.5 + (i + 0.5) * TN;
+
+it('façade nord : aux quatre étages la fenêtre est au fond de son tableau, l’encadrement devant le mur', () => {
+  // [hauteur de la vitre, demi-largeur, retrait attendu au moins]
+  for (const s of [-1, 1]) for (const i of [2, 8, 14]) for (const [z, l, creux] of [[2.4, 0.62, 0.45], [6.8, 0.72, 0.3], [10, 0.7, 0.3], [14, 0.52, 0.3]]) {
+    const x = fenetre(i), mur = nord(s * (x + TN / 2), z), ici = `${s} ; travée ${i}, ${z} m`;
+    expect(mur, ici).toBeCloseTo(150, 1); expect(nord(s * x, z) - mur, ici).toBeGreaterThan(creux);
+    if (z > 5) expect(mur - nord(s * (x + l + 0.08), z), ici).toBeGreaterThan(0.07);
+  }
+});
+
+it('égout nord : une lucarne sculptée une travée sur deux, un pot à feu dans l’autre, le comble derrière', () => {
+  for (const s of [-1, 1]) for (const i of [0, 4, 9, 13]) {
+    const y = nord(s * fenetre(i), 17.6);
+    // la lucarne et le pot sont au droit du mur, entre eux le regard file jusqu'à la pente d'ardoise
+    expect(y, `${s} ; ${i}`).toBeLessThan(150.4); expect(nord(s * (fenetre(i) + TN / 2), 17.6), `${s} ; ${i}`).toBeGreaterThan(151);
+  }
+});
+
+it('les quatre pavillons d’angle de la cour s’ouvrent sur deux faces : on passe dessous, leurs piles arrêtent', () => {
+  for (const s of [-1, 1]) for (const [y0, v] of [[170, 1], [269.6, -1]]) {
+    const x = s * (31.8 - 2.4), y = y0 + v * 2.4, ici = `${s} ; ${y0}`;
+    for (let d = -1.0; d <= 6; d += 0.25) expect(pris(x, y + v * d), `${ici} ; ${d}`).toBe(false);
+    for (const [a, b] of [[27.6, 0.6], [27.6, 4.2], [31.2, 4.2]]) expect(pris(s * a, y0 + v * b), `${ici} ; pile ${a} ; ${b}`).toBe(true);
+  }
+});
+
+it('portail de l’église des Soldats : colonnes détachées, porte au fond, et rien de dessiné ne se traverse', () => {
+  const nuSud = (x, z) => { const h = tirer([x, 262, z], [0, 1, 0], 20)[0]; return h && 262 + h[1]; };
+  for (const s of [-1, 1]) for (const x of [2.0, 3.1, 6.0, 7.1]) for (const z of [3.5, 11]) {
+    expect(nuSud(s * x, z), `${s * x}, ${z} m`).toBeLessThan(268.6); expect(nuSud(s * 1.5, 3), 'embrasure').toBeGreaterThan(269.2);
+  }
+  for (const x of [-1.7, 1.7, -4.5, 4.5, 7.3]) expect(pris(x, 268.8), `socle ${x}`).toBe(true);
+});
+
+it('au bout nord des corridors, l’aile de la cour a son revers et son dessous : ni ciel ni envers de façade au-dessus du passage', () => {
+  for (const s of [-1, 1]) for (const x of [33.2, 35, 36.8]) for (const z of [7.4, 9, 11, 13]) {
+    const h = tirer([s * x, 300, 1.7], [0, -24, z - 1.7], 60)[0], y = h && 300 - h[1] * 24 / Math.hypot(24, z - 1.7);
+    expect(y, `${s * x}, ${z} m`).toBeGreaterThan(275.5);
+  }
 });

@@ -9835,6 +9835,16 @@ Ce qui est dessiné, photos vues et estimes : `docs/details-esplanade.md`, « Fa
 - Essai `client/test/t787-invalides.test.mjs` (9) : six échouent sur le paquet v1 ; celui du ciel échoue sans la joue du fond.
 - Non fait : essais de rendu, vitest entier, temps d'image, iPhone.
 
+## T787 : invalides, étape 2, façades (29 déc.)
+
+- Fait : façade nord (arcades aveugles, quatre étages de baies creusées, encadrements, bandeaux, corniche à modillons, lucarnes et pots à feu), porche (pilastres, guirlandes, vantaux), cour redessinée (10 + 3 + 10 travées, pavillons d'angle ouverts, portail nord, portail de l'église des Soldats, lucarnes à cartouche), corridors, ailes basses, pavillons d'entrée. Choix, cotes et ce qui est à l'estime : `docs/details-invalides.md`.
+- Budget (`lieu.mjs invalides`), étape 1 puis étape 2 : 1 057 900 puis 1 001 616 octets ; 25 835 puis 39 929 triangles au pire ; 17 puis 22 appels ; 15,7 puis 8,6 Mio. Premier jet à 51 474 triangles, ramené par des plaques au lieu de cadres sur les murs lointains, des écoinçons en éventail, des bossages espacés et l'abandon des faces tournées vers le ciel au-dessus de 4,5 m.
+- Image entière, mêmes vues, étape 1 puis 2 : cour regardée vers le nord 46 appels et 111 000 triangles, puis 52 à 56 et environ 120 000.
+- Trouvé en route : pierre bleue ou sombre selon l'orientation (la matière ignore la couleur des sommets) ; socles du portail sans solide (`marche-corps`, `marche-genou`) ; ciel visible au-dessus du bout nord des corridors, présent depuis l'étape 1.
+- Essai `client/test/t787-invalides.test.mjs` (14) : deux essais de l'étape 1 suivent la nouvelle trame, celui du ciel s'arrête maintenant avant le mur extérieur (37,2 m de l'axe). Sur le paquet v2, sept échouent, dont les cinq nouveaux ; celui du revers échoue aussi sur le paquet d'avant sa correction.
+- Marché aux flèches : porte, Dôme et retour par les deux corridors, les deux galeries, le pavillon d'angle sud-est.
+- Non fait : essais de rendu, vitest entier, temps d'image, iPhone.
+
 ## T777 : l'intérieur partagé des vêtements (29 déc.)
 
 - Fichiers : `tools/lieux/commun/metier_vetements.py`, `client/public/zones/metier-vetements-v1.txt`, une ligne dans `metiers.json` et `shared/lieux/metiers.ts`. Aucun outil partagé touché ; paquets de la boulangerie et du restaurant inchangés. Aucune adresse, donc aucune image de devanture simple à refaire.
