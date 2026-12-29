@@ -1,6 +1,7 @@
 // T361 : `node test/lieu.mjs <nom> --images`. Ouvre le jeu une fois (rendu logiciel, `dist/`), pose le joueur à une douzaine de vues
 // choisies d'après ce qu'on atteint dans le lieu, à la caméra de jeu, et en fait UNE planche (qa/lieu/<nom>.jpg). Une sonde : pas dans
 // `--fast` ni dans `npm run check`. La dernière vue est la sortie vue de la place dans la nuit de fête (aucune zone n'y ouvre).
+// T748 : `--net` rend à `deviceScaleFactor: 2` et garde aussi chaque vue (planche « noms cachés »).
 // T364 : `--court` ne garde que cinq vues, sans la nuit ; `--vue x,y,cap` remplace les vues par les siennes (planche <nom>-vues.jpg).
 import fs from 'node:fs';
 import http from 'node:http';
@@ -39,7 +40,7 @@ const COURT = ['porte, de la place', 'axe, 15 %', 'axe, 50 %', 'fond', 'regard v
 /** T720b : `fermees` ([nom, x, y, cap en radians]) : vues prises avant d'ouvrir le dernier lieu de `chemin`, par sa porte `porte` si ce n'est pas celle du catalogue ;
  *  un quatrième champ d'une vue libre est son nom ; `seuls` : le catalogue
  *  d'essai, ces lieux-là en chaîne et aucun autre (le premier s'ouvre sans ses parents : bien plus vite au bout d'une longue chaîne). */
-export async function planche(racine, k, { court = false, libres = [], chemin = [k.cat], horsJeu = false, fermees = [], porte = null, seuls = horsJeu ? [k.cat.nom] : null } = {}) {
+export async function planche(racine, k, { court = false, libres = [], net = false, chemin = [k.cat], horsJeu = false, fermees = [], porte = null, seuls = horsJeu ? [k.cat.nom] : null } = {}) {
   const { cat, G, g } = k, nuit = !court && !libres.length, dist = path.join(racine, 'dist'), qa = path.resolve(racine, '../qa/lieu'), t0 = Date.now();
   // toujours reconstruit : une planche d'un `dist/` d'avant ferait juger un autre lieu
   // T385 : un lieu hors du jeu s'ouvre seul, sans son parent, dans un catalogue d'essai écrit le temps de cette construction
@@ -55,7 +56,7 @@ export async function planche(racine, k, { court = false, libres = [], chemin = 
   await new Promise(ok => srv.listen(0, '127.0.0.1', ok));
   const b = await lancer({ logiciel: true }), erreurs = [], faites = [], fichiers = [], delai = 180000;
   try {
-    const contexte = () => b.newContext({ viewport: { width: 844, height: 390 }, deviceScaleFactor: 1, hasTouch: true, isMobile: true });
+    const contexte = () => b.newContext({ viewport: { width: 844, height: 390 }, deviceScaleFactor: net ? 2 : 1, hasTouch: true, isMobile: true });
     let p = await (await contexte()).newPage();
     p.on('pageerror', e => erreurs.push(e.message));
     // la boucle du jeu tourne (comme `zones.mjs`) : le chantier d'une zone avance d'image en image
@@ -70,7 +71,7 @@ export async function planche(racine, k, { court = false, libres = [], chemin = 
     const prendre = async nom => {
       const i = await p.evaluate(() => { window.__game.render(); const r = window.__game.renderer.info.render; return { appels: r.calls, triangles: r.triangles }; });
       const f = path.join(qa, `${cat.nom}-${String(faites.length + 1).padStart(2, '0')} ${nom.replace(/[^\p{L}\p{N}]+/gu, '-')} ${i.appels}dc ${Math.round(i.triangles / 1000)}k.jpg`);
-      await p.screenshot({ path: f, type: 'jpeg', quality: 80, timeout: delai }); fichiers.push(f); faites.push({ nom, ...i });
+      await p.screenshot({ path: f, type: 'jpeg', quality: net ? 92 : 80, timeout: delai }); fichiers.push(f); faites.push({ nom, ...i });
     };
     // approcher chaque porte, de la place jusqu'au lieu (T383 : les zones qu'on traverse s'ouvrent d'abord), et l'attendre ouverte
     const etats = () => p.evaluate(() => window.__game.zones());
@@ -105,6 +106,8 @@ export async function planche(racine, k, { court = false, libres = [], chemin = 
   execFileSync('node', ['test/sheet.mjs', ...fichiers.map(f => path.relative(racine, f)), '--cols', '3', '--width', '1800'], { cwd: racine, encoding: 'utf8' });
   const feuilles = path.resolve(racine, '../qa/.sheets'), derniere = fs.readdirSync(feuilles).map(f => path.join(feuilles, f)).sort((a, b) => fs.statSync(b).mtimeMs - fs.statSync(a).mtimeMs)[0];
   const fichier = path.join(qa, `${cat.nom}${libres.length ? '-vues' : court ? '-court' : ''}.jpg`); fs.renameSync(derniere, fichier);
-  for (const f of fichiers) fs.rmSync(f);
-  return { fichier, vues: faites, erreurs, secondes: Math.round((Date.now() - t0) / 1000) };
+  // T748, `net` : les vues restent, une à une (la planche d'ensemble les réduit à 900 px au plus)
+  const nettes = net ? fichiers.map((f, i) => { const g = path.join(qa, `${cat.nom}-net-${String(i + 1).padStart(2, '0')}.jpg`); fs.renameSync(f, g); return g; }) : [];
+  if (!net) for (const f of fichiers) fs.rmSync(f);
+  return { fichier, nettes, vues: faites, erreurs, secondes: Math.round((Date.now() - t0) / 1000) };
 }

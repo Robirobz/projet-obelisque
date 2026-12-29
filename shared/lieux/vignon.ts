@@ -3,7 +3,7 @@ import type { ZoneCat } from '../zones';
 
 export const lieu: { rang: number; zone: ZoneCat } = { rang: 29, zone: {
   nom: "vignon",
-  version: 11,
+  version: 13,
   octetsMax: 2097152,
   fermeture: "barriere",
   porte: -2,
@@ -19,6 +19,6 @@ export const lieu: { rang: number; zone: ZoneCat } = { rang: 29, zone: {
   carte: {"noms": [["Rue Vignon", 42, 806]]},
   voile: [{"recul": 120, "noms": ["t163-peinture", "t244-traces", "ombres-mobilier", "bordure", "eau-bassin", "t111-quai", "t38-seine"]}, {"recul": 200, "noms": ["t64-mosaique", "t64-cabines", "t64-porte", "noel-porte-cabine", "d5-balpierre", "d5-balustres", "d5-drapeaux", "ouv-lisses", "moto-bequille"]}],
   liens: [{"avec": "tronchet", "nom": "vignon", "x": 13.5, "y": 887.8, "nx": 1.0, "ny": 0.0}, {"avec": "madeleine", "x": 64.5, "y": 667.4, "nx": 1.0, "ny": 0.0}],
-  velos: [[105.9, 799.0, 3.35], [71.2, 961.69, 3.35], [36.76, 962.35, 1.92]],
+  velos: [[105.9, 799.0, 3.35], [71.2, 961.69, 3.35], [70.78, 963.64, 3.35], [38.64, 963.04, 1.92]],
   annexes: [{"voisin": "tronchet", "version": 1}, {"voisin": "tronchet", "porte": "vignon", "version": 2}, {"voisin": "madeleine", "version": 3}],
 } };
