@@ -5,7 +5,7 @@ const VERS = { x: 0, y: 0 };
 import { spareHidden } from './proto';
 import { fixesPres, boxU, boxV, KNOCK_SPEED, PROP_DRAG, propNearest, staticGap, staticZ, STATICS, turnX, turnY, WORLD, type Prop, type SolidShape, type StaticShape } from './world';
 import { G } from './looping';
-import { appui, DEMI_AUTO, estPente, etale, gradientPente, pasRelief, POUSSEE, presPente, rebondir, volAuDessus, type Gradient, type Relief } from './pentes';
+import { appui, DEMI_AUTO, estPente, etale, gradientPente, lacher, LOIN, pasRelief, POUSSEE, presPente, rebondir, volAuDessus, type Gradient, type Relief } from './pentes';
 
 export interface CarConfig {
   maxSpeed: number;        // m/s
@@ -295,14 +295,22 @@ export function reliefAuto(s: CarState, r: Relief, x0: number, y0: number, menee
     s.vol = rebondir(r, s, enfonce(s, s.x, s.y, s.h) <= RENTRE, (x, y) => tient(s, x, y), entre);
   }
   if (!r.air && menee && gaz && s.hit > 0 && prise(s)) {
-    if ((r.tenu = (r.tenu ?? 0) + dt) > COLLE_S) { r.tenu = 0; s.vol = rebondir(r, s, false, (x, y) => repart(s, x, y), entre); }
-  } else r.tenu = 0;
+    r.tenu = (r.tenu ?? 0) + dt;
+    if (r.delai === undefined && r.tenu > COLLE_S) r.delai = sortSeule(s) ? PATIENCE : COLLE_S;
+    if (r.delai !== undefined && r.tenu > r.delai) {
+      const de = r.rang ?? 0.5; r.rang = de + PART;
+      s.vol = rebondir(r, s, false, (x, y) => repart(s, x, y), entre, de, de + PART - 0.5, ALLURE);
+      if (r.air || r.rang > LOIN) lacher(r);
+    }
+  } else lacher(r);
   if (!r.air && menee && r.z > 0.3) freinePente(s, dt);
   return pose;
 }
 // B1125 : ni les gaz ni la marche arrière ne sortaient la voiture du verre, où la margelle du pied la tient et la pente l'y presse, ni d'un
 // coin entre deux bassins. Tenue COLLE_S secondes, elle saute jusqu'à la place libre la plus proche d'où l'on peut rouler.
 const COLLE_V = 3, COINCE_V = 0.6, COLLE_S = 0.6, ESSAI = 0.3;
+// B1128 : si une autre commande suffirait, on lui laisse PATIENCE secondes ; la recherche avance de PART m par pas (2,4 ms d'un coup avant), le vol va à ALLURE m/s.
+const PATIENCE = 2, PART = 2, ALLURE = 14;
 /** Autour d'une pyramide (m) : ses bassins, où la voiture peut se coincer. */
 export const AUTOUR = 30;
 const surVerre = (s: CarState, x: number, y: number): boolean => appui(x, y, s.h, DEMI_AUTO) > 0;
@@ -314,9 +322,24 @@ function prise(s: CarState): boolean {
   if (surVerre(s, s.x, s.y)) return true;
   return v < COINCE_V && presPente(s.x, s.y, AUTOUR) && !devant(s, s.x, s.y, ESSAI) && !devant(s, s.x, s.y, -ESSAI);
 }
-/** Hors du verre, la voiture y tient et peut en repartir, en avant ou en arrière. */
+/** Hors du verre, la voiture y tient et peut en repartir, en avant ou en arrière ; la moto, qui tourne court, aussi en braquant (saut médian de 20 à 11 m). */
 const repart = (s: CarState, x: number, y: number): boolean => tient(s, x, y) && !surVerre(s, x, y)
-  && (devant(s, x, y, 1.5) && devant(s, x, y, 3) || devant(s, x, y, -1.5) && devant(s, x, y, -3));
+  && (devant(s, x, y, 1.5) && devant(s, x, y, 3) || devant(s, x, y, -1.5) && devant(s, x, y, -3) || s.fin === true && sortSeule({ ...s, x, y }));
+/** Une commande tenue (avant ou arrière, droit, braqué à moitié ou à fond) la mène-t-elle hors du verre, à SORTIE m au moins, par un chemin libre ?
+ *  Le tracé seul, ni la pente ni l'élan : d'où un délai (PATIENCE) et pas un refus. */
+const SORTIE = 3, ARC = 8, COURBE = 0.235, COURBE_MOTO = 0.325;
+function sortSeule(s: CarState): boolean {
+  for (let k = 0; k < 10; k++) {
+    const a = k < 5 ? 0.5 : -0.5, v = (k % 5 - 2) / 2 * (s.fin ? COURBE_MOTO : COURBE) * a / 2;
+    let x = s.x, y = s.y, h = s.h;
+    for (let d = 0.5; d <= ARC; d += 0.5) {
+      h += v; x += det.cos(h) * a; y += det.sin(h) * a; h += v;
+      if (enfonce(s, x, y, h) > RENTRE) break;
+      if (d >= SORTIE && appui(x, y, h, DEMI_AUTO) === 0) return true;
+    }
+  }
+  return false;
+}
 /** Enfoncement (m) qu'une retombée résout par les poussées ordinaires, sans rebond. */
 const RENTRE = 0.25;
 
