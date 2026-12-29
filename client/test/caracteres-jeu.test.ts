@@ -5,12 +5,15 @@ const jeu = vi.hoisted(() => ({ mode: 'foot', driving: 0, noel: false, trott: fa
 vi.mock('../src/jeu/monde', async () => {
   const { makePeds } = await import('@shared/peds'), { makeCar } = await import('@shared/car'), { CAR_SLOTS } = await import('@shared/proto');
   return { AI_N: 14, cars: CAR_SLOTS.map(([x, y, h]) => ({ s: makeCar(x, y, h) })), DT: 1 / 60,
-    pedGo: new Array(42).fill(null), peds: makePeds(42), pedVus: 42, walker: { x: 0, y: 0, h: 0, vx: 0, vy: 0 } };
+    pedGo: new Array(42).fill(null), peds: makePeds(42), pedVus: 42, walker: { x: 0, y: 0, h: 0, vx: 0, vy: 0 }, meBody: { lg: { t: 0, dur: 0 } }, allCarStates: [] };
 });
 vi.mock('../src/jeu/voiture', () => ({ get mode() { return jeu.mode; }, get driving() { return jeu.driving; } }));
 vi.mock('../src/jeu/trottinette', () => ({ enTrott: () => jeu.trott }));
 vi.mock('../src/decor/noel', () => ({ enNoel: () => jeu.noel }));
+const klaxons = vi.hoisted(() => [] as number[]);
+vi.mock('../src/audio', () => ({ honk: (volume: number) => { klaxons.push(volume); } }));
 
+import { partie } from '@shared/comportements/caracteres/boulistes';
 import { E_HELLO } from '@shared/emote';
 import { CONDUITES } from '@shared/comportements/caracteres/registre';
 import { type Conduite, type Entree, V_COURSE, V_MOTO, V_PIED, V_TROTT, V_VOITURE } from '@shared/comportements/caracteres/etat';
@@ -31,6 +34,11 @@ const pas = () => { recu = null; pasCaracteres(); return recu as Entree | null; 
 beforeEach(() => { Object.assign(jeu, { mode: 'foot', driving: 0, noel: false, trott: false }); Object.assign(walker, { x: T.x, y: T.y - 8, h: 1, vx: 3, vy: 4 }); degats.de = () => 0; });
 
 describe('ce que le jeu leur passe', () => {
+  it('le joueur qui marche sur le cochonnet le pousse', () => {
+    const q = partie(caracteres); Object.assign(walker, { x: q.x, y: q.y - 8, vx: 0, vy: 0 }); pas(); const x = q.x, y = q.y;
+    Object.assign(walker, { x: x - 0.2, y, vx: 1.5, vy: 0 }); pas(); pas();
+    expect(q.x).toBeGreaterThan(x);
+  });
   it('à pied, en trottinette, et dans chaque sorte de voiture', () => {
     expect(pas()).toMatchObject({ x: T.x, y: T.y - 8, h: 1, v: 5, vehicule: V_PIED, voiture: -1, chocs: 0 });
     jeu.trott = true; expect(pas()!.vehicule).toBe(V_TROTT); jeu.trott = false;
@@ -57,6 +65,11 @@ describe('ce que le jeu leur passe', () => {
   });
 });
 describe('dans le jeu', () => {
+  it('chaque coup de klaxon du taxi sonne une fois, à sa voiture, moins fort de loin, plus du tout à 40 m', () => {
+    const a = PARKED[TAXI_GAREE], t = caracteres.c[TAXI], v: number[] = [];
+    for (const d of [4, 20, 60]) { walker.x = a.x; walker.y = a.y + d; klaxons.length = 0; t.klaxons++; pas(); pas(); expect(klaxons.length).toBe(1); v.push(klaxons[0]); }
+    expect(v[0]).toBeGreaterThan(v[1]); expect(v[1]).toBeGreaterThan(0); expect(v[2]).toBe(0);
+  });
   it('on se tait autour de qui parle, à 10 m, et seulement pendant qu\'il parle', () => {
     expect(silence(W.x + 2, W.y)).toBe(false); caracteres.parleur = SERVEUR;
     expect(silence(W.x + 2, W.y)).toBe(true); expect(silence(W.x + 11, W.y)).toBe(false); caracteres.parleur = -1;

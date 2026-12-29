@@ -42,6 +42,9 @@ export interface Caractere {
   /** Au-delà de LOIN : rien n'est calculé. */ loin: boolean;
   /** Quand il a perdu sa place (s). */ quitte: number;
   /** À la conduite : étape (0 : apaisé), temps passé dans l'étape (s), compteur ; remis à zéro par un câlin. */ e: number; te: number; n: number;
+  /** Taxi et voiturier (leurs fichiers) : sous-compteur et cas ; taxi : note (nombre de chocs, jamais oubliée), chocs déjà comptés, coups de
+   *  klaxon sonnés depuis le début et restant à sonner, lumineux rouge (lire `feuRouge`, taxi.ts) ; voiturier : la voiture jugée. */
+  k: number; cas: number; note: number; vu: number; klaxons: number; reste: number; rouge: boolean; ax: number; ay: number; ah: number;
   /** Interne : phrase d'avant et son heure ; ce qui l'a pris ; réaction en cours (s) ; bloqué depuis (s) ; détour en cours (s), son essai et sa direction ; hasard. */
   derniere: number; dite: number; pris: number; reac: number; bloque: number; secours: number; essais: number; dcx: number; dcy: number; r: number;
 }
@@ -55,7 +58,8 @@ export type Conduite = (s: Caracteres, c: Caractere, p: Ped, e: Entree, dt: numb
 
 export const makeCaracteres = (postes: readonly Poste[] = POSTES): Caracteres => ({ t: 0, parleur: -1, examen: 0, c: postes.map((q, qui) => ({
   qui, poste: q, rang: RANGS[qui] ?? -1, allure: PAS, quitte: 0, geste: G.REPOS, tg: 0, phrase: -1, tp: 0, face: q.h, pivot: 5, temps: 0, date: -1e9, bx: q.x, by: q.y, marche: false,
-  pres: false, arrive: false, loin: true, e: 0, te: 1e3, n: 0, derniere: -1, dite: -1e9, pris: 0, reac: 0, bloque: 0, secours: 0, essais: 0, dcx: 0, dcy: 0, r: 8560 + qui })) });
+  pres: false, arrive: false, loin: true, e: 0, te: 1e3, n: 0, derniere: -1, dite: -1e9, pris: 0, reac: 0, bloque: 0, secours: 0, essais: 0, dcx: 0, dcy: 0, r: 8560 + qui,
+  k: 0, cas: 0, note: 0, vu: 0, klaxons: 0, reste: 0, rouge: false, ax: q.x, ay: q.y, ah: 0 })) });
 
 export const alea = (c: Caractere): number => { c.r = (Math.imul(c.r, 1664525) + 1013904223) >>> 0; return c.r / 4294967296; };
 /** Fait ce geste ; déjà en cours, il continue. */

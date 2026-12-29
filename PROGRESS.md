@@ -9768,3 +9768,14 @@ Préalable à T777–T780. Détail d'usage : `docs/lieux/devantures-hd.md`, « U
 - Essais voisins : les rangs épinglés qu'ils prenaient au hasard sont remplacés par un autre du même rôle (rang + 9).
 - La caméra est notée par `rendu.ts` après le tracé (`noteCamera`) : cette ligne-là n'est couverte par aucun essai sans navigateur.
 - Non fait : essais de rendu (`npc`, `ami`, `multi`, `ballon`, `t5`, `ausol`, `proches`, `playa`, `batte-personnes` prennent par endroits les rangs 3 à 7 : à adapter avant de les lancer), vitest entier, temps par image, iPhone.
+
+## T857a, T859a : conduite du touriste perdu et des deux boulistes (29 déc.)
+
+`shared/comportements/caracteres/touriste.ts` et `boulistes.ts`, sans dessin (détail : `docs/domaines/comportements.md`, « Caractères »). Deux phrases ajoutées (31, 32), aucun geste. `caracteres-pas.ts` appelle `stepBoules` avec le joueur et les voitures. Essais : `caractere-touriste.test.ts`, `caractere-boulistes.test.ts`, un cas dans `caracteres-jeu.test.ts` ; 21 règles retirées une à une font chacune tomber au moins un essai. Non vérifié : rien vu à l'écran, aucun essai de rendu, aucun coût d'image mesuré.
+## T858a, T860a : conduite du taxi qui râle et du voiturier (29 décembre)
+
+`caracteres/taxi.ts` et `voiturier.ts` (règles : `comportements.md`, « Caractères »). Dix champs ajoutés à l'état, neuf phrases à la fin de `PHRASES`, un geste (`GARDE_PLACE`), le klaxon du taxi câblé dans `jeu/caracteres-pas.ts` (volume nul à 40 m).
+
+Choix non prévus par la fiche : la voix « Pouet pouet ! » quand sa voiture est partie ne compte pas comme un coup de klaxon ; une joute laissée en suspens le laisse reprendre ses occupations au bout de 6 s ; au-delà de 6 012 la somme reste écrite dans la paume et la phrase alterne ; le voiturier ne juge pas qui était déjà là quand on l'a câliné ou quand il commence.
+
+Essais : `caractere-taxi.test.ts` et `caractere-voiturier.test.ts`, plus un cas dans `caracteres-jeu.test.ts`. Chaque règle retirée du code (41 retraits, plus le câblage du klaxon) a fait échouer un essai. Aucun rendu, rien sur iPhone.
