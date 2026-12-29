@@ -31,6 +31,9 @@ class _Etabli:
     def Z(self, z): return round((self.h - z) * self.k)
 
 
+def aire(C): return abs(sum(a[0] * b[1] - b[0] * a[1] for a, b in zip(C, C[1:] + C[:1]))) / 2
+
+
 def cintre(s, w, z0, zs, n):
     """Contour d'une baie en plein cintre, du pied gauche au pied droit : naissance en `zs`."""
     r = w / 2; return [(s - r, z0)] + [(s - r * math.cos(math.pi * i / n), zs + r * math.sin(math.pi * i / n)) for i in range(n + 1)] + [(s + r, z0)]
@@ -129,6 +132,8 @@ class Mur(Face):
         for p, q in zip(Q, Q[1:] + Q[:1]):
             reste = couper(reste, p, q)[1]
             if len(reste) < 3: return
+        # une lamelle de soleil au bord d'une fenêtre ne se lit pas : elle ne vaut pas ses triangles
+        if aire(reste) < 0.25 * aire(C): return
         self.toile(reste, nom, uv, 0.02 - d)
 
     def tableaux(self, C, d, av=0.0, appui=False):
@@ -153,7 +158,7 @@ class Mur(Face):
     def socle(self, L):
         self.bloc(0, L, 0, 0.16, 0, 0.45, 'ahgd', CLAIR, 0.86); self.bloc(0, L, 0, 0.08, 0.45, 0.9, 'ahgd', CLAIR, 0.93)
 
-    def chaine(self, a, b, z0, z1, pas=0.62, dessous=0.0):
+    def chaine(self, a, b, z0, z1, pas=0.8, dessous=0.0):
         """Refends : joints creux peints en ombre sur la pile, plus la pile elle-même si elle est en relief (`dessous`)."""
         if dessous: self.bloc(a, b, 0, dessous, z0, z1, 'agd', self.T, 1.05, pz=5)
         n = max(1, round((z1 - z0) / pas))
@@ -170,8 +175,9 @@ class Mur(Face):
         """Un étage : trumeaux, allèges, linteaux, croisées creusées ; `fronton` : cadre clair et triangle (2 : un sur deux cintré plat)."""
         self.perce(a, b, z0, z1, 0, [[(s - w / 2, u), (s - w / 2, v), (s + w / 2, v), (s + w / 2, u)] for s in X], self.T)
         for i, s in enumerate(X):
-            self.croisee(s, w, u, v, graine + 5 * i); self.bloc(s - w / 2 - 0.16, s + w / 2 + 0.16, 0, 0.12, u - 0.16, u, 'ab', CLAIR)
+            self.croisee(s, w, u, v, graine + 5 * i)
             if not fronton: continue
+            self.bloc(s - w / 2 - 0.16, s + w / 2 + 0.16, 0, 0.12, u - 0.16, u, 'ab', CLAIR)
             for q in (-1, 1): self.quad(*sorted((s + q * w / 2, s + q * (w / 2 + 0.2))), u, v, 0.05, CLAIR)
             e, h, d = w / 2 + 0.38, 0.52, 0.2; self.bloc(s - e, s + e, 0, d, v, v + 0.2, 'ab', CLAIR); g, m, r = (s - e, v + 0.2), (s, v + 0.2 + h), (s + e, v + 0.2); self.R.plan([self.P(*g[:1], d * 0.6, g[1]), self.P(r[0], d * 0.6, r[1]), self.P(m[0], d * 0.6, m[1])], CLAIR, self._v(0, 1), 0.95)
             for p, q in ((g, m), (m, r)): self.R.plan([self.P(p[0], d, p[1]), self.P(q[0], d, q[1]), self.P(q[0], d, q[1] + 0.14), self.P(p[0], d, p[1] + 0.14)], CLAIR, self._v(0, 1), 1.05)
@@ -189,7 +195,7 @@ class Mur(Face):
             z = min(max(z, 17.7), 18.1); self.perce(0, L, 15.3, z, 0, B, T)
         else: z = self.ombre_sous(0, L, 14.85, 0.6); self.fenetres(0, L, 10.4, z, X, 1.2, 11.1, 13.3, round(L) + 3, 1)
         self.corniche(0, L, h - 0.65, h, 0.6)
-        if e: [self.chaine(a, b, 0.9 if j == 0 else 10.4, 9.95 if j == 0 else h - 0.65, 0.62, 0.09) for a, b in ((0, e - 0.05), (L - e + 0.05, L)) for j in (0, 1)]
+        if e: [self.chaine(a, b, 0.9 if j == 0 else 10.4, 9.95 if j == 0 else h - 0.65, 0.9, 0.09) for a, b in ((0, e - 0.05), (L - e + 0.05, L)) for j in (0, 1)]
 
     def rang_haut(self, L):
         """Côté d'un pavillon au-dessus de son voisin plus bas : ses trois baies cintrées, à plat (à plus de 15 m de haut), et les croisées de l'étage là où elles passent."""
@@ -201,7 +207,7 @@ class Mur(Face):
         T = self.T; p = 3.25; X = [L / 2 + p * i for i in range(-3, 4)]; self.socle(L); b = self.ombre_sous(0, L, h - 0.65, 0.7)
         self.perce(0, L, 0.9, b, 0, [self.arcade(s, 2.45 if i == 3 else 2.2, 0.9, 3.3 if i == 3 else 3.05, 'entree') for i, s in enumerate(X)], T)
         for i, s in enumerate(X[:-1]): self.bloc(s + (1.225 if i == 3 else 1.1), X[i + 1] - (1.225 if i == 2 else 1.1), 0, 0.1, 2.95, 3.15, 'agdb', CLAIR)
-        self.toile([(L / 2 - 3, 5.0), (L / 2 + 3, 5.0), (L / 2 + 3, 5.86), (L / 2 - 3, 5.86)], 'plaque', lambda s, z: (s - L / 2 + 3, z - 5.0), 0.06, self.couvert(L / 2, 5.4)); self.corniche(0, L, h - 0.65, h, 0.7); n = round(L / 1.23)
+        self.toile([(L / 2 - 3, 5.0), (L / 2 + 3, 5.0), (L / 2 + 3, 5.86), (L / 2 - 3, 5.86)], 'plaque', lambda s, z: (s - L / 2 + 3, z - 5.0), 0.06, self.couvert(L / 2, 5.4)); self.corniche(0, L, h - 0.65, h, 0.7); n = round(L / 1.6)
         for i in range(n): s = L * (i + 0.5) / n; self.bloc(s - 0.16, s + 0.16, 0, 0.55, h - 1.0, h - 0.65, 'agdb', CLAIR, 0.98)
 
     # ------------------------------------------------------------ murs ordinaires

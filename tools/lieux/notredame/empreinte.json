@@ -1304,6 +1304,7 @@
     -325
    ],
    "voisines_distinctes": "fronts",
+   "perces": 1,
    "boutiques": "boutiques_notredame",
    "commerces": [
     [
@@ -1437,5 +1438,5 @@
    ]
   }
  },
- "sha256": "07774ccdc4782c6b7df83521a75a9cd66b468d6294ba5233d3e988094e621b5d"
+ "sha256": "d2990ccf3916afd08b697328d238ff16ad569e91620561580ca7df8b9ccbe73c"
 }
