@@ -27,6 +27,7 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 |---|---|---|---|---|
 | T733 | **Grand Prix through a site cabin at the bottom of the Champs-Élysées** (owner, 28 Dec): circuit, AI racers, then online | review | builder-gameplay | Solo: ~600 m circuit, F1 grid and 5 lights on the Champs axis by the cabin (unmoved), 7 AI cars (`jeu.md`). Left: online (B1063), iPhone, render tests. |
 | T734 | Grand Prix : vrai circuit sur les Champs-Élysées, F1, attente à damier | review | builder-gameplay | Circuit de 2,5 km (Rond-Point, avenue, Arc, épingle), 8 monoplaces, 3 tours, lieux chargés pendant la course, carte à damier et cinq feux. Essais cassés par T733 réparés. Limites : solo, temps d'image et mémoire non mesurés, pas d'iPhone ni de suite de rendu. |
+| T735 | Grand Prix : le décor des lieux pendant toute la course (fini le sol blanc) et un circuit à vrais virages (owner, 29 déc.) | doing | builder-visual | - |
 | T580 | **PRIORITY (owner, 27 Dec): Louvre follow-ups**, in order: the B rows below, then `louvre.md` | doing | builder-visual | Owner's go 28 Dec; merge once ready (owner) |
 | T580 | **PRIORITY (owner, 27 Dec): Louvre follow-ups**, in order: the B rows below, then `louvre.md` | doing | builder-visual | B1054, B1055, B1056, B1065 in review; left: `louvre.md` rows and B1066. Merge once ready (owner) |
 | T731 | Rue d'Amsterdam open again (`havre.md`) | review | builder-visual | - |
