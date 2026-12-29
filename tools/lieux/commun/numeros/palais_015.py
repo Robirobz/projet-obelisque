@@ -90,29 +90,29 @@ def images():
     ecrit(n, 1.05, 0.1, 0.31, "SOLEIL D'OR", (214, 40, 40), SERIF, 0.25, 1.88); ecrit(n, 1.05, 0.1, 0.31, "SOLEIL D'OR", (255, 244, 226), SERIF, 0.15, 1.88); r['palais015-nom'] = n.fini()
     # les glaces : nue, à pilier de pierre, à « SERVICE NON STOP »
     for nom, mont, mots in (('nue', (1.1, 2.1), False), ('pilier', (1.55, 2.4), False), ('service', (), True)):
-        v = Panneau(3.2, 2.75, 56 if mots else 24, NOIR); glaces(v, 3.2, mont)
+        v = Panneau(3.2, 2.75, 80 if mots else 24, NOIR); glaces(v, 3.2, mont)
         if nom == 'pilier': v.rect(0.04, 0.0, 0.62, 2.7, (176, 164, 140))
         if mots:
             v.baton(0.45, 2.75, 1.85, 0.34, 'SERVICE', OR, 0.2, 0.0, 0.3); v.baton(0.22, 2.98, 1.34, 0.4, 'NON STOP', OR, 0.2, 0.0, 0.3)
         r['palais015-' + nom] = v.fini()
     # l'angle : l'auvent noir au nom, et la glace aux petites capitales blanches
     a = Panneau(3.9, 0.62, 110, NOIR); ecrit(a, 1.95, 0.12, 0.4, 'APERITIVO TRATTORIA', BLANC, DECO, 0.085, 3.6); r['palais015-aperitivo'] = a.fini()
-    w = Panneau(3.2, 2.75, 70, NOIR); glaces(w, 3.2, (0.55, 2.65))
+    w = Panneau(3.2, 2.75, 81, NOIR); glaces(w, 3.2, (0.55, 2.65))
     w.baton(0.66, 2.54, 1.93, 0.14, 'BREAKFAST · TEA TIME'.replace('·', '-'), BLANC, 0.17, 0.0, 0.3); w.baton(0.66, 2.54, 1.66, 0.14, 'FOOD AND DRINKS', BLANC, 0.17, 0.0, 0.3)
     w.rect(0.14, 0.05, 3.06, 0.14, (138, 138, 132)); r['palais015-angle'] = w.fini()
     f = Panneau(1.6, 0.4, 24, NOIR)
     for k in range(34): x, z = (k * 0.618) % 1.0 * 1.56, (k * 0.377) % 1.0 * 0.26; f.d.ellipse([*f.P(x, z + 0.16), *f.P(x + 0.17, z)], fill=((52, 90, 46), (72, 114, 56), (38, 70, 38))[k % 3])
     r['palais015-feuilles'] = f.fini()
     # le quai : le nom doré sur vert (les deux travées), le store vert au lambrequin blanc, ses glaces
-    q = Panneau(7.9, 0.66, 64, VERT); q.rect(0.05, 0.05, 7.85, 0.09, (150, 120, 60)); ecrit(q, 3.95, 0.15, 0.4, "LE SOLEIL D'OR", OR, SERIF, 0.2, 5.6); r['palais015-quai'] = q.fini()
+    q = Panneau(7.9, 0.66, 97, VERT); q.rect(0.05, 0.05, 7.85, 0.09, (150, 120, 60)); ecrit(q, 3.95, 0.15, 0.4, "LE SOLEIL D'OR", OR, SERIF, 0.2, 5.6); r['palais015-quai'] = q.fini()
     u = Panneau(0.2, 0.2, 80, VERT); r['palais015-vert'] = u.fini()
     t = Panneau(8.5, 0.3, 40, (226, 224, 214))
     for k in range(42): t.d.ellipse([*t.P(k * 0.2 + 0.01, 0.05), *t.P(k * 0.2 + 0.19, -0.05)], fill=VERT)
     r['palais015-frange'] = t.fini()
     for nom, mot in (('pizze', 'PIZZE'), ('pasta', 'PASTA')):
-        v = Panneau(3.2, 2.75, 48, NOIR); glaces(v, 3.2, (0.95, 2.25)); v.baton(1.02, 2.18, 1.5, 0.3, mot, BLANC, 0.19, 0.0, 0.3); r['palais015-' + nom] = v.fini()
+        v = Panneau(3.2, 2.75, 81, NOIR); glaces(v, 3.2, (0.95, 2.25)); v.baton(1.02, 2.18, 1.5, 0.3, mot, BLANC, 0.19, 0.0, 0.3); r['palais015-' + nom] = v.fini()
     # Stratto : la toile bordeaux au damier et à l'anglaise, le lambrequin, la vitrine
-    c = Panneau(3.5, 1.1, 80, BORDEAUX); n = large('Stratto', 0.56, ANGLAISE); x = (3.5 - n - 0.55) / 2
+    c = Panneau(3.5, 1.1, 96, BORDEAUX); n = large('Stratto', 0.56, ANGLAISE); x = (3.5 - n - 0.55) / 2
     for i in range(4):
         for j in range(4):
             if (i + j) % 2 == 0: c.rect(x + i * 0.1, 0.34 + j * 0.1, x + i * 0.1 + 0.1, 0.44 + j * 0.1, BLANC)
