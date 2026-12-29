@@ -62,7 +62,7 @@ Repère du jeu (m) : origine l'obélisque, x vers l'est, y vers le nord. Parent 
 - **Pour `pontneuf`** : les arbres et les étals vont jusqu'à x 1520, passé la porte est (1500 ; -63,6) : `pontneuf` ne doit pas les redessiner.
 
 ## État après l'étape 5 (29 déc. 2026) : raccord à `galerie`
-- **En jeu.** On marche du Louvre au quai et au pont des Arts ; en ligne, il faut un serveur de niveau 16 (`ZONES_PROTO`), donc un redéploiement.
+- **En jeu.** On marche du Louvre au quai et au pont des Arts ; en ligne, il faut un serveur de niveau 17 (`ZONES_PROTO`), donc un redéploiement.
 - **Qui dessine quoi** : les deux lieux sont taillés à la même ligne en travers du fleuve, de (1094,65 ; -128,4) à (1113,3 ; -301,5), eau sous le pont du Carrousel, sol à x 1137 (`style.partage`, `commun/partage_quai.py`). L'autre côté est rangé chez `galerie` dans `loin-arts`, `-dos`, `-volumes`, chez `arts` dans `repli*` : chacun s'efface quand l'autre lieu est montré, l'horizon reste entier porte fermée.
 - **Devant l'Infante** : le trottoir est rouvert (boîte d'aire essayée à l'étape 2), la clôture est partie. Treize passants à place fixe ont bougé de 0,9 m au plus (la grille des places suit le coin de l'aire).
 - **Porte est** : fermée par une barrière dessinée à 4,9 m au-delà de (1500 ; -63,6) (`style.fermees`, maillage `fermee-pontneuf`) ; avant, l'aire s'arrêtait sans rien montrer. À remplacer par la vraie porte quand `pontneuf` ouvrira.
