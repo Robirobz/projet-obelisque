@@ -8746,6 +8746,17 @@ Autres lieux (sonde jetable, sans rien rebâtir) : à pied vers chaque boîte `z
 - Essayé : une violation réelle posée dans `server/intrus.ts` (SQL sur deux lignes, import de `pg`) fait échouer la garde, l'étape `base` et l'essai « le dépôt passe », puis retirée. `garde-base`, `garde-public`, `leaderboard`, `t727` : 72 réussis, 6 sautés (sans Postgres, avant les derniers ajouts de documentation). tsc et construction du serveur : propres.
 - Non vérifié : la règle GitHub une fois les cases cochées (Code Owners, fusion par les agents du propriétaire, Dependabot), Postgres réel, CI. Non lancé : vitest entier, rendu.
 
+## T732 : la maison jaune du 8, rue Godot-de-Mauroy (28 déc.)
+
+- Détail, coût, pièges et reste : `docs/lieux/vignon.md`, T732. Un seul numéro, à la demande du propriétaire ; les neuf autres ne sont pas commencés dans le dépôt.
+- Regardé en jeu, avant (v11) et après (v12) : deux vues à hauteur de marche devant le 8 ; après seulement, la rue vue de ses deux bouts, où la façade entière se voit (28 à 40 appels, 73 000 à 116 000 triangles à l'image).
+- Dérive au rebâti : v11 rebâti avec les outils de son commit est identique à l'octet ; avec ceux d'aujourd'hui, des bornes glissent (T710), sans la maison comme avec elle.
+- Contrôles : `check --lieu vignon` (5 étapes, 282 essais), dix fichiers d'essais du lieu et des commerces (101 essais), `t732-godot` (3, tombent sur v11).
+- Non vérifié : iPhone, temps d'image, vitest entier, `regression`, `multi`.
+- **Passe 2 (T732, v13)**, après le refus du propriétaire (« police, couleurs, grosse maille de la vitrine ») : `tools/lieux/commun/devantures_mauroy.py`, tableau par devanture dans `docs/lieux/vignon.md`. Bâti deux fois : au premier essai, poteaux taupe (122, 106, 99), bandeau du Beckett bleuté (133, 139, 137) et rideaux trop sombres (43, 45, 52) ; teintes recalculées d'après ces mesures et prises dans la feuille au lieu des sommets.
+- Regardé en jeu : quatre vues sur v12 et v13, puis de près et des deux sens de la rue. Contrôles : `check --lieu vignon` (5 étapes, 282 essais), tsc, six fichiers d'essais du lieu et des commerces (120 essais) ; `t732-godot` : quatre de ses six cas tombent sur v12.
+- Non vérifié : iPhone, temps d'image, vitest entier, `regression`, `multi`.
+
 ## T580 / B883 : `carree` v5 (28 déc., builder-visual)
 
 **Dérive (B1041)** : `carree` rebâti sans rien changer ne bouge que par ce qu'il prend à `louvre`. Bâti directement. **v4 vers v5** : `sim`, `vie` et 28 entrées identiques (tout le lieu, passage de l'Horloge compris) ; ne changent que `repli-*`.
@@ -8855,6 +8866,26 @@ Les gens qui bougent sont compris. **Limite** : si le paquet arrive tard (résea
 
 **Essais** : deux de plus dans `t580-grilles`, en échec sur v21. `t287` (témoin des haies basses) comptait les arceaux dans le feuillage : il les ôte maintenant aussi ; `tuileries.test` connaît la feuille `fer`.
 
+## T746 : `qui_est_la.py`, qui est vraiment là (29 déc.)
+
+`tools/lieux/qui_est_la.py` (bibliothèque standard) applique « Qui est là » de `docs/lieux/devantures.md` ; `decider` est pure, testée par `client/test/t746-qui-est-la.test.mjs` (16 essais, sans réseau). `photo_devanture.py` ne fait plus que les photos. Essai réel, rue Godot-de-Mauroy : 8, Le Beckett gardé, Tonegawa écarté, La Toque Godot à confirmer ; 16, Grainette ; 19, Fenouil à la place de Popotes, à confirmer ; 36, Casablanca neutre (fermé le 31 août 2026 dans Sirene), Più Più et Genji Sushi ; 41, Majouja à la place de Chichisan, Batsha gardé ; 2, CIC ; 39, Franprix. Rania (26) non lancé sur le vrai outil.
+## T748 — planche « noms cachés » des devantures (29 déc.)
+
+`tools/lieux/planche_aveugle.py` (JSON et commandes en tête du script), test `client/test/t748-planche-aveugle.test.mjs` (6 cas, sauté sans python3 ou pillow ; 8 mutations de l'outil, chacune en rougit au moins un).
+
+- Masque : rempli de la teinte médiane du rectangle demandé. Premier essai avec la teinte du pourtour : le bandeau blanc de la vraie planche sortait brun, l'indice principal disparaissait.
+- Essai sur le 8, rue Godot-de-Mauroy : 2 boutiques, 5 leurres ; non montré à un témoin par le constructeur.
+- Images du jeu (B1096) : `--net` de `lieu.mjs` (`deviceScaleFactor: 2`, défaut inchangé) garde chaque vue en 1688 × 780, `qa/lieu/<nom>-net-NN.jpg` ; la planche d'ensemble les réduit à 900 px au plus. Pose de l'essai : (126, 694, 0) pour les deux boutiques.
+- B1097 : `check.mjs --lieu` ne passait pas `--images`/`--vue` à `lieu.mjs` (« OK » sans planche). Il les passe (`optionsImages`, `lieu/noms.mjs`), refuse ces options sans `--lieu`, et affiche les chemins. Mesuré : `npm run check -- --lieu vignon --images --net --vue 126,694,0` écrit planche et vue, 2 min 01.
+- `manche_b.jpg` va avec la clé : à côté de `manche_a.jpg`, il donnait la réponse au témoin.
+## T747 (29 déc.) : un fichier par numéro pour les devantures
+
+- Déplacement sans redessin : `devantures_mauroy.py` devient `commun/devantures_outils.py` (outils) et `commun/numeros/godot_008.py` (le 8) ; `commun/numeros/__init__.py` trouve les fichiers d'un lieu dans l'ordre des noms et applique leurs `LIGNES` à `LISTE` après le tour des ambiances.
+- Preuve : `lieu.py vignon` avant et après, les quatre fichiers `vignon*` sont identiques entre eux et au dépôt (`vignon-v13.txt` sha256 d1e57e67…2a6) ; environ 22 s par construction.
+- Essai à la main, deux fichiers jetés (une ligne renommée, une ajoutée) : la construction passe, les autres clefs gardent boutique, enseigne et place à l'identique ; clef ou nom d'image en double et fichier incomplet arrêtent la construction avec leur message.
+- `construire` refuse une fiche dont `style.commerces` ne suit plus la liste : relancer `boutiques_vignon.py`.
+- Limite : `t715` (contraste des enseignes) lit la source de `LISTE`, pas les lignes des numéros.
+- Essai : `t747-numeros.test.mjs` (Python seul). Non lancés : vitest entier, tout test de rendu.
 ## T736 : devantures en haute définition près du joueur, le moteur (28 déc.)
 
 Contrat, règle et mode d'emploi : `docs/lieux/devantures-hd.md`. Aucun lieu n'a encore de `paquet.pres` dans cette tâche : le catalogue généré est inchangé.
@@ -9052,3 +9083,8 @@ Détail dans `docs/lieux/maubeuge3.md` (« B1082 »).
 - Tests : les deux de `teleport-zones.test.mjs` tombent sans le drapeau ou sans `oublierEchecs` (vérifié). `zones-paquet.mjs` sorti de `zones-moteur.test.mjs` pour servir aux deux.
 - Page : 4 353 418 à 4 356 610 octets (+3 192).
 - Non vérifié : iPhone, deux téléphones en ligne, réseau lent réel, aucune suite de rendu.
+## T752 (29 déc.) : vingt appuis en haut à droite, puis recharger sans le cache
+
+Script `#recharge` de `client/index.html`, carte `#frais`, coin `#coin` ; décisions et limites dans `docs/domaines/livraison.md`. `versionPubliee` remplace maintenant les deux `('__BUILD__')`. `input.ts` : un appui dans le coin ne compte plus dans `look.tapes`. Piège trouvé à la sonde : le script et la carte portaient le même id, `getElementById` rendait le script (un test refuse maintenant les ids en double dans la page).
+
+Mesuré : page 4 353 418 -> 4 358 074 octets (+4 656 ; gzip -9 +1 226), par rapport à b443b770. Essais : `test/recharger.test.mjs` et `test/maj.test.mjs`, 26 verts. Sonde Chrome (SwiftShader, 844×390, toucher) : accueil et partie, 19 appuis rien, 20 la carte ; ANNULER laisse la partie ; hors ligne « pas de réseau » ; RECHARGER donne `?graine=3&v=…&neuf=…#x`, réglage `localStorage` gardé ; carte et rechargement avec le script du jeu planté. Non mesuré : durée de trame (rien n'est fait par image), iPhone.

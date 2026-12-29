@@ -29,7 +29,7 @@ More ground behind an exit of the square: an entry in `ZONES` (its fiche `tools/
 
 A `parent` zone opens from inside it; `liens` adds gates. Two loaded and drawn at most, except at a crossroads. Declare as `moteur.md`, "Chained zones", "Several openings, crossroads" (rule `catalogue`).
 - T582: several openings per pair: a `liens` entry with a `nom` each, barriers `porte-<other>-<nom>`.
-- T600: gate pieces may ship as annex packs (`paquet.annexes`, `garde`): `moteur.md`, "Gate annexes". T736: HD shops (`paquet.pres`): `devantures-hd.md`.
+- T600: gate pieces may ship as annex packs (`paquet.annexes`, `garde`): `moteur.md`, "Gate annexes". T736: HD shops: `devantures-hd.md`.
 - T582, T608: `carrefour` (4 neighbours) loads within 90 m, 4 zones kept, an empty one past 80 m yields; drawn: 130 calls, 240,000 triangles, 92 MiB. Stand-ins: `raccord.py`, `voisin.py`; **build child, then parent**.
 
 ## Budgets
@@ -107,7 +107,7 @@ A place is a file, not code (`docs/lieux/`: `fiche.md`, `controle.md`). **Notabl
 3. Never edit `shared/zones.ts` or `shared/lieux/` by hand: the first only gathers the generated entries (`ZONES`, `ROYALE_MURS`).
 4. Control from the first pack, before any detail pass: `node test/lieu.mjs <nom>` (from `client/`; no name: every zone). Accepted defects: `client/test/lieu/exceptions.mjs`.
 5. `lieux.test.mjs` (in `--fast`) fails if catalogue or pack does not follow its fiche; `lieu.test.mjs` is the control in vitest.
-6. Look (test suites: §7): `node test/lieu.mjs <nom> --court` (5 views), `--vue x,y,cap`, `--images`: 12. `npm run check -- --lieu <nom>` is the loop.
+6. Look (§7): `node test/lieu.mjs <nom> --court` (5 views), `--vue x,y,cap`, `--images`: 12. `npm run check -- --lieu <nom>` is the loop.
 7. History: `docs/lieux/<nom>.md`.
 
 ## Limits true for any zone
@@ -121,7 +121,7 @@ A place is a file, not code (`docs/lieux/`: `fiche.md`, `controle.md`). **Notabl
 - `shared/`: `zones.ts` (gathers `ZONES`, area registry and queries; `ROYALE_MURS`), `lieux/` (generated per place: `<nom>.ts`, `index.ts`; never by hand), `world.ts` (`ouvrirZone`, `fermerZone`, gate), `walker.ts` (grid), `proto.ts` (`ZONES_PROTO`); `comportements/vie-zones.ts` (life), `comportements/assis.ts` (seated).
 - `portes.ts` (`shared/`, barriers); `client/src/zones/`: `zones.ts` (fetch, sliced build, orders, gate cue), `cycle.ts` (life cycle), `paquet.ts` (reader), `inst.ts` (copies and levels), `masque.ts` (hub trees hidden), `recul.ts` (distance), `ecran.ts` (walls), `camera-mur.ts`.
 - `client/src/jeu/`: `zones.ts`, `zones-mobiles.ts`, `vie-zones.ts`, `place-loin.ts`, `camera-mur.ts`. Elsewhere: `personnages/assis.ts` and `foule-assis.ts`, `decor/portail.ts`, `lointain.ts` (hub far scenery).
-- `tools/lieux/`: `lieu.py` (entry), `<nom>/fiche.json`, `empreinte.json`, `notables.json`, `commun/` (`volumes.py`, `maisons.py`, `facade_relief.py`, `croisee.py`, `etoile.py`, `gare.py`, `facade_gare.py`, `opera.py`, `vitrage.py`, `bulle.py`, `oeuvres.py`, `arc_etoile.py`, `arbre_voyelles.py`, `palais.py`, `scans.py`, `figures.py` (`docs/details-louvre-sculptures.md`), `mobilier_rue.py`, `mobilier_jardin.py`, `brouillon.py`, `raccord*.py`, `voisin.py`, `voir.rs`, `pignons.py`, `limite.py`, `rideau_taille.py`, `fiches.py`, `profil_rue.py`, `lorette.py`, `magenta.py`, `contresens.py`, `*_pres*.py`).
+- `tools/lieux/`: `lieu.py` (entry), `<nom>/fiche.json`, `empreinte.json`, `notables.json`, `commun/` (`volumes.py`, `maisons.py`, `facade_relief.py`, `croisee.py`, `etoile.py`, `gare.py`, `facade_gare.py`, `opera.py`, `vitrage.py`, `bulle.py`, `oeuvres.py`, `arc_etoile.py`, `arbre_voyelles.py`, `palais.py`, `scans.py`, `figures.py` (`docs/details-louvre-sculptures.md`), `mobilier_rue.py`, `mobilier_jardin.py`, `brouillon.py`, `raccord*.py`, `voisin.py`, `voir.rs`, `pignons.py`, `limite.py`, `rideau_taille.py`, `fiches.py`, `profil_rue.py`, `lorette.py`, `magenta.py`, `contresens.py`, `*_pres*.py`, `numeros/`: `devantures.md`).
 - `tools/map/`: `zones.py` (survey, area, pack writer), `zones_outils.py` (light, walls, ground, atlas), `zones_madeleine.py`, `zones_royale*.py` (`_facades`, `_eglise`, `_sculpture`, `_platanes`), `zones_tuileries*.py` (`_feuil`, `_statues`), `releves.py`, `opencities.py`; needs numpy, pillow.
 - `client/public/zones/`, `server/index.ts` (`lieu`, `rappelerVoitures`), `deploy/publication.mjs`.
 

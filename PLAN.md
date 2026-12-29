@@ -28,6 +28,7 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 | T741 | HD shop fronts: inside shared by trade, downloaded once (owner, 29 Dec; `devantures-hd.md`) | todo | builder-devanture | T736 |
 | T742 | HD bakery base: Paulo of `malesherbes`, then another bakery; outside per address | todo | builder-devanture | T741 |
 | T743 | HD shop fronts: unlit inside at identical picture, then frame time | todo | builder-devanture | T737 |
+| T751 | Godot no. 41, first try of the Sonnet front agent (`devantures.md`); then assemble | doing | builder-devanture-simple | T746 |
 | T580 | **PRIORITY (owner, 27 Dec): Louvre follow-ups**, in order: the B rows below, then `louvre.md` | review | builder-visual | PR #319 merged and reviewed. 29 Dec, PR #320 merged and reviewed: the one sphinx in place (`galerie` v8, 59,675 of 60,000 triangles), B1072, B818. Limits: the sphinx is not visible from the garden (terrace wall of `carrousel`); its pier is taller than the real one. Not seen on an iPhone, frame time not measured. Left: `louvre.md` rows, B1070. B876: evocations kept unless the owner says otherwise. Merge once ready (owner) |
 | T731 | Rue d'Amsterdam open again (`havre.md`) | review | builder-visual | - |
 | T730 | Clichy ground (`clichy.md`) | review | builder-visual | - |
@@ -54,6 +55,8 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 | T72 | **Realistic people, then the square** (owner, 22 Dec: "pedestrians look really bad"; he likes cars, fluidity and gameplay) | doing | orchestrator | Stay on WebGL2. Limits: judged on a recent iPhone; same start, at most 25 MB loaded after play starts; crowd size stays, far detail gives way first; no character customisation; MIT files allowed if needed; reference shots never enter the repo. Now: T295 (daylight), independent look |
 | T751 | **Téléportation : la raison de l'échec, et charger même à la netteté minimale** (owner, 29 Dec: « les bugs doivent avoir une raison » ; « même en netteté minimale ça devrait être possible ») | review | builder-gameplay | Fait (29 déc.) : un saut charge même à la finesse minimale (8,0 s en rendu logiciel), redemande aussitôt une zone en échec ; message disant la raison (et « Pas maintenant : … »), « Chargement du lieu… » sous le noir, raison dans le rapport. Vu en navigateur : absent, ancienne version, hors ligne, réussite. Reste : jamais sur iPhone ni en ligne ; réseau faible et « pas de place » en vitest seulement. |
 | T752 | **Vingt appuis en haut à droite : avertir, puis recharger la dernière version sans cache** (owner, 29 Dec: « ça éviterait les gens qui gardent une vieille version ») | doing | builder-gameplay | Suite de T317 ; réglages et records gardés |
+| T751 | **Téléportation : la raison de l'échec, et charger même à la netteté minimale** (owner, 29 Dec: « les bugs doivent avoir une raison » ; « même en netteté minimale ça devrait être possible ») | doing | builder-gameplay | Echec constaté dans le navigateur le 29 déc. : paquet retiré par une publication (404), finesse au minimum, nouvel essai refusé pendant 30 s |
+| T752 | **Recharger sans cache** | review | builder | — |
 
 ## Rues en cours
 
@@ -69,6 +72,7 @@ Closed rows, each with its reason: "Backlog clos" in `PLAN-archive.md`.
 
 | ID | Idea |
 |---|---|
+| B1094 | `t715` (sign contrast) reads `LISTE` only, not the `LIGNES` of `numeros/*.py` (T747) |
 | B1037 | Clichy: refuge signs, beacons, lights; small round west refuge (`details-clichy.md`) |
 | B1038 | Clichy: planted bed of the west esplanade |
 | B544 | Left of B365/B364 (T246): a relayed player's climb gets no kept speed, no hands along an oblique edge, no reach, no sloped top; needs the message and the server (see B248) |
@@ -316,6 +320,9 @@ Owner, 23 Dec: everything about multiplayer and the server deployment is for lat
 | B914 | T710: no way to jump to a far place; ask the owner whether a menu "go to" is wanted (2.2 km from `opera`'s gate to the end of rue de Maubeuge) | todo |
 | B1021 | T710: between `opera` and `garnier`, seen from (415 ; 1055) towards 40°, a dark façade slab whose foot is cut on the slant stands in front of the corner building (already there before the merge) | todo |
 | B1027 | T720b: 10 joins of 30 blocked (`PROGRESS.md`): `pepiniere` (-351 ; 1025) a car sticks; `haussmann`, `augustin`, `havre`, `opera`/`garnier`, `louvre` with `rohan`, `carrousel` | todo |
+| B1057 | Godot south of Sèze: nos. 1–4 out of reach, bare corner (`vignon.md`) | todo |
+| B1058 | Godot shops misplaced, Grainette (`vignon.md`) | todo |
+| B1059 | Beside Godot no. 8: nos. 6, 10 and its door unlike the photo (`vignon.md`) | todo |
 | B1070 | (B1066) même vue : lanternes et statue du pont, passage piéton | todo |
 | B1028 | `havre`→`amsterdam`: far façades at 7–14 m; `pepiniere-sol` (-154 ; 1162): not seen | todo |
 | B1031 | T715: walls of a neighbour inside an open place, 28 pairs named in `t715-murs`; worst: `rohan`→`tuileries`, `royale`→`malesherbes`, `rivoli`→`carrousel`, `augustin`→`havre` | todo |
