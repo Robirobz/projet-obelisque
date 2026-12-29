@@ -7,6 +7,7 @@ export const METIERS: Record<string, number> = {
   cafe: 2,
   cafe: 1,
   chaussures: 1,
+  opticien: 1,
   restaurant: 1,
   vetements: 2,
 };

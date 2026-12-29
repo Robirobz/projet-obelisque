@@ -9770,3 +9770,9 @@ Préalable à T777–T780. Détail d'usage : `docs/lieux/devantures-hd.md`, « U
 - Premier jet à 5 282 et 5 396 triangles dedans. Gagné sans rien voir partir : flancs et doublures tournés vers un mur, facettes cachées des meubles ; puis deux podiums et baskets de moins dans la grande.
 - Vu de près au banc, puis corrigé : crampons colorés des baskets, qui passaient pour une frange ; languette et nœud des souliers de ville, dressés comme une crête. Murs de côté nus : affiches et cadres ajoutés.
 - Sonde de T850 (commit 71d0f1cc57, non commitée ici) : cinq pièces l'une dans l'autre dans la boutique modèle, écartées ; plus aucun défaut dans les trois boutiques.
+## T841 : intérieur partagé de l'opticien (29 déc.)
+
+- `metier_opticien.py` : 57 pièces, 6 207 triangles en tout, deux styles de salle dans un atlas de 704 × 640 (2,43 Mio). Seize montures en relief, huit formes, cercles vraiment ouverts. Aucune adresse, donc aucune image à plat à refaire.
+- Premier jet à 5 167 triangles dedans pour 10,6 m. Ramené à 4 483 en choisissant : totems à quatre montures au lieu de cinq, une tête remplacée par une monture sur socle, tranche retirée aux seuls fils de métal (2 mm), sol à mailles un peu plus larges.
+- Passages au banc : 1, l'échelle de lecture peinte sortait à l'envers une fois sur deux (mur lu en aller et retour) : il est repris du début ; cercles trop fins et trop pâles à 1 m, épaissis et foncés ; 2, galerie de toutes les pièces restantes, de près ; 3, banc officiel.
+- Pièces qui se traversent : boîte d'essai dans le pied de l'échelle, miroir enfoncé de 12 mm dans le bureau, puis, trouvés par la sonde de T850 et invisibles sur nos images, branches dans les contremarches des gradins et au travers de la planche des totems. Gradin propre au métier (marches de 17 cm), planche de totem plus étroite qu'une monture. La sonde ne signale plus rien sur les deux démonstrations ni sur la boutique modèle.
