@@ -1,7 +1,6 @@
 """T823, `colonnade` (étape 1) : la rue du brouillon, et dessus les grands volumes du lieu, dans son repère (u à droite, v au nord ; façade de la Colonnade
-vers u -61). Plan : le relevé ; hauteurs et profondeurs marquées [S] dans docs/details-colonnade.md. La Colonnade (soubassement, galeries en creux, avant-corps,
-pavillons, fronton nu), son fossé creusé sous le sol, le pont et ses parapets, le passage vers la Cour Carrée, le sable et le granit de la place, les masses de
-l'église, du beffroi et de la mairie. Colonnes, sculptures, façades fines et grilles : étapes suivantes. Atlas : `atlas_colonnade.py`."""
+vers u -61). Plan : le relevé ; hauteurs et profondeurs marquées [S] dans docs/details-colonnade.md. La Colonnade (`colonnade_palais.py`, étape 2), son fossé creusé sous le sol, le pont et ses parapets, le passage vers la Cour Carrée, le sable et le granit de la place, les masses de
+l'église, du beffroi et de la mairie. Façades fines et grilles : étapes suivantes. Atlas : `atlas_colonnade.py`."""
 import json, math, os
 
 import numpy as np
@@ -11,26 +10,22 @@ import brouillon as B
 import plan_lieu as PLN
 import sol_lieu as SL
 import zones_outils as ZO
+from colonnade_palais import BAL, CORN, CORPS, FOND, GAUCHE, Palais
 from repere import oreilles
 from sol_jardin import GRAIN_SABLE, sol_perce
 from zones_outils import Maille
 
-# hauteurs [S], calées sur celles de la Cour Carrée derrière : soubassement, bandeau, stylobate, architrave, corniche, balustrade
-SOUB, BANDEAU, STYLO, ARCHI, CORN, BAL = 9.4, 10.2, 10.9, 23.4, 26.4, 28.3
-FOND, CREUX, PONT = -6.5, 4.2, (5.1, 14.5)                                         # fond du fossé, profondeur des galeries, rives du pont
-AXE, PASSE, NAIS, BOUT = 9.2, 2.3, 4.7, -76.3                                       # passage : axe, demi-largeur, naissance de sa voûte, plan de la porte de `carree`
-# de v0 à v1, nu de la façade (relevé) ; galerie ou plein
-CORPS = [(-78.1, -52.5, -59.4, False), (-52.5, -4.9, -61.4, True), (-4.9, 23.2, -59.6, False), (23.2, 70.8, -61.5, True), (70.8, 96.3, -59.8, False)]
-PILES = [(-4.5, -2.0), (2.5, 5.0), (13.4, 16.0), (20.3, 22.8)]                       # avancées de l'avant-corps, où se dresseront les colonnes
+PONT = (5.1, 14.5)                                                                 # rives du pont
 # bord du fossé du côté du sol : au nord puis au sud du pont, de la façade à l'angle de la rue
 NORD = [(-61.9, 21.8), (-58.2, 21.8), (-56.8, 21.2), (-56.2, 19.6), (-55.3, 19.4), (-55.3, 13.4), (-46.9, 14.4), (-45.4, 14.6), (-44.8, 15.6), (-42.5, 17.8), (-40.5, 19.0), (-38.3, 19.5), (-35.9, 19.7), (-35.9, 112.7)]
 SUD = [(-61.9, -3.4), (-58.2, -3.4), (-56.8, -2.9), (-56.2, -1.3), (-55.2, -1.2), (-55.2, 5.0), (-46.9, 5.1), (-46.7, 3.9), (-45.5, 3.8), (-44.0, 1.9), (-41.8, 0.2), (-39.2, -0.9), (-35.9, -1.2), (-35.5, -94.7)]
-GAUCHE = -90.0
 TROUS = [NORD + [(GAUCHE, 112.7), (GAUCHE, 96.0), (-61.9, 96.0)], SUD + [(GAUCHE, -94.7), (GAUCHE, -78.4), (-61.9, -78.4)]]
 
 
 class Masses:
     """Faces de l'atlas, rangées par lumière : au soleil, à l'ombre (propre ou portée), en creux."""
+    feuille = (AT.ZONES, AT.L, AT.H)
+
     def __init__(self, O): self.O = O; self.m = {k: Maille({'position': 3, 'normal': 3, 'uv': 2, 'aFen': 4}, {'aFen': (0.0, 0.0, 0.0, 0.0)}) for k in AT.COULEURS}
 
     def face(self, pts, n, piece, st, ou=None):
@@ -40,6 +35,8 @@ class Masses:
         if ou: e = min(0.0, -0.02 - d); n = [a + e * b for a, b in zip(n, S)]; q = math.sqrt(sum(a * a for a in n)) or 1.0; n = [a / q for a in n]
         # un dessus de pierre à l'ombre ne prend pas le bleu du ciel : il s'éclaire comme le mur sous lui
         if ou and n[2] > 0.5 and piece != 'toit': n = (0.9, 0.22, 0.37)
+        # un dessous reçoit le renvoi de la place mêlé au ciel d'en face : tourné tout droit vers le sol, il virerait à l'or
+        if ou and n[2] < -0.5: n = (0.66, 0.16, -0.73)
         x, y, w, h = AT.ZONES[piece]; self.m[ou].face(pts, n, uv=[((x + 0.5 + s * (w - 1)) / AT.L, (y + 0.5 + t * (h - 1)) / AT.H) for s, t in st])
 
     def mur(self, a, b, z0, z1, piece='mur', ou=None, nb=None, k=1.0):
@@ -86,7 +83,7 @@ class Masses:
             a = rot + 2 * math.pi * (i + 0.5) / n; self.face([P(r0, i, z0), P(r0, i + 1, z0), P(r1, i + 1, z1), P(r1, i, z1)], (math.cos(a) * math.cos(p), math.sin(a) * math.cos(p), math.sin(p)), piece, [(0, 0), (1, 0), (1, 1), (0, 1)])
 
 
-class Colonnade(B.Brouillon):
+class Colonnade(Palais, B.Brouillon):
     def volume_nu(self, v):
         if v['genre'] != 'colonnade': return super().volume_nu(v)
         M = self.M = Masses(self.O); self.miens = []
@@ -104,58 +101,6 @@ class Colonnade(B.Brouillon):
     def arret(self, a, b, e, z):
         """Solide dessiné : le bord de l'aire s'y arrête sans clôture de rue."""
         L = math.dist(a, b); self.solide((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, L / 2, e / 2, 'zone-pavillon', z, (b[0] - a[0]) / L, (b[1] - a[1]) / L); self.miens.append((*a, *b, 0.0, 0.0))
-
-    # ------------------------------------------------------------ la Colonnade
-    def palais(self, M):
-        for v0, v1, u, galerie in CORPS:
-            centre, nb = v0 == -4.9, 7 if galerie else 4
-            M.mur((u + 0.4, v0), (u + 0.4, v1), FOND, 0.0, 'soutien') if not centre else None
-            if not centre: M.plat(u, v0, u + 0.4, v1, 0.0); M.mur((u, v0), (u, v1), 0, SOUB, 'soub', nb=nb)
-            M.bloc(u - 0.5, v0, u + 0.3, v1, SOUB, BANDEAU, faces='ehb')
-            if galerie:
-                f = u - CREUX; M.mur((u, v0), (u, v1), BANDEAU, STYLO); M.plat(f, v0, u, v1, STYLO, ou='-creux', pas=8.0); M.mur((f, v0), (f, v1), STYLO, ARCHI, 'fond', '-creux', nb); M.plat(f, v0, u + 0.3, v1, ARCHI, haut=False, ou='-creux', pas=8.0)
-            elif centre:
-                for a, b, n in ((v0, 5.2, 2), (13.2, v1, 2)): M.mur((u, a), (u, b), BANDEAU, ARCHI, 'mur')
-                M.mur((u - 1.2, 5.2), (u - 1.2, 13.2), BANDEAU, ARCHI, 'fond', '-creux', 1); M.mur((u, 5.2), (u - 1.2, 5.2), BANDEAU, ARCHI, ou='-creux'); M.mur((u - 1.2, 13.2), (u, 13.2), BANDEAU, ARCHI, ou='-creux'); M.plat(u - 1.2, 5.2, u, 13.2, ARCHI, haut=False)
-            else:
-                w = (v1 - v0) / 4; M.mur((u, v0), (u, v0 + w), BANDEAU, ARCHI); M.mur((u, v1 - w), (u, v1), BANDEAU, ARCHI); M.mur((u, v0 + w), (u, v1 - w), BANDEAU, ARCHI, 'fond', nb=2)
-            s = 1.5 if centre else 0.3
-            M.mur((u + s, v0), (u + s, v1), ARCHI, CORN, 'ent', nb=round((v1 - v0) / 6.8)); M.plat(u - 0.1, v0, u + s, v1, ARCHI, haut=False)
-            M.bloc(u - 0.2, v0, u + s + 0.55, v1, CORN - 0.35, CORN, faces='eb')
-            if centre: self.fronton(M, u + s, v0, v1)
-            else: M.mur((u - 0.3, v0), (u - 0.3, v1), CORN, BAL, 'bal', nb=nb); M.plat(u - 0.9, v0, u - 0.3, v1, BAL)
-            # flancs d'un corps qui avance sur son voisin, et fonds de galerie
-            for (a, sens) in ((v0, -1), (v1, 1)):
-                w = next((q[2] - (CREUX if q[3] else 0) for q in CORPS if abs((q[1] if sens < 0 else q[0]) - a) < 0.01), GAUCHE)
-                if galerie: continue
-                loin = w == GAUCHE; P = lambda x0, x1, z0, z1, *k: M.mur(*(((x0, a), (x1, a)) if sens < 0 else ((x1, a), (x0, a))), z0, z1, *k)
-                if loin: P(w, u + 0.4, FOND, 0.0, 'soutien'); P(w, u, 0, SOUB, 'soub', None, 5); P(w, u + 0.3, SOUB, BANDEAU); P(w, u, BANDEAU, ARCHI, 'fond', None, 5); P(w, u + s, ARCHI, CORN, 'ent', None, 5); P(w, u, CORN, BAL, 'bal', None, 5)
-                else: P(-61.6, u + 0.4 if not centre else u, FOND, SOUB); P(-61.6, u + 0.3, SOUB, BANDEAU); P(w, u, BANDEAU, ARCHI, 'mur', '-creux'); P(-61.6, u + s, ARCHI, CORN); P(-61.6, u - 0.3, CORN, BAL)
-        # pied de l'avant-corps, là où le fossé le longe
-        for a, b, c, e in ((-59.6, -4.9, -59.6, -3.4), (-59.6, 21.8, -59.6, 23.2), (-59.6, -3.4, -58.2, -3.4), (-58.2, 21.8, -59.6, 21.8)): M.mur((a, b), (c, e), FOND, 0.0, 'soutien')
-        for a, b in PILES: M.bloc(-59.6, a, -58.2, b, 0, STYLO, faces='sneh'); M.bloc(-59.6, a + 0.25, -58.75, b - 0.25, STYLO, ARCHI, faces='sne'); M.bloc(-58.2, a - 0.05, -58.05, b + 0.05, SOUB, BANDEAU, faces='sne')
-        M.plat(GAUCHE, -78.1, -60.4, 96.3, CORN + 0.02, 'toit', pas=16.0)
-        # rez-de-chaussée de l'avant-corps : deux pans, et la porte sous son arc
-        g, d = AXE - PASSE, AXE + PASSE; u = -59.6
-        for a, b in ((-4.9, g), (d, 23.2)): M.mur((u, a), (u, b), 0.0, SOUB, 'mur')
-        arc = [(AXE - PASSE * math.cos(i * math.pi / 10), NAIS + PASSE * math.sin(i * math.pi / 10)) for i in range(11)]; l, h, _ = AT.PIECES['mur']
-        for (ya, za), (yb, zb) in zip(arc, arc[1:]):
-            M.face([(u, ya, za), (u, yb, zb), (u, yb, SOUB), (u, ya, SOUB)], (1, 0, 0), 'mur', [((y - g) / l, (z - NAIS) / h) for y, z in ((ya, za), (yb, zb), (yb, SOUB), (ya, SOUB))])
-            my, mz = (ya + yb) / 2 - AXE, (za + zb) / 2 - NAIS; q = math.hypot(my, mz)
-            for i in range(2): xa, xb = BOUT + (u - BOUT) * i / 2, BOUT + (u - BOUT) * (i + 1) / 2; M.face([(xa, ya, za), (xb, ya, za), (xb, yb, zb), (xa, yb, zb)], (0, -my / q, -mz / q), 'mur', [(0, 0), (1, 0), (1, 0.12), (0, 0.12)], '-creux')
-        M.mur((u, g), (BOUT, g), 0, NAIS, ou='-creux'); M.mur((BOUT, d), (u, d), 0, NAIS, ou='-creux'); M.mur((BOUT, g), (BOUT, d), 0, 7.0, 'vue', '-dos', 1)
-        self.arret((GAUCHE + 4, (-78.1 + g) / 2), (u, (-78.1 + g) / 2), g + 78.1, BAL); self.arret((GAUCHE + 4, (96.3 + d) / 2), (u, (96.3 + d) / 2), 96.3 - d, BAL)
-        self.miens += [(BOUT, g, u, g, 0.0, 0.0), (BOUT, d, u, d, 0.0, 0.0), (BOUT, g, BOUT, d, 0.0, 0.0), (u, -4.9, u, g, 0.0, 0.0), (u, d, u, 23.2, 0.0, 0.0)]
-        for a, b in PILES[1:3]: self.arret((-58.9, a), (-58.9, b), 1.4, STYLO)
-
-    def fronton(self, M, u, v0, v1):
-        """Fronton nu : le tympan en retrait, ses rampants en saillie. Sans le bas-relief ni le buste : étape des notables."""
-        h, m = 5.4, (v0 + v1) / 2; M.pignon((u - 0.25, v0), (u - 0.25, v1), CORN, h)
-        for a, s in ((v0, -1), (v1, 1)):
-            q = math.hypot(m - a, h); n = (0, s * h / q, abs(m - a) / q); e = 0.62; P = lambda y, z, x: (x, y, z)
-            M.face([P(a, CORN, u + 0.55), P(m, CORN + h, u + 0.55), P(m, CORN + h + e, u + 0.55), P(a, CORN + e, u + 0.55)], (1, 0, 0), 'ent', [(0, 0.7), (1, 0.7), (1, 1), (0, 1)])
-            M.face([P(a, CORN, u - 0.25), P(m, CORN + h, u - 0.25), P(m, CORN + h, u + 0.55), P(a, CORN, u + 0.55)], (0, -n[1], -n[2]), 'mur', [(0, 0), (1, 0), (1, 0.1), (0, 0.1)], '-creux')
-            M.face([P(a, CORN + e, u + 0.55), P(m, CORN + h + e, u + 0.55), P(m, CORN + h + e, u - 9), P(a, CORN + e, u - 9)], n, 'toit', [(0, 0), (1, 0), (1, 1), (0, 1)])
 
     # ------------------------------------------------------------ le fossé, le pont
     def fosse(self, M):
@@ -196,7 +141,7 @@ class Colonnade(B.Brouillon):
         for z, s in ((9.0, 0.25), (20.6, 0.25), (31.0, 0.45)): M.bloc(41.2 - s, 4.7 - s, 49.5 + s, 14.3 + s, z - 0.3, z + 0.35, 'mur-m', 'hbsneo')
         for x in (41.2, 49.5):
             for y in (4.7, 14.3): M.bloc(x - 0.75, y - 0.75, x + 0.75, y + 0.75, 0, 32.6, 'mur-m', 'hsneo'); M.prisme(x, y, 0.8, 0.02, 32.6, 36.6, 4, 'mur-m', math.pi / 4)
-        x, y, r = 45.35, 9.5, 4.1; a = math.pi / 8; M.prisme(x, y, r, r, 31.35, 45.6, 8, 'abat-son', a); M.prisme(x, y, r + 0.05, r + 0.45, 45.6, 46.1, 8, 'mur-m', a); M.prisme(x, y, r + 0.45, r + 0.45, 46.1, 47.4, 8, 'bal', a); M.prisme(x, y, r - 0.3, 0.02, 46.2, 50.0, 8, 'toit', a)
+        x, y, r = 45.35, 9.5, 4.1; a = math.pi / 8; M.prisme(x, y, r, r, 31.35, 45.6, 8, 'abat-son', a); M.prisme(x, y, r + 0.05, r + 0.45, 45.6, 46.1, 8, 'mur-m', a); M.prisme(x, y, r + 0.45, r + 0.45, 46.1, 47.4, 8, 'garde', a); M.prisme(x, y, r - 0.3, 0.02, 46.2, 50.0, 8, 'toit', a)
         self.arret((45.35, 3.7), (45.35, 15.3), 9.5, 46.5)
 
     def mairie(self, M):

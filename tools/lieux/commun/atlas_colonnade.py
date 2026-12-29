@@ -1,18 +1,19 @@
-"""Atlas de `colonnade` (T823, étape 1) : la pierre des grands volumes, une feuille de 1024 × 512. Même pierre que la Cour Carrée (`atlas_carree.PIERRE`,
+"""Atlas de `colonnade` (T823) : la pierre des grands volumes, et depuis l'étape 2 l'ordre et les reliefs de la Colonnade (`colonnade_pierre.py`), une feuille de 1024 × 1024. Même pierre que la Cour Carrée (`atlas_carree.PIERRE`,
 ses gains de lumière), celle de l'église plus grise, celle de la mairie plus crème ; teintes à l'œil sur photo [S]. Chaque morceau de `PIECES` (largeur et
 hauteur vraies en mètres, pixels par mètre) est peint par `zones_outils.Toile`, puis usé : grandes taches, coulures, pied sombre."""
 import numpy as np
 from PIL import Image
 
 import atlas_carree as AC
+import colonnade_pierre as CP
 from zones_outils import Toile, webp
 
-L, H, BORD = 1024, 512, 3
+L, H, BORD = 1024, 1024, 3
 PIERRE, EGLISE, MAIRIE = tuple(int(v) for v in AC.PIERRE), (206, 192, 164), (232, 214, 176)
 CREUX, SOMBRE, VERRE = tuple(int(v) for v in AC.CREUX), (58, 48, 38), (62, 60, 56)
 T = Toile
 PIECES = {
-    'mur': (8.0, 6.4, 30), 'soub': (6.8, 9.4, 28), 'fond': (6.8, 12.5, 21), 'ent': (6.8, 3.0, 30), 'bal': (6.8, 1.9, 30), 'soutien': (8.0, 6.5, 24), 'fosse': (8.0, 8.0, 15),
+    **CP.PIECES, 'mur': (8.0, 6.4, 30), 'garde': (6.8, 1.9, 24), 'soutien': (8.0, 6.5, 24), 'fosse': (8.0, 8.0, 15),
     'toit': (4.0, 4.0, 22), 'mur-e': (8.0, 6.4, 22), 'ogive': (5.0, 9.0, 20), 'rose': (6.4, 6.4, 20), 'porche': (4.4, 7.4, 22), 'mur-m': (8.0, 6.4, 22), 'baie-m': (4.4, 6.0, 20), 'arcade-m': (4.4, 7.4, 20),
     'abat-son': (4.0, 8.0, 20), 'vue': (4.6, 7.0, 18), 'arche': (5.0, 5.2, 16)}
 
@@ -60,30 +61,17 @@ def user(a, graine, force=1.0, coulures=0.05, pied=0.0, roule=False):
 
 
 def peindre(nom):
+    if nom in CP.PEINTRES: return CP.PEINTRES[nom]()
     l, h, _ = PIECES[nom]; _, _, w, k = ZONES[nom]; g = sum(ord(c) for c in nom); t = Toile(l, h, w, k, PIERRE, g); o = dict(graine=g, force=0.8)
     if nom in ('mur', 'mur-e', 'mur-m'):
-        t.appareil(0, 0, l, h, {'mur': PIERRE, 'mur-e': EGLISE, 'mur-m': MAIRIE}[nom], 0.533, (0.9, 1.7), 0.03, 0.9); o.update(roule=True, force=1.2 if nom == 'mur-e' else 0.7)
-    elif nom == 'soub':
-        # soubassement lisse, fenêtre à arc sous un bandeau ; proportions [S]
-        t.appareil(0, 0, l, h, tuple(int(v * 0.96) for v in PIERRE), 0.6, (1.1, 1.9), 0.025, 0.88); t.R(0, 0, l, 1.3, tuple(int(v * 0.9) for v in PIERRE)); t.trait(0, 1.3, l, 1.3, CREUX, 1)
-        cadre(t, l / 2, 2.6, 1.75, 4.6, PIERRE, 0.28, True); croisee(t, l / 2, 2.6, 1.75, 4.6, True); t.R(l / 2 - 1.35, 2.35, l / 2 + 1.35, 2.62, tuple(min(255, int(v * 1.04)) for v in PIERRE)); t.voile(0, 8.6, l, 9.4, 1.0, 0.72); o.update(pied=0.22, coulures=0.1)
-    elif nom == 'fond':
-        # mur du fond des galeries : fenêtre haute entre deux dosserets, plafond qui noircit le haut [S]
-        t.appareil(0, 0, l, h, PIERRE, 0.55, (1.0, 1.8), 0.02, 0.92)
-        for x in (0.0, l - 0.62): t.R(x, 0, x + 0.62, h, tuple(min(255, int(v * 1.03)) for v in PIERRE)); t.trait(x + (0.62 if x == 0 else 0), 0, x + (0.62 if x == 0 else 0), h, CREUX, 1)
-        cadre(t, l / 2, 1.0, 2.1, 5.4, PIERRE, 0.3); croisee(t, l / 2, 1.0, 2.1, 5.4); t.R(l / 2 - 1.55, 6.75, l / 2 + 1.55, 7.05, tuple(min(255, int(v * 1.06)) for v in PIERRE)); t.voile(0, 4.5, l, h, 1.0, 0.5); o.update(coulures=0.04)
-    elif nom == 'ent':
-        t.R(0, 0, l, h, PIERRE)
-        for z0, z1, v in ((0, 0.28, 0.93), (0.28, 0.62, 0.98), (0.62, 0.98, 1.03), (0.98, 1.05, 0.6), (1.05, 1.95, 0.97), (1.95, 2.02, 0.62), (2.02, 2.32, 0.8), (2.32, 2.78, 1.05), (2.78, 3.0, 0.98)): t.R(0, z0, l, z1, tuple(min(255, int(q * v)) for q in PIERRE))
-        for i in range(17): t.R(i * 0.4 + 0.06, 2.04, i * 0.4 + 0.28, 2.32, tuple(min(255, int(q * 1.04)) for q in PIERRE))
-        o.update(roule=True, coulures=0.12)
-    elif nom == 'bal':
+        t.appareil(0, 0, l, h, {'mur': PIERRE, 'mur-e': EGLISE, 'mur-m': MAIRIE}[nom], 0.533, (0.9, 1.7), 0.03, 0.9); o.update(roule=True, force=1.2 if nom == 'mur-e' else 0.7 if nom == 'mur-m' else 0.35, coulures=0.05 if nom != 'mur' else 0.02)
+    elif nom == 'garde':
         t.R(0, 0, l, h, PIERRE); t.R(0, 0.32, l, 1.5, CREUX)
         for i in range(24):
             x = 0.62 + i * 0.245
             if x < l - 0.3: t.R(x, 0.32, x + 0.13, 1.5, PIERRE); t.R(x - 0.02, 0.5, x + 0.15, 0.85, tuple(min(255, int(q * 1.04)) for q in PIERRE))
         t.R(0, 0.3, 0.55, 1.55, PIERRE); t.trait(0, 1.5, l, 1.5, (120, 100, 76), 1); o.update(coulures=0.1)
-    elif nom == 'soutien': t.appareil(0, 0, l, h, tuple(int(v * 0.9) for v in PIERRE), 0.5, (0.8, 1.5), 0.045, 0.85); o.update(roule=True, force=1.6, coulures=0.2, pied=0.4)
+    elif nom == 'soutien': t.appareil(0, 0, l, h, tuple(int(v * 0.9) for v in PIERRE), 0.5, (0.8, 1.5), 0.045, 0.85); o.update(roule=True, force=1.1, coulures=0.08, pied=0.3)
     elif nom == 'fosse': t.R(0, 0, l, h, (196, 176, 134), T.MAT); o.update(roule=True, force=0.9, coulures=0.0)
     elif nom == 'toit':
         t.R(0, 0, l, h, (112, 116, 122), T.ZINC)

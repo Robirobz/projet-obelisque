@@ -13,6 +13,8 @@ Depuis `client/` : `node test/lieu.mjs <nom> [--json] [--images]` (sans nom : to
 | `camera-pres`, `-derriere`, `-coupe`, `-masse` | pose tous les 3 m, 8 caps, distance et hauteur lues dans `src/tuning.ts`, `glisseMur` du jeu : à moins de 3 m du joueur ; hors de l'aire malgré la place derrière le joueur ; face à moins de 45 cm (≤ 40 ‰) ; dans un bloc haut (≤ 20 ‰) |
 | `vie-*` | passants et voitures absents d'un cinquième de la profondeur ou loin du fond ; sièges tous près de la porte ; quelqu'un dans un solide |
 
+**Modèle à l'échelle (T826).** Une copie d'échelle supérieure à 2 (un monument aux cotes divisées par 5) est échantillonnée aux cotes du jeu, hauteur de pose comprise (`dessiner`, `lieu/monde.mjs`). Avant, ses murs ne comptaient pas comme dessinés : arrêts « sans dessin » à tort, et passages au travers non vus.
+
 Un défaut vrai et accepté va dans `client/test/lieu/exceptions.mjs` (zone, règle, valeur maximale, raison) : la règle échoue s'il empire, l'essai aussi quand la ligne ne sert plus.
 
 `--images` (sonde, hors `--fast`) : construit `dist/`, ouvre le jeu en rendu logiciel et écrit `qa/lieu/<nom>.jpg`, douze vues à la caméra de jeu avec appels et triangles (mesuré : 92 s depuis T364, 4 cœurs). La 12e est la sortie dans la nuit de fête, forcée (aucune zone n'y ouvre).
