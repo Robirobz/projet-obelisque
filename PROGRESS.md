@@ -9043,3 +9043,18 @@ Non lancés : `regression`, `multi`, `ab`, `perf`, vitest entier.
 - Vérifié sur une copie : `havre --pres` refait les trois paquets, le métier et `havre-v22.txt` à l'octet près. Aucun paquet suivi par Git ne change.
 - Essai `t749-interieurs-a-part.test.mjs` (9) : sur GitHub, les fiches publiées et la règle sur une fiche d'essai ; les deux essais de l'outil entier sont sautés sans numpy ni pillow. Huit protections ôtées une à une : au moins un essai tombe à chaque fois.
 - Limites : ôter la marque elle-même n'est pas gardé (cela se voit au diff) ; aucun essai de rendu ; une boutique à part n'a jamais été vue dans le jeu.
+## T742 : Paulo du boulevard Malesherbes en haute définition (29 déc., builder-devanture)
+
+Mode d'emploi et chiffres : `docs/lieux/devantures-hd.md`, « Une seconde boulangerie ».
+
+**Dehors.** Deux vues Panoramax d'avril 2025, regardées, ni copiées ni décalquées : deux stores noirs séparés par un jour, lambrequin droit à petits mots pâles (lus « VIENNOISERIE » et « SALON DE THÉ », sans certitude), menuiserie noire. Des véhicules cachent le bas : glaces, porte et marchandise sont inventées aux cotes de `boutiques.py`. « Paulo » reste au milieu, comme dans la devanture simple, pour que l'échange ne se voie pas sur l'enseigne.
+
+**Dedans.** Métier `boulangerie` v1 tel quel, même empreinte après chaque cuisson. 21 pièces, rangées autrement que rue du Havre. L'adresse seule fait 78 184 octets ; l'atlas du métier (1,95 Mio, 131 132 octets) n'est ni retéléchargé ni gardé deux fois. En mémoire dans le jeu : 2 492 591 octets pour l'adresse, 2 335 927 pour le métier.
+
+**Photos.** Éteinte puis allumée à la même pose, à 11,5 m, 8 m, 3 m et de biais des deux côtés ; `montree: true` à chacune ; 123 programmes avant et après. Trois appels de plus. Corrigé en route : mots coupés en haut du lambrequin, affiche sur les horaires, ardoise vide à droite, pointillé au pli du store, suspension sur le titre « THÉS » à 8 m.
+
+**B1087.** Produit de la normale de la façade et du soleil : environ -0,89. L'ombre du joueur part vers la rue. Non observable ici.
+
+**Essais.** 4 dans `t742-paulo-malesherbes.test.mjs` ; cinq altérations essayées (pièce devant la porte, vitrine vidée, coupe retirée, ligne du catalogue retirée, paquet de la rue du Havre mis à sa place), chacune en fait échouer.
+
+Non vérifié : iPhone, nuit, temps d'image, paquet absent pour cette boutique (seule la HD éteinte a été vue). Non lancés : `regression`, `multi`, `ab`, `perf`, vitest entier.
