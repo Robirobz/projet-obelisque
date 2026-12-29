@@ -24,6 +24,7 @@ import { lieu as maubeuge2 } from './maubeuge2';
 import { lieu as maubeuge3 } from './maubeuge3';
 import { lieu as maubeuge4 } from './maubeuge4';
 import { lieu as opera } from './opera';
+import { lieu as orfevres } from './orfevres';
 import { lieu as paix } from './paix';
 import { lieu as peletier } from './peletier';
 import { lieu as pepiniere } from './pepiniere';
@@ -76,5 +77,6 @@ export const LIEUX: ZoneCat[] = [
 ].sort((a, b) => a.rang - b.rang).map(l => l.zone);
 
 export const HORS_JEU: ZoneCat[] = [
+  orfevres,
   paix,
 ].sort((a, b) => a.rang - b.rang).map(l => l.zone);

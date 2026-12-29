@@ -9709,3 +9709,7 @@ toutes rouges. `check -- --lieu` : filtre gardé, les bassins protègent le lieu
 - Mesure sur 100 graines, réseau lent, main → T702 : courses au-delà d'une limite 24 → 16 ; médiane des 99es centiles 5,20 → 5,10 m (max 6,92 → 7,62) ; pas le plus irrégulier médian 0,81 → 0,75 m (max 3,17 → 1,92). Réseau courant : 10 → 12 courses sur 100.
 - L'essai juge désormais la course médiane de neuf avec les mêmes limites, et la pire avec un plafond nouveau, plus large qu'une course isolée (1 / 3 / 1 m ; 3 / 10 / 4 m). Sans prolongement des états ou sans lissage, les deux cas échouent. Aucun code du jeu changé.
 - Pilotes, 24 grilles, piste de main → T702 (simulation) : passages dans les larges 5,13 → 4,88, en tout 34,3 → 35,1, chocs > 3 m/s 4,96 → 3,67, > 8 m/s 0,88 → 0,58, coups de barrière 5,96 → 3,54, marge d'asphalte 0,68 → 0,67 m (s = 787), personne coincé.
+
+## T785 : `orfevres`, relevé et brouillon (29 déc. 2026)
+
+Relevé, portes, dimensions et reste à dessiner : `docs/details-orfevres.md`. Lieu `horsJeu`, sans parent ni barrière (`pontneuf` sans fiche). Paquet : 1 242 212 octets (59 %), 34 377 triangles (57 %), 26 appels sur 40, textures 17,8 Mio (74 %, `sol` réduit à 1024 x 768) ; porte : 10 496 m² atteints, 417 m ; 150 passants, 18 voitures garées, 0 dans un solide. `brouillon.py` : nouveau champ `style.garees_main` (l'automatique ne posait qu'une voiture sur ces bordures de biais). `npm run check -- --lieu orfevres` : 5 étapes, 293/293 tests. Aucun essai de rendu.
