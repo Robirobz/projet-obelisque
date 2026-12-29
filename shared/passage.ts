@@ -26,10 +26,13 @@ export const CABINES: Cabine[] = RANG.map(([t, r, dh]) => ({ x: +(A.x + D.x * t 
 export const SECRETE = 2;
 /** La cabine du monde de Noël (Paul, 23 déc.) : la dernière du rang, givrée. */
 export const GIVREE = 4;
-/** La cabine du Grand Prix (T733) : à part du rang, au bas des Champs-Élysées (demande du propriétaire), porte vers la place. */
+/** La cabine du Grand Prix (T733) : à part du rang. T737b (demande du propriétaire) : sur le trottoir pavé de l'avenue Winston-Churchill,
+ *  à hauteur de la ligne de départ, à 13 m de sa barrière, porte vers la ligne et le Petit Palais ; elle est dans le lieu HOTE, que le passage attend écran noir. */
 export const COURSE = 5;
 /** Toutes les cabines : le rang, puis celle du Grand Prix. */
-export const TOUTES_CABINES: Cabine[] = [...CABINES, { x: -96, y: 14, h: 0.05, direct: true }];
+export const TOUTES_CABINES: Cabine[] = [...CABINES, { x: -529.2, y: -97, h: 0.39, direct: true }];
+/** T737b : le lieu de la cabine du Grand Prix ; où l'on est posé, au bas de l'avenue, s'il ne se rouvre pas au retour ; combien de secondes on l'attend. */
+export const HOTE = 'champs', SECOURS = { x: -96, y: 14, h: 0 }, ATTENTE_HOTE = 12;
 
 /** Point devant la porte d'une cabine, à d m de la façade (0 : sur le seuil). */
 export function devantPorte(c: Cabine, d: number): { x: number; y: number } {

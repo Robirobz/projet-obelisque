@@ -693,6 +693,8 @@ export function gardeesPretes(): number {
   for (const k of gardees) { const a = zones[k]; if (a.inscrite && a.deblai === deblai) n++; }
   return n;
 }
+/** T737b : le lieu `nom` est ouvert, avec le déblai qu'il doit avoir. */
+export function lieuPret(nom: string): boolean { const k = ZONES.findIndex(z => z.nom === nom), a = zones[k]; return !!a && a.inscrite && a.deblai === deblaiDe(k); }
 /** T736b : la première zone gardée en échec et pourquoi, '' si aucune ne l'est. */
 export function gardeeRatee(): string {
   for (const k of gardees) { const a = zones[k]; if (a.cycle.etat === 'echec') return `${a.cat.nom} : ${a.raison}`; }
@@ -733,6 +735,7 @@ export function pasZones(t: number, x: number, y: number, vx: number, vy: number
     E.retour = retour; E.insiste = garde && insister;
     // choisi avant le chantier : plusieurs pas passent avant l'image qui le commence
     if (!monte) a.deblai = deblaiDe(k);
+    E.refaire = monte && garde && a.deblai !== deblaiDe(k);
     E.doitFermer = (monte && a.deblai !== deblaiDe(k)) || (!retour && (doitFermer || sourd)); E.peutCharger = permis;
     E.vise ||= vise >= 0 && (k === vise || (k === viseAussi && zones[vise].inscrite));
     E.vise ||= garde;

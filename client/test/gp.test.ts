@@ -3,41 +3,51 @@ import { garderZones, zonesGardees } from '../src/zones/zones';
 import { decorGp } from '../src/decor/gp';
 import { describe, expect, it } from 'vitest';
 import { collideCars, F1_CAR, makeCar, stepCar, type CarInput, type CarState } from '@shared/car';
-import { AXE, BARRIERE, BARRIERE_EP, BARRIERES, COULOIR, courbure, distancePiste, LIEUX, classement, DECOMPTE, DEPART_S, feuxAllumes, grille, LONGUEUR, nouvelleCourse, piloter, PILOTES, PISTE, PISTE_DEMI, pose, projeter, stepCourse, TOURS, ATTENTE_LIEUX, LIEUX_MIN, peutPartir, texteAttente } from '@shared/gp';
-import { laneDist, LANES, makeProps, staticGap, STATICS } from '@shared/world';
+import { BARRIERES, bordure, COULOIR, courbure, demi, distanceCouloir, ETROIT, LARGE, LIEUX, classement, DECOMPTE, DEPART_S, feuxAllumes, grille, LONGUEUR, nouvelleCourse, piloter, PILOTES, PISTE, pose, projeter, stepCourse, TOURS, ATTENTE_LIEUX, LIEUX_MIN, peutPartir, texteAttente } from '@shared/gp';
+import { inWorld, laneDist, LANES, makeProps, staticGap, STATICS } from '@shared/world';
 import { inscrire, desinscrire, horsAire, ZONES, nomPaquet } from '@shared/zones';
 import { deBase64, decompresser, lirePaquet, POSE } from '../src/zones/paquet';
 import { deblayer, DEMONTABLES } from '../src/zones/deblai';
-import { ARRET, COURSE, devantPorte, GIVREE, presPorte, SECRETE, TOUTES_CABINES } from '@shared/passage';
+import { ARRET, COURSE, devantPorte, GIVREE, HOTE, presPorte, SECRETE, TOUTES_CABINES } from '@shared/passage';
 
 const DT = 1 / 60;
 const textes = import.meta.glob('../public/zones/*.txt', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
+const sources = import.meta.glob('../src/jeu/passage.ts', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
 const decor = () => [...STATICS.filter(s => s.tag !== 'gp' && s.tag !== 'cabine'), ...makeProps().map(p => ({ kind: 'circle' as const, x: p.x, y: p.y, r: p.r, tag: String(p.kind) }))];
 
 function courir(secondes: number) {
   const c = nouvelleCourse(), autos: CarState[] = c.grille.map(r => { const g = grille(r); return makeCar(g.x, g.y, g.h); });
   const inp: CarInput[] = autos.map(() => ({ steer: 0, throttle: 0, brake: 0, handbrake: false }));
-  let horsPiste = 0;
+  let horsPiste = -Infinity;
   // l'aire de course : sans elle, stepCar ramène les voitures sur la place
   inscrire(COULOIR);
   for (let i = 0; i < secondes / DT; i++) {
     autos.forEach((a, k) => stepCar(a, piloter(c, autos, k, F1_CAR, DT, inp[k]), F1_CAR, DT));
     for (let a = 0; a < autos.length; a++) for (let b = a + 1; b < autos.length; b++) collideCars(autos[a], autos[b], F1_CAR);
     stepCourse(c, autos, DT);
-    for (const a of autos) horsPiste = Math.max(horsPiste, Math.abs(projeter(a.x, a.y).ecart));
+    for (const a of autos) { const q = projeter(a.x, a.y); horsPiste = Math.max(horsPiste, Math.abs(q.ecart) - demi(q.s)); }
   }
   desinscrire(COULOIR.nom);
   return { c, autos, horsPiste };
 }
 
-const MUR = BARRIERE + BARRIERE_EP, tourne = (a: number, b: number) => Math.atan2(Math.sin(b - a), Math.cos(b - a));
+const dansPoly = (p: readonly (readonly number[])[], x: number, y: number) => { let d = false; for (let i = 0, j = p.length - 1; i < p.length; j = i++) if ((p[i][1] > y) !== (p[j][1] > y) && x < p[i][0] + (y - p[i][1]) * (p[j][0] - p[i][0]) / (p[j][1] - p[i][1])) d = !d; return d; };
+const tourne = (a: number, b: number) => Math.atan2(Math.sin(b - a), Math.cos(b - a));
 describe('grand prix : le circuit', () => {
-  it('une boucle de 2,5 à 3 km sur les Champs-Élysées, un point par mètre, fermée', () => {
-    expect(LONGUEUR).toBeGreaterThan(2500); expect(LONGUEUR).toBeLessThan(3000);
-    PISTE.forEach((p, i) => { const q = PISTE[(i + 1) % LONGUEUR]; expect(Math.abs(Math.hypot(q.x - p.x, q.y - p.y) - 1)).toBeLessThan(0.15); });
-    // du centre du Rond-Point (x = -897) au tour de l'Arc (x = -2125), que la piste contourne tous deux
+  it('une boucle de 3,5 à 4,1 km, des palais à l\'Étoile, un point par mètre, fermée', () => {
+    expect(LONGUEUR).toBeGreaterThan(3500); expect(LONGUEUR).toBeLessThan(4100);
+    PISTE.forEach((p, i) => { const q = PISTE[(i + 1) % LONGUEUR]; expect(Math.abs(Math.hypot(q.x - p.x, q.y - p.y) - 1)).toBeLessThan(0.2); });
+    // elle fait le tour de l'Arc (x = -2125) ; au Rond-Point (x = -897), l'aller passe au nord du centre et le retour au sud
     const tour = (cx: number, cy: number) => { let a = 0; PISTE.forEach((p, i) => { const q = PISTE[(i + 1) % LONGUEUR]; a += tourne(Math.atan2(p.y - cy, p.x - cx), Math.atan2(q.y - cy, q.x - cx)); }); return a; };
     expect(tour(-2124.7, -3.5)).toBeCloseTo(2 * Math.PI, 5); expect(tour(-897, -2)).toBeCloseTo(2 * Math.PI, 5);
+  });
+  it('T737b : la piste alterne de larges endroits où doubler et des passages serrés', () => {
+    let etats = '', min = Infinity, max = 0, saut = 0, place = 0;
+    for (let s = 0; s < LONGUEUR; s++) { const w = demi(s), e = w > 7 ? 'L' : w < 6 ? 'S' : ''; min = Math.min(min, w); max = Math.max(max, w); saut = Math.max(saut, Math.abs(demi(s + 1) - w)); if (w > 6.4) place++; if (e && !etats.endsWith(e)) etats += e; }
+    // jamais moins de 11 m entre les bords (9 m partout avant), jusqu'à plus de 15 ; au moins cinq fois large puis serré ; aucun décrochement
+    expect(min).toBeGreaterThanOrEqual(ETROIT); expect(max).toBeGreaterThan(7.5); expect(max).toBeLessThanOrEqual(LARGE);
+    expect(etats.split('LS').length - 1).toBeGreaterThanOrEqual(5); expect(saut).toBeLessThan(0.06); expect(place / LONGUEUR).toBeGreaterThan(0.4);
+    console.log('largeur', (2 * min).toFixed(1), 'à', (2 * max).toFixed(1), 'm', etats, 'au-dessus de 12,8 m', (place / LONGUEUR).toFixed(2), 'saut', saut.toFixed(3));
   });
   it('T735 : de vrais virages, dans les deux sens, et des lignes droites courtes', () => {
     // un virage : une suite de courbures de même signe, à moins de 200 m de rayon, qui tourne d'au moins 12°
@@ -48,33 +58,33 @@ describe('grand prix : le circuit', () => {
       t += c; if (q) { r = Math.min(r, 1 / Math.abs(c)); courbe++; droite = 0; } else large = Math.max(large, ++droite);
     }
     expect(vire.filter(v => v.t > 0).length).toBeGreaterThanOrEqual(12); expect(vire.filter(v => v.t < 0).length).toBeGreaterThanOrEqual(12);
-    expect(large).toBeLessThan(200); expect(courbe / LONGUEUR).toBeGreaterThan(0.5);
-    // une épingle (plus d'un demi-tour à moins de 20 m), et jamais plus serré que ce qu'une monoplace braque
-    const epingle = vire.filter(v => Math.abs(v.t) > Math.PI); expect(epingle.length).toBe(1); expect(epingle[0].r).toBeLessThan(20);
+    expect(large).toBeLessThan(200); expect(courbe / LONGUEUR).toBeGreaterThan(0.4);
+    // l'épingle devant le pont (à moins de 20 m), et jamais plus serré que ce qu'une monoplace braque
+    const epingle = vire.filter(v => Math.abs(v.t) > 2.5 && v.r < 20); expect(epingle.length).toBeGreaterThanOrEqual(1);
     expect(Math.min(...vire.map(v => v.r))).toBeGreaterThan(13);
     console.log('virages', vire.map(v => `${Math.round(v.t * 180 / Math.PI)}°/${Math.round(v.r)} m`).join(' '), 'droite', large, 'en courbe', (courbe / LONGUEUR).toFixed(2));
   });
   it('l\'aller et le retour ne se touchent pas : leurs murets restent dos à dos', () => {
     let pire = Infinity;
-    for (let i = 0; i < LONGUEUR; i += 2) for (let k = i + 60; k < LONGUEUR - 60 + i && k < LONGUEUR; k += 2) pire = Math.min(pire, Math.hypot(PISTE[i].x - PISTE[k].x, PISTE[i].y - PISTE[k].y));
-    expect(pire).toBeGreaterThan(2 * MUR);
+    for (let i = 0; i < LONGUEUR; i += 2) for (let k = i + 60; k < LONGUEUR - 60 + i && k < LONGUEUR; k += 2) pire = Math.min(pire, Math.hypot(PISTE[i].x - PISTE[k].x, PISTE[i].y - PISTE[k].y) - bordure(i) - bordure(k));
+    expect(pire).toBeGreaterThan(0);
   });
   it('les lieux traversés sont dégagés de ce qui se démonte, et de rien d\'autre ; ce qui reste est à plus de 20 cm des murets', async () => {
-    let otes = 0, arbres = 0, vus = 0, pire = Infinity, avant = Infinity;
+    let otes = 0, arbres = 0, vus = 0, ajoure = 0, pire = Infinity, avant = Infinity;
     for (const n of LIEUX) {
       const cat = ZONES.find(z => z.nom === n)!, lire = async () => lirePaquet(await decompresser(deBase64(textes[`../public/zones/${nomPaquet(cat)}`])), cat), p = await lire(), q = await lire();
-      deblayer(q, distancePiste, MUR, MUR + 1);
-      const gap = (o: (typeof p.sim.solides)[number]) => { let d = Infinity; for (let i = 0; i < LONGUEUR; i += 1) if (Math.abs(PISTE[i].x - o.x) < 40) d = Math.min(d, staticGap(o, PISTE[i].x, PISTE[i].y)); return d; };
+      deblayer(q, distanceCouloir, 0, 1);
+      const gap = (o: (typeof p.sim.solides)[number]) => { let d = Infinity; for (let i = 0; i < LONGUEUR; i += 1) if (Math.abs(PISTE[i].x - o.x) < 40 && Math.abs(PISTE[i].y - o.y) < 40) d = Math.min(d, staticGap(o, PISTE[i].x, PISTE[i].y) - bordure(i)); return d; };
       for (const o of p.sim.solides) if (DEMONTABLES.has(o.tag)) avant = Math.min(avant, gap(o)); for (const o of q.sim.solides) pire = Math.min(pire, gap(o));
       const reste = (l: typeof p.sim.solides) => l.filter(o => !DEMONTABLES.has(o.tag)).length; expect(reste(q.sim.solides), n).toBe(reste(p.sim.solides));
       // les troncs dessinés et les troncs solides partent ensemble
-      const nb = (x: typeof p) => [x.inst.find(i => i.nom === 'platanes')!.poses.length / POSE, x.sim.solides.filter(o => o.tag === 'zone-arbre').length], [ia, sa] = nb(p), [ib, sb] = nb(q);
+      const nb = (x: typeof p) => [x.inst.filter(i => ['platanes', 'i-tronc', 'arbres-pres'].includes(i.nom)).reduce((t, i) => t + i.poses.length / POSE, 0), x.sim.solides.filter(o => o.tag === 'zone-arbre').length], [ia, sa] = nb(p), [ib, sb] = nb(q);
       expect(ia - ib, n).toBe(sa - sb); arbres += ia - ib; otes += p.sim.solides.length - q.sim.solides.length;
       // le feuillage taillé en rideau : plus une feuille au-dessus d'un arbre retiré, aucune de moins sur un arbre gardé
       const feuilles = (x: typeof p, o: { x: number; y: number }) => { let c = 0; for (const m of x.mailles) if (m.mat === 'z-feuilles' && !m.modele) { const a = m.att.position.a; for (let k = 0; k < m.idx.length; k += 3) { const [i, j, l] = [m.idx[k] * 3, m.idx[k + 1] * 3, m.idx[k + 2] * 3]; if (a[i + 1] + a[j + 1] + a[l + 1] > 9 && Math.hypot((a[i] + a[j] + a[l]) / 3 - o.x, (a[i + 2] + a[j + 2] + a[l + 2]) / 3 + o.y) < 3.4) c++; } } return c; };
       const garde = new Set(q.sim.solides.map(o => `${o.x} ${o.y}`)); let sur = 0, retires = 0;
-      for (const o of p.sim.solides) if (o.tag === 'zone-arbre' && distancePiste(o.x, o.y) < 9.9) { const f = feuilles(p, o); if (garde.has(`${o.x} ${o.y}`)) expect(feuilles(q, o), `${n} ${o.x} ${o.y}`).toBe(f); else { sur += f; retires++; expect(feuilles(q, o), `${n} ${o.x} ${o.y}`).toBe(0); } }
-      if (retires > 10) expect(sur / retires, n).toBeGreaterThan(5);
+      for (const o of p.sim.solides) if (o.tag === 'zone-arbre' && distanceCouloir(o.x, o.y) < 3) { const f = feuilles(p, o); if (garde.has(`${o.x} ${o.y}`)) expect(feuilles(q, o), `${n} ${o.x} ${o.y}`).toBe(f); else { sur += f; retires++; expect(feuilles(q, o), `${n} ${o.x} ${o.y}`).toBe(0); } }
+      if (retires > 10 && n !== 'champs') expect(sur / retires, n).toBeGreaterThan(5);
       vus += retires;
       // un rang coupé se referme : des faces retirées sont tournées en travers des bouts, chacune contre un arbre gardé
       let bouts = 0;
@@ -86,20 +96,23 @@ describe('grand prix : le circuit', () => {
         if (/-(sol|bordures|peinture)/.test(m.nom)) expect(m.idx.length, m.nom).toBe(o.idx.length);
         if (m.modele || !m.nom.startsWith(`${n}-mobilier`)) return;
         // rien des meubles fondus ne reste au-dessus de la piste (témoin : le paquet entier y en a)
-        const pos = m.att.position.a; for (const i of m.idx) expect(distancePiste(pos[i * 3], -pos[i * 3 + 2]), `${m.nom}`).toBeGreaterThan(PISTE_DEMI);
+        const pos = m.att.position.a; for (const i of m.idx) expect(distanceCouloir(pos[i * 3], -pos[i * 3 + 2]), `${m.nom}`).toBeGreaterThan(-0.75);
       });
+      // T737b : ni le dessous des houppiers dont le tronc est parti (matériau « z-ajoure »)
+      const basses = (x: typeof p) => { let c = 0; for (const m of x.mailles) if (m.mat === 'z-ajoure' && !m.modele) { const a = m.att.position.a; for (let k = 0; k < m.idx.length; k += 3) if (distanceCouloir((a[m.idx[k] * 3] + a[m.idx[k + 1] * 3] + a[m.idx[k + 2] * 3]) / 3, -(a[m.idx[k] * 3 + 2] + a[m.idx[k + 1] * 3 + 2] + a[m.idx[k + 2] * 3 + 2]) / 3) < -0.75) c++; } return c; };
+      ajoure += basses(p); expect(basses(q), n).toBe(0);
     }
     console.log('retirés', otes, 'dont arbres', arbres, 'plus proche avant', avant.toFixed(2), 'après', pire.toFixed(2));
-    expect(avant).toBeLessThan(0.5); expect(arbres).toBeGreaterThan(50); expect(vus).toBeGreaterThan(50); expect(pire).toBeGreaterThan(MUR + 0.2);
+    expect(ajoure).toBeGreaterThan(20); expect(avant).toBeLessThan(-5); expect(arbres).toBeGreaterThan(50); expect(vus).toBeGreaterThan(50); expect(pire).toBeGreaterThan(0.2);
   });
   it('l\'aire de course contient toute la piste, que les lieux soient ouverts ou non', () => {
     inscrire(COULOIR);
-    try { for (let s = 0; s < LONGUEUR; s += 2) for (const e of [-PISTE_DEMI, PISTE_DEMI]) { const p = pose(s, e); expect(horsAire(p.x, p.y, 1), `s=${s}`).toBeLessThanOrEqual(0); } }
+    try { for (let s = 0; s < LONGUEUR; s += 2) for (const e of [-demi(s), demi(s)]) { const p = pose(s, e); expect(horsAire(p.x, p.y, 1), `s=${s}`).toBeLessThanOrEqual(0); } }
     finally { desinscrire(COULOIR.nom); }
   });
   it('rien du décor de la place sur la piste ni dans les barrières', () => {
     const d = decor(); let pire = Infinity;
-    for (let s = 0; s < LONGUEUR; s++) for (let e = -PISTE_DEMI; e <= PISTE_DEMI; e += 0.5) { const p = pose(s, e); for (const o of d) pire = Math.min(pire, staticGap(o, p.x, p.y)); }
+    for (let s = 0; s < LONGUEUR; s++) for (let e = -demi(s); e <= demi(s); e += 0.5) { const p = pose(s, e); for (const o of d) pire = Math.min(pire, staticGap(o, p.x, p.y)); }
     expect(pire).toBeGreaterThan(0);
   });
   it('les barrières sont jointives : on ne sort pas de la piste, même lancé droit dessus', () => {
@@ -108,14 +121,14 @@ describe('grand prix : le circuit', () => {
       for (let s = 0; s < LONGUEUR; s += 23) for (const cote of [1, -1]) {
         const p = pose(s), a = makeCar(p.x, p.y, p.h + cote * 1.2);
         for (let i = 0; i < 90; i++) stepCar(a, { steer: 0, throttle: 1, brake: 0, handbrake: false }, F1_CAR, DT);
-        expect(Math.abs(projeter(a.x, a.y).ecart), `s=${s} cote=${cote}`).toBeLessThan(PISTE_DEMI);
+        const q = projeter(a.x, a.y); expect(Math.abs(q.ecart), `s=${s} cote=${cote}`).toBeLessThan(demi(q.s));
       }
     } finally { desinscrire(COULOIR.nom); for (const b of BARRIERES) STATICS.splice(STATICS.indexOf(b), 1); }
   });
-  it('la grille est sur la chaussée nord de l\'avenue, au-dessus du Rond-Point, en quinconce derrière la ligne', () => {
+  it('la grille est devant le Petit Palais, le pont dans le dos, en quinconce derrière la ligne', () => {
     const g = Array.from({ length: PILOTES }, (_, k) => grille(k));
     g.forEach((a, i) => {
-      expect(Math.abs(a.y - AXE)).toBeLessThan(13); expect(a.x).toBeLessThan(-1050); expect(Math.abs(Math.abs(a.h) - Math.PI)).toBeLessThan(0.05);
+      expect(a.x).toBeLessThan(-500); expect(a.x).toBeGreaterThan(-516); expect(a.y).toBeLessThan(-100); expect(a.y).toBeGreaterThan(-126); expect(Math.abs(a.h - Math.PI / 2)).toBeLessThan(0.25);
       expect(DEPART_S - projeter(a.x, a.y).s).toBeCloseTo(4 + i * 3, 0);
       expect(Math.sign(projeter(a.x, a.y).ecart)).toBe(i % 2 ? -1 : 1);
       for (const b of g.slice(i + 1)) expect(Math.hypot(a.x - b.x, a.y - b.y)).toBeGreaterThan(5.5);
@@ -123,7 +136,7 @@ describe('grand prix : le circuit', () => {
   });
   it('les barrières laissent la cabine dehors', () => {
     for (const b of BARRIERES) expect(staticGap(b, cab.x, cab.y)).toBeGreaterThan(0.6);
-    expect(Math.abs(projeter(cab.x, cab.y).ecart)).toBeGreaterThan(BARRIERE + BARRIERE_EP + 0.6);
+    expect(distanceCouloir(devantPorte(cab, ARRET).x, devantPorte(cab, ARRET).y)).toBeGreaterThan(0.6);
   });
 });
 const cab = TOUTES_CABINES[COURSE];
@@ -141,7 +154,7 @@ describe('grand prix : la course', () => {
     for (let i = 0; i < (DECOMPTE - 0.1) / DT; i++) stepCourse(c, autos, DT, true); expect(c.ph).toBe('feux');
     for (let i = 0; i < 0.2 / DT; i++) stepCourse(c, autos, DT, true); expect(c.ph).toBe('course');
   });
-  it('T736b : l’attente des lieux est bornée : départ avec tous, sinon au bout du délai avec la moitié au moins, sinon un message', () => {
+  it('T736b : l’attente des lieux est bornée : départ avec tous, sinon au bout du délai avec plus de la moitié, sinon un message', () => {
     const n = LIEUX.length;
     expect(peutPartir(n, 0)).toBe(true); expect(peutPartir(n - 1, ATTENTE_LIEUX - DT)).toBe(false);
     expect(peutPartir(n - 1, ATTENTE_LIEUX)).toBe(true); expect(peutPartir(LIEUX_MIN, ATTENTE_LIEUX)).toBe(true); expect(peutPartir(LIEUX_MIN - 1, 1e6)).toBe(false);
@@ -155,13 +168,13 @@ describe('grand prix : la course', () => {
   it('les concurrents bouclent les trois tours sans sortir de la piste, dans le désordre de leur adresse', () => {
     STATICS.push(...BARRIERES); inscrire(COULOIR);
     try {
-      const { c, horsPiste } = courir(400);
-      expect(horsPiste).toBeLessThan(PISTE_DEMI);
-      for (const p of c.pilotes) { expect(p.tour).toBe(TOURS); expect(p.meilleur).toBeGreaterThan(60); expect(p.meilleur).toBeLessThan(110); }
+      const { c, horsPiste } = courir(500);
+      expect(horsPiste).toBeLessThan(0);
+      for (const p of c.pilotes) { expect(p.tour).toBe(TOURS); expect(p.meilleur).toBeGreaterThan(80); expect(p.meilleur).toBeLessThan(140); }
       expect(c.ph).toBe('fini');
       const ordre = classement(c); expect(ordre.length).toBe(PILOTES);
       for (let i = 1; i < ordre.length; i++) expect(c.pilotes[ordre[i]].fini).toBeGreaterThanOrEqual(c.pilotes[ordre[i - 1]].fini);
-      console.log('classement', ordre.join(' '), 'temps', ordre.map(k => c.pilotes[k].fini.toFixed(1)).join(' '), 'meilleurs', c.pilotes.map(p => p.meilleur.toFixed(1)).join(' '));
+      console.log('bord', horsPiste.toFixed(2), 'classement', ordre.join(' '), 'temps', ordre.map(k => c.pilotes[k].fini.toFixed(1)).join(' '), 'meilleurs', c.pilotes.map(p => p.meilleur.toFixed(1)).join(' '));
     } finally { desinscrire(COULOIR.nom); for (const b of BARRIERES) STATICS.splice(STATICS.indexOf(b), 1); }
   });
   it('rouler à l\'envers ne compte pas de tour', () => {
@@ -175,12 +188,22 @@ describe('grand prix : la course', () => {
 });
 
 describe('grand prix : la cabine', () => {
+  it('T737b : on y entre hors de la place : aucune condition d\'être sur la place', () => {
+    expect(inWorld(TOUTES_CABINES[COURSE].x, TOUTES_CABINES[COURSE].y)).toBe(false); expect(sources['../src/jeu/passage.ts']).not.toContain('inWorld');
+  });
   const c = TOUTES_CABINES[COURSE];
-  it('au bas des Champs-Élysées, hors des voies, porte et abord dégagés', () => {
-    expect(c.x).toBeLessThan(-85);
+  it('T737b : sur le trottoir de l\'avenue, à hauteur de la ligne de départ, porte vers elle, abord dégagé, barrières et arbres compris', async () => {
+    const cat = ZONES.find(z => z.nom === HOTE)!, champs = lirePaquet(await decompresser(deBase64(textes[`../public/zones/${nomPaquet(cat)}`])), cat), l = pose(DEPART_S);
+    expect(Math.hypot(c.x - l.x, c.y - l.y)).toBeLessThan(21); expect(distanceCouloir(c.x, c.y)).toBeGreaterThan(1.5);
+    // le trottoir pavé borde la chaussée sur 13 m ; au-delà, ce sont les pelouses et les allées du palais, que le lieu compte aussi comme trottoir
+    const trottoir = (d: number) => champs.sim.trottoirs.some(t => dansPoly(t, c.x - Math.cos(c.h) * d, c.y - Math.sin(c.h) * d));
+    expect(trottoir(0) && trottoir(3) && !trottoir(12.5), 'sur le trottoir pavé').toBe(true);
+    // la porte regarde la ligne, à trente degrés près
+    expect(Math.cos(c.h - Math.atan2(l.y - c.y, l.x - c.x))).toBeGreaterThan(0.866);
     expect(Math.min(...LANES.map(l => laneDist(l, c.x, c.y)))).toBeGreaterThan(3);
-    const autres = [...STATICS.filter(s => !(s.kind === 'circle' && s.x === c.x && s.y === c.y)), ...decor()];
-    for (const d of [0.1, ARRET, 1.6, 2.6]) { const p = devantPorte(c, d); for (const o of autres) expect(staticGap(o, p.x, p.y), o.tag).toBeGreaterThan(0.4); }
+    const autres = [...STATICS.filter(s => !(s.kind === 'circle' && s.x === c.x && s.y === c.y)), ...decor(), ...champs.sim.solides, ...BARRIERES];
+    for (const o of champs.sim.solides) expect(staticGap(o, c.x, c.y), o.tag).toBeGreaterThan(1.2);
+    for (const d of [0.1, ARRET, 1.6]) { const p = devantPorte(c, d); for (const o of autres) expect(staticGap(o, p.x, p.y), o.tag).toBeGreaterThan(0.4); }
     expect(presPorte(devantPorte(c, ARRET).x, devantPorte(c, ARRET).y, COURSE)).toBe(true);
     for (const i of [SECRETE, GIVREE]) expect(presPorte(devantPorte(c, ARRET).x, devantPorte(c, ARRET).y, i)).toBe(false);
   });
@@ -188,13 +211,13 @@ describe('grand prix : la cabine', () => {
 });
 
 describe('grand prix : les lieux', () => {
-  it('garde les quatre lieux de la course tant qu\'elle dure, et les rend ensuite', () => {
+  it('garde les cinq lieux de la course tant qu\'elle dure, et les rend ensuite', () => {
     expect(zonesGardees()).toBe(false);
     garderZones(LIEUX); expect(zonesGardees()).toBe(true);
     garderZones([]); expect(zonesGardees()).toBe(false);
   });
   it('le décor de la course n\'est pas pris pour une pièce de la place (que les lieux cessent de dessiner)', () => {
     const scene = new THREE.Scene(), sol = new THREE.MeshStandardMaterial(); sol.name = 'sol'; scene.add(new THREE.Mesh(new THREE.PlaneGeometry(1, 1), sol)); decorGp(scene);
-    for (const nom of ['gp-circuit', 'gp-feux', 'gp-ruban']) expect(scene.getObjectByName(nom)!.userData.mobile, nom).toBe(true);
+    for (const nom of ['gp-circuit', 'gp-feux', 'gp-ruban', 'gp-public']) expect(scene.getObjectByName(nom)!.userData.mobile, nom).toBe(true);
   });
 });

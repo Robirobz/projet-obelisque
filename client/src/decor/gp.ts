@@ -1,13 +1,15 @@
-// Le décor du Grand Prix (T733, T735), construit au chargement et caché, en trois maillages : le ruban d'enrobé (le matériau du sol
+// Le décor du Grand Prix (T733, T735), construit au chargement et caché, en quatre maillages : le ruban d'enrobé (le matériau du sol
 // de la place avec sa petite carte : même programme, mêmes ombres), tout le reste à couleurs de sommets (murets, vibreurs, ligne à
-// damier, cases de la grille, portique), et les cinq feux du portique, dont seules les couleurs changent ; et la lumière de
+// damier, cases de la grille, portique), et les cinq feux du portique, dont seules les couleurs changent ; le public (gp-public.ts) ;
+// et la lumière de
 // fin d'après-midi du monde, faite des seules lumières et de la brume de la scène (le soleil garde sa direction : les ombres du sol sont cuites).
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import { BARRIERE, BARRIERE_EP, courbure, DEPART_S, FEUX, grille, LONGUEUR, PILOTES, PISTE_DEMI, pose, TRONCONS } from '@shared/gp';
+import { BARRIERE_EP, BORD, bordure, courbure, demi, DEPART_S, FEUX, grille, LARGE, LONGUEUR, PILOTES, pose, TRONCONS } from '@shared/gp';
 import { WORLD } from '@shared/world';
 import { materiau, variante } from '../zones/zones';
 import { box, colored, vcFlat, type Part } from './outils';
+import { publicGp } from './gp-public';
 
 const ROUGE = 0xc8282c, BLANC = 0xf2f2ee, NOIR = 0x17181c, BETON = 0xb9b7b0, BETON2 = 0xa9a7a1;
 /** Lampe éteinte et allumée (rouge pur, à 1 : au-delà, le rendu la tire au rose). */
@@ -52,18 +54,21 @@ function murets(f: Faces): void {
 function vibreurs(f: Faces): void {
   for (let s = 0, k = 0; s < LONGUEUR; s += 1.5, k++) {
     const c = courbure(s); if (Math.abs(c) < VIRAGE) continue;
-    const cote = Math.sign(c), e0 = cote * (PISTE_DEMI - 1), e1 = cote * (PISTE_DEMI + 0.25), z0 = RUBAN + 0.004, z1 = RUBAN + 0.035;
-    const a = en(s, e0, z0), b = en(s + 1.5, e0, z0), d = en(s, e1, z1), g = en(s + 1.5, e1, z1), t = k % 2 ? BLANC : ROUGE;
+    const cote = Math.sign(c), l0 = demi(s), l1 = demi(s + 1.5), z0 = RUBAN + 0.004, z1 = RUBAN + 0.035;
+    const a = en(s, cote * (l0 - 1), z0), b = en(s + 1.5, cote * (l1 - 1), z0), d = en(s, cote * (l0 + 0.25), z1), g = en(s + 1.5, cote * (l1 + 0.25), z1), t = k % 2 ? BLANC : ROUGE;
     if (cote > 0) f.quad(a, b, g, d, t); else f.quad(d, g, b, a, t);
   }
 }
+/** T737b : la carte est celle de la piste la plus large ; elle se resserre avec elle, d'un muret à l'autre (REF), et la raie du bord
+ *  reste à 20 cm du bord ou moins, à RAIE de l'axe. */
+const REF = LARGE + BORD + BARRIERE_EP, RAIE = 0.875 * REF;
 /** La carte du ruban, en travers de la piste : luminance de l'enrobé (la gomme en fonce deux bandes, les bords s'éclaircissent de
  *  poussière), raies blanches des bords ; aucune ombre cuite. Le long, un ton par plaque d'enrobé. */
 function carteRuban(): THREE.DataTexture {
   const l = 64, h = 2048, d = new Uint8Array(l * h * 2), hasard = (n: number) => { const v = Math.sin(n * 127.1) * 43758.5453; return v - Math.floor(v); };
   for (let j = 0; j < h; j++) {
-    const e = Math.abs((j + 0.5) / h - 0.5) * WORLD.halfH * 2; if (e > 8) continue;
-    const gomme = Math.exp(-(((e - 1.1) / 0.75) ** 2)), bord = Math.max(0, Math.min(1, (e - 2.9) / 1.4)), raie = Math.max(0, 1 - Math.abs(e - (PISTE_DEMI - 0.15)) / 0.17);
+    const e = Math.abs((j + 0.5) / h - 0.5) * WORLD.halfH * 2; if (e > REF + 0.3) continue;
+    const gomme = Math.exp(-(((e - 1.4) / 1) ** 2)), bord = Math.max(0, Math.min(1, (e - 4.8) / 2)), raie = Math.max(0, 1 - Math.abs(e - RAIE) / 0.21);
     for (let i = 0; i < l; i++) {
       const y = 104 - 17 * gomme + 12 * bord + 8 * (hasard(i + 1) - 0.5) + 6 * (hasard(i * 57 + j * 3.7) - 0.5);
       const o = (j * l + i) * 2; d[o] = y + (222 - y) * Math.min(1, raie * 1.6);
@@ -79,9 +84,9 @@ function ruban(scene: THREE.Scene): THREE.Mesh | null {
   // chrominance neutre ; masque : tout en asphalte
   const tex = new Map<string, THREE.Texture>([['carte', carteRuban()], ['chroma', uni([128, 128], THREE.RGFormat)], ['masque', uni([0, 0, 255, 0], THREE.RGBAFormat)]]);
   const mat = variante(sol, { nom: 'gp-enrobe', base: 'sol', tex: { map: 'carte', groundC: 'chroma', matMask: 'masque' } }, tex);
-  const n = Math.round(LONGUEUR / 2), pos: number[] = [], nor: number[] = [], uv: number[] = [], idx: number[] = [], large = BARRIERE + BARRIERE_EP;
-  for (let k = 0; k <= n; k++) for (const e of [-large, large]) {
-    const s = k * LONGUEUR / n, q = pose(s, e); pos.push(q.x, RUBAN, -q.y); nor.push(0, 1, 0); uv.push(s / (WORLD.halfW * 2), 0.5 + e / (WORLD.halfH * 2));
+  const n = Math.round(LONGUEUR / 2), pos: number[] = [], nor: number[] = [], uv: number[] = [], idx: number[] = [];
+  for (let k = 0; k <= n; k++) for (const e of [-1, 1]) {
+    const s = k * LONGUEUR / n, q = pose(s, e * bordure(s)); pos.push(q.x, RUBAN, -q.y); nor.push(0, 1, 0); uv.push(s / (WORLD.halfW * 2), 0.5 + e * REF / (WORLD.halfH * 2));
     if (k < n && e < 0) { const i = k * 2; idx.push(i, i + 2, i + 3, i, i + 3, i + 1); }
   }
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx);
@@ -94,9 +99,11 @@ export function decorGp(scene: THREE.Scene): DecorGp {
   /** Un pavé posé sur le ruban en (x, y), tourné selon le cap h : longueur le long du cap, hauteur, largeur, base à z0. */
   const pave = (x: number, y: number, h: number, l: number, ht: number, ep: number, z0: number, c: number) =>
     p.push([box(l, ht, ep, 0, z0 + ht / 2, 0).rotateY(h).translate(x, RUBAN, -y), c]);
-  for (let k = 0; k < 9; k++) for (let j = 0; j < 2; j++) { const q = pose(DEPART_S + j * 0.8, -4 + k); pave(q.x, q.y, q.h, 0.8, 0.012, 1, 0, (k + j) % 2 ? NOIR : BLANC); }
-  for (const s of [-1, 1]) { const q = pose(DEPART_S, s * (BARRIERE + 0.4)); pave(q.x, q.y, q.h, 0.3, 5.1, 0.3, 0, NOIR); }
-  for (let k = 0; k < 16; k++) for (let j = 0; j < 2; j++) { const q = pose(DEPART_S, -5.4 + k * 0.72); pave(q.x, q.y, q.h, 0.25, 0.4, 0.75, 4.3 + j * 0.4, (k + j) % 2 ? NOIR : BLANC); }
+  // la ligne à damier d'un bord à l'autre, le portique au-dessus, d'un muret à l'autre
+  const cases = Math.round(demi(DEPART_S) * 2), large = demi(DEPART_S) * 2 / cases, mur = bordure(DEPART_S) + 0.15, carreaux = Math.round(mur * 2 / 0.72), pas = mur * 2 / carreaux;
+  for (let k = 0; k < cases; k++) for (let j = 0; j < 2; j++) { const q = pose(DEPART_S + j * 0.8, (k + 0.5 - cases / 2) * large); pave(q.x, q.y, q.h, 0.8, 0.012, large, 0, (k + j) % 2 ? NOIR : BLANC); }
+  for (const s of [-1, 1]) { const q = pose(DEPART_S, s * mur); pave(q.x, q.y, q.h, 0.3, 5.1, 0.3, 0, NOIR); }
+  for (let k = 0; k < carreaux; k++) for (let j = 0; j < 2; j++) { const q = pose(DEPART_S, (k + 0.5 - carreaux / 2) * pas); pave(q.x, q.y, q.h, 0.25, 0.4, pas + 0.03, 4.3 + j * 0.4, (k + j) % 2 ? NOIR : BLANC); }
   // Les cases de la grille : un trait devant le nez de chaque voiture et deux retours
   for (let k = 0; k < PILOTES; k++) {
     const g = grille(k), c = Math.cos(g.h), s = Math.sin(g.h);
@@ -114,6 +121,7 @@ export function decorGp(scene: THREE.Scene): DecorGp {
   const m = new THREE.Mesh(mergeGeometries([colored(p), f.geometrie()])!, vcFlat); m.name = 'gp-circuit'; m.visible = false; scene.add(m);
   const enrobe = ruban(scene); if (enrobe) { enrobe.visible = false; enrobe.userData.mobile = true; scene.add(enrobe); }
   const feux = new THREE.Mesh(colored(lampes), vcFlat); feux.name = 'gp-feux'; feux.visible = false; scene.add(feux);
+  const foule = publicGp(); foule.visible = false; foule.userData.mobile = true; scene.add(foule);
   const teintes = feux.geometry.attributes.color as THREE.BufferAttribute, parLampe = teintes.count / FEUX;
   let allumes = -1;
   const allumer = (n: number): void => {
@@ -129,7 +137,7 @@ export function decorGp(scene: THREE.Scene): DecorGp {
   return {
     allumer,
     montrer(n) {
-      m.visible = feux.visible = n; if (enrobe) enrobe.visible = n;
+      m.visible = feux.visible = foule.visible = n; if (enrobe) enrobe.visible = n;
       const sun = scene.children.find(o => (o as THREE.DirectionalLight).isDirectionalLight) as THREE.DirectionalLight | undefined;
       const hemi = scene.children.find(o => (o as THREE.HemisphereLight).isHemisphereLight) as THREE.HemisphereLight | undefined;
       const fog = scene.fog as THREE.Fog | null;

@@ -27,6 +27,7 @@ export interface Entree {
   /** T481 : voulue d'emblée (le joueur va y être posé) : la règle d'approche joue où qu'il soit. */ vise?: boolean;
   /** T499 : rien ne cache la porte (chaîne sans murs) : la voisine prend la place de son image de loin (LARGE m), pas à PRES m, en pleine vue. */ large?: boolean;
   /** Le chemin du retour : la zone s'ouvre quel que soit le nombre d'échecs, sans attendre REPRISE. */ retour?: boolean;
+  /** T737b : gardée, mais montée avec un autre déblai que celui qu'il lui faut : elle se referme et se recharge, même avec mon joueur dedans (il est dans la cabine, écran noir). */ refaire?: boolean;
   /** T735 : gardée pour la course, qui l'attend pour partir : après un échec, nouvel essai au bout d'INSISTE s. */ insiste?: boolean;
   /** T651 : distance d'approche propre à ce passage (m), à la place de PRES et de LARGE : le `retourA` du lieu où est mon joueur, pour sa parente. */ pres?: number;
   /** T625 : mon joueur conduit une voiture (un lieu `pietons` d'une chaîne, derrière des murs, ne charge pas à son seul passage). */ roule?: boolean;
@@ -104,6 +105,7 @@ export const retenue = (c: Cycle, z: ZoneCat, e: Entree): boolean => c.etat === 
 export function avancer(c: Cycle, z: ZoneCat, e: Entree): Ordre {
   const va = (etat: Etat, o: Ordre): Ordre => { c.etat = etat; c.depuis = e.t; c.loin = -1; return o; };
   const p = profondeur(z, e.x, e.y), horsPlace = e.ici ?? p > bordPlace(z);
+  if (e.refaire && (c.etat === 'chantier' || c.etat === 'ouverte' || c.etat === 'dedans')) return va('repos', 'liberer');
   switch (c.etat) {
     case 'repos':
       if (c.echecs >= REGLES.ECHECS && !e.retour && e.t - c.depuis >= REGLES.REPRISE) c.echecs = REGLES.ECHECS - 1;

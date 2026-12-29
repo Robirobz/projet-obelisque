@@ -8948,6 +8948,20 @@ Paquets corrigés en place, sans rebâtir (B1041) : `louvre` v9, `tuileries` v23
 - **B1065, suite de la revue** : la référence se choisit avant de rebâtir (un paquet refait salissait le dossier et ramenait la référence à `origin/main`, le code jugé lui-même). Depuis une branche fusionnée de plusieurs commits, c'est le premier parent de la fusion qui l'a fait entrer dans la ligne principale, plus le parent de son dernier commit. `b1065-reference.test.mjs` passe de 4 à 7 cas ; les trois nouveaux échouent sur l'ancien code. Limite : une branche entrée par avance rapide n'a pas de fusion, seul son dernier commit compte.
 - Essais, tous en échec sur les anciens paquets remis à la version attendue (six échecs) ou sur `carrousel` privé de ses arceaux : `louvre.test.mjs` (deux), `t580-grilles.test.mjs` (quatre), `b1065-reference.test.mjs`. Aucun essai de rendu lancé ; temps d'image non mesuré ; rien vu sur un iPhone.
 
+## T737b — Grand Prix : largeur, monuments, public, cabine (29 déc.)
+
+(Commandée sous le numéro T737, déjà pris par trois devantures du `havre`, PR #322.) Règles et chiffres : `docs/domaines/jeu.md`, « Grand Prix ».
+
+- **Largeur :** `demi(s)` remplace la demi-largeur fixe ; 11,0 à 15,7 m de piste, huit larges et serrés en alternance, 48 % du tour au-dessus de 12,8 m. Plus proche solide restant : 0,28 m derrière les barrières. Course simulée : 338 à 375 s, meilleurs tours 112 à 124 s, aucune voiture au bord.
+- **Monuments :** le lieu `champs` rejoint les quatre autres ; il contient déjà les deux palais. 512 solides démontables retirés, dont 220 arbres. Les houppiers des jardins, fondus dans un maillage commun, restaient suspendus au-dessus de la piste : `deblai.ts` les retire aussi.
+- **Cabine :** première place, (-497, -94,5), refusée après l'avoir regardée : le lieu compte pelouses et allées du palais comme trottoir, elle était dans un jardin. Place retenue lue sur la feuille du sol : (-529,2, -97), dallage de l'avenue, à 13 m de la barrière, à plus de 5 m du trajet de tout passant.
+- **Défaut trouvé par la sonde :** ENTRER exigeait d'être sur la place (`inWorld`), donc rien ne s'ouvrait à la nouvelle cabine. Condition retirée, essai ajouté.
+- **Lieu de la cabine :** remonté sans arbres à l'aller, avec au retour, sous l'écran titre ; `refaire` (`cycle.ts`) ferme un lieu autour du joueur. Borne : 12 s, puis au retour le joueur est posé sur la place.
+- **Sonde (rendu logiciel, 844 × 390, réseau local) :** aller 3,9 s de jeu, au volant sur la grille ; retour 3,9 s, à pied devant la cabine, `champs` rouvert. Aucune erreur de page. 39 à 76 appels, 88 000 à 152 000 triangles en course ; sans le public, 0 à 4 appels et 11 000 à 22 000 triangles de moins d'une image à l'autre (son maillage : un appel, 12 577 triangles).
+- **Page :** 4 374 273 à 4 379 524 octets.
+- **Essais :** `gp`, `gp-public` (nouveau), `passage`, `zones-moteur`. Retirer `refaire` fait tomber l'essai du lieu remonté.
+- **Pas vérifié :** iPhone, temps d'image, mémoire des cinq lieux, attente du lieu sur un réseau lent, repli de 12 s dans le jeu, tests de rendu.
+
 ## T736b — Grand Prix : départ bloqué, entrée directe au volant (29 déc.)
 
 (Commandée sous le numéro T736, déjà pris par les devantures HD, PR #322 : d'où le « b ».)

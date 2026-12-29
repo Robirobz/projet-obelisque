@@ -25,11 +25,11 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 
 | ID | Task | Status | Owner | Notes |
 |---|---|---|---|---|
-| T733 | Grand Prix by a site cabin on the Champs-Élysées (owner, 28 Dec) | review | builder-gameplay | Solo, 7 AI cars (`jeu.md`); circuit redone by T734, T735. Left: online (B1063), render tests (B1064). |
-| T734 | Grand Prix sur les Champs-Élysées, monoplaces, attente à damier | review | builder-gameplay | Circuit refait par T735. |
-| T735 | Grand Prix : décor présent, circuit à vrais virages (owner, 29 déc.) | review | builder-visual | Blanc : paquets `zones/*.txt` absents, la course partait sans eux ; elle attend ses 4 lieux (T736b : 45 s au plus). Piste refaite. Reste : temps d'image, essais de rendu. |
-| T736b | Grand Prix : départ bloqué, entrée directe au volant (owner, 29 déc.) | review | builder-gameplay | Attente bornée à 45 s (`jeu.md`). Reste : quel lieu échoue chez lui, inconnu. |
-| T737 | Grand Prix : piste plus large, monuments, public, cabine à la ligne de départ (owner, 29 déc.) | doing | builder-visual | En cours. |
+| T733 | Grand Prix by a site cabin on the Champs-Élysées (owner, 28 Dec) | review | builder-gameplay | Solo, 7 AI cars (`jeu.md`). Left: online (B1063), render tests (B1064). |
+| T734 | Grand Prix : monoplaces, attente à damier | review | builder-gameplay | Refait par T735. |
+| T735 | Grand Prix : décor présent, vrais virages | review | builder-visual | Piste refaite par T737b. |
+| T736b | Grand Prix : départ bloqué, entrée directe | review | builder-gameplay | Attente bornée à 45 s (`jeu.md`). Reste : quel lieu échoue chez lui, inconnu. |
+| T737b | Grand Prix : largeur, monuments, public, cabine (owner, 29 déc.) | review | builder-visual | 11 à 15,7 m de large (9 avant), 3 835 m, par les deux palais ; 60 spectateurs ; cabine (-529,2, -97), sur le trottoir (`jeu.md`). Reste : temps d'image, mémoire. |
 | T741 | HD shop fronts: inside shared by trade, downloaded once (owner, 29 Dec; `devantures-hd.md`) | todo | builder-devanture | T736 |
 | T742 | HD bakery base: Paulo of `malesherbes`, then another bakery; outside per address | todo | builder-devanture | T741 |
 | T743 | HD shop fronts: unlit inside at identical picture, then frame time | todo | builder-devanture | T737 |

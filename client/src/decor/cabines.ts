@@ -4,7 +4,7 @@
 // porte, sur ses gonds, et la lumière colorée qui passe dessous (invisible tant qu'elle est éteinte : aucun draw call).
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import { groundAt } from '@shared/world';
+import { groundAt, SLAB_H } from '@shared/world';
 import { CABINE_DEMI as W, CABINE_H, COURSE, GIVREE, SECRETE, TOUTES_CABINES } from '@shared/passage';
 import { box, colored, cyl, rng, vcFlat, type Part } from './outils';
 import type { Decor } from './contexte';
@@ -90,16 +90,23 @@ function porte(teinte: number, arc: boolean, flocon = false, damier = false): Pa
 export interface VuePassage {
   /** Ouverture de la porte de la cabine du passage, de 0 (fermée) à 1 (grande ouverte, vers l'extérieur). */
   ouvrir(k: number, i?: number): void;
+  /** T737b : la cabine du Grand Prix, loin de la place, n'est dessinée que si la caméra (sa place dans la simulation) en est proche. */
+  pres(x: number, y: number): void;
   /** Lumière colorée sous la porte, de 0 (éteinte) à 1. */
   lueur(k: number, t: number, i?: number): void;
 }
 export let vuePassage: VuePassage | null = null;
+/** La cabine du Grand Prix paraît à moins de VUE m, et s'efface MARGE_VUE m plus loin. */
+const VUE = 120, MARGE_VUE = 10;
 
 /** Les cinq cabines, la porte et la lueur du passage. */
 export function cabines(d: Decor): void {
   const r = rng(64), parts: THREE.BufferGeometry[] = [];
+  let course: THREE.BufferGeometry | null = null;
   TOUTES_CABINES.forEach((c, i) => {
     const g = coque(COQUES[i], r, i === SECRETE || i === GIVREE || i === COURSE);
+    // T737b : celle du Grand Prix est dans un lieu, hors des pièces de la place : maillage à part
+    if (i === COURSE) { course = g; return; }
     g.applyMatrix4(new THREE.Matrix4().makeRotationY(c.h)).translate(c.x, groundAt(c.x, c.y), -c.y);
     parts.push(g);
   });
@@ -109,12 +116,14 @@ export function cabines(d: Decor): void {
 
   // Porte d'une cabine de passage : objet à part, pivoté autour de son gond
   const vues = [SECRETE, GIVREE, COURSE].map(i => {
-  const givre = i === GIVREE, damier = i === COURSE, BANDE = givre ? GIVRE : ARC, s = TOUTES_CABINES[i], z0 = groundAt(s.x, s.y);
+  const givre = i === GIVREE, damier = i === COURSE, BANDE = givre ? GIVRE : ARC, s = TOUTES_CABINES[i], z0 = damier ? SLAB_H : groundAt(s.x, s.y);
   const cab = new THREE.Group(); cab.position.set(s.x, z0, -s.y); cab.rotation.y = s.h; d.scene.add(cab);
   const gond = new THREE.Mesh(colored(porte(COQUES[i], true, givre, damier)), vcFlat); gond.name = givre ? 'noel-porte-cabine' : damier ? 'gp-porte-cabine' : 't64-porte';
   gond.position.set(W + 0.02, 0, PORTE_L / 2); cab.add(gond);
   // T390 : dessinée avec le mobilier fixe, où elle réécrit ses sommets quand elle tourne ; l'objet reste, invisible, pour ses axes
-  const v = { ecrire() {} }; d.fondre('mobilier-fixe', gond, { garde: true, pose: (h, o) => { v.ecrire = () => ecrireBloc(h, o, gond.geometry, gond.matrixWorld); } });
+  const v = { ecrire() {} };
+  if (damier) { const corps = new THREE.Mesh(course!, vcFlat); corps.name = 'gp-cabine'; cab.add(corps); cab.visible = false; }
+  else d.fondre('mobilier-fixe', gond, { garde: true, pose: (h, o) => { v.ecrire = () => ecrireBloc(h, o, gond.geometry, gond.matrixWorld); } });
   // Lueur : fine bande sous la porte et halo au sol devant elle (arc-en-ciel, givre ou damier), additives, hors tonalité
   const lg: THREE.BufferGeometry[] = [];
   const bande = new THREE.PlaneGeometry(PORTE_L, SEUIL - 0.02, damier ? 9 : 1, damier ? 2 : 1).rotateY(Math.PI / 2).translate(W + 0.045, SEUIL / 2, 0);
@@ -134,10 +143,13 @@ export function cabines(d: Decor): void {
   }
   const lmat = new THREE.MeshBasicMaterial({ vertexColors: true, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false, fog: false });
   const lueur = new THREE.Mesh(mergeGeometries(lg)!, lmat); lueur.name = givre ? 'noel-lueur-cabine' : damier ? 'gp-lueur-cabine' : 't64-lueur'; lueur.visible = false; cab.add(lueur);
-  return { i, gond, lueur, lmat, v };
+  if (damier) cab.traverse(o => { o.userData.mobile = true; });
+  return { i, cab, gond, lueur, lmat, v };
   });
   const de = (i: number) => vues.find(v => v.i === i)!;
+  const gp = de(COURSE).cab, ou = TOUTES_CABINES[COURSE];
   vuePassage = {
+    pres(x, y) { gp.visible = Math.hypot(x - ou.x, y - ou.y) < VUE + (gp.visible ? MARGE_VUE : 0); },
     ouvrir(k, i = SECRETE) { const { gond, v } = de(i), a = -1.75 * Math.max(0, Math.min(1, k)); if (a === gond.rotation.y) return;
       gond.rotation.y = a; gond.updateWorldMatrix(true, false); v.ecrire(); },
     lueur(k, t, i = SECRETE) { const v = de(i); v.lueur.visible = k > 0.002; v.lmat.opacity = Math.min(1, k) * (0.85 + 0.15 * Math.sin(t * 9.0)); },

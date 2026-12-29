@@ -1,12 +1,12 @@
-// Le monde du Grand Prix (T733), propre à ce téléphone : on y arrive par la cabine orange au bas des Champs-Élysées, au volant,
+// Le monde du Grand Prix (T733), propre à ce téléphone : on y arrive par la cabine orange de la ligne de départ (T737b), au volant,
 // en queue de grille. Tout le monde roule en monoplace : moi dans celle de la Concorde, les sept concurrents empruntent les
 // premières voitures de la circulation, repeintes en F1 le temps de la course (mêmes maillages instanciés) ; le reste de la
-// circulation et les voitures partagées sont mis de côté, puis rendus à la sortie. La course court les Champs-Élysées : leurs
-// quatre lieux sont chargés et gardés ouverts ; le décompte les attend, un temps borné (T736b, `peutPartir`).
+// circulation et les voitures partagées sont mis de côté, puis rendus à la sortie. La course va des palais à l'Étoile : ses
+// cinq lieux sont chargés et gardés ouverts ; le décompte les attend, un temps borné (T736b, `peutPartir`).
 import { enGp, fixerGp } from './gp-etat';
 import { collideCars, F1_CAR, stepCar, type CarInput, type CarState } from '@shared/car';
-import { BARRIERE, BARRIERE_EP, BARRIERES, classement, COULOIR, distancePiste, feuxAllumes, grille, LIEUX, nouvelleCourse, peutPartir, piloter, stepCourse, texteAttente, TOURS, type Course } from '@shared/gp';
-import { COURSE, devantPorte, ARRET, TOUTES_CABINES } from '@shared/passage';
+import { BARRIERES, classement, COULOIR, distanceCouloir, feuxAllumes, grille, LIEUX, nouvelleCourse, peutPartir, piloter, stepCourse, texteAttente, TOURS, type Course } from '@shared/gp';
+import { COURSE, devantPorte, ARRET, HOTE, TOUTES_CABINES } from '@shared/passage';
 import { poserRuban, STATICS } from '@shared/world';
 import { desinscrire, inscrire } from '@shared/zones';
 import { F1_SLOT } from '@shared/proto';
@@ -27,7 +27,7 @@ const RANG_CACHE = -9500, PILOTES_IA = 7;
 /** Teintes des sept concurrents (la mienne garde la sienne, celle de la Concorde). */
 const TEINTES = [0x1466c8, 0xf2f2f2, 0x15171b, 0xf07818, 0x1e9e5a, 0xf2c21a, 0x8a2bb8];
 /** Le couloir de la piste, dégagé dans chaque lieu avant qu'il se monte : sous les murets, et à moins d'1 m d'eux. */
-const degager = (p: PaquetZone): void => deblayer(p, distancePiste, BARRIERE + BARRIERE_EP, BARRIERE + BARRIERE_EP + 1);
+const degager = (p: PaquetZone): void => deblayer(p, distanceCouloir, 0, 1);
 /** `prets` : combien des lieux de la course sont là ; `attente` : depuis quand on les attend (s de jeu, toute la visite) ; `vert` : le
  *  décompte peut courir ; `souci` : le dernier échec d'un lieu, montré à l'écran. */
 let course: Course | null = null, prets = 0, attente = 0, vert = false, souci = '';
@@ -50,7 +50,8 @@ export function entrerGp(): void {
 export function sortirGp(): void {
   if (!enGp()) return; fixerGp(false); course = null;
   for (const b of BARRIERES) { const i = STATICS.indexOf(b); if (i >= 0) STATICS.splice(i, 1); }
-  desinscrire(COULOIR.nom); garderZones([]); poserRuban(0);
+  // T737b : le lieu de la cabine se remonte avec ses arbres pendant l'écran noir du retour ; jeu/passage.ts le relâche ensuite
+  desinscrire(COULOIR.nom); garderZones([HOTE]); poserRuban(0);
   for (let k = 0; k < PILOTES_IA; k++) { fleetModels[cars.length + k] = modelesAvant[k]; fleetColors[cars.length + k] = teintesAvant[k]; }
   cars.forEach((c, i) => { const q = autosAvant[i]; poser(c.s, q.x, q.y, q.h); c.px = q.x; c.py = q.y; c.ph = q.h; });
   ai.forEach((a, i) => { const q = circuAvant[i]; poser(a.st, q.x, q.y, q.h); a.v = q.v; a.gone = q.gone; });

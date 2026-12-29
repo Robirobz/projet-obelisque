@@ -5,12 +5,12 @@ import { POSE, type MailleZone, type PaquetZone } from './paquet';
 
 /** Ce qu'une ville démonte pour une course ; façades, kiosques, terrasses, bassins et monuments n'y sont pas. */
 export const DEMONTABLES = new Set(['potelet', 'arbre', 'borne', 'reverbere', 'feu', 'corbeille', 'banc'].map(t => `zone-${t}`));
-/** Autour d'un objet retiré : ses pièces fondues dans un maillage commun (m) ; sous BAS m, un feuillage est un massif. */
-const PIECE = 1.1, GRANDE = 8, BAS = 2;
+/** Autour d'un objet retiré : ses pièces fondues dans un maillage commun (m) ; sous BAS m, un feuillage est un massif ; un houppier de jardin tient dans COURONNE m. */
+const PIECE = 1.1, GRANDE = 8, BAS = 2, COURONNE = 5;
 /** Un rideau d'arbres taillés (tools/lieux/commun/rideau_taille.py) : hauteur d'une face, et pas d'un rang au plus (m). */
 const FACE = 8, RANG = 14;
 
-/** `distance` : à l'axe du couloir ; `bande` : ce que couvrent la piste et ses barrières ; `large` : jusqu'où un objet gêne (demi-largeurs, m). */
+/** `distance` : au bord du couloir, négative dedans (T737b : sa largeur change le long du tour) ; `bande` : en deçà, rien de fondu ne reste ; `large` : en deçà, un objet gêne (m). */
 export function deblayer(p: PaquetZone, distance: (x: number, y: number) => number, bande: number, large: number): void {
   const pris = (x: number, y: number) => distance(x, y) < large;
   const tous = p.sim.solides, otes = new Set(tous.filter(s => DEMONTABLES.has(s.tag) && pris(s.x, s.y)));
@@ -27,6 +27,8 @@ export function deblayer(p: PaquetZone, distance: (x: number, y: number) => numb
   for (const m of p.mailles) {
     if (m.modele || !m.nom.startsWith(`${p.nom}-`)) continue;
     if (m.mat === 'vcFlat') tailler(m, (x, y) => distance(x, y) >= bande && pieces.every(s => (x - s.x) ** 2 + (y - s.y) ** 2 >= PIECE * PIECE));
+    // T737b : les houppiers des jardins restaient suspendus à 4 m au-dessus de la piste, leurs troncs partis
+    else if (m.mat === 'z-ajoure') tailler(m, (x, y) => { const s = proche(arbres, x, y); return distance(x, y) >= bande && !(s && otes.has(s) && (x - s.x) ** 2 + (y - s.y) ** 2 < COURONNE * COURONNE); }, null, Infinity);
     else if (m.mat === 'z-feuilles') {
       const c = carres(m), retire = (x: number, y: number) => otes.has(proche(arbres, x, y)!); fermerRangs(m, c, arbres, s => otes.has(s));
       tailler(m, (x, y, z) => (z < BAS ? distance(x, y) >= bande : !retire(x, y)), c);
@@ -71,13 +73,13 @@ function fermerRangs<T extends { x: number; y: number }>(m: MailleZone, c: Float
     }
   }
 }
-/** Retire d'un maillage les triangles que `reste` refuse, d'après leur centre (ou celui de leur nappe). */
-function tailler(m: MailleZone, reste: (x: number, y: number, z: number) => boolean, centres: Float32Array | null = null): void {
+/** Retire d'un maillage les triangles que `reste` refuse, d'après leur centre (ou celui de leur nappe) ; un triangle plus long que `grande` m reste. */
+function tailler(m: MailleZone, reste: (x: number, y: number, z: number) => boolean, centres: Float32Array | null = null, grande = GRANDE): void {
   const a = m.att.position.a, idx = m.idx;
   const garde = (k: number): boolean => {
     if (centres) return reste(centres[k], centres[k + 1], centres[k + 2]);
     const i = idx[k] * 3, j = idx[k + 1] * 3, l = idx[k + 2] * 3;
-    if (Math.max(a[i], a[j], a[l]) - Math.min(a[i], a[j], a[l]) > GRANDE || Math.max(a[i + 2], a[j + 2], a[l + 2]) - Math.min(a[i + 2], a[j + 2], a[l + 2]) > GRANDE) return true;
+    if (Math.max(a[i], a[j], a[l]) - Math.min(a[i], a[j], a[l]) > grande || Math.max(a[i + 2], a[j + 2], a[l + 2]) - Math.min(a[i + 2], a[j + 2], a[l + 2]) > grande) return true;
     return reste((a[i] + a[j] + a[l]) / 3, -(a[i + 2] + a[j + 2] + a[l + 2]) / 3, 0);
   };
   const suite = (de: number, a2: number): number[] => { const q: number[] = []; for (let k = de; k < a2; k += 3) if (garde(k)) q.push(idx[k], idx[k + 1], idx[k + 2]); return q; };

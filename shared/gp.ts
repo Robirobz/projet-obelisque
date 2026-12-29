@@ -1,4 +1,4 @@
-// Grand Prix (T733) : le circuit fermé autour de l'obélisque et les règles de la course. Pur et déterministe (ni rendu, ni
+// Grand Prix (T733) : le circuit fermé, des palais à l'Étoile (T737b), et les règles de la course. Pur et déterministe (ni rendu, ni
 // horloge) : le tracé, les barrières (boîtes solides posées dans STATICS le temps du monde), la grille, les feux, le compte des
 // tours, le classement et la conduite des concurrents. Les voitures roulent avec `stepCar`, comme toutes les autres.
 import * as det from './maths';
@@ -6,15 +6,15 @@ import type { CarConfig, CarInput, CarState } from './car';
 import type { BoxShape } from './world';
 import { boiteAire, type ZoneSim } from './zones';
 
-/** Demi-largeur de la piste, axe des barrières de chaque côté et leur demi-épaisseur (m). */
-export const PISTE_DEMI = 4.5, BARRIERE = 5, BARRIERE_EP = 0.25;
+/** T737b : la demi-largeur de la piste change le long du tour (`demi`), entre ETROIT et LARGE ; l'axe des barrières est à BORD m du bord
+ *  de chaque côté, BARRIERE_EP est leur demi-épaisseur (m). */
+export const ETROIT = 5.5, LARGE = 8, BORD = 0.5, BARRIERE_EP = 0.25;
 export const TOURS = 3, PILOTES = 8;
 /** Les lieux que court le circuit : chargés et gardés ouverts le temps de la course. */
-export const LIEUX = ['rondpoint', 'elysees', 'georgev', 'etoile'];
-/** Feux de départ : secondes de décompte avant le vert (les cinq feux s'allument un à un, un par seconde, puis s'éteignent). */
+export const LIEUX = ['champs', 'rondpoint', 'elysees', 'georgev', 'etoile'];
 /** T736b : attente des lieux (s de jeu) au bout de laquelle la course part sans ceux qui manquent, et combien il en faut alors au moins :
  *  avec moins de la moitié du décor, on roulerait dans le blanc (T735). */
-export const ATTENTE_LIEUX = 45, LIEUX_MIN = 2;
+export const ATTENTE_LIEUX = 45, LIEUX_MIN = 3;
 /** La course peut partir : tous ses lieux sont là, ou l'attente est finie et il y en a assez. */
 export const peutPartir = (prets: number, attente: number): boolean => prets >= LIEUX.length || (attente >= ATTENTE_LIEUX && prets >= LIEUX_MIN);
 /** Ce que l'écran dit pendant l'attente : le titre et la ligne dessous (`souci` : le dernier échec, '' si aucun). */
@@ -23,50 +23,56 @@ export function texteAttente(prets: number, attente: number, souci: string): [st
   return reste > 0 ? [`CIRCUIT ${prets}/${LIEUX.length}`, `Chargement du décor, encore ${reste} s au plus${fin}`]
     : ['CIRCUIT INDISPONIBLE', `Le décor n'arrive pas : revenez à Paris, ou patientez, il est redemandé${fin}`];
 }
+/** Feux de départ : secondes de décompte avant le vert (les cinq feux s'allument un à un, un par seconde, puis s'éteignent). */
 export const DECOMPTE = 6, FEUX = 5;
 /** Le joueur arrivé, la course se clôt au plus tard tant de secondes après son drapeau. */
 export const ATTENTE_FIN = 20;
 
-// Les Champs-Élysées du Rond-Point à l'Étoile (carte annotée de l'owner), à vrais virages depuis T735 : l'aller et le retour ne
-// tiennent plus chacun sur sa chaussée, ils serpentent ensemble d'une façade à l'autre. La course dégage son couloir (arbres,
-// bancs, lampadaires : client/src/zones/deblai.ts) ; ce qui ne se déplace pas (façades, kiosques, bassins, l'Arc) reste dehors.
-/** Axe de l'avenue ; les deux sens se suivent à deux fois BRAS l'un de l'autre, barrières dos à dos. */
-export const AXE = -1.5, BRAS = 5.6;
-type Sommet = readonly [x: number, y: number, rayon: number];
+// Des palais à l'Étoile (T737b) : l'avenue Winston-Churchill entre le Petit et le Grand Palais, le Rond-Point de part et d'autre de son
+// centre, puis les Champs-Élysées, à vrais virages depuis T735 : l'aller et le retour ne tiennent plus chacun sur sa chaussée, ils
+// serpentent ensemble d'une façade à l'autre. La course dégage son couloir (arbres, bancs, lampadaires :
+// client/src/zones/deblai.ts) ; ce qui ne se déplace pas (façades, kiosques, bassins, statues, haies, l'Arc) reste dehors.
+/** Axe de l'avenue ; DOS : ce qu'il y a entre le bord d'un sens et la ligne qu'il partage avec l'autre, barrières dos à dos. */
+const AXE = -1.5, DOS = BORD + BARRIERE_EP + 0.3;
+/** Un sommet : sa place, le rayon de son arc et la demi-largeur de la piste à cet endroit. */
+type Sommet = readonly [x: number, y: number, rayon: number, demi: number];
 /** Là où l'aller et le retour serpentent ensemble : les sommets de la ligne à mi-chemin des deux, du Rond-Point vers l'Étoile. */
 const SERPENT: readonly Sommet[] = [
-  [-1150, AXE, 45], [-1190, 16.5, 48], [-1262, -18, 58], [-1332, 16, 58], [-1394, -17.5, 45], [-1432, -17.5, 24], [-1458, AXE, 24],
+  [-985, AXE, 60, 5.5], [-1082, AXE, 200, 8], [-1155, AXE, 45, 5.5], [-1195, 14, 50, 5.5], [-1262, -15, 60, 6.5], [-1332, 13.5, 60, 5.5], [-1392, -14.5, 45, 6], [-1432, -14.5, 26, 5.5], [-1462, AXE, 26, 6.5],
 ];
-/** Les mêmes sommets pour un des deux sens, à `e` m de la ligne ; le rayon change d'autant. */
-const longe = (e: number): Sommet[] => SERPENT.map(([x, y, r], i): Sommet => {
+/** Les mêmes sommets pour un des deux sens (1 : l'aller) ; le rayon change d'autant. */
+const longe = (sens: number): Sommet[] => SERPENT.map(([x, y, r, w], i): Sommet => {
   const a = SERPENT[i - 1] ?? [x + 1, y], b = SERPENT[i + 1] ?? [x - 1, y], la = det.hypot(x - a[0], y - a[1]), lb = det.hypot(b[0] - x, b[1] - y);
-  const ux = (x - a[0]) / la, uy = (y - a[1]) / la, vx = (b[0] - x) / lb, vy = (b[1] - y) / lb, k = e / (1 + ux * vx + uy * vy);
-  return [x + (uy + vy) * k, y - (ux + vx) * k, r + e * Math.sign(ux * vy - uy * vx)];
+  const e = sens * (w + DOS), ux = (x - a[0]) / la, uy = (y - a[1]) / la, vx = (b[0] - x) / lb, vy = (b[1] - y) / lb, k = e / (1 + ux * vx + uy * vy);
+  return [x + (uy + vy) * k, y - (ux + vx) * k, r + e * Math.sign(ux * vy - uy * vx), w];
 });
+const NORD = (w: number) => AXE + w + DOS, SUD = (w: number) => AXE - w - DOS;
 /** Sommets du tracé, dans le sens de la course (contraire des aiguilles). */
 const SOMMETS: readonly Sommet[] = [
-  // la ligne droite de départ, puis les grandes courbes d'un trottoir à l'autre et une chicane serrée
-  ...longe(BRAS),
+  // la ligne de départ devant le Petit Palais, la grande courbe qui rejoint les Champs-Élysées, les jardins, le Rond-Point par le nord
+  [-508, -112, 120, 7.5], [-509.5, -56, 90, 7], [-509.5, 7, 46, 6], [-642, 21.5, 70, 6], [-712, 13.6, 70, 7], [-794, 24.5, 70, 6.5], [-857, 7.6, 40, 5.5], [-896, 16.5, 50, 5.5], [-930, 9, 40, 5.5],
+  ...longe(1),
   // la ligne droite, puis le trottoir nord : droite-gauche, chicane, longue courbe
-  [-1612, AXE + BRAS, 32], [-1644, 23, 30], [-1690, 23, 28], [-1716, 2.5, 28], [-1775, 2.5, 60], [-1835, 22, 55], [-1895, AXE + BRAS, 60],
+  [-1540, NORD(8), 200, 8], [-1608, NORD(5.5), 32, 5.5], [-1644, 20, 32, 5.5], [-1690, 20, 30, 5.5], [-1718, 6, 30, 6], [-1775, 7, 70, 7.5], [-1835, 19, 60, 6], [-1895, NORD(6.5), 60, 6.5],
   // l'Étoile : on s'ouvre vers le nord, longue courbe, chicane derrière l'Arc, seconde courbe qui se referme
-  [-2012, AXE + BRAS, 60], [-2080, 70, 60], [-2150, 72, 45], [-2199, 22, 23], [-2176, -4.5, 16], [-2197, -32, 25], [-2160, -76, 40], [-2085, -76, 60], [-2015, AXE - BRAS, 60],
+  [-2012, NORD(7.5), 60, 7.5], [-2080, 70, 60, 7], [-2150, 72, 45, 7], [-2199, 22, 24, 5.5], [-2176, -4.5, 17, 5.5], [-2197, -32, 25, 5.5], [-2160, -76, 40, 7], [-2085, -76, 60, 7.5], [-2015, SUD(7), 60, 7],
   // le retour par le trottoir sud : longue courbe, chicane, ligne droite
-  [-1880, AXE - BRAS, 60], [-1815, -24, 70], [-1680, -24, 30], [-1655, AXE - BRAS, 28], [-1630, AXE - BRAS, 28], [-1606, -22, 28], [-1570, -22, 30], [-1540, AXE - BRAS, 32],
-  ...longe(-BRAS).reverse(),
-  // l'épingle du Rond-Point, en goutte autour de son centre
-  [-938, AXE - BRAS, 40], [-908, -19, 16], [-878, -18.5, 15], [-877, 15.5, 15], [-908, 16, 16], [-938, AXE + BRAS, 40],
+  [-1880, SUD(6.5), 60, 6.5], [-1815, -21, 70, 7], [-1680, -21, 32, 6], [-1655, SUD(5.5), 30, 5.5], [-1630, SUD(5.5), 30, 5.5], [-1604, -20, 30, 5.5], [-1568, -20, 32, 6], [-1536, SUD(7.5), 34, 7.5],
+  ...longe(-1).reverse(),
+  // le Rond-Point par le sud, les jardins, l'avenue Winston-Churchill le long du Grand Palais, l'épingle devant le pont, la grille
+  [-930, -12, 40, 5.5], [-896, -20, 50, 5.5], [-868, -12.3, 40, 5.5], [-794, 8, 70, 6.5], [-712, -2, 70, 6.5], [-642, 4, 90, 7], [-583, -9, 34, 6], [-530, -168, 19, 6.5], [-494, -167, 17, 7],
 ];
 
 export interface Point { x: number; y: number }
-function trace(): Point[] {
-  const N = SOMMETS.length, dense: Point[] = [], som = (i: number) => SOMMETS[(i + N) % N];
+function trace(): { pts: Point[]; larges: number[] } {
+  const N = SOMMETS.length, dense: Point[] = [], som = (i: number) => SOMMETS[(i + N) % N], milieux: number[] = [];
   // chaque sommet est remplacé par l'arc de son rayon, tangent aux deux côtés ; les côtés restent droits entre deux arcs
   for (let i = 0; i < N; i++) {
     const [ax, ay] = som(i - 1), [bx, by, r] = som(i), [cx, cy] = som(i + 1);
     const la = det.hypot(bx - ax, by - ay), lb = det.hypot(cx - bx, cy - by), ux = (bx - ax) / la, uy = (by - ay) / la, vx = (cx - bx) / lb, vy = (cy - by) / lb;
     const angle = det.atan2(ux * vy - uy * vx, ux * vx + uy * vy), t = r * Math.abs(det.sin(angle)) / (1 + det.cos(angle)), cote = Math.sign(angle);
     const ox = bx - ux * t - uy * r * cote, oy = by - uy * t + ux * r * cote, n = Math.max(1, Math.ceil(r * Math.abs(angle) / 0.2));
+    milieux.push(dense.length + (n >> 1));
     for (let k = 0; k <= n; k++) { const a = angle * k / n, c = det.cos(a), s = det.sin(a), px = uy * r * cote, py = -ux * r * cote; dense.push({ x: ox + px * c - py * s, y: oy + px * s + py * c }); }
   }
   // un point tous les mètres d'arc
@@ -83,9 +89,16 @@ function trace(): Point[] {
     const L = 5, avant = pts;
     pts = avant.map((_, k) => { let x = 0, y = 0; for (let j = -L; j <= L; j++) { const p = avant[(k + j + n) % n]; x += p.x; y += p.y; } return { x: x / (2 * L + 1), y: y / (2 * L + 1) }; });
   }
-  return pts;
+  // la largeur : celle de chaque sommet au milieu de son arc, en ligne droite d'un sommet au suivant, adoucie sur 25 m
+  const larges: number[] = [], ou = milieux.map(i => cumul[i] * n / total);
+  for (let k = 0; k < n; k++) {
+    let i = ou.findIndex(s => s > k); if (i < 0) i = 0;
+    const j = (i + N - 1) % N, long = (ou[i] - ou[j] + n) % n, f = ((k - ou[j] + n) % n) / long; larges.push(som(j)[3] + (som(i)[3] - som(j)[3]) * f);
+  }
+  return { pts, larges: larges.map((_, k) => { let w = 0; for (let j = -12; j <= 12; j++) w += larges[(k + j + n) % n]; return w / 25; }) };
 }
-export const PISTE: Point[] = trace();
+const { pts: PISTE_, larges: LARGES } = trace();
+export const PISTE: Point[] = PISTE_;
 /** Longueur d'un tour (m) : un point de PISTE par mètre. */
 export const LONGUEUR = PISTE.length;
 const mod = (a: number) => ((a % LONGUEUR) + LONGUEUR) % LONGUEUR;
@@ -111,6 +124,13 @@ export function projeter(x: number, y: number, indice = -1, out: Projection = { 
   return out;
 }
 
+/** Demi-largeur de la piste (m) à l'abscisse s. */
+export function demi(s: number): number {
+  const u = mod(s), i = Math.floor(u); return LARGES[i] + (LARGES[(i + 1) % LONGUEUR] - LARGES[i]) * (u - i);
+}
+/** De l'axe de la piste au dehors de ses barrières (m), à l'abscisse s. */
+export const bordure = (s: number): number => demi(s) + BORD + BARRIERE_EP;
+
 /** Courbure signée (1/m, positive à gauche) autour de l'abscisse s, prise sur 12 m. */
 export function courbure(s: number): number {
   const a = pose(s - 6, 0, A).h, b = pose(s + 6, 0, B).h;
@@ -118,10 +138,10 @@ export function courbure(s: number): number {
 }
 
 // Le point de piste le plus proche, par case de 2 m, à moins de PROCHE m de l'axe
-const CASE = 2, PROCHE = 12, GX = -2240, GY = -110, GL = 700, GH = 110;
+const CASE = 2, PROCHE = 14, GX = -2240, GY = -200, GL = 890, GH = 160;
 let cases: Int16Array | null = null;
-/** Distance (m) à l'axe de la piste ; Infinity au-delà de 10 m. Sert à dégager le couloir (client/src/zones/deblai.ts). */
-export function distancePiste(x: number, y: number): number {
+/** Distance (m) au dehors des barrières, négative dans le couloir ; Infinity au-delà de 3 m. Sert à le dégager (client/src/zones/deblai.ts). */
+export function distanceCouloir(x: number, y: number): number {
   if (!cases) {
     cases = new Int16Array(GL * GH).fill(-1); const d2 = new Float32Array(GL * GH).fill(Infinity), n = PROCHE / CASE;
     PISTE.forEach((p, k) => {
@@ -136,47 +156,50 @@ export function distancePiste(x: number, y: number): number {
   const ci = Math.floor((x - GX) / CASE), cj = Math.floor((y - GY) / CASE); let m = Infinity;
   for (let j = Math.max(0, cj - 1); j <= Math.min(GH - 1, cj + 1); j++) for (let i = Math.max(0, ci - 1); i <= Math.min(GL - 1, ci + 1); i++) {
     const k = cases[j * GL + i]; if (k < 0) continue;
-    for (let q = -3; q <= 3; q++) { const p = PISTE[mod(k + q)]; m = Math.min(m, (x - p.x) ** 2 + (y - p.y) ** 2); }
+    for (let q = -3; q <= 3; q++) { const i = mod(k + q), p = PISTE[i]; m = Math.min(m, det.hypot(x - p.x, y - p.y) - LARGES[i]); }
   }
-  return m > 100 ? Infinity : Math.sqrt(m);
+  m -= BORD + BARRIERE_EP; return m > 3 ? Infinity : m;
 }
 
-/** La ligne de départ et d'arrivée, en travers de la chaussée nord au-dessus du Rond-Point ; la grille est derrière elle. */
-export const DEPART_S = projeter(-1080, AXE + BRAS).s;
+/** La ligne de départ et d'arrivée, devant la façade du Petit Palais (T737b) ; la grille est derrière elle, le pont dans le dos. */
+export const DEPART_S = projeter(-507, -98).s;
+/** Écart des deux files de la grille à l'axe (m). */
+export const GRILLE_ECART = 3.2;
 /** Case de départ du rang k (0 : la pole) : en quinconce comme en Formule 1, chaque voiture 3 m derrière la précédente, de
  *  l'autre côté ; 6 m entre deux voitures d'une même file. */
 export function grille(k: number): Pose {
-  return pose(DEPART_S - 4 - k * 3, k % 2 ? -2.4 : 2.4);
+  return pose(DEPART_S - 4 - k * 3, k % 2 ? -GRILLE_ECART : GRILLE_ECART);
 }
 
 /** Un tronçon de barrière : sa boîte solide, l'abscisse de son milieu et son côté (1 : à gauche de la course). */
 export interface Troncon { s: number; cote: number; boite: BoxShape }
 /** Un côté de barrière : des boîtes jointives (rien ne passe entre deux), longues en ligne droite, courtes en courbe. */
-function chaine(e: number): Troncon[] {
+function chaine(cote: number): Troncon[] {
+  const en = (s: number, o: Pose): Pose => pose(s, cote * (demi(s) + BORD), o);
   const out: Troncon[] = [], a: Pose = { x: 0, y: 0, h: 0 }, b: Pose = { x: 0, y: 0, h: 0 }, m: Pose = { x: 0, y: 0, h: 0 };
   for (let s = 0; s < LONGUEUR;) {
     let n = Math.min(12, LONGUEUR - s);
-    pose(s, e, a);
+    en(s, a);
     for (; n > 2; n -= 1) {
-      pose(s + n, e, b); pose(s + n / 2, e, m);
+      en(s + n, b); en(s + n / 2, m);
       const dx = b.x - a.x, dy = b.y - a.y;
       if (Math.abs((m.y - a.y) * dx - (m.x - a.x) * dy) / (det.hypot(dx, dy) || 1) < 0.08) break;
     }
-    pose(s + n, e, b);
+    en(s + n, b);
     const dx = b.x - a.x, dy = b.y - a.y, l = det.hypot(dx, dy);
-    out.push({ s: s + n / 2, cote: Math.sign(e), boite: { kind: 'box', x: (a.x + b.x) / 2, y: (a.y + b.y) / 2, hw: l / 2 + 0.15, hh: BARRIERE_EP, ca: dx / l, sa: dy / l, tag: 'gp' } });
+    out.push({ s: s + n / 2, cote, boite: { kind: 'box', x: (a.x + b.x) / 2, y: (a.y + b.y) / 2, hw: l / 2 + 0.15, hh: BARRIERE_EP, ca: dx / l, sa: dy / l, tag: 'gp' } });
     s += n;
   }
   return out;
 }
-export const TRONCONS: Troncon[] = [...chaine(-BARRIERE), ...chaine(BARRIERE)];
+export const TRONCONS: Troncon[] = [...chaine(-1), ...chaine(1)];
 export const BARRIERES: BoxShape[] = TRONCONS.map(t => t.boite);
 
-/** L'aire où les voitures roulent le temps de la course : l'avenue et la place de l'Étoile, que leurs lieux soient
+/** L'aire où les voitures roulent le temps de la course : l'avenue, le parvis des palais et la place de l'Étoile, que leurs lieux soient
  *  ouverts ou non (les barrières tiennent la piste, rien n'y arrête une voiture). */
 export const COULOIR: ZoneSim = {
   nom: 'gp-couloir', solides: [], trottoirs: [],
-  aire: [boiteAire([-1445, -1, 595, 33]), boiteAire([-2122, -3.5, 95, 92])],
+  aire: [boiteAire([-1260, 0, 780, 36]), boiteAire([-540, -92, 60, 90]), boiteAire([-2122, -3.5, 95, 92])],
 };
 
 export interface Pilote {
@@ -192,8 +215,8 @@ export interface Course { ph: Phase; /** secondes depuis le vert (négatif : les
 
 // Adresse et trajectoire des sept concurrents (le pilote 0 est le joueur, qui part en queue de grille)
 const ADRESSE = [1, 0.99, 0.97, 0.95, 0.93, 0.91, 0.89, 0.87], LIGNE = [0, 1.6, -0.8, 0.6, -1.8, 1, -1.4, 0.2];
-/** Ce que la courbe tire un concurrent vers l'intérieur, au plus (m). */
-const CORDE = 1.6;
+/** Ce qu'un concurrent laisse entre lui et le bord : sa ligne la plus écartée, et ce que la courbe le tire au plus vers l'intérieur (m). */
+const GARDE = 1.6, CORDE = 2.9;
 const RANGS = [7, 0, 1, 2, 3, 4, 5, 6];
 
 export function nouvelleCourse(): Course {
@@ -260,8 +283,8 @@ export function piloter(c: Course, autos: CarState[], k: number, cfg: CarConfig,
   p.bloque = v < 1 && c.t > 1 ? p.bloque + dt : 0;
   if (p.bloque > 1.2) { p.bloque = 0; p.recul = 1; }
   // sa ligne, tirée vers la corde de la courbe où il entre
-  const k0 = courbure(n.s + 8);
-  let ecart = p.ligne * 0.7 + Math.max(-CORDE, Math.min(CORDE, k0 * 80));
+  const k0 = courbure(n.s + 8), large = demi(n.s + 8), corde = large - CORDE;
+  let ecart = p.ligne * large / 6.4 + Math.max(-corde, Math.min(corde, k0 * 80));
   // une voiture juste devant, à peu près sur la même ligne : on passe de l'autre côté
   for (let j = 0; j < autos.length; j++) {
     if (j === k) continue;
@@ -269,7 +292,7 @@ export function piloter(c: Course, autos: CarState[], k: number, cfg: CarConfig,
     let d = o.s - n.s; if (d > LONGUEUR / 2) d -= LONGUEUR; else if (d < -LONGUEUR / 2) d += LONGUEUR;
     if (d > 0 && d < 6 + Math.max(0, v) * 0.45 && Math.abs(o.ecart - ecart) < 2.3) ecart = o.ecart > 0 ? o.ecart - 2.6 : o.ecart + 2.6;
   }
-  ecart = Math.max(-2.9, Math.min(2.9, ecart));
+  ecart = Math.max(GARDE - large, Math.min(large - GARDE, ecart));
   const vise = pose(n.s + 5 + Math.max(0, v) * 0.35, ecart, VISE);
   const cap = det.atan2(vise.y - a.y, vise.x - a.x) - a.h, angle = det.atan2(det.sin(cap), det.cos(cap));
   // l'angle de roues qui mène au point visé, rapporté à ce que le volant permet à cette vitesse
