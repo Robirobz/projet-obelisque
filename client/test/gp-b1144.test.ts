@@ -1,6 +1,6 @@
 // B1144 : un tour honnête passe même après un arrêt du jeu en ligne, et la relecture refuse ce que la monoplace ne peut pas faire.
 import { describe, expect, it, vi } from 'vitest';
-import { BARRIERES, COULOIR, DEPART_S, grille, LONGUEUR, nouvelleCourse, pose, stepCourse, TOURS } from '@shared/gp';
+import { courbure, BARRIERES, COULOIR, DEPART_S, grille, LONGUEUR, nouvelleCourse, pose, stepCourse, TOURS } from '@shared/gp';
 import { collideCars, F1_CAR, makeCar, stepCar } from '@shared/car';
 import { INDISPONIBLE, nouveauDrs, OUVERT, ouvrirDrs, reglageDrs, stepDrs, ZONES_DRS } from '@shared/drs';
 import { piloter } from '@shared/gp-pilote';
@@ -17,9 +17,9 @@ vi.mock('../src/jeu/monde', () => ({ el: () => ({ textContent: '', replaceChildr
 vi.mock('../src/jeu/records', () => ({ noter: (_id: string, t: number, tr: string | null) => { vu.notes.push({ t, tr }); return false; }, envois: { relancer: () => {}, meilleurs: () => [] } }));
 
 /** Un tour forgé à vitesse constante le long de `ec`. */
-function forge(v: number, ec: (s: number) => number = () => 0): [number, string] {
+function forge(v: number | ((s: number) => number), ec: (s: number) => number = () => 0): [number, string] {
   const r = makeTrace(); let s = DEPART_S, p = pose(s, ec(s)), t = 0; debut(r, p.x, p.y);
-  while (s < DEPART_S + LONGUEUR) { s += 0.5; const q = pose(s, ec(s)); t += Math.hypot(q.x - p.x, q.y - p.y) / v; p = q; noter(r, t, q.x, q.y); }
+  while (s < DEPART_S + LONGUEUR) { s += 0.5; const q = pose(s, ec(s)); t += Math.hypot(q.x - p.x, q.y - p.y) / (typeof v === 'number' ? v : v(s)); p = q; noter(r, t, q.x, q.y); }
   return [Math.round(t * 100) / 100, finir(r, t, p.x, p.y)!];
 }
 const corde = (s: number): number => trajectoire(s);
@@ -43,8 +43,10 @@ describe('B1144 : ce que la monoplace ne peut pas faire', () => {
   it('65 m/s de bout en bout (58,8 s), au milieu ou à la corde : refusé', () => {
     for (const ec of [undefined, corde]) { const [t, tr] = forge(65, ec); expect(t).toBeLessThan(60); expect(['virage', 'vitesse']).toContain(verifier(EPREUVE_GP, t, tr)); }
   });
-  it('au-delà de ce que l’aspiration et le volet permettent, à la corde : refusé par les mètres en trop', () => {
-    const [t, tr] = forge(64.5, corde); expect(verifier(EPREUVE_GP, t, tr)).toBe('vitesse');
+  it('au-delà de ce que l’aspiration et le volet permettent, ralenti dans les virages : refusé par les mètres en trop', () => {
+    // à la corde, 69 m/s en ligne droite, et jamais plus de 120 m/s² de côté, 30 m avant et après chaque courbe
+    const allure = (s: number) => { let k = 1e-4; for (let d = -30; d <= 30; d += 3) k = Math.max(k, Math.abs(courbure(s + d))); return Math.min(69, Math.sqrt(120 / k)); };
+    const [t, tr] = forge(allure, corde); expect(verifier(EPREUVE_GP, t, tr)).toBe('vitesse');
   });
   it('un virage pris trop vite, à une allure par ailleurs honnête : refusé', () => {
     // le plus serré du tracé, traversé à 90 % de la pointe de relecture ; partout ailleurs 50 m/s
