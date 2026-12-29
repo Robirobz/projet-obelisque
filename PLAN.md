@@ -18,7 +18,6 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 
 | ID | What | Since |
 |---|---|---|
-| H8 | `garnier` online needs server level 15: redeploy Render if not done since 28 Dec (not verified). `ab` run on Louvre, Malesherbes, Pépinière, Mathurins, Vignon? | 27 Dec |
 
 ## Next (ordered)
 
