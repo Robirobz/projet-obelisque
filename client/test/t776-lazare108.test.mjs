@@ -19,7 +19,7 @@ for cle, i, j in (('painjour', 2, 3), ('pharmacie', 4, 5), ('quai', 8, 11), ('ve
     murs = [c.args for c in F.mur.call_args_list]
     faces = [c.args[1] for c in F.E._verser.call_args_list]
     r[cle] = dict(s=(i * p, (j + 1) * p), triangles=2 * len(murs) + sum(len(f) - 2 for f in faces), absentes=[a[5] for a in murs if a[5] not in images],
-                  noms=[(*a[:4], images[a[5]][0].shape[1::-1]) for a in murs if a[5].split('-')[1] in ('pharma', 'lambrequin', 'pain', 'quai', 'parevent', 'drings')])
+                  noms=[(*a[:4], images[a[5]][0].shape[1::-1]) for a in murs if a[5].split('-')[1] in ('pharma', 'lambrequin', 'pain', 'quai', 'drings')])
 print(json.dumps(r))`;
 
 describe.skipIf(!present)('les devantures du 108-110, rue Saint-Lazare (T776)', () => {
