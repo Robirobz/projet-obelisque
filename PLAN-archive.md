@@ -12,6 +12,17 @@ dans nos T20 (coup de pied), T19 (riposte), T16 (détails) et T17 (conduite au j
 Dans le texte des rangées `-main`, les numéros sont ceux de `main` d'avant la fusion.
 
 ## Done (one line per merged task, newest first)
+- 29 Dec: T751, the interface in ten languages following the browser (PR #327), then the display and wording fixes of its review (fractions and units in Arabic, menu track names, cut titles, button labels, rules under the buttons). Left: native proofreading, his iPhone, rendering suites not run.
+- 29 Dec: T741, T742: inside of the high definition shop fronts shared by trade (`metier-boulangerie-v1`), worn by the Paulo of `havre` and of `malesherbes` (`docs/lieux/devantures-hd.md`). Reviewed: nothing blocking. Not run: rendering tests, frame time, iPhone, night.
+- 29 Dec: boulevard de Magenta opened and planted (B1082), bodies wedged beside basins walk out (B1091) (PR #323, reviewed: nothing blocking). Left: B1100, B1101. Not run: rendering tests, frame time, iPhone, night.
+- 29 Dec: T755, follow-ups of T754's review: a connection cut during a jump is retried within the same patience, an app left mid-jump resumes on return, no « recharge le jeu » when the version is already the latest, ANNULER deletes nothing, a pack slow to decode no longer blames the network. Known limit (B1112): a passing 502/503 is not retried. Not run: rendering tests, browser, iPhone, real weak network.
+- 29 Dec: T754, follow-ups of T752/T753's review: a slow but live network gets through a jump (15 s without progress, 90 s at most, KB shown), the forced reload no longer hangs on `version.txt`, truer reasons, reload card opened when reloading is the remedy; new texts in the ten languages (T751). Not run: rendering tests, iPhone, real slow network.
+- 29 Dec: T753 (called T751 on its branch), a failed teleport says why, loads even at minimum sharpness, can be retried at once; T752, twenty taps top right, a warning, then the latest version without the cache (settings and records kept). Merged with this branch, not reviewed. Not run: rendering tests, iPhone, two phones online.
+- 29 Dec: T738, T739 (PR #324): start of the rue de la Paix (`paix`, child of `vendome`), survey and façades of n° 1, 3 and 5, closed: nothing changes in the game until B1085 opens it. `builder-visual` moves to `opus`, `medium` effort (owner). Not run: rendering tests, frame time, night, iPhone.
+- 29 Dec: T732, Godot no. 8 (`vignon.md`, v13): look approved by the owner; still open: his iPhone. Merged with this branch.
+- 29 Dec: T746, T747, T748, the shop front method (`docs/lieux/devantures.md`): `qui_est_la.py` sorts who is there (OpenStreetMap, Sirene, City, names read on photos; run on nos. 2, 8, 16, 19, 26, 36, 39, 41), one file per number (`numeros/`, `vignon` pack identical to the byte), names-hidden board (`planche_aveugle.py`) with its witness agent, `check.mjs` now passes `--images` and `--vue` on (B1096, B1097). Not tried: the Sonnet drawing agent on a real number, another street, a source that is down. Not run: whole vitest, rendering tests.
+- 28 Dec: second batch of T580 and T710 follow-ups: `carrousel` v5, `carree` v5, `tuileries` v22, `louvre` v8 (B883, B909, B1052), trees near the camera whole or gone (B1051), Maubeuge furniture, racks and far view (B1047, B1049, B1050). To review. Not run: rendering tests (`ab` on the Carrousel trees: owner said not needed), iPhone.
+- 29 Dec: basins (B1084), Notre-Dame-de-Lorette (B1080), Magenta crossing (B1081) (PR #321, reviewed: nothing blocking). Left: B1082, B1091. Not run: rendering tests, frame time, iPhone, night.
 - 29 Dec: T736, T737 (PR #322): high definition shop fronts when the player is close and slow, three shops of `havre` (`docs/lieux/devantures-hd.md`); owner's yes knowing the software frame time (×1.77 facing Paulo, ×1.11 for the three at 10 m). New agent `builder-devanture`. Not run: goldfish review, `regression`, `multi`, `perf`, iPhone.
 - 29 Dec: Louvre and Maubeuge follow-ups (PR #320, reviewed: nothing blocking): sphinx of the waterside terrace (`galerie` v8), Vendôme column seen from the Tuileries (B1072), nobody stays in a basin (B818; scooter case and long jumps: B1084), façades, « BUS » and plaques of the rue de Maubeuge (B960, B1012, B950). Left, low: seven touching pairs across gates share a design, road tint changes near the `maubeuge2`/`maubeuge3` gate, sphinx pier missing from far views. Not run: rendering tests, frame time, iPhone, night.
 - 29 Dec: T580 follow-ups, fourth batch (PR #319, reviewed: nothing blocking): trunks on the left bank (B878), quay gates and Horloge arches joined (`louvre` v10, B1066, B1041), Saint-Roch and two evocations in the Carrousel garden (B876), `raccord` reference (B1065). Left, low: rue Saint-Roch ground changes tint behind the barrier (y 223–236). Not run: rendering tests, frame time, iPhone, night.
@@ -364,6 +375,7 @@ Details of each finished task in `PLAN-archive.md` (`grep -n '^| T7 ' PLAN-archi
 
 ## Log (newest first; one line per finished task or decision: date, who, what)
 
+- 29 déc., builder-visual : T757 à relire, Grand Prix : DRS derrière un adversaire (quatre lignes droites, pas au premier tour), 231 spectateurs, deux porteurs de drapeau, bouton « Quitter » ; `main` fusionnée dans la branche (textes du Grand Prix en dix langues).
 - 29 déc., builder-visual : T756 à relire, Grand Prix : cinq feux rouges puis verts au portique et en haut de l'écran, petite carte translucide du circuit.
 - 29 déc., builder-visual : T737b à relire, Grand Prix : piste élargie par endroits, tour par le Petit et le Grand Palais (3 835 m), 60 spectateurs, cabine sur le trottoir à la ligne de départ.
 - 29 déc., builder-gameplay : T736b (Grand Prix) à relire : attente des lieux bornée à 45 s, entrée directe au volant.
@@ -371,6 +383,7 @@ Details of each finished task in `PLAN-archive.md` (`grep -n '^| T7 ' PLAN-archi
 - 28 déc., builder-gameplay : T734 à relire, Grand Prix refait sur les Champs-Élysées (2,5 km, monoplaces, attente à damier) ; essais cassés par T733 réparés.
 - 28 Dec, builder, T733: owner asked for an F1 grid on the Champs-Élysées: the circuit now runs along the avenue axis (hairpin beside the cabin), staggered painted grid, five-light gantry.
 - 28 Dec, builder, T733 (status `review`, branch `claude/nifty-edison-uafgei`): Grand Prix world through a sixth cabin at the bottom of the Champs-Élysées, solo with 7 AI cars; multiplayer left (B1063).
+- 29 Dec, builder, T751 (status `review`, branch `claude/exciting-wright-6yevty`): interface in ten languages following the browser (owner added ar, zh, hi, pt, ru while the task ran); map, world and pseudos unchanged.
 - 28 Dec, builder, T721 (status `review`, branch `claude/zen-ptolemy-s1p9mc`): the owner's words overturn « No teleport » and « never the secret on the map », for the two entrances only.
 - 27 déc. (checker-merger) : `main` fusionné dans la branche de la rue La Fayette et de la rue de Maubeuge. Numéros de la branche déjà pris par `main`, changés : T627→T710, T628→T711, T629→T712, T630→T713, T631→T714, T632→T715 ; B943→B1010, B948→B1011, B952→B1012, B987→B1013, B988→B1014, B990→B1015, B991→B1016, B992→B1017, B993→B1018, B996→B1019, B997→B1020.
 - 27 Dec, builder, T633 (status `review`, branch `claude/beautiful-fermat-kr9m0u`): OpenCities eaves heights and shop list in the draft tool for new places, credit in `README.md` only; Vendôme trial kept out of Git; detail in `docs/lieux/opencities.md` and `PROGRESS.md`. Not run: whole vitest, any rendering suite.
@@ -503,6 +516,15 @@ The owner asked (17 Dec) for one long autonomous night session to finish every t
 - T26 « camion » view stays ≈ +8 % frame time after the fixes: accepted. The truck itself costs ~0; the extra is 4–5 far-detail people gathered in that one view (same crowd size; the island view got 6 % cheaper). The perf guard still thins the crowd if needed.
 
 ## Tâches terminées
+| T741 | HD fronts: inside shared by trade, downloaded once (`docs/lieux/devantures-hd.md`) | done | builder-devanture | reviewed |
+| T742 | HD bakery base: second Paulo, `malesherbes` | done | builder-devanture | reviewed |
+| T744 | HD fronts: download asked again after a cut, struggling phone, running player (`docs/lieux/devantures-hd.md`). Left: iPhone | done | builder-gameplay | T741 |
+| T749 | Special shop insides never overwritten (owner, 29 Dec; `docs/lieux/devantures-hd.md`): lock in the tool, two reviews, B1109 and B1115 closed. Left: iPhone | done | builder-gameplay | T741 |
+| T745 | HD bakery 3: Land&Donkeys (`amsterdam` v14), reviewed, gaps at both ends closed (B1108). B1102 open. Left: iPhone | done | builder-devanture | T742 |
+| T750 | HD restaurant trade (`metier-restaurant-v1`), worn by Le Roi du Pot-au-Feu (`vignon` v14), reviewed, outside brought to the simple front's tints and sign width (B1108). Left: iPhone, look approved by the owner | done | builder-interieur | T741 |
+| T738 | `paix`: rue de la Paix, survey and closed draft (`docs/details-paix.md`) | done | builder | PR #324 |
+| T739 | `paix` v3: façades of n° 1, 3 and 5 (`docs/lieux/paix.md`) | done | builder-visual | PR #324 |
+| T732 | Godot no. 8 (`vignon.md`, v13): look approved by the owner (28 Dec); still open: his iPhone | done | builder-visual | merged in PR #322 (29 Dec) |
 | T736 | HD shop fronts near the player: engine (`docs/lieux/devantures-hd.md`) | done | builder | PR #322 |
 | T737 | HD shop fronts: three shops of `havre`, before/after | done | builder-visual | PR #322 |
 | T720b | `npm run raccord -- <parent> <child>`: builds, judges the join (`controle.md`) | done | builder | 15 to 31 s without building; blocks, or only advises |
@@ -1654,3 +1676,28 @@ les notes ci-dessous disent l'état de chacun avant la réunion.
 | B950 | Maubeuge places, small leftovers (B950 to B953, B956, B962): `docs/lieux/maubeuge.md`, « Restes » | done | List checked against the packs, settled lines removed. Fixed: « BUS » in the shared lane, plaques at no. 75 and 586 G, night-blue windows of the station. Left, listed there: Notre-Dame-de-Lorette, centre of the Magenta crossing, delivery crosses (no source), `fayette`/`opera` ground at a closed door. iPhone not checked | T710 |
 | B818 | (T481) Tuileries, `carrousel`, `rondpoint` : on sort à pied d'un bassin, même règle pour tous (`jeu.md`) | done |
 | B1072 | (B876) `tuileries`: Vendôme column seen from the strip by the Castiglione gate; drawn in the far city, pack untouched | done |
+
+## Backlog fermé le 29 déc. (PR #321)
+
+| ID | Tâche | État | Notes | Source |
+|---|---|---|---|---|
+| B1080 | Notre-Dame-de-Lorette rebuilt from photos and LiDAR, one drawing for `peletier` v15 and `maubeuge1` v13 (`peletier.md`) | done | builder-visual | T710. Seen whole only from the end of rue Laffitte. Not run: frame time (+9,900 triangles at worst). |
+| B1081 | Boulevard de Magenta crossing, `maubeuge3` v13 (`maubeuge4` v10 follows): islands, paint, signals from photos (`maubeuge3.md`) | done | builder-visual | T710. North bank furniture left. |
+| B1084 | Basins (review of PR #320): a body outside is never carried in, whatever it rides; no exit longer than 1.21 m in one step, all six zones (`jeu.md`) | done | builder-gameplay | `t1084-bassins`. Not run: rendering tests. A body wedged between rim and hedge can freeze there: B1091. Not seen on an iPhone |
+| T751L | (T751 en double : langues) Interface en 10 langues selon le navigateur (`jeu.md`, « Languages »). Reste : relecture par des natifs, iPhone, rendu non lancé | done | builder | |
+
+## Backlog fermé le 29 déc. (PR #323)
+
+| ID | Tâche | État | Notes | Source |
+|---|---|---|---|---|
+| B1091 | (B1084) A body outside a basin can always leave: wedged between rim and hedge it slides along them, a hollow between basin boxes counts as water, a ride that bounced for ever stays down after 3 bounces. On foot, all rides, after a fall, a jump, leaving a car; six zones (`b1091-bassins`). Limits: passes 0.2 m from the water at the tightest, a ride's nose may enter the hedge there. Not verified: iPhone, rendering tests, `multi` | done |
+| B1082 | (B1081) `maubeuge3` v14: boulevard de Magenta open and planted from the City survey, four rows, about 110 m each way; north-bank signals, posts, blank panel, bollards, bike stands. 36 calls (same), 46,001 → 49,368 triangles. `maubeuge4` v11 follows. Left: generic fronts beyond the frame; posts placed within 1.5 m. Not checked: night, frame time, iPhone | done |
+
+## Lieux de la rue de Maubeuge, fermés le 29 déc. (fusionnés, relus avec T710)
+
+| T651 | `fayette` v11, in play, linked to `opera` v9 and `peletier` (`fayette.md`) | done | builder-visual | T710 |
+| T652 | `peletier` v10, in play, linked to `fayette` and `maubeuge1` (`peletier.md`) | done | builder-visual | T710 |
+| T653 | `maubeuge1` v8, in play; left: B1025 (`maubeuge1.md`) | done | builder-visual | T710 |
+| T654 | `maubeuge2` v8, in play, linked to `maubeuge1` and `maubeuge3` (`maubeuge2.md`) | done | builder-visual | T710 |
+| T655 | `maubeuge3` v8, in play, linked to `maubeuge2` and `maubeuge4` (`maubeuge3.md`) | done | builder-visual | T710 |
+| T656 | `maubeuge4` v5, in play, up to the viaduct (`maubeuge4.md`) | done | builder-visual | T710 |

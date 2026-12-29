@@ -9,6 +9,7 @@ import { hypot } from '@shared/maths';
 import { setCamH, setFootYaw } from './etat';
 import { chargerZonesDe } from './zones';
 import { CLE_LIEU as CLE, type ZoneAttendue } from './attente-lieu';
+import { t } from './langue';
 
 const coupe = TEST || (typeof location !== 'undefined' && /[?&]bench\b/.test(location.search));
 let carnet: Carnet | null = null;
@@ -20,7 +21,7 @@ export async function preparerLieu(paquets: () => boolean, finesseMin: () => boo
   const l = lire(); if (!l) return;
   await chargerZonesDe(l.x, l.y, paquets, finesseMin, image);
   const p = placeLibre(l, allCarStates), note = el('go').querySelector('small');
-  if (p && note && hypot(p.x - sx0, p.y - sy0) > 10) note.textContent = 'seul, là où tu étais';
+  if (p && note && hypot(p.x - sx0, p.y - sy0) > 10) note.textContent = t('souvenir');
 }
 /** Départ en solo : pose le joueur à pied au lieu retenu (ou le laisse au départ habituel) et commence à le noter. */
 export function reprendreLieu(): void {

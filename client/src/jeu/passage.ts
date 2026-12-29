@@ -23,6 +23,7 @@ import { basculerNoel, preparerNoel } from '../decor/noel';
 import { entrerNoel, sortirNoel } from './noel';
 import { brancherGp, entrerGp, sortirGp } from './gp';
 import { grondement, thud } from '../audio';
+import { t as texte } from './langue';
 
 type Monde = 'jour' | 'nuit' | 'noel' | 'gp';
 /** Cabine empruntée (la dernière dont on a approché la porte), et ce qui en dépend : place devant, dedans, cap vers la porte. */
@@ -31,7 +32,7 @@ const PORTES_ = [passageDe(SECRETE), passageDe(GIVREE), passageDe(COURSE)];
 let ici = PORTES_[0];
 /** Monde où mène la cabine empruntée : celui de sa porte, ou Paris de jour si l'on y est déjà. */
 const vers = (): Monde => { const m = ici.n === GIVREE ? 'noel' : ici.n === COURSE ? 'gp' : 'nuit'; return monde === m ? 'jour' : m; };
-const TITRES: Record<Monde, [string, string]> = { jour: ['PARIS', 'PLACE DE LA CONCORDE'], nuit: ['CONCORDE PLAYA', 'WELCOME TO THE PLAYA'], noel: ['CONCORDE ON ICE', 'JOYEUX NOËL'], gp: ['GRAND PRIX', 'TROIS TOURS, DES PALAIS À L’ÉTOILE'] };
+const TITRES: Record<Monde, [string, string]> = { jour: ['PARIS', 'PLACE DE LA CONCORDE'], nuit: ['CONCORDE PLAYA', 'WELCOME TO THE PLAYA'], noel: ['CONCORDE ON ICE', texte('joyeuxNoel')], gp: ['GRAND PRIX', texte('gpSousTitre')] };
 const rang = (e: Etape) => ETAPES.findIndex(s => s[0] === e);
 const ecran = el('passage');
 
@@ -72,8 +73,8 @@ basculerNuit(scene, renderer, false);   // retient l'exposition, le ciel et la b
 ajouterUsageMonter({
   pret: () => pret,
   prend: () => { if (t >= 0) return true; if (!pret || enEntree()) return false; commencer(); return true; },
-  libelle: () => vers() !== 'jour' ? 'ENTRER' : 'QUITTER',
-  aria: () => vers() !== 'jour' ? 'Entrer' : 'Quitter',
+  libelle: () => vers() !== 'jour' ? texte('entrer') : texte('quitter'),
+  aria: () => vers() !== 'jour' ? texte('entrerAria') : texte('quitterMondeAria'),
   icone: 'porte',
 });
 

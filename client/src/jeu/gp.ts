@@ -16,6 +16,7 @@ import { deblayer } from '../zones/deblai';
 import { decorGp, RUBAN, type DecorGp } from '../decor/gp';
 import type { PaquetZone } from '../zones/paquet';
 import { carteGp, type CarteGp } from './gp-carte';
+import { bloc, ordinal, t as texte } from './langue';
 import { fmtTime } from '@shared/lap';
 import { ai, body, cars, DT, el, fleet, fleetColors, fleetModels, meBody, scene, walker } from './monde';
 import { ajouterUsageMonter, auVolant, driving, leaveCarTo, mode } from './voiture';
@@ -122,12 +123,11 @@ export function stepGp(): void {
 }
 
 // --- Affichage : feux (la rampe de l'écran répète celle du portique, T756), tour, place, meilleur tour, résultats ---
-const ordinal = (n: number) => n === 1 ? '1er' : `${n}e`;
 let dernier = '';
 const RIEN = ['', ''] as const;
 function afficher(c: Course): void {
   const moi = c.pilotes[0], ordre = classement(c), pos = ordre.indexOf(0) + 1;
-  const [titre, sous] = vert ? RIEN : texteAttente(prets, attente, souci), feu = titre ? titre : moi.fini !== Infinity && c.ph !== 'fini' ? ordinal(pos) : '';
+  const [titre, sous] = vert ? RIEN : texteAttente(prets, attente, souci, texte), feu = titre ? titre : moi.fini !== Infinity && c.ph !== 'fini' ? ordinal(pos) : '';
   const n = Math.min(TOURS, moi.tour + 1), chrono = moi.fini !== Infinity ? moi.fini : Math.max(0, c.t), rouges = feuxAllumes(c), verts = feuxVerts(c);
   const cle = `${feu}|${n}|${pos}|${c.ph}|${Math.floor(chrono * 10)}|${rouges}|${sous}|${verts}`;
   if (cle === dernier) return;
@@ -136,12 +136,12 @@ function afficher(c: Course): void {
   if (rouges > Number(avant[5] ?? 0)) ding(false); else if (verts && avant[7] !== 'true') ding(true); else if (feu !== avant[0] && feu && vert) ding(false);
   dernier = cle;
   hud.classList.toggle('depart', vert && (c.ph === 'feux' || verts)); rampe.className = verts ? 'vert' : `f${rouges}`;
-  feux.textContent = feu; note.textContent = sous; tour.textContent = `TOUR ${n}/${TOURS}`; rangEl.textContent = `${ordinal(pos)} / ${c.pilotes.length}`;
-  temps.textContent = fmtTime(chrono) + (moi.meilleur !== Infinity ? ` · meilleur ${fmtTime(moi.meilleur)}` : '');
+  feux.textContent = feu; note.textContent = sous; tour.textContent = texte('tourCompte', { a: n, b: TOURS }); rangEl.textContent = bloc(`${ordinal(pos)} / ${c.pilotes.length}`);
+  temps.textContent = moi.meilleur !== Infinity ? texte('gpMeilleur', { t: fmtTime(chrono), m: fmtTime(moi.meilleur) }) : fmtTime(chrono);
   if (c.ph === 'fini' && !hud.classList.contains('fini')) {
     hud.classList.add('fini');
     liste.replaceChildren(...ordre.map(k => { const li = document.createElement('li'), p = c.pilotes[k];
-      li.textContent = `${k === 0 ? 'Vous' : `Pilote ${k}`} — ${p.fini !== Infinity ? fmtTime(p.fini) : `tour ${Math.min(TOURS, p.tour + 1)}`}`; if (k === 0) li.className = 'moi'; return li; }));
+      li.textContent = `${k === 0 ? texte('gpVous') : texte('gpPilote', { k })} — ${p.fini !== Infinity ? fmtTime(p.fini) : texte('gpAuTour', { n: Math.min(TOURS, p.tour + 1) })}`; if (k === 0) li.className = 'moi'; return li; }));
   }
 }
 
@@ -159,7 +159,7 @@ export function brancherGp(rentrer: () => void): void {
   };
   el('gpEncore').onclick = () => { if (enGp() && course) partir(); };
   el('gpQuitter').onclick = quitter; el('gpRentrer').onclick = quitter;
-  ajouterUsageMonter({ pret: () => false, prend: () => enGp() && course !== null, libelle: () => 'MONTER', aria: () => 'Monter en voiture', icone: 'monter' });
+  ajouterUsageMonter({ pret: () => false, prend: () => enGp() && course !== null, libelle: () => texte('monter'), aria: () => texte('monterAria'), icone: 'monter' });
 }
 /** Ce que les autres joueurs voient de moi pendant la course : debout devant la cabine. */
 export const etatAbsent = () => ({ m: 0, x: walker.x, y: walker.y, h: walker.h, steer: 0, tl: 0, z: 0, fy: 0, bh: 0 });

@@ -5,6 +5,7 @@ import { carteGp, cadre, CADENCE, CARTE_H, CARTE_L, MARGE, MOI } from '../src/je
 import { DEFAULT_CAM } from '../src/tuning';
 import { describe, expect, it } from 'vitest';
 import { collideCars, F1_CAR, makeCar, stepCar, type CarInput, type CarState } from '@shared/car';
+import { t } from '../src/jeu/langue';
 import { BARRIERES, bordure, COULOIR, courbure, demi, distanceCouloir, ETROIT, LARGE, LIEUX, classement, DECOMPTE, DEPART_S, DUREE_VERT, FEUX, feuxAllumes, feuxVerts, REACTION, grille, LONGUEUR, nouvelleCourse, piloter, PILOTES, PISTE, pose, projeter, stepCourse, TOURS, ATTENTE_LIEUX, LIEUX_MIN, peutPartir, texteAttente } from '@shared/gp';
 import { nouveauDrs, ouvrirDrs, reglageDrs, stepDrs } from '@shared/drs';
 import { inWorld, laneDist, LANES, makeProps, staticGap, STATICS } from '@shared/world';
@@ -188,8 +189,8 @@ describe('grand prix : la course', () => {
     const n = LIEUX.length;
     expect(peutPartir(n, 0)).toBe(true); expect(peutPartir(n - 1, ATTENTE_LIEUX - DT)).toBe(false);
     expect(peutPartir(n - 1, ATTENTE_LIEUX)).toBe(true); expect(peutPartir(LIEUX_MIN, ATTENTE_LIEUX)).toBe(true); expect(peutPartir(LIEUX_MIN - 1, 1e6)).toBe(false);
-    expect(texteAttente(3, 10, 'etoile : x')).toEqual([`CIRCUIT 3/${n}`, `Chargement du décor, encore ${ATTENTE_LIEUX - 10} s au plus (etoile : x)`]);
-    const [titre, sous] = texteAttente(0, ATTENTE_LIEUX, ''); expect(titre).toBe('CIRCUIT INDISPONIBLE'); expect(sous).toContain('touchez QUITTER'); expect(sous).not.toContain('(');
+    expect(texteAttente(3, 10, 'etoile : x', t)).toEqual([`CIRCUIT 3/${n}`, `Chargement du décor, encore ${ATTENTE_LIEUX - 10} s au plus (etoile : x)`]);
+    const [titre, sous] = texteAttente(0, ATTENTE_LIEUX, '', t); expect(titre).toBe('CIRCUIT INDISPONIBLE'); expect(sous).toContain('touchez QUITTER'); expect(sous).not.toContain('(');
   });
   it('rien ne bouge avant le vert', () => {
     const { autos } = courir(DECOMPTE - 0.1);

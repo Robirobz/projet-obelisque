@@ -28,16 +28,18 @@ def clefs(p, idx):
     q = np.round(np.asarray(p, float).reshape(-1, 3) * GRAIN).astype('<i4')[np.asarray(idx, int)].reshape(-1, 9); return np.array([zlib.crc32(t.tobytes()) for t in q], '<u4')
 
 
-def retirer(nom, mailles, sauf=(), garde=()):
+def retirer(nom, mailles, sauf=(), garde=(), modeles=None):
     """`sauf` (T663) : préfixes de matériaux qu'on ne touche pas. `garde` (T668) : boîtes [x0, y0, x1, y1] du jeu où rien n'est retiré : là, ce qui cachait
-    au moment du relevé n'y est plus (une rue ouverte depuis), en attendant un relevé neuf."""
+    au moment du relevé n'y est plus (une rue ouverte depuis), en attendant un relevé neuf. `modeles` (B1070) : { modèle posé une seule fois : son échelle }, élagué aussi, à une clef deux fois plus fine
+    (au pas des clefs du bâti, ses coordonnées tombaient juste entre deux et 55 triangles sur 541 seulement se retrouvaient)."""
     if not os.path.exists(fichier(nom)): return mailles
     K = np.frombuffer(base64.b64decode(open(fichier(nom)).read()), '<u4'); gardes = 0
     for e in mailles:
-        if not bati(e) or e['mat'].startswith(tuple(sauf)): continue
+        ech = (modeles or {}).get(e['nom'], 0)
+        if not ech and (not bati(e) or e['mat'].startswith(tuple(sauf))): continue
         m = e['m']; idx = np.array(m.idx).reshape(-1, 3); c = np.asarray(m.a['position'], float).reshape(-1, 3)[idx].mean(1); tenu = np.zeros(len(idx), bool)
         for x0, y0, x1, y1 in garde: tenu |= (c[:, 0] > x0) & (c[:, 0] < x1) & (-c[:, 2] > y0) & (-c[:, 2] < y1)
-        cache = np.isin(clefs(m.a['position'], idx.reshape(-1)), K); gardes += int((tenu & cache).sum()); g = idx[tenu | ~cache]; s, inv = np.unique(g, return_inverse=True); n = m.n()
+        cache = np.isin(clefs(np.asarray(m.a['position'], float) * (2 * ech or 1), idx.reshape(-1)), K); gardes += int((tenu & cache).sum()); g = idx[tenu | ~cache]; s, inv = np.unique(g, return_inverse=True); n = m.n()
         m.idx = [int(i) for i in inv.reshape(-1)]; m.a = {k: np.asarray(v, float).reshape(n, -1)[s].reshape(-1).tolist() for k, v in m.a.items()}
     if garde: print('%s : %d triangles du relevé gardés par `garde`' % (nom, gardes))
     return [e for e in mailles if e['m'].tri()]
@@ -92,6 +94,9 @@ def main(nom):
     FF = fiches.fiches(); F = FF[nom]; st = F['paquet']['style']; o = st.get('caches') or {}; P = voisin.Paquet(nom); R = RepereLieu(*st.get('repere', (0, 0, 90))); T, K = [], []      # T575 : un lieu droit, dans le repère du jeu
     aire = st.get('aire') or [[x - u, y - v, x + u, y + v, (r[0] if r else 0) - math.degrees(R.a)] for (x, y), u, v, *r in ((R.lieu(b[0], b[1]), *b[2:]) for b in F['catalogue']['aire'])]      # T580 : dans le repère du lieu
     creux = ('z-feuilles', 'z-vitrine', 'z-verre', *o.get('creux', ()))                                # `creux` (T580) : autres débuts de noms ou de matériaux qui ne cachent rien (ajouré, eau, vue d'un voisin qui s'efface)
+    for n in o.get('modeles', ()):                                                                     # B1070 : modèles posés une seule fois (le noyau de toutes les statues), relevés à leur place
+        A, i = P.maille(n); p = A['position'].astype(float); a, z, b, r, e = P.lire(*next(q for q in P.doc['inst'] if q['modele'] == n)['poses'], '<f4', 0).astype(float); K.append(clefs(p * e * 2, i)); p = p[i] * e
+        x, y = R.lieu(a + p[:, 0] * math.cos(r) + p[:, 2] * math.sin(r), p[:, 0] * math.sin(r) - p[:, 2] * math.cos(r) - b); T.append(np.stack([x, y, p[:, 1] + z], 1).reshape(-1, 9))
     for e in P.doc['mailles']:
         if e.get('modele') or e['mat'].startswith(creux) or e['nom'].startswith(creux[3:] or ('\n',)): continue      # ce qui laisse voir au travers ne cache rien
         A, i = P.maille(e['nom']); p = A['position'][i]; x, y = R.lieu(p[:, 0].astype(float), -p[:, 2].astype(float)); T.append(np.stack([x, y, p[:, 1]], 1).reshape(-1, 9)); K.append(clefs(A['position'], i) if bati(e) and not e['mat'].startswith(tuple(o.get('sauf', ()))) else np.zeros(len(T[-1]), '<u4'))

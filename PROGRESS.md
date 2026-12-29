@@ -8759,6 +8759,16 @@ Autres lieux (sonde jetable, sans rien rebâtir) : à pied vers chaque boîte `z
 **Grille de F1 sur les Champs-Élysées (28 déc., demande du propriétaire).** La droite ouest du stade fait un doigt dans l'axe de l'avenue : bras à y = ±6,5 (virages de 8 m, épingle de 6,5 m de rayon à x = -92), ligne à x = -67, grille derrière elle vers l'obélisque (quinconce : 3 m d'une voiture à la suivante, cases peintes), cinq feux au portique (un par seconde, `DECOMPTE` 6). La cabine n'a pas bougé (le propriétaire le permettait) : elle est déjà à la hauteur du fond de grille ; au-delà de x = -106, l'avenue est le lieu `champs`, chargé à l'approche seulement.
 - Essais : `test/gp.test.ts`, 11 sur 11 ; en simulation seule, les 8 voitures finissent les 3 tours en 91,5 à 101,1 s, meilleurs tours 29,2 à 32,7 s.
 - Regard en rendu logiciel (844 × 390) : grille, feux, départ, vue de dessus, aucune erreur de page ; 111 à 112 draw calls et 264 à 269 k triangles sur la grille (premier jet : 104 et 187 k au départ, autre vue). Page 4 356 570 octets. Temps d'image non mesuré ; pas d'iPhone ni de suite de rendu.
+## T732 : la maison jaune du 8, rue Godot-de-Mauroy (28 déc.)
+
+- Détail, coût, pièges et reste : `docs/lieux/vignon.md`, T732. Un seul numéro, à la demande du propriétaire ; les neuf autres ne sont pas commencés dans le dépôt.
+- Regardé en jeu, avant (v11) et après (v12) : deux vues à hauteur de marche devant le 8 ; après seulement, la rue vue de ses deux bouts, où la façade entière se voit (28 à 40 appels, 73 000 à 116 000 triangles à l'image).
+- Dérive au rebâti : v11 rebâti avec les outils de son commit est identique à l'octet ; avec ceux d'aujourd'hui, des bornes glissent (T710), sans la maison comme avec elle.
+- Contrôles : `check --lieu vignon` (5 étapes, 282 essais), dix fichiers d'essais du lieu et des commerces (101 essais), `t732-godot` (3, tombent sur v11).
+- Non vérifié : iPhone, temps d'image, vitest entier, `regression`, `multi`.
+- **Passe 2 (T732, v13)**, après le refus du propriétaire (« police, couleurs, grosse maille de la vitrine ») : `tools/lieux/commun/devantures_mauroy.py`, tableau par devanture dans `docs/lieux/vignon.md`. Bâti deux fois : au premier essai, poteaux taupe (122, 106, 99), bandeau du Beckett bleuté (133, 139, 137) et rideaux trop sombres (43, 45, 52) ; teintes recalculées d'après ces mesures et prises dans la feuille au lieu des sommets.
+- Regardé en jeu : quatre vues sur v12 et v13, puis de près et des deux sens de la rue. Contrôles : `check --lieu vignon` (5 étapes, 282 essais), tsc, six fichiers d'essais du lieu et des commerces (120 essais) ; `t732-godot` : quatre de ses six cas tombent sur v12.
+- Non vérifié : iPhone, temps d'image, vitest entier, `regression`, `multi`.
 
 ## T580 / B883 : `carree` v5 (28 déc., builder-visual)
 
@@ -8869,6 +8879,26 @@ Les gens qui bougent sont compris. **Limite** : si le paquet arrive tard (résea
 
 **Essais** : deux de plus dans `t580-grilles`, en échec sur v21. `t287` (témoin des haies basses) comptait les arceaux dans le feuillage : il les ôte maintenant aussi ; `tuileries.test` connaît la feuille `fer`.
 
+## T746 : `qui_est_la.py`, qui est vraiment là (29 déc.)
+
+`tools/lieux/qui_est_la.py` (bibliothèque standard) applique « Qui est là » de `docs/lieux/devantures.md` ; `decider` est pure, testée par `client/test/t746-qui-est-la.test.mjs` (16 essais, sans réseau). `photo_devanture.py` ne fait plus que les photos. Essai réel, rue Godot-de-Mauroy : 8, Le Beckett gardé, Tonegawa écarté, La Toque Godot à confirmer ; 16, Grainette ; 19, Fenouil à la place de Popotes, à confirmer ; 36, Casablanca neutre (fermé le 31 août 2026 dans Sirene), Più Più et Genji Sushi ; 41, Majouja à la place de Chichisan, Batsha gardé ; 2, CIC ; 39, Franprix. Rania (26) non lancé sur le vrai outil.
+## T748 — planche « noms cachés » des devantures (29 déc.)
+
+`tools/lieux/planche_aveugle.py` (JSON et commandes en tête du script), test `client/test/t748-planche-aveugle.test.mjs` (6 cas, sauté sans python3 ou pillow ; 8 mutations de l'outil, chacune en rougit au moins un).
+
+- Masque : rempli de la teinte médiane du rectangle demandé. Premier essai avec la teinte du pourtour : le bandeau blanc de la vraie planche sortait brun, l'indice principal disparaissait.
+- Essai sur le 8, rue Godot-de-Mauroy : 2 boutiques, 5 leurres ; non montré à un témoin par le constructeur.
+- Images du jeu (B1096) : `--net` de `lieu.mjs` (`deviceScaleFactor: 2`, défaut inchangé) garde chaque vue en 1688 × 780, `qa/lieu/<nom>-net-NN.jpg` ; la planche d'ensemble les réduit à 900 px au plus. Pose de l'essai : (126, 694, 0) pour les deux boutiques.
+- B1097 : `check.mjs --lieu` ne passait pas `--images`/`--vue` à `lieu.mjs` (« OK » sans planche). Il les passe (`optionsImages`, `lieu/noms.mjs`), refuse ces options sans `--lieu`, et affiche les chemins. Mesuré : `npm run check -- --lieu vignon --images --net --vue 126,694,0` écrit planche et vue, 2 min 01.
+- `manche_b.jpg` va avec la clé : à côté de `manche_a.jpg`, il donnait la réponse au témoin.
+## T747 (29 déc.) : un fichier par numéro pour les devantures
+
+- Déplacement sans redessin : `devantures_mauroy.py` devient `commun/devantures_outils.py` (outils) et `commun/numeros/godot_008.py` (le 8) ; `commun/numeros/__init__.py` trouve les fichiers d'un lieu dans l'ordre des noms et applique leurs `LIGNES` à `LISTE` après le tour des ambiances.
+- Preuve : `lieu.py vignon` avant et après, les quatre fichiers `vignon*` sont identiques entre eux et au dépôt (`vignon-v13.txt` sha256 d1e57e67…2a6) ; environ 22 s par construction.
+- Essai à la main, deux fichiers jetés (une ligne renommée, une ajoutée) : la construction passe, les autres clefs gardent boutique, enseigne et place à l'identique ; clef ou nom d'image en double et fichier incomplet arrêtent la construction avec leur message.
+- `construire` refuse une fiche dont `style.commerces` ne suit plus la liste : relancer `boutiques_vignon.py`.
+- Limite : `t715` (contraste des enseignes) lit la source de `LISTE`, pas les lignes des numéros.
+- Essai : `t747-numeros.test.mjs` (Python seul). Non lancés : vitest entier, tout test de rendu.
 ## T736 : devantures en haute définition près du joueur, le moteur (28 déc.)
 
 Contrat, règle et mode d'emploi : `docs/lieux/devantures-hd.md`. Aucun lieu n'a encore de `paquet.pres` dans cette tâche : le catalogue généré est inchangé.
@@ -9059,6 +9089,28 @@ Règles et chiffres : `docs/lieux/louvre.md`, « Rebâtir `louvre` ».
 - **Pas vérifié** : iPhone, temps d'image, plusieurs téléphones, tests de rendu.
 - **Vu dans le jeu** (sonde courte) : posée en (246 ; 4), la joueuse court vers le nord et s'arrête en (246 ; 33,3), derrière la margelle. Elle court à la surface de l'eau : ni éclaboussure, ni enfoncement.
 
+## T738 : `paix`, début de la rue de la Paix (29 déc., builder)
+
+- **Relevé** `docs/details-paix.md` (côté impair, n° 1, 3, 5) ; photos Panoramax redressées sur le mur, cotes M à ±0,5 m, le reste S ou E. Deux marques ajoutées à la table (`commerces.md`).
+- **Lieu** `paix`, enfant de `vendome`, `horsJeu` : brouillon sans façades dessinées. Dans la fiche : `sol` [1024, 1024] (textures de 78 % à 68 % du budget), `garees: true` et `garees_plus` (sinon le jeu range les voitures seul et laisse un cinquième vide), aire d'une seule boîte (les bras des rues de côté arrêtaient le marcheur sans rien de dessiné, B1085).
+- **Mesuré** : 780 888 octets, 10 997 triangles, 11 appels, textures 16,4 Mo ; à l'écran aux trois vues 50 à 57 appels, 87 600 à 89 400 triangles (rendu logiciel). `check --lieu paix` vert. Une capture par vue.
+- **Pas vérifié** : vitest entier, suites de rendu, temps d'image, iPhone ; noms de commerces non cherchés sur le web.
+
+## T739 : `paix`, façades des n° 1, 3 et 5 (29 déc., builder-visual)
+
+- **Dessin** : une feuille par lieu (1024 × 1280, masque 128 × 160, fers 256 × 512), le relief en géométrie. Détail et limites dans `docs/lieux/paix.md`.
+- **Mesuré** : 780 888 → 1 006 220 octets, 10 997 → 19 722 triangles, 11 → 13 appels, textures 16,4 → 23,8 Mio. À l'écran, mêmes vues : +2 appels et +8 700 triangles partout (52 à 55 appels, 95 000 à 103 000 triangles aux trois vues fixes et devant la porte du n° 5).
+- **Pièges** : le mur n'est pas exactement à x = −12,4, il est de biais (0,8 m sur 71 m) ; ôter une maison de la liste changeait le dessin de la suivante (il dépend du rang), d'où `propres` ; la règle `marche-mur-invisible` ne compte que ce qui dépasse 0,15 m : un vantail creusé de 0,45 m derrière un bord d'aire à 0,9 m du mur la fait échouer.
+- **À corriger avec le raccord** : `t715-murs` refuse `vendome > paix` et `rivoli > paix` (le mur du fond de `vendome` à la porte du lieu, 93 points), déjà avant T739.
+- **Pas vérifié** : vitest entier, suites de rendu, temps d'image, iPhone.
+
+**Correction après relecture (paquet v3)**
+- **Points blancs et colorés sur les tableaux de fenêtre** : ni joint ouvert, ni débord d'image. Le masque (huit fois plus grossier) donne un peu du métal des vitres à la pierre voisine ; avec le gain de teinte 2,3 et une rugosité de 235/255, le diviseur du reflet de three passe par zéro. Rugosité bornée à 185/255. Autre faute : `ebrasement` lisait une ligne trop bas, d'où des linteaux pâles.
+- **Repris** : balustrade du n° 1 sur fond sombre, taches d'ombre ôtées ; porte bleue à y = 45 (44,02 avant) ; assises raccordées aux deux portes cochères ; marquise en verre transparent ; pierre du n° 1 plus claire, ardoise moins bleue.
+- **Mesuré** : 1 006 028 octets, 19 798 triangles, 13 appels, 23,8 Mio (aucune feuille de plus, celle des fers gagne 16 lignes).
+- **Essais** : deux de plus dans `t739-paix`, rouges sur le paquet v2 (diviseur -0,36 ; porte à 44,02) ; `t715-murs` : `vendome > paix` 93 et `rivoli > paix` 197, connus jusqu'à B1085.
+- **Pas vérifié** : vitest entier, suites de rendu, temps d'image, iPhone.
+
 ## B1080, B1081 / T710 : Notre-Dame-de-Lorette, carrefour de Magenta (29 déc., builder-visual)
 
 Détail dans `docs/lieux/peletier.md` (« B1080 ») et `docs/lieux/maubeuge3.md` (« B1081 »).
@@ -9093,3 +9145,225 @@ Détail dans `docs/lieux/peletier.md` (« B1080 ») et `docs/lieux/maubeuge3.md`
 - **Mesures :** page 4 379 524 → 4 382 046 octets (+2 522). Sonde en rendu logiciel, voiture arrêtée sur la grille : 71 à 74 appels, 135 000 à 153 000 triangles à 844 × 390 (39 à 76 appels en T737b).
 - **Essais :** quatre des nouveaux échouent quand on retire la réaction, le vert ou le saut des dessins inutiles.
 - **Non mesuré :** temps d'image, iPhone réel, sons. La course n'a pas été conduite dans la sonde : le joueur y reste sur la grille.
+## T757 — Grand Prix : DRS, public, drapeaux, « Quitter » (29 déc.)
+
+Règle, chiffres et choix : `docs/domaines/jeu.md`, « Grand Prix ».
+
+- **Condition** : la commande disait « un adversaire derrière soi » ; retenu le mot du propriétaire et le règlement, « derrière un adversaire » (l'autre est devant, à 1 s au plus au point de détection).
+- **Réglage du gain** : la vitesse de pointe seule ne donnait rien, ces lignes droites sont trop courtes pour l'atteindre ; d'où l'accélération × 1,4 et la traînée réduite. Pointe par zone, voiture seule : 56,1 à 60,3, 47,5 à 51,6, 49,5 à 52,6, 54,7 à 60,6 m/s ; 0,15, 0,15, 0,09 et 0,28 s gagnées.
+- **Course de huit simulée** : personne hors piste (marge 1,57 m), meilleurs tours 111,9 à 124,4 s, trois tours en 338,3 à 375,7 s.
+- **Les essais mordent** : règle de l'écart ôtée, 3 échecs ; adversaire perdu, 1 ; fermeture au frein et au lever de pied, 1 ; gain, 1 ; premier tour, 1.
+- **Public** : 60 à 231 personnes et deux porteurs, 12 577 à 37 559 triangles (+ 24 982), aucun appel de plus. Le damier, d'abord 2,5 m après la ligne, était caché de la grille par le montant du portique : passé 6 m avant.
+- **« Quitter »** : le même bouton sert au festival et au monde de Noël, il y change aussi.
+- **Fusion de `main`** (T751, dix langues) : les textes du Grand Prix passent par `textes.ts` ; traductions non relues par des natifs. `texteAttente` reçoit le traducteur, `shared/` ne traduit pas.
+- **Page** : + 5 469 octets avant la fusion (4 382 046 à 4 387 515). Branche fusionnée : 4 547 575, contre 4 508 118 pour `main` seule (tout le Grand Prix).
+- **Sonde Chrome** (rendu logiciel, 844×390) : 59 à 77 appels, 145 995 à 177 276 triangles sur six vues ; bouton gris au premier tour, puis ARMÉ, APPUYEZ, OUVERT, fermé en bout de zone ; aucune erreur de page.
+- **Pas lancé** : vitest entier, suites de rendu (dont `passage.mjs` et `noel.mjs`, dont les textes ont changé), temps d'image, iPhone.
+## T741 : le dedans des devantures partagé par métier (29 déc., builder-devanture)
+
+Mode d'emploi, chiffres et limites : `docs/lieux/devantures-hd.md`, section « Intérieur partagé ».
+
+**Recette.** `Atelier` porte deux palettes, la sienne et celle du métier, et `dedans(pièce, pose)` range chaque triangle dans la salle ou dans une pièce. La refonte de l'outil a d'abord rendu les trois anciens paquets à l'octet près ; `helmia`, `marceau` et `havre-v22` n'ont pas changé. Une seconde construction de `lieu.py havre --pres` rend les mêmes fichiers.
+
+**Photos.** 1688 × 780, avant et après aux mêmes poses, sept vues : écart moyen de 1,5 à 2,6 sur 255, pixels à plus de 24 : 0,03 % de face à 3 m, 1,1 % à 11,5 m, où un passant bouge. La carte des écarts ne montre que les passants, leurs ombres, la voiture garée et le bord des corbeilles. Première série jetée : la caméra du jeu, derrière l'immeuble, l'ouvrait (T263), et la boutique n'était pas dessinée.
+
+**Mémoire.** La relecture de la PR #322 avait compté près de 8 Mio par boutique : textures, images décodées, géométrie deux fois. Images fermées et données de texture lâchées juste après `initTexture`, paquet lâché à la fin du chantier. Three.js ne relit une texture que si sa version change ; relu dans `WebGLTextures.js` 0.187, puis vu dans le jeu (de face à 3 m, le même écart de 1,56 avant et après ce changement). Gardé, lu dans le jeu : Théma 5 240 184 octets, Edenne 4 931 192, Paulo 2 031 171, métier 2 335 927.
+
+**Essais.** 16 dans `t741-interieur-partage.test.mjs` ; 19 lignes du moteur retirées ou inversées une à une, chacune fait échouer au moins un essai.
+
+**Pour T744**, dans les mêmes fonctions : un échec du métier met en échec chaque devanture qui l'attend, et la suivante le redemande (`demanderMetier` repart de zéro) ; une devanture part maintenant après `placePres`, qui peut la faire attendre quelques images le temps de rendre de la place ; retirer les devantures d'un téléphone qui peine laisse encore les métiers en réserve (`PRES.RESERVE`).
+
+Non lancés : `regression`, `multi`, `ab`, `perf`, vitest entier.
+
+## T749 : les intérieurs à part ne sont jamais écrasés (29 déc.)
+
+- Marque `aPart` (`demande`, `date`, `sha256`) sur une entrée de `paquet.pres` ; absente du catalogue (`CHAMPS_PRES` inchangé). Règle dans `fiches.py` (`verifier_a_part`, `noter_a_part`, python3 seul) ; `lieu.py` la vérifie avant d'écrire, `pres_paquets.py` saute la boutique, `--refaire-a-part <cle>` (avec `--pres`, un lieu) la rebâtit et note son empreinte.
+- Passer d'une standard à part ne marchait pas : sans métier, `Atelier.mailles()` laissait les pièces posées hors du paquet. Corrigé ; `metier_boulangerie.py` expose `MATIERES`, `COULEURS`, `peindre(A)`. Essayé sur une copie : Paulo à part, au plus 6 000 triangles, plus de 5 500.
+- Vérifié sur une copie, après fusion de T742 : `havre --pres` et `malesherbes --pres` refont paquets proches, métier et paquets des lieux à l'octet près. Aucun paquet suivi par Git ne change.
+- Essai `t749-interieurs-a-part.test.mjs` (9) : sur GitHub, les fiches publiées et la règle sur une fiche d'essai ; les deux essais de l'outil entier sont sautés sans numpy ni pillow. Huit protections ôtées une à une : au moins un essai tombe à chaque fois.
+- Limites : ôter la marque elle-même n'est pas gardé (cela se voit au diff) ; aucun essai de rendu ; une boutique à part n'a jamais été vue dans le jeu.
+
+**Corrections de la relecture (T749, même jour).**
+- **Les essais acceptent une boutique marquée** : `t737`, `t741`, `t742` ne supposent plus que Paulo est au métier (sans marque dans sa fiche, il doit l'être) ; `t749` bâtit trois boutiques d'essai (`client/test/devantures-essai.py`) au lieu du vrai Paulo. Avant : 4 fichiers et 4 essais rouges sur l'exemple du propriétaire. Les étapes disent d'effacer l'ancien paquet.
+- **Version des adresses** : `fiches.verifier_versions` refuse, avant d'écrire, toute adresse dont le paquet est fait pour une autre version du métier et qui n'a pas changé de version, dans tous les lieux. Sur le téléphone, `refusAdresse` (`zones.ts`) refuse la copie gardée avant le montage : effacée, une demande au réseau ; refusée encore, plus aucune.
+- **Métier en ligne** : `fiches.en_ligne` lit le paquet sur `origin/main`, d'où le jeu est publié ; un paquet qui y est ne change plus sous son nom, même pour une seule adresse. Pas encore en ligne et une seule adresse : libre. Limite : un `origin/main` local périmé ; faire `git fetch` d'abord.
+- **`PRES.PEINE` 10 → 20 s** : simulation de `seconde()` avec le vrai minimum (0,75) : creux de 11 s au plus de 26 à 49 images par seconde, constantes ou à ± 5 % (départ un cran au-dessus, photos en place). Vers 24, ou si alléger relève la cadence de 5 %, un creux peut dépasser 20 s.
+- **« à refaire » après une marque** : `tournee.etat` ne compte plus l'empreinte que la construction note elle-même dans la fiche.
+- Chaque correction ôtée une à une (moteur, 10 s, versions, métier en ligne, empreinte) : au moins un essai tombe à chaque fois.
+- Exemple du propriétaire joué en entier sur une copie : Paulo du Havre à part et retouché, lieu rebâti, métier en v2 (refusé tant que `amsterdam` et `malesherbes` n'ont pas changé de version, les deux nommées), tous les essais verts, paquet à part identique à l'octet. Puis les trois boulangeries à part à la fois : verts aussi, les essais du métier passés. `t745` et `t750` suivent la même règle (`client/test/apart-essai.mjs`) ; un restaurant à part n'a pas été essayé (B1107).
+- Rebâtir plusieurs lieux à la fois après un métier en v2 dit encore « à refaire » (des paquets sont apparus pendant ce temps) : prudence voulue de T717, `--tours` la lève.
+- Limite : une adresse en ligne dont la recette change sans nouvelle version est toujours réécrite sous le même nom, sans un mot (B1106).
+## T742 : Paulo du boulevard Malesherbes en haute définition (29 déc., builder-devanture)
+
+Mode d'emploi et chiffres : `docs/lieux/devantures-hd.md`, « Une seconde boulangerie ».
+
+**Dehors.** Deux vues Panoramax d'avril 2025, regardées, ni copiées ni décalquées : deux stores noirs séparés par un jour, lambrequin droit à petits mots pâles (lus « VIENNOISERIE » et « SALON DE THÉ », sans certitude), menuiserie noire. Des véhicules cachent le bas : glaces, porte et marchandise sont inventées aux cotes de `boutiques.py`. « Paulo » reste au milieu, comme dans la devanture simple, pour que l'échange ne se voie pas sur l'enseigne.
+
+**Dedans.** Métier `boulangerie` v1 tel quel, même empreinte après chaque cuisson. 21 pièces, rangées autrement que rue du Havre. L'adresse seule fait 78 184 octets ; l'atlas du métier (1,95 Mio, 131 132 octets) n'est ni retéléchargé ni gardé deux fois. En mémoire dans le jeu : 2 492 591 octets pour l'adresse, 2 335 927 pour le métier.
+
+**Photos.** Éteinte puis allumée à la même pose, à 11,5 m, 8 m, 3 m et de biais des deux côtés ; `montree: true` à chacune ; 123 programmes avant et après. Trois appels de plus. Corrigé en route : mots coupés en haut du lambrequin, affiche sur les horaires, ardoise vide à droite, pointillé au pli du store, suspension sur le titre « THÉS » à 8 m.
+
+**B1087.** Produit de la normale de la façade et du soleil : environ -0,89. L'ombre du joueur part vers la rue. Non observable ici.
+
+**Essais.** 4 dans `t742-paulo-malesherbes.test.mjs` ; cinq altérations essayées (pièce devant la porte, vitrine vidée, coupe retirée, ligne du catalogue retirée, paquet de la rue du Havre mis à sa place), chacune en fait échouer.
+
+Non vérifié : iPhone, nuit, temps d'image, paquet absent pour cette boutique (seule la HD éteinte a été vue). Non lancés : `regression`, `multi`, `ab`, `perf`, vitest entier.
+
+## B1108 : dehors de Land&Donkeys et du Roi du Pot-au-Feu repris après relecture (29 déc., builder-devanture)
+Règles tirées : `docs/lieux/devantures-hd.md`, « Les bouts et la teinte ». Même version (v1) : ces deux paquets ne sont pas dans `origin/main`. Paquets des métiers et des deux lieux identiques à l'octet, dedans non touché.
+
+**Land&Donkeys.** Jour de 4 cm à chaque bout, du sol au bandeau : retours arrêtés à - 0,03 m, pierre à - 0,063 à - 0,071. Ils vont à - 0,1. Bouts des deux moulures fermés (on voyait la pierre à travers). 5 613 triangles (5 601), 86 680 octets.
+
+**Le Roi du Pot-au-Feu.** Store aux cotes du simple (tombant de 44 cm), enseigne redessinée avec sa graisse, son espacement et sa hauteur (29,9 cm) : nom de 128 à 931 px à 11 m, contre 128 à 929 en simple et 218 à 1 062 avant (cadrage de 844 px à x2). Pixels médians, simple / avant / après : lambrequin (113, 16, 21) / (181, 34, 36) / (91, 3, 17) sous un nuage ; un essai presque de la même teinte donnait (128, 11, 19) en pleine clarté. Poteau (22, 2, 2) / (79, 46, 29) / (25, 11, 13). Cran de la joue fermé : le dessous suit la pente. 5 984 triangles (5 982), 65 492 octets.
+
+**Essai** `b1108-retours` (6 adresses) : rouge sur l'ancien paquet d'Amsterdam (26 hauteurs à chaque bout), vert sur le nouveau et sur les cinq autres. `t553-commerces` était rouge pour « se compose » dans une docstring du métier restaurant.
+
+Non vérifié : iPhone, nuit. Non lancés : `regression`, `multi`, `ab`, `perf`, vitest entier.
+
+## T750 : le restaurant, deuxième intérieur partagé (29 déc., builder-interieur)
+Métier `restaurant` v1 et sa première adresse, Le Roi du Pot-au-Feu (`vignon` v12, puis v14 une fois réuni à T732). Pièces, emploi et défauts : `docs/lieux/devantures-hd.md`, « Le restaurant » ; l'adresse : `docs/lieux/vignon.md`.
+
+**Mesuré** (banc local, 29 déc.) : 5 982 triangles, 3 appels, 3 textures, `montree: true` ; 123 programmes avant et après ; image entière à 11,5, 8, 3 m et 45° : 76, 75, 65 et 77 appels, contre 73, 72, 62 et 74 avant. `metier-boulangerie-v1` identique à l'octet.
+
+**Quatre tours de photos.** Taches de patine sur les miroirs, lumière brûlée, store pâle ; puis miroirs cachés par leur cadre, tons orange, assiettes invisibles ; puis reflets illisibles, repeints en vitrine vue de la salle. Pour l'essai de 11 m, des pièces avaient été amincies (cloche, tasses, sol) : remises entières, il tient quand même.
+
+Non vérifié : iPhone, nuit, temps d'image, paquet absent pour cette boutique (seule la HD éteinte a été vue), façade au soleil (B1087). Non lancés : `regression`, `multi`, `ab`, `perf`, vitest entier.
+## T744 : devantures HD, reprises, téléphone qui peine, joueur qui court (29 déc., builder-gameplay)
+
+**Règles et délais** : `docs/lieux/devantures-hd.md`, « Moteur ». Ici, le pourquoi et les mesures.
+
+**Reprises.** `Reprise { echecs, attente, absente }` est porté par la devanture (`Proche`) et par le métier (`Partage`) : chacun paie son propre échec. Les secondes comptées sont celles du jeu, comme pour les lieux : un onglet endormi ne consomme pas le délai. `Refus` (`zones.ts`) marque ce qu'une nouvelle demande ne changera pas : 4xx sauf 408 et 429, poids au-delà du plafond, contenu refusé après un transfert intact. Une copie du cache qui échoue est effacée et redemandée au réseau. « Trop long » est compté à celui des deux paquets qui n'est pas arrivé.
+
+**Peine.** Signal : `!peutCharger && !doitFermer`, soit la finesse au minimum. 10 s et pas moins : le garde-fou peut rester environ 9 s au minimum pendant qu'il allège l'ombre et la foule, puis remonter seul. La peine ne se compte que si une devanture ou un métier tient de la mémoire : sinon il n'y a rien à rendre. L'attente avant retour double à chaque retrait, sans plafond : sur un téléphone que les devantures mêmes font peiner, elles reviennent de plus en plus rarement au lieu de battre.
+
+**À pied.** `surMesJambes` est lu à chaque pas et vaut faux pendant un voyage (`jeu/teleport.ts`). La règle reçoit alors une vitesse nulle : `reglerPres` n'a pas de cas à part.
+
+**Essais.** `t744-reprises-hd` (20), `t744-jambes` (6), `t744-paquets-reels` (1 : les paquets de Havre et leur métier, lus et montrés par le vrai moteur). `reprises-essai.mjs` efface les échecs entre deux essais, puisqu'ils survivent maintenant à l'éloignement. 39 lignes de `pres.ts` et `zones.ts` retirées ou inversées une à une : chacune fait échouer au moins un essai ; six passaient d'abord inaperçues, d'où cinq essais de plus (échecs effacés par un succès, fermeture forcée, copie gardée).
+
+**Page** : 4 356 998 octets avant, 4 358 639 après (+ 1 641), deux constructions de cette passe. Aucun matériau, maillage ni texture de plus.
+
+**Limites.** Un 404 vaut pour la partie : recharger la page l'efface. Un téléphone lent mais net (ce ne sont pas les pixels qui le freinent) n'est pas compté comme en peine. Rien essayé sur un iPhone.
+
+**Vu dans le jeu** (rendu logiciel, une course au clavier rue du Havre, 10 m/s) : les trois devantures se chargent et se montrent sans que le joueur ralentisse.
+
+Non lancés : `regression`, `multi`, `ab`, `perf`, vitest entier.
+
+## T745 : Land&Donkeys, rue d'Amsterdam, en haute définition (29 déc., builder-devanture)
+
+**Choix.** Mi-Dorée et Chez Meunière sont à l'ombre (produit de la normale et du soleil : -0,18 et -0,15) ; Land&Donkeys est en plein soleil (+1,00).
+
+**Mesuré.** 5 601 triangles, 86 200 octets, 3,34 Mio de textures (métier compris), 3 appels. `amsterdam` v14 : 1 618 448 octets (v13 : 1 618 272), 46 712 triangles (+8). Programmes : 123 avant et après. À 3 m, 32 appels éteinte, 36 allumée (banc, rendu logiciel). `metier-boulangerie-v1` inchangé.
+
+**B1087.** Confirmé : intérieur blanchi au soleil. Corrigé dans le paquet de l'adresse (matière du dehors, normale de la salle retournée, pièces rondes tournées). La voie des matières ne marche pas sans le moteur : `variante` (`zones.ts`, `chantierPres`) ne voit pas les textures du métier.
+
+**Essais.** Quatre des cinq de `t745-land-donkeys.test.mjs` échouent sur une recette altérée et rebâtie (sans retournement ni gain du soleil, tarte remplacée par un gradin, gâteau retiré). Celui de la coupe échoue quand la coupe du relief est ôtée du paquet à la lecture, pas par reconstruction : retirer un maillage de `pres_coupe` puis `--pres` garde la coupe déjà écrite dans le paquet.
+
+**B1102.** Des vues de rue du 15 octobre 2026 (regardées seulement) montrent que la devanture bleu clair est un autre commerce ; le vrai modèle de Land&Donkeys est la devanture noire voisine. Rien de changé : la HD garde le nom et les couleurs de la devanture simple.
+
+**Non vérifié.** Fluidité non mesurée, aucun essai de rendu, rien sur iPhone.
+## T751 : interface multilingue (29 déc.)
+
+- **Fait** : fr, en, es, de, it, pt (Brésil), ru, ar, zh (simplifié), hi selon `navigator.languages`, sinon anglais. Un seul fichier, `client/src/jeu/textes.ts` (262 entrées). Français identique à avant. Règles : `docs/domaines/jeu.md`, « Languages ».
+- **Page** : 4 352,51 → 4 464,91 kB (+112,40), gzip 2 268,75 → 2 313,75 kB (+45,00).
+- **Laissé en français ou en l'état** : carte et monde 3D (enseignes, affiches, noms de rues et de lieux, aussi sur le plan et dans la confirmation de téléportation), titre du jeu, crédits, pseudos (noms propres), écrans de développeur (banc, rapport, ligne i/s, console).
+- **Vu** (Chromium, 844×390) : accueil (ar, ru, hi, de), boutons près d'une voiture et dedans (de, ar), à pied (hi), plan. Libellés regardés sur ces vues seulement : la mesure de chaque libellé contre son disque n'a été faite qu'à la relecture (ci-dessous).
+- **Essais** : `langue.test.ts` ; 32 fichiers vitest voisins (363 tests avec lui), tsc, `docs.mjs`, `vite build`. Les scripts navigateur passent en `fr-FR`.
+- **Pas vérifié** : iPhone, traductions relues par des natifs, titres d'épreuves longs en course, essais de rendu (non lancés).
+## B1091 : près d'un bassin, un corps au sec peut toujours repartir (29 déc.)
+
+- **Cause** : dehors, une poussée qui menait vers l'eau remettait le corps à sa place, vitesse nulle, à chaque pas. Entre la margelle et la haie des Tuileries (col de 0,38 m pour un corps de 0,84 m), toutes les directions finissaient ainsi. Même chose dans les creux entre les boîtes d'un bassin (`carrousel`, `champs`, Tuileries), entourés d'eau.
+- **Règle** (`shared/walker.ts`) : `longer` essaie sept caps, de 0 à 67,5° de part et d'autre, et garde l'élan ; jamais plus serré que 0,2 m (`SERRE`), sauf si le corps l'était déjà. `creux` : de l'eau à moins de 5 m dans seize caps compte comme l'eau, on en sort à pied.
+- **SERRE** : à 0,15 un engin passait à 0,11 m du dessin de la margelle au Louvre (`t930-bassins` le refuse) ; à 0,3, deux corps à pied restaient bloqués aux Tuileries dans chacun des deux essais du bord ; 0,2 passe les deux.
+- **Engins** : au sol, les poussées des coins de la caisse qui mènent vers l'eau ne comptent plus, elles les ramenaient au même équilibre.
+- **Saut** (trouvé en route) : retombé contre des chaises, une haie ou entre des boîtes de bassin, un engin rebondissait sans fin, en l'air, donc sans pouvoir descendre (6 cas relevés aux Tuileries sur les sauts de l'essai). Après 3 rebonds de suite il reste au sol (`REBONDS`, `shared/pentes.ts`) ; les voitures partagent `rebondir`.
+- **Appelants** : `peds.ts` (l'élan d'un coup) et la marche à blanc de `voie.ts` passent maintenant la place d'avant le pas ; les autres ne font que sonder une place, le texte de `jeu.md` le dit.
+- **Coût** : `ecartBassin` rend la main tout de suite si la case de la grille ne tient aucun bassin (`mouillees`). Temps par pas non mesuré.
+- **Essais** : `b1091-bassins` (13 ; 4 échouent sur l'ancien code : le cas relevé, les Tuileries, `champs`, `carrousel`). Une passe trois fois plus dense, une fois : 13 sur 13. 26 fichiers voisins : 445 sur 445.
+- **Vu dans le jeu** (rendu logiciel, stick au doigt, depuis (557,13 ; 36,53), 2 s) : six caps sur huit éloignent de 3,8 à 9,3 m ; droit dans la haie 0,31 m, droit vers l'eau 0.
+- **Page** : 4 352 514 à 4 353 439 octets.
+- **Pas vérifié** : iPhone, plusieurs téléphones, tests de rendu ; la descente de voiture est essayée aux places que donne la portière, pas dans le jeu.
+
+## B1082 : maubeuge3, arbres du boulevard de Magenta et rive nord (29 déc., builder-visual)
+
+Détail dans `docs/lieux/maubeuge3.md` (« B1082 »).
+
+- **Cause** : la fiche coupait les arbres à 40 m et deux murs fermaient le boulevard à 60 et 48 m ; le relevé avait les arbres.
+- **Fluidité** : aucun appel de plus, 3 367 triangles de plus au pire. Le vrai coût d'un arbre est la surface de ses cartes à trous : ordre du plus près au plus loin, trois cartes d'une face au-delà de 62 m ; surface comptée hors du jeu sur les triangles du paquet, pas mesurée en temps d'image.
+- **Piège** : le GPS d'une photo à 360° se trompe de 2 à 3 m. Recaler les objets lus sur la bordure du plan de voirie avant de les poser ; `p_feux` ne refuse pas la chaussée, un feu y était tombé.
+- **Piège** : deux lieux qui se montrent l'un l'autre (`maubeuge3`, `maubeuge4`) ne se bâtissent pas à une version neuve : copier l'ancien paquet sous le nouveau numéro, puis rebâtir en alternance jusqu'à ce que rien ne change.
+- **Essai** : `b1082.test.mjs` (4), rouges sur le paquet v13.
+
+## B1100 : retombée dans un bassin sans saut (29 déc., builder-gameplay)
+
+- **Cause** : le rebond visait une place libre sans regarder le vol. Au pied d'une pyramide, il touchait la face au pas suivant : trois rebonds perdus en 0,05 s, puis la poussée du sol jetait la voiture dehors d'un coup (3,59 m de trop dans le cas relevé).
+- **Rebond** (`volLibre`, `shared/pentes.ts`) : le vol est essayé tous les 30 cm avant de partir, au-dessus de la surface (sinon plus haut, quatre essais) et hors des obstacles (sinon un autre cap). Chaque rebond de suite monte plus haut. Un seul a suffi dans tous les vols essayés.
+- **Autre saut trouvé** : tombé au milieu d'un objet haut (vers 5,2 m), le corps en était jeté d'un pas, jusqu'à 1,16 m (voiture) et 0,64 m (vélo). `etale` borne la poussée à 0,15 m par pas de plus que la vitesse : voitures en vol, engins toujours.
+- **Mesures** (déplacement d'un pas moins la vitesse, au Louvre) : 3 360 vols de voitures et moto, au pire 1,16 m avant, 0,18 m après, 3 rebonds de suite avant, 1 après ; environ 2 700 vols d'engins, 0,64 m avant, 0,20 m après.
+- **Essayé et retiré** : étaler aussi la poussée du sol quand les rebonds sont épuisés. Dans un coin de bassin, l'avant et l'arrière se repoussaient sans fin et la voiture restait coincée. Reste donc la limite écrite dans `voitures.md`.
+- **Coût** : trouver la place libre prend 43 ms en médiane (39 avant) sur la machine d'essai, au pas de la retombée seulement (B1111). Page : 4 353 439 à 4 354 325 octets.
+- **Essai** : `b1100-retombees.test.mjs` (3), tous rouges sur l'ancien code.
+- **Pas vérifié** : iPhone, tests de rendu, plusieurs téléphones ; le nez des engins dans la haie des Tuileries n'est pas changé.
+## B1070 / T580 : entrée du pont du Carrousel vue du Louvre, porte fermée (29 déc., builder-visual)
+
+Détail dans `docs/lieux/louvre.md` (« B1070 »).
+
+- **Fait** : `louvre` v11, lanternes, deux statues, 35 traits du passage piéton, fonte verte, copiés de `galerie`. 59 975 → 59 798 triangles au pire, 40 appels, 1 909 056 → 1 918 952 octets. Deux constructions de suite : même fichier.
+- **Piège** : une teinte « au plus près » cherchée sur une feuille de façades rend une vitre pour un vert sombre, puis un brun une fois les vitres écartées. Une teinte absente se peint dans un coin libre, elle ne se cherche pas.
+- **Piège** : la clé de `caches.py` tombait pile entre deux pas d'arrondi pour un modèle posé (55 triangles reconnus sur 520) ; elle est deux fois plus fine pour les modèles.
+- **Essais** : `b1070.test.mjs` (9), `b1066`, `louvre` ; le cas B1052 de `louvre.test.mjs` est retiré, B1066 garde mieux la même chose (rouge avec une seule teinte : écart 28,1 pour 10 admis).
+- **Pas vérifié** : iPhone, nuit, temps d'image ; aucun essai de rendu lancé.
+## T753 : la téléportation dit pourquoi elle échoue, et charge même à la finesse minimale (29 déc.)
+
+- Cause : à la finesse minimale, `attente = 'finesse au minimum'` interdisait la charge, donc tout saut vers un lieu échouait en moins d'1 s ; un paquet en 404 restait en « échec » 30 s (120 s après trois) et le nouvel essai échouait même fichier revenu.
+- `jeu/zones.ts` : drapeau `saut` posé par `allerZones`, levé par `lacherCible` (la boucle du jeu continue d'annoncer la finesse pendant le saut, c'est pourquoi un drapeau et non un argument) ; `oublierEchecs` (`zones/zones.ts`) pour les seules zones visées ; `?zones=0` et serveur sans le lieu répondent sans rien fermer. `jeu/teleport-panne.ts` (nouveau, pur) ; `charger` et `sauter` rendent la panne au lieu d'un booléen.
+- Mesures (Chromium, rendu logiciel, 844x390 x2, finesse 0,75) : trois échecs de suite (404, 404 avec `version.txt` différent, hors ligne) en 4,4 à 4,7 s chacun, puis réussite vers le boulevard Malesherbes en 8,0 s ; finesse toujours 0,75 et arrivée dans la zone 6 s après (capture). À pleine finesse : 2,9 s.
+- Tests : les deux de `teleport-zones.test.mjs` tombent sans le drapeau ou sans `oublierEchecs` (vérifié). `zones-paquet.mjs` sorti de `zones-moteur.test.mjs` pour servir aux deux.
+- Page : 4 353 418 à 4 356 610 octets (+3 192).
+- Non vérifié : iPhone, deux téléphones en ligne, réseau lent réel, aucune suite de rendu.
+## T752 (29 déc.) : vingt appuis en haut à droite, puis recharger sans le cache
+
+Script `#recharge` de `client/index.html`, carte `#frais`, coin `#coin` ; décisions et limites dans `docs/domaines/livraison.md`. `versionPubliee` remplace maintenant les deux `('__BUILD__')`. `input.ts` : un appui dans le coin ne compte plus dans `look.tapes`. Piège trouvé à la sonde : le script et la carte portaient le même id, `getElementById` rendait le script (un test refuse maintenant les ids en double dans la page).
+
+Mesuré : page 4 353 418 -> 4 358 074 octets (+4 656 ; gzip -9 +1 226), par rapport à b443b770. Essais : `test/recharger.test.mjs` et `test/maj.test.mjs`, 26 verts. Sonde Chrome (SwiftShader, 844×390, toucher) : accueil et partie, 19 appuis rien, 20 la carte ; ANNULER laisse la partie ; hors ligne « pas de réseau » ; RECHARGER donne `?graine=3&v=…&neuf=…#x`, réglage `localStorage` gardé ; carte et rechargement avec le script du jeu planté. Non mesuré : durée de trame (rien n'est fait par image), iPhone.
+
+Fusion de main (PR #326, T752 et T753) : la carte « Recharger le jeu ? » et ses messages (`mot()` dans `#recharge`, sans le module du jeu), les refus et les pannes de téléportation (`refus*`, `raison*`) et « Chargement du lieu… » traduits dans les dix langues ; la raison technique du rapport reste en français. Page 4 361,87 → 4 495,59 ko (gzip 2 271,98 → 2 324,20). Vue dans Chromium en allemand et en arabe : carte et message de panne. Suites de rendu non lancées.
+## B1109, B1115 — verrou des intérieurs à part (29 déc.)
+
+Fermés (relecture de T749). Ni l'un ni l'autre ne pouvait arriver sur une boutique du dépôt : aucune n'est à part.
+- **B1109** : `--refaire-a-part` relançait la recette avec le métier du moment, sans un mot. L’outil note désormais dans `tools/lieux/<lieu>/a-part-<cle>.json` l'empreinte de tout ce que la recette importe (`fiches.sources`) ; si l'une a changé, rien n'est écrit et les fichiers sont nommés, sauf `--accepter-les-changements`. Une copie figée du métier a été écartée : il faudrait aussi figer l'atelier et les marchandises, et faire pointer la recette sur la copie.
+- **B1115** : le verrou porte aussi l'entrée de `paquet.pres` (tous les champs sauf `aPart`) ; `--pres`, la construction et `--catalogue` refusent un champ changé.
+- Essais (`t749`, 22 verts) : sans le refus des sources, 2 échouent ; sans celui des champs, 8. Limites : `docs/lieux/devantures-hd.md`, « Intérieurs à part ». Aucun paquet du dépôt ne change. Aucun essai de rendu.
+## T754 (29 déc.) : un réseau lent passe, le rechargement ne reste plus coincé, raisons en mots de joueur
+
+- Cause : `chargerZonesDe` coupait à 15 s fixes, puis le retour au départ abandonnait le téléchargement, repris de zéro à chaque essai.
+- `patience` (`attente-lieu.ts`, pur) pour le seul saut : 15 s sans octet ni changement d'état, 90 s en tout, temps page visible (un tour de plus d'1 s compte 1 s). Reprise au lancement et zone parente : 15 s comme avant. Le moteur des zones (`ARRET` 20 s, `LONG` 120 s, en temps de jeu) n'est pas touché. Seul appelant de `allerZones` : la téléportation (portes, métro et morts ne passent pas par là).
+- Serveur : rien à changer (`muetMs` 60 s porte sur le silence, la boucle continue d'envoyer sous l'écran noir ; `absentMs` 10 min). Lu dans le code, pas essayé en ligne.
+- Raisons : 403/5xx « le serveur répond une erreur » ; aucun octet « le réseau ne répond pas » ; chargement abandonné « interrompu, réessaie ».
+- `#recharge` : `version.txt` retient 5 s au plus ; événement `obelisque-recharger` (paquet disparu, nouvelle version) ouvre la carte avec la raison.
+- Essais à l'horloge simulée (`teleport-zones.test.mjs`) : contre l'ancien code, 11 essais de `teleport*` et `recharger` tombent, plus « app quittée ».
+- Sonde Chrome (SwiftShader, 844×390, `#boucle&hd=0`, serveur local) : paquet de la Madeleine (2,0 Mo) servi à 80 Ko/s, arrivée après 30,0 s de noir, le compte des Ko monte ; paquet en 404, carte ouverte avec la raison en 4,7 s ; `version.txt` muet après RECHARGER, rechargement à 6,2 et 6,5 s (deux passages) ; aucune erreur de page. La limite de 15 s n'a pas été rejouée dans le navigateur sur l'ancien code. Après la sonde, le compte affiché ne garde que les zones en charge ou en chantier (il ajoutait les octets d'un essai abandonné) : couvert par les tests, pas revu au navigateur.
+- Page : 4 361 874 à 4 362 998 octets (+1 124), contre e7d6df5e. Non vérifié : iPhone, deux téléphones en ligne, réseau lent réel, app réellement quittée (simulé), aucune suite de rendu.
+
+### T751, suite : défauts de la relecture (29 déc.)
+
+- **Arabe** : les marques d'isolement posées autour de chaque valeur retournaient « 1 / 8 » en « 8 / 1 » et « 0 km/h » en « km/h 0 ». `t()` isole désormais de gauche à droite toute suite `{a}/{b}` et `{v} km/h` (`bloc()`, `langue.ts`), la ligne de course aussi. Essai dans `langue.test.ts`, rouge sans le remplacement.
+- **Menu des courses** : noms de pistes traduits côté client (`sprintPiste`, `individuellePiste`, `groupePiste`) ; titres à `clamp(14px,2.25vw,17px)` (« ENTRAÎNEMENT AU TIR » dépassait aussi en français, de 14 px) et traits d'union conditionnels en ru et de ; cartes alignées à droite en arabe.
+- **Boutons** : chaque libellé des boutons ronds mesuré dans son bouton, dix langues, 667×375 : corrigés it ABBRACCIO (65 px pour un disque de 60), de SCHLÄGER et ru ДЫХАНИЕ (police réduite). Le « ÉTRANGLER » français (62 px pour 62) est laissé.
+- **Règle de course** : marge de 140 px de chaque côté, elle ne passe plus sous QUITTER ni sous le classement (français compris). Plan en arabe : « Fond » du bon côté du crédit.
+- **Vu** (Chromium, 667×375) : course de masse (ar, ru, it, de), menu (ar, ru, de), plan (ar). Français : mêmes textes, mot pour mot.
+## B1101 : maubeuge3 et maubeuge4, coin de la rue de Dunkerque (29 déc., builder-visual)
+
+- **Causes** : deux façades de fermeture de `maubeuge4` en travers de la rue (ouvert) ; fronts de `maubeuge3` coupés à 30 m de l'aire, noyau nu et ciel derrière (au repos). Remèdes, coût et reste : `docs/lieux/maubeuge3.md`, B1101.
+- **Méthode** : rayons lancés de huit yeux des deux rives vers la bouche de la rue, dans les deux états, sur les triangles des paquets. `fronts_net` seul ne changeait rien : la limite était `portee`. Renommer le paquet voisin avant de bâtir : chaque lieu lit celui de l'autre.
+- **Essai** : `b1101.test.mjs`, 531 rayons fautifs sur v14 et v11, aucun sur v15 et v12 (écart de profondeur admis : 2 m).
+- **À l'écran**, mêmes vues, lieux montés seuls : appels inchangés (40 à 43 au repos, 57 à 66 ouvert), environ 400 triangles de plus (mesuré avant la fusion de `main` et avant de tenir les rues de côté, qui en ôte 325 au pire du lieu).
+- **Touffe d'arbre détachée (B1112)** : multiplier par `ech` le débord `e` de `Houppiers._houppier`, une ligne, 0 triangle, 0 appel ; mais 19 paquets portent ce modèle (1 720 arbres, dont 336 sous l'échelle 0,6) et seraient à rebâtir. Effet calculé sur cet arbre : 35 cm de moins, le trou de ciel passe d'environ 1,1° à 0,3°. Pas essayé.
+- **Pas vérifié** : vitest entier (GitHub), suites de rendu, nuit, temps d'image, iPhone.
+## T755 (29 déc.) : suites de la revue de T754
+
+- Une coupure (`fetch` ou transfert en échec) finissait le saut au premier coup : `chargerZonesDe` redemande le paquet après 1, 2 puis 4 s tant que la patience dure (15 s sans progrès, 90 s en tout) ; jamais hors ligne, ni pour 403/404/410, paquet absent ou illisible, ni erreur 5xx. Un nouvel essai qui n'a rien reçu ne compte pas comme progrès.
+- App quittée en route : `recuperer` remettait `absente` à faux, donc une deuxième erreur page cachée comptait. Plus rien n'est demandé tant que la page est cachée.
+- 404 avec la version publiée égale à la nôtre : « introuvable pour le moment, réessaie plus tard » (dix langues), sans carte ; la carte garde la version nouvelle et la version inconnue. Ouverte page à jour, elle ne répète plus le motif.
+- ANNULER pendant `version.txt` ou pendant la liste des caches : plus rien n'est effacé.
+- Paquet du cache long à décoder : `enMain` (texte en main) fait dire « le téléphone a mis trop de temps ».
+- Essais : `teleport-zones`, `teleport-panne`, `recharger` ; 11 tombent sur l'ancien code. Non vérifié : iPhone, réseau faible réel, aucune suite de rendu.

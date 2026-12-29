@@ -7,7 +7,7 @@ import { DEUX_ROUES, DR_MOTO } from './deux-roues';
 import { G_MOTO, G_QUAD, G_ROSALIE, G_SCOOTER, G_VELO, GENRES, PARC, rondsDe } from './montures';
 import { boxU, boxV, deplacerRond, poserRonds, propNearest, pushFromProps, SCOOTER_R, SCOOTERS, STATICS, VELOS_PLACE, type Prop, type StaticShape } from './world';
 import { borner, dansAire, ZONES } from './zones';
-import { assiette, estPente, hauteurPente, pasRelief, razRelief, rebondir, relief, type Assiette, type Relief } from './pentes';
+import { assiette, estPente, etale, hauteurPente, pasRelief, razRelief, rebondir, relief, type Assiette, type Relief } from './pentes';
 
 // Conduite et cotes de chaque genre d'engin : montures.ts (la trottinette est le genre 0 : 7,2 m/s, 26 km/h).
 export const FY_TROTT = GENRES[0].fy, V_TROTT = GENRES[0].v, FREIN_TROTT = GENRES[0].frein;
@@ -194,6 +194,12 @@ function libre(m: Monture, s: WalkerState, x: number, y: number, tol: number): b
   essai.x = x; essai.y = y; caisse(m, essai);
   return det.hypot(essai.x - x, essai.y - y) <= tol;
 }
+// en vol à la hauteur z, de combien (m) il entre dans un obstacle en (x, y)
+function entre(m: Monture, s: WalkerState, x: number, y: number, z: number): number {
+  essai.z = z; essai.vol = true; essai.h = s.h; essai.x = x; essai.y = y; essai.vx = essai.vy = 0; pousserHors(essai); caisse(m, essai);
+  essai.vol = false;
+  return det.hypot(essai.x - x, essai.y - y);
+}
 // Vitesse, collisions et cap d'un pas ; rend la vitesse perdue contre un obstacle (m/s).
 function avance(m: Monture, s: WalkerState, a: Autour, dt: number): number {
   const x0 = s.x, y0 = s.y, v0 = m.v;
@@ -203,7 +209,14 @@ function avance(m: Monture, s: WalkerState, a: Autour, dt: number): number {
   const k = !m.rel.air && hauteurPente(s.x, s.y) > 0 ? PENTE_ENGIN : 1;
   s.x += s.vx * k * dt; s.y += s.vy * k * dt;
   const ix = s.x, iy = s.y;
-  caisse(m, s); collideStatics(s, x0, y0); horsVoitures(s, a.cars); borner(s, WALKER_R); venu.x0 = x0; venu.y0 = y0; pushFromProps(a.props, s, WALKER_R, venu);
+  caisse(m, s);
+  // les poussées des coins qui mèneraient vers l'eau ne comptent pas : serré entre un bassin et une haie, elles figeaient l'engin (B1091)
+  if (!s.vol && ecartBassin(s.x, s.y) < WALKER_R - 0.02) { s.x = ix; s.y = iy; }
+  collideStatics(s, x0, y0);
+  const part = etale(det.hypot(s.x - x0, s.y - y0), det.hypot(ix - x0, iy - y0) / dt, dt), px = x0 + (s.x - x0) * part, py = y0 + (s.y - y0) * part;
+  // parti du sec, il ne s'arrête pas dans l'eau en chemin
+  if (part < 1 && (s.vol || ecartBassin(x0, y0) <= 0 || ecartBassin(px, py) > 0)) { s.x = px; s.y = py; }
+  horsVoitures(s, a.cars); borner(s, WALKER_R); venu.x0 = x0; venu.y0 = y0; pushFromProps(a.props, s, WALKER_R, venu);
   const perdu = det.hypot(s.x - ix, s.y - iy) / dt;
   if (s.z !== undefined) {
     const vx = s.vx, vy = s.vy, volait = m.rel.air, rebond = m.rel.bx !== undefined;
@@ -212,7 +225,7 @@ function avance(m: Monture, s: WalkerState, a: Autour, dt: number): number {
     if (volait && !m.rel.air) {
       if (rebond) m.v *= 0.3;
       s.vol = false;
-      if (rebondir(m.rel, s, libre(m, s, s.x, s.y, RENTRE), (x, y) => libre(m, s, x, y, COINCE))) s.vol = true;
+      if (rebondir(m.rel, s, libre(m, s, s.x, s.y, RENTRE), (x, y) => libre(m, s, x, y, COINCE), (x, y, z) => entre(m, s, x, y, z))) s.vol = true;
     }
     s.z = m.rel.z;
   }

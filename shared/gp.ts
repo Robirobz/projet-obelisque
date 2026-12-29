@@ -17,11 +17,11 @@ export const LIEUX = ['champs', 'rondpoint', 'elysees', 'georgev', 'etoile'];
 export const ATTENTE_LIEUX = 45, LIEUX_MIN = 3;
 /** La course peut partir : tous ses lieux sont là, ou l'attente est finie et il y en a assez. */
 export const peutPartir = (prets: number, attente: number): boolean => prets >= LIEUX.length || (attente >= ATTENTE_LIEUX && prets >= LIEUX_MIN);
-/** Ce que l'écran dit pendant l'attente : le titre et la ligne dessous (`souci` : le dernier échec, '' si aucun). */
-export function texteAttente(prets: number, attente: number, souci: string): [string, string] {
-  const reste = Math.ceil(ATTENTE_LIEUX - attente), fin = souci && ` (${souci})`;
-  return reste > 0 ? [`CIRCUIT ${prets}/${LIEUX.length}`, `Chargement du décor, encore ${reste} s au plus${fin}`]
-    : ['CIRCUIT INDISPONIBLE', `Le décor n'arrive pas : touchez QUITTER, ou patientez, il est redemandé${fin}`];
+/** Ce que l'écran dit pendant l'attente : le titre et la ligne dessous (`souci` : le dernier échec, '' si aucun), écrits par `dire`. */
+export type DireAttente = (cle: 'gpCircuit' | 'gpAttente' | 'gpIndispo' | 'gpAbsent', v?: Record<string, number>) => string;
+export function texteAttente(prets: number, attente: number, souci: string, dire: DireAttente): [string, string] {
+  const s = Math.ceil(ATTENTE_LIEUX - attente), fin = souci && ` (${souci})`;
+  return s > 0 ? [dire('gpCircuit', { a: prets, b: LIEUX.length }), dire('gpAttente', { s }) + fin] : [dire('gpIndispo'), dire('gpAbsent') + fin];
 }
 /** Feux de départ : secondes de décompte avant le vert (les cinq feux s'allument un à un, un par seconde, puis s'éteignent). */
 export const DECOMPTE = 6, FEUX = 5;

@@ -24,7 +24,7 @@ export const GROUPES: readonly Groupe[] = [
 /** Un porteur de drapeau, debout sur sa marche derrière la barrière : tourné vers la piste, un peu vers les voitures qui arrivent. */
 export interface Porteur { x: number; y: number; h: number; corps: number; damier: boolean }
 const porteur = (s: number, cote: number, corps: number, damier: boolean): Porteur => { const p = pose(s, cote * (bordure(s) + 0.85)); return { x: p.x, y: p.y, h: p.h - cote * (Math.PI / 2 + 0.5), corps, damier }; };
-export const PORTEURS: readonly Porteur[] = [porteur(DEPART_S + 5, 1, 0, false), porteur(DEPART_S + 2.5, -1, 1, true)];
+export const PORTEURS: readonly Porteur[] = [porteur(DEPART_S + 5, 1, 0, false), porteur(DEPART_S - 6, -1, 1, true)];
 /** La marche (m), son demi-côté ; le drapeau : cases en long et en haut, côté d'une case ; la hampe au-dessus de la main. */
 export const MARCHE = 0.8;
 const DEMI_MARCHE = 0.42, CASES_L = 8, CASES_H = 6, CASE = 0.15, HAMPE = 1.35;

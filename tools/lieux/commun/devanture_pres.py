@@ -7,7 +7,7 @@ Une boutique se décrit dans le repère de sa façade, en mètres : `s` le long 
 Aucune couleur par sommet dans ces matériaux, donc aucune ombre possible entre deux objets : l'atlas porte des bandes de matière dont la
 hauteur est un dégradé, du noir à la pleine lumière. `cuire` calcule la lumière reçue par chaque sommet (ciel de la rue, lampes, objets qui
 la cachent) et choisit d'après elle sa hauteur dans la bande : le grain court en longueur, l'ombre se lit en hauteur, sans un nuanceur de plus."""
-import io, math, os, random, sys
+import contextlib, io, math, os, random, sys
 
 ICI = os.path.dirname(os.path.abspath(__file__))
 sys.path[:0] = [ICI, os.path.join(ICI, '..', '..', 'map')]
@@ -17,7 +17,7 @@ from PIL import Image
 import enseignes_rue as ER
 from facades import RENVOI
 
-ATLAS, MASQUE, VOILE = (1024, 640), (256, 160), (256, 256)                          # texels ; avec les réductions : 4 063 232 octets, sous 4 Mio
+ATLAS, VOILE = (1024, 640), (256, 256)                                              # texels ; masque et réductions compris : 4 063 232 octets, sous 4 Mio
 BANDE, HAUT, Y0 = 512, 32, 256                                                      # une bande de matière : longueur, hauteur, première ligne de l'atlas
 TEXEL, GAIN, KM = 128.0, 1.35, 2.6                                                  # texels par mètre ; gain des boutiques simples ; pleine lumière d'une bande (1 : mur à l'ombre)
 PAS = 0.045                                                                         # maille de la grille qui sert à savoir ce qui cache la lumière (m)
@@ -101,24 +101,22 @@ class Peinture:
         v = self.c * lum[..., None]; s = self.sur; return v.reshape(self.h // s, s, self.w // s, s, 3).mean((1, 3))
 
 
-class Atelier:
-    """Une devanture. `ligne` : pied de la façade à s = 0 et s = L, en mètres du jeu ; la rue est à droite de ce trait. `lampes` : (s, d, z, force)."""
-    def __init__(self, cle, a, b, matieres, couleurs, lampes=(), ambiance=0.5, chaud=(1.0, 1.0, 1.0)):
-        self.cle, self.a, self.L = cle, np.array(a, float), math.dist(a, b); self.t = (np.array(b, float) - a) / self.L; self.n = np.array([self.t[1], -self.t[0]])
-        self.lampes, self.ambiance, self.chaud = lampes, ambiance, np.array(chaud); self.F, self.V, self.tuiles, self.compte, self.part = [], [], {}, {}, ''; self.libres = [[704, 0, 1024, 256], [512, 256, 1024, 640]]; self.etage = [[704, 0, 0], [512, 256, 0]]
-        self.atlas = np.zeros((ATLAS[1], ATLAS[0], 3)); self.masque = np.zeros((MASQUE[1], MASQUE[0], 4), np.uint8); self.masque[...] = (0, 235, 0, 255); self.voiles = np.zeros((VOILE[1], VOILE[0], 4))
-        self.mat = {}; bandes = list(matieres.items()); X, Y = np.meshgrid(np.arange(BANDE), np.arange(HAUT)); k = KM * (np.clip((Y - 2.5) / 27, 0, 1)) ** 2
-        nc = (len(couleurs) + 15) // 16
-        if len(bandes) + nc > 12: raise SystemExit('%s : %d bandes de matière pour 12' % (cle, len(bandes) + nc))
-        chaleur = 1 + (self.chaud - 1) * np.clip((k - 0.9) / 0.6, 0, 1)[..., None]                                    # la pleine lumière n'existe que sous les lampes : elle en prend la teinte
-        for i, (nom, (c, genre, force, rug, met)) in enumerate(bandes):
-            y = Y0 + i * HAUT; self.mat[nom] = (4.0, 504.0, y, True, met > 0.3 or rug < 0.42); self.atlas[y:y + HAUT, :BANDE] = lin(c) * np.clip(1 + GRAINS[genre](40 + 7 * i, force)(Y, X), 0.1, 2.2)[..., None] * k[..., None] * chaleur
+class Palette:
+    """Un atlas et son masque (rugosité, métal, au quart de sa taille) : des images, et les bandes de matière à partir de la ligne `y0`. `libres` : les
+    zones où ranger les petites images. Une matière peut dire en sixième le rang de son grain, sinon le sien : la même garde son dessin d'un atlas à l'autre."""
+    def __init__(self, cle, matieres, couleurs, chaud=(1.0, 1.0, 1.0), taille=ATLAS, y0=Y0, libres=((704, 0, 1024, 256), (512, 256, 1024, 640))):
+        self.cle, self.taille, self.tuiles, self.mat, self.libres, self.etage = cle, taille, {}, {}, libres, [[x, y, 0] for x, y, _, _ in libres]
+        self.atlas = np.zeros((taille[1], taille[0], 3)); self.masque = np.zeros((taille[1] // 4, taille[0] // 4, 4), np.uint8); self.masque[...] = (0, 235, 0, 255)
+        bandes = list(matieres.items()); X, Y = np.meshgrid(np.arange(BANDE), np.arange(HAUT)); k = KM * (np.clip((Y - 2.5) / 27, 0, 1)) ** 2
+        nc, place = (len(couleurs) + 15) // 16, (taille[1] - y0) // HAUT
+        if len(bandes) + nc > place: raise SystemExit('%s : %d bandes de matière pour %d' % (cle, len(bandes) + nc, place))
+        chaleur = 1 + (np.array(chaud) - 1) * np.clip((k - 0.9) / 0.6, 0, 1)[..., None]                                # la pleine lumière n'existe que sous les lampes : elle en prend la teinte
+        for i, (nom, (c, genre, force, rug, met, *rang)) in enumerate(bandes):
+            y = y0 + i * HAUT; self.mat[nom] = (4.0, 504.0, y, True, met > 0.3 or rug < 0.42); self.atlas[y:y + HAUT, :BANDE] = lin(c) * np.clip(1 + GRAINS[genre](40 + 7 * (rang[0] if rang else i), force)(Y, X), 0.1, 2.2)[..., None] * k[..., None] * chaleur
             self.masque[y // 4:(y + HAUT) // 4, :BANDE // 4, 1:3] = (round(rug * 255), round(met * 255))
         for i, (nom, v) in enumerate(couleurs.items()):
-            c, rug = (v, 0.8) if len(v) == 3 else (v[:3], v[3]); y, x = Y0 + (len(bandes) + i // 16) * HAUT, 32 * (i % 16); self.mat[nom] = (x + 4.0, 24.0, y, False, False); g = 1 + 0.05 * bruit(HAUT, 32, (2, 3), 900 + i)
+            c, rug = (v, 0.8) if len(v) == 3 else (v[:3], v[3]); y, x = y0 + (len(bandes) + i // 16) * HAUT, 32 * (i % 16); self.mat[nom] = (x + 4.0, 24.0, y, False, False); g = 1 + 0.05 * bruit(HAUT, 32, (2, 3), 900 + i)
             self.atlas[y:y + HAUT, x:x + 32] = lin(c) * g[..., None] * k[:, :32, None] * chaleur[:, :32]; self.masque[y // 4:(y + HAUT) // 4, x // 4:x // 4 + 8, 1] = round(rug * 255)
-
-    # ------------------------------------------------------------ images de l'atlas
     def fond(self, v): self.atlas[:256, :704] = v; self.tuiles['fond'] = (0, 0, 704, 256)
     def tuile(self, nom, v, rug=0.92):
         """Range une image (linéaire, 1 : mur à l'ombre) dans l'atlas, par étagères."""
@@ -128,20 +126,55 @@ class Atelier:
             if e[1] + h <= r[3] and l <= r[2] - r[0]:
                 x, y = e[0], e[1]; self.atlas[y:y + h, x:x + l] = v[..., :3]; self.tuiles[nom] = (x, y, x + l, y + h); e[0] += l; e[2] = max(e[2], h); self.masque[y // 4:(y + h) // 4, x // 4:(x + l) // 4, 1] = round(rug * 255); return
         raise SystemExit('%s : plus de place dans l\'atlas pour %s (%d × %d)' % (self.cle, nom, l, h))
+    def textures(self):
+        """Ses deux textures et son matériau, le mur vitré de la place."""
+        self.apercu = np.round(srgb(self.atlas / KM) * 255).astype(np.uint8); n, (l, h) = self.cle, self.taille
+        return [dict(nom=n, l=l, h=h, data=webp(self.apercu, 88), c=0, srgb=1, aniso=8, type='image/webp'), dict(nom=n + '-m', l=l // 4, h=h // 4, data=self.masque.tobytes(), c=4, plans=1, aniso=1)], dict(nom='z-' + n, base='t38-vitres', tex={'map': n, 'roughnessMap': n + '-m', 'metalnessMap': n + '-m'}, coul=[round(c * GAIN * KM, 4) for c in RENVOI])
+    def octets(self): return round((self.taille[0] * self.taille[1] * 4 + self.masque.size) * 4 / 3)
+
+
+def webp(v, q, **o): b = io.BytesIO(); Image.fromarray(v).save(b, 'WEBP', quality=q, method=6, **o); return b.getvalue()
+
+
+class Atelier:
+    """Une devanture. `ligne` : pied de la façade à s = 0 et s = L, en mètres du jeu ; la rue est à droite de ce trait. `lampes` : (s, d, z, force).
+    T741 : `metier`, la palette partagée où sont peints la pièce et ses pièces posées ; `with A.dedans():` y dessine, `with A.dedans(nom, pose):` une pièce."""
+    def __init__(self, cle, a, b, matieres, couleurs, lampes=(), ambiance=0.5, chaud=(1.0, 1.0, 1.0), metier=None, **palette):
+        self.cle, self.a, self.L = cle, np.array(a, float), math.dist(a, b); self.t = (np.array(b, float) - a) / self.L; self.n = np.array([self.t[1], -self.t[0]])
+        self.lampes, self.ambiance = lampes, ambiance; self.F, self.V, self.compte, self.part = [], [], {}, ''; self.voiles, self.cadres = np.zeros((VOILE[1], VOILE[0], 4)), {}
+        self.palettes = [Palette('pres-' + cle, matieres, couleurs, chaud, **palette), *([metier] if metier else [])]; self.pal, self.de, self.poses, self.pose = 0, [], [], None      # `de` : de quelle palette et de quelle pose vient chaque face
+    @property
+    def mat(self): return self.palettes[self.pal].mat
+    @property
+    def tuiles(self): return self.palettes[self.pal].tuiles
+    @contextlib.contextmanager
+    def dedans(self, piece=None, pose=(0, 0, 0, 0)):
+        """Ce qui suit se peint avec la palette du métier ; `piece` : dessinée autour de (0, 0, 0), posée en `pose` (s, d, z, angle vers la gauche, en degrés)."""
+        self.pal = len(self.palettes) - 1; avant, self.part = self.part, piece or self.part
+        if piece: self.pose = len(self.poses); self.poses.append((piece, *pose))
+        try: yield
+        finally: self.pal, self.pose, self.part = 0, None, avant
+    def tourner(self, V, inverse=False):
+        x = math.radians(self.poses[self.pose][4]) * (-1 if inverse else 1); c, q = math.cos(x), math.sin(x); V = np.asarray(V, float); return np.stack([V[..., 0] * c + V[..., 1] * q, V[..., 1] * c - V[..., 0] * q, V[..., 2]], -1)
+
+    # ------------------------------------------------------------ images de l'atlas
+    def fond(self, v): self.palettes[self.pal].fond(v)
+    def tuile(self, nom, v, rug=0.92): self.palettes[self.pal].tuile(nom, v, rug)
     @staticmethod
     def image(im): return lin(np.asarray(im.convert('RGB')))
-    def voile_peint(self, nom, x, y, v): h, l = v.shape[:2]; self.voiles[y:y + h, x:x + l] = v; self.tuiles['v-' + nom] = (x, y, x + l, y + h)
+    def voile_peint(self, nom, x, y, v): h, l = v.shape[:2]; self.voiles[y:y + h, x:x + l] = v; self.cadres[nom] = (x, y, x + l, y + h)
 
     # ------------------------------------------------------------ formes
     def face(self, P, mat, n, fin=0.0, k=None, normales=None, u=None):
         """Un triangle ou un quadrilatère, tourné vers `n` ; `fin` : côté le plus long d'un carreau (m), pour que la lumière y varie ; `k` : lumière
         imposée (lampe, écran). `mat` : une matière, ou une image de l'atlas ('fond', (x0, y0, x1, y1) en parts, y vers le haut)."""
         P = np.array(P, float); n = np.array(n, float); n /= np.linalg.norm(n) + 1e-12
+        if self.pose is not None: P = self.tourner(P) + self.poses[self.pose][1:4]; n = self.tourner(n); normales = None if normales is None else list(self.tourner(normales))
         if np.dot(np.cross(P[1] - P[0], P[2] - P[0]), n) < 0:
             P = P[::-1]; normales = normales[::-1] if normales is not None else None; u = u[::-1] if u is not None else None
             if not isinstance(mat, str) and len(mat) == 2: mat = (*mat, True)
         N = np.array(normales if normales is not None else [n] * len(P), float)
-        if len(P) == 3: self.F.append((P, N, mat, k, self.part, u)); self.compte[self.part] = self.compte.get(self.part, 0) + 1; return
+        if len(P) == 3: self.F.append((P, N, mat, k, self.part, u)); self.de.append((self.pal, self.pose)); self.compte[self.part] = self.compte.get(self.part, 0) + 1; return
         lu, lv = max(np.linalg.norm(P[1] - P[0]), np.linalg.norm(P[2] - P[3])), max(np.linalg.norm(P[3] - P[0]), np.linalg.norm(P[2] - P[1]))
         long = isinstance(mat, str) and self.mat[mat][3]; f = min(fin or 1e9, 3.9 if long else 1e9); nu, nv = max(1, math.ceil(lu / f - 1e-6)), max(1, math.ceil(lv / f - 1e-6))
         if long and u is None: u = [0, lu, lu, 0] if lu >= lv else [0, 0, lv, lv]
@@ -149,7 +182,7 @@ class Atelier:
         for i in range(nu):
             for j in range(nv):
                 c = [(i / nu, j / nv), ((i + 1) / nu, j / nv), ((i + 1) / nu, (j + 1) / nv), (i / nu, (j + 1) / nv)]
-                self.F.append((np.array([bi(P, *q) for q in c]), np.array([bi(N, *q) for q in c]), mat if isinstance(mat, str) else (*mat[:2], len(mat) > 2, c), k, self.part, None if u is None else [float(bi(u, *q)) for q in c])); self.compte[self.part] = self.compte.get(self.part, 0) + 2
+                self.F.append((np.array([bi(P, *q) for q in c]), np.array([bi(N, *q) for q in c]), mat if isinstance(mat, str) else (*mat[:2], len(mat) > 2, c), k, self.part, None if u is None else [float(bi(u, *q)) for q in c])); self.de.append((self.pal, self.pose)); self.compte[self.part] = self.compte.get(self.part, 0) + 2
     def pan(self, s0, s1, z0, z1, d, mat, fin=0.0, k=None, dos=False): self.face([(s0, d, z0), (s1, d, z0), (s1, d, z1), (s0, d, z1)], mat, (0, -1 if dos else 1, 0), fin, k)
     def plat(self, s0, s1, d0, d1, z, mat, haut=True, fin=0.0, k=None): self.face([(s0, d1, z), (s1, d1, z), (s1, d0, z), (s0, d0, z)], mat, (0, 0, 1 if haut else -1), fin, k)
     def joue(self, s, d0, d1, z0, z1, mat, g, fin=0.0, k=None): self.face([(s, d0, z0), (s, d1, z0), (s, d1, z1), (s, d0, z1)], mat, (g, 0, 0), fin, k)
@@ -242,15 +275,14 @@ class Atelier:
     # ------------------------------------------------------------ le paquet
     def place(self, P): P = np.asarray(P); q = self.a + P[:, :1] * self.t + P[:, 1:2] * self.n; return np.stack([q[:, 0], P[:, 2], -q[:, 1]], 1)
     def _uv(self, r, x, y, taille): return (r[0] + 0.6 + x * (r[2] - r[0] - 1.2)) / taille[0], (r[3] - 0.6 - y * (r[3] - r[1] - 1.2)) / taille[1]
-    def mailles(self):
-        """Les deux maillages : solide, voiles. Une seule normale pour tout le solide (la façade, à l'ombre) sauf le métal et la laque, qui renvoient la rue : la lumière est déjà dans l'atlas."""
-        W, H = ATLAS; tout = [{}, {}]; sortie = []
-        def sommet(q, t): D, I = q; return D.setdefault(t, len(D))
-        S, idx = {}, []; nf = (self.n[0], 0.0, -self.n[1]); rnd = random.Random(5); dec = {}
-        for i, (P, N, mat, k, part, u) in enumerate(self.F):
-            R = self.place(P); ids = []
+    def solide(self, faces, pal, lumiere, repere, face):
+        """Un maillage des faces de rangs `faces`, peintes par la palette `pal` : `lumiere(i)` donne la lumière de leurs sommets, `repere` les met en place, `face` = (t, n) est le repère de la façade.
+        Une seule normale pour tout (la façade, à l'ombre) sauf le métal et la laque, qui renvoient la rue : la lumière est déjà dans l'atlas."""
+        W, H = pal.taille; t_, n_ = face; S, idx = {}, []; nf = (n_[0], 0.0, -n_[1]); rnd = random.Random(5); dec = {}
+        for i in faces:
+            P, N, mat, k, part, u = self.F[i]; R, N = repere(P, N); ids = []
             if isinstance(mat, str):
-                x0, l, y, long, metal = self.mat[mat]; kk = self.k[i] if k is None else [k] * len(P)
+                x0, l, y, long, metal = pal.mat[mat]; kk = lumiere(i) if k is None else [k] * len(P)
                 if long:
                     X = [(v + dec.setdefault((mat, part), rnd.uniform(0, 3))) * TEXEL for v in u]; b = math.floor(min(X) / l)      # la bande se lit en aller et retour : aucun raccord
                     g = max(0, max(X) - (b + 1) * l); X = [max(0, v - g - b * l) for v in X]; X = [x0 + (l - v if b % 2 else v) for v in X]
@@ -258,22 +290,31 @@ class Atelier:
                 UV = [(x / W, (y + 2.5 + 27 * math.sqrt(min(1, max(0, float(v)) / KM))) / H) for x, v in zip(X, kk)]
             else:
                 nom, r, inv = mat[0], mat[1], mat[2]; metal = False; c = mat[3]; c = [(a, 1 - b) if inv else (a, b) for a, b in c]
-                UV = [self._uv(self.tuiles[nom], r[0] + (r[2] - r[0]) * a, r[1] + (r[3] - r[1]) * b, ATLAS) for a, b in c]
+                UV = [self._uv(pal.tuiles[nom], r[0] + (r[2] - r[0]) * a, r[1] + (r[3] - r[1]) * b, pal.taille) for a, b in c]
             for p, q, n in zip(R, UV, N):
-                if metal: m = self.t * n[0] + self.n * n[1]; v = (m[0], n[2], -m[1]); g = math.sqrt(sum(x * x for x in v)) or 1; v = tuple(round(x / g, 3) for x in v)
+                if metal: m = t_ * n[0] + n_ * n[1]; v = (m[0], n[2], -m[1]); g = math.sqrt(sum(x * x for x in v)) or 1; v = tuple(round(x / g, 3) for x in v)
                 else: v = nf
                 ids.append(S.setdefault((*[round(float(x), 4) for x in p], *v, round(q[0], 5), round(q[1], 5)), len(S)))
             idx += [ids[0], ids[2], ids[1]] + ([ids[0], ids[3], ids[2]] if len(ids) == 4 else [])      # (s, d, z) est un repère indirect
         V = np.array(list(S)); nv = len(V); idx = np.array(idx).reshape(-1, 3); vers = (V[:, [0, 2]] * (nf[0], nf[2])).sum(1)[idx].mean(1)
         idx = idx[np.argsort(-np.round(vers, 2), kind='stable')].reshape(-1).tolist()      # de la rue vers le fond : ce qu'un objet cache n'est pas peint pour rien
-        sortie.append({'position': V[:, :3], 'normal': V[:, 3:6], 'uv': V[:, 6:8], 'aFen': np.zeros((nv, 4)), 'idx': idx})
-        p, w, idx = [], [], []
-        for P, nom, r in self.V: idx += [len(p) + j for j in (0, 1, 2, 0, 2, 3)]; p += list(self.place(P)); w += [self._uv(self.tuiles['v-' + nom], *q, VOILE) for q in ((r[0], r[1]), (r[2], r[1]), (r[2], r[3]), (r[0], r[3]))]
-        sortie.append({'position': np.array(p), 'uv': np.array(w), 'idx': idx}); return sortie
+        return {'position': V[:, :3], 'normal': V[:, 3:6], 'uv': V[:, 6:8], 'aFen': np.zeros((nv, 4)), 'idx': idx}
+    def mailles(self):
+        """Les maillages de l'adresse : le solide de chaque palette (dehors, puis la pièce peinte avec celle du métier), les voiles. Les pièces posées n'y sont pas, sauf sans métier (T749, intérieur à part) : elles sont alors à l'adresse."""
+        sortie = [self.solide([i for i, d in enumerate(self.de) if d[0] == p and (d[1] is None or len(self.palettes) == 1)], pal, self.k.get, lambda P, N: (self.place(P), N), (self.t, self.n)) for p, pal in enumerate(self.palettes)]; p, w, idx = [], [], []
+        for P, nom, r in self.V: idx += [len(p) + j for j in (0, 1, 2, 0, 2, 3)]; p += list(self.place(P)); w += [self._uv(self.cadres[nom], *q, VOILE) for q in ((r[0], r[1]), (r[2], r[1]), (r[2], r[3]), (r[0], r[3]))]
+        return [*sortie, {'position': np.array(p), 'uv': np.array(w), 'idx': idx}]
+    def pieces(self):
+        """{nom : maillage}, chaque pièce dans son repère (x : vers la droite, y : vers le haut, z : vers la rue) ; posée plusieurs fois, sa lumière est la moyenne de ses poses."""
+        poses = {}; [poses.setdefault(p, []).append(i) for i, (_, p) in enumerate(self.de) if p is not None]; noms = {}; [noms.setdefault(self.poses[p][0], []).append(p) for p in poses]; sortie = {}
+        for nom, l in noms.items():
+            if len({len(poses[p]) for p in l}) > 1: raise SystemExit('%s : ses poses n\'ont pas les mêmes faces' % nom)
+            pareilles = dict(zip(poses[l[0]], zip(*(poses[p] for p in l))))
+            def repere(P, N): self.pose = l[0]; P, N = self.tourner(P - self.poses[l[0]][1:4], True), self.tourner(N, True); self.pose = None; return P[:, [0, 2, 1]], N
+            sortie[nom] = self.solide(poses[l[0]], self.palettes[-1], lambda i: np.mean([self.k[j] for j in pareilles[i]], 0), repere, (np.array((1.0, 0.0)), np.array((0.0, -1.0))))
+        return sortie
     def textures(self):
-        def webp(v, q, **o): b = io.BytesIO(); Image.fromarray(v).save(b, 'WEBP', quality=q, method=6, **o); return b.getvalue()
-        im = np.round(srgb(self.atlas / KM) * 255).astype(np.uint8); vo = np.round(np.concatenate([srgb(self.voiles[..., :3]), self.voiles[..., 3:]], -1) * 255).astype(np.uint8); n = 'pres-' + self.cle; self.apercu = im
-        T = [dict(nom=n, l=ATLAS[0], h=ATLAS[1], data=webp(im, 88), c=0, srgb=1, aniso=8, type='image/webp'), dict(nom=n + '-m', l=MASQUE[0], h=MASQUE[1], data=self.masque.tobytes(), c=4, plans=1, aniso=1), dict(nom=n + '-v', l=VOILE[0], h=VOILE[1], data=webp(vo, 88, alpha_quality=90, exact=True), c=0, srgb=1, aniso=4, type='image/webp')]
-        M = [dict(nom='z-' + n, base='t38-vitres', tex={'map': n, 'roughnessMap': n + '-m', 'metalnessMap': n + '-m'}, coul=[round(c * GAIN * KM, 4) for c in RENVOI]), dict(nom='z-' + n + '-v', base='nappe-eau', tex={'map': n + '-v'}, coul=[1, 1, 1], recto=1)]
-        return T, M
-    def octets_textures(self): return round(sum(l * h * 4 for l, h in (ATLAS, MASQUE, VOILE)) * 4 / 3)
+        """Les images et les matériaux de l'adresse ; ceux du métier sont dans son paquet."""
+        T, M = self.palettes[0].textures(); n = self.palettes[0].cle; vo = np.round(np.concatenate([srgb(self.voiles[..., :3]), self.voiles[..., 3:]], -1) * 255).astype(np.uint8)
+        return [*T, dict(nom=n + '-v', l=VOILE[0], h=VOILE[1], data=webp(vo, 88, alpha_quality=90, exact=True), c=0, srgb=1, aniso=4, type='image/webp')], [M, dict(nom=M['nom'] + '-v', base='nappe-eau', tex={'map': n + '-v'}, coul=[1, 1, 1], recto=1)]
+    def octets_textures(self): return self.palettes[0].octets() + round(VOILE[0] * VOILE[1] * 16 / 3)

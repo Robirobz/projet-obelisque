@@ -15,8 +15,8 @@ More ground behind an exit of the square: an entry in `ZONES` (its fiche `tools/
 - **Materials are the square's, textures the pack's:** a mesh names a square material, or a `mats` entry derived from one (`base, tex, coul, opac, uni`), so that **a zone links no new program**. The mesh carries exactly the attributes (same component counts) of the square's geometry with that material. The base is the original material, never its photo-pack variant (`hdBase`). A material the square draws only as instances may only be named by a pack model. A new base gets a `name` in the hub first. Thin bars: `grille-fer`, not `ajoure` (B886).
 - Meshes are named `zone-<nom>-<name>`. Hub meshes and materials a zone names must keep their names (`decor.md`; `zones.test.mjs` reads them).
 - Trees: the square's (`inst` with `arbre`, or `arbre-loin`: picture only) or a pack model; no solid of their own. Hub trees inside a shown area are left out. `inst` poses are x, y, z, turn, scale in the render frame; `niveaux` `[[model, metres], …]` switch with 2 m of margin, `['', m]` and a mesh's `portee` shrink to nothing over the last fifth.
-- **One zone at a time off the square** (two in a chain, below), one more only beside one that holds something movable (car, pedestrian, player); the player always gets in; **nothing teleports or vanishes in view** (`enVue`, `VUE_M` 150 m, whatever the camera's direction).
-- Life cycle (`cycle.ts`): loads within 60 m of the gate (140 m in the open Louvre chain, T499), or under 6 s away within 260 m (car: 9 s of road; one gate at a time, the one ahead; a shut barrier brakes a car, no damage: T550); frees after 20 s beyond 150 m (`FERME_D`), never with the player or something movable inside; **a load ends open or failed, then asked again** (T441: 20 s of game time without progress; rarer after 3). No zone loads at minimum sharpness, in a passage, another world or the bench. A shared car left in a zone goes home after 60 s, out of view only.
+- **One zone at a time off the square** (two in a chain, below), one more only beside one that holds something movable (car, pedestrian, player); the player always gets in; **nothing teleports or vanishes in view** (`enVue`, `VUE_M` 150 m, any camera direction).
+- Life cycle (`cycle.ts`): loads within 60 m of the gate (140 m in the open Louvre chain, T499), or under 6 s away within 260 m (car: 9 s of road; one gate at a time, the one ahead; a shut barrier brakes a car, no damage: T550); frees after 20 s beyond 150 m (`FERME_D`), never with the player or something movable inside; **a load ends open or failed, then asked again** (T441: 20 s of game time stalled; rarer after 3; T755: none page hidden). No zone loads at minimum sharpness (teleport aside), in a passage, another world or the bench. A shared car left in a zone goes home after 60 s, unseen only.
 - **Cars behind a `pietons` zone (T494):** parked cars or another car door required; in the overlap cars belong to the car zone.
 - **Server:** `PROTO` stays 1; online a zone needs `welcome.z` (`ZONES_PROTO`) at least its `proto`. It is redeployed **by hand** (`livraison.md`): until then a new place stays closed online. The relay keeps no zone state.
 - **AI lanes are global** (rue Royale lanes turn at the Saint-Honoré crossing, T194). Changing them or `AI_CARS` breaks old page/server pairs and damage ranks: read `moteur.md`, "Limits", first. Square traffic and pedestrians are never paused; local crowds sleep more than 160 m out.
@@ -29,7 +29,7 @@ More ground behind an exit of the square: an entry in `ZONES` (its fiche `tools/
 
 A `parent` zone opens from inside it; `liens` adds gates. Two loaded and drawn at most, except at a crossroads. Declare as `moteur.md`, "Chained zones", "Several openings, crossroads" (rule `catalogue`).
 - T582: several openings per pair: a `liens` entry with a `nom` each, barriers `porte-<other>-<nom>`.
-- T600: gate pieces may ship as annex packs (`paquet.annexes`, `garde`): `moteur.md`, "Gate annexes". T736: HD shops (`paquet.pres`): `devantures-hd.md`.
+- T600: gate pieces may ship as annex packs (`paquet.annexes`, `garde`): `moteur.md`, "Gate annexes". T736: HD shops (`paquet.pres`, `zones/pres.ts`): `devantures-hd.md`, "Moteur".
 - T582, T608: `carrefour` (4 neighbours) loads within 90 m, 4 zones kept, an empty one past 80 m yields; drawn: 130 calls, 240,000 triangles, 92 MiB. Stand-ins: `raccord.py`, `voisin.py`; **build child, then parent**.
 
 ## Budgets
@@ -43,7 +43,7 @@ A `parent` zone opens from inside it; `liens` adds gates. Two loaded and drawn a
 | Triangles of the zone, each copy at its level | 60,000; whole view 350,000 |
 | Textures in graphics memory | 24 MB |
 | New shader programs | 0 |
-| Build slice | under 30 ms (not held for a large texture in software, B442) |
+| Build slice | under 30 ms (large software textures excepted, B442) |
 | After closing | no solid, mesh or area left |
 
 The five Champs lieux (owner, 27 Dec): 69,000 triangles, 46 calls, 2,400,000 bytes; views unchanged.
@@ -53,7 +53,7 @@ The five Champs lieux (owner, 27 Dec): 69,000 triangles, 46 calls, 2,400,000 byt
 **Draw calls and pack room**
 - Looking back at the square: measure from the far end and mid-zone at first; `ecran` if walled; `axe` for a straight street's `repli` (T706).
 - A 280 m mesh behind the camera was drawn: cut meshes and lots into blocks (`trancher`).
-- Later passes found the pack full: leave room. Cheap savings: ground light and tint in steps of 3, foliage vertices at 1/64 m, `plans` storage.
+- Leave room in the pack. Cheap savings: ground light and tint in steps of 3, foliage vertices at 1/64 m, `plans` storage.
 
 **Hand-over at the gate**
 - Shape and colour changed at opening: far (hub) and near share one plan and one baked light; compare closed against open at the same pose.
@@ -106,8 +106,8 @@ A place is a file, not code (`docs/lieux/`: `fiche.md`, `controle.md`). **Notabl
 2. Build (with `rustc`, else slow: `moteur.md`, "Build speed"): `python3 tools/lieux/lieu.py <nom>` writes the pack `client/public/zones/<nom>-v<n>.txt`, the generated `shared/lieux/<nom>.ts` and the report. After a fiche change outside the pack: `python3 tools/lieux/lieu.py --catalogue` (no survey). Bump `paquet.version` at each pack change.
 3. Never edit `shared/zones.ts` or `shared/lieux/` by hand: the first only gathers the generated entries (`ZONES`, `ROYALE_MURS`).
 4. Control from the first pack, before any detail pass: `node test/lieu.mjs <nom>` (from `client/`; no name: every zone). Accepted defects: `client/test/lieu/exceptions.mjs`.
-5. `lieux.test.mjs` (in `--fast`) fails if catalogue or pack does not follow its fiche; `lieu.test.mjs` is the control in vitest.
-6. Look (test suites: §7): `node test/lieu.mjs <nom> --court` (5 views), `--vue x,y,cap`, `--images`: 12. `npm run check -- --lieu <nom>` is the loop.
+5. `lieux.test.mjs` (in `--fast`) fails if catalogue or pack strays from its fiche; `lieu.test.mjs` is the control in vitest.
+6. Look (§7): `node test/lieu.mjs <nom> --court` (5 views), `--vue x,y,cap`, `--images`: 12. `npm run check -- --lieu <nom>` is the loop.
 7. History: `docs/lieux/<nom>.md`.
 
 ## Limits true for any zone
@@ -119,9 +119,9 @@ A place is a file, not code (`docs/lieux/`: `fiche.md`, `controle.md`). **Notabl
 ## Files
 
 - `shared/`: `zones.ts` (gathers `ZONES`, area registry and queries; `ROYALE_MURS`), `lieux/` (generated per place: `<nom>.ts`, `index.ts`; never by hand), `world.ts` (`ouvrirZone`, `fermerZone`, gate), `walker.ts` (grid), `proto.ts` (`ZONES_PROTO`); `comportements/vie-zones.ts` (life), `comportements/assis.ts` (seated).
-- `portes.ts` (`shared/`, barriers); `client/src/zones/`: `zones.ts` (`garderZones`; load, build, gate cue), `cycle.ts`, `paquet.ts` (reader), `inst.ts` (copies and levels), `masque.ts` (hub trees hidden), `recul.ts`, `ecran.ts` (walls), `camera-mur.ts`, `deblai.ts` (`jeu.md`).
+- `portes.ts` (`shared/`, barriers); `client/src/zones/`: `zones.ts` (`garderZones`; fetch, build, cue), `cycle.ts` (life cycle), `paquet.ts` (reader), `pres.ts` (HD shops), `inst.ts` (copies), `masque.ts` (hub trees hidden), `recul.ts` (distance), `ecran.ts` (walls), `camera-mur.ts`, `deblai.ts` (`jeu.md`).
 - `client/src/jeu/`: `zones.ts`, `zones-mobiles.ts`, `vie-zones.ts`, `place-loin.ts`, `camera-mur.ts`. Elsewhere: `personnages/assis.ts` and `foule-assis.ts`, `decor/portail.ts`, `lointain.ts` (hub far scenery).
-- `tools/lieux/`: `lieu.py` (entry), `<nom>/fiche.json`, `empreinte.json`, `notables.json`, `commun/` (`volumes.py`, `maisons.py`, `facade_relief.py`, `croisee.py`, `etoile.py`, `gare.py`, `facade_gare.py`, `opera.py`, `vitrage.py`, `bulle.py`, `oeuvres.py`, `arc_etoile.py`, `arbre_voyelles.py`, `palais.py`, `scans.py`, `figures.py` (sculptures: `docs/details-louvre-sculptures.md`), `mobilier_rue.py`, `mobilier_jardin.py`, `brouillon.py`, `raccord.py`, `voisin.py`, `voir.rs`, `pignons.py`, `limite.py`, `raccord_loin.py`, `rideau_taille.py`, `fiches.py`, `profil_rue.py`, `contresens.py`, `*_pres*.py`).
+- `tools/lieux/`: `lieu.py` (entry), `<nom>/fiche.json`, `empreinte.json`, `notables.json`, `commun/` (`volumes.py`, `maisons.py`, `facade_relief.py`, `croisee.py`, `etoile.py`, `gare.py`, `facade_gare.py`, `opera.py`, `vitrage.py`, `bulle.py`, `oeuvres.py`, `arc_etoile.py`, `arbre_voyelles.py`, `palais.py`, `scans.py`, `figures.py` (`docs/details-louvre-sculptures.md`), `mobilier_rue.py`, `mobilier_jardin.py`, `brouillon.py`, `raccord*.py`, `voisin.py`, `voir.rs`, `pignons.py`, `limite.py`, `rideau_taille.py`, `fiches.py`, `profil_rue.py`, `lorette.py`, `magenta.py`, `contresens.py`, `*_pres*.py`, `facades_paix*.py`, `numeros/`: `devantures.md`).
 - `tools/map/`: `zones.py` (survey, area, pack writer), `zones_outils.py` (light, walls, ground, atlas), `zones_madeleine.py`, `zones_royale*.py` (`_facades`, `_eglise`, `_sculpture`, `_platanes`), `zones_tuileries*.py` (`_feuil`, `_statues`), `releves.py`, `opencities.py`; needs numpy, pillow.
 - `client/public/zones/`, `server/index.ts` (`lieu`, `rappelerVoitures`), `deploy/publication.mjs`.
 
@@ -130,6 +130,6 @@ A place is a file, not code (`docs/lieux/`: `fiche.md`, `controle.md`). **Notabl
 Vitest (`client/test/`).
 
 - `notables.test.mjs`, `lieu.test.mjs` (`controle.md`), `lieu/` (its rules), `lieux.test.mjs` (fiche, catalogue, packs), `lieu.mjs` (`--court`, `--vue`, `--images`; `--neuf`: 75 % warning).
-- Engine: `zones.test.mjs`, `zones-moteur.test.mjs`, `zones-cycle.test.ts`, `zones-mobiles`, `t494`, `t710-rangs` (`.test.mjs`), `zones-chaine`, `zones-boucle` (`.test.mjs`), `t383-`, `t389-`, `t402-`, `t455-raccord`, `t499-chaine`, `t709-seze`, `t504-boucle`, `t695-niveau`, `t582-carrefour` (`t582-essai.mjs`), `t608-carrefour`, `t600-annexes`, `t442`, `t451-relief`, `t452`, `t384-maisons`, `t492-scans`, `t633-opencities`, `t625-raccord`, `t680-`, `t681-`, `t685-`, `t686-raccord`, `zones-ecran.test.ts`, `place-loin.test.ts`, `camera-mur.test.ts`, `vie-zones.test.ts`, `assis.test.ts`, `t286-parasols`, `t286-autos`, `t286-entree`, `t441-`, `t550-portes`, `t668b-portes`, `t551-finitions`, `t571-pignons`, `t571-rues`, `t602-rasant`, `t651-` to `t656-`, `t678-debouches`, `t720-voir`, `t736-`, `t737-`, `t606-`, `t682-`, `t680-bordures` (`.test.mjs`), `relais.test.mjs`.
-- Places: `t6*-amsterdam`, `t6*-clichy`, `havre`, `tuileries.test.mjs`, `t285`, `t287` (garden); `t580-grilles`, `t260`, `t271`, `t282`, `t284`, `t302` (rue Royale) (`.test.mjs`).
+- Engine: `zones.test.mjs`, `zones-moteur.test.mjs`, `zones-cycle.test.ts`, `zones-mobiles`, `t494`, `t710-rangs` (`.test.mjs`), `zones-chaine`, `zones-boucle` (`.test.mjs`), `t383-`, `t389-`, `t402-`, `t455-`, `t499-`, `t709-`, `t504-`, `t695-`, `t582-carrefour` (`t582-essai.mjs`), `t608-carrefour`, `t600-annexes`, `t442`, `t451-relief`, `t452`, `t384-`, `t492-`, `t633-opencities`, `t625-raccord`, `t680-`, `t681-`, `t685-`, `t686-raccord`, `zones-ecran.test.ts`, `place-loin.test.ts`, `camera-mur.test.ts`, `vie-zones.test.ts`, `assis.test.ts`, `t286-`, `t739-`, `t441-`, `t550-portes`, `t668b-portes`, `t551-finitions`, `t571-`, `t602-rasant`, `t651-` to `t656-`, `t678-debouches`, `t720-voir`, `t736-`, `t737-`, `t741-`, `t744-`, `t606-`, `t682-`, `t680-bordures` (`.test.mjs`), `relais.test.mjs`.
+- Places: `t6*-amsterdam`, `t6*-clichy`, `havre`, `tuileries.test.mjs`, `t285`, `t287` (garden); `t580-`, `t260`, `t271`, `t282`, `t284`, `t302` (rue Royale) (`.test.mjs`).
 - `zones.mjs` (browser).

@@ -61,9 +61,9 @@ export function gradientPente(x: number, y: number, out: Gradient): Gradient {
 
 /** La hauteur d'un corps ou d'un engin. `z` : ses pieds ou ses roues ; `air` : il vole ; `choc` : vitesse d'arrivée sur la surface à ce
  *  pas (m/s, perpendiculaire), 0 sinon. */
-export interface Relief { z: number; vz: number; air: boolean; choc: number; /** montée par mètre parcouru au pas précédent, sur la surface */ pente?: number; /** vitesse à plat d'un rebond hors d'un obstacle (rebondir) */ bx?: number; by?: number }
+export interface Relief { z: number; vz: number; air: boolean; choc: number; /** montée par mètre parcouru au pas précédent, sur la surface */ pente?: number; /** vitesse à plat d'un rebond hors d'un obstacle (rebondir) */ bx?: number; by?: number; /** rebonds de suite */ nb?: number }
 export const relief = (): Relief => ({ z: 0, vz: 0, air: false, choc: 0 });
-export function razRelief(r: Relief): void { r.z = r.vz = r.choc = 0; r.air = false; r.pente = 0; r.bx = r.by = undefined; }
+export function razRelief(r: Relief): void { r.z = r.vz = r.choc = 0; r.air = false; r.pente = 0; r.nb = 0; r.bx = r.by = undefined; }
 const gr: Gradient = { gx: 0, gy: 0 };
 export interface Mobile { x: number; y: number; vx: number; vy: number }
 
@@ -109,17 +109,49 @@ export function pasRelief(r: Relief, s: Mobile, x0: number, y0: number, envol: b
   }
   return true;
 }
-/** Retombé sur un obstacle (un bassin, un mur) : un rebond le porte jusqu'à la place libre la plus proche, sans jamais sauter d'un
- *  endroit à l'autre. `libre(x, y)` : on peut s'y poser ; `ici` : là où il est suffit. Vrai s'il repart. */
-export function rebondir(r: Relief, s: Mobile, ici: boolean, libre: (x: number, y: number) => boolean): boolean {
-  if (ici) return false;
+/** Ce qu'une poussée du décor ajoute au plus (m) au chemin d'un pas : au-delà (tombé au milieu d'un arbre, d'un massif), elle s'étale sur les pas
+ *  suivants, sans saut (B1100). `d` : le chemin fait, `v` : la vitesse du corps ; la part de ce chemin à garder, 1 le plus souvent. */
+const POUSSEE = 0.15;
+export const etale = (d: number, v: number, dt: number): number => d > v * dt + POUSSEE ? (v * dt + POUSSEE) / d : 1;
+const REBONDS = 3;
+/** Le long d'un rebond, un point essayé tous les PAS_VOL m ; il garde CLAIR m au-dessus de la surface, sauf à ses deux bouts. */
+const PAS_VOL = 0.3, CLAIR = 0.05, PAS_T = 1 / 60, ENTRE = 0.04;
+// le vol parti de `r.z` à la vitesse `vz` passe-t-il ? 1 oui, 0 la surface le rattrape (plus haut, il passerait), -1 un obstacle le ferme
+function volLibre(r: Relief, s: Mobile, x: number, y: number, t: number, vz: number, entre: (x: number, y: number, z: number) => number): number {
+  const dx = x - s.x, dy = y - s.y, n = Math.ceil(det.hypot(dx, dy) / PAS_VOL);
+  let avant = entre(s.x, s.y, r.z);
+  for (let i = 1; i < n; i++) {
+    const u = i / n, q = u * t, z = r.z + vz * q - G * q * (q + PAS_T) / 2, h = hauteurPente(s.x + dx * u, s.y + dy * u);
+    if (z < h + (h > 0 ? CLAIR : 0)) return 0;
+    // parti de l'intérieur d'un obstacle haut, il en sort : l'enfoncement ne fait que décroître
+    const e = entre(s.x + dx * u, s.y + dy * u, z); if (e > ENTRE && e >= avant) return -1;
+    avant = e;
+  }
+  return 1;
+}
+/** Retombé sur un obstacle (un bassin, un mur) : un rebond le porte jusqu'à la place libre la plus proche, sans jamais sauter d'un endroit à
+ *  l'autre. `libre(x, y)` : on peut s'y poser ; `entre(x, y, z)` : de combien (m) on y entre dans un obstacle, en vol à cette hauteur ; `ici` : là où il est suffit. Vrai s'il repart. Le vol est
+ *  choisi pour arriver : au-dessus de la surface, loin des obstacles ; sinon il touchait la face au pas suivant, les rebonds se perdaient en trois pas et
+ *  le sol jetait la voiture dehors d'un coup (B1100). Chaque rebond de suite monte plus haut (une voiture a pu l'arrêter) ; après REBONDS, il reste au
+ *  sol, d'où les règles du sol le dégagent : sinon il rebondirait sans fin, sans pouvoir descendre (B1091). */
+export function rebondir(r: Relief, s: Mobile, ici: boolean, libre: (x: number, y: number) => boolean, entre: (x: number, y: number, z: number) => number): boolean {
+  const nb = r.nb ?? 0;
+  if (ici || nb >= REBONDS) { r.nb = 0; return false; }
+  // les caps qu'un obstacle ferme, un bit chacun
+  let fermes = 0;
   for (let d = 0.5; d <= 36; d += 0.5) for (let k = 0; k < 24; k++) {
+    if (fermes >> k & 1) continue;
     const c = det.cos(k * Math.PI / 12), n = det.sin(k * Math.PI / 12), x = s.x + c * (d + 0.6), y = s.y + n * (d + 0.6);
     if (!libre(s.x + c * d, s.y + n * d) || !libre(x, y)) continue;
-    const t = Math.max(0.45, d / 10);
-    r.air = true; r.bx = s.vx = (x - s.x) / t; r.by = s.vy = (y - s.y) / t; r.vz = (hauteurPente(x, y) - r.z) / t + G * t / 2;
-    return true;
+    for (let q = 0, t = Math.max(0.45, d / 10) * (1 + nb / 2); q < 4; q++, t *= 1.3) {
+      const vz = (hauteurPente(x, y) - r.z) / t + G * t / 2, v = volLibre(r, s, x, y, t, vz, entre);
+      if (v < 0) { fermes |= 1 << k; break; }
+      if (v === 0) continue;
+      r.nb = nb + 1; r.air = true; r.bx = s.vx = (x - s.x) / t; r.by = s.vy = (y - s.y) / t; r.vz = vz;
+      return true;
+    }
   }
+  r.nb = 0;
   return false;
 }
 /** Sous cette hauteur (m), un obstacle (margelle de bassin) se survole de tout envol, même en fin de course : on retombe dessus. */

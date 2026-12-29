@@ -42,6 +42,8 @@ describe('T737b : le public du Grand Prix', () => {
   it('T757 : deux porteurs de drapeau à la ligne, un de chaque côté : le vert du départ, le damier de l\'arrivée', async () => {
     expect(PORTEURS.map(p => p.damier)).toEqual([false, true]);
     const [a, b] = PORTEURS.map(p => projeter(p.x, p.y)); expect(a.ecart * b.ecart).toBeLessThan(0);
+    // le damier se tient avant le portique : après, son montant le cache à qui arrive
+    expect(b.s).toBeLessThan(DEPART_S - 3);
     for (const q of [a, b]) { expect(Math.abs(q.s - DEPART_S)).toBeLessThan(8); expect(Math.abs(q.ecart) - bordure(q.s)).toBeGreaterThan(0.45); }
     // la marche ne touche ni un mur, ni un arbre, ni la porte de la cabine, ni un spectateur
     const solides = STATICS.filter(s => s.tag !== 'gp'), p = await lire(HOTE); deblayer(p, distanceCouloir, 0, 1); solides.push(...p.sim.solides);
