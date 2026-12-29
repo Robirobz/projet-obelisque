@@ -1,5 +1,7 @@
 // T823, étape 5 : l'horizon au sud de la place du Louvre et le branchement des boutiques, sur le paquet livré, en mètres du jeu (x à l'est, y au nord).
+import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
+import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { nomPaquet } from '@shared/zones';
 import { deBase64, decompresser, lirePaquet } from '../src/zones/paquet';
@@ -43,4 +45,20 @@ describe('T823 : les boutiques de `colonnade`', () => {
   const dessines = fs.readdirSync(dossier).filter(f => f.endsWith('.py')).map(f => fs.readFileSync(new URL(f, dossier), 'utf8')).filter(t => /^LIEU = 'colonnade'/m.test(t));
   it('une clef par commerce du tableau', () => { expect(clefs.sort()).toEqual(['v_cafearts', 'v_cafpy', 'v_fumoir', 'v_ocaras', 'v_paristourisme', 'v_qj', 'v_ripaille']); });
   it('le paquet n\'a de feuille de boutiques que si un numéro en dessine une', () => { expect(paquet.mailles.some(m => m.nom.startsWith('colonnade-boutiques'))).toBe(dessines.length > 0); });
+});
+
+const python = (code, ...args) => spawnSync('python3', ['-c', code, ...args], { encoding: 'utf8', env: { ...process.env, PYTHONDONTWRITEBYTECODE: '1' } });
+describe.skipIf(python('import numpy, PIL').status !== 0)('T823 : le constructeur de l\'horizon', () => {
+  // `Horizon` ne passe pas par `Fleuve.__init__` : un champ ajouté au fleuve pour `pontneuf` cassait `lieu.py colonnade`.
+  it('se sert des sorties de `Fleuve` sans les sculptures du Pont Neuf', () => {
+    const r = python(`
+import sys
+sys.path[:0] = [sys.argv[1] + '/commun', sys.argv[1] + '/../map']
+from unittest.mock import MagicMock
+import colonnade_horizon as CH
+lieu = MagicMock(); lieu.FA.soleil.attrs, lieu.FA.soleil.fixes = {'position': 3}, {}
+H = CH.Horizon(lieu)
+print(H.textures(), H.copies())`, path.resolve(import.meta.dirname, '../../tools/lieux'));
+    expect(r.stderr).toBe(''); expect(r.stdout.trim()).toBe('[] []');
+  });
 });
