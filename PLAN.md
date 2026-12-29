@@ -48,7 +48,7 @@ One row per street being built, kept by its own branch (owner, 28 Dec). Read eve
 | rue:capucines (bd des Capucines, début du bd des Italiens) | `claude/peaceful-carson-rl6lf8` | relevé et brouillon | `garnier` → `capucines` (507 ; 893), n (0,76 ; 0,65), voitures | `garnier` |
 | rue:montmartre (fin du bd des Italiens, carrefour Drouot, bd Montmartre) | `claude/peaceful-carson-rl6lf8` | relevé et brouillon | `capucines` → `montmartre` (783 ; 1126), n (0,76 ; 0,65), voitures |  |
 | rue:poissonniere (fin du bd Montmartre, bd Poissonnière) | `claude/peaceful-carson-rl6lf8` | relevé et brouillon | `montmartre` → `poissonniere` (1109 ; 1291), n (0,977 ; 0,211), voitures |  |
-| rue:bonnenouvelle (grand cinéma, bd de Bonne-Nouvelle) | `claude/peaceful-carson-rl6lf8` | 0 % | `poissonniere` → `bonnenouvelle` (1466 ; 1366), n (0,979 ; 0,203), voitures |  |
+| rue:bonnenouvelle (grand cinéma, bd de Bonne-Nouvelle) | `claude/peaceful-carson-rl6lf8` | relevé et brouillon | `poissonniere` → `bonnenouvelle` (1466 ; 1366), n (0,979 ; 0,203), voitures |  |
 | rue:saintdenis (portes Saint-Denis et Saint-Martin) | `claude/peaceful-carson-rl6lf8` | relevé, brouillon, deux arcs | `bonnenouvelle` → `saintdenis` (1797 ; 1416,5), n (0,996 ; 0,091), voitures |  |
 | rue:saintmartin (théâtres, bd Saint-Martin) | `claude/peaceful-carson-rl6lf8` | 0 % | `saintdenis` → `saintmartin` (2128,6 ; 1458), n (0,993 ; 0,121), voitures |  |
 | rue:republique (place de la République) | `claude/peaceful-carson-rl6lf8` | 0 % | `saintmartin` → `republique` (2550 ; 1553,5), n (0,977 ; 0,215), voitures |  |
@@ -63,6 +63,8 @@ Closed rows, each with its reason: "Backlog clos" in `PLAN-archive.md`.
 | B1201 | `capucines`: stubs of the rues Louis-le-Grand (10 m) and du Helder (8 m) too short; shop names and banks not cross-checked (T800) |
 | B1202 | `genre: boulevard` with `repere` loses the hand-kept `aire` (`brouillon.py`); `montmartre` works around it with `genre: rue` (T801) |
 | B1203 | Buildings under 100 m² get no solid (people walk through), and two touching `aire` boxes leave a gap (T801, `montmartre`) |
+| B1206 | `bonnenouvelle`, at its connection: write `parent` `poissonniere`, `fermeture` barrier and `porte` -2; its 37 shops still to cross-check (T803) |
+| B1207 | `bonnenouvelle`: draw the big cinema and the raised south pavement (wall, railing, steps); today the area stops at 8.2 m, lined with posts (T803) |
 | B1208 | `saintdenis`: traffic around the two arches not modelled; driving through the arch bollards never tried (T804) |
 | B1209 | `saintdenis`: "independent (real)" given to the shops as a block, new names not searched on the web: go through them again with `qui_est_la.py` before the shop fronts (T804) |
 | B1216 | Connection `garnier` → `capucines`: remove the `garnier` façade that closes the boulevard des Capucines (x 523–532, y 892–927) and its line in `CONNUS` of `t715-murs` |
