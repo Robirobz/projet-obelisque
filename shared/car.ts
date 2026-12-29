@@ -5,7 +5,7 @@ const VERS = { x: 0, y: 0 };
 import { spareHidden } from './proto';
 import { boxU, boxV, KNOCK_SPEED, PROP_DRAG, propNearest, staticGap, staticZ, STATICS, turnX, turnY, WORLD, type Prop, type SolidShape, type StaticShape } from './world';
 import { G } from './looping';
-import { estPente, gradientPente, pasRelief, rebondir, volAuDessus, type Gradient, type Relief } from './pentes';
+import { estPente, etale, gradientPente, pasRelief, rebondir, volAuDessus, type Gradient, type Relief } from './pentes';
 
 export interface CarConfig {
   maxSpeed: number;        // m/s
@@ -235,8 +235,12 @@ const passe = (s: CarState, sh: StaticShape): boolean => sh.horsVoitures === tru
 
 /** T594 : en vol, ni moteur ni volant : elle poursuit sur son élan, arrêtée par ce qui monte jusqu'à elle et par les bords du monde. */
 export function planer(s: CarState, c: CarConfig, dt: number): void {
+  const x0 = s.x, y0 = s.y, v = det.hypot(s.vx, s.vy);
   s.hit = 0; s.steer = 0; s.ax = s.x; s.ay = s.y; s.vol = true;
   avance(s, c, dt);
+  // une poussée trop longue du décor (tombée au milieu d'un arbre) s'étale sur les pas suivants
+  const k = etale(det.hypot(s.x - x0, s.y - y0), v, dt);
+  s.x = x0 + (s.x - x0) * k; s.y = y0 + (s.y - y0) * k;
   s.vf = s.vx * det.cos(s.h) + s.vy * det.sin(s.h); s.slip = 0;
 }
 /** Part de la pesanteur qui freine sur une pente : assez douce pour monter les 50° d'une pyramide à la vitesse d'un pouce. */
@@ -256,7 +260,10 @@ export function reliefAuto(s: CarState, r: Relief, x0: number, y0: number, menee
   s.z = r.z; s.vol = r.air;
   const pose = volait && !r.air;
   // retombée dans un solide (un bassin) : elle rebondit jusqu'à la place libre
-  if (pose && rebondir(r, s, enfonce(s, s.x, s.y, s.h) <= RENTRE, (x, y) => enfonce(s, x, y, s.h) <= COINCE)) s.vol = true;
+  if (pose) {
+    const entre = (x: number, y: number, z: number): number => { s.vol = true; s.z = z; const e = enfonce(s, x, y, s.h); s.vol = false; s.z = r.z; return e; };
+    s.vol = rebondir(r, s, enfonce(s, s.x, s.y, s.h) <= RENTRE, (x, y) => enfonce(s, x, y, s.h) <= COINCE, entre);
+  }
   if (!r.air && menee && r.z > 0.3) freinePente(s, dt);
   return pose;
 }

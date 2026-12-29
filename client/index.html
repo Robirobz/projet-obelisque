@@ -66,8 +66,10 @@
     etat(mot('fraisRecherche', 'Recherche de la dernière version…'));
     publiee().then(function (v) {
       if (mien !== tour) return;
+      // T755 : à jour, le motif (« recharge le jeu ») contredirait la réponse : il n'est pas répété
+      if (v && v === id) return dire(mot('fraisAJour', 'Tu as déjà la dernière version.'));
       etat(!v || !forme.test(id) ? mot('fraisInconnue', 'Version publiée inconnue : ce site ne donne pas de numéro de version.')
-        : v === id ? mot('fraisAJour', 'Tu as déjà la dernière version.') : mot('fraisNeuve', 'Une version plus récente existe.'));
+        : mot('fraisNeuve', 'Une version plus récente existe.'));
     }, function () { if (mien === tour) etat(mot('fraisChercheRate', 'Pas de réseau : impossible de chercher la dernière version.')); });
   }
   function fermer() { tour++; if (coupe) coupe.abort(); el('frais').classList.remove('on'); }
@@ -94,8 +96,11 @@
         publiee().then(suite, function () { suite(''); });
       });
     }).then(function (v) {
+      // T755 : ANNULER pendant l'attente : rien n'est effacé
+      if (mien !== tour) return clearTimeout(minuterie);
       // les photos, les personnes et les lieux gardés par le jeu : ils se retéléchargeront
       var vider = typeof caches === 'undefined' ? Promise.resolve() : caches.keys().then(function (noms) {
+        if (mien !== tour) return;
         return Promise.all(noms.filter(function (n) { return n.indexOf('obelisque-') === 0; }).map(function (n) { return caches.delete(n); }));
       }).catch(function () {});
       return vider.then(function () {
