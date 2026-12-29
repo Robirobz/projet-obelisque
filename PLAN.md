@@ -30,8 +30,10 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 | T763 | Grand Prix: AI racers about 10 s a lap faster (owner, 29 Dec) | doing | builder-gameplay | `piloter` |
 | T764 | Grand Prix online: waiting room, 2 to 8 (owner, 29 Dec) | review | builder | Remains: redeploy server, two iPhones, `multi` |
 | T765 | Grand Prix: absolute record of the best lap, in Postgres like the biathlon (owner, 29 Dec) | review | builder-gameplay | `reseau.md`. Every lap traced, replayed, sent; board, announcement. Remains: redeploy the server. Not seen in game or iPhone |
+| T733 | Grand Prix on the Champs-Élysées (owner, 28–29 Dec; with T734, T735, T736b, T737b, T756) | review | builder | `jeu.md`. Left: online (B1063), render tests (B1064), frame time, which place fails on his phone |
+| T759 | Grand Prix: DRS button, 232 spectators, two waving flags, « Quitter » (owner, 29 Dec) | review | builder-gameplay | `jeu.md`. DRS within 1 s behind a rival, four zones, not on lap 1. Green flag waves 8 s from the green light, chequered from the leader's last 250 m on; at rest otherwise. Not seen on an iPhone; frame time, `passage.mjs`, `noel.mjs` not run |
+| T743 | HD fronts: unlit inside, same picture. Owner sees no difference (29 Dec). Frame time ×0.86 (one shop full screen), ×0.96 (10 m). Left: fresh-eyes review, iPhone | review | builder-devanture | T737; `devantures-hd.md` |
 | T760 | Loading screen: phrases never cut, the street of the drawing is the bar (owner, 29 Dec) | review | builder-visual | `performance.md`. Not seen on iPhone or WebKit |
-| T743 | HD fronts: unlit inside, same picture | todo | builder-devanture | T737 |
 | T740 | `paix`: the other façades | todo | builder-visual | Textures full (`docs/lieux/paix.md`) |
 | T751 | Godot no. 41, Sonnet front agent (`devantures.md`); then assemble | doing | builder-devanture-simple | T746 |
 | T580 | Louvre follow-ups (owner, 27 Dec) | review | builder-visual | PR #319, #320 reviewed; B1070 last. What is left for a player: B1120, B1121, B1122, the rest in `louvre.md`. iPhone, frame time not verified. B876: evocations kept unless the owner says otherwise |

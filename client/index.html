@@ -182,6 +182,8 @@ canvas#gl{position:fixed;inset:0;width:100%;height:100%;display:block;background
 .soleil,.rayons{left:calc(50% - 108*var(--u));bottom:calc(88*var(--u));width:calc(216*var(--u));height:calc(216*var(--u));border-radius:50%;background:#fff3d3;transform-origin:50%;animation:q-sou 3.4s ease-in-out infinite alternate}
 .rayons{background:none;opacity:.3;animation:q-ray 48s linear infinite}
 .rayons svg{transform:scale(1.85)}
+/* T760 : la chaussée, sous .rue : une pièce du dessin, posée avant .soir pour prendre sa lumière */
+.chau{left:0!important;right:0;width:auto!important;height:calc(30*var(--u));background:#dcbd8d}
 .soir{inset:-50vh 0!important;width:auto!important;background:radial-gradient(circle at 50% 45%,rgba(255,214,110,.3),rgba(240,130,60,.24) 40%,rgba(196,72,78,.32));transition:opacity 2.5s}
 .pou{opacity:0;animation:q-pou .9s ease-out backwards}
 .nuage{animation:q-der 46s ease-in-out infinite alternate}
@@ -222,13 +224,16 @@ canvas#gl{position:fixed;inset:0;width:100%;height:100%;display:block;background
 @keyframes q-tou{0%,8%{transform:none}45%,to{transform:rotate(-360deg)}}
 @keyframes q-par{0%,to{opacity:0}40%,70%{opacity:1}}
 @keyframes q-tre{to{transform:translateY(-.8px)}}
-.bas{position:relative;padding:16px calc(14px + var(--sr)) calc(12px + var(--sb)) calc(14px + var(--sl))}
-.dits{height:1.4em;overflow:hidden}
+.bas{position:relative;padding:6px calc(14px + var(--sr)) calc(12px + var(--sb)) calc(14px + var(--sl))}
+/* T760 : la fenêtre garde la place de --l lignes, de quoi loger la plus longue phrase de toute langue (essai : ecran-charge.test.mjs) ; une
+   phrase courte y est centrée, ce qui l'espace de la rue et du temps restant */
+.dits{--l:2;line-height:1.25;height:calc(var(--l)*1.25em + .3em);overflow:hidden}
 .dits p{margin:0;will-change:transform,opacity}
-.dits span{height:1.4em;display:flex;align-items:center;justify-content:center}
+.dits span{height:calc(var(--l)*1.25em + .3em);display:flex;align-items:center;justify-content:center;text-wrap:balance}
+#charge .panne,#charge .lent{margin-top:10px}
 /* T760 : la rue du dessin est la barre. --p, de 0 à 1 : le bitume (i) et la voiture (s) avancent ensemble, le nez de la voiture au bout du
    parcours ; départ et drapeau se comptent depuis les bords de l'écran, jamais en unités du dessin, qui déborde */
-.rue{position:absolute;left:0;right:0;bottom:calc(-24*var(--u));height:calc(30*var(--u));background:#dcbd8d;--d:calc(var(--sl) + 82*var(--u));--f:calc(var(--sr) + 36*var(--u))}
+.rue{position:absolute;left:0;right:0;bottom:calc(-24*var(--u));height:calc(30*var(--u));--d:calc(var(--sl) + 82*var(--u));--f:calc(var(--sr) + 36*var(--u))}
 .rue>*,.rue i:before{position:absolute;top:0;bottom:0}
 .rue i,.rue s{left:var(--d);right:var(--f);transform:translateX(calc(var(--p,0)*100%));transition:transform 1.1s cubic-bezier(.3,.6,.3,1)}
 .rue i:before{content:"";right:calc(100% + 36*var(--u));width:100vw;background:#5d5566}
@@ -236,12 +241,12 @@ canvas#gl{position:fixed;inset:0;width:100%;height:100%;display:block;background
 .rue b{right:calc(var(--f) - 10*var(--u));width:calc(10*var(--u));background:repeating-conic-gradient(var(--ink) 0 25%,#fff 0 50%) 0 0/calc(10*var(--u)) calc(10*var(--u))}
 #charge .but{top:auto;bottom:calc(28*var(--u));right:calc(var(--f) - 29*var(--u));width:calc(27*var(--u))}
 .rue s div{position:absolute;right:100%;bottom:calc(3*var(--u));width:calc(74*var(--u));color:#c9402f;animation:q-tre .32s ease-in-out infinite alternate}
-.reste{height:1.3em;margin-top:10px;font-size:14px;font-weight:600;font-variant-numeric:tabular-nums}
+.reste{min-height:1.3em;font-size:14px;font-weight:600;font-variant-numeric:tabular-nums}
 #charge .panne,#charge .lent,#charge button,#charge .tourne,#charge.panne .dits,#charge.panne .rue>:not(u),#charge.panne .reste,#charge.lent .dits{display:none}
 #charge.panne .panne,#charge.lent .lent,#charge.panne button,#charge.lent button{display:block}
 #charge button{margin:8px auto 0;min-height:48px;padding:0 26px;border-radius:14px;border:2px solid var(--ink);background:var(--ink);color:#fff;font:inherit;letter-spacing:1px}
 #charge .tourne{font-size:14px;font-weight:600;opacity:.8;margin-top:10px}
-@media (orientation:portrait){.dits,.dits span{height:2.7em}.bas{padding-bottom:22vh}}
+@media (orientation:portrait){.dits{--l:3}.reste{min-height:2.6em}.bas{padding-bottom:22vh}}
 @media (orientation:portrait) and (pointer:coarse){#charge .tourne{display:block}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 /* T473 : mouvement réduit, l'écran de chargement vit quand même, par des fondus seulement */
@@ -421,6 +426,7 @@ coe 26 50:#d8433aM13 25C-4 13 3-2 13 5c10-7 17 8 0 20z~2a2233 .7 M13 25v24`.spli
 0 0 0 0 0 sol
 1 -620 -46 1240 so3 f
 2 -620 -46 1240 so4 f
+0 0 -24 0 0 chau
 86 0 0 0 0 soir
 55 -420 40 840 trb trace
 44 -612 56 58 tre g=
