@@ -61,7 +61,7 @@ Relus ligne par ligne contre les paquets du 29 déc. (T710, suites). Clos et ôt
 
 Ce qu'un joueur peut voir, du plus au moins visible :
 
-- B978 : carrefour Magenta, kiosque de s 84, magasin de cycles, second front d'Orvia Emploi, n° 55 et 76 non posés ; deux mâts à crosse refusés rive nord, aucun n'a de lueur la nuit.
+- B978 : carrefour Magenta, kiosque de s 84, magasin de cycles, second front d'Orvia Emploi, n° 55 et 76 non posés ; un mât à crosse refusé rive nord, aucun n'a de lueur la nuit.
 - B959, reste : croix de livraison, zigzag d'un arrêt à gauche, « PAYANT » : aucune source ne donne leur place.
 - B1014, B973 : `fayette` / `opera`, porte fermée, le sol passé la ligne est celui d'`opera` et change à l'ouverture ; trois points de bordure sur 25 à la ligne.
 - B958 : `maubeuge1`, pan clair au bout de la rue Lamartine (non repris en B1080) ; arêtes sans façade au-delà de 47 m.

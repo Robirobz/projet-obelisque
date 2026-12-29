@@ -9019,3 +9019,13 @@ Détail dans `docs/lieux/peletier.md` (« B1080 ») et `docs/lieux/maubeuge3.md`
 - **Essais** : `t1084-bassins` (22 ; 18 échouent sur l'ancien code), `t580-bassins` resserré à 1,2 m partout.
 - **Page** : 4 347 322 à 4 347 660 octets.
 - **Pas vérifié** : iPhone, temps de calcul par pas, plusieurs téléphones, tests de rendu ; le jeu n'a pas été ouvert.
+
+## B1082 : maubeuge3, arbres du boulevard de Magenta et rive nord (29 déc., builder-visual)
+
+Détail dans `docs/lieux/maubeuge3.md` (« B1082 »).
+
+- **Cause** : la fiche coupait les arbres à 40 m et deux murs fermaient le boulevard à 60 et 48 m ; le relevé avait les arbres.
+- **Fluidité** : aucun appel de plus, 3 367 triangles de plus au pire. Le vrai coût d'un arbre est la surface de ses cartes à trous : ordre du plus près au plus loin, trois cartes d'une face au-delà de 62 m ; surface comptée hors du jeu sur les triangles du paquet, pas mesurée en temps d'image.
+- **Piège** : le GPS d'une photo à 360° se trompe de 2 à 3 m. Recaler les objets lus sur la bordure du plan de voirie avant de les poser ; `p_feux` ne refuse pas la chaussée, un feu y était tombé.
+- **Piège** : deux lieux qui se montrent l'un l'autre (`maubeuge3`, `maubeuge4`) ne se bâtissent pas à une version neuve : copier l'ancien paquet sous le nouveau numéro, puis rebâtir en alternance jusqu'à ce que rien ne change.
+- **Essai** : `b1082.test.mjs` (4), rouges sur le paquet v13.

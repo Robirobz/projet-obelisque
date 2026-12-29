@@ -96,4 +96,4 @@ Rebâti parce qu'il montre le sol de `maubeuge3` v13 à sa porte ; rien d'autre 
 
 ## B1082 (29 déc., paquet v11)
 
-Rebâti parce qu'il montre le carrefour, les arbres et la rive nord de `maubeuge3` v14 à sa porte ; rien d'autre ne change. @@M4@@
+Rebâti parce qu'il montre le carrefour, les arbres et la rive nord de `maubeuge3` v14 à sa porte ; rien d'autre ne change. Seuls les maillages et images `repli-*` ont changé d'octets.
