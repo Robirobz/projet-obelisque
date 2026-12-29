@@ -9776,3 +9776,10 @@ Préalable à T777–T780. Détail d'usage : `docs/lieux/devantures-hd.md`, « U
 - Premier jet à 5 167 triangles dedans pour 10,6 m. Ramené à 4 483 en choisissant : totems à quatre montures au lieu de cinq, une tête remplacée par une monture sur socle, tranche retirée aux seuls fils de métal (2 mm), sol à mailles un peu plus larges.
 - Passages au banc : 1, l'échelle de lecture peinte sortait à l'envers une fois sur deux (mur lu en aller et retour) : il est repris du début ; cercles trop fins et trop pâles à 1 m, épaissis et foncés ; 2, galerie de toutes les pièces restantes, de près ; 3, banc officiel.
 - Pièces qui se traversent : boîte d'essai dans le pied de l'échelle, miroir enfoncé de 12 mm dans le bureau, puis, trouvés par la sonde de T850 et invisibles sur nos images, branches dans les contremarches des gradins et au travers de la planche des totems. Gradin propre au métier (marches de 17 cm), planche de totem plus étroite qu'une monture. La sonde ne signale plus rien sur les deux démonstrations ni sur la boutique modèle.
+## T842 : intérieur partagé des halls d'hôtel (29 déc.)
+
+- `metier_hotel.py` : 32 pièces, 7 389 triangles en tout, deux styles de salle dans un atlas de 704 × 640 (2,43 Mio). Aucune adresse, donc aucune image à plat à refaire. Dans l'axe de la porte : l'escalier peint en perspective, ou l'ascenseur.
+- Premier jet à 6 220 triangles dedans pour 10,8 m. Ramené à 4 410 : profils jamais vus sous le guéridon et le lustre, côtés en trop, puis moins de meubles (palmier, une bergère et une lampe retirés de la démonstration).
+- `salle` tournait sans fin quand un tour de mur tombait à 1e-16 près sur la fin du papier peint : corrigé, le reste nul passe à la reprise suivante.
+- Vu de près, corrigé : jour entre le plateau de la table basse et son chant, veine rayonnante du marbre (`disque`, en lames parallèles), arceaux du chariot anguleux, fleurs des rameaux toutes carrées, tableaux de côté cachés derrière le mur (il est à 6 cm du bord).
+- Sonde de T850 passée : rien ne se traverse, sièges tournés vers leur table, dans les deux démonstrations et la boutique modèle. Pièces `-soleil` pas vues sur une façade au soleil.

@@ -524,6 +524,42 @@ Défauts laissés : les reflets de la vitre tachent les murs de côté unis et l
 
 **Défauts** : les montures des murs sont peintes, plates de biais et de près ; au-delà de 3,45 m le mur se répète, donc l'échelle peinte aussi : trois fois autour d'une boutique de 4,6 m, ne pas ajouter `echelle` devant l'une d'elles ; les fils de métal n'ont pas de tranche ; les bouts du comptoir vitré sont pleins, comme aux bijoux. Les pièces ont été vues de près au banc (29 déc.), sauf `rampe`, `suspension` et `applique`, reprises des bijoux et vues ici de loin, et les `-soleil`, vues nulle part.
 
+### Les halls d'hôtel (T842)
+
+`tools/lieux/commun/metier_hotel.py`, métier `hotel` : grands hôtels et petits hôtels de charme. Aucune adresse encore ; vu au banc seulement. C'est un salon vu à travers la vitre, pas un étalage.
+
+- **Ce qui se lit** : à 8 m, l'escalier rouge entre deux rideaux ou la porte d'ascenseur en laiton, le lustre, le casier à clés ; à 3 m, comptoir, sièges, bouquet, lampes, damier ou parquet.
+- **Deux styles** dans le même atlas, `salle(A, style=…)` : `palace` (damier de marbre, boiseries crème et or, comptoir d'acajou) et `charme` (parquet, papier peint bleu-vert, bibliothèque, comptoir à tasseaux). Le mur peint fait 4,14 m par style, lu en aller et retour depuis `depart`.
+- **`salle`** : `comptoirs` [(s0, s1)], dessus à `COMPTOIR` (1,18 m), de d −2,45 à −1,95, le réceptionniste derrière ; `tapis` [(s0, s1, d0, d1)] : ce qui est dessus se pose à `TAPIS`, et non à `SOL`.
+- **L'axe de la porte** : `baie` (l'escalier peint en perspective) avec guéridon, bouquet et lustre devant, ou `ascenseur`. Laisser 0,7 m libre jusqu'à lui et jusqu'au comptoir.
+- **Sièges** : ouverts vers la rue à 0° ; un angle positif les tourne vers la droite, négatif vers la gauche. Ils regardent leur table.
+- **Deux voisins différents** : changer de style, puis `depart`, ce qui est dans l'axe, et les sièges.
+- **Façade au soleil (B1087)** : poser les pièces murales en `-soleil`, à 180° au même endroit. Non essayé dans une rue au soleil.
+
+| Pièces | Triangles | Largeur × hauteur × profondeur (m) | Quoi |
+|---|---|---|---|
+| `lustre` | 550 | 0,88 × 0,87 × 0,92 | cristal et dix bougies, à z = 2,2, plafond à 2,95 |
+| `grand-bouquet` | 632 | 0,64 × 1,02 × 0,61 | pivoines en vase, à `TABLE` sur le guéridon |
+| `gueridon` | 289 | 1,00 × 0,76 × 1,00 | marbre et acajou |
+| `baie` | 164 | 1,85 × 2,47 × 0,17 | murale ; escalier et rideaux |
+| `ascenseur` | 167 | 1,26 × 2,27 × 0,12 | murale ; laiton, cadran d'étages |
+| `casier` | 210 | 1,36 × 0,96 × 0,16 | mural, à z = 1,45 |
+| `colonne` | 202 | 0,40 × 2,85 × 0,40 | marbre, du sol au plafond |
+| `canape-rouge`, `canape` | 412, 532 | 1,60 et 1,90 × 0,84 × 0,85 | deux et trois places |
+| `bergere`, `club` | 318, 191 | 0,65 × 1,06 × 0,67 ; 0,65 × 0,78 × 0,63 | fauteuils |
+| `table-basse` | 424 | 0,78 × 0,67 × 0,78 | garnie : livres, tasses, fleurs |
+| `chariot`, `bagages` | 404, 186 | 1,04 × 1,77 × 0,54 ; 0,79 × 0,60 × 0,35 | les bagages à z + 0,2 sur le chariot, même angle |
+| `reception` | 217 | 0,79 × 0,07 × 0,27 | sonnette, registre, clés, à `COMPTOIR` |
+| `lampe-or`, `lampe-terre` | 212 | 0,34 × 0,54 × 0,33 | lampes de comptoir |
+| `lampadaire`, `suspension` | 180, 150 | 0,46 × 1,63 × 0,47 ; 0,43 × 0,85 × 0,43 | la suspension à z = 2,1 |
+| `palmier`, `plante` | 348, 272 | 0,83 × 1,68 × 0,88 ; 0,60 × 1,27 × 0,42 | en pot |
+| `pendules` | 234 | 1,10 × 0,30 × 0,04 | murales, trois fuseaux, sans nom de ville |
+| `tableau-jardin`, `tableau-formes`, `tableau-mer` | 18 | 0,72 × 0,92 ; 0,66 × 0,84 ; 1,10 × 0,84 | muraux ; sur un mur de côté, à 90° et s = 0,062 (gauche) ou -90° et s = largeur - 0,062 (droite) : plus près du bord, le mur les cache |
+
+**Mesures** (`banc_metier.py`) : 32 pièces, 273 924 octets, atlas 704 × 640, 2,43 Mio. Démonstration de 4,8 m : 2 993 triangles dedans, 3 343 en tout ; de 10,8 m : 4 410 et 4 904 ; 3,41 Mio chacune.
+
+**Défauts** : au-delà de 4,14 m, le mur du fond se répète en miroir ; l'escalier et le miroir sont peints, sans parallaxe ; les corolles du bouquet et les deux tons des coussins montrent leurs facettes à moins de 1 m ; un grand mur uni près de la vitre prend les reflets de la rue en taches : y mettre un tableau ou une plante.
+
 ## Intérieurs à part
 Un intérieur demandé par le propriétaire pour une adresse précise, différent du standard de son métier. Il n'appartient qu'à cette adresse.
 - **Il ne dépend plus du métier** : tout est dans le paquet de l'adresse (pas de `metier`), comme Théma et Edenne. Tant qu'on ne la rebâtit pas, rien de ce qui change ailleurs ne l'atteint. La rebâtir, en revanche, relance sa recette avec le code du moment, métier compris : l'outil le dit et s'arrête (ci-dessous). Prix : son propre téléchargement et son propre atlas, comptés dans les mêmes bornes.
