@@ -2,7 +2,7 @@
   "//": "Colonnade du Louvre, place du Louvre (T823, docs/details-colonnade.md). Brouillon dans un repère tourné de 6,76°, origine sur l'axe de la rue de l'Amiral-de-Coligny : façade à x -61, bord du fossé à x -36, église à x +45. Constructeur `colonnade`. `horizon_sud` : les quais, la Seine et le Pont Neuf en fond, à ôter au raccord avec `arts` ou `pontneuf`. Porte de `carree` à u -76,34 (étape 7).",
   "rang": 61,
   "paquet": {
-    "version": 9,
+    "version": 10,
     "constructeur": "colonnade",
     "releve": {
       "bbox": [
