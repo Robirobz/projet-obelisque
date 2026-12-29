@@ -68,6 +68,11 @@ describe('places', () => {
     // regardé en face, à 150 m, il ne naît pas
     const f = banc(); f.place(0, 22, -Math.PI / 2); f.run(20); expect(f.tenus()).not.toContain(QUAI);
   });
+  it('deux inséparables pour une seule place restante : ils cèdent les deux, à un plus proche et au suivant', () => {
+    const [a, b1, c, d, f, g] = POSTES, t = banc([{ ...a, x: -5, y: 20 }, { ...b1, x: 20, y: -20 }, { ...c, x: -20, y: -30 }, { ...d, x: -60, y: -110 }, { ...f, x: -58, y: -110 }, { ...g, x: 10, y: 30 },
+      { nom: 'pres', x: -70, y: 0, h: 0, zone: 0 }, { nom: 'suivant', x: -60, y: 100, h: 0, zone: 0 }]);
+    expect(t.tenus()).toEqual([0, 1, 2, 3, 4, 5]); t.run(3); expect(t.tenus()).toEqual([0, 1, 2, 5, 6, 7]);
+  });
   it('sans place, il garde sa mémoire et la retrouve ; elle continue de vieillir', () => {
     const b = banc(), c = b.s.c[0]; c.temps = 2; c.date = 0; c.e = 4; c.n = 1;
     b.place(0, -100, -Math.PI / 2); b.run(10); expect(c.rang).toBe(-1); expect([c.temps, c.e, c.n]).toEqual([2, 4, 1]);
