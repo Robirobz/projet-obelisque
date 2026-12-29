@@ -5,16 +5,17 @@ Vu sur les photos Panoramax du 29 oct. 2026, regardées seulement. Mètres depui
 Angle de la rue des Italiens et long store (`ita28-restaurant`)
   police : écriture liée rouge brique, pleins et déliés, sur la pierre au-dessus du store (« Le Bouillon  Chic Italien ») et sur le bandeau d'angle crème
   couleurs : toile crème, bords et joues rouge orangé, pierre claire, bandeau d'angle crème sous une corniche vert sombre, bois blond, fond sombre
+  mesures (vue redressée du 29 oct.) : nom sur la pierre long de 0,40 fois le store, lettres de 0,3 m, au milieu ; nom du coffre sur la moitié du coffre
   forme en gros : à gauche un coffre d'angle en saillie au-dessus d'une porte à petits bois ; puis un long store incliné, profond, et ses glaces à poteaux crème et lisses blondes
   enseigne sur la rue : aucune
   signes distinctifs : le bord rouge du store, le coffre d'angle à corniche verte
 
 Suite du front (`ita28-restaurant-b`)
-  police : grande signature « Ma! » rouge à traits liés sur la toile ; « Le Bouillon Chic Italien » petit sur le lambrequin
+  police : signature « Ma! » rouge, fine, au bas du pan vers le bout droit (0,9 × 0,35 m, à 0,6 m du bout) ; « Le Bouillon Chic Italien » fin, brun rouge, sur le lambrequin (2,3 m)
   couleurs : toile crème, joues rouge orangé, poteaux crème, lisses blondes
   forme en gros : un store incliné et profond sur toute la largeur, une joue à chaque bout, glaces basses
   enseigne sur la rue : aucune
-  signes distinctifs : la signature « Ma! » sur la toile
+  signes distinctifs : la signature « Ma! » sur la toile ; au-dessus, une inscription sombre illisible sur les photos (rendue par un simple trait, 2,6 m)
 Vitrine : fond sombre uni (la salle n'est pas à ce dessin ; l'ancienne devanture générique montrait un décor clair que le café sombre ne garde pas)."""
 from devantures_outils import Panneau, aplat, uni
 
@@ -51,14 +52,14 @@ def ecrit(p, x0, x1, z, h, texte, e=0.15, c=LETTRE):
 
 def images():
     r = {'italiens028-creme': uni(CREME), 'italiens028-rouge': uni(ROUGE), 'italiens028-pierre': uni(PIERRE), 'italiens028-vert': uni(VERT),
-         'italiens028-bois': uni(BOIS), 'italiens028-sombre': uni(SOMBRE), 'italiens028-poteau': uni(POTEAU)}
-    # le nom sur la pierre, en deux groupes, comme sur la façade
-    p = Panneau(5.0, 0.64, 52, PIERRE); ecrit(p, 0.1, 2.35, 0.07, 0.5, 'Le Bouillon', 0.18); ecrit(p, 2.75, 4.9, 0.07, 0.5, 'Chic Italien', 0.18); r['italiens028-pierre-nom'] = p.fini()
-    # le bandeau d'angle
-    c = Panneau(2.9, 0.86, 50, CREME); c.rect(0, 0, 2.9, 0.07, ROUGE); c.rect(0, 0.8, 2.9, 0.86, ROUGE); c.rect(0, 0, 0.05, 0.86, ROUGE); c.rect(2.85, 0, 2.9, 0.86, ROUGE); ecrit(c, 0.14, 2.76, 0.27, 0.4, 'Le Bouillon Chic', 0.19); r['italiens028-angle'] = c.fini()
-    # la signature sur la toile
-    m = Panneau(2.5, 1.34, 34, CREME); ecrit(m, 0.12, 2.0, 0.16, 0.98, 'Ma!', 0.14); r['italiens028-ma'] = m.fini()
-    v = Panneau(4.0, 0.27, 46, CREME); ecrit(v, 0.2, 3.8, 0.03, 0.21, 'Le Bouillon Chic Italien', 0.17, (96, 44, 36)); r['italiens028-lambrequin'] = v.fini()
+         'italiens028-bois': uni(BOIS), 'italiens028-lueur': uni((226, 158, 76)), 'italiens028-trait': uni((78, 62, 56)), 'italiens028-sombre': uni(SOMBRE), 'italiens028-poteau': uni(POTEAU)}
+    # le nom sur la pierre, d'un seul tenant
+    p = Panneau(3.3, 0.38, 62, PIERRE); ecrit(p, 0.08, 3.22, 0.05, 0.29, 'Le Bouillon Chic Italien', 0.14); r['italiens028-pierre-nom'] = p.fini()
+    # le bandeau d'angle : nom discret, au milieu
+    c = Panneau(2.9, 0.86, 50, CREME); c.rect(0, 0, 2.9, 0.07, ROUGE); c.rect(0, 0.8, 2.9, 0.86, ROUGE); c.rect(0, 0, 0.05, 0.86, ROUGE); c.rect(2.85, 0, 2.9, 0.86, ROUGE); ecrit(c, 0.7, 2.2, 0.32, 0.22, 'Le Bouillon Chic', 0.12); r['italiens028-angle'] = c.fini()
+    # la signature au bas de la toile
+    m = Panneau(1.1, 1.5, 45, CREME); ecrit(m, 0.08, 1.02, 0.1, 0.46, 'Ma!', 0.09); r['italiens028-ma'] = m.fini()
+    v = Panneau(2.4, 0.27, 56, CREME); ecrit(v, 0.06, 2.34, 0.04, 0.19, 'Le Bouillon Chic Italien', 0.11, (128, 76, 62)); r['italiens028-lambrequin'] = v.fini()
     return r
 
 
@@ -81,6 +82,12 @@ def store(F, a, b, H):
         F.E.rel([F.q(s, 0.1, ZM + 0.02), F.q(s, D1, ZB), F.q(s, D1, ZL + 0.02), F.q(s, 0.1, ZL + 0.3)], (F.t[0] * g, F.t[1] * g, 0), ROUGE, 1.2)
 
 
+def lueurs(F, a, b):
+    """Quelques lampes chaudes derrière les glaces, à des places inégales."""
+    for u, z, l in ((0.11, 1.78, 0.34), (0.19, 1.62, 0.2), (0.46, 1.84, 0.3), (0.71, 1.66, 0.38), (0.87, 1.8, 0.22)):
+        s = a + (b - a) * u; aplat(F, s, s + l, z, z + 0.17, -0.11, 'italiens028-lueur')
+
+
 def glaces(F, a, b, poteaux):
     """Fond sombre uni, glace, soubassement, lisses blondes, poteaux crème."""
     aplat(F, a, b, 0.0, ZG, -0.12, 'italiens028-sombre'); F.verre(a, b, 0.45, ZG, 0.0, False)
@@ -97,9 +104,9 @@ def restaurant(F, s0, s1, H):
     """Angle ouest : le coffre en saillie et sa porte à petits bois ; puis le long store et le nom sur la pierre."""
     k = s0 + 3.0
     glaces(F, k, s1, [k + 0.15, *(k + (s1 - k) * f for f in (1 / 3, 2 / 3)), s1 - 0.1])
-    pierre(F, k, s1, ZM, H); F.mur(k + (s1 - k) * 0.5 - 2.5, k + (s1 - k) * 0.5 + 2.5, ZM + 0.12, ZM + 0.76, 0.06, 'italiens028-pierre-nom')
+    pierre(F, k, s1, ZM, H); F.mur(k + (s1 - k) * 0.5 - 1.65, k + (s1 - k) * 0.5 + 1.65, ZM + 0.14, ZM + 0.52, 0.06, 'italiens028-pierre-nom')
     # le store, sur toute sa longueur
-    g0 = k + 0.15; pente(F, g0, s1 - 0.05, 'creme'); store(F, g0, s1 - 0.05, H)
+    g0 = k + 0.15; pente(F, g0, g0 + 0.55, 'rouge'); pente(F, g0 + 0.55, s1 - 0.05, 'creme'); store(F, g0, s1 - 0.05, H); lueurs(F, k, s1)
     # la porte d'angle : huisseries blondes et petits bois
     aplat(F, s0, k, 0.0, ZG, -0.12, 'italiens028-sombre'); F.verre(s0 + 0.1, k - 0.1, 0.45, ZG, 0.0, False)
     for s in (s0 + 0.08, s0 + 0.95, s0 + 1.5, s0 + 2.05, k - 0.08): aplat(F, s - 0.05, s + 0.05, 0.0, ZG, 0.07, 'italiens028-bois')
@@ -115,10 +122,10 @@ def suite(F, s0, s1, H):
     """Store sur toute la largeur, la grande signature au milieu de la toile, lambrequin au nom."""
     glaces(F, s0, s1, [s0 + 0.15, s0 + (s1 - s0) / 3, s0 + 2 * (s1 - s0) / 3, s1 - 0.15])
     pierre(F, s0, s1, ZM, H)
-    a, b = s0 + 0.08, s1 - 0.08; m = (a + b) / 2
-    pente(F, a, m - 1.25, 'creme'); pente(F, m - 1.25, m + 1.25, 'ma'); pente(F, m + 1.25, b, 'creme'); store(F, a, b, H)
-    F.mur(m - 2.0, m + 2.0, ZL + 0.06, ZB - 0.04, D1 + 0.025, 'italiens028-lambrequin')
-
+    a, b = s0 + 0.08, s1 - 0.08; lueurs(F, a, b)
+    pente(F, a, b - 1.6, 'creme'); pente(F, b - 1.6, b - 0.5, 'ma'); pente(F, b - 0.5, b, 'creme'); store(F, a, b, H)
+    F.mur(b - 4.7, b - 2.3, ZL + 0.06, ZB - 0.04, D1 + 0.025, 'italiens028-lambrequin')
+    aplat(F, b - 4.9, b - 2.3, ZM + 0.22, ZM + 0.3, 0.06, 'italiens028-trait')
 
 FACADES = {'ita28-restaurant': restaurant, 'ita28-restaurant-b': suite}
 # vue d'un lieu voisin : (bas, haut, saillie, teinte) ; haut `None` : l'entablement
