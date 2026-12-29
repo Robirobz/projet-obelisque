@@ -131,7 +131,8 @@ En ligne depuis la PR #322 (29 déc.). Relue à froid après la fusion : rien à
 |---|---|---|
 | T744 (B1089) | Un échec réseau est définitif jusqu'à 45 m : réessayer après un délai, et au retour au premier plan, comme les lieux (`absente`, T441). Un téléphone qui peine garde la vitrine affichée (`presPermis` ne bloque que le chargement) : la retirer s'il peine de façon prolongée, sans clignotement | avant toute autre boutique |
 | T744 (B1090) | Un joueur qui court (6 m/s) ne lance aucun chargement : l'échange se fait à 4 m, sous ses yeux, quand il s'arrête. À pied, charger quelle que soit la vitesse ; la limite de 15 km/h reste pour les véhicules | avant toute autre boutique |
-| T742 | Boulangerie : base, puis Paulo du boulevard Malesherbes (11 m, stores noirs, terrasse) et une boulangerie d'un autre nom | après T744 |
+| T742 | Paulo du boulevard Malesherbes (11 m, stores noirs, terrasse), sur le métier de T741 tel quel | en parallèle de T744 |
+| T745 | Une boulangerie d'un autre nom, sur le même métier | après T742 |
 | T743 | Matière sans éclairage pour l'intérieur (lumière déjà cuite), **à image égale**, puis refaire la mesure des deux vues (accord du propriétaire pour la mesure) | avant d'équiper des rues entières |
 | B1087 | Les pièces ont la normale de la façade : sur une façade au soleil, le dedans pourrait s'éclairer comme le mur. Non vu ici (trottoir à l'ombre) : à regarder sur la première boutique au soleil | avec T742 |
 | B1086 | Les murs de `havre-volumes2` passent devant la toile peinte des trois devantures simples : fond gris derrière la marchandise. Autres boutiques de la rue non regardées | gain visible même sans HD |
