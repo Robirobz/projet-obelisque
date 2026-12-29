@@ -46,3 +46,8 @@ Dans le code, x = −v (positif vers l'ouest, côté Fabert). Tout est dans `too
 ## Commerces, œuvres
 
 `docs/lieux/commerces.md` et `tools/lieux/esplanade/notables.json`. Peut-être protégés (auteur non établi) : buste du général Gouraud, stèle Taine (tous deux hors de l'aire).
+
+## Backlog
+
+- B1181 : T784 : le brouillon genre `rue` ne rend pas solide un bâtiment compris dans l'aire (contourné dans `tools/lieux/commun/esplanade.py`, `arbres_releve`) : le faire dans `brouillon.py`.
+- B1185 : T785 : d'`esplanade`, le pont Alexandre III ne se lit pas : le dessiner au lointain ou au raccord.

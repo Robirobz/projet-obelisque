@@ -57,7 +57,7 @@ class Maisons(FC.Facades):
 
     propres = ()                                                                  # T739, `style.facades_propres` : les maisons du front en cours qu'une autre pièce dessine
 
-    def __init__(self, *a, **k): super().__init__(*a, **k); self.fronts = 0; self.perces = 2; self.second_ton = self.souche_fine = False; self.balcons = ((1, 4),); self.civils = set(); self.genres = {}; self.vitrines, self.vides, self.coin = [], [], False; self.variantes = self.sobre = False; self.recente = None; self.rdc_haut = None; self.hotel = False      # T616 : `rdc_haut`, entablement du rez-de-chaussée (m) quel que soit le genre, `style.rdc` ; T651 : clefs `variantes`, `rdc_sobre`, `recente` de la fiche
+    def __init__(self, *a, **k): super().__init__(*a, **k); self.fronts = 0; self.perces = 2; self.second_ton = self.souche_fine = False; self.balcons = ((1, 4),); self.civils = set(); self.genres = {}; self.vitrines, self.vides, self.coin = [], [], False; self.variantes = self.sobre = False; self.creux = 0.27; self.recente = None; self.rdc_haut = None; self.hotel = False      # T616 : `rdc_haut`, entablement du rez-de-chaussée (m) quel que soit le genre, `style.rdc` ; T651 : clefs `variantes`, `rdc_sobre`, `recente` de la fiche
 
     def mats(self):
         # le second ton reste au catalogue des matières : le repli d'un lieu voisin (raccord.py) le lit
@@ -124,10 +124,10 @@ class Maisons(FC.Facades):
             k = max(1, math.ceil((b - a) / 9.0)); q = max(1, round((z1 - z0) / 1.25)); e = (z1 - z0) / q
             if b - a > 0.02 and z1 - z0 > 0.02: [face(u, u + (b - a) / k, z0 + e * j, z0 + e * (j + 1), 0.0, u % 11, u % 11 + (b - a) / k, Z_REFEND + 0.01, Z_REFEND + min(1.29, e)) for u in (a + (b - a) * i / k for i in range(k)) for j in range(q)]
         def baie(u, v, z0, z1, u0, u1, v0, v1):
-            face(u, v, z0, z1, -0.27 if creux else 0.03, u0, u1, v0, v1)
+            face(u, v, z0, z1, -self.creux if creux else 0.03, u0, u1, v0, v1)
             if not creux: return
-            for s, d, k in ((u, G, 0.6), (v, D, 0.95)): P.plan([p(s, -0.27, z0), p(s, 0, z0), p(s, 0, z1), p(s, -0.27, z1)], pc, d, k)
-            P.plan([p(u, -0.27, z1), p(v, -0.27, z1), p(v, 0, z1), p(u, 0, z1)], pc, (0, 0, -1), 0.5)
+            for s, d, k in ((u, G, 0.6), (v, D, 0.95)): P.plan([p(s, -self.creux, z0), p(s, 0, z0), p(s, 0, z1), p(s, -self.creux, z1)], pc, d, k)
+            P.plan([p(u, -self.creux, z1), p(v, -self.creux, z1), p(v, 0, z1), p(u, 0, z1)], pc, (0, 0, -1), 0.5)
         porte = graine * 5 % n if L > 7 else -1; deb = sa
         if not creux: mur(sa, sb, 0.0, H)
         for b in range(n):
@@ -264,14 +264,14 @@ class Maisons(FC.Facades):
                 """T651 (`rdc_sobre`) : baie de bureaux : glace sombre sur allège, cadre de métal gris, ni bandeau ni enseigne."""
                 u, v = sc - dl, sc + dl; zb, zt = 0.75, haut - 0.45; pile(deb, u)
                 for za, zc in ((0.0, zb), (zt, haut)): pan(u, v, za, zc, u % 11, u % 11 + v - u, Z_REFEND + 0.01, Z_REFEND + min(1.29, zc - za))
-                F.plan([p(u, -0.27, zb), p(v, -0.27, zb), p(v, -0.27, zt), p(u, -0.27, zt)], (52, 58, 66), N, 0.9 + 0.1 * (int(sc * 7) % 3)); tableaux(P, u, v, zb, zt, 0.27, pc)
+                F.plan([p(u, -self.creux, zb), p(v, -self.creux, zb), p(v, -self.creux, zt), p(u, -self.creux, zt)], (52, 58, 66), N, 0.9 + 0.1 * (int(sc * 7) % 3)); tableaux(P, u, v, zb, zt, self.creux, pc)
                 for a_, b_, c_, d_ in ((sc - 0.03, sc + 0.03, zb, zt), (u, v, zt - 0.62, zt - 0.56), (u, u + 0.05, zb, zt), (v - 0.05, v, zb, zt), (u, v, zb, zb + 0.06)): F.plan([p(a_, -0.24, c_), p(b_, -0.24, c_), p(b_, -0.24, d_), p(a_, -0.24, d_)], (120, 124, 128), N)
                 return v
             def croisee_rdc(deb, sc, q):
                 """T651 (`rdc_sobre`) : une croisée de l'atlas dans les refends, sur son appui."""
                 u, v = sc - 0.58, sc + 0.58; q *= L_CROISEE; pile(deb, u)
                 for za, zc in ((0.0, 1.2), (3.2, haut)): pan(u, v, za, zc, u % 11, u % 11 + v - u, Z_REFEND + 0.01, Z_REFEND + min(1.29, zc - za))
-                face([(u, 1.2), (v, 1.2), (v, 3.2), (u, 3.2)], [(q + 0.02, Z_CROISEE + 0.01), (q + L_CROISEE - 0.02, Z_CROISEE + 0.01), (q + L_CROISEE - 0.02, Z_CROISEE + 1.99), (q + 0.02, Z_CROISEE + 1.99)], -0.27); tableaux(P, u, v, 1.2, 3.2, 0.27, pc); boite(P, u - 0.1, v + 0.1, 1.06, 1.2, 0.12, pc, 'bj')
+                face([(u, 1.2), (v, 1.2), (v, 3.2), (u, 3.2)], [(q + 0.02, Z_CROISEE + 0.01), (q + L_CROISEE - 0.02, Z_CROISEE + 0.01), (q + L_CROISEE - 0.02, Z_CROISEE + 1.99), (q + 0.02, Z_CROISEE + 1.99)], -self.creux); tableaux(P, u, v, 1.2, 3.2, self.creux, pc); boite(P, u - 0.1, v + 0.1, 1.06, 1.2, 0.12, pc, 'bj')
                 return v
             b, deb = (n, sb) if genre == 'm' else (0, sa); prises = [v for v in self.vitrines if v[0] < sb - 0.3 and v[1] > sa + 0.3]
             if prises: v = getattr(self, 'loin', None); tenu, P, F, M.soleil, M.ombre = (P, F, M.soleil, M.ombre), ReliefRenvoi(None), ReliefRenvoi(None), *((v['soleil' if soleil else 'dos'], v['ombre']) if v else (Maille(M.soleil.attrs, M.soleil.fixes), Maille(M.soleil.attrs, M.soleil.fixes)))      # T553 : le rez-de-chaussée d'avant est tiré au sort, donc les étages ne changent pas, mais pas dessiné ; T557 : un lieu à gare le garde pour la vue lointaine de son parent (`loin`)
@@ -326,7 +326,7 @@ class Maisons(FC.Facades):
                 elif genre == 'c' or self.sobre:
                     u, v = sc - 0.58, sc + 0.58; pile(deb, u); q = (b * 5 + im) % 17 * L_CROISEE; deb = v
                     for za, zb in ((0.0, 1.2), (3.2, haut)): pan(u, v, za, zb, u % 11, u % 11 + v - u, Z_REFEND + 0.01, Z_REFEND + min(1.29, zb - za))
-                    face([(u, 1.2), (v, 1.2), (v, 3.2), (u, 3.2)], [(q + 0.02, Z_CROISEE + 0.01), (q + L_CROISEE - 0.02, Z_CROISEE + 0.01), (q + L_CROISEE - 0.02, Z_CROISEE + 1.99), (q + 0.02, Z_CROISEE + 1.99)], -0.27); tableaux(P, u, v, 1.2, 3.2, 0.27, pc); boite(P, u - 0.1, v + 0.1, 1.06, 1.2, 0.12, pc, 'bj')
+                    face([(u, 1.2), (v, 1.2), (v, 3.2), (u, 3.2)], [(q + 0.02, Z_CROISEE + 0.01), (q + L_CROISEE - 0.02, Z_CROISEE + 0.01), (q + L_CROISEE - 0.02, Z_CROISEE + 1.99), (q + 0.02, Z_CROISEE + 1.99)], -self.creux); tableaux(P, u, v, 1.2, 3.2, self.creux, pc); boite(P, u - 0.1, v + 0.1, 1.06, 1.2, 0.12, pc, 'bj')
                 else:
                     ds = k * w / 2 - 0.3; pile(deb, sc - ds); z1 = haut - 0.08; nm = max(1, round(2 * ds / 3.3)); [devanture(sc - ds + 2 * ds * j / nm, sc - ds + 2 * ds * (j + 1) / nm, z1, bois) for j in range(nm)]; boite(F, sc - ds - 0.05, sc + ds + 0.05, z1 - 0.03, z1 + 0.09, 0.2, FR.BOIS_V[bois], 'bj')
                     if toile and r.rand() < 0.3: banne(sc - ds + 0.1, sc + ds - 0.1, z1 - 0.05, toile, 0.9)
@@ -344,7 +344,7 @@ class Maisons(FC.Facades):
                     m = round((b - a) / w); bords = [a] + [q for j in range(m) for q in (a + (j + 0.5) * w - demi, a + (j + 0.5) * w + demi)] + [b]
                     for u, v in zip(bords[::2], bords[1::2]): pan(u, v, zb, zt, U(u, g), U(v, g), V0, V1)
                     for j in range(m):
-                        sc = a + (j + 0.5) * w; u, v = sc - demi, sc + demi; face([(u, zb), (v, zb), (v, zt), (u, zt)], [(U(u, g), V0), (U(v, g), V0), (U(v, g), V1), (U(u, g), V1)], -0.27); tableaux(P, u, v, zb, zt, 0.27, pc)
+                        sc = a + (j + 0.5) * w; u, v = sc - demi, sc + demi; face([(u, zb), (v, zb), (v, zt), (u, zt)], [(U(u, g), V0), (U(v, g), V0), (U(v, g), V1), (U(u, g), V1)], -self.creux); tableaux(P, u, v, zb, zt, self.creux, pc)
                         def relief(qa, qb, da, db, pr, joues='j'):
                             """Morceau du dessin (mètres depuis l'axe de la baie et le plancher) avancé de `pr`, avec sa sous-face et ses joues."""
                             Q = [(qa, da), (qb, da), (qb, db), (qa, db)]; face([(sc + x * ech, z0 + z * kz) for x, z in Q], [(U(sc, g) + x, lu(k, z)) for x, z in Q], pr); boite(P, sc + qa * ech, sc + qb * ech, z0 + da * kz, z0 + db * kz, pr, pc, 'bx' + joues)
