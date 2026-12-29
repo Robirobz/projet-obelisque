@@ -1,5 +1,6 @@
 // T721, sans page ni monde : l'appui long sur la carte, le lieu visé, l'arrivée et la marche à suivre. La page : teleport.ts.
 import * as det from '@shared/maths';
+import { t, type Cle } from './langue';
 import { dansAire } from '@shared/zones';
 import { WALKER_R } from '@shared/walker';
 import type { LapState } from '@shared/lap';
@@ -93,12 +94,15 @@ export function arrivee(b: But, voitures: readonly CarState[]): Point | null {
 /** Ce qui fait que mon corps n'est pas à moi : une téléportation attend (tous faux pour partir). */
 export type Etats = Record<'passage' | 'manege' | 'chute' | 'coup' | 'prise' | 'geste' | 'lethargie' | 'calin' | 'ballon' | 'grimpe' | 'boucle' | 'vol' | 'portiere' | 'abri', boolean>;
 /** La raison à dire au joueur, ou '' s'il est libre (T753). La première vraie l'emporte, dans cet ordre. */
-const MOTIFS: Record<keyof Etats, string> = {
-  passage: 'tu passes une porte', manege: 'tu es sur un manège', abri: 'une téléportation est en cours', prise: 'quelqu\'un te tient', chute: 'tu es à terre',
-  coup: 'tu viens d\'être touché', boucle: 'tu es dans le looping', ballon: 'tu es sous un ballon', grimpe: 'tu grimpes', portiere: 'tu montes en voiture',
-  vol: 'tu es en l\'air', calin: 'tu fais un câlin', lethargie: 'tu sors d\'un câlin', geste: 'finis d\'abord ton geste',
+const MOTIFS: Record<keyof Etats, Cle> = {
+  passage: 'refusPassage', manege: 'refusManege', abri: 'refusAbri', prise: 'refusPrise', chute: 'refusChute',
+  coup: 'refusCoup', boucle: 'refusBoucle', ballon: 'refusBallon', grimpe: 'refusGrimpe', portiere: 'refusPortiere',
+  vol: 'refusVol', calin: 'refusCalin', lethargie: 'refusLethargie', geste: 'refusGeste',
 };
-export const motifRefus = (e: Etats): string => (Object.keys(MOTIFS) as (keyof Etats)[]).map(k => (e[k] ? MOTIFS[k] : '')).find(Boolean) ?? '';
+export const motifRefus = (e: Etats): string => {
+  const k = (Object.keys(MOTIFS) as (keyof Etats)[]).find(x => e[x]);
+  return k ? t(MOTIFS[k]) : '';
+};
 /** Un tour chronométré en cours ne compte plus : le saut ne le termine ni ne l'améliore. */
 export function annulerTour(l: LapState): void { l.running = false; l.time = l.turned = 0; l.justFinished = false; }
 

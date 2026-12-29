@@ -25,7 +25,7 @@ Read this first. With `docs/domaines/`, it records what we are building, why eac
 | `.github/`, `.githooks/`, `deploy/`, `render.yaml`, `client/vite.config.ts`, `client/build-cdn.mjs`, `client/dist-cdn/`, publishing | `docs/domaines/livraison.md` |
 | `client/src/zones/`, `client/public/zones/`, `shared/zones.ts`, `shared/portes.ts`, `shared/foire*.ts`, `tools/map/zones*.py`, `shared/lieux/`, `tools/lieux/` | `docs/domaines/zones.md` |
 
-Owner: Guillim (GitHub `guillim`). He tests on his own iPhone and gives feedback in short messages, in French or English. Code comments, UI text, commit messages and docs are in French; keep that.
+Owner: Guillim (GitHub `guillim`). He tests on his own iPhone and gives feedback in short messages, in French or English. Code comments, commit messages, docs and UI text (translated: `jeu.md`) are in French; keep that.
 
 ## 1. What we are building
 

@@ -27,6 +27,7 @@ import { K_ME } from './coups';
 import { aLaFermeture, fermerCarte, lacherDoigts, marquer, planSous, touche } from './carte';
 import { versNord } from './carte-plan';
 import { annulerTour, AppuiLong, arrivee, butSous, motifRefus, sauter, type But, type Hote } from './teleport-plan';
+import { t } from './langue';
 
 const boite = el('carte'), modale = el('tele'), mot = el('tele-mot'), noir = el('saut');
 let but: But | null = null, enCours = false, motFin = 0;
@@ -48,7 +49,7 @@ const LIRE_MS = 5000;
 function dire(t: string): void {
   mot.textContent = t; mot.classList.add('on'); clearTimeout(motFin); motFin = window.setTimeout(() => mot.classList.remove('on'), LIRE_MS);
 }
-const direPasMaintenant = (motif: string): void => dire(`Pas maintenant : ${motif}.`);
+const direPasMaintenant = (motif: string): void => dire(t('pasMaintenant', { motif }));
 /** La version publiée n'est pas celle de la page ? Demandée sans cache, 3 s au plus ; dans le doute, non. */
 async function perimee(): Promise<boolean> {
   const coupe = new AbortController(), fin = setTimeout(() => coupe.abort(), 3000);

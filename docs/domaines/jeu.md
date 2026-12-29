@@ -97,6 +97,19 @@ Read in full before editing the paths that the table of `CLAUDE.md` sends here. 
 - **Cost:** no WebGL object; closed map unchanged (nothing runs); page +8.9 kB (3.3 kB gzip). Loading a far place costs its pack, as walking there.
 - **Limits:** for a zone not yet loaded the pin is the point brought into its boxes, its solids are only known once loaded (arrival at most `loin` away, 40 to 150 m, in practice the same spot); tout Paris has no badges, a press there picks ground only; never on an iPhone (long press, rotation).
 
+## Languages (T751, owner, 29 Dec; `jeu/textes.ts`, `jeu/langue.ts`, `jeu/vite-textes.ts`)
+
+- **In the game:** the screens, buttons, aria labels and instructions follow the browser: first supported entry of `navigator.languages`, then `navigator.language`, by primary subtag (`fr-CA` → fr), among fr, en, es, de, it, pt, ru, ar, zh, hi (every `zh-*` → simplified Chinese, every `pt-*` → Brazilian Portuguese, hi in Devanagari; owner, 29 Dec); none → English. Pseudos are proper names: never translated. No menu, no URL parameter, nothing stored; resolved once at load, `<html lang>` says which.
+- **Where texts live:** all in `client/src/jeu/textes.ts`, one `key: { fr, en, … hi }` per text (`PAGE`: only the page's scripts; `JEU`: the game, and the page too). French is the source: French players read the same texts as before. Variables are `{x}`, each language writes the whole sentence (never glued pieces).
+- **Add a text:** one entry in `textes.ts`. In TypeScript `t('key', { x })` (`langue.ts`; `ordinal()` for ranks). In `index.html` write the French text in place and mark the element `data-t="key"` (content) or `data-ta="key"` (aria-label). `shared/` keeps French strings and never reads the browser: translate by id on the client. The server sends codes only.
+- **Add a language:** its code in `Langue` (`textes.ts`) and in the list of `scriptTextes` (`vite-textes.ts`), then tsc names every missing entry.
+- **Arabic:** the layout is not mirrored. `:lang(ar) *{unicode-bidi:plaintext}` gives each element its own direction and `t()` isolates every inserted value (pseudo, time, km/h). No letter-spacing for ar and hi (joined letters, Devanagari), pedal line-height 1.35. System fonts only.
+- **No plurals to choose:** ru and ar word the phrase so that the number stands alone (« Игроков: {n} »). Long button words carry a soft hyphen (`\u00AD`).
+- **Cost:** page 4 361,87 → 4 495,59 kB (+133,72), gzip 2 271,98 → 2 324,20 kB (+52,22), against main at e45e9b52. Nothing added in the frame loop.
+- **Page:** the loading screen shows before the game script, so `vite-textes.ts` (Vite plugin) injects a head script holding only the keys the page names; French changes nothing. Text set by an inline script uses `window.tx`; the reload card (T752, `#recharge`) calls `mot('key', 'French')`, whose keys the plugin also collects, so it works without the game. Teleport refusals and failures (T753) are `refus*` and `raison*` entries; the technical reason of the copied report stays French.
+- **Not translated:** the 3D world and map (signs, posters, street and place names, also on the map), player names and pseudos, the title, credits and licences, developer screens (bench, report, fps line, console).
+- **Limits:** none of the nine translations was proofread by a native speaker. Seen in Chromium on Linux only, not on an iPhone (fonts differ). Some big on-screen titles (not buttons) are long in ru, de and it and were not looked at in a race.
+
 ## Sitting on benches and chairs (T301; `shared/siege.ts`, `jeu/siege.ts`, `jeu/actions/siege.ts`)
 
 - **What one gets:** near a free seat of a zone (Tuileries benches, stone benches included, and the straight green chairs; the rue Royale's double benches, both sides) the button S’ASSEOIR (key X): the character walks to the standing place in front of the seat, turns, steps back and sits (0.8 s), stays with the idle breathing under the seated pose (`personnages/assis.ts`, T280), and stands up (0.6 s) with SE LEVER or a fresh push of the stick. Any punch, kick, takedown, hug, car, gesture of his own, or closing zone takes him off in 0.2 s. Not offered: a seat with a seated passer-by or anyone within 0.5 m of it or of its standing place, one reachable only through its backrest, the low green armchairs (baked, no position in the pack) and the square's bus shelter benches.
@@ -201,6 +214,7 @@ One rule for every body in `shared/escalade.ts` (deterministic, no rendering): `
 
 ## Files
 
+- languages (T751): `jeu/textes.ts` (all texts, ten languages), `jeu/langue.ts` (`t()`, `ordinal()`), `jeu/vite-textes.ts` (head script of the page)
 - teleport (T721): `jeu/teleport.ts` (page, sequence host; hook `__game.saut`), `jeu/teleport-plan.ts` (pure: press, target, arrival, refusals, sequence), `jeu/teleport-panne.ts` (pure: why it failed, in words), `allerZones` in `jeu/zones.ts`
 - resume (T481): `jeu/lieu-memoire.ts` (pure: encoding, free point, when to write), `jeu/souvenir.ts` (storage, start)
 - slopes and jumps (T594): `pentes.ts` (in `shared/`), `jeu/relief.ts`, `jeu/assiette.ts`, tests `pentes.test.mjs`, `pentes-engins.test.ts`
@@ -283,6 +297,7 @@ One rule for every body in `shared/escalade.ts` (deterministic, no rendering): `
 
 ## Checks
 
+- `langue.test.ts` in vitest (T751: browser list order, regional subtags, English fallback, same variables in the ten languages, loading phrases by stage, no text in `index.html` outside `data-t`/`data-ta`, French equal to the page and to `shared/`). Browser scripts run with `locale: 'fr-FR'` (`navigateur.mjs`).
 - `teleport.test.ts` in vitest (T721: long press against slide, pinch and lift; snap onto free ground; grey city and closed place; both doors within ENTRER's reach; failed or broken load; refused states and their reason; cancelled lap), `teleport-panne.test.mjs` (each failure and its words), `teleport-zones.test.mjs` (T753: real zone engine, jump at minimum sharpness, retry at once, server without the place; red without the change) and in `relais.test.mjs` the persisting jump. Never in a browser suite.
 - `zones-chaine.test.mjs`, block « reprise au dernier lieu » (T481: `preparerLieu` and `reprendreLieu` on the test chain, order child then parent, next door nearby, parent out of sight, damaged pack, walking afterwards)
 - `souvenir.test.ts` in vitest (T481: damaged values, obstacles, car, map edge, closed zone, Tuileries basins with the real pack, spaced writes, other worlds, fallback)

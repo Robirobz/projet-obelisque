@@ -1,28 +1,24 @@
 // T753 (owner, 29 déc. : « les bugs doivent avoir une raison ») : pourquoi une téléportation a échoué, en mots de joueur, et la
 // raison technique pour le rapport copié. Pur : ni page ni monde.
 
+import { t, type Cle } from './langue';
+
 /** horsligne, reseau (rien ne vient), lent (encore en route au bout du délai), appareil (arrivé mais pas monté à temps), absent (la
  *  publication n'a plus ce paquet), ancienne (et la version publiée est une autre), serveur (en ligne, il n'a pas ce lieu), page
  *  (cette page n'a pas les lieux), sol (nulle part où poser les pieds), autre. */
 export type Quoi = 'horsligne' | 'reseau' | 'lent' | 'appareil' | 'absent' | 'ancienne' | 'serveur' | 'page' | 'sol' | 'autre';
 export interface Panne { quoi: Quoi; technique: string; /** Même le départ n'a pas rouvert : on est au départ habituel. */ auDepart?: boolean }
 
-const TEXTES: Record<Exclude<Quoi, 'autre'>, string> = {
-  horsligne: 'pas de connexion Internet.',
-  reseau: 'le réseau ne répond pas.',
-  lent: 'réseau trop faible.',
-  appareil: 'le téléphone a mis trop de temps à préparer le lieu.',
-  absent: 'lieu introuvable. Recharge la page.',
-  ancienne: 'nouvelle version du jeu, recharge la page.',
-  serveur: 'le serveur en ligne n\'a pas encore ce lieu.',
-  page: 'les lieux ne sont pas disponibles sur cette page.',
-  sol: 'pas de place pour arriver là.',
+const TEXTES: Record<Exclude<Quoi, 'autre'>, Cle> = {
+  horsligne: 'raisonHorsLigne', reseau: 'raisonReseau', lent: 'raisonLent', appareil: 'raisonAppareil', absent: 'raisonAbsent',
+  ancienne: 'raisonAncienne', serveur: 'raisonServeur', page: 'raisonPage', sol: 'raisonSol',
 };
 /** La raison technique, raccourcie pour tenir à l'écran. */
 const COURT = 40;
 export function messagePanne(p: Panne): string {
-  const t = p.quoi === 'autre' ? `erreur (${p.technique.slice(0, COURT) || 'inconnue'}).` : TEXTES[p.quoi];
-  return `Téléportation impossible : ${t}${p.auDepart ? ' Retour au départ.' : ''}`;
+  const raison = p.quoi === 'autre' ? t('raisonAutre', { detail: p.technique.slice(0, COURT) || t('raisonInconnue') }) : t(TEXTES[p.quoi]);
+  const message = t('raisonImpossible', { raison });
+  return p.auDepart ? t('raisonRetour', { message }) : message;
 }
 
 /** Les messages d'un `fetch` sans réponse, selon le navigateur (Chrome, Safari, Firefox). */
