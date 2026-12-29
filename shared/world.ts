@@ -126,7 +126,11 @@ export const reliefEn = (x: number, y: number): number => (relief !== null && x 
 /** Monde de Noël : la patinoire est de niveau avec le terre-plein, même là où elle déborde sur la chaussée (shared/noel.ts). */
 let glace: ((x: number, y: number) => boolean) | null = null;
 export const poserGlace = (f: typeof glace): void => { glace = f; };
+/** Grand Prix (T735) : le ruban d'enrobé couvre chaussée et trottoirs à une seule hauteur, partout où la course passe : à l'ouest des palais (0 : aucun). */
+let ruban = 0;
+export const poserRuban = (h: number): void => { ruban = h; };
 export function groundAt(x: number, y: number): number {
+  if (ruban > 0 && x < -440) return ruban;
   if (relief !== null && x > 106.5) return relief(x, y);
   if (glace !== null && glace(x, y)) return SLAB_H;
   const s = surfaceAt(x, y);
@@ -340,7 +344,8 @@ export const STATICS: StaticShape[] = [
   ...TRUCK_BOXES.map(([x, y, hw, hh]): StaticShape => ({ kind: 'box', x, y, hw, hh, tag: 'truck' })),
   // Scène du concert (T24, shared/concert.ts) : plateau, puis les deux enceintes posées au sol devant ses coins
   ...STAGE_BOXES.map(([x, y, hw, hh], k): StaticShape => ({ kind: 'box', x, y, hw, hh, tag: k ? 'enceinte' : 'scene' })),
-  // Toilettes de chantier du passage secret (T64a, shared/passage.ts) : cabines tournées, d'où un cercle par cabine
+  // Toilettes de chantier du passage secret (T64a, shared/passage.ts) : cabines tournées, d'où un cercle par cabine ; celle du Grand Prix
+  // est un solide de son lieu, hors de la place (zones/paquet.ts)
   ...CABINES.map(({ x, y }): StaticShape => ({ kind: 'circle', x, y, r: CABINE_R, tag: 'cabine' })),
   // Mosaïque de pixels (T64e, shared/mosaique.ts) : mur tourné, une rangée de cercles le long de sa base
   ...MUR_CERCLES.map(({ x, y }): StaticShape => ({ kind: 'circle', x, y, r: MUR_R, tag: 'mosaique' })),

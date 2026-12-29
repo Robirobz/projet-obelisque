@@ -68,6 +68,7 @@ interface Active {
   annexes: Annexe[]; /** T600 : temps de jeu (s) depuis que le paquet du lieu attend ses annexes, -1 sinon. */ attente: number; coupes: { g: THREE.BufferGeometry; d: Decoupe }[];
   /** Octets du paquet reçus par cet essai (T531 : temps annoncé derrière l'écran de chargement). */ recu: number;
   cat: ZoneCat; cycle: Cycle; essai: number; /** T441 : temps de jeu (s) depuis le dernier progrès du chargement, et depuis son début ; la page est passée en arrière-plan pendant cet essai. */ arret: number; duree: number; absente: boolean; /** T755 : le texte du paquet est en main (cache ou réseau) : ce qui reste est au téléphone. */ enMain: boolean; coupe: AbortController | null; paquet: PaquetZone | null; etatPaquet: Entree['paquet']; raison: string;
+  /** T735 : ce qui a retiré du paquet ce qu'une course a sur sa route (null : rien, le lieu ordinaire). */ deblai: Deblai | null;
   /** Textures et matériaux du paquet, par leur nom (T736 : une devanture proche peut s'en servir). */ tex: Map<string, THREE.Texture>; mats: Map<string, THREE.Material | null>;
   retenue: number; mailles: THREE.Mesh[]; textures: THREE.Texture[]; materiaux: THREE.Material[]; bitmaps: Map<string, ImageBitmap>; geometries: THREE.BufferGeometry[]; copies: Copies | null; /** T283 : pièces de la place voilées au fond de la zone, et si elles le sont. */ voiles: THREE.Object3D[][]; voile: boolean[]; garees: Garee[]; assis: Assis[]; sieges: Siege[]; peuple: Peuple | null; montree: boolean; /** T381, chaîne de zones : solides et aire inscrits. */ inscrite: boolean; chantier: Generator<true | void, void, void> | null; fini: boolean; t0: number; tRecu: number; mes: MesuresZone | null;
 }
@@ -87,7 +88,7 @@ const annexesDe = (cat: ZoneCat): Annexe[] => (cat.annexes ?? []).flatMap(x => {
   const k = ZONES.indexOf(cat), j = ZONES.findIndex(z => z.nom === x.voisin), i = PORTES.findIndex(p => ((p.a === k && p.b === j) || (p.a === j && p.b === k)) && (p.nom ?? '') === (x.porte ?? ''));
   return j < 0 || i < 0 ? [] : [{ cle: cleAnnexe(x), paq: paquetAnnexe(cat.nom, x), voisin: j, porte: i, portee: x.portee ?? ANNEXE.PORTEE, etat: 'attente' as const, coupe: null, pres: false, vue: false, coupee: false, parti: false }];
 });
-const zones: Active[] = ZONES.map(cat => ({ desaxe: false, annexes: annexesDe(cat), attente: -1, coupes: [], cat, cycle: cycleNeuf(), essai: 0, arret: 0, duree: 0, recu: 0, absente: false, enMain: false, coupe: null, paquet: null, etatPaquet: 'attente', raison: '', retenue: -1, mailles: [], geometries: [], copies: null, voiles: (cat.voile ?? []).map(() => []), voile: (cat.voile ?? []).map(() => false), garees: [], assis: [], sieges: [], peuple: null, montree: false, inscrite: false, textures: [], materiaux: [], bitmaps: new Map(), chantier: null, fini: false, tex: new Map(), mats: new Map(), t0: 0, tRecu: 0, mes: null }));
+const zones: Active[] = ZONES.map(cat => ({ deblai: null, desaxe: false, annexes: annexesDe(cat), attente: -1, coupes: [], cat, cycle: cycleNeuf(), essai: 0, arret: 0, duree: 0, recu: 0, absente: false, enMain: false, coupe: null, paquet: null, etatPaquet: 'attente', raison: '', retenue: -1, mailles: [], geometries: [], copies: null, voiles: (cat.voile ?? []).map(() => []), voile: (cat.voile ?? []).map(() => false), garees: [], assis: [], sieges: [], peuple: null, montree: false, inscrite: false, textures: [], materiaux: [], bitmaps: new Map(), chantier: null, fini: false, tex: new Map(), mats: new Map(), t0: 0, tRecu: 0, mes: null }));
 export function brancherZones(h: Hote): void {
   hote = h;
   document.addEventListener?.('visibilitychange', () => {
@@ -116,7 +117,7 @@ async function lireCorps(avance: (recu: number) => void, r: Response, max: numbe
 /** T744 : un échec que redemander ne changera pas : fichier absent du serveur, contenu refusé. */
 class Refus extends Error {}
 /** Le texte d'un paquet, du cache ou du réseau ; null si l'essai est abandonné entre-temps. */
-async function telecharger(cat: Fichier, url: string, coupe: AbortController, avance: (recu: number) => void): Promise<{ texte: string; duCache: boolean } | null> {
+async function telecharger(cat: Fichier, url: string, coupe: AbortController, avance: (recu: number) => void, cache: RequestCache = 'default'): Promise<{ texte: string; duCache: boolean } | null> {
   const nom = CACHE_ZONES + nomPaquet(cat);
   try {
     for (const k of await caches.keys()) if (k !== nom && k.startsWith(CACHE_ZONES + cat.nom + '-') && /^\d+\.txt$/.test(k.slice(CACHE_ZONES.length + cat.nom.length + 2)) && k[CACHE_ZONES.length + cat.nom.length + 1] === 'v') await caches.delete(k);
@@ -124,7 +125,7 @@ async function telecharger(cat: Fichier, url: string, coupe: AbortController, av
   } catch { /* pas de cache ici (cadre isolé) */ }
   if (coupe.signal.aborted) return null;
   // T196 : priorité basse (ignorée là où elle n'existe pas) : le paquet d'une zone ne passe pas devant les paquets photo et personnes
-  const r = await fetch(url, { signal: coupe.signal, credentials: 'same-origin', priority: 'low' } as RequestInit);
+  const r = await fetch(url, { signal: coupe.signal, credentials: 'same-origin', priority: 'low', cache } as RequestInit);
   if (!r.ok) throw new (r.status >= 400 && r.status < 500 && r.status !== 408 && r.status !== 429 ? Refus : Error)(`paquet absent (${r.status})`);
   if (Number(r.headers.get('content-length') ?? 0) > cat.octetsMax) throw new Refus('paquet au-dessus du budget');
   avance(0); return { texte: await lireCorps(avance, r, cat.octetsMax), duCache: false };
@@ -202,7 +203,7 @@ async function recuperer(a: Active, essai: number): Promise<void> {
   if (v) { avance = null; v.bruit = progres; a.recu = v.octets; } else if (avance && zones[avance.k] === a) oublier();
   // T600 : les annexes partent avec le paquet, et le lieu ne se montre qu'avec elles (ou sans, leur échec connu)
   const annexes = a.annexes.map(chargerAnnexe);
-  const coupe = a.coupe = v?.coupe ?? new AbortController(), r = await (v?.recu ?? telecharger(cat, url, coupe, progres));
+  const coupe = a.coupe = v?.coupe ?? new AbortController(), r = await (v?.recu ?? telecharger(cat, url, coupe, progres, a.cycle.echecs ? 'reload' : 'default'));   // T736b : un nouvel essai ne relit pas la réponse ratée dans le cache du navigateur
   if (perime() || !r) return;
   const { texte, duCache } = r;
   a.enMain = true;
@@ -258,6 +259,7 @@ function* chauffer(l: readonly THREE.Mesh[]): Generator<true, void, void> {
 /** Le chantier : une étape par texture (envoyée à la carte graphique avec ses mipmaps), une par maillage, puis les programmes, puis une image où tout est dessiné à taille nulle. */
 function* chantier(a: Active): Generator<true | void, void, void> {
   const h = hote!, p = a.paquet!, plus = PLUS.get(a.cat.nom);
+  a.deblai?.(p);
   if (plus) p.sim.solides.push(...plus.solides());   // avant les gens : personne ne traverse un manège
   const mats = a.mats = new Map(), tex = a.tex = new Map<string, THREE.Texture>();
   let attendu = 0;
@@ -746,6 +748,32 @@ const E: Entree = { ceder: false, t: 0, x: 0, y: 0, vx: 0, vy: 0, peutCharger: f
  *  et rien ne cède sa place : aucune autre porte n'est en concurrence. */
 let vise = -1, viseAussi = -1;
 export function viserZones(k: number, p: number): void { vise = k; viseAussi = p; }
+/** T734 : des lieux voulus où que je sois, chargés ensemble et jamais cédés (la course des Champs-Élysées les traverse à 200 km/h :
+ *  rien ne doit se charger en route). Liste vide : la règle ordinaire reprend. */
+const gardees = new Set<number>();
+/** Vrai tant que des zones sont gardées (la course) : elles se chargent même à la finesse minimale. */
+export const zonesGardees = (): boolean => gardees.size > 0;
+/** T735 : retire du paquet, avant son chantier, ce qui gêne la course ; un lieu monté sans lui (ou avec, une fois la course finie) se referme et se recharge. */
+export type Deblai = (p: PaquetZone) => void;
+let deblai: Deblai | null = null;
+const deblaiDe = (k: number): Deblai | null => (gardees.has(k) ? deblai : null);
+export function garderZones(noms: readonly string[], d: Deblai | null = null): void { gardees.clear(); deblai = d; for (const n of noms) gardees.add(ZONES.findIndex(z => z.nom === n)); }
+/** T736b : les zones gardées manquantes sont redemandées de près (avant le départ) ou à la cadence ordinaire (en course). */
+let insister = true;
+export function insisterGardees(on: boolean): void { insister = on; }
+/** T735 : combien de zones gardées sont montées, déblayées et praticables. T736b : l'échec de l'une n'efface pas le compte des autres. */
+export function gardeesPretes(): number {
+  let n = 0;
+  for (const k of gardees) { const a = zones[k]; if (a.inscrite && a.deblai === deblai) n++; }
+  return n;
+}
+/** T737b : le lieu `nom` est ouvert, avec le déblai qu'il doit avoir. */
+export function lieuPret(nom: string): boolean { const k = ZONES.findIndex(z => z.nom === nom), a = zones[k]; return !!a && a.inscrite && a.deblai === deblaiDe(k); }
+/** T736b : la première zone gardée en échec et pourquoi, '' si aucune ne l'est. */
+export function gardeeRatee(): string {
+  for (const k of gardees) { const a = zones[k]; if (a.cycle.etat === 'echec') return `${a.cat.nom} : ${a.raison}`; }
+  return '';
+}
 /** T753 : un saut demandé par le joueur n'attend ni REESSAI ni REPRISE : les zones visées qui ont échoué sont redemandées. */
 export function oublierEchecs(rangs: readonly number[]): void {
   for (const k of rangs) { const a = zones[k], c = a.cycle; if (c.etat !== 'echec' && c.etat !== 'repos') continue; c.etat = 'repos'; c.echecs = 0; a.raison = ''; }
@@ -780,20 +808,27 @@ export function pasZones(t: number, x: number, y: number, vx: number, vy: number
     // T192 : un serveur en ligne qui ne connaît pas cette zone la tient fermée, les autres ouvrent comme avant
     // T381 : la zone parente de celle où est mon joueur est son chemin du retour : rien ne la lui refuse
     situer(k);
-    const retour = E.retour === true, sourd = !retour && niveau < cat.proto, permis = retour || (peutCharger && !sourd);
-    E.doitFermer = !retour && (doitFermer || sourd); E.peutCharger = permis;
+    // T735 : une zone gardée ne dépend ni du serveur (la course est à ce téléphone), ni du nombre de ses échecs
+    const garde = gardees.has(k), retour = E.retour === true || garde, monte = cycle.etat === 'chantier' || cycle.etat === 'ouverte' || cycle.etat === 'dedans', sourd = !retour && niveau < cat.proto, permis = retour || (peutCharger && !sourd);
+    E.retour = retour; E.insiste = garde && insister;
+    // choisi avant le chantier : plusieurs pas passent avant l'image qui le commence
+    if (!monte) a.deblai = deblaiDe(k);
+    E.refaire = monte && garde && a.deblai !== deblaiDe(k);
+    E.doitFermer = (monte && a.deblai !== deblaiDe(k)) || (!retour && (doitFermer || sourd)); E.peutCharger = permis;
     E.vise ||= vise >= 0 && (k === vise || (k === viseAussi && zones[vise].inscrite));
+    E.vise ||= garde;
     const auCarrefour = k !== ici && groupe(k);
     // T196 : voulue mais retenue par une garde (jamais par une autre zone en cours) : signe à la porte, SIGNE_S s au plus
     if (retenue(cycle, cat, E)) { if (a.retenue < 0) a.retenue = t; } else a.retenue = -1;
     // T755 : page cachée, rien n'est redemandé ; ça reprend au retour
-    E.peutCharger = permis && (cycle.etat !== 'repos' || !pageCachee()) && (vise < 0 || E.vise) && (enChaine(k) ? !E.hors && libre(k, mobiles) : !prise || prise === a) && (vise >= 0 || (auCarrefour ? k === prochaine : k === voulue) || cycle.etat !== 'repos'); E.paquet = a.etatPaquet; E.chantierFini = a.fini; E.occupee = mobiles[k] === 1;
+    E.peutCharger = permis && (cycle.etat !== 'repos' || !pageCachee()) && (garde || (vise < 0 || E.vise) && (enChaine(k) ? !E.hors && libre(k, mobiles) : !prise || prise === a) && (vise >= 0 || (auCarrefour ? k === prochaine : k === voulue) || cycle.etat !== 'repos')); E.paquet = a.etatPaquet; E.chantierFini = a.fini; E.occupee = mobiles[k] === 1;
     // T192 : la zone ouverte cède sa place à celle vers laquelle je me dirige (jamais avec quelque chose de mobile dedans). T280 : à
     // deux zones, celle qui s'est vidée se ferme dès que sa porte est la plus lointaine et à plus de VUE_M (rien ne part en vue).
     E.ceder = E.presse = false;
     // avant le départ (T481), la règle d'approche de `vise` vaudrait pour toutes les portes : on ne la consulte pas
     // T608 : la voisine qui rend sa place au carrefour, même en vue
-    if (k === cede) { E.ceder = E.hors = true; E.vise = false; }
+    if (garde) E.hors = false;
+    else if (k === cede) { E.ceder = E.hors = true; E.vise = false; }
     else if (vise >= 0 || auCarrefour) { /* rien ne cède */ }
     else if (cycle.etat === 'ouverte' && enChaine(k)) { presse = false; E.ceder = k !== ici && cacheeDici(k) && (attendu(k) || relayee(k, niveau, peutCharger)); situer(k); E.presse = presse; }
     else if (cycle.etat === 'ouverte' && peutCharger) for (let j = 0; j < zones.length; j++) {
