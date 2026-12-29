@@ -52,3 +52,4 @@ Les n° 1, 3 et 5 de la rue de la Paix, dessinés deux fois : même brouillon, m
 | Total sur 60 (budget : 9 chacun) | 45 | 43,5 |
 
 `high` coûte environ 40 % de plus au tarif de l'API et donne plus de matière (moulures, cariatides, vitrines), avec un défaut grave (pointillés aux fenêtres) ; `medium` est plus propre et plus exact, mais plus lisse. Le relecteur garde `high`, de peu, après correction. **Un seul essai : une tendance, pas une preuve**, et rien sur le modèle d'office de l'agent, à refaire après le 2 janvier si le propriétaire le veut. Réglage de l'agent inchangé.
+Passe de correction de la version gardée, à `low` : 13 min, 36 appels d'outils, 35 k jetons écrits ; tous les défauts graves et moyens ôtés, cause des pointillés trouvée.
