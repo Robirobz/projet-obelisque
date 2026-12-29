@@ -98,10 +98,14 @@ def peindre(nom):
     a, m = t.rendre(1.4); return np.clip(user(a.astype(float), **o), 0, 255).astype(np.uint8), m
 
 
+# T823, étape 4 : rugosité et métal des vitres peintes ; à 26 et 235 (la boîte à peindre commune), les flancs vus en long n'étaient qu'un miroir du ciel bleu
+RUGUEUX_VERRE, METAL_VERRE = 78, 96
+
+
 def textures():
     im, ms = np.zeros((H, L, 3), np.uint8), np.zeros((H // 4, L // 4, 4), np.uint8); im[:] = PIERRE; ms[..., 1], ms[..., 3] = 235, 255
     for n, (x, y, w, h) in ZONES.items():
-        a, m = peindre(n); b = BORD; im[y - b:y + h + b, x - b:x + w + b] = np.pad(a, ((b, b), (b, b), (0, 0)), 'edge')
+        a, m = peindre(n); b = BORD; v = (m[..., 1] < 60) & (m[..., 2] > 150); m[v, 1], m[v, 2] = RUGUEUX_VERRE, METAL_VERRE; im[y - b:y + h + b, x - b:x + w + b] = np.pad(a, ((b, b), (b, b), (0, 0)), 'edge')
         q = np.asarray(Image.fromarray(m).resize((max(1, w // 4), max(1, h // 4)), Image.BOX)); ms[y // 4:y // 4 + q.shape[0], x // 4:x // 4 + q.shape[1]] = q
     return [dict(nom='colonnade', l=L, h=H, c=0, data=webp(im, 88), rep=0, aniso=8, srgb=1, type='image/webp'), dict(nom='colonnade-m', l=L // 4, h=H // 4, c=4, data=ms.tobytes(), plans=1, rep=0, aniso=2)]
 

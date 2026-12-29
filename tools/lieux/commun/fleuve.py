@@ -9,6 +9,7 @@ import numpy as np
 
 import cavalier as CV
 import facade_quais as FQ
+import palais_cite as PC
 import plan_lieu as PLN
 import pont_pierre as PP
 from repere import Repere, aire_s, dist_seg, oreilles
@@ -51,7 +52,7 @@ def couper_y(P, y, sous):
 class Fleuve:
     def __init__(self, B, cfg):
         """`B` : le brouillon ; `cfg` : `style.fleuve`."""
-        self.B, self.c = B, cfg; self.l = l = lambda p: B.rl.lieu(*p) if B.rl else tuple(p); self.Q = ReliefRenvoi(B.O, (1, 1, 1), (2.0, 1.75, 1.45), 0.4); self.bords = []
+        self.B, self.c = B, cfg; self.l = l = lambda p: B.rl.lieu(*p) if B.rl else tuple(p); self.Q = ReliefRenvoi(B.O, (1, 1, 1), (2.0, 1.75, 1.45), 0.4); self.bords, self.fronts = [], []
         self.eau, self.verre = (Maille({'position': 3, 'normal': 3, 'uv': 2}) for _ in range(2))
         # la feuille de sol s'arrête sous le parapet de la première rive
         self.ponts = [PP.Pont(g, l) for g in cfg.get('ponts_pierre', [])]; self.murs_contour = []; self.ferme = 'contour' in cfg['terre']
@@ -171,28 +172,34 @@ class Fleuve:
     # --------------------------------------------------------------- bâti nu
     def masse(self, g):
         """Volume plein : soubassement, mur, corniche, comble en retrait et baies sombres ; `rez` : teinte d'un rez-de-chaussée de pierre, percé comme les étages. `poly` tourne dans le sens direct."""
-        P = [self.l(p) for p in g['poly']]; P = P if aire_s(P) > 0 else P[::-1]; M = self.B.V; z0, e = g.get('pied', 0.0), g['egout']; t = tuple(g.get('teinte', (214, 203, 180))); bas = min(e, z0 + g.get('socle', 1.2)); n = len(P)
+        P = [self.l(p) for p in g['poly']]; P = P if aire_s(P) > 0 else P[::-1]; M = self.B.V; z0, e = g.get('pied', 0.0), g['egout']; t = tuple(g.get('teinte', (214, 203, 180))); bas = min(e, z0 + g.get('socle', 1.2)); n = len(P); toit = tuple(g.get('toit', ARDOISE))
         vers = [np.subtract(self.l(v), self.l((0, 0))) for v in g.get('vers', [])]; S = decale(P, 0.45, True); cs = z0 + e - (0.9 if e > 6 else 0.3); som = z0 + e
+        h, ret = g.get('comble', (0.0, 0.0)); T = decale(P, -ret, True) if h else P; cotes, faits = g.get('cotes', {}), set()
         for i in range(n):
             a, b = P[i], P[(i + 1) % n]; L = math.dist(a, b)
             if L < 0.05: continue
             u = ((b[0] - a[0]) / L, (b[1] - a[1]) / L); N = (u[1], -u[0], 0)
             if vers and all(v @ np.array(N[:2]) < -0.15 for v in vers): continue
+            front = cotes.get(str(i), cotes.get('*'))
+            if front is not None:                                              # T824 : ce côté est un mur mitoyen nu (`pignon`), ou une façade que le lieu dessine lui-même
+                if front != 'pignon': self.fronts.append(dict(a=a, b=b, ta=T[i], tb=T[(i + 1) % n], som=som, h=h, ret=ret, de=front, suite=(P[0], i)))
+                if isinstance(front, dict): faits.add(i)
             f = lambda s0, s1, d, y0, y1, c, w=N: M.plan([(a[0] + u[0] * s0 + N[0] * d, a[1] + u[1] * s0 + N[1] * d, y0), (a[0] + u[0] * s1 + N[0] * d, a[1] + u[1] * s1 + N[1] * d, y0), (a[0] + u[0] * s1 + N[0] * d, a[1] + u[1] * s1 + N[1] * d, y1), (a[0] + u[0] * s0 + N[0] * d, a[1] + u[1] * s0 + N[1] * d, y1)], c, w)
-            k = max(1, math.ceil(L / 24))
-            for j in range(k): f(L * j / k, L * (j + 1) / k, 0, bas, cs, teinte(t, 0.97 + 0.06 * hasard(a[0] + j, a[1])))
-            f(0, L, 0.12, z0, bas, tuple(g['rez']) if 'rez' in g else teinte(t, 0.86)); M.plan([(a[0] + N[0] * 0.12, a[1] + N[1] * 0.12, bas), (b[0] + N[0] * 0.12, b[1] + N[1] * 0.12, bas), (*b, bas), (*a, bas)], t, (0, 0, 1))
-            c, d = S[i], S[(i + 1) % n]; M.plan([(*c, cs + 0.35), (*d, cs + 0.35), (*d, som), (*c, som)], teinte(t, 1.05), N); M.plan([(*a, cs), (*b, cs), (*d, cs + 0.35), (*c, cs + 0.35)], teinte(t, 0.72), (*N[:2], -1)); M.plan([(*c, som), (*d, som), (*b, som), (*a, som)], teinte(t, 1.05), (0, 0, 1))
-            if 'baies' in g and L > 5:
+            k = max(1, math.ceil(L / 24)) if front in (None, 'pignon') else 0
+            for j in range(k): f(L * j / k, L * (j + 1) / k, 0, z0 if front else bas, som if front else cs, teinte(t, 0.97 + 0.06 * hasard(a[0] + j, a[1])))
+            if front is None:
+                f(0, L, 0.12, z0, bas, tuple(g['rez']) if 'rez' in g else teinte(t, 0.86)); M.plan([(a[0] + N[0] * 0.12, a[1] + N[1] * 0.12, bas), (b[0] + N[0] * 0.12, b[1] + N[1] * 0.12, bas), (*b, bas), (*a, bas)], t, (0, 0, 1))
+            if front is None or isinstance(front, str) and front != 'pignon':
+                c, d = S[i], S[(i + 1) % n]; M.plan([(*c, cs + 0.35), (*d, cs + 0.35), (*d, som), (*c, som)], teinte(t, 1.05), N); M.plan([(*a, cs), (*b, cs), (*d, cs + 0.35), (*c, cs + 0.35)], teinte(t, 0.72), (*N[:2], -1)); M.plan([(*c, som), (*d, som), (*b, som), (*a, som)], teinte(t, 1.05), (0, 0, 1))
+            if front is None and 'baies' in g and L > 5:
                 pas, large, niv = g['baies']; m = int((L - 1.5) / pas); o = (L - m * pas) / 2
                 for y0, y1 in niv:
                     for j in range(m): s = o + pas * (j + 0.5); f(s - large / 2, s + large / 2, 0.16 if 'rez' in g and z0 + y0 < bas else 0.06, z0 + y0, z0 + y1, BAIE)
                     if m: f(0.3, L - 0.3, 0.1, z0 + y0 - 0.45, z0 + y0 - 0.2, teinte(t, 1.05))
             if g.get('solide') and self.pres_aire(a, b, 1.0): q = (N[0] * 0.3, N[1] * 0.3); self.cloison((a[0] - q[0], a[1] - q[1]), (b[0] - q[0], b[1] - q[1]), 0.3, 'zone-facade', e)
-        h, ret = g.get('comble', (0.0, 0.0)); T = decale(P, -ret, True) if h else P
         if h:
-            for i in range(n): a, b, c, d = P[i], P[(i + 1) % n], T[(i + 1) % n], T[i]; L = math.dist(a, b); M.plan([(*a, som), (*b, som), (*c, som + h), (*d, som + h)], ARDOISE, ((b[1] - a[1]) / L, -(b[0] - a[0]) / L, 0.5)) if L > 0.05 else None
-        self.surface(T, som + h, teinte(ARDOISE, 1.08), M); self.B.ombre_poly(P, z0 + e + h * 0.6)
+            for i in range(n): a, b, c, d = P[i], P[(i + 1) % n], T[(i + 1) % n], T[i]; L = math.dist(a, b); M.plan([(*a, som), (*b, som), (*c, som + h), (*d, som + h)], toit, ((b[1] - a[1]) / L, -(b[0] - a[0]) / L, 0.5)) if L > 0.05 and i not in faits else None
+        self.surface(T, som + h, teinte(toit, 1.08), M); self.B.ombre_poly(P, z0 + e + h * 0.6)
 
     def rangee(self, g):
         """Une rangée d'immeubles nus derrière la ligne `ligne` (bâti à sa droite) : largeurs et hauteurs tirées une fois pour toutes."""
@@ -323,6 +330,7 @@ class Fleuve:
         for g in c.get('domes', []): self.dome(g)
         for g in c.get('grilles', []): self.grille(g)
         for g in c.get('ponts', []): self.pont(g)
+        if 'cite' in c: PC.Cite(self).dessiner(c['cite'])                                 # T825
         for g in c.get('ponts_loin', []):
             (xa, ya), (xb, yb) = g['axe']; L = math.dist(g['axe'][0], g['axe'][1]); d = ((xb - xa) / L, (yb - ya) / L); axe = lambda t, u: l((xa + d[0] * t - d[1] * -u, ya + d[1] * t + d[0] * -u)); n = g['arches']; w = L / n
             FQ.pont(self.Q, axe, 0.0, L, g['large'], [(w * i + 1.4, w * (i + 1) - 1.4, EAU + 1.2, -1.3) for i in range(n)], 1.4, leger=True); self.surface([axe(0, -g['large'] / 2), axe(L, -g['large'] / 2), axe(L, g['large'] / 2), axe(0, g['large'] / 2)], 0.02, (150, 144, 130), self.B.V)
