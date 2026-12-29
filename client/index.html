@@ -764,6 +764,12 @@ body.foot.fly #punch,body.foot.fly #take,body.foot.fly #hug,body.foot.fly #kick,
 #passage.gp.on::before{animation:gpfeux 1.5s steps(5,end) .5s forwards}
 @keyframes gpfeux{to{clip-path:inset(0 0 0 0)}}
 #passage.gp b{background:none;color:#fff;font-style:italic;text-shadow:0 3px 0 #d5121c}
+/* T761 : le retour à Paris, le soir sur la Concorde ; le dessin n'existe que sur cette carte */
+#passage svg{display:none;position:absolute;left:0;bottom:0;width:100%;height:52%}
+#passage.retour{background:linear-gradient(#141a34,#2f2a4c 38%,#7a4a5c 68%,#e29a62 92%,#2a2233 92%);box-sizing:border-box;padding:0 calc(16px + var(--sr)) 30vh calc(16px + var(--sl))}
+#passage.retour svg{display:block}
+#passage.retour b{background:none;color:var(--stone);font-size:clamp(24px,5.6vw,46px)}
+#passage.retour span{color:var(--gold)}
 #passage.on b{opacity:1;transform:scale(1)}#passage.on span{opacity:.85}
 body.passage .pedal,body.passage #emote{display:none!important}
 body.trott .pedal:not(#enter){display:none!important}body.trott #enter{font-size:8.6px;letter-spacing:0}
@@ -793,7 +799,7 @@ body.trott .pedal:not(#enter){display:none!important}body.trott #enter{font-size
 <div id="tele" role="dialog" aria-labelledby="teleNom"><div><b id="teleNom"></b><span data-t="teleQuestion">S'y téléporter ?</span><button id="teleNon" data-t="annuler">ANNULER</button><button id="teleOui" data-t="aller">ALLER</button></div></div>
 <div id="tele-mot" role="status"></div><div id="saut" aria-hidden="true"><span data-t="chargementLieu">Chargement du lieu…</span></div>
 <div id="gp"><div id="gpHaut"><span id="gpTour"></span><span id="gpPlace"></span><span id="gpTemps"></span></div><div id="gpRampe" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><canvas id="gpCarte" aria-hidden="true"></canvas><div id="gpFeux"></div><div id="gpNote"></div><button id="gpQuitter" data-t="quitter">QUITTER</button><div id="gpFin"><span data-t="arrivee">ARRIVÉE</span><ol id="gpListe"></ol><button id="gpEncore" data-t="recommencer">Recommencer</button><button id="gpRentrer" data-t="quitter">QUITTER</button></div></div>
-<div id="passage" aria-hidden="true"><b></b><span></span></div>
+<div id="passage" aria-hidden="true"><b></b><span></span><svg viewBox="0 0 400 110" preserveAspectRatio="xMidYMax slice"><path fill="#ffd58a" opacity=".55" d="M150 104a50 50 0 0 1 100 0z"/><path fill="#3b2b45" d="M0 66h116v4h-116zM2 70h112v4h-112zM6 74h4v22h-4zM17 74h4v22h-4zM28 74h4v22h-4zM39 74h4v22h-4zM50 74h4v22h-4zM61 74h4v22h-4zM72 74h4v22h-4zM83 74h4v22h-4zM94 74h4v22h-4zM105 74h4v22h-4zM0 96h116v14h-116zM284 66h116v4h-116zM286 70h112v4h-112zM290 74h4v22h-4zM301 74h4v22h-4zM312 74h4v22h-4zM323 74h4v22h-4zM334 74h4v22h-4zM345 74h4v22h-4zM356 74h4v22h-4zM367 74h4v22h-4zM378 74h4v22h-4zM389 74h4v22h-4zM284 96h116v14h-116z"/><path fill="none" stroke="#f4e7cc" stroke-width="1.4" stroke-linecap="round" opacity=".8" d="M146 76V66M138 77q-8-4-11 8M154 77q8-4 11 8M132 87q-7 1-8 10M160 87q7 1 8 10M254 76V66M246 77q-8-4-11 8M262 77q8-4 11 8M240 87q-7 1-8 10M268 87q7 1 8 10"/><path fill="#2a2233" d="M124 98h44l-4 6h-36zM143 80h6v18h-6zM132 86h28q-4 6-14 6t-14-6zM138 76h16q-3 5-8 5t-8-5zM232 98h44l-4 6h-36zM251 80h6v18h-6zM240 86h28q-4 6-14 6t-14-6zM246 76h16q-3 5-8 5t-8-5zM192 34h16l3 62h-22zM185 96h30v6h-30zM180 102h40v8h-40zM0 104h400v6h-400z"/><path fill="#e9b548" d="M192 34l8-13 8 13z"/></svg></div>
 <div id="murmure" aria-live="polite"></div>
 
 <style>
