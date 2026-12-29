@@ -1,8 +1,8 @@
 {
   "//": {
-    "etat": "T826, hors jeu : volumes, lumière et sol, puis cathédrale sculptée (v4) ; restent façades voisines, boutiques, arbres, quai sud (docs/details-notredame.md)",
+    "etat": "T826, hors jeu : volumes, lumière et sol, cathédrale sculptée, bord sud (parapet, petit bras, rive gauche, Charlemagne, point zéro ; v5) ; restent façades des masses, boutiques, arbres, raccord (docs/details-notredame.md)",
     "porte": "bout est du quai du Marché-Neuf, au milieu de la chaussée : celle d'`orfevres`, (2270 ; -360,4), n (0,999 ; -0,034), 3 m de recouvrement. Sans `parent` tant qu'`orfevres` n'est pas en jeu",
-    "cadre": "y0 -402 : la Seine et la rive gauche restent au lointain"
+    "cadre": "y0 -402 ; au-delà, le petit bras et la rive gauche sont dessinés par style.fleuve et style.fonds"
   },
   "rang": 64,
   "paquet": {
@@ -145,18 +145,25 @@
           171
         ],
         [
-          0.24,
-          3.26,
-          14.24,
-          22.58,
-          -2.6
+          -0.32,
+          3.31,
+          13.68,
+          17.82,
+          -3.01
         ],
         [
-          0.55,
-          15.28,
-          13.55,
-          23.8,
-          -2.6
+          0.3,
+          16.15,
+          14.3,
+          22.99,
+          -6.34
+        ],
+        [
+          0.54,
+          19.19,
+          13.54,
+          24.23,
+          -6.34
         ],
         [
           -2.75,
@@ -574,11 +581,15 @@
           "bord": [
             [
               2256,
-              -372.7
+              -372.01
             ],
             [
               2265,
-              -373
+              -372.49
+            ],
+            [
+              2278.5,
+              -373.2
             ],
             [
               2284.8,
@@ -725,11 +736,15 @@
                 "ligne": [
                   [
                     2256,
-                    -372.7
+                    -372.01
                   ],
                   [
                     2265,
-                    -373
+                    -372.49
+                  ],
+                  [
+                    2278.5,
+                    -373.2
                   ],
                   [
                     2284.8,
@@ -1411,18 +1426,25 @@
         30.0
       ],
       [
-        2274.92,
-        -367.44,
-        9.66,
+        2272.565,
+        -366.88,
+        7.255,
         7.0,
-        -2.6
+        -3.01
       ],
       [
-        2281.54,
-        -367.25,
-        4.26,
+        2281.57,
+        -367.5,
+        3.42,
+        7.0,
+        -6.34
+      ],
+      [
+        2283.71,
+        -367.24,
+        2.52,
         6.5,
-        -2.6
+        -6.34
       ],
       [
         2364.605,
