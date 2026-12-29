@@ -7,7 +7,8 @@ qu'elles accompagnaient s'en vont, l'enseigne et le relief du dehors restent. Le
 le sol, le plafond et le relief peint prennent la teinte de la HD.
 
 `paquet.pres_coupe.cede` (facultatif) : des feuilles du même paquet à trous, resserrées pour donner leurs rangées à `boutiques` : pas un texel de plus.
-Une feuille répétée ne se resserre pas : ce que rien n'y lit est aplati, elle ne cède que des octets.
+Une feuille répétée ne se resserre pas : ce que rien n'y lit est aplati, elle ne cède que des octets. De même une feuille de sol, avec sa couleur et
+son masque : ce que rien n'y lit prend la valeur du texel lu voisin. Une feuille qu'un autre lieu prend dans ce paquet ne cède rien (`fiches.prises`).
 Au soleil (B1087), la salle HD tourne le dos à la rue : ses photos vont dans la maille à l'ombre de la même feuille, dos tourné elles aussi.
 `tools/lieux/<nom>/simple.json` garde les empreintes des paquets HD photographiés et les places ; client/test/t758-*.test.mjs les compare."""
 import hashlib, io, json, math, os
@@ -161,6 +162,7 @@ def mailles_de(doc, tex):
 
 def resserrer(doc, b, M, neuves, nom):
     """Remonte les cartes lues de la feuille `nom` (et de son masque) dans ses trous ; rend les octets de carte graphique gagnés."""
+    if next(t for t in doc['tex'] if t['nom'] == nom)['c']: return aplatir(doc, b, M, nom)
     t, q = (next((t for t in doc['tex'] if t['nom'] == n), None) for n in (nom, nom + '-m')); W, H = t['l'], t['h']
     if any((M[m['nom']][0]['uv'][M[m['nom']][1]].max() > 1.001) or (M[m['nom']][0]['uv'][M[m['nom']][1]].min() < -0.001) for m in mailles_de(doc, nom)):
         libre = np.array(occupe(doc, M, nom)[0].filter(ImageFilter.MaxFilter(4 * MARGE + 1))) == 0; im = image(doc, b, nom).copy(); im[libre] = im[~libre].mean(0).astype(np.uint8); t['data'] = webp(im, CEDEE); return 0
@@ -194,6 +196,18 @@ def resserrer(doc, b, M, neuves, nom):
     return gain
 
 
+def aplatir(doc, b, M, nom):
+    """Une feuille de sol, en octets bruts : elle, sa couleur (`-c`) et son masque (`-m`) gardent leur taille et chaque texel lu, à 8 texels près (les réductions
+    de la carte graphique) ; le reste répète le texel lu le plus proche de sa rangée. Ne rend que des octets."""
+    lu = occupe(doc, M, nom)[0].filter(ImageFilter.MaxFilter(4 * MARGE + 1))
+    for t in (t for t in doc['tex'] if t['nom'] in (nom, nom + '-c', nom + '-m')):
+        v = np.frombuffer(b[t['o'][0]:sum(t['o'])], np.uint8); v = (v.reshape(t['c'], t['h'], t['l']) if t.get('plans') else v.reshape(t['h'], t['l'], t['c']).transpose(2, 0, 1)).copy()
+        g = np.array(lu.resize((t['l'], t['h']), Image.BOX)) > 0; pleines = np.flatnonzero(g.any(1)); x = np.arange(t['l'])
+        for y in pleines: k = np.flatnonzero(g[y]); v[:, y] = v[:, y][:, k[np.abs(x[:, None] - k).argmin(1)]]
+        v = v[:, pleines[np.abs(np.arange(t['h'])[:, None] - pleines).argmin(1)]]; t['data'] = (v if t.get('plans') else v.transpose(1, 2, 0)).tobytes()
+    return 0
+
+
 def baies_de(R, idx, verre):
     """Les baies d'une devanture : fonds verticaux de la feuille `boutiques`, fondus quand ils se touchent ; à une porte, le plan passe juste derrière son verre."""
     B = []
@@ -217,9 +231,10 @@ def gpu(doc): return sum(t['l'] * t['h'] * (t['c'] or 4) for t in doc['tex'])
 def peindre(nom, fiche, densite=DENSITE):
     """Refait les photos si un paquet HD a changé ; si le paquet du lieu s'alourdit, recommence avec moins de texels par mètre."""
     regle, l = fiche['paquet']['pres_coupe'], fiche['paquet']['pres']; chemin = os.path.join(fiches.SORTIE, fiches.nom_paquet(nom, fiche)); brut = open(chemin, 'rb').read(); doc, b = AN.lire(chemin)
+    cedes = [regle['cede']] if isinstance(regle.get('cede'), str) else regle.get('cede', [])
+    for c, qui, regle_ in fiches.prises(nom, cedes): raise SystemExit('%s : la feuille %s ne peut pas céder, %s la prend dans ce paquet (`%s` de sa fiche)' % (nom, c, qui, regle_))
     hd = {p['cle']: {f: sha(f) for f in fichiers_hd(nom, p)} for p in l}; marque = hashlib.sha256(json.dumps([TRACE, hd]).encode()).hexdigest()[:12]
     if doc.get('simple') == marque: return print('%s : devantures simples à jour (%s)' % (nom, marque))
-    cedes = [regle['cede']] if isinstance(regle.get('cede'), str) else regle.get('cede', [])
     avant = dict(octets=os.path.getsize(chemin), tri=sum(m['tri'] for m in doc['mailles']), gpu=gpu(doc)); M = {}; neuves = set(); bouts = {}
     noms_cartes, noms_verre = ([m['nom'] for m in doc['mailles'] if m['nom'] in regle['entiers'] and next((q for q in doc['mats'] if q['nom'] == m['mat']), {}).get('tex', {}).get('map') == t] for t in (FEUILLE, 'vitrine'))
     for m in doc['mailles']:
