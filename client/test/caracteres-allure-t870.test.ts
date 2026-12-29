@@ -13,7 +13,7 @@ import { groundAt } from '@shared/world';
 import { buildStreetLife } from '../src/densite';
 import { APPUI, type Atelier } from '../src/personnages/caracteres/allure';
 import { pied } from '../src/personnages/caracteres/influenceur';
-import { lecteur } from '../src/personnages/caracteres/objets';
+import { buildObjets, lecteur } from '../src/personnages/caracteres/objets';
 import { capIndex, DURE, JET, poignees, STOP } from '../src/personnages/caracteres/pigeons';
 import { ALLURES } from '../src/personnages/caracteres/registre';
 import { B } from '../src/personnages/squelette';
@@ -107,6 +107,14 @@ describe('dame aux pigeons', () => {
     for (const q of poignees) q.age = 1e9;
     const s = scene(PIGEONS); s.c.e = 5; s.c.geste = G.MIETTES; s.c.tg = 0; s.joue(JET - 0.1); expect(poignees.filter(q => q.age < 100)).toHaveLength(0);
     s.joue(3); const l = poignees.filter(q => q.age < 100); expect(l).toHaveLength(2); for (const q of l) { expect(q.x).toBeGreaterThan(1.3); expect(q.x).toBeLessThan(2.4); }
+  });
+});
+
+describe('le maillage commun', () => {
+  it('posé mais hors de la vue, il ne part pas à la carte graphique', () => {
+    const o = buildObjets(new THREE.Scene(), [a => { const b = a.objet(new THREE.BoxGeometry(1, 1, 1)); b.poser(new THREE.Matrix4()); }]);
+    o.fin(true); expect(o.mesh.visible).toBe(true); o.lots[0].vider(); o.fin(true); expect(o.mesh.visible).toBe(false);
+    const q = buildObjets(new THREE.Scene(), [a => { a.objet(new THREE.BoxGeometry(1, 1, 1)).poser(new THREE.Matrix4()); }]); q.fin(false); expect(q.mesh.visible).toBe(false);
   });
 });
 

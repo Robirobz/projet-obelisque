@@ -9966,3 +9966,15 @@ Reproduit : voiture prise, emmenée, abandonnée hors de vue et rentrée, la pla
 ## T856e, suite : essais rouges en CI (mondes réduits)
 
 Depuis le socle des huit (T865), les essais qui montent la boucle avec un monde réduit tombaient : pas de `vie` (lu par `caracteres-pas.ts`), puis, plus de six postes rendant les places mobiles, `stepPlaces` indexait des rangs de promeneurs absents. Les deux lectures sont gardées ; en jeu rien ne change (`vie` et les 42 promeneurs existent toujours). `GOLD` et `TRACES` inchangés.
+
+## T870b, T872b : l'allure de l'influenceur et de la dame aux pigeons (29 déc.)
+
+- Influenceur : veste crème ouverte, maillot noir, chapeau sombre à large bord, lunettes de soleil ; trépied à anneau lumineux et téléphone allumé, sans marque. Dame : manteau, col et chapeau prune, ruban, plume, perles, gants blancs, sac de papier.
+- **Défaut de conduite prouvé et corrigé** : il poussait le trépied à 0,87 m, hors de portée du bras. Il s'en approche d'abord (`aPortee`, 0,8 m au plus). Essai rouge avec l'ancienne conduite (0,869 pour une borne de 0,85). À 0,8 m, le buste se penche pour que le doigt touche.
+- Volée qui suit : chaque oiseau a sa place et sa course (`trotte`, `densite.ts`). Avant, la volée était posée d'un bloc sur le joueur. L'essai a trouvé un oiseau à 0,20 m du joueur en marche : tenu à 0,65 m au moins.
+- Trépied reposé : il partait du point où l'influenceur l'avait pris, saut de 0,62 m en une image trouvé par l'essai ; il part maintenant de sa main.
+- Mains entre deux gestes : moins de 8 cm par image à 60 images/s, 4,5 cm à 120. Rôle perdu d'un coup : 9,2 cm, la main tombe du chapeau (n'arrive pas en vue).
+- 1 310 et 1 784 triangles pour 1 000 visés, aucun appel de plus dans le maillage commun. Page : +15 787 octets, +6 261 compressés (parent 4 733 933).
+- Trouvé en mesurant : le maillage commun partait en entier dès qu'un personnage était à moins de 90 m, même dans le dos. Il ne part plus que si l'un d'eux, ou son poste, est dans le champ (obélisque, quatre directions sur huit : un appel et 9 946 triangles de moins).
+- Vus en émulation, avec le paquet : chaque geste posé à 3 m et à 12 m, et la conduite réelle à la caméra du jeu, de jour et de nuit, volée comprise.
+- Pas fait : temps d'image, essais de rendu, vitest entier, iPhone, écoute du papier et du déclencheur.

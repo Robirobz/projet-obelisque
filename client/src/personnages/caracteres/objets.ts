@@ -31,7 +31,7 @@ export const aPortee = (d: number, avant: boolean): boolean => d < OBJETS_D + (a
 interface Couture { v: Vetement; debut: number; os0: number }
 /** Objets d'un personnage. */
 export interface Lot { /** à chaque image, avant ses objets : tout redevient absent */ vider(): void; /** ses vêtements sur ce corps */ habiller(k: Corps, corps: number, repos: () => CorpsRepos): void }
-export interface Objets { mesh: THREE.Mesh; fin(): void }
+export interface Objets { mesh: THREE.Mesh; fin(vu?: boolean): void }
 
 /** `faire` crée les objets de chacun avec l'atelier qu'on lui donne ; `lots[i]` : les siens. */
 export function buildObjets(scene: THREE.Scene, faire: ((a: Atelier) => void)[]): Objets & { lots: Lot[] } {
@@ -85,7 +85,7 @@ export function buildObjets(scene: THREE.Scene, faire: ((a: Atelier) => void)[])
   mat.customProgramCacheKey = () => 'caracteres';
   const mesh = new THREE.Mesh(geo, mat);
   mesh.name = 'caracteres'; mesh.frustumCulled = false; mesh.visible = false; scene.add(mesh);
-  return { mesh, lots, fin() { mesh.visible = pose; if (pose) tex.needsUpdate = true; pose = false; } };
+  return { mesh, lots, fin(vu = true) { mesh.visible = pose && vu; if (pose && vu) tex.needsUpdate = true; pose = false; } };
 }
 
 const V = new THREE.Vector3(), poids: number[] = [];

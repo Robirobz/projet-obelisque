@@ -32,6 +32,12 @@ export function poseCaractere(i: number, q: Pose): void {
     const dx = but.x - q.x, dy = but.y - q.y, ch = Math.cos(q.h), sh = Math.sin(q.h); q.viseX = dx * ch + dy * sh; q.viseZ = dx * sh - dy * ch; q.viseY = but.z;
   }
 }
+const champ = new THREE.Frustum(), rond = new THREE.Sphere();
+/** Le personnage (à 3 m près) ou ce qui reste à son poste (à 8 m près) est-il dans le champ ? `champ` est refait une fois par image. */
+function viser(): void {
+  camera.updateMatrixWorld(); champ.setFromProjectionMatrix(M.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse));
+}
+function dansLeChamp(q: { x: number; y: number }, r: number): boolean { rond.center.set(q.x, 1, -q.y); rond.radius = r; return champ.intersectsSphere(rond); }
 /** Après toutes les poses, caméra placée. */
 export function renderAllures(dt: number): void {
   const la = !enNoel();
@@ -45,7 +51,10 @@ export function renderAllures(dt: number): void {
     if (!pres[k] || !os.lire(slot)) continue;
     lot.habiller(os, corps, () => people.reposDe(slot)); autour.volume = volume(p!.st); majs[k](c, os, p!, dt, autour);
   }
-  objets.fin();
+  // le maillage commun part entier : un appel de moins quand rien de ce qui est posé n'est en vue
+  viser(); let vu = false;
+  for (let k = 0; k < qui.length && !vu; k++) { const c = caracteres.c[qui[k]]; vu = (pres[k] === 1 && dansLeChamp(peds[c.rang].st, 3)) || (enPlace[k] === 1 && dansLeChamp(c.poste, 8)); }
+  objets.fin(vu);
   for (const c of caracteres.c) {
     if (c.geste === dernier[c.qui]) continue; dernier[c.qui] = c.geste;
     if (!la || c.rang < 0 || !ALLURES[c.qui]?.son) continue;
