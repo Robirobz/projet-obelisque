@@ -46,6 +46,8 @@ export const posing = new Map<number, number>();            // identifiant → f
 // téléphone déplace, et secondes de simulation écoulées (le rapprochement ne dépend pas de l'horloge)
 export const hugPair = new Map<number, number>(), hugLead = new Set<number>(), hugGoals = new Map<number, HugGoal>(), hugT = new Map<number, number>(), hugDebut = new Map<number, number>(), hugRelay = new Set<number>();   // hugRelay : promeneurs d'un autre téléphone
 export let hugCd = 0, lullFrom = '';
+/** Qui m'a pris dans ses bras, quand ce n'est pas un nom (un pseudo ne peut pas contenir « # »). */
+export const PASSANT = '#passant', JOUEUR = '#joueur';
 export const SPEC_HUG = -7777;                              // nearPlayer : le plus proche est un spectateur du concert (nearSpec)
 // Identifiants de câlin : joueurs (net.id), promeneur i (PEDK(i))
 export const PEDK = (i: number) => -1000 - i, pedOfHug = (id: number) => id <= -1000 ? -1000 - id : -1;
@@ -68,7 +70,7 @@ export function onHug(from: number, to: number, m?: { x: number; y: number; x2: 
   const fk = keyOfHug(from), tk = keyOfHug(to);
   if (fk >= 0) marquer(fk); if (tk >= 0) marquer(tk);                           // T401 : pas de bagarre pour eux avant un moment
   if (to === net.id) {
-    lullFrom = pedOfHug(from) >= 0 ? 'un passant' : net.roster.get(from)?.name ?? 'un joueur'; releaseAll();
+    lullFrom = pedOfHug(from) >= 0 ? PASSANT : net.roster.get(from)?.name ?? JOUEUR; releaseAll();
     const pi = pedOfHug(from); if (pi >= 0 && pi < PED_AMB && net.online) { const q = peds[pi].st, g = hugPlace(hugGoal(q, walker.x, walker.y, true)); sendNpc(pi, A_HUG, 0, 0, g.x, g.y, Math.atan2(g.uy, g.ux)); }   // les autres voient le câlin du promeneur, là où il s'arrête (T33b)
   }
   if (tk >= 0) lullBody(peds[tk]);                                                 // shared/hug.ts

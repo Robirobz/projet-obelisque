@@ -13,6 +13,7 @@ Dans le texte des rangées `-main`, les numéros sont ceux de `main` d'avant la 
 
 ## Done (one line per merged task, newest first)
 - 29 Dec: T741, T742: inside of the high definition shop fronts shared by trade (`metier-boulangerie-v1`), worn by the Paulo of `havre` and of `malesherbes` (`docs/lieux/devantures-hd.md`). Reviewed: nothing blocking. Not run: rendering tests, frame time, iPhone, night.
+- 29 Dec: T753 (called T751 on its branch), a failed teleport says why, loads even at minimum sharpness, can be retried at once; T752, twenty taps top right, a warning, then the latest version without the cache (settings and records kept). Merged with this branch, not reviewed. Not run: rendering tests, iPhone, two phones online.
 - 29 Dec: T738, T739 (PR #324): start of the rue de la Paix (`paix`, child of `vendome`), survey and façades of n° 1, 3 and 5, closed: nothing changes in the game until B1085 opens it. `builder-visual` moves to `opus`, `medium` effort (owner). Not run: rendering tests, frame time, night, iPhone.
 - 29 Dec: T732, Godot no. 8 (`vignon.md`, v13): look approved by the owner; still open: his iPhone. Merged with this branch.
 - 29 Dec: T746, T747, T748, the shop front method (`docs/lieux/devantures.md`): `qui_est_la.py` sorts who is there (OpenStreetMap, Sirene, City, names read on photos; run on nos. 2, 8, 16, 19, 26, 36, 39, 41), one file per number (`numeros/`, `vignon` pack identical to the byte), names-hidden board (`planche_aveugle.py`) with its witness agent, `check.mjs` now passes `--images` and `--vue` on (B1096, B1097). Not tried: the Sonnet drawing agent on a real number, another street, a source that is down. Not run: whole vitest, rendering tests.
@@ -370,6 +371,7 @@ Details of each finished task in `PLAN-archive.md` (`grep -n '^| T7 ' PLAN-archi
 
 ## Log (newest first; one line per finished task or decision: date, who, what)
 
+- 29 Dec, builder, T751 (status `review`, branch `claude/exciting-wright-6yevty`): interface in ten languages following the browser (owner added ar, zh, hi, pt, ru while the task ran); map, world and pseudos unchanged.
 - 28 Dec, builder, T721 (status `review`, branch `claude/zen-ptolemy-s1p9mc`): the owner's words overturn « No teleport » and « never the secret on the map », for the two entrances only.
 - 27 déc. (checker-merger) : `main` fusionné dans la branche de la rue La Fayette et de la rue de Maubeuge. Numéros de la branche déjà pris par `main`, changés : T627→T710, T628→T711, T629→T712, T630→T713, T631→T714, T632→T715 ; B943→B1010, B948→B1011, B952→B1012, B987→B1013, B988→B1014, B990→B1015, B991→B1016, B992→B1017, B993→B1018, B996→B1019, B997→B1020.
 - 27 Dec, builder, T633 (status `review`, branch `claude/beautiful-fermat-kr9m0u`): OpenCities eaves heights and shop list in the draft tool for new places, credit in `README.md` only; Vendôme trial kept out of Git; detail in `docs/lieux/opencities.md` and `PROGRESS.md`. Not run: whole vitest, any rendering suite.
