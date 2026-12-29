@@ -94,6 +94,13 @@ Dans le code, x = −v (positif vers l'ouest, côté Fabert). Tout est dans `too
 - **Budget** (`lieu.mjs`, au pire) : 53 262 triangles sur 54 400, 32 appels sur 33, 1 860 936 octets sur 1 900 000, 18,6 Mio de textures sur 20. Reste pour les deux numéros : 1 138 triangles, 1 appel, 39 064 octets, 1,4 Mio.
 - Essai : `client/test/t785-devantures.test.mjs` (7, tous rouges sur le paquet v5).
 
+## Le Nusa et la Sandwicherie à leur numéro (T785, B1270, B1271, paquet v7)
+
+- `numeros/fabert_036.py` et `fabert_040bis.py`, reconnus par le témoin, enseignes masquées, puis retouchés : larges baies à petits carreaux, porte à panneaux bruns, deux grandes cartes, « BISTRONOMIE » et « INDONÉSIENNE » une fois chacun ; au 40 bis, banne bordeaux, cartes basses, lanternes à volute, la droite plus basse.
+- Plus de pièce derrière les glaces de ces deux boutiques : un fond sombre à reflets peints, comme sur les photos (les autres commerces du jeu ne changent pas). Bannes à 0,65 et 0,6 m.
+- **Budget** (`lieu.mjs`, au pire) : 53 280 triangles sur 54 400, 32 appels sur 33, 1 897 136 octets sur 1 930 000, 19,2 Mio de textures sur 20.
+- **À confirmer** : Le Nusa a peut-être été remplacé fin 2025 (les photos sont de septembre 2024) ; l’emplacement du 40 bis est incertain.
+
 ## Raccord (T788)
 
 - Porte vers `bourbon` (bout du quai de `bourbon` v3) : (−264,7 ; −451,3), normale (−0,885 ; −0,466). Sortie vers `invalides` (T786) : (−196 ; −975,2), normale (0,365 ; −0,931), soit u ≈ 500. Depuis l'étape 2 l'aire va jusqu'à u = 499,6 par un passage de 13,6 m de large, rien de fixe en travers sur 6 m : le maillage `porte-invalides`, sans solide, est la barrière que le jeu lève et couche à la porte d'un enfant. T715 et la règle « porte dans l'aire du parent » (`lieu/chaine.mjs`) passent tous les deux.

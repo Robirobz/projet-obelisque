@@ -1,4 +1,4 @@
-// T785 : le 36, rue Fabert, Le Nusa (`numeros/fabert_036.py`). Banne et trumeau lisibles (à l'endroit, non étirés, nets), dans la façade, creux à 0,95 m au plus, glaces dégagées.
+// T785 : le 36, rue Fabert, Le Nusa (`numeros/fabert_036.py`). Banne et trumeau lisibles (à l'endroit, non étirés, nets), dans la façade, fond sombre derrière les glaces, glaces dégagées.
 // Le fichier du numéro seul, sans paquet ; sauté sans python3, numpy ou Pillow.
 import { spawnSync } from 'node:child_process';
 import path from 'node:path';
@@ -19,7 +19,7 @@ F = MagicMock(); F.etaler.return_value = 0
 N.FACADES['nusa'](F, 0.0, 9.0, 3.6)
 images = N.images()
 print(json.dumps(dict(
-    noms=[(*c.args[:4], c.args[5], images[c.args[5]][0].shape[1::-1]) for c in F.mur.call_args_list if c.args[5].split('-')[1] in ('banne', 'bistro', 'trumeau')],
+    noms=[(*c.args[:4], c.args[5], images[c.args[5]][0].shape[1::-1]) for c in F.mur.call_args_list if c.args[5].split('-')[1] in ('banne', 'bistro', 'indo', 'trumeau')],
     glaces=[c.args[:4] for c in F.verre.call_args_list], aplats=aplats, large=max(i[0].shape[1] for i in images.values()))))`;
 const lancer = () => {
   const r = spawnSync('python3', ['-c', code, outils], { encoding: 'utf8', env: { ...process.env, PYTHONDONTWRITEBYTECODE: '1' } });
@@ -30,7 +30,7 @@ const lancer = () => {
 describe.skipIf(!present)('la devanture du 36, rue Fabert (T785)', () => {
   it('les noms sont dans la façade, à l’endroit, sans étirement, à 80 texels par mètre au moins ; « LE NUSA » au-dessus de la porte', () => {
     const { noms, large } = lancer();
-    expect(noms.map(n => n[4]).sort()).toEqual(['fabert036-banne', 'fabert036-bistro', 'fabert036-bistro', 'fabert036-trumeau']);
+    expect(noms.map(n => n[4]).sort()).toEqual(['fabert036-banne', 'fabert036-bistro', 'fabert036-indo', 'fabert036-trumeau']);
     for (const [a, b, z0, z1, , [l, h]] of noms) {
       expect(a).toBeGreaterThanOrEqual(0); expect(b).toBeLessThanOrEqual(9); expect(b).toBeGreaterThan(a);
       expect(l / (b - a)).toBeGreaterThan(80); expect((l / (b - a)) / (h / (z1 - z0))).toBeCloseTo(1, 1);

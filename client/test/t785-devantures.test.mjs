@@ -1,4 +1,4 @@
-// T785, étape 5 : devantures ordinaires de `esplanade`. Chaque essai rougit sur le paquet v5 (T785_PAQUET=<fichier> T785_VERSION=5).
+// T785, étape 5 : devantures de `esplanade`, ordinaires en v6, dessinées à leur numéro en v7 (bannes de 0,6 m). Chaque essai rougissait sur le paquet v5 (T785_PAQUET=<fichier> T785_VERSION=5).
 import { beforeAll, describe, expect, it } from 'vitest';
 import * as THREE from 'three';
 import { WALKER_R } from '@shared/walker';
@@ -28,7 +28,7 @@ function vise(mailles, [x, u, z], [dx, du, dz], portee = 8) {
 describe.each(Object.entries(COMMERCES))('%s', (_, [u, l]) => {
   const glaces = [-0.32, 0.32].map(k => u + k * l);
 
-  it('la vitrine est un creux meublé derrière sa glace, à hauteur d’œil', () => {
+  it('la vitrine est un creux derrière sa glace, à hauteur d’œil', () => {
     for (const v of glaces) {
       expect(vise(verre, [NU - 3, v, 1.6], [1, 0, 0])?.distance, `glace en ${v}`).toBeCloseTo(3, 0);
       const h = vise(tout, [NU - 3, v, 1.6], [1, 0, 0]); expect(h.object.name).toMatch(/^esplanade-boutiques-/); expect(h.distance).toBeGreaterThan(3.1);
@@ -36,7 +36,7 @@ describe.each(Object.entries(COMMERCES))('%s', (_, [u, l]) => {
   });
 
   it('une banne rouge abrite le trottoir, plus haut qu’une tête, et pas la maison d’à côté', () => {
-    const dessus = v => vise(tout, [NU - 0.7, v, 1.9], [0, 0, 1], 2.5), h = dessus(u); expect(h, 'banne').toBeTruthy(); expect(h.distance).toBeGreaterThan(0.8);
+    const dessus = v => vise(tout, [NU - 0.5, v, 1.9], [0, 0, 1], 2.5), h = dessus(u); expect(h, 'banne').toBeTruthy(); expect(h.distance).toBeGreaterThan(0.5);
     const c = h.object.geometry.attributes.color, [r, g, b] = [c.getX(h.face.a), c.getY(h.face.a), c.getZ(h.face.a)]; expect(r).toBeGreaterThan(3 * Math.max(g, b));
     for (const s of [1, -1]) expect(dessus(u + s * (l / 2 + 0.4)), 'à côté').toBeUndefined();
   });

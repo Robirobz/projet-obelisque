@@ -4,16 +4,16 @@ Photos Panoramax du 18 septembre 2024, regardées seulement. Mètres depuis le b
 Sandwicherie (`sandwicherie`)
   police : « SANDWICHERIE » en capitales grasses étroites à empattements carrés, noir, sur toute la largeur d'un panneau gris clair ;
            « SALADES PANINIS BOISSONS » en capitales grasses sans empattements, blanches, sur le lambrequin rouge
-  couleurs : panneau gris, noir des lettres, banne rouge vif sous un caisson blanc, menuiseries presque noires, pierre crème
+  couleurs : panneau gris, noir des lettres, banne rouge bordeaux sous un caisson blanc, menuiseries presque noires, pierre crème
   forme en gros : panneau, banne sur toute la largeur, vitrage sombre en trois travées (porte au milieu) entre deux pieds de pierre
-  enseigne sur la rue : deux lanternes noires à col de cygne, verre ambré, aux deux bouts du panneau
-  signes distinctifs : les lanternes, des affichettes blanches collées sur les glaces"""
+  enseigne sur la rue : deux lanternes noires à potence en volute, verre ambré, aux deux bouts du panneau, la droite plus basse
+  signes distinctifs : les lanternes, des cartes blanches collées bas sur les glaces
+Pas de pièce derrière les glaces : un fond sombre à reflets peints."""
 from devantures_outils import Panneau, aplat, uni
-import boutiques as BO
 
 LIEU = 'esplanade'
 PIERRE, MONTANT, GRIS, ENCRE = (214, 204, 182), (30, 33, 33), (142, 145, 141), (24, 25, 24)
-ROUGE, BLANC, CAISSON, NOIR, AMBRE = (188, 28, 32), (242, 240, 234), (228, 226, 218), (22, 22, 22), (255, 190, 92)
+ROUGE, BLANC, CAISSON, NOIR, AMBRE = (142, 24, 40), (242, 240, 234), (228, 226, 218), (22, 22, 22), (255, 190, 92)
 
 
 def _r(x0, y0, x1, y1): return ((x0, y0), (x1, y0), (x1, y1), (x0, y1))
@@ -57,13 +57,12 @@ def images():
     t = Panneau(0.3, 0.4, 100, BLANC)
     for k in range(6): t.rect(0.05, 0.08 + 0.045 * k, 0.25 - 0.03 * (k % 2), 0.1 + 0.045 * k, (110, 110, 108))
     r['fabert040bis-affiche'] = t.fini()
+    # le fond des glaces : sombre, le ciel et les arbres d'en face en reflet
+    t = Panneau(3.0, 2.4, 30, (22, 24, 26))
+    for q, c in ((((0, 1.75), (3, 2.1), (3, 2.4), (0, 2.4)), (56, 66, 78)), (((0, 0.9), (0.7, 1.5), (1.4, 1.15), (2.1, 1.7), (3, 1.35), (3, 1.8), (0, 1.3)), (34, 40, 38)), (((0.5, 0), (0.8, 0), (1.8, 2.4), (1.5, 2.4)), (42, 48, 56))):
+        t.d.polygon([t.P(*p) for p in q], fill=c)
+    r['fabert040bis-fond'] = t.fini()
     return r
-
-
-def interieur(F, a, b, zs, zh):
-    """La pièce de la boutique telle qu'elle était (fond, sol, joues, objets) : on ne la redessine pas."""
-    q = BO.BOUTIQUES['sandwicherie']; fond, sol, mur, P = BO.garnir(q); F.boite(a, b, 0.05, zh, BO.PROF[q['rang']], fond, sol, mur)
-    F.etaler(a, b, zs, BO.PROF[q['rang']], P, q['rang'], 0)
 
 
 def sandwicherie(F, s0, s1, H):
@@ -71,7 +70,7 @@ def sandwicherie(F, s0, s1, H):
     k = (s1 - s0) / 3.4; X = lambda m: s0 + m * k
     def a(x0, x1, z0, z1, d, teinte): aplat(F, X(x0), X(x1), z0, z1, d, 'fabert040bis-' + teinte)
     zs, zh = 0.14, 2.45                             # et une allège sombre : sur les photos le vitrage est sombre de haut en bas
-    interieur(F, X(0.22), X(3.18), zs, zh)
+    F.mur(X(0.12), X(3.28), zs - 0.1, zh, -0.15, 'fabert040bis-fond')
     for x0, x1 in ((0, 0.22), (3.18, 3.4)): a(x0, x1, 0, H, 0.09, 'pierre')
     a(0.22, 3.18, zh, H, 0.07, 'pierre'); a(0.22, 3.18, 0, zs, 0.06, 'montant')
     # trois travées, la porte au milieu : glaces, montants, traverse, poignée
@@ -79,7 +78,7 @@ def sandwicherie(F, s0, s1, H):
     for x0, x1 in ((0.22, 0.32), (1.11, 1.26), (2.14, 2.29), (3.08, 3.18)): a(x0, x1, zs, zh, 0.03, 'montant')
     a(0.32, 3.08, zh - 0.36, zh, 0.028, 'montant'); a(0.32, 3.08, zs, 0.62, 0.028, 'montant')
     a(1.3, 1.34, 0.85, 1.35, 0.05, 'blanc')
-    for x, z, l, h in ((0.6, 1.2, 0.3, 0.4), (0.57, 0.76, 0.36, 0.34), (2.55, 1.18, 0.28, 0.38), (2.57, 0.8, 0.24, 0.3)): F.mur(X(x), X(x + l), z, z + h, 0.036, 'fabert040bis-affiche')
+    for x, z, l, h in ((0.58, 0.74, 0.3, 0.38), (0.55, 0.3, 0.36, 0.34), (2.55, 0.72, 0.28, 0.36), (2.57, 0.34, 0.24, 0.3)): F.mur(X(x), X(x + l), z, z + h, 0.036, 'fabert040bis-affiche')
     # la banne : lambrequin aux noms, pente vers le mur, caisson blanc
     zb, zt, d = 2.18, 2.5, 0.6
     F.mur(X(0.08), X(3.32), zb, zt, d, 'fabert040bis-toile-noms')
@@ -89,14 +88,15 @@ def sandwicherie(F, s0, s1, H):
     F.bloc(X(0.08), X(3.32), 0.09, 0.2, 2.68, 2.8, CAISSON, 'fh')
     # le panneau gris et son cadre
     a(0.24, 3.16, 2.82, 3.4, 0.095, 'montant'); F.mur(X(0.28), X(3.12), 2.84, 3.38, 0.1, 'fabert040bis-nom')
-    # les lanternes : patte, col, chapeau, verre ambré encadré de noir, culot
-    for x in (0.13, 3.27):
-        def b(u, d0, d1, z0, z1, faces='fgdh'): F.bloc(X(x - u), X(x + u), d0, d1, z0, z1, NOIR, faces)
-        b(0.025, 0.09, 0.14, 3.2, 3.62); b(0.02, 0.14, 0.33, 3.56, 3.62); b(0.02, 0.29, 0.33, 3.42, 3.56)
-        b(0.07, 0.24, 0.38, 3.34, 3.44); b(0.17, 0.19, 0.44, 3.27, 3.34)
-        a(x - 0.12, x + 0.12, 2.9, 3.28, 0.4, 'ambre')
-        for u, v in ((-0.15, -0.095), (0.095, 0.15), (-0.012, 0.012)): a(x + u, x + v, 2.9, 3.28, 0.405, 'noir')
-        b(0.14, 0.21, 0.41, 2.86, 2.9); b(0.05, 0.26, 0.36, 2.8, 2.86)
+    # les lanternes : patte, col, volute vers le dehors, chapeau, verre ambré encadré de noir, culot ; la droite pend plus bas
+    for x, dz, s in ((0.13, 0.0, -1), (3.27, -0.24, 1)):
+        def b(u0, u1, d0, d1, z0, z1, faces='fgdh'): F.bloc(X(x + min(s * u0, s * u1)), X(x + max(s * u0, s * u1)), d0, d1, z0 + dz, z1 + dz, NOIR, faces)
+        b(-0.025, 0.025, 0.09, 0.14, 3.2, 3.62); b(-0.02, 0.02, 0.14, 0.33, 3.56, 3.62); b(-0.02, 0.02, 0.29, 0.33, 3.42, 3.56)
+        for u0, u1, z0, z1 in ((0.02, 0.2, 3.66, 3.7), (0.17, 0.21, 3.52, 3.66), (0.07, 0.17, 3.52, 3.56), (0.07, 0.11, 3.56, 3.62), (-0.02, 0.02, 3.62, 3.7)): b(u0, u1, 0.3, 0.33, z0, z1, 'fgd')
+        b(-0.07, 0.07, 0.24, 0.38, 3.34, 3.44); b(-0.17, 0.17, 0.19, 0.44, 3.27, 3.34)
+        a(x - 0.12, x + 0.12, 2.9 + dz, 3.28 + dz, 0.4, 'ambre')
+        for u, v in ((-0.15, -0.095), (0.095, 0.15), (-0.012, 0.012)): a(x + u, x + v, 2.9 + dz, 3.28 + dz, 0.405, 'noir')
+        b(-0.14, 0.14, 0.21, 0.41, 2.86, 2.9); b(-0.05, 0.05, 0.26, 0.36, 2.8, 2.86)
 
 
 FACADES = {'sandwicherie': sandwicherie}

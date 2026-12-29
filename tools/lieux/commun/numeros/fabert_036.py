@@ -5,18 +5,18 @@ Le Nusa (`nusa`)
   police : « LE NUSA » en capitales grasses étroites à empattements (pleins épais, déliés fins), blanc cassé, au milieu de la banne au-dessus de la porte, aux 3/5 de sa hauteur ;
            « BISTRONOMIE INDONÉSIENNE » de part et d'autre, petites capitales fines très espacées ; « LE NUSA » peint en brun rouge sur le trumeau à gauche de la porte, sa petite ligne dessous
   couleurs : banne rouge vif sous un caisson blanc, mur crème, menuiseries presque noires
-  forme en gros : longue banne sur toute la largeur ; fenêtre, trumeau, porte double au milieu, trumeau, fenêtre, symétriques, un trumeau à chaque bout ; impostes au-dessus des trois baies, appuis clairs
+  forme en gros : longue banne sur toute la largeur ; fenêtre, trumeau, porte double au milieu, trumeau, fenêtre, symétriques, un trumeau à chaque bout ; larges baies à petits carreaux sombres, impostes, appuis clairs saillants ; porte à panneaux bruns
   enseigne sur la rue : aucune potence, la banne
-  signes distinctifs : trois cartes blanches à photos sous cadre sur les trumeaux, deux masques argentés, la petite pancarte sur la porte"""
-import numpy as np
+  signes distinctifs : deux grandes cartes blanches à photos sous cadre (bout gauche, trumeau droit), deux masques argentés, la petite pancarte sur la porte
+Vus de la chaussée, les mots de la banne sont écrits une seule fois, un de chaque côté. Pas de pièce derrière les glaces : un fond sombre à reflets peints."""
 
 from devantures_outils import Panneau, aplat, uni
 from enseignes_rue import ecrire, large
-import boutiques as BO
 
 LIEU = 'esplanade'
 CREME, BOIS, VITRE, ROUGE, BLANC, ENCRE = (226, 207, 174), (34, 27, 22), (58, 50, 42), (192, 30, 36), (240, 236, 224), (96, 34, 30)
 CAISSON, ARGENT = (226, 224, 216), (150, 146, 134)
+BRUN = (84, 50, 30)
 
 # « LE NUSA » à nous : capitales étroites, hauteur 1, (largeur, polygones) ; pleins de 0,2, déliés de 0,08, empattements en coin
 def _r(x0, y0, x1, y1): return ((x0, y0), (x1, y0), (x1, y1), (x0, y1))
@@ -57,9 +57,15 @@ def ligne(t, x, z, h, largeur, texte, c, e):
 
 
 def images():
-    r = {'fabert036-' + n: uni(c) for n, c in (('creme', CREME), ('bois', BOIS), ('vitre', VITRE), ('toile', ROUGE), ('blanc', CAISSON), ('argent', ARGENT))}
+    r = {'fabert036-' + n: uni(c) for n, c in (('creme', CREME), ('bois', BOIS), ('vitre', VITRE), ('toile', ROUGE), ('blanc', CAISSON), ('argent', ARGENT), ('brun', BRUN))}
     t = Panneau(2.0, 0.6, 140, ROUGE); nom(t, 1.0, 0.11, 0.37, 1.86, BLANC); r['fabert036-banne'] = t.fini()
-    t = Panneau(3.4, 0.6, 130, ROUGE); ligne(t, 0.78, 0.21, 0.17, 1.46, 'BISTRONOMIE', BLANC, 0.15); ligne(t, 2.55, 0.21, 0.17, 1.6, 'INDONÉSIENNE', BLANC, 0.15); r['fabert036-bistro'] = t.fini()
+    for n, texte, l in (('bistro', 'BISTRONOMIE', 2.95), ('indo', 'INDONÉSIENNE', 3.15)):
+        t = Panneau(3.4, 0.6, 130, ROUGE); ligne(t, 1.7, 0.17, 0.25, l, texte, BLANC, 0.15); r['fabert036-' + n] = t.fini()
+    # le fond des baies : sombre, le ciel et les arbres d'en face en reflet
+    t = Panneau(1.6, 2.1, 40, (24, 26, 28))
+    for q, c in ((((0, 1.5), (1.6, 1.9), (1.6, 2.1), (0, 2.1)), (58, 68, 80)), (((0, 0.7), (0.5, 1.1), (1.0, 0.9), (1.6, 1.35), (1.6, 1.6), (0, 1.15)), (36, 42, 40)), (((0.2, 0), (0.45, 0), (1.25, 2.1), (1.0, 2.1)), (44, 50, 58))):
+        t.d.polygon([t.P(*p) for p in q], fill=c)
+    r['fabert036-fond'] = t.fini()
     t = Panneau(1.24, 0.56, 150, CREME); nom(t, 0.62, 0.17, 0.33, 1.18, ENCRE, 0.12)
     ligne(t, 0.34, 0.05, 0.05, 0.5, 'BISTRONOMIE', ENCRE, 0.16); ligne(t, 0.9, 0.05, 0.05, 0.52, 'INDONÉSIENNE', ENCRE, 0.16); r['fabert036-trumeau'] = t.fini()
     t = Panneau(0.72, 0.8, 80, (244, 242, 236)); nom(t, 0.36, 0.68, 0.085, 0.4, ENCRE)
@@ -70,42 +76,35 @@ def images():
     return r
 
 
-def interieur(F, a, b, vitrines, zs, zh):
-    """La pièce de la boutique telle qu'elle était (fond, sol, joues, objets) : on ne la redessine pas."""
-    q = BO.BOUTIQUES['nusa']; fond, sol, mur, P = BO.garnir(q); prof = BO.PROF[q['rang']]; F.boite(a, b, 0.05, zh, prof, fond, sol, mur)
-    k = 0
-    for x, y in vitrines: k = F.etaler(x, y, zs, prof, P, q['rang'], k)
-
-
 def nusa(F, s0, s1, H):
-    """Mur crème, deux fenêtres et une porte presque noires à imposte, longue banne rouge à caisson blanc."""
+    """Mur crème, deux larges fenêtres à petits carreaux, porte à panneaux bruns, longue banne rouge à caisson blanc."""
     k = (s1 - s0) / 9.0; X = lambda m: s0 + m * k
     def a(x0, x1, z0, z1, d, teinte): aplat(F, X(x0), X(x1), z0, z1, d, 'fabert036-' + teinte)
-    zs, zi, zh = 0.95, 2.3, min(3.0, H - 0.5)                                     # appui, traverse d'imposte, haut des baies
-    V = ((1.2, 2.58), (6.42, 7.8)); P0, P1 = 3.82, 5.18
-    interieur(F, X(1.2), X(7.8), [(X(x), X(y)) for x, y in V], zs, zh)
+    zs, zi, zh = 0.9, 2.36, min(3.0, H - 0.5)                                     # appui, traverse d'imposte, haut des baies
+    V = ((0.95, 2.5), (6.5, 8.05)); P0, P1 = 3.7, 5.3
     # le mur : trumeaux du sol au linteau, allèges, bandeau
-    for x0, x1 in ((0, 1.2), (2.58, P0), (P1, 6.42), (7.8, 9.0)): a(x0, x1, 0, zh, 0.09, 'creme')
+    for x0, x1 in ((0, 0.95), (2.5, P0), (P1, 6.5), (8.05, 9.0)): a(x0, x1, 0, zh, 0.09, 'creme')
     a(0, 9.0, zh, H, 0.09, 'creme')
     for x0, x1 in V:
-        F.verre(X(x0), X(x1), zs, zh, 0.0, False); a(x0, x1, 0, zs, 0.07, 'creme')
-        F.bloc(X(x0 - 0.1), X(x1 + 0.1), 0.07, 0.19, zs - 0.11, zs, (214, 200, 172), 'fgdh')
+        F.mur(X(x0 - 0.1), X(x1 + 0.1), zs - 0.1, zh, -0.15, 'fabert036-fond'); F.verre(X(x0), X(x1), zs, zh, 0.0, False); a(x0, x1, 0, zs, 0.07, 'creme')
+        F.bloc(X(x0 - 0.14), X(x1 + 0.14), 0.07, 0.25, zs - 0.16, zs, (238, 228, 204), 'fgdh')
         m = (x0 + x1) / 2
-        for u, v, z0, z1 in ((x0, x0 + 0.1, zs, zh), (x1 - 0.1, x1, zs, zh), (m - 0.05, m + 0.05, zs, zi)): a(u, v, z0, z1, 0.03, 'bois')
-        for z0, z1 in ((zs, zs + 0.1), (zi, zi + 0.14), (zh - 0.08, zh), (1.62, 1.67)): a(x0 + 0.1, x1 - 0.1, z0, z1, 0.035, 'bois')
-    # la porte double : pleine et sombre, ses carreaux à peine plus clairs
+        for u, v, z0, z1 in ((x0, x0 + 0.09, zs, zh), (x1 - 0.09, x1, zs, zh), (m - 0.05, m + 0.05, zs, zh)): a(u, v, z0, z1, 0.03, 'bois')
+        for z0, z1 in ((zs, zs + 0.09), (zi, zi + 0.13), (zh - 0.08, zh), (1.5, 1.55), (1.93, 1.98)): a(x0 + 0.09, x1 - 0.09, z0, z1, 0.035, 'bois')
+    # la porte double : cadre sombre, panneaux bruns en bas, carreaux sombres en haut
     a(P0, P1, 0.02, zh, 0.02, 'bois')
-    for x0, x1 in ((P0 + 0.13, 4.45), (4.55, P1 - 0.13)):
-        for z0, z1 in ((0.2, 0.68), (0.8, 1.28), (1.36, 1.76), (1.84, 2.18)): a(x0, x1, z0, z1, 0.028, 'vitre')
-    a(P0 + 0.13, P1 - 0.13, zi + 0.18, zh - 0.1, 0.028, 'vitre')
-    a(4.0, 4.34, 1.52, 1.7, 0.035, 'blanc'); a(4.56, 4.62, 1.0, 1.22, 0.04, 'argent')
-    # le nom peint à gauche de la porte, les trois cartes, les deux masques
-    F.mur(X(2.58), X(3.82), 1.05, 1.61, 0.095, 'fabert036-trumeau')
-    for x in (0.28, 5.44, 8.04): a(x - 0.02, x + 0.7, 1.18, 1.96, 0.095, 'bois'); F.mur(X(x), X(x + 0.68), 1.2, 1.94, 0.1, 'fabert036-carte')
-    for x in (1.02, 5.3): F.bloc(X(x), X(x + 0.12), 0.09, 0.17, 2.18, 2.45, ARGENT, 'fgdh'); F.bloc(X(x + 0.03), X(x + 0.09), 0.09, 0.14, 2.45, 2.62, ARGENT, 'fgd')
+    for x0, x1 in ((P0 + 0.12, 4.44), (4.56, P1 - 0.12)):
+        for z0, z1 in ((0.16, 0.66), (0.78, 1.14)): a(x0, x1, z0, z1, 0.028, 'brun')
+        for z0, z1 in ((1.28, 1.72), (1.8, 2.24)): F.mur(X(x0), X(x1), z0, z1, 0.028, 'fabert036-fond')
+    F.mur(X(P0 + 0.12), X(P1 - 0.12), zi + 0.14, zh - 0.08, 0.028, 'fabert036-fond')
+    a(4.0, 4.34, 1.45, 1.63, 0.035, 'blanc'); a(4.6, 4.66, 0.98, 1.2, 0.04, 'argent')
+    # le nom peint à gauche de la porte, les deux grandes cartes, les deux masques
+    F.mur(X(2.52), X(3.68), 1.05, 1.57, 0.095, 'fabert036-trumeau')
+    for x in (0.05, 5.47): a(x - 0.02, x + 0.86, 1.08, 2.06, 0.095, 'bois'); F.mur(X(x), X(x + 0.84), 1.1, 2.04, 0.1, 'fabert036-carte')
+    for x in (0.55, 5.45): F.bloc(X(x), X(x + 0.12), 0.09, 0.17, 2.2, 2.47, ARGENT, 'fgdh'); F.bloc(X(x + 0.03), X(x + 0.09), 0.09, 0.14, 2.47, 2.64, ARGENT, 'fgd')
     # la banne : la toile portant les noms, sa pente vers le mur, le caisson blanc
-    zb, zt, d = zh - 0.05, zh + 0.55, 0.85
-    for x0, x1, n in ((0.1, 3.5, 'bistro'), (3.5, 5.5, 'banne'), (5.5, 8.9, 'bistro')): F.mur(X(x0), X(x1), zb, zt, d, 'fabert036-' + n)
+    zb, zt, d = zh + 0.02, zh + 0.6, 0.65
+    for x0, x1, n in ((0.1, 3.5, 'bistro'), (3.5, 5.5, 'banne'), (5.5, 8.9, 'indo')): F.mur(X(x0), X(x1), zb, zt, d, 'fabert036-' + n)
     for x0, x1 in ((0.02, 0.1), (8.9, 8.98)): a(x0, x1, zb, zt, d, 'toile')
     F.plat(X(0.02), X(8.98), 0.09, d, zt + 0.02, ROUGE, False, z1=zt)
     F.plat(X(0.02), X(8.98), 0.09, d, zt + 0.02, ROUGE, True, z1=zt)
