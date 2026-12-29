@@ -24,11 +24,11 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 | ID | Task | Status | Owner | Notes |
 |---|---|---|---|---|
 | T821 | Louvre to Notre-Dame (owner, 29 Dec: "mapper depuis le Louvre jusqu'à l'église Notre-Dame de Paris"): five chained places, by car along the quay, on foot from the cour Carrée. One PR per place, west to east | doing | orchestrator | Rows `rue:` below. Notre-Dame is 2,490 m from the obelisk (limit 3,500); `ZONES_PROTO` 16 needed, so closed online until the server is redeployed by hand ; raccord : `galerie-mur` à couper (arts rétrécie), porte et `carrefour` de `colonnade` à poser |
-| T822 | `arts`: quai François-Mitterrand, pont des Arts | review | builder | étapes 1 à 5 faites, ouvert depuis `galerie` ; reste : traversées en essais, voisins ; état : `details-arts.md` |
+| T822 | `arts`: quai François-Mitterrand, pont des Arts | review | builder | étapes 1 à 5 faites, ouvert depuis `galerie`, voisins vus, traversées en essais ; `details-arts.md` |
 | T824 | `pontneuf`: quai du Louvre, Pont Neuf, Vert-Galant, place Dauphine | review | builder | étapes 1 à 4 faites (volumes, façades, pont et statue, arbres et vie), hors jeu ; square non praticable (option B, owner, 29 Dec) ; eau refaite côté client (`lumiere.md`) ; restent 58 devantures et les raccords : `details-pontneuf.md` |
 | T826 | `notredame`: parvis, cathédrale | review | builder | étapes 1-4 faites, v6, `horsJeu` ; reste arbres, vraies boutiques, raccord |
+| T823 | `colonnade`: survey and draft (Colonnade, place du Louvre) | review | builder | étapes 1 à 7 faites, raccordée à `carree` (v9 ; 78 % des octets, 97 % des textures) ; reste traversées complètes, voisins éloignés, autres boutiques ; temps par image non mesuré |
 | T825 | `orfevres`: quai des Orfèvres, Palais, Sainte-Chapelle | review | builder | étapes 1 à 3 (façades, chapelle, grille) faites, hors jeu ; reste boutiques, raccord |
-| T823 | `colonnade`: survey and draft (Colonnade, place du Louvre) | review | builder | hors jeu ; étapes 1 à 6 faites (volumes, Colonnade, église, arbres, horizon, arcs-boutants et pelouses), v8 à 74 % des octets, 94 % des textures ; reste les autres boutiques, raccord ; temps par image non mesuré |
 | T856–T860 | **Cinq piétons mémorables** (propriétaire, 29 déc. : « Lance les cinq ») ; état, ordre, réserve B1228–B1239 : `docs/personnages-memorables.md` | doing | | |
 | T800–T806 | **Grands Boulevards, Opéra to République** (owner, 29 Dec): seven chained places, drafts done; state, order and backlog (B1200–B1218): `docs/lieux/grands-boulevards.md` | doing | | |
 | T846, T847 | `capucines` shops check; `montmartre` drawing 1 | doing | builder | B1222–B1225 |
@@ -48,7 +48,7 @@ One row per street being built, kept by its own branch (owner, 28 Dec). Read eve
 
 | Rue | Branche | Fait | Portes (x ; y) et raccord | Touche aussi |
 |---|---|---|---|---|
-| rue:arts (quai François-Mitterrand, pont des Arts) | `claude/brave-brown-jrwdkw` | relevé et brouillon, hors jeu | `galerie` → `arts` (1110,5 ; -145,7) n (0,994 ; 0,11), voitures ; `arts` → `pontneuf` (1500 ; -63) n (0,968 ; 0,250) | `galerie`, `louvre` |
+| rue:arts (quai François-Mitterrand, pont des Arts) | `claude/brave-brown-jrwdkw` | en jeu (v7) | `galerie` → `arts` (1110,5 ; -145,7) n (0,994 ; 0,11), voitures ; `arts` → `pontneuf` (1500 ; -63,6) n (0,967 ; 0,254) | `galerie`, `louvre` |
 | rue:colonnade (Colonnade, place du Louvre) | `claude/brave-brown-jrwdkw` | relevé et brouillon, hors jeu | `carree` → `colonnade` (1464,6 ; 53,19) n (0,99305 ; 0,11771), à pied ; `colonnade`, sud vers `pontneuf` (1549,1 ; -36,4) n (0,118 ; -0,993) | `carree` |
 | rue:pontneuf (quai du Louvre, Pont Neuf, Vert-Galant, place Dauphine) | `claude/brave-brown-jrwdkw` | relevé et brouillon, hors jeu | `pontneuf` → `orfevres` (1850 ; -271) n (0,886 ; -0,463) |  |
 | rue:orfevres (quai des Orfèvres, Palais, Sainte-Chapelle) | `claude/brave-brown-jrwdkw` | relevé et brouillon, hors jeu | `orfevres` → `notredame` à aligner (2270 ; -360,4 d'un côté, 2262 ; -360,2 de l'autre) |  |
@@ -252,6 +252,8 @@ Owner, 23 Dec: everything about multiplayer and the server deployment is for lat
 | B116 | Multiplayer: since T54 the online lap board (top 5) and the player count show only with `?debug`; bring back a discreet, player-facing version when a server is deployed (T9). | later |
 | B7 | Install as a home-screen app (manifest, icons) once hosted on a real URL | later |
 | B13 | After T2: `Pose.phase` (and `phase` in `shared/peds.ts`, `walkPhase` in `client/src/jeu/rendu.ts`) is no longer read by the animation, which measures distance itself; remove it when the protocol is next touched | later |
+| B1318 | T822 : `raccord` ne juge pas en voiture `galerie`→`arts` (chemin trouvé : 42 m dans `galerie`) |
+| B1319 | T822 : devant l'Infante, voiture garée (1369,7 ; -91,4) et borne serrent le bord de la grille |
 | B41 | T24: spectators taken out of the concert crowd are local to each phone; relay if the owner wants it (full text: `PLAN-archive.md`) | later |
 | B74 | Shared crowd: pedestrians are simulated on each phone, so in multiplayer nobody sees the same pedestrian at the same place (punch, takedown and hug on a … (suite: PLAN-archive.md) | later |
 | B81 | After T28: a player taking down a pedestrian online (or a pedestrian taking down a player) is not shown as a ground takedown on the other phones: they see the old standing gesture (`npc` relay). Relay the duo for pedestrians too | later |
@@ -328,6 +330,7 @@ Owner, 23 Dec: everything about multiplayer and the server deployment is for lat
 | B1159 | (T702) Étoile: low arcaded building with a flat brown roof panel seen from (-2035; -34) heading 341°, left of the hôtel | todo |
 | B1221 | (T822) quais de `galerie`, `quai` sans joints (`aLocal`) | todo |
 | B1296 | (T824) neighbouring river sheets overlap, banks differ: flicker? | todo |
+| B1300 | (T823) `carree`: black sliver above the right side of the east passage, seen from the court (older than T823) | todo |
 | B1294 | (T823) `colonnade`: the car-park ramp in the square and its black railing (1.3 m) are not drawn | todo |
 | B1227 | (T823) `colonnade`: isolated bright, red or cyan pixels on façades at 2x, already in v3 (15 and 39 pixels in two views, 12 and 1 in v4); not cracks (a backing wall changed nothing), cause not found | todo |
 | B1288 | (T826) `caches.py`: relever un modèle ajouré | todo |

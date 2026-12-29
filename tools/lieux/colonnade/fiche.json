@@ -1,8 +1,8 @@
 {
-  "//": "Colonnade du Louvre, place du Louvre (T823, docs/details-colonnade.md). Brouillon dans un repère tourné de 6,76°, origine sur l'axe de la rue de l'Amiral-de-Coligny : façade à x -61, bord du fossé à x -36, église à x +45. Constructeur `colonnade`. `horizon_sud` : les quais, la Seine et le Pont Neuf en fond, à ôter au raccord avec `arts` et `pontneuf`.",
+  "//": "Colonnade du Louvre, place du Louvre (T823, docs/details-colonnade.md). Brouillon dans un repère tourné de 6,76°, origine sur l'axe de la rue de l'Amiral-de-Coligny : façade à x -61, bord du fossé à x -36, église à x +45. Constructeur `colonnade`. `horizon_sud` : les quais, la Seine et le Pont Neuf en fond, à ôter au raccord avec `arts` ou `pontneuf`. Porte de `carree` à u -76,34 (étape 7).",
   "rang": 61,
   "paquet": {
-    "version": 8,
+    "version": 9,
     "constructeur": "colonnade",
     "releve": {
       "bbox": [
@@ -20,6 +20,10 @@
       "opencities": true
     },
     "style": {
+      "barriere": [
+        -2.3,
+        2.3
+      ],
       "genre": "rue",
       "gorge": 3.0,
       "hauteur": 20.0,
@@ -67,13 +71,13 @@
       "portee": 75.0,
       "aire": [
         [
-          -67.0,
-          7.2,
+          -79.5,
+          7.11,
           -58.0,
-          11.2
+          11.31
         ],
         [
-          -59.0,
+          -61.3,
           5.6,
           -31.0,
           14.0
@@ -255,7 +259,7 @@
       ],
       "sans_fermeture": [
         [
-          -68.0,
+          -91.0,
           -88.4,
           -34.0,
           107.9
@@ -288,26 +292,30 @@
   },
   "catalogue": {
     "octetsMax": 2097152,
-    "fermeture": "grille",
-    "porte": -1,
+    "fermeture": "barriere",
+    "porte": -2,
     "proto": 16,
     "pietons": true,
-    "x": 1477.0,
-    "y": 54.66,
+    "parent": "carree",
+    "carrefour": [
+      "carree"
+    ],
+    "x": 1464.6,
+    "y": 53.19,
     "nx": 0.99305,
     "ny": 0.11771,
     "aire": [
       [
-        1478.352,
-        54.779,
-        4.5,
-        2.0,
+        1472.144,
+        54.053,
+        10.75,
+        2.1,
         6.76
       ],
       [
-        1495.659,
-        57.435,
-        14.0,
+        1494.517,
+        57.3,
+        15.15,
         4.2,
         6.76
       ],
@@ -508,7 +516,21 @@
         ]
       ]
     },
-    "remplace": [],
+    "remplace": [
+      "zone-carree-loin-colonnade-volumes",
+      "zone-carree-loin-colonnade-feuilles",
+      "zone-carree-loin-colonnade-colonnade",
+      "zone-carree-loin-colonnade-colonnade-dos",
+      "zone-carree-loin-colonnade-colonnade-creux",
+      "zone-carree-loin-colonnade-sol"
+    ],
+    "repli": [
+      "repli-carree",
+      "repli-carree-dos",
+      "repli-carree-creux",
+      "repli-volumes",
+      "repli-sol"
+    ],
     "voile": [
       {
         "recul": 120,
@@ -537,6 +559,5 @@
         ]
       }
     ]
-  },
-  "horsJeu": "brouillon (T823) : porte provisoire à 12,5 m à l'est de la vraie ; ni `parent` ni raccord à `carree` ni à `pontneuf`"
+  }
 }
