@@ -256,6 +256,23 @@ Même commerce, même nom partout. Noms déjà pris par un vrai commerce, à ne 
 | Boggi | Bogi | Calzedonia | Calzédonio | UGC | UGS |
 | Noura | Nourra | Le Paradis du Fruit | Le Parady du Fruit | Paradox Museum | Paradoxe Museum |
 
+### Ajoutées pour montmartre (T801)
+
+| Réel | Jeu | Réel | Jeu | Réel | Jeu |
+|---|---|---|---|---|---|
+| Chipotle | Chipotla | Indiana Café | Indiano Café | Subway | Subwai |
+| Kilo Shop | Kilo Chop | Victoria Station | Victoria Nation | Bistrot Romain | Bistrot Roman |
+| Café Grévin | Café Grévan |  |  |  |  |
+
+### Grands Boulevards est (`poissonniere`, T802)
+Noms proposés le 29 déc., non cherchés sur le web.
+| Réel | Jeu | Réel | Jeu | Réel | Jeu |
+|---|---|---|---|---|---|
+| Maisons du Monde | Maisons du Ronde | La Grande Récré | La Grande Récro | SFR | SFE |
+| Utile | Utila | Café Oz | Café Ox | Corcoran's | Corcovan's |
+| O'Sullivans | O'Sullimans | The Coffee | The Coffey | Tennis Point | Tennis Pont |
+| Dice | Dive |    |    |    |    |
+
 ## Les enseignes
 `tools/lieux/commun/enseignes_rue.py` : un alphabet au trait, capitales et bas de casse, en trois genres (bâton, plume à empattements, penché), les enseignes (une ligne chacune : texte, fond, lettres, graisse, part du bandeau) et seize drapeaux à pictogramme de métier. `python3 enseignes_rue.py planche.png` les dessine ; la construction refuse des lettres sous 60 % du bandeau ou un trait sous 0,16.
 - **Emblèmes à nous** : petit gâteau (T722, à la place de la baleine, qui disait l'ancien nom), macaron, cadran, javelot, beignet, comète, lune, quartier de mandarine, grappe. Retirés à la relecture, trop près d'une forme déposée : voilier (T571), montagne, double chevron, carré orange. Interdits de même : couronne, losange, trois bandes, sirène, lettres croisées ou dos à dos, damier.
@@ -787,3 +804,100 @@ OSM, relevé du 27 décembre 2026. **Façades et enseignes non relevées une à 
 | E | restauration rapide | Dunkin' | Dindin' |
 | E | tabac | La Havane | La Havane (réel) |
 | E | pharmacie | Pharmacie Européenne | Pharmacie |
+
+## montmartre (T801, premier brouillon) : relevé seul, rien de dessiné
+
+Commerces en façade des deux boulevards (OpenCities/OSM, couloir de 26 m ; `s` : mètres depuis la porte sur l'axe, D/G en allant vers la porte de sortie). **Non recoupés** : `qui_est_la.py` et photos à passer avant toute devanture ; « (réel) » est provisoire tant que la chaîne n'est pas écartée. Les passages Jouffroy et des Panoramas (intérieurs) ne sont pas listés.
+
+| s | Métier | Réel | Jeu |
+|---|---|---|---|
+| 3 D, bd des Italiens | banque | Crédit Coopératif | Banque (métier) |
+| 24 D, bd des Italiens | bar | Café Le Marivaux | Café Le Marivaux (réel) |
+| 32 D, bd des Italiens | caviste | Nicolas | Vinicolas (repris) |
+| 49 D, bd des Italiens | boulangerie | Merci Jérôme ! | Merci Jérôme ! (réel) |
+| 68 D, bd des Italiens | banque | Crédit du Nord | Banque (métier) |
+| 80 D, bd des Italiens | restaurant | Bistrot Romain | Bistrot Roman ✓ |
+| 167 D, bd des Italiens | bar | Le Cardinal | Le Cardinal (réel) |
+| 197 G, bd des Italiens | bazar | HEMA | Théma (repris) |
+| 210 G, bd Montmartre | restauration rapide | McDonald's | McDonard's (repris) |
+| 219 G, bd Montmartre | restauration rapide | Chipotle | Chipotla ✓ |
+| 222 D, bd Montmartre | restaurant | Le Phénix | Le Phénix (réel) |
+| 229 G, bd Montmartre | restauration rapide | KFC | KFD (repris) |
+| 235 D, bd Montmartre | banque | Crédit Agricole | Banque (métier) |
+| 236 G, bd Montmartre | restauration rapide | Novettino Grands Boulevards | Novettino Grands Boulevards (réel) |
+| 241 D, bd Montmartre | restauration rapide | Taqueria Nomás | Taqueria Nomás (réel) |
+| 244 G, bd Montmartre | café | Starbucks | Starbocks (repris) |
+| 251 D, bd Montmartre | restauration rapide | Dunkin' | Dindin' (repris) |
+| 255 G, bd Montmartre | restaurant | Indiana Café | Indiano Café ✓ |
+| 260 D, bd Montmartre | restaurant | Au P'tit Paname | Au P'tit Paname (réel) |
+| 267 D, bd Montmartre | tabac | La Tabatière | La Tabatière (réel) |
+| 271 D, bd Montmartre | restaurant | Ohayō | Ohayō (réel) |
+| 286 D, bd Montmartre | restauration rapide | Subway | Subwai ✓ |
+| 290 D, bd Montmartre | restaurant | Mian Fan | Mian Fan (réel) |
+| 291 G, bd Montmartre | livres | L'Escarboucle | L'Escarboucle (réel) |
+| 297 D, bd Montmartre | banque | BRED | Banque (métier) |
+| 307 D, bd Montmartre | rachat d'or | Companie Générale de l'Or | Rachat d'or (métier) |
+| 330 G, bd Montmartre | restaurant | Le Café Zéphyr | Le Café Zéphyr (réel) |
+| 331 D, bd Montmartre | café | Bo & Mie | Bo & Mie (réel) |
+| 341 D, bd Montmartre | café | Bobo Paris Bubble Tea | Bobo Paris Bubble Tea (réel) |
+| 344 G, bd Montmartre | mode | Kilo Shop | Kilo Chop ✓ |
+| 347 D, bd Montmartre | restaurant | Victoria Station | Victoria Nation ✓ |
+| 354 D, bd Montmartre | restauration rapide | Mezzencore | Mezzencore (réel) |
+| 362 D, bd Montmartre | théâtre | Théâtre des Variétés | Théâtre des Variétés (réel) |
+| 363 G, bd Montmartre | café | Café Grévin | Café Grévan (repris) |
+| 376 G, bd Montmartre | bar | Café Oz | Café Ox (repris) |
+| 377 D, bd Montmartre | maison | Maisons du Monde | Maisons du Ronde (repris) |
+## Boulevard Poissonnière (`poissonniere`, T802, 29 déc.)
+
+Source : OpenCities/OSM (© les contributeurs d'OpenStreetMap, ODbL), date du dernier passage. Commerces à façade sur le boulevard seulement (48), rues latérales exclues ; **aucun recoupé** par `qui_est_la.py`, devantures à voir avant de dessiner. N° « ? » : adresse non donnée. N : côté 9e ; S : côté 2e.
+
+| N° | Position, côté | Activité, date | Réel | Jeu |
+|---|---|---|---|---|
+| Boulevard | (1104, 1313) N | pub, 2026-02-04 | Café Oz | Café Ox |
+| ? | (1113, 1274) S | meubles, 2026-05-05 | Maisons du Monde | Maisons du Ronde |
+| ? | (1120, 1314) N | boulangerie, 2026-02-04 | Brioche dorée | Brioche Adorée |
+| ? | (1142, 1320) N | boulangerie, 2026-02-04 | Land&Monkeys | Land&Donkeys |
+| 1 | (1152, 1283) S | pub, sans date | O'Sullivans café bar | O'Sullimans café bar |
+| ? | (1163, 1325) N | café, 2026-08-27 | Le Brébant | Le Brébant (réel) |
+| ? | (1173, 1282) S | restauration rapide, sans date | Dice Poké Shapers | Dive Poké Shapers |
+| ? | (1176, 1287) S | café, 2026-08-27 | La Porte Montmartre | La Porte Montmartre (réel) |
+| ? | (1188, 1289) S | habillement, 2026-10-03 | Levi's | Elvi's |
+| ? | (1207, 1293) S | jouets, 2026-08-27 | La Grande Récré | La Grande Récro |
+| ? | (1203, 1334) N | restaurant, sans date | Gloria | Gloria (réel) |
+| ? | (1209, 1336) N | bar, 2026-08-27 | Flora Caffe | Flora Caffe (réel) |
+| ? | (1214, 1336) N | habillement, sans date | Boulevard D’Stocks | Boulevard D’Stocks (réel) |
+| ? | (1226, 1296) S | librairie, 2026-06-05 | Ici Librairie | Ici Librairie (réel) |
+| 25 | (1228, 1292) S | café, 2026-01-02 | Apapacho Café | Apapacho Café (réel) |
+| ? | (1234, 1341) N | chaussures, sans date | Muses | Muses (réel) |
+| ? | (1247, 1299) S | pub, 2026-08-27 | Corcoran's Grands Boulevard | Corcovan's Grands Boulevard |
+| ? | (1240, 1342) N | cigarettes électroniques, sans date | Le Petit Fumeur | Le Petit Fumeur (réel) |
+| 26 | (1254, 1346) N | fournitures de coiffure, sans date | La Boutique du Coiffeur | La Boutique du Coiffeur (réel) |
+| 23 | (1269, 1307) S | restaurant, 2026-03-31 | Chez Suzette | Chez Suzette (réel) |
+| ? | (1267, 1348) N | bar, 2026-03-04 | Sunset | Sunset (réel) |
+| ? | (1276, 1308) S | maroquinerie, 2026-06-05 | Jonfa | Jonfa (réel) |
+| ? | (1278, 1308) S | café, 2026-06-05 | The Coffee | The Coffey |
+| 19 | (1283, 1308) S | supérette, 2026-08-27 | Franprix | Franpris |
+| ? | (1278, 1348) N | cinéma, 2025-02-12 | Max Linder Panorama | Max Linder Panorama (réel) |
+| 24 | (1283, 1348) N | théâtre, 2025-12-05 | Théâtre des Nouveautés | Théâtre des Nouveautés (réel) |
+| ? | (1299, 1311) S | téléphonie, 2026-08-27 | SFR | SFE |
+| ? | (1308, 1314) S | pub, 2026-08-27 | James Hetfeeld’s | James Hetfeeld’s (réel) |
+| ? | (1322, 1314) S | habillement, 2026-08-27 | Donald | Donald (réel) |
+| 20 | (1322, 1358) N | café, 2026-11-24 | Terrah | Terrah (réel) |
+| ? | (1333, 1316) S | puériculture, 2026-08-27 | L'Armoire de Bébé | L'Armoire de Bébé (réel) |
+| 20 | (1329, 1358) N | café, 2026-10-16 | GoodNews | Good Nems |
+| ? | (1336, 1362) N | restauration rapide, 2026-03-06 | Cojean | Cojeanne |
+| ? | (1348, 1324) S | réparation, 2026-06-05 | Tech Réparateur | Tech Réparateur (réel) |
+| ? | (1359, 1367) N | sport, sans date | Tennis Point | Tennis Pont |
+| ? | (1359, 1367) N | sport, sans date | Tennis Point | Tennis Pont |
+| ? | (1384, 1328) S | vélos, 2026-06-05 | Voltaire | Voltaire (réel) |
+| ? | (1392, 1328) S | cigarettes électroniques, 2026-06-05 | Vapor Light | Vapor Light (réel) |
+| ? | (1398, 1330) S | tabac, 2026-06-05 | Au Sultan | Au Sultan (réel) |
+| ? | (1404, 1330) S | restauration rapide, 2026-06-05 | Greekia | Greekia (réel) |
+| ? | (1408, 1333) S | opticien, 2026-06-05 | DesignOptic | DesignOptic (réel) |
+| ? | (1403, 1374) N | banque, 2025-08-01 | LCL | Banque (métier) |
+| ? | (1421, 1336) S | bar, 2026-06-05 | Les Pipelettes du Boulevard | Les Pipelettes du Boulevard (réel) |
+| 12 | (1421, 1378) N | café, 2025-08-01 | Le Matin | Le Matin (réel) |
+| 12 | (1428, 1380) N | restaurant, 2026-11-24 | Little Panda | Little Panda (réel) |
+| ? | (1434, 1382) N | restauration rapide, 2026-11-08 | Bollynan Grands Boulevards | Bollynan Grands Boulevards (réel) |
+| ? | (1451, 1341) S | café, 2025-08-01 | Starbucks | Starbocks |
+| ? | (1463, 1344) S | supérette, 2025-08-09 | Utile Paris Poissonnière | Utila Paris Poissonnière |

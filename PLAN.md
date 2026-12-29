@@ -23,7 +23,7 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 
 | ID | Task | Status | Owner | Notes |
 |---|---|---|---|---|
-| T800–T806 | **Grands Boulevards, de l'Opéra à la place de la République** (owner, 29 Dec): survey and draft of the seven chained places of "Rues en cours", in that order (T800 `capucines` … T806 `republique`) | doing | builder | 2.3 km, one PR per place once connected. `garnier` can take the first gate (`--raccord`: possible). Deepest chain so far: 3,260 m from the obelisk, under `BORNE_M`. Needs `ZONES_PROTO` 16 and a server redeployed by hand |
+| T800, T801, T802, T803, T804, T805, T806 | **Grands Boulevards, de l'Opéra à la place de la République** (owner, 29 Dec): survey and draft of the seven chained places of "Rues en cours", in that order (T800 `capucines` … T806 `republique`) | doing | builder | 2.3 km, one PR per place once connected. `garnier` can take the first gate (`--raccord`: possible). Deepest chain so far: 3,260 m from the obelisk, under `BORNE_M`. Needs `ZONES_PROTO` 16 and a server redeployed by hand |
 | T775 | Records top 3 on a paper taped to the back of the Grand Prix and Christmas cabins (owner, 29 Dec) | review | builder | `decor.md`, `jeu.md`. Real board, repainted when it changes, empty lines left blank. Behind the cabin, REGARDER (two eyes) glides the camera to the sheet, DÉZOOMER back; stick, blow, hug, car or passage end it. No frame-time measurement; marker font and reading move to see on his iPhone. |
 | T767 | HD shop fronts: cut their extra frame time without any visible loss (owner, 29 Dec: "je préfère assumer ce coût plutôt que de perdre en qualité visible") | review | builder-devanture | Room of Edenne and Théma baked in its own mesh; any future lone shop too. Same image by eye (mean ≤ 0.34, max 9 of 255). Extra time at 3 m, hidden pixels skipped: 25 → 5 %; 10 m: 23–29 → 19–23 %. Paulo's 36 % was the software renderer's draw order. No pack, program or draw call more. Not seen: iPhone, night. `devantures-hd.md` |
 | B1160 | Grand Prix, review of PR #349. Done: « ASPIRATION » sign above the DRS button, with hysteresis; slipstream and DRS in `gp-enligne` (limits unchanged, 250 ms: p99 5.29/6 m, worst step 1.14/1.2 m); wording fixed, value not smoothed. Limits: not seen on an iPhone; no rendering test. | review | builder | `PROGRESS.md` B1160 |
@@ -46,8 +46,8 @@ One row per street being built, kept by its own branch (owner, 28 Dec). Read eve
 | Rue | Branche | Fait | Portes (x ; y) et raccord | Touche aussi |
 |---|---|---|---|---|
 | rue:capucines (bd des Capucines, début du bd des Italiens) | `claude/peaceful-carson-rl6lf8` | 0 % | `garnier` → `capucines` (520 ; 904), n (0,76 ; 0,65), voitures | `garnier` |
-| rue:montmartre (fin du bd des Italiens, carrefour Drouot, bd Montmartre) | `claude/peaceful-carson-rl6lf8` | 0 % | `capucines` → `montmartre` (783 ; 1126), n (0,76 ; 0,65), voitures |  |
-| rue:poissonniere (fin du bd Montmartre, bd Poissonnière) | `claude/peaceful-carson-rl6lf8` | 0 % | `montmartre` → `poissonniere` (1109 ; 1291), n (0,977 ; 0,211), voitures |  |
+| rue:montmartre (fin du bd des Italiens, carrefour Drouot, bd Montmartre) | `claude/peaceful-carson-rl6lf8` | relevé et brouillon | `capucines` → `montmartre` (783 ; 1126), n (0,76 ; 0,65), voitures |  |
+| rue:poissonniere (fin du bd Montmartre, bd Poissonnière) | `claude/peaceful-carson-rl6lf8` | relevé et brouillon | `montmartre` → `poissonniere` (1109 ; 1291), n (0,977 ; 0,211), voitures |  |
 | rue:bonnenouvelle (grand cinéma, bd de Bonne-Nouvelle) | `claude/peaceful-carson-rl6lf8` | 0 % | `poissonniere` → `bonnenouvelle` (1466 ; 1366), n (0,979 ; 0,203), voitures |  |
 | rue:saintdenis (portes Saint-Denis et Saint-Martin) | `claude/peaceful-carson-rl6lf8` | 0 % | `bonnenouvelle` → `saintdenis` (1797 ; 1416,5), n (0,996 ; 0,091), voitures |  |
 | rue:saintmartin (théâtres, bd Saint-Martin) | `claude/peaceful-carson-rl6lf8` | 0 % | `saintdenis` → `saintmartin` (2128,6 ; 1458), n (0,993 ; 0,121), voitures |  |
@@ -59,6 +59,10 @@ Closed rows, each with its reason: "Backlog clos" in `PLAN-archive.md`.
 
 | ID | Idea |
 |---|---|
+| B1202 | `genre: boulevard` with `repere` loses the hand-kept `aire` (`brouillon.py`); `montmartre` works around it with `genre: rue` (T801) |
+| B1203 | Buildings under 100 m² get no solid (people walk through), and two touching `aire` boxes leave a gap (T801, `montmartre`) |
+| B1204 | `poissonniere`, at its connection: write `parent` `montmartre`, `fermeture` barrier and `porte` -2, refused while the parent sheet was missing (T802) |
+| B1205 | `poissonniere` drafted, left to draw: own façades and shop fronts, cinema and theatre of no. 24, kiosks, Morris column, cycle lane; run `qui_est_la.py`; check the cobbles of the east end against a photo |
 | B1157 | (T703) Rond-Point: background buildings (front near y -118) stand over the real gardens and hide the Grand Palais court and Palais d'Antin; open them, then give Antin its relief |
 | B1110 | `#recharge` (index.html) gives the whole page 60 s: a slow but live network can never reload; count time without bytes, as T754 did for jumps |
 | B1094 | `t715` (sign contrast) reads `LISTE` only, not the `LIGNES` of `numeros/*.py` (T747) |

@@ -24,10 +24,12 @@ import { lieu as maubeuge1 } from './maubeuge1';
 import { lieu as maubeuge2 } from './maubeuge2';
 import { lieu as maubeuge3 } from './maubeuge3';
 import { lieu as maubeuge4 } from './maubeuge4';
+import { lieu as montmartre } from './montmartre';
 import { lieu as opera } from './opera';
 import { lieu as paix } from './paix';
 import { lieu as peletier } from './peletier';
 import { lieu as pepiniere } from './pepiniere';
+import { lieu as poissonniere } from './poissonniere';
 import { lieu as quai } from './quai';
 import { lieu as rivoli } from './rivoli';
 import { lieu as rohan } from './rohan';
@@ -78,5 +80,7 @@ export const LIEUX: ZoneCat[] = [
 
 export const HORS_JEU: ZoneCat[] = [
   capucines,
+  montmartre,
   paix,
+  poissonniere,
 ].sort((a, b) => a.rang - b.rang).map(l => l.zone);
