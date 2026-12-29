@@ -139,12 +139,12 @@ def tuileries(src, P):
     return sim, vie, mailles, textures, mats, comptes, inst
 
 
-def paquet(nom, version, sim, vie, mailles, textures, mats, inst=()):
+def paquet(nom, version, sim, vie, mailles, textures, mats, inst=(), plus=None):
     """ZON1 : « ZON1 », longueur du JSON (u32), JSON UTF-8 bourré à 4 octets, tableaux binaires ; le tout en zlib, précédé de sa
     taille décodée (u32) ; base64 (l'hôte de l'artefact refuse les fichiers binaires, comme pour tex/). Version 2 du contenu
     (T191) : attributs de sommet libres par maillage, textures (brutes ou images) et matériaux dérivés de ceux de la place.
     T192 : `inst`, des copies instanciées (cinq flottants par pose : x, hauteur, -y, rotation, échelle) d'un modèle de la place ou
-    d'un maillage du paquet marqué `modele`, qui n'est alors jamais dessiné seul."""
+    d'un maillage du paquet marqué `modele`, qui n'est alors jamais dessiné seul. T741 : `plus`, d'autres champs du JSON."""
     binaire, decr, dtex = b'', [], []
     def bloc(fmt, vals, c=0):
         """`c` (T271) : octets rangés en `c` plans (remis par `entrelacer`, paquet.ts) : un maillage se comprime bien mieux ainsi."""
@@ -166,7 +166,7 @@ def paquet(nom, version, sim, vie, mailles, textures, mats, inst=()):
         if not (t['l'] > 0 and t['h'] > 0 and len(t['data'])): raise SystemExit('%s : texture vide : %s (%d × %d)' % (nom, t['nom'], t['l'], t['h']))      # T706 : une feuille coupée à côté de sa voisine donnait un sol bleu, sans rien dire
         dtex.append({'nom': t['nom'], 'l': t['l'], 'h': t['h'], 'c': t['c'], 'o': octets(b''.join(t['data'][k::t['c']] for k in range(t['c'])) if t.get('plans') else t['data']), 'rep': t.get('rep', 0), 'aniso': t.get('aniso', 1), 'srgb': t.get('srgb', 0), 'type': t.get('type', '')})
         if t.get('plans'): dtex[-1]['plans'] = 1                                   # T271 : canaux rangés l'un après l'autre (un quart de moins une fois comprimé)
-    doc = {'v': 2, 'nom': nom, 'version': version, 'source': "© les contributeurs d'OpenStreetMap (ODbL)", 'sim': sim, 'vie': vie, 'tex': dtex, 'mats': mats, 'mailles': decr}
+    doc = {'v': 2, 'nom': nom, 'version': version, 'source': "© les contributeurs d'OpenStreetMap (ODbL)", 'sim': sim, 'vie': vie, 'tex': dtex, 'mats': mats, 'mailles': decr, **(plus or {})}
     dinst = []
     for i in inst:
         e = {'nom': i['nom'], 'modele': i['modele'], 'poses': bloc('f', i['poses'])}

@@ -3,6 +3,7 @@
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import * as THREE from 'three';
 
+vi.mock('../src/zones/pres', async original => (await import('./reprises-essai.mjs')).suivre(await original()));
 vi.mock('../../shared/lieux', async original => {
   const { avecEssais } = await import('./t582-essai.mjs'), un = { version: 1, demi: 4, ny: 0 };
   // au bord ouest d'`essai-t`, face à la rue ; `sans` : le paquet du lieu n'a pas sa coupe ; `loin` : à portée de la porte d'`essai-h` ; `bord` : à 14 m de l'entrée
@@ -11,6 +12,7 @@ vi.mock('../../shared/lieux', async original => {
 });
 import { ESSAIS } from './t582-essai.mjs';
 import { paquetEssai } from './chaine-essai.mjs';
+import { oublierEchecs } from './reprises-essai.mjs';
 import { stepClosures } from '@shared/world';
 import { nomPaquet, paquetPres, PRES, rangEn, ZONES } from '@shared/zones';
 import { admis, desinscrire, inscrire, trame } from '../src/decor/devant';
@@ -81,10 +83,10 @@ async function aller(x, y, v = 14) {
 async function entrer() { await aller(5, 120); await aller(5, 620); await aller(0, 645); await aller(0, 722); await rester(0, 722, 2); expect(E().vue).toBe(true); }
 async function sortir() { force = true; ou = [-60, -100]; await rester(...ou, 0.2); force = false; ici = -1; }
 
-beforeEach(async () => { retards = {}; contenus = {}; permis = true; presZones(true); await sortir(); demandes.length = 0; abandons.length = 0; jetees.clear(); echanges = 0; avant = '00000'; pire = 0; });
+beforeEach(async () => { oublierEchecs(); retards = {}; contenus = {}; permis = true; presZones(true); await sortir(); demandes.length = 0; abandons.length = 0; jetees.clear(); echanges = 0; avant = '00000'; pire = 0; });
 
 describe('T736 : la règle, sans rendu', () => {
-  const un = (d, etat = 'prete', montree = false) => ({ d, etat, montree, ordre: '', voulue: false });
+  const un = (d, etat = 'prete', montree = false) => ({ d, etat, montree, ordre: '', voulue: false, octets: 0, metier: null, echecs: 0, attente: 0, absente: false });
   const suivre = (l, ds) => ds.map(d => { l[0].d = d; reglerPres(l, 0, true); l[0].montree = l[0].voulue; return +l[0].montree; }).join('');
   it('distance au segment, pas au milieu', () => {
     const c = { cle: 'x', version: 1, x: 10, y: 20, nx: 0, ny: 1, demi: 6 };
@@ -100,10 +102,10 @@ describe('T736 : la règle, sans rendu', () => {
     reglerPres(l, 4.1, false); expect(l.map(p => p.ordre)).toEqual(['', '', '']);
     reglerPres(l, 4.1, true); expect(l.map(p => p.ordre)).toEqual(['', 'charger', '']);
     for (const e of ['charge', 'chantier']) { l[1].etat = e; reglerPres(l, 0, true); expect(l[0].ordre, e).toBe(''); }
-    l[1].etat = 'echec'; reglerPres(l, 0, true); expect(l[0].ordre).toBe('charger');
+    l[1].etat = 'echec'; l[1].attente = 5; reglerPres(l, 0, true); expect(l[0].ordre).toBe('charger');
     l[0].d = 30.1; reglerPres(l, 0, true); expect(l[0].ordre).toBe('');
   });
-  it('rendue au-delà de 45 m, où qu\'elle en soit ; un échec y repart de zéro', () => {
+  it('rendue au-delà de 45 m, où qu\'elle en soit', () => {
     for (const e of ['charge', 'chantier', 'prete', 'echec']) { const p = un(44.9, e); reglerPres([p], 0, true); expect(p.ordre, e).toBe(''); p.d = 45.1; reglerPres([p], 0, true); expect(p.ordre, e).toBe('rendre'); }
     const p = un(Infinity, 'repos'); reglerPres([p], 0, true); expect(p.ordre).toBe('');
   });
@@ -176,8 +178,9 @@ describe('T736 : dans le moteur', () => {
     for (const [nom, c] of [['absente', null], ['lourde', lourd], ['trois appels', trois], ['illisible', 'AAAA']]) {
       contenus[A] = c; await entrer(); demandes.length = 0; await aller(-5, 760); await rester(-5, 760, 3);
       expect(P('a'), nom).toMatchObject({ etat: 'echec', montree: false, appels: 0 }); expect(P('a').raison, nom).not.toBe(''); expect(simple('a')).toBe(true);
-      expect(demandes.filter(n => n === A).length, nom).toBe(2); expect(P('b').montree, nom).toBe(true);
-      await sortir();
+      // un fichier absent ou refusé n'est demandé qu'une fois ; un transfert abîmé, deux (T744)
+      expect(demandes.filter(n => n === A).length, nom).toBe(nom === 'illisible' ? 2 : 1); expect(P('b').montree, nom).toBe(true);
+      await sortir(); oublierEchecs();
     }
   });
   it('trop lente : abandonnée après PRES.ATTENTE s, la voisine prend son tour', async () => {

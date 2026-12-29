@@ -9073,6 +9073,108 @@ Détail dans `docs/lieux/peletier.md` (« B1080 ») et `docs/lieux/maubeuge3.md`
 - **Page** : 4 347 322 à 4 347 660 octets.
 - **Pas vérifié** : iPhone, temps de calcul par pas, plusieurs téléphones, tests de rendu ; le jeu n'a pas été ouvert.
 
+## T741 : le dedans des devantures partagé par métier (29 déc., builder-devanture)
+
+Mode d'emploi, chiffres et limites : `docs/lieux/devantures-hd.md`, section « Intérieur partagé ».
+
+**Recette.** `Atelier` porte deux palettes, la sienne et celle du métier, et `dedans(pièce, pose)` range chaque triangle dans la salle ou dans une pièce. La refonte de l'outil a d'abord rendu les trois anciens paquets à l'octet près ; `helmia`, `marceau` et `havre-v22` n'ont pas changé. Une seconde construction de `lieu.py havre --pres` rend les mêmes fichiers.
+
+**Photos.** 1688 × 780, avant et après aux mêmes poses, sept vues : écart moyen de 1,5 à 2,6 sur 255, pixels à plus de 24 : 0,03 % de face à 3 m, 1,1 % à 11,5 m, où un passant bouge. La carte des écarts ne montre que les passants, leurs ombres, la voiture garée et le bord des corbeilles. Première série jetée : la caméra du jeu, derrière l'immeuble, l'ouvrait (T263), et la boutique n'était pas dessinée.
+
+**Mémoire.** La relecture de la PR #322 avait compté près de 8 Mio par boutique : textures, images décodées, géométrie deux fois. Images fermées et données de texture lâchées juste après `initTexture`, paquet lâché à la fin du chantier. Three.js ne relit une texture que si sa version change ; relu dans `WebGLTextures.js` 0.187, puis vu dans le jeu (de face à 3 m, le même écart de 1,56 avant et après ce changement). Gardé, lu dans le jeu : Théma 5 240 184 octets, Edenne 4 931 192, Paulo 2 031 171, métier 2 335 927.
+
+**Essais.** 16 dans `t741-interieur-partage.test.mjs` ; 19 lignes du moteur retirées ou inversées une à une, chacune fait échouer au moins un essai.
+
+**Pour T744**, dans les mêmes fonctions : un échec du métier met en échec chaque devanture qui l'attend, et la suivante le redemande (`demanderMetier` repart de zéro) ; une devanture part maintenant après `placePres`, qui peut la faire attendre quelques images le temps de rendre de la place ; retirer les devantures d'un téléphone qui peine laisse encore les métiers en réserve (`PRES.RESERVE`).
+
+Non lancés : `regression`, `multi`, `ab`, `perf`, vitest entier.
+
+## T749 : les intérieurs à part ne sont jamais écrasés (29 déc.)
+
+- Marque `aPart` (`demande`, `date`, `sha256`) sur une entrée de `paquet.pres` ; absente du catalogue (`CHAMPS_PRES` inchangé). Règle dans `fiches.py` (`verifier_a_part`, `noter_a_part`, python3 seul) ; `lieu.py` la vérifie avant d'écrire, `pres_paquets.py` saute la boutique, `--refaire-a-part <cle>` (avec `--pres`, un lieu) la rebâtit et note son empreinte.
+- Passer d'une standard à part ne marchait pas : sans métier, `Atelier.mailles()` laissait les pièces posées hors du paquet. Corrigé ; `metier_boulangerie.py` expose `MATIERES`, `COULEURS`, `peindre(A)`. Essayé sur une copie : Paulo à part, au plus 6 000 triangles, plus de 5 500.
+- Vérifié sur une copie, après fusion de T742 : `havre --pres` et `malesherbes --pres` refont paquets proches, métier et paquets des lieux à l'octet près. Aucun paquet suivi par Git ne change.
+- Essai `t749-interieurs-a-part.test.mjs` (9) : sur GitHub, les fiches publiées et la règle sur une fiche d'essai ; les deux essais de l'outil entier sont sautés sans numpy ni pillow. Huit protections ôtées une à une : au moins un essai tombe à chaque fois.
+- Limites : ôter la marque elle-même n'est pas gardé (cela se voit au diff) ; aucun essai de rendu ; une boutique à part n'a jamais été vue dans le jeu.
+
+**Corrections de la relecture (T749, même jour).**
+- **Les essais acceptent une boutique marquée** : `t737`, `t741`, `t742` ne supposent plus que Paulo est au métier (sans marque dans sa fiche, il doit l'être) ; `t749` bâtit trois boutiques d'essai (`client/test/devantures-essai.py`) au lieu du vrai Paulo. Avant : 4 fichiers et 4 essais rouges sur l'exemple du propriétaire. Les étapes disent d'effacer l'ancien paquet.
+- **Version des adresses** : `fiches.verifier_versions` refuse, avant d'écrire, toute adresse dont le paquet est fait pour une autre version du métier et qui n'a pas changé de version, dans tous les lieux. Sur le téléphone, `refusAdresse` (`zones.ts`) refuse la copie gardée avant le montage : effacée, une demande au réseau ; refusée encore, plus aucune.
+- **Métier en ligne** : `fiches.en_ligne` lit le paquet sur `origin/main`, d'où le jeu est publié ; un paquet qui y est ne change plus sous son nom, même pour une seule adresse. Pas encore en ligne et une seule adresse : libre. Limite : un `origin/main` local périmé ; faire `git fetch` d'abord.
+- **`PRES.PEINE` 10 → 20 s** : simulation de `seconde()` avec le vrai minimum (0,75) : creux de 11 s au plus de 26 à 49 images par seconde, constantes ou à ± 5 % (départ un cran au-dessus, photos en place). Vers 24, ou si alléger relève la cadence de 5 %, un creux peut dépasser 20 s.
+- **« à refaire » après une marque** : `tournee.etat` ne compte plus l'empreinte que la construction note elle-même dans la fiche.
+- Chaque correction ôtée une à une (moteur, 10 s, versions, métier en ligne, empreinte) : au moins un essai tombe à chaque fois.
+- Exemple du propriétaire joué en entier sur une copie : Paulo du Havre à part et retouché, lieu rebâti, métier en v2 (refusé tant que `amsterdam` et `malesherbes` n'ont pas changé de version, les deux nommées), tous les essais verts, paquet à part identique à l'octet. Puis les trois boulangeries à part à la fois : verts aussi, les essais du métier passés. `t745` et `t750` suivent la même règle (`client/test/apart-essai.mjs`) ; un restaurant à part n'a pas été essayé (B1107).
+- Rebâtir plusieurs lieux à la fois après un métier en v2 dit encore « à refaire » (des paquets sont apparus pendant ce temps) : prudence voulue de T717, `--tours` la lève.
+- Limite : une adresse en ligne dont la recette change sans nouvelle version est toujours réécrite sous le même nom, sans un mot (B1106).
+## T742 : Paulo du boulevard Malesherbes en haute définition (29 déc., builder-devanture)
+
+Mode d'emploi et chiffres : `docs/lieux/devantures-hd.md`, « Une seconde boulangerie ».
+
+**Dehors.** Deux vues Panoramax d'avril 2025, regardées, ni copiées ni décalquées : deux stores noirs séparés par un jour, lambrequin droit à petits mots pâles (lus « VIENNOISERIE » et « SALON DE THÉ », sans certitude), menuiserie noire. Des véhicules cachent le bas : glaces, porte et marchandise sont inventées aux cotes de `boutiques.py`. « Paulo » reste au milieu, comme dans la devanture simple, pour que l'échange ne se voie pas sur l'enseigne.
+
+**Dedans.** Métier `boulangerie` v1 tel quel, même empreinte après chaque cuisson. 21 pièces, rangées autrement que rue du Havre. L'adresse seule fait 78 184 octets ; l'atlas du métier (1,95 Mio, 131 132 octets) n'est ni retéléchargé ni gardé deux fois. En mémoire dans le jeu : 2 492 591 octets pour l'adresse, 2 335 927 pour le métier.
+
+**Photos.** Éteinte puis allumée à la même pose, à 11,5 m, 8 m, 3 m et de biais des deux côtés ; `montree: true` à chacune ; 123 programmes avant et après. Trois appels de plus. Corrigé en route : mots coupés en haut du lambrequin, affiche sur les horaires, ardoise vide à droite, pointillé au pli du store, suspension sur le titre « THÉS » à 8 m.
+
+**B1087.** Produit de la normale de la façade et du soleil : environ -0,89. L'ombre du joueur part vers la rue. Non observable ici.
+
+**Essais.** 4 dans `t742-paulo-malesherbes.test.mjs` ; cinq altérations essayées (pièce devant la porte, vitrine vidée, coupe retirée, ligne du catalogue retirée, paquet de la rue du Havre mis à sa place), chacune en fait échouer.
+
+Non vérifié : iPhone, nuit, temps d'image, paquet absent pour cette boutique (seule la HD éteinte a été vue). Non lancés : `regression`, `multi`, `ab`, `perf`, vitest entier.
+
+## B1108 : dehors de Land&Donkeys et du Roi du Pot-au-Feu repris après relecture (29 déc., builder-devanture)
+Règles tirées : `docs/lieux/devantures-hd.md`, « Les bouts et la teinte ». Même version (v1) : ces deux paquets ne sont pas dans `origin/main`. Paquets des métiers et des deux lieux identiques à l'octet, dedans non touché.
+
+**Land&Donkeys.** Jour de 4 cm à chaque bout, du sol au bandeau : retours arrêtés à - 0,03 m, pierre à - 0,063 à - 0,071. Ils vont à - 0,1. Bouts des deux moulures fermés (on voyait la pierre à travers). 5 613 triangles (5 601), 86 680 octets.
+
+**Le Roi du Pot-au-Feu.** Store aux cotes du simple (tombant de 44 cm), enseigne redessinée avec sa graisse, son espacement et sa hauteur (29,9 cm) : nom de 128 à 931 px à 11 m, contre 128 à 929 en simple et 218 à 1 062 avant (cadrage de 844 px à x2). Pixels médians, simple / avant / après : lambrequin (113, 16, 21) / (181, 34, 36) / (91, 3, 17) sous un nuage ; un essai presque de la même teinte donnait (128, 11, 19) en pleine clarté. Poteau (22, 2, 2) / (79, 46, 29) / (25, 11, 13). Cran de la joue fermé : le dessous suit la pente. 5 984 triangles (5 982), 65 492 octets.
+
+**Essai** `b1108-retours` (6 adresses) : rouge sur l'ancien paquet d'Amsterdam (26 hauteurs à chaque bout), vert sur le nouveau et sur les cinq autres. `t553-commerces` était rouge pour « se compose » dans une docstring du métier restaurant.
+
+Non vérifié : iPhone, nuit. Non lancés : `regression`, `multi`, `ab`, `perf`, vitest entier.
+
+## T750 : le restaurant, deuxième intérieur partagé (29 déc., builder-interieur)
+Métier `restaurant` v1 et sa première adresse, Le Roi du Pot-au-Feu (`vignon` v12, puis v14 une fois réuni à T732). Pièces, emploi et défauts : `docs/lieux/devantures-hd.md`, « Le restaurant » ; l'adresse : `docs/lieux/vignon.md`.
+
+**Mesuré** (banc local, 29 déc.) : 5 982 triangles, 3 appels, 3 textures, `montree: true` ; 123 programmes avant et après ; image entière à 11,5, 8, 3 m et 45° : 76, 75, 65 et 77 appels, contre 73, 72, 62 et 74 avant. `metier-boulangerie-v1` identique à l'octet.
+
+**Quatre tours de photos.** Taches de patine sur les miroirs, lumière brûlée, store pâle ; puis miroirs cachés par leur cadre, tons orange, assiettes invisibles ; puis reflets illisibles, repeints en vitrine vue de la salle. Pour l'essai de 11 m, des pièces avaient été amincies (cloche, tasses, sol) : remises entières, il tient quand même.
+
+Non vérifié : iPhone, nuit, temps d'image, paquet absent pour cette boutique (seule la HD éteinte a été vue), façade au soleil (B1087). Non lancés : `regression`, `multi`, `ab`, `perf`, vitest entier.
+## T744 : devantures HD, reprises, téléphone qui peine, joueur qui court (29 déc., builder-gameplay)
+
+**Règles et délais** : `docs/lieux/devantures-hd.md`, « Moteur ». Ici, le pourquoi et les mesures.
+
+**Reprises.** `Reprise { echecs, attente, absente }` est porté par la devanture (`Proche`) et par le métier (`Partage`) : chacun paie son propre échec. Les secondes comptées sont celles du jeu, comme pour les lieux : un onglet endormi ne consomme pas le délai. `Refus` (`zones.ts`) marque ce qu'une nouvelle demande ne changera pas : 4xx sauf 408 et 429, poids au-delà du plafond, contenu refusé après un transfert intact. Une copie du cache qui échoue est effacée et redemandée au réseau. « Trop long » est compté à celui des deux paquets qui n'est pas arrivé.
+
+**Peine.** Signal : `!peutCharger && !doitFermer`, soit la finesse au minimum. 10 s et pas moins : le garde-fou peut rester environ 9 s au minimum pendant qu'il allège l'ombre et la foule, puis remonter seul. La peine ne se compte que si une devanture ou un métier tient de la mémoire : sinon il n'y a rien à rendre. L'attente avant retour double à chaque retrait, sans plafond : sur un téléphone que les devantures mêmes font peiner, elles reviennent de plus en plus rarement au lieu de battre.
+
+**À pied.** `surMesJambes` est lu à chaque pas et vaut faux pendant un voyage (`jeu/teleport.ts`). La règle reçoit alors une vitesse nulle : `reglerPres` n'a pas de cas à part.
+
+**Essais.** `t744-reprises-hd` (20), `t744-jambes` (6), `t744-paquets-reels` (1 : les paquets de Havre et leur métier, lus et montrés par le vrai moteur). `reprises-essai.mjs` efface les échecs entre deux essais, puisqu'ils survivent maintenant à l'éloignement. 39 lignes de `pres.ts` et `zones.ts` retirées ou inversées une à une : chacune fait échouer au moins un essai ; six passaient d'abord inaperçues, d'où cinq essais de plus (échecs effacés par un succès, fermeture forcée, copie gardée).
+
+**Page** : 4 356 998 octets avant, 4 358 639 après (+ 1 641), deux constructions de cette passe. Aucun matériau, maillage ni texture de plus.
+
+**Limites.** Un 404 vaut pour la partie : recharger la page l'efface. Un téléphone lent mais net (ce ne sont pas les pixels qui le freinent) n'est pas compté comme en peine. Rien essayé sur un iPhone.
+
+**Vu dans le jeu** (rendu logiciel, une course au clavier rue du Havre, 10 m/s) : les trois devantures se chargent et se montrent sans que le joueur ralentisse.
+
+Non lancés : `regression`, `multi`, `ab`, `perf`, vitest entier.
+
+## T745 : Land&Donkeys, rue d'Amsterdam, en haute définition (29 déc., builder-devanture)
+
+**Choix.** Mi-Dorée et Chez Meunière sont à l'ombre (produit de la normale et du soleil : -0,18 et -0,15) ; Land&Donkeys est en plein soleil (+1,00).
+
+**Mesuré.** 5 601 triangles, 86 200 octets, 3,34 Mio de textures (métier compris), 3 appels. `amsterdam` v14 : 1 618 448 octets (v13 : 1 618 272), 46 712 triangles (+8). Programmes : 123 avant et après. À 3 m, 32 appels éteinte, 36 allumée (banc, rendu logiciel). `metier-boulangerie-v1` inchangé.
+
+**B1087.** Confirmé : intérieur blanchi au soleil. Corrigé dans le paquet de l'adresse (matière du dehors, normale de la salle retournée, pièces rondes tournées). La voie des matières ne marche pas sans le moteur : `variante` (`zones.ts`, `chantierPres`) ne voit pas les textures du métier.
+
+**Essais.** Quatre des cinq de `t745-land-donkeys.test.mjs` échouent sur une recette altérée et rebâtie (sans retournement ni gain du soleil, tarte remplacée par un gradin, gâteau retiré). Celui de la coupe échoue quand la coupe du relief est ôtée du paquet à la lecture, pas par reconstruction : retirer un maillage de `pres_coupe` puis `--pres` garde la coupe déjà écrite dans le paquet.
+
+**B1102.** Des vues de rue du 15 octobre 2026 (regardées seulement) montrent que la devanture bleu clair est un autre commerce ; le vrai modèle de Land&Donkeys est la devanture noire voisine. Rien de changé : la HD garde le nom et les couleurs de la devanture simple.
+
+**Non vérifié.** Fluidité non mesurée, aucun essai de rendu, rien sur iPhone.
 ## T751 : interface multilingue (29 déc.)
 
 - **Fait** : fr, en, es, de, it, pt (Brésil), ru, ar, zh (simplifié), hi selon `navigator.languages`, sinon anglais. Un seul fichier, `client/src/jeu/textes.ts` (262 entrées). Français identique à avant. Règles : `docs/domaines/jeu.md`, « Languages ».
@@ -9139,6 +9241,12 @@ Script `#recharge` de `client/index.html`, carte `#frais`, coin `#coin` ; décis
 Mesuré : page 4 353 418 -> 4 358 074 octets (+4 656 ; gzip -9 +1 226), par rapport à b443b770. Essais : `test/recharger.test.mjs` et `test/maj.test.mjs`, 26 verts. Sonde Chrome (SwiftShader, 844×390, toucher) : accueil et partie, 19 appuis rien, 20 la carte ; ANNULER laisse la partie ; hors ligne « pas de réseau » ; RECHARGER donne `?graine=3&v=…&neuf=…#x`, réglage `localStorage` gardé ; carte et rechargement avec le script du jeu planté. Non mesuré : durée de trame (rien n'est fait par image), iPhone.
 
 Fusion de main (PR #326, T752 et T753) : la carte « Recharger le jeu ? » et ses messages (`mot()` dans `#recharge`, sans le module du jeu), les refus et les pannes de téléportation (`refus*`, `raison*`) et « Chargement du lieu… » traduits dans les dix langues ; la raison technique du rapport reste en français. Page 4 361,87 → 4 495,59 ko (gzip 2 271,98 → 2 324,20). Vue dans Chromium en allemand et en arabe : carte et message de panne. Suites de rendu non lancées.
+## B1109, B1115 — verrou des intérieurs à part (29 déc.)
+
+Fermés (relecture de T749). Ni l'un ni l'autre ne pouvait arriver sur une boutique du dépôt : aucune n'est à part.
+- **B1109** : `--refaire-a-part` relançait la recette avec le métier du moment, sans un mot. L’outil note désormais dans `tools/lieux/<lieu>/a-part-<cle>.json` l'empreinte de tout ce que la recette importe (`fiches.sources`) ; si l'une a changé, rien n'est écrit et les fichiers sont nommés, sauf `--accepter-les-changements`. Une copie figée du métier a été écartée : il faudrait aussi figer l'atelier et les marchandises, et faire pointer la recette sur la copie.
+- **B1115** : le verrou porte aussi l'entrée de `paquet.pres` (tous les champs sauf `aPart`) ; `--pres`, la construction et `--catalogue` refusent un champ changé.
+- Essais (`t749`, 22 verts) : sans le refus des sources, 2 échouent ; sans celui des champs, 8. Limites : `docs/lieux/devantures-hd.md`, « Intérieurs à part ». Aucun paquet du dépôt ne change. Aucun essai de rendu.
 ## T754 (29 déc.) : un réseau lent passe, le rechargement ne reste plus coincé, raisons en mots de joueur
 
 - Cause : `chargerZonesDe` coupait à 15 s fixes, puis le retour au départ abandonnait le téléchargement, repris de zéro à chaque essai.

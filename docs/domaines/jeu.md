@@ -240,7 +240,7 @@ One rule for every body in `shared/escalade.ts` (deterministic, no rendering): `
 - `jeu/icones.ts` (T93: the buttons' line icons, default icon; no DOM, lowest layer)
 - `jeu/actions/` (one file per player action: `voiture`, `poing`, `plaquage`, `pied`, `ballon`, `calin`, `emote`, and the test hooks of `passage` and `mosaique`; `index.ts` lists them in key-reading order)
 - `jeu/voiture.ts` (foot/car modes, entering and leaving cars, other uses of the MONTER button)
-- `jeu/zones.ts` (T190: the game side of the zones beyond the square: what forbids loading and what forces closing, the report line; rules in `zones.md`)
+- `jeu/zones.ts` (T190: the game side of the zones beyond the square: what forbids loading and what forces closing, the report line; rules in `zones.md`), `jeu/jambes.ts` (T744: `surMesJambes`, true only while my own legs move me: no car, ride, balloon, fairground ride, sleigh or fall)
 - `jeu/zones-mobiles.ts` (T195: what is movable in an open zone besides my player, so that a zone never closes under a car, a pedestrian or another player; solo recall of a free car left there; rules in `zones.md`)
 - `jeu/vie-zones.ts` (T270: passers-by of the open zone on the ambient crowd's reserve places, their appearance out of view, its parked cars on the fleet's reserve places; rules in `zones.md`)
 - `jeu/place-loin.ts` (T193: seen from a zone, the square's small furniture in instances and the coins go by distance; rule in `zones.md`, figures in `docs/lieux/moteur.md`)

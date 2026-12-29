@@ -40,13 +40,15 @@ const modeles = fs.existsSync(path.join(DIST, manifeste)) ? JSON.parse(fs.readFi
 // T190 : un paquet par lieu (sa fiche, tools/lieux/<nom>/fiche.json), récupéré à l'approche ; sans lui la sortie reste fermée
 const LIEUX = path.join(CLIENT, '..', 'tools', 'lieux');
 // T600 : avec ses paquets annexes, un par passage (`paquet.annexes`) ; T736 : et ses devantures en haute définition (`paquet.pres`)
+// T741 : et un paquet par métier, le dedans commun à ses devantures
+const metiers = Object.entries(JSON.parse(fs.readFileSync(path.join(LIEUX, 'commun', 'metiers.json'), 'utf8'))).map(([m, { version }]) => `zones/metier-${m}-v${version}.txt`);
 const zones = fs.readdirSync(LIEUX).filter(n => fs.existsSync(path.join(LIEUX, n, 'fiche.json'))).flatMap(n => {
   const p = JSON.parse(fs.readFileSync(path.join(LIEUX, n, 'fiche.json'), 'utf8')).paquet;
   return [`zones/${n}-v${p.version}.txt`, ...(p.annexes ?? []).map(a => `zones/${n}-${a.voisin}${a.porte ? `-${a.porte}` : ''}-v${a.version}.txt`), ...(p.pres ?? []).map(d => `zones/${n}-pres-${d.cle}-v${d.version}.txt`)];
 });
 if (!zones.length) { console.error('publication : aucune fiche de lieu dans tools/lieux'); process.exit(1); }
 // T317 : version.txt accompagne toujours la page, avec la même version qu'elle
-const liste = ['index.html', 'version.txt', ...photos, ciel, manifeste, ...modeles.flatMap(m => suffixes.map(s => `tex/${m}-${s}`)), 'tex/LICENCE-Rocketbox-MIT.txt', ...zones];
+const liste = ['index.html', 'version.txt', ...photos, ciel, manifeste, ...modeles.flatMap(m => suffixes.map(s => `tex/${m}-${s}`)), 'tex/LICENCE-Rocketbox-MIT.txt', ...zones, ...metiers];
 
 const cites = [...src(EMPREINTES).matchAll(/^\s*'([^']+)':/gm)].map(m => `tex/${m[1]}`), personnes = modeles.flatMap(m => suffixes.map(s => `tex/${m}-${s}`));
 const ecart = [...cites.filter(f => !personnes.includes(f)), ...personnes.filter(f => !cites.includes(f))];
