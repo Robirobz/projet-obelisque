@@ -105,6 +105,17 @@ it('d\'un coin entre deux bassins, une commande tenue en sort, et aucune ne la j
   }
 });
 
+// B1128 : le saut se fait attendre 2 s là où une autre commande suffit, 0,6 s ailleurs
+const attente = (c, x, y, h, steer, gaz) => { const { r, mener } = voiture(c, x, y, h, 0), pas = mener(gaz ? 1 : 0, gaz ? 0 : 1, steer); for (let i = 0; i < 300; i++) { pas(); if (r.air) return i / 60; } return Infinity; };
+it('sur le verre, le saut attend 2 s si la voiture peut partir seule, 0,6 s sinon', () => {
+  const v = [];
+  // au pied de la face, un braquage la sort sans saut
+  for (const d of [[F1_CAR, 1219.14, 17.12, 3.737, 0, true], [DEFAULT_CAR, 1222.37, 20.9, 4.309, -0.89, false], [F1_CAR, 1222.62, 30.61, 5.283, 0.67, false]]) v.push(attente(...d));
+  for (const t of v) { expect(t).toBeGreaterThan(1.9); expect(t).toBeLessThan(2.4); }
+  // de l'eau de tous côtés
+  for (const d of [[DEFAULT_CAR, 1206.91, 9.51, -0.601, 0, true], [F1_CAR, 1204.3, 40.97, 4.544, 0, false], [MOTO_CAR, 1206.31, 25.91, 0.276, 0, true]]) { const t = attente(...d); expect(t).toBeGreaterThan(0.55); expect(t).toBeLessThan(0.9); }
+});
+
 it('voitures et moto, à plusieurs vitesses et décalages : 7 s après le départ, une commande tenue les fait repartir', () => {
   const fautes = []; let vols = 0, verre = 0;
   for (const [nom, c] of [['voiture', DEFAULT_CAR], ['course', F1_CAR], ['moto', MOTO_CAR]]) for (const v of [9, 12, 19]) for (const d of departs(12, [-0.5, 0.5])) {
