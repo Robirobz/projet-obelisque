@@ -30,6 +30,16 @@ Proposition du 29 déc., demandée par le propriétaire (« ce qui est le plus p
 5. **Absent d'OpenStreetMap, vu sur la photo, ni fermeture ni arrivée à ce numéro depuis** : dessiner, et le mettre dans « à confirmer » (sûr si Sirene ou la Ville donne le même nom).
 6. **Seulement dans Sirene** : dessiner s'il a une enseigne et s'est ouvert depuis la photo à la place d'un disparu ; sinon c'est un bureau, l'ignorer.
 
+Ce que l'outil fait et que les six cas ne disaient pas (T746, rue Godot-de-Mauroy) :
+
+- La plupart des points d'OpenStreetMap n'ont pas de numéro : celui de l'adresse officielle la plus proche, et plusieurs à 2 m près (« place incertaine » : Casablanca, 34, 36 ou 37).
+- Entre sources, un même nom se cherche au numéro et à ses deux voisins du même trottoir (n − 2, n + 2).
+- Successeur (cas 2 et 4) : à enseigne, activité à devanture, au numéro demandé, ouvert au plus tôt 90 jours avant la fermeture ; ouvert avant elle, « à confirmer ».
+- Exception du cas 2 : le nom de la société active compte comme enseigne (Le Beckett au n° 8). Ce nom n'est jamais affiché.
+- Cas 3 : un commerce d'OpenStreetMap n'est remplacé que s'il est le seul non lu et la photo le seul nouveau ; sinon « à confirmer ».
+- Cas 4 : une fermeture compte même si la photo est postérieure (Rania : fermé en avril 2024, photo de juin 2025) ; la raison le dit. C'est contraire au titre de la section : à trancher.
+- Cas 6 : toujours « à confirmer », la disparition étant déduite (Popotes → Fenouil).
+
 Un commerce à dessiner que nulle photo ne montre : devanture sobre de son métier, jamais l'allure de l'ancien. Un disparu ne laisse rien : ni nom, ni couleurs, ni forme.
 
 ## La méthode (dessinateur)
