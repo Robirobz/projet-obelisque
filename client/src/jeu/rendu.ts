@@ -15,7 +15,7 @@ import { buildHeart, buildLabel } from '../scene';
 import { preneur, serviceTendu, truckFloor, VENDOR } from '@shared/crepes';
 import { GENRE_JOUEUR, reeling } from '../people';
 import { look } from '../input';
-import { cadreAuto, cadrePied, cam, car as carCfg, foot } from '../tuning';
+import { cadreAuto, suivreVite, cadrePied, cam, car as carCfg, foot } from '../tuning';
 import { net } from '../net';
 import { conducteurCirculation, conducteurPartagee } from '../cars-conducteur';
 import { COIN_MAX_S } from '@shared/traffic';
@@ -215,7 +215,7 @@ function renderRemotes(dt: number): void {
 // mais lissée (0,3 s) pour qu'il s'ouvre à l'accélération et se referme en douceur après un choc ou en descendant de voiture.
 let fovNow = cam.fov;
 const monPilote = { pen: 0, cou: 0, rel: 0 };   // attitude montrée du pilote de la moto
-let camRoulis = 0;
+let camRoulis = 0, camVite = 0;
 export function setFovNow(v: number): void { fovNow = v; }
 const gTaille = new Int8Array(PED_N), gRang = new Int8Array(PED_N);
 export function fovCible(): number {
@@ -326,7 +326,7 @@ export function render(alpha: number, dt: number): void {
     // en plein dérapage, elle regarde où va la voiture plutôt que son nez : on la voit en travers
     const g = Math.max(0, Math.min(1, (Math.abs(s.slip) - 4.5) / 3)), biais = Math.max(-1.1, Math.min(1.1, Math.atan2(s.slip, Math.max(4, s.vf)))) * 0.95 * g;
     setCamH(lerpAngle(camH, h - s.slip * 0.012 * (1 - g) + biais, Math.min(1, dt * cam.stiffness * (1 - 0.88 * c.patine.k))));   // drift sur place : la caméra tourne à peine, on voit la voiture tourner
-    const sp = Math.min(1, Math.abs(s.vf) / carCfg.maxSpeed);
+    const sp = camVite = suivreVite(camVite, Math.min(1, Math.abs(s.vf) / carCfg.maxSpeed), dt);
     // la moto est petite : caméra plus près et plus basse, qui penche un peu avec elle
     const moto = driving === MOTO_SLOT, { recul: dist, haut } = cadreAuto(sp, moto), cx = Math.cos(camH), cy = Math.sin(camH);
     const sk = secousse(dt, 0.11, 0.5);
