@@ -29,7 +29,6 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 | T763 | Grand Prix: AI racers about 10 s a lap faster (owner, 29 Dec) | review | builder-gameplay | `jeu.md`. Best laps 98.6 to 111.3 s simulated. Not seen in game. Follow-up B1138 |
 | T764 | Grand Prix online: waiting room, 2 to 8 (owner, 29 Dec) | review | builder | Remains: redeploy server, two iPhones, `multi` |
 | T765 | Grand Prix: absolute record of the best lap (owner, 29 Dec) | review | builder-gameplay | `reseau.md`. Remains: redeploy the server. Unseen on iPhone |
-| T743 | HD fronts: unlit inside, same picture. Owner sees no difference (29 Dec). Frame time ×0.86 (one shop full screen), ×0.96 (10 m). Left: fresh-eyes review, iPhone | review | builder-devanture | T737; `devantures-hd.md` |
 | T740 | `paix`: the other façades | todo | builder-visual | Textures full (`docs/lieux/paix.md`) |
 | B961 | `fayette`: step 3b leftovers (`fayette.md`) | todo | | T651 |
 | B912 | (T594) Basin rims block three faces | todo | | Owner's choice |
