@@ -31,6 +31,11 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 | T457 | **Heavy bakes off the main thread** (ground, wall, clouds, hair), same pixels | todo | builder | After T444 |
 | T700–T705 | **Champs-Élysées jusqu'à l'Étoile**, la suite, dans l'ordre : `docs/lieux/champs-reste.md` | todo | | |
 | T72 | **Realistic people, then the square** (owner, 22 Dec: "pedestrians look really bad"; he likes cars, fluidity and gameplay) | doing | orchestrator | Stay on WebGL2. Limits: judged on a recent iPhone; same start, at most 25 MB loaded after play starts; crowd size stays, far detail gives way first; no character customisation; MIT files allowed if needed; reference shots never enter the repo. Now: T295 (daylight), independent look |
+| T776 | Banc d'essai d'un dedans de métier sans adresse | doing | builder-gameplay | Préalable à T777–T780 : cuire, vérifier et photographier un métier qu'aucune devanture ne porte encore. B1165, B1166 |
+| T777 | Intérieur partagé : vêtements | todo | builder-interieur | Propriétaire, 29 déc. : « faire les 4 premiers d'un coup. Comme ça plus tard, quand on s'occupera des devantures, on aura l'intérieur de prêt ». Environ 100 boutiques. Après T776. B1167, B1168 |
+| T778 | Intérieur partagé : café, salon de thé | todo | builder-interieur | Environ 65 boutiques. Après T776. B1169, B1170 |
+| T779 | Intérieur partagé : beauté, parfumerie | todo | builder-interieur | Environ 35 boutiques. Après T776. B1171, B1172 |
+| T780 | Intérieur partagé : bijoux et montres | todo | builder-interieur | Environ 35 boutiques. Après T776. B1173, B1174 |
 
 ## Rues en cours
 
