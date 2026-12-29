@@ -46,7 +46,7 @@ Dates et auteurs ci-dessous : de mémoire, non vérifiés.
 ## Limites du premier jet
 - **Au raccord** : une façade de `garnier` ferme encore le boulevard entre y 15 et 35 (`garnier-murs`) : à ôter alors, avec sa ligne `garnier > capucines` des cas connus de `test/t715-murs` (B1216).
 - Aire tenue à la main (173 boîtes dans la fiche) ; les neuf rues latérales s'ouvrent sur 25 à 40 m environ, Louis-le-Grand et Helder comprises (B1201).
-- Façades ordinaires, relief réduit (`style.relief` 1,5) ; aucune devanture, aucun monument dessiné ; terrasses vitrées basses du relevé retirées. Commerces recoupés, teintes, terrasses et ordre de dessin (T846) : `docs/lieux/capucines-commerces.md`.
+- Aucun édifice notable dessiné ; terrasses vitrées basses du relevé retirées (B1217). Façades et devantures : section « Façades ». Commerces recoupés, teintes, terrasses et ordre de dessin (T846) : `docs/lieux/capucines-commerces.md`.
 - Sources : OpenStreetMap (© les contributeurs, ODbL), Ville de Paris (ODbL), IGN BD TOPO (Licence Ouverte 2.0), Panoramax.
 
 ## Volumes, lumière et sol (T828, paquet v2)
@@ -58,8 +58,19 @@ Dates et auteurs ci-dessous : de mémoire, non vérifiés.
 
 ### Reste à faire à l'œil
 - Au bout, passé y 362, l'horizon est vide comme une mer : à fermer au raccord avec `montmartre`.
-- Les mêmes arcades de rez-de-chaussée se répètent (façades, devantures). Les feux sont presque noirs vus de près.
+- Les réverbères restent presque noirs vus de près (les feux et les arcades répétées sont repris par T853).
 - La ligne d'axe ne se dédouble pas avant les refuges, comme elle le fait sur les photos.
+
+### Façades (T853, paquet v3)
+- **Où** : `tools/lieux/commun/boutiques_capucines.py`, constructeur du lieu. `MAISONS` : une ligne par maison (le relevé en réunit plusieurs sous un contour, l'atlas les dessinait pareilles) ; genre, dessin et étages changent d'une voisine à l'autre. `PATINE` : les maisons dans la seconde pierre, plus sombre (`z-mur-b`, `z-mur-dos-b` : une teinte seulement, aucun programme neuf).
+- **Relief** : sur le boulevard, portes et croisées du rez-de-chaussée et du premier en vraie géométrie, à 0,36 m derrière le mur (`CREUX`) ; encadrements, bandeaux, corniches et balcons en saillie. Au-dessus, fenêtres peintes : le creux y coûtait trop de triangles pour ce qu'on en voit du trottoir.
+- **Rez-de-chaussée** sobre hors boutique ; 38 devantures ordinaires (`LISTE`), au bon métier et à la bonne teinte, sans nom : stores unis, rayés ou bordés, vitrines bouchées là où la photo montre du contreplaqué, marquise au 27 et au 36 des Italiens.
+- **Angle** du 1 boulevard des Capucines fermé (`COIN`) : le contour du relevé y laissait un trou. Marche de pierre au cinéma du 2.
+- **Feux tricolores** : fût vert sombre éclairci et boîtier gris (`feu`), au lieu du presque noir.
+- **Laissés simples** : étages tirés de trois dessins de l'atlas ; façades des rues latérales plates (leur relief coûtait 3 900 triangles) ; terrasses vitrées essayées puis ôtées (caissons opaques qui cachaient les boutiques). Les terrasses de plein air de la v2 (tables, chaises, posées au hasard) sont ôtées aussi (`terrasses` 0) : le trottoir est moins vivant, à remettre devant les vrais cafés s'il reste des triangles.
+- **Essai** : `t853-facades-capucines` (creux, pierre qui change, devantures, numéro branché).
+- **Coût** (contrôle du lieu, v2 puis v3) : 1 245 852 puis 1 483 020 octets (71 % du plafond) ; 929 173 puis 1 105 291 téléchargés (69 %) ; 23 766 puis 38 458 triangles au pire (64 %) ; 20 appels (50 %), inchangés ; 17,5 puis 19,2 Mio de textures (80 %).
+- **Reste avant le plafond du lieu** : 614 132 octets, 494 709 téléchargés, 21 542 triangles, 20 appels, 4,8 Mio de textures. Les textures manqueront les premières. Réserve gratuite pour la fin : `style.caches` (T663) ôte les triangles jamais vus, à lancer une fois le lieu fini ; gain non mesuré ici.
 
 ### Ce qui se réemploie pour les six autres lieux
 - Tel quel, dans la fiche : `hauteurs`, `sans_verandas`, `trottoir_enrobe`, `pieds_ronds`, `angles_arrondis`, `sans_mitoyens`, `clarte`, `ombrage`, `pied`, `ombre_chaude`, `voisines_distinctes` ; `docs/lieux/fiche.md` décrit les nouvelles (T828) ; `ombre_chaude`, `angles_arrondis` : voir le code de `tools/lieux/commun/`.

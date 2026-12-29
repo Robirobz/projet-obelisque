@@ -39,9 +39,46 @@ Dans l'ordre du plus vu au moins vu (jugé : proximité de la porte, longueur, a
 
 **Sortis ou écartés** : au 30, le pub fermé le 1er juin 2026 (Sirene), son successeur est le premier restaurant du tableau ; au 23, le nom de restaurant d'OpenStreetMap remplacé par celui de la photo ; au 24, un local vacant de 2025, non vu ; au 13, un bureau partagé sans devanture ; au 6, des sociétés d'habillement de Sirene sans enseigne ; au-delà de y 362, un café de la rue de Marivaux. Numéros sans rien : 2 Italiens (hors lieu), 17, 21 et 28 Italiens.
 
+## Clefs des devantures ordinaires (T853)
+
+Une clef = une devanture de `LISTE` (`tools/lieux/commun/boutiques_capucines.py`), à reprendre telle quelle dans `FACADES` et `LOIN` du fichier du numéro.
+
+| N° | Fichier de `numeros/` | Clefs |
+|---|---|---|
+| 1 Capucines | `capucines_001.py` | `cap1-restaurant` |
+| 2 Capucines | `capucines_002.py` | `cap2-cinema` |
+| 3 Capucines | `capucines_003.py` | `cap3-cafe` |
+| 4 Capucines | `capucines_004.py` | `cap4-cafe` |
+| 5 Capucines | `capucines_005.py` | `cap5-maison` |
+| 6 Capucines | `capucines_006.py` | `cap6-parfumerie`, `cap6-vetements` |
+| 7 Capucines | `capucines_007.py` | `cap7-telephonie` |
+| 8 Capucines | `capucines_008.py` | `cap8-magasin`, `cap8-vetements1`, `cap8-vetements2` |
+| 9 Capucines | `capucines_009.py` | `cap9-telephonie` |
+| 11 Capucines | `capucines_011.py` | `cap11-bijouterie` |
+| 15 Italiens | `italiens_015.py` | `ita15-cafe`, `ita15-cafe-b` |
+| 19 Italiens | `italiens_019.py` | `ita19-banque` |
+| 22 Italiens | `italiens_022.py` | `ita22-banque` |
+| 23 Italiens | `italiens_023.py` | `ita23-bar`, `ita23-restaurant` |
+| 24 Italiens | `italiens_024.py` | `ita24-bar` |
+| 25 Italiens | `italiens_025.py` | `ita25-restaurant` |
+| 26 Italiens | `italiens_026.py` | `ita26-restaurant`, `ita26-cafe` |
+| 27 Italiens | `italiens_027.py` | `ita27-rapide`, `ita27-restaurant` |
+| 28 Italiens | `italiens_028.py` | `ita28-restaurant`, `ita28-restaurant-b` |
+| 29 Italiens | `italiens_029.py` | `ita29-restaurant`, `ita29-brasserie` |
+| 30 Italiens | `italiens_030.py` | `ita30-restaurant1`, `ita30-restaurant2` |
+| 31 Italiens | `italiens_031.py` | `ita31-banque` |
+| 32 Italiens | `italiens_032.py` | `ita32-hotel`, `ita32-cinema` |
+| 34 Italiens | `italiens_034.py` | `ita34-rapide` |
+| 36 Italiens | `italiens_036.py` | `ita36-rapide` |
+| 38 Italiens | `italiens_038.py` | `ita38-vetements`, `ita38-musee` |
+
+Pas posés : le cinéma du 31 Italiens (caché par l'échafaudage sur les photos), le 13 Italiens (hors de l'aire), les kiosques.
+
+**Plafond par devanture** (une clef, tout compris) : 200 triangles (l'ordinaire en coûte 104 en moyenne), 5 ko téléchargés et 0,1 Mio de textures de plus. Pour les 38 : au plus environ 3 700 triangles, 190 ko et 3,8 Mio de plus. Il reste alors pour les édifices notables, les arbres et le raccord environ 17 800 triangles, 300 ko, 1 Mio et 20 appels. Le plafond général de `devantures.md` (0,4 Mio par boutique) ne tient pas ici : 15 Mio pour 38.
+
 ## Les 13 terrasses vitrées
 
-Les petites emprises d'un niveau du relevé retirées par T828 (égout à 4,5 m au plus, 60 m² au plus). Attribution par position et photo, à vérifier au dessin.
+Les petites emprises d'un niveau du relevé retirées par T828 (égout à 4,5 m au plus, 60 m² au plus). Attribution par position et photo, à vérifier au dessin. T853 ne les a pas posées : essayées en volumes simples, elles se lisaient comme des caissons opaques et cachaient les boutiques ; la place est gardée au sol.
 
 | # | Côté | y | N° | À qui | Sûreté |
 |---|---|---|---|---|---|

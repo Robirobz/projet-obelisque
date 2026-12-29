@@ -346,7 +346,7 @@ Appels : 2 à 3 par lieu (une feuille par bloc de rue, une vitre) ; 0 sur le bou
 
 ## Capucines (T800, recoupé T846, 29 déc. 2026)
 
-Lieu `capucines` (boulevard des Capucines, « C », et début du boulevard des Italiens, « I ») : aucune devanture n'est encore dessinée. Recoupé numéro par numéro (`qui_est_la.py`, photos Panoramax du 29 oct. 2026) : positions, teintes, stores, terrasses vitrées, doutes et ordre de dessin dans `capucines-commerces.md`. Sortis : Jōyō (fermé le 1er juin 2026, Sirene), Noodle inn (la photo montre Red Noodle), « L'hôtel du Crédit Lyonnais » (la photo montre LCL). Noms neufs non vérifiés à l'INPI ; la recherche web du 29 déc. n'a trouvé ni « La Brigande », ni « Shu Yan », ni « Red Noddle », ni « Hanoï Cà Pho ».
+Lieu `capucines` (boulevard des Capucines, « C », et début du boulevard des Italiens, « I ») : devantures ordinaires sans nom posées (T853), aucune devanture propre encore dessinée. Recoupé numéro par numéro (`qui_est_la.py`, photos Panoramax du 29 oct. 2026) : positions, teintes, stores, terrasses vitrées, doutes et ordre de dessin dans `capucines-commerces.md`. Sortis : Jōyō (fermé le 1er juin 2026, Sirene), Noodle inn (la photo montre Red Noodle), « L'hôtel du Crédit Lyonnais » (la photo montre LCL). Noms neufs non vérifiés à l'INPI ; la recherche web du 29 déc. n'a trouvé ni « La Brigande », ni « Shu Yan », ni « Red Noddle », ni « Hanoï Cà Pho ».
 
 | n° | position | métier | nom réel | nom du jeu | preuve |
 |---|---|---|---|---|---|

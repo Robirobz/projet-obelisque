@@ -17,12 +17,12 @@ Méthode gardée de l'essai T732 (8, rue Godot-de-Mauroy, 28 déc. 2026) : passe
 - C'est toujours cette méthode et `builder-devanture-simple`, sans lui demander comment faire. `builder-devanture` (haute définition) ou `builder-interieur` : seulement s'il demande la vue de près ou l'intérieur.
 - Une boutique qui a une devanture HD (`paquet.pres` de la fiche) ne se redessine pas à la main : sa vitrine est la photo de la HD (`devantures-hd.md`, T758) ; on change la HD.
 - Numéros : ceux qu'il cite ; sinon tous ceux de la rue qui ont un commerce, dans le jeu ou d'après `qui_est_la.py`, les plus vus d'abord. Une rue qu'il n'a pas demandée ne se refait pas.
-- Avant le premier dessinateur : le budget qui reste au lieu (`vignon` : 59 101 triangles sur 60 000 le 29 déc.), et `numeros/` branché si le lieu n'est pas `vignon` (« Pourquoi », « Autre lieu que `vignon` »).
+- Avant le premier dessinateur : le budget qui reste au lieu (`vignon` : 59 101 triangles sur 60 000 le 29 déc.), et `numeros/` branché si le lieu n'est ni `vignon` ni `capucines` (« Pourquoi », « Autre lieu que `vignon` »).
 
 ## Rue nouvelle (étapes b et c d'`ajouter-un-lieu`)
 
 1. **Relevé** : chaque commerce est trié par `qui_est_la.py`, numéro par numéro, avant d'entrer au tableau de `docs/details-<lieu>.md`. Un disparu n'y entre pas.
-2. **Façades** (`builder-visual`) : murs, étages, renfoncements, et à chaque commerce du tableau une devanture ordinaire à la bonne place, bon métier, bonne teinte. Il ne dessine ni enseigne ni vitrine propres. Il branche `numeros/` dans le constructeur du lieu : à faire une fois par lieu, seul `vignon` l'a (« Pourquoi », « Autre lieu que `vignon` »).
+2. **Façades** (`builder-visual`) : murs, étages, renfoncements, et à chaque commerce du tableau une devanture ordinaire à la bonne place, bon métier, bonne teinte. Il ne dessine ni enseigne ni vitrine propres. Il branche `numeros/` dans le constructeur du lieu : à faire une fois par lieu, `vignon` et `capucines` l'ont (« Pourquoi », « Autre lieu que `vignon` »).
 3. **Devantures** : le déroulé ci-dessus, un agent par numéro qui a un commerce, les plus vus d'abord (tri d'`enseignes.md`), tant que le budget du lieu le permet ; les autres gardent la devanture ordinaire. Le plafond de chaque boutique est celui de sa devanture ordinaire.
 4. **Puis** les notables, les arbres, le raccord. L'intérieur des boutiques n'en fait pas partie (`devantures-hd.md`).
 
@@ -110,7 +110,8 @@ Puis ce qui la rend unique : enseigne qui dépasse sur la rue, poteaux blancs, s
 - **Couleurs** : une teinte de sommet sort bien plus sombre en jeu que la même peinte dans la feuille (blanc : 122 contre 200 sur 255), et la feuille tire un peu au bleu. Peindre blancs et gris dans la feuille (`aplat`). La photo et le jeu n'ont pas la même lumière : comparer le rapport entre deux teintes (bandeau sur panneau : 0,80 des deux côtés), pas les valeurs.
 - **Lettres** : traits écrits dans le code (`PLUME`), plus de 80 texels par mètre, sans étirement. Petits caractères peints dans la feuille : en pavés superposés, un « 8 » se lisait « E ».
 - **Rebâtir un lieu** peut déplacer des bornes (T710) : regarder qu'aucune ne tombe sur une voiture garée ; sinon `sans_potelets` dans la fiche.
-- **Autre lieu que `vignon`** : `boutiques_vignon.py` montre où brancher `numeros/` (`numeros.charger('<lieu>')`, `appliquer`, `images`, `facades`, `loin`) ; à faire une fois par lieu, avant de lancer les dessinateurs. Essai : `t747-numeros.test.mjs`.
+- **Autre lieu que `vignon`** : à faire une fois par lieu, avant de lancer les dessinateurs. Modèle : `boutiques_capucines.py` (T853), cinq endroits : `NU = numeros.charger('<lieu>')` puis `NU.appliquer(LISTE, AMBIANCES)` après la liste ; `NU.images(…)` dans l'atlas des vitrines ; dans `poser`, `NU.facades[clef](F, s0, s1, h)` au lieu de la devanture ordinaire et `DO.loin(…, NU.loin[clef])` pour la vue lointaine ; pas d'enseigne ordinaire pour une clef de `NU.facades`. Essais : `t747-numeros`, `t853-facades-capucines`.
+- **`capucines`** : `LIEU = 'capucines'`, fichiers `numeros/capucines_<numéro>.py` et `numeros/italiens_<numéro>.py` ; clefs et plafond par devanture dans `capucines-commerces.md`. Rebâtir : `python3 tools/lieux/commun/boutiques_capucines.py`, puis `python3 tools/lieux/lieu.py capucines`.
 - **Photos** : rues sans vue à 360° possibles ; l'outil le dit. Son numéro est celui de l'adresse : la boutique peut être un peu à côté.
 - **Premier numéro dessiné par Sonnet** (41, T751) : reconnu du premier coup parmi les leurres, une retouche.
 - Le premier jet avait les proportions fausses (nom à 90 % de sa planchette au lieu de 73 %, 8 bandes blanches de store au lieu de 17) : compter les rayures et mesurer nom contre panneau avant de dessiner.
