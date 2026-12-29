@@ -12,6 +12,8 @@ dans nos T20 (coup de pied), T19 (riposte), T16 (détails) et T17 (conduite au j
 Dans le texte des rangées `-main`, les numéros sont ceux de `main` d'avant la fusion.
 
 ## Done (one line per merged task, newest first)
+- 29 Dec: T741, T742: inside of the high definition shop fronts shared by trade (`metier-boulangerie-v1`), worn by the Paulo of `havre` and of `malesherbes` (`docs/lieux/devantures-hd.md`). Reviewed: nothing blocking. Not run: rendering tests, frame time, iPhone, night.
+- 29 Dec: T738, T739 (PR #324): start of the rue de la Paix (`paix`, child of `vendome`), survey and façades of n° 1, 3 and 5, closed: nothing changes in the game until B1085 opens it. `builder-visual` moves to `opus`, `medium` effort (owner). Not run: rendering tests, frame time, night, iPhone.
 - 29 Dec: T732, Godot no. 8 (`vignon.md`, v13): look approved by the owner; still open: his iPhone. Merged with this branch.
 - 29 Dec: T746, T747, T748, the shop front method (`docs/lieux/devantures.md`): `qui_est_la.py` sorts who is there (OpenStreetMap, Sirene, City, names read on photos; run on nos. 2, 8, 16, 19, 26, 36, 39, 41), one file per number (`numeros/`, `vignon` pack identical to the byte), names-hidden board (`planche_aveugle.py`) with its witness agent, `check.mjs` now passes `--images` and `--vue` on (B1096, B1097). Not tried: the Sonnet drawing agent on a real number, another street, a source that is down. Not run: whole vitest, rendering tests.
 - 28 Dec: second batch of T580 and T710 follow-ups: `carrousel` v5, `carree` v5, `tuileries` v22, `louvre` v8 (B883, B909, B1052), trees near the camera whole or gone (B1051), Maubeuge furniture, racks and far view (B1047, B1049, B1050). To review. Not run: rendering tests (`ab` on the Carrousel trees: owner said not needed), iPhone.
@@ -500,6 +502,10 @@ The owner asked (17 Dec) for one long autonomous night session to finish every t
 - T26 « camion » view stays ≈ +8 % frame time after the fixes: accepted. The truck itself costs ~0; the extra is 4–5 far-detail people gathered in that one view (same crowd size; the island view got 6 % cheaper). The perf guard still thins the crowd if needed.
 
 ## Tâches terminées
+| T741 | HD fronts: inside shared by trade, downloaded once (`docs/lieux/devantures-hd.md`) | done | builder-devanture | reviewed |
+| T742 | HD bakery base: second Paulo, `malesherbes` | done | builder-devanture | reviewed |
+| T738 | `paix`: rue de la Paix, survey and closed draft (`docs/details-paix.md`) | done | builder | PR #324 |
+| T739 | `paix` v3: façades of n° 1, 3 and 5 (`docs/lieux/paix.md`) | done | builder-visual | PR #324 |
 | T732 | Godot no. 8 (`vignon.md`, v13): look approved by the owner (28 Dec); still open: his iPhone | done | builder-visual | merged in PR #322 (29 Dec) |
 | T736 | HD shop fronts near the player: engine (`docs/lieux/devantures-hd.md`) | done | builder | PR #322 |
 | T737 | HD shop fronts: three shops of `havre`, before/after | done | builder-visual | PR #322 |

@@ -122,7 +122,7 @@ Mêmes numéros de paquets que T709 (jamais publiés) : `vignon` v8, `madeleine`
 
 ## T732 (28 déc.) : la maison jaune du 8, rue Godot-de-Mauroy
 
-**État : `vignon` v13 (passe 2 : les deux devantures, ci-dessous), annexes et voisins inchangés.** Le propriétaire a réduit la tâche de dix numéros à un seul : le 8, entre 19 et 32 m de la rue de Sèze, côté est. Sources : photos Panoramax du 21 juin 2025, regardées seulement.
+**État : passe 2 livrée en `vignon` v13, reprise telle quelle en v14 (T750), annexes et voisins inchangés.** Le propriétaire a réduit la tâche de dix numéros à un seul : le 8, entre 19 et 32 m de la rue de Sèze, côté est. Sources : photos Panoramax du 21 juin 2025, regardées seulement.
 
 - **Dessin** (`tools/lieux/commun/maisons_mauroy.py`) : enduit jaune pâle, cinq travées à persiennes blanches (trois closes), appuis moulurés et jardinières au deuxième, corniche, attique, toit de zinc bas (14,6 m) entre deux pignons, porte étroite et plaque « 8 ». Genre `p` de `Maisons.front` : le module prend la place de `hotel_paiva` le temps de `Lieu.rendre`, `maison_jaune` (`boutiques_vignon.py`) coupe les maisons du front à ses deux murs.
 - **Atlas** : trois cases et une teinte entre u 3,12 et 9,18 m, z 24,04 et 28,48 m. Piège : les pièces de gare lisent 28,5 à 31,5 m, et des fronts à plat 24 à 26,1 m à u 0–3,07, 9,2–16,1 et 16,1–23. `Monuments.pieces` n'appelle pas `HP.peindre` : `Lieu` l'enveloppe.
@@ -149,3 +149,10 @@ Le propriétaire a refusé la passe 1 : ce qui compte est la police, les couleur
 - **Coût** : 59 173 triangles au pire (v12 : 59 187 ; rendus : panneaux de piles, flancs de spots, plinthes noir sur noir), 27 appels comme avant, 1 626 316 octets (v12 : 1 607 280), 22,4 Mio de textures (21,7).
 - **Essai** : `t732-godot.test.mjs`, trois cas de plus (noms à l'endroit et sans étirement, potences lisibles des deux côtés, rideaux jusqu'au trottoir) ; ils tombent sur v12.
 - **Écarts restants avec la photo** : rez-de-chaussée ramené aux 3,85 m du jeu ; la porte du 8 reste en bois brun (grille noire sur la photo) ; ni salissures ni tags sur les rideaux ; le n° 6 est en pierre avec une porte cochère (devanture anthracite sur la photo), World Express est prune (brun-mauve sur la photo) : B1059.
+
+## T750 (29 déc.) : Le Roi du Pot-au-Feu en haute définition (v14)
+Première adresse du métier `restaurant` (`devantures-hd.md`, « Le restaurant »). Recette : `tools/lieux/vignon/pres.py`, clé `marmite`, façade est de 6 m ; paquet `vignon-pres-marmite-v1`.
+- **Choix** : vrai petit restaurant français de la rue, façade déjà relevée sur photo (`docs/details-vignon.md`), place restante dans le lieu.
+- **Dehors** : la façade simple refaite au propre (menuiserie brune, deux glaces, porte à droite, store rouge, nom blanc penché), rien d'inventé sauf deux feuilles sur la porte (« CARTE », « OUVERT MIDI ET SOIR ») et l'ardoise.
+- **Lieu** : `vignon` v13 → v14 : le paquet de T732, maison jaune et devantures du 8 comprises, plus les coupes (`--pres`, sans relevé) ; 1 626 756 octets, 59 181 triangles au pire (v13 : 59 173) ; la façade simple reste entière sans la HD.
+- **Reste** : porte de `tronchet` fermée, la copie simple de cette partie de la rue est inchangée ; une voiture garée cache le bas de la vitrine vue de la chaussée.

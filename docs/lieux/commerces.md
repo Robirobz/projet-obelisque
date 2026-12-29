@@ -132,6 +132,7 @@ Relevé du 26 décembre 2026. Bâtis : rue Tronchet (T553, `tronchet.md`), rue d
 | Tissot | Tissu | Swatch | Smatch | Grand Seiko | Grand Seika |
 | Wempe | Wampe | Herbelin | Herberlin | Louis Pion | Louis Lion |
 | Dubail | Dubaï | Royal Quartz | Royal Quarts | Rubber B | Rubber D |
+| A. Lange & Söhne | A. Langue & Söhne |   |   |   |   |
 
 ### Joaillerie
 | Réel | Jeu | Réel | Jeu | Réel | Jeu |
@@ -228,7 +229,7 @@ Relevé du 26 décembre 2026. Bâtis : rue Tronchet (T553, `tronchet.md`), rue d
 | Le Duplex | Le Duplexe | Hôtel Regina | Hôtel Régine | Hôtel Saint-James & Albany | Hôtel Saint-James & Albanie |
 | Hôtel Banke | Hôtel Banko | Hôtel Exe (Paris Centre) | Hôtel Axe | Austin's Saint-Lazare | Austen's Saint-Lazare |
 | New Hotel Saint-Lazare | Now Hotel Saint-Lazare | Au Pullman | Au Pulman | Océanic | Océanie |
-| Hôtel Brighton | Hôtel Brightown |   |   |   |   |
+| Hôtel Brighton | Hôtel Brightown | Park Hyatt | Park Hiatt |   |   |
 
 ### Services, voyages, bureaux
 | Réel | Jeu | Réel | Jeu | Réel | Jeu |

@@ -55,6 +55,8 @@ class Maisons(FC.Facades):
     leger = False                                                                 # T623, `style.leger` : souches sans dos ni mitre
     verre = False                                                                 # T622, `style.verre_gare` : vitrages lus dans l'atlas (verre miroir), portes et pilastres du flanc de gare
 
+    propres = ()                                                                  # T739, `style.facades_propres` : les maisons du front en cours qu'une autre pièce dessine
+
     def __init__(self, *a, **k): super().__init__(*a, **k); self.fronts = 0; self.perces = 2; self.second_ton = self.souche_fine = False; self.balcons = ((1, 4),); self.civils = set(); self.genres = {}; self.vitrines, self.vides, self.coin = [], [], False; self.variantes = self.sobre = False; self.recente = None; self.rdc_haut = None; self.hotel = False      # T616 : `rdc_haut`, entablement du rez-de-chaussée (m) quel que soit le genre, `style.rdc` ; T651 : clefs `variantes`, `rdc_sobre`, `recente` de la fiche
 
     def mats(self):
@@ -191,6 +193,7 @@ class Maisons(FC.Facades):
                 self.retraits = getattr(self, 'retraits', []) + [(p(sa, 0, 0)[:2], p(sb, 0, 0)[:2], HP.H_RDC * h / HP.H_REF)]
                 self.hotel = True; dessins.append(0); hauts.append((sa, sb, HP.H_RDC)); HP.monter(face, P, p, N, G, D, sa, sb, h, toit); continue
             r = np.random.RandomState(graine * 101 + im * 17 + 5); l = sb - sa; ordre = {'h': (0, 2, 1), 'a': (0, 1, 2), 'l': (1, 0, 2), 'r': (2, 0, 1), 't': (2, 0, 1), 'c': (0, 2, 1), 'm': (0, 2, 1), 'g': (0, 2, 1), 'v': (0, 2, 1)}[genre]; d = int(ton) if fixe else next(q for q in ordre if q != avant); avant = d; dessins.append(d)
+            if im in self.propres: continue
             if self.verre and genre == 'g': d = avant = dessins[-1] = 1                     # T622 : la pierre ravalée, celle de la gare du lieu voisin
             var = (im + graine) % 4 if self.variantes else 0                      # T651 : variante du haut de la maison (persiennes, attique, haut comble), jamais celle de sa voisine
             ux, nb, bay = A.DESSINS[d]; n = max(1, round(l / bay)); w = l / n; ech = w / bay; wf, fen = FR.FEN[d]; demi = wf * ech; arcs = genre in 'at' or (genre != 'c' and fixe and not self.sobre and d == 0 and (im + graine) % 3 == 0); pi, pc = FR.TONS[d], tuple(min(255, v + 9) for v in FR.TONS[d])

@@ -2,4 +2,5 @@
 /** T741 (docs/lieux/devantures-hd.md) : la version du paquet de chaque métier, le dedans commun à ses devantures. */
 export const METIERS: Record<string, number> = {
   boulangerie: 1,
+  restaurant: 1,
 };

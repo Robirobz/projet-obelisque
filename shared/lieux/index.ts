@@ -24,6 +24,7 @@ import { lieu as maubeuge2 } from './maubeuge2';
 import { lieu as maubeuge3 } from './maubeuge3';
 import { lieu as maubeuge4 } from './maubeuge4';
 import { lieu as opera } from './opera';
+import { lieu as paix } from './paix';
 import { lieu as peletier } from './peletier';
 import { lieu as pepiniere } from './pepiniere';
 import { lieu as quai } from './quai';
@@ -72,4 +73,8 @@ export const LIEUX: ZoneCat[] = [
   tuileries,
   vendome,
   vignon,
+].sort((a, b) => a.rang - b.rang).map(l => l.zone);
+
+export const HORS_JEU: ZoneCat[] = [
+  paix,
 ].sort((a, b) => a.rang - b.rang).map(l => l.zone);
