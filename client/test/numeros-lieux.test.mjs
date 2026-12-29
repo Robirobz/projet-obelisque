@@ -383,3 +383,36 @@ print(json.dumps(r))`;
     }
   });
 });
+
+// T825 : Stratto et Le Soleil d'or (`numeros/palais_015.py`) : chaque inscription à l'endroit, dans la travée, non étirée et nette ; chaque clef a sa forme au loin.
+describe.skipIf(!present)('les devantures de Stratto et du Soleil d\'or (T825)', () => {
+const code = `
+import json, math, sys
+sys.path[:0] = [sys.argv[1] + '/commun', sys.argv[1] + '/../map']
+from unittest.mock import MagicMock
+import numeros.palais_015 as N
+images, r = N.images(), dict(loin=sorted(N.LOIN) == sorted(N.FACADES), plaques={})
+for cle in N.FACADES:
+    s0 = 0.83 if cle == 'marche-1' else 10.0
+    F = MagicMock(); F.L = s0 + 4.3; F.q = lambda s, d, z: (s, d, z); F.R.uv.side_effect = lambda n, u0, u1, v0, v1: (u0, u1, v0, v1)
+    N.FACADES[cle](F, s0, s0 + 3.2, 3.45)
+    for n, v in zip(F.R.uv.call_args_list, F.E._verser.call_args_list):
+        nom, P, uv = n.args[0][10:], v.args[1], v.kwargs['uv']
+        if nom in ('stratto', 'service', 'nom', 'aperitivo', 'angle', 'quai', 'pizze', 'pasta'):
+            h, w = images['palais015-' + nom][0].shape[:2]
+            r['plaques'][nom] = dict(s=[P[0][0], P[1][0]], z=[P[0][2], P[3][2]], uv=uv, travee=[s0, s0 + 3.2, F.L], texels=[w / math.dist(P[0], P[1]), h / math.dist(P[0], P[3])])
+print(json.dumps(r))`;
+
+  it('les huit inscriptions se lisent à l\'endroit, sur leur devanture, nettes (80 texels par mètre) et sans étirement', () => {
+    const { loin, plaques } = lu(python(code, outils));
+    expect(loin).toBe(true);
+    expect(Object.keys(plaques).sort()).toEqual(['angle', 'aperitivo', 'nom', 'pasta', 'pizze', 'quai', 'service', 'stratto']);
+    for (const [nom, { s, z, uv, travee: [s0, s1, L], texels: [h, v] }] of Object.entries(plaques)) {
+      expect(s[1], nom).toBeGreaterThan(s[0]); expect(z[1], nom).toBeGreaterThan(z[0]);
+      expect(uv[1][0], nom).toBeGreaterThan(uv[0][0]); expect(uv[3][1], nom).toBeGreaterThan(uv[0][1]);
+      // Le nom du quai court sur les deux travées ; les autres restent sur la leur, à l'auvent près.
+      expect(s[0], nom).toBeGreaterThanOrEqual(nom === 'quai' ? 0 : s0 - 0.8); expect(s[1], nom).toBeLessThanOrEqual(nom === 'quai' ? s0 + 8.6 : Math.max(s1 + 0.8, L));
+      expect(Math.min(h, v), nom).toBeGreaterThanOrEqual(80); expect(h / v, nom).toBeGreaterThan(0.8); expect(h / v, nom).toBeLessThan(1.25);
+    }
+  });
+});

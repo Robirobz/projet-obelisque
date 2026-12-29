@@ -10385,6 +10385,18 @@ Essais : `client/test/t788-traversee.test.mjs` (échoue avec le paquet v7 pour l
 - Faux ami : après `__game.shot`, la boucle s'arrête et l'échange simple / HD ne se fait plus ; appeler `imageDesZones` avant la photo, sinon les deux images sont les mêmes.
 - Sonde `--adresse` : rien aux trois. Essai `t900` : rouge avec le catalogue d'avant.
 - Non faits : tests de rendu, temps d'image, ΔE simple / HD, vitest entier (GitHub), iPhone.
+
+## T823 : `colonnade`, étape 7, les traversées de la porte (29 décembre)
+
+`client/test/t823-traversees.test.mjs`, 17 essais (184 s mesurées), sur le banc de `t822` ; aucun paquet, fiche ni code de jeu touché.
+
+- Passage `carree` et `colonnade`, à pied et en sprint, dans les deux sens : de face, en biais, demi-tour sur la porte et dans la voûte ; poussé en travers, le corps reste en deçà des murs.
+- Ouverture : parti à 130 m dans `louvre` (le carrefour charge à 90 m), la Colonnade s'ouvre à 199 à 207 m de sa porte, avant l'entrée dans la cour. Depuis la Colonnade, aucun point n'est à plus de 150 m de la porte : la cour et le `louvre` restent chargés, il n'y a pas d'ouverture à juger dans ce sens.
+- Serveur d'un niveau sous celui du lieu (lu au catalogue) : fermé.
+- Voitures : aucune aire roulante, aucune voiture garée, le relais les refuse ; venue du `louvre`, elle s'arrête à l'entrée de la cour, sans atteindre la porte de la Colonnade.
+- Sud, vers `pontneuf` : aucune porte au catalogue ; la rangée de bornes arrête marcheur et sprinteur, dessinée à moins de 1,2 m.
+- Échecs provoqués puis défaits : solide dans la voûte, aire élargie, bornes du sud ôtées et aire allongée, maille `colonnade-mobilier1` ôtée, carrefour vidé, `carree` sans `pietons`, garde du niveau neutralisée, aire du lieu allongée au catalogue.
+- Aucun défaut de géométrie trouvé. Aucun test de rendu lancé, rien vérifié sur iPhone.
 ## T824 : `pontneuf`, assemblage des vraies devantures (29 décembre)
 
 - Paquet v7 : quatre clefs dessinées sur 58 (13, place du Pont-Neuf ; 15 et 19, place Dauphine). 50 949 triangles au pire (50 771 en v6), 28 appels (27), 15,5 Mio de textures (12,3), 1 232 308 octets (1 170 296).
