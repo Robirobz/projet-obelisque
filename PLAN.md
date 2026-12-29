@@ -28,7 +28,7 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 | T741 | HD shop fronts: inside shared by trade, downloaded once (owner, 29 Dec; `devantures-hd.md`). Paulo as bakery pack plus own outside, same photos. On the branch. Left: fresh-eyes review, iPhone, frame time | review | builder-devanture | T736 |
 | T744 | HD shop fronts: network and slow-phone recovery, load while running (B1089, B1090; `devantures-hd.md`) | doing | builder-gameplay | T741 |
 | T742 | HD bakery 2: Paulo of `malesherbes`, own outside, trade pack unchanged, 5,987 triangles, 78,184 bytes. On the branch. Left: fresh-eyes review, iPhone | review | builder-devanture | T741 |
-| T745 | HD bakery 3: another name, own outside, trade pack as is, on a sunlit side (B1087) | doing | builder-devanture | T742 |
+| T745 | HD bakery 3: Land&Donkeys (amsterdam v14), sunlit side, B1087 fixed at address; B1102 | review | builder-devanture | T742 |
 | T750 | HD restaurant: second shared inside (`devantures-hd.md`) | doing | builder-interieur | T741 |
 | T749 | Special shop insides are never overwritten (owner, 29 Dec): lock in the tool and test (`devantures-hd.md`) | doing | builder-gameplay | T741 |
 | T743 | HD shop fronts: unlit inside at identical picture, then frame time | todo | builder-devanture | T737 |

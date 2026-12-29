@@ -9051,3 +9051,17 @@ Mode d'emploi et chiffres : `docs/lieux/devantures-hd.md`, « Une seconde boulan
 **Essais.** 4 dans `t742-paulo-malesherbes.test.mjs` ; cinq altérations essayées (pièce devant la porte, vitrine vidée, coupe retirée, ligne du catalogue retirée, paquet de la rue du Havre mis à sa place), chacune en fait échouer.
 
 Non vérifié : iPhone, nuit, temps d'image, paquet absent pour cette boutique (seule la HD éteinte a été vue). Non lancés : `regression`, `multi`, `ab`, `perf`, vitest entier.
+
+## T745 : Land&Donkeys, rue d'Amsterdam, en haute définition (29 déc., builder-devanture)
+
+**Choix.** Mi-Dorée et Chez Meunière sont à l'ombre (produit de la normale et du soleil : -0,18 et -0,15) ; Land&Donkeys est en plein soleil (+1,00).
+
+**Mesuré.** 5 601 triangles, 86 200 octets, 3,34 Mio de textures (métier compris), 3 appels. `amsterdam` v14 : 1 618 448 octets (v13 : 1 618 272), 46 712 triangles (+8). Programmes : 123 avant et après. À 3 m, 32 appels éteinte, 36 allumée (banc, rendu logiciel). `metier-boulangerie-v1` inchangé.
+
+**B1087.** Confirmé : intérieur blanchi au soleil. Corrigé dans le paquet de l'adresse (matière du dehors, normale de la salle retournée, pièces rondes tournées). La voie des matières ne marche pas sans le moteur : `variante` (`zones.ts`, `chantierPres`) ne voit pas les textures du métier.
+
+**Essais.** Quatre des cinq de `t745-land-donkeys.test.mjs` échouent sur une recette altérée et rebâtie (sans retournement ni gain du soleil, tarte remplacée par un gradin, gâteau retiré). Celui de la coupe échoue quand la coupe du relief est ôtée du paquet à la lecture, pas par reconstruction : retirer un maillage de `pres_coupe` puis `--pres` garde la coupe déjà écrite dans le paquet.
+
+**B1102.** Des vues de rue du 15 octobre 2026 (regardées seulement) montrent que la devanture bleu clair est un autre commerce ; le vrai modèle de Land&Donkeys est la devanture noire voisine. Rien de changé : la HD garde le nom et les couleurs de la devanture simple.
+
+**Non vérifié.** Fluidité non mesurée, aucun essai de rendu, rien sur iPhone.
