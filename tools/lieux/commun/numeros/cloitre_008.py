@@ -2,7 +2,7 @@
 La Rosace à l'ouest de la porte du 8, Au Jongleur de Notre Dame à l'est (les deux d'OpenStreetMap, noms réels de petits indépendants).
 
 La Rosace (`rosace`)
-  police : « LA ROSACE » en grandes capitales en relief à empattements fourchus, gris pierre cernées de sombre, sur 0,61 de la largeur, décalées à gauche, au-dessus de la corniche ;
+  police : « LA ROSACE » en grandes capitales en relief à gros empattements, gris pierre cernées de sombre, sur 0,61 de la largeur, décalées à gauche, au-dessus de la corniche ;
     sur le lambrequin « CAFÉ » (petit, bord gauche), « LA ROSACE », « SANDWICHES » en capitales grasses à empattements, blanc cassé ; sur les joues « CAFÉ / SANDWICHES » et « GLACES CRÊPES »
   couleurs : store rouge sombre, corniche et devanture noires, lettres claires
   forme en gros : lettres, corniche noire, store à joues débordant, devanture toute vitrée et noire, panneau marbré à droite
@@ -10,12 +10,12 @@ La Rosace (`rosace`)
   signes distinctifs : trois petites lampes grises sous le store, panneau marbré gris
 
 Au Jongleur de Notre Dame (`jongleur`)
-  police : « Souvenirs » (à gauche) et « Au Jongleur de Notre Dame » en gothique de livre (textura), crème, sur le lambrequin
-  couleurs : store rouge vif, liseré clair festonné ; grille sombre ; bandeau de vitrine pâle
-  forme en gros : store sur toute la largeur, rampe de quatre carrés blancs, vitrine haute pâle, grille en losanges en trois pans entre deux miroirs, vitrine métal à gauche
+  police : « Souvenirs » (à gauche, plus petit) et « Au Jongleur de Notre Dame » en gothique de livre (textura) droite, crème, sur le lambrequin
+  couleurs : store rouge vif, liseré clair festonné ; grille sombre ; imposte pâle à maillots rayés et affiches
+  forme en gros : store sur toute la largeur, rampe de quatre carrés blancs, imposte garnie, grille en losanges en trois pans entre deux trouées claires, vitrine métal à gauche
   enseigne sur la rue : joues du store « Souvenirs »
   signes distinctifs : losanges de la grille, carrés blancs des lampes
-  Non dessiné : les maillots et les figurines derrière les glaces (intérieur)."""
+  Peints à plat : les maillots et les affiches de l'imposte. Non dessinées : les figurines derrière les glaces (intérieur)."""
 import math
 
 import numpy as np
@@ -69,12 +69,12 @@ TEXTURA = {
     'N': (0.88, [[(0.04, 0.82), (0.18, 0.98)], [(0.18, 0.98), (0.2, 0.06)], [(0.2, 0.06), (0.04, 0.0)], [(0.2, 0.92), (0.62, 0.08)], [(0.62, 0.02), (0.64, 0.92)], [(0.64, 0.92), (0.8, 1.02)], [(0.4, 0.36), (0.4, 0.14)]])}
 
 
-def _textura(t, x0, z, h, texte, c, l=None):
-    """`texte` de `x0`, sur `l` mètres (sinon à sa largeur naturelle) ; le trait suit la plume large."""
-    L = sum(TEXTURA[q][0] for q in texte); l = l or L * h; k = l / L; x = x0
+def _textura(t, x0, z, h, texte, c, l):
+    """`texte` de `x0` sur `l` mètres, droit (sans pente) et les lettres détachées ; le trait suit la plume large."""
+    k = l / sum(TEXTURA[q][0] for q in texte); x = x0
     for q in texte:
         w, Q = TEXTURA[q]
-        if Q: t.plume(x + 0.03 * h, x + (w - 0.05) * k, z, h, q, c, 0.135, 0.0, {q: (w - 0.05, Q)}) if q != ' ' else None
+        if Q: t.plume(x + 0.02 * h, x + (w - 0.1) * k, z, h, q, c, 0.125, 0.0, {q: (w - 0.1, Q)})
         x += w * k
 
 
@@ -84,26 +84,33 @@ def _lettres(t, x0, x1, z, h, texte, c, e=0.2, genre='plume'):
     ecrire(t.d, *t.P(x0, z), h * t.k, texte, c, e, max(-0.06, esp), genre)
 
 
+# « LA ROSACE » : capitales à gros empattements, à nous. (avance, [(tracé, graisse)], [pavés des empattements]), hauteur 1
+_E = ([(0.15, 0.0), (0.15, 1.0)], 0.24)
+SLAB = {
+    'L': (0.64, [_E, ([(0.15, 0.08), (0.56, 0.08)], 0.16)], [(0.0, 0.88, 0.36, 1.0), (0.0, 0.0, 0.6, 0.14), (0.49, 0.0, 0.62, 0.38)]),
+    'A': (0.9, [([(0.14, 0.05), (0.44, 0.97)], 0.13), ([(0.43, 0.97), (0.72, 0.05)], 0.25), ([(0.25, 0.32), (0.6, 0.32)], 0.11)], [(0.0, 0.0, 0.3, 0.12), (0.54, 0.0, 0.9, 0.12), (0.32, 0.9, 0.56, 1.0)]),
+    'R': (0.82, [_E, ([(0.15, 0.93), (0.48, 0.93), (0.63, 0.8), (0.63, 0.65), (0.48, 0.52), (0.15, 0.52)], 0.14), ([(0.62, 0.83), (0.62, 0.62)], 0.2), ([(0.4, 0.52), (0.66, 0.04)], 0.23)], [(0.0, 0.0, 0.34, 0.12), (0.0, 0.88, 0.2, 1.0), (0.54, 0.0, 0.82, 0.12)]),
+    'S': (0.68, [([(0.55, 0.82), (0.43, 0.93), (0.24, 0.93), (0.12, 0.8), (0.13, 0.66), (0.28, 0.56), (0.48, 0.46), (0.57, 0.3), (0.53, 0.14), (0.38, 0.07), (0.2, 0.07), (0.09, 0.2)], 0.15), ([(0.17, 0.63), (0.52, 0.4)], 0.2)], [(0.5, 0.64, 0.64, 1.0), (0.02, 0.0, 0.16, 0.36)]),
+    'C': (0.76, [([(0.63, 0.82), (0.5, 0.93), (0.32, 0.93), (0.16, 0.76), (0.13, 0.5), (0.16, 0.24), (0.32, 0.07), (0.52, 0.07), (0.68, 0.22)], 0.15), ([(0.15, 0.72), (0.15, 0.28)], 0.25)], [(0.58, 0.64, 0.72, 1.0)]),
+    'E': (0.66, [_E, ([(0.15, 0.93), (0.58, 0.93)], 0.15), ([(0.15, 0.52), (0.45, 0.52)], 0.11), ([(0.15, 0.07), (0.6, 0.07)], 0.15)], [(0.0, 0.88, 0.2, 1.0), (0.0, 0.0, 0.2, 0.12), (0.5, 0.64, 0.64, 1.0), (0.52, 0.0, 0.66, 0.38), (0.38, 0.38, 0.47, 0.66)]),
+    'O': (0.84, [], []),
+    ' ': (0.34, [], [])}
+
+
 def _relief(t, x0, x1, z, h):
-    """« LA ROSACE » : capitales fourchues à nœud au milieu, ombre sombre puis face pierre, comme des lettres en relief."""
-    texte = 'LA ROSACE'; e = 0.24; n = len(texte) - 1; esp = ((x1 - x0) / h - large(texte, 0.0, e)) / n
-    for c, d, ep in (((34, 32, 30), 0.0, e + 0.11), ((150, 148, 138), 0.008, e)):
+    """« LA ROSACE » en relief : ombre portée, contour sombre, face pierre."""
+    texte = 'LA ROSACE'; esp = 0.11; k = (x1 - x0) / (sum(SLAB[q][0] + esp for q in texte) - esp)
+    face, sombre = (156, 154, 144), (34, 32, 30)
+    for c, dx, dz, o, fond in ((sombre, 0.022, -0.022, 0.014, sombre), (sombre, 0.0, 0.0, 0.016, None), (face, 0.0, 0.0, 0.0, None)):
         x = x0
-        from enseignes_rue import glyphe
-        for ch in texte:
-            w, Q = glyphe(ch)
-            ecrire(t.d, *t.P(x + d, z + d), h * t.k, ch, c, ep, 0.0, 'baton')
-            r = ep * h * 0.66
-            for Qs in Q:
-                for a, b in ((Qs[0], Qs[1]), (Qs[-1], Qs[-2])):
-                    px, pz = x + d + a[0] * h, z + d + a[1] * h
-                    if a[1] in (0, 1):                                             # empattement fourchu : deux pointes en biais
-                        s = -1 if a[1] == 0 else 1
-                        for g in (-1, 1): t.d.polygon([t.P(px, pz), t.P(px + g * r * 2.1, pz + s * r * 0.5), t.P(px + g * r * 1.1, pz - s * r * 0.6)], fill=c)
-                if len(Qs) == 2 and abs(Qs[0][0] - Qs[1][0]) < 0.02:                 # nœud au milieu du fût
-                    px, pz = x + d + Qs[0][0] * h, z + d + 0.5 * h
-                    t.d.polygon([t.P(px - r * 1.7, pz), t.P(px, pz + r * 0.9), t.P(px + r * 1.7, pz), t.P(px, pz - r * 0.9)], fill=c)
-            x += (w + esp + e * 0.8) * h
+        for q in texte:
+            w, traits, paves = SLAB[q]; P = lambda u, v: t.P(x + dx + u * k, z + dz + v * h)
+            for T, g in traits: t.d.line([P(*p) for p in T], fill=c, width=round((g * h + 2 * o) * t.k), joint='curve')
+            for u0, v0, u1, v1 in paves: t.d.polygon([P(u0 - o / k, v0 - o / h), P(u1 + o / k, v0 - o / h), P(u1 + o / k, v1 + o / h), P(u0 - o / k, v1 + o / h)], fill=c)
+            if q == 'O':
+                for (u0, v0, u1, v1), m, teinte in (((0.02, -0.01, 0.82, 1.01), o, c), ((0.29, 0.14, 0.55, 0.86), -o, fond or PIERRE_JEU)):
+                    a, b = P(u0, v1), P(u1, v0); t.d.ellipse([a[0] - m * t.k, a[1] - m * t.k, b[0] + m * t.k, b[1] + m * t.k], fill=teinte)
+            x += (w + esp) * k
 
 
 def _feston(t, l, z, c, pas=0.16, creux=0.03):
@@ -119,20 +126,20 @@ def images():
     r = {}
     r['cloitre008-rouge-r'], r['cloitre008-rouge-j'] = uni(ROUGE_R), uni(ROUGE_J)
     r['cloitre008-noir'] = uni(NOIR); r['cloitre008-pierre'] = uni(PIERRE_JEU)
-    t = Panneau(LL_R, 0.62, 82, PIERRE_JEU); [t.rect(0, z, LL_R, z + 0.016, (168, 156, 130)) for z in (0.16, 0.46)]; _relief(t, 0.6, 4.65, 0.07, 0.48); r['cloitre008-rosace'] = t.fini()
+    t = Panneau(LL_R, 0.62, 81.5, PIERRE_JEU); [t.rect(0, z, LL_R, z + 0.016, (168, 156, 130)) for z in (0.16, 0.46)]; _relief(t, 0.6, 4.65, 0.07, 0.5); r['cloitre008-rosace'] = t.fini()
     # lambrequin de La Rosace
-    t = Panneau(LL_R, 0.42, 94, ROUGE_R); _feston(t, LL_R, 0.01, (168, 60, 62))
-    for a, b, n, h in ((0.42, 1.08, 'CAFÉ', 0.17), (1.25, 2.95, 'LA ROSACE', 0.2), (4.05, 6.3, 'SANDWICHES', 0.2)): _lettres(t, a, b, 0.12, h, n, CREME)
+    t = Panneau(LL_R, 0.42, 88, ROUGE_R); _feston(t, LL_R, 0.01, (168, 60, 62))
+    for a, b, n, h in ((0.55, 1.02, 'CAFÉ', 0.135), (1.7, 3.3, 'LA ROSACE', 0.2), (4.05, 6.3, 'SANDWICHES', 0.2)): _lettres(t, a, b, 0.12, h, n, CREME)
     r['cloitre008-lambr-r'] = t.fini()
     # joue du store de La Rosace : « CAFÉ / SANDWICHES », un rouleau sombre, « GLACES CRÊPES »
-    t = Panneau(*JOUE_R, 100, ROUGE_R)
+    t = Panneau(*JOUE_R, 84, ROUGE_R)
     t.rect(0, 0.19, 1.05, 0.25, (46, 34, 34))
     _lettres(t, 0.3, 0.75, 0.46, 0.105, 'CAFÉ', CREME); _lettres(t, 0.08, 0.97, 0.3, 0.105, 'SANDWICHES', CREME, 0.17)
     _lettres(t, 0.04, 0.47, 0.05, 0.09, 'GLACES', CREME, 0.17); _lettres(t, 0.57, 1.01, 0.05, 0.09, 'CRÊPES', CREME, 0.17)
     r['cloitre008-joue-r'] = t.fini()
     # devanture de La Rosace : bois noir, glaces sombres, poignées, panneau marbré, lampes
     W, H = LL_R, 2.5
-    t = Panneau(W, H, 40, NOIR)
+    t = Panneau(W, H, 30, NOIR)
     for a, b in ((0.22, 1.16), (1.26, 2.14), (2.22, 3.1), (3.21, 4.23), (5.81, 6.38)):
         t.rect(a, 0.12, b, 2.3, (32, 36, 40)); t.d.polygon([t.P(a + 0.02, 0.5), t.P(a + 0.3, 2.28), t.P(a + 0.45, 2.28), t.P(a + 0.02, 0.9)], fill=(46, 52, 58))
         t.rect(a, 1.84, b, 1.9, NOIR)
@@ -147,20 +154,31 @@ def images():
     for x in (1.0, 2.8, 5.0): t.rect(x - 0.22, 2.12, x + 0.22, 2.24, (132, 134, 132)); t.rect(x - 0.18, 2.14, x + 0.18, 2.17, (60, 62, 62))
     r['cloitre008-front-r'] = t.fini()
     # lambrequin du Jongleur : la gothique, liseré clair festonné
-    t = Panneau(LL_J, 0.56, 118, ROUGE_J); _feston(t, LL_J, 0.012, CREME, 0.15, 0.035)
-    _textura(t, 0.3, 0.14, 0.33, 'Souvenirs', CREME, 1.2)
-    _textura(t, 1.66, 0.14, 0.35, 'Au Jongleur de Notre Dame', CREME, 3.64)
+    t = Panneau(LL_J, 0.56, 106, ROUGE_J); _feston(t, LL_J, 0.012, CREME, 0.15, 0.035)
+    _textura(t, 0.32, 0.16, 0.2, 'Souvenirs', CREME, 0.98)
+    _textura(t, 1.6, 0.14, 0.28, 'Au Jongleur de Notre Dame', CREME, 3.76)
     r['cloitre008-lambr-j'] = t.fini()
-    t = Panneau(*JOUE_J, 118, ROUGE_J); _feston(t, 0.9, 0.012, CREME, 0.15, 0.035); _textura(t, 0.05, 0.16, 0.26, 'Souvenirs', CREME, 0.8)
+    t = Panneau(*JOUE_J, 90, ROUGE_J); _feston(t, 0.9, 0.012, CREME, 0.15, 0.035); _textura(t, 0.05, 0.2, 0.2, 'Souvenirs', CREME, 0.82)
     r['cloitre008-joue-j'] = t.fini()
     # devanture du Jongleur : rampe, quatre carrés blancs, vitrine haute pâle, grille en losanges entre deux miroirs, vitrine métal
     W, H = 5.4, 2.5
-    t = Panneau(W, H, 46, (24, 22, 22))
+    t = Panneau(W, H, 38, (24, 22, 22))
     for x in (0.55, 1.95, 3.6, 4.8): t.rect(x - 0.17, 2.29, x + 0.17, 2.46, BLANC)
-    t.rect(0.06, 1.5, W - 0.06, 2.18, (92, 86, 76)); t.rect(0.11, 1.55, W - 0.11, 2.13, (182, 178, 166))
-    for x in (1.45, 2.3, 3.2, 4.3): t.rect(x, 1.55, x + 0.035, 2.13, (110, 104, 94))
-    for a in (0.5, 2.6, 3.9):
-        t.d.polygon([t.P(a, 1.55), t.P(a + 0.28, 2.13), t.P(a + 0.5, 2.13), t.P(a + 0.22, 1.55)], fill=(212, 210, 200))
+    t.rect(0.06, 1.5, W - 0.06, 2.22, (92, 86, 76)); t.rect(0.11, 1.54, W - 0.11, 2.18, (186, 180, 164))
+    def maillot(x, z, fond, raie=None, motif=None):
+        t.d.polygon([t.P(x + u, z + v) for u, v in ((0.08, 0.0), (0.08, 0.36), (0.0, 0.34), (0.0, 0.46), (0.12, 0.54), (0.36, 0.54), (0.48, 0.46), (0.48, 0.34), (0.4, 0.36), (0.4, 0.0))], fill=fond)
+        if raie:
+            for i in range(5): t.rect(x + 0.08, z + 0.05 + i * 0.09, x + 0.4, z + 0.085 + i * 0.09, raie)
+        if motif: t.d.polygon([t.P(x + 0.24, z + 0.42), t.P(x + 0.32, z + 0.1), t.P(x + 0.16, z + 0.1)], fill=motif)
+    for i, x in enumerate((0.16, 0.66, 1.16)): maillot(x, 1.57 + 0.03 * (i == 1), (232, 228, 218), (54, 60, 86), (170, 50, 46) if i != 1 else None)
+    for i in range(7): t.rect(1.9 + i * 0.16, 1.58, 1.99 + i * 0.16, 2.16, (62, 56, 52) if i % 2 else (112, 102, 92))
+    for x, fond in ((3.2, (228, 224, 212)), (4.9, (170, 190, 200))):               # deux affiches
+        t.rect(x, 1.57, x + 0.4, 2.14, fond)
+        t.d.polygon([t.P(x + 0.05, 1.93), t.P(x + 0.2, 2.08), t.P(x + 0.35, 1.93)], fill=(84, 88, 104))
+        t.rect(x + 0.07, 1.68, x + 0.33, 1.93, (176, 160, 136)); t.rect(x + 0.07, 1.62, x + 0.33, 1.68, (160, 50, 46))
+    maillot(3.7, 1.58, (30, 28, 30))
+    for ray, c in ((0.11, (150, 140, 120)), (0.06, (30, 28, 30))): t.d.ellipse([*t.P(3.94 - ray, 1.88 + ray), *t.P(3.94 + ray, 1.88 - ray)], fill=c)
+    maillot(4.32, 1.58, (234, 232, 226), motif=(60, 60, 66))
     # la grille
     t.rect(1.2, 0.04, W - 0.08, 1.46, (26, 24, 22))
     pas = 0.17
@@ -174,7 +192,7 @@ def images():
             pts = [p for p in pts if 1.2 <= p[0] <= W - 0.08]
             if len(pts) > 1: t.d.line([t.P(*pts[0]), t.P(*pts[-1])], fill=(128, 116, 94), width=max(2, round(0.022 * t.k)))
     for x in (2.3, 3.85):
-        t.rect(x, 0.04, x + 0.34, 1.5, (60, 56, 50)); t.rect(x + 0.03, 0.04, x + 0.31, 1.46, (194, 192, 182)); t.rect(x + 0.03, 0.04, x + 0.31, 0.5, (118, 118, 116)); t.rect(x + 0.03, 0.54, x + 0.31, 0.74, (56, 56, 58))
+        t.rect(x, 0.04, x + 0.42, 1.46, (238, 232, 214)); t.rect(x, 0.04, x + 0.42, 0.4, (150, 146, 136)); t.rect(x + 0.08, 0.5, x + 0.2, 0.82, (92, 90, 86))      # trouée : la rue claire à travers
     for x in (1.2, W - 0.12): t.rect(x, 0.04, x + 0.05, 1.46, (90, 84, 72))
     # la vitrine métal, à gauche
     t.rect(0.12, 0.08, 1.08, 1.46, (150, 150, 144)); t.rect(0.18, 0.14, 1.02, 1.4, (36, 40, 42))

@@ -9850,6 +9850,14 @@ Relevé, portes, dimensions et reste à dessiner : `docs/details-orfevres.md`. L
 - Essayé : échelle jusqu'à 1,35, troncs trop gros au pied des étals, ramenée à 1,2 ; peupliers à leur place exacte, houppier à hauteur de tête sur le trottoir ; pavé nuancé dans le gris d'origine, invisible du pont, d'où une pierre plus chaude et une mousse plus sombre ; livres larges, lus comme des cartons.
 - Temps par image non mesuré, iPhone non vérifié.
 
+### T822, étape 5 : raccord à `galerie`
+
+- `npm run raccord -- galerie arts --images` : RACCORD BON sur 18, 1 avis (poches : cinq redans aux deux coins de la porte, aucun arrêt sans issue), au pire 85 appels et 154 373 triangles, 3 lieux chargés.
+- Barrière de la porte est, trois causes d'invisibilité à la suite : `chez_voisin` l'ôtait (elle est chez `pontneuf`), le moteur éteint tout `porte-*` sans lieu ouvrable derrière (d'où le nom `fermee-*`), et à cet endroit de `brouillon.py` les maillages sont déjà dans le repère du jeu (`remettre`). Essai ajouté dans `t822.test.mjs`.
+- Trois tours ratés, à ne pas refaire : barrière droite à x 1106 (la porte est en biais : l'aire finit par une boîte posée dans le repère de la porte) ; sol des deux lieux coupé à 3 m d'écart (bande blanche) ; recouvrement de deux boîtes d'aire de 0,7 m, sous le diamètre du joueur (arrêt à x 1099,6).
+- Agrandir l'aire déplace le coin de la grille des places (`peupler`) : des `style.gens` posés à 0,6 m d'un solide sautent sans rien dire. `t822.test.mjs` l'a vu.
+- Essais corrigés pour la nouvelle vérité : `t827` (95 % des plafonds au lieu de la place réservée), `t503` (coupole de l'Institut chez `arts` et dans `loin-arts*`), `t504-boucle` (trois lieux dessinés, seulement `louvre`, `galerie`, `arts`), `t822` (clôture absente jusqu'à x 1395), `b1066` (copie de `louvre` comparée aussi à `loin-arts*`), `t494` et `t695-niveau` (niveau 16).
+
 ## T824 : `pontneuf`, étape 1, volumes, lumière et sol (29 décembre)
 
 - Nouveaux : `commun/pont_pierre.py` (`ponts_pierre`, fait pour resservir à `orfevres`) et `commun/cavalier.py` (`cavaliers`) ; `fleuve.py` gagne `terre.contour`, `sable`, `rez`, `dos` et l'eau `z-seine`.
