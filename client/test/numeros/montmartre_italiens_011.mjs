@@ -25,7 +25,7 @@ export const essais = ({ it, expect, lancer, tenir }) => {
       for (const [n, a, b, z0, z1, [h, l]] of noms) {
         tenir([a, b, z0, z1], [l, h], { densite: n.endsWith('lambrequin') ? 29 : 32, ecart: 0.05 });
         expect(a).toBeGreaterThanOrEqual(0); expect(b).toBeLessThanOrEqual(w);
-        if (n.endsWith('-nom')) { expect((b - a) / w).toBeGreaterThan(0.38); expect((a + b) / 2 / w).toBeGreaterThan(0.7); }
+        if (n.endsWith('-nom')) { expect((b - a) / w).toBeGreaterThan(0.38); expect((a + b) / 2 / w).toBeGreaterThan(0.45); expect((a + b) / 2 / w).toBeLessThan(0.65); }
         if (n.endsWith('jerome')) expect((a + b) / 2 / w).toBeGreaterThan(0.6);
       }
     }
