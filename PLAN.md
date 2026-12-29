@@ -32,6 +32,7 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 | T457 | **Heavy bakes off the main thread** (ground, wall, clouds, hair), same pixels | todo | builder | After T444 |
 | T781 | Frame time after PR #354, for information (owner, 29 Dec) | review | builder | Software rendering, relative only. OK everywhere except one Étoile ring view, heading west: +7.2 / +6.3 % (noise ±2.5; 5 % rule), other ring views +1 to +6. Trees cost about 5 % of that view, relief stone nothing measurable. Owner: accept, or B1175. `PROGRESS.md` T781. |
 | T854 | B1177: `opera`'s far drawing of rue La Fayette stands across place Diaghilev when `garnier` is open; the player walks through it | review | builder-visual | Done: `opera` v15, 828 triangles go away while `garnier` is shown (`garnier/voisin`), the rest of the street stays; `t715-murs` line removed (221 to 0). No extra draw call. Not checked: iPhone, frame time. |
+| T854 | B1177: `opera`'s far drawing of rue La Fayette stands across place Diaghilev when `garnier` is open; the player walks through it | doing | builder-visual | Seen by the review of PR #354, older than it (`opera > garnier`, 221 points, `t715-murs`). |
 | T855 | B1179: the Marigny theatre has almost no west-facing walls, seen from the Rond-Point gardens | doing | builder-visual | Seen by the same review, older than it. `rondpoint` has 6,920 bytes and 245 triangles left. |
 | T700, T704, T705 | **Champs-Élysées jusqu'à l'Étoile**, la suite : `docs/lieux/champs-reste.md` | todo | | T700: rendering run, ask the owner |
 | T700–T705 | **Champs-Élysées jusqu'à l'Étoile**, la suite, dans l'ordre : `docs/lieux/champs-reste.md` | todo | | |
@@ -67,8 +68,7 @@ Closed rows, each with its reason: "Backlog clos" in `PLAN-archive.md`.
 
 | ID | Idea |
 |---|---|
-| B1175 | (T781) Étoile ring trees: draw the farther ones of the ring row in a lighter form (beyond about 60 m, with a margin). Estimate 2 to 3 points of frame time on the west ring view (all trees there cost about 5 %; the added ones alone about 1.5 by triangle share), not measured. Only if the owner does not accept +6 to +7 % on that view. |
-| B1178 | (T702) The Grand Prix board restarted empty: the track went from 3,831 to 3,827 m, so its name changed (`shared/records.ts`). Old times stay stored, not shown. The online server still lists `gp-3831-2741` only (29 Dec): new laps stay queued on the phone until it is redeployed. Owner decides. |
+| B1178 | (T702) The Grand Prix board restarted empty: the track went from 3,831 to 3,827 m, so its name changed (`shared/records.ts`). Old times stay stored, not shown. The online server still lists `gp-3831-2741` only (29 Dec): new laps stay queued on the phone until it is redeployed. Owner (29 Dec): he will redeploy the server himself, later. |
 | B1157 | (T703) Rond-Point: background buildings (front near y -118) stand over the real gardens and hide the Grand Palais court and Palais d'Antin; open them, then give Antin its relief |
 | B1110 | `#recharge` (index.html) gives the whole page 60 s: a slow but live network can never reload; count time without bytes, as T754 did for jumps |
 | B1094 | `t715` (sign contrast) reads `LISTE` only, not the `LIGNES` of `numeros/*.py` (T747) |
