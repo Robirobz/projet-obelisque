@@ -88,7 +88,7 @@ export const HORS_JEU: ZoneCat[] = [
   montmartre,
   paix,
   poissonniere,
+  republique,
   saintdenis,
   saintmartin,
-  republique,
 ].sort((a, b) => a.rang - b.rang).map(l => l.zone);

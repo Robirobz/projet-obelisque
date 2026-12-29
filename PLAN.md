@@ -23,6 +23,7 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 
 | ID | Task | Status | Owner | Notes |
 |---|---|---|---|---|
+| T856–T860 | **Cinq piétons mémorables** (propriétaire, 29 déc. : « Lance les cinq ») ; état, ordre, réserve B1228–B1239 : `docs/personnages-memorables.md` | doing | | |
 | T800–T806 | **Grands Boulevards, Opéra to République** (owner, 29 Dec): seven chained places, drafts done; state, order and backlog (B1200–B1218): `docs/lieux/grands-boulevards.md` | doing | | |
 | T846, T847 | `capucines` shops check; `montmartre` drawing 1 | doing | builder | B1222–B1225 |
 | B1160 | Grand Prix, review of PR #349 | review | builder | Merged; not seen on iPhone; detail: `PLAN-archive.md`, `PROGRESS.md` |
@@ -33,6 +34,8 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 | T781 | Frame time after PR #354, for information (owner, 29 Dec) | review | builder | Software rendering, relative only. OK everywhere except one Étoile ring view, heading west: +7.2 / +6.3 % (noise ±2.5; 5 % rule), other ring views +1 to +6. Trees cost about 5 % of that view, relief stone nothing measurable. Owner: accept, or B1175. `PROGRESS.md` T781. |
 | T854 | B1177: `opera`'s far drawing of rue La Fayette stands across place Diaghilev when `garnier` is open; the player walks through it | doing | builder-visual | Seen by the review of PR #354, older than it (`opera > garnier`, 221 points, `t715-murs`). |
 | T855 | B1179: the Marigny theatre has almost no west-facing walls, seen from the Rond-Point gardens | review | builder-visual | Cause: `caches.py` looked from `champs` only and removed 128 west triangles. New `style.caches.vus_de`; `champs` v15, `rondpoint` v16: twelve whole walls, same triangles both sides of the gate. 60,033 and 59,912 triangles, 40 and 42 calls; `rondpoint` has 3,244 bytes left. Test `t855-marigny`. Limits: a few wall feet under 50 cm missing from afar. Not verified: iPhone, frame time. |
+| T854 | B1177: `opera`'s far drawing of rue La Fayette stands across place Diaghilev when `garnier` is open; the player walks through it | review | builder-visual | Done: `opera` v15, 828 triangles go away while `garnier` is shown (`garnier/voisin`), the rest of the street stays; `t715-murs` line removed (221 to 0). No extra draw call. Not checked: iPhone, frame time. |
+| T855 | B1179: the Marigny theatre has almost no west-facing walls, seen from the Rond-Point gardens | doing | builder-visual | Seen by the same review, older than it. `rondpoint` has 6,920 bytes and 245 triangles left. |
 | T700, T704, T705 | **Champs-Élysées jusqu'à l'Étoile**, la suite : `docs/lieux/champs-reste.md` | todo | | T700: rendering run, ask the owner |
 | T700–T705 | **Champs-Élysées jusqu'à l'Étoile**, la suite, dans l'ordre : `docs/lieux/champs-reste.md` | todo | | |
 | T72 | **Realistic people, then the square** (owner, 22 Dec: "pedestrians look really bad"; he likes cars, fluidity and gameplay) | doing | orchestrator | Stay on WebGL2. Limits: judged on a recent iPhone; same start, at most 25 MB loaded after play starts; crowd size stays, far detail gives way first; no character customisation; MIT files allowed if needed; reference shots never enter the repo. Now: T295 (daylight), independent look |
@@ -67,8 +70,7 @@ Closed rows, each with its reason: "Backlog clos" in `PLAN-archive.md`.
 
 | ID | Idea |
 |---|---|
-| B1175 | (T781) Étoile ring trees: draw the farther ones of the ring row in a lighter form (beyond about 60 m, with a margin). Estimate 2 to 3 points of frame time on the west ring view (all trees there cost about 5 %; the added ones alone about 1.5 by triangle share), not measured. Only if the owner does not accept +6 to +7 % on that view. |
-| B1178 | (T702) The Grand Prix board restarted empty: the track went from 3,831 to 3,827 m, so its name changed (`shared/records.ts`). Old times stay stored, not shown. The online server still lists `gp-3831-2741` only (29 Dec): new laps stay queued on the phone until it is redeployed. Owner decides. |
+| B1178 | (T702) The Grand Prix board restarted empty: the track went from 3,831 to 3,827 m, so its name changed (`shared/records.ts`). Old times stay stored, not shown. The online server still lists `gp-3831-2741` only (29 Dec): new laps stay queued on the phone until it is redeployed. Owner (29 Dec): he will redeploy the server himself, later. |
 | B1157 | (T703) Rond-Point: background buildings (front near y -118) stand over the real gardens and hide the Grand Palais court and Palais d'Antin; open them, then give Antin its relief |
 | B1110 | `#recharge` (index.html) gives the whole page 60 s: a slow but live network can never reload; count time without bytes, as T754 did for jumps |
 | B1094 | `t715` (sign contrast) reads `LISTE` only, not the `LIGNES` of `numeros/*.py` (T747) |
@@ -327,3 +329,4 @@ Owner, 23 Dec: everything about multiplayer and the server deployment is for lat
 | B1156 | (T702) `georgev` seen from the Étoile (`repli-*`): add lamps and car silhouettes (`silhouettes`) | todo |
 | B1159 | (T702) Étoile: low arcaded building with a flat brown roof panel seen from (-2035; -34) heading 341°, left of the hôtel | todo |
 | B1261 | (T855) Same trap, not checked: `elysees`, `georgev` and `pepiniere` removed hidden faces with their own eyes only, though their neighbours see them; redo their `caches.txt` with `vus_de` | todo |
+| B1260 | (T854) `opera`'s far view of rue La Fayette dates from `fayette` v16: rebuild `opera` to follow v17 (+1,808 triangles, +10 KB) and compare | todo |

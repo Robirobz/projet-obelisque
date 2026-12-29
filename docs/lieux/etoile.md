@@ -111,3 +111,5 @@ Paquet v9 (fusion du 27 déc.) : rebâti sur `georgev` v10 ; seules les devantur
 Avant PR #354 (`etoile` v10) contre après (v12), `test/ab-zones.mjs`, deux passes : rendu logiciel sur ordinateur, coût relatif seulement, pas la cadence d'un téléphone. Bruit A/A : -2,5 et -0,7 %.
 - (-2036 ; 33) cap 350 : +5,7 et +3,7 %. (-2100 ; 88) cap 75 : +1,4 et +2,4 %. (-2193 ; -62) cap 224 : +5,7 et +3,6 % (vue faussée : une voiture garée remplit le premier plan avant, plus après). (-2240 ; -3,5) cap 180 : **+7,2 et +6,3 %**, seule vue au-dessus de 5 % sur les deux passes.
 - Sur cette dernière vue, masquer tous les platanes (`etoile-platanes*`) rend 5,5 puis 4,7 % ; masquer `etoile-pierre` (9 909 triangles) ne rend rien de mesurable (-1,3 %).
+
+**Accepté par le propriétaire (29 déc.)** : jusqu'à +7 % sur la vue vers l'ouest ; les arbres lointains ne sont pas allégés.
