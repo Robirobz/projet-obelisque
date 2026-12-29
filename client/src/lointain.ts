@@ -25,6 +25,7 @@ import { arbresCarrousel, louvreLoin } from './decor/louvre-loin';
 import { quaiLoin, rueRivoli } from './decor/sorties-est';
 import { reunirLieux } from './decor/ville-lieux';
 import { castiglione } from './decor/vendome-loin';
+import { serrerSud } from './decor/sud-loin';
 
 type G = CanvasRenderingContext2D;
 type V3 = [number, number, number];
@@ -163,7 +164,7 @@ export class Maille {
   m: number[] = [];
   /** Lumière d'appoint [nx, nz, r, v, b] ajoutée aux faces tournées vers (nx, nz) (repère de rendu), ou rien. */
   appoint: number[] | null = null;
-  private parts: [number, number, number][] = [[0, 0, 0]];   // [clé de tri, premier indice, premier sommet] de chaque objet
+  parts: [number, number, number][] = [[0, 0, 0]];   // [clé de tri, premier indice, premier sommet] de chaque objet
   constructor(readonly lum: (nx: number, ny: number, nz: number, pierre?: boolean) => V3) {}
   /** Début d'un objet en (x, y). Un objet est l'unité de tri et de visibilité : voir `geo`. `tard` : dessiné après les autres
    *  objets de son secteur (sols) ; `fin` (T495) : rangé après tout le reste, pour n'être dessiné que de près (`net` de `geo`). */
@@ -891,8 +892,9 @@ export function buildLointain(scene: THREE.Scene, sh: { dx: number; dy: number; 
   // T743 : ce programme sert aussi aux toits de la rue Royale et au dedans des devantures proches
   const zinc = new THREE.MeshBasicMaterial({ map: tex, vertexColors: true }); voiler(mat, zinc);
   const pont = poserPont(V, new Maille(lum), bank, far, mat);   // pont à pylônes (T562)
+  const serre = serrerSud(V);   // T782
   const gv = V.geo(true), ville = new THREE.Mesh(gv.geo, mat);
-  ville.name = 'lointain-ville'; ville.matrixAutoUpdate = false; ville.frustumCulled = false; scene.add(ville);
+  gv.geo.userData.serre = serre; ville.name = 'lointain-ville'; ville.matrixAutoUpdate = false; ville.frustumCulled = false; scene.add(ville);
   // T192 : le jardin que sa zone remplace, même matériau (aucun programme de plus) ; écarté par le champ comme tout maillage
   const jardin = new THREE.Mesh(J.geo().geo, mat);
   jardin.name = 'tuileries-loin'; jardin.matrixAutoUpdate = false; scene.add(jardin);
@@ -907,6 +909,8 @@ export function buildLointain(scene: THREE.Scene, sh: { dx: number; dy: number; 
   const ouest = new THREE.Mesh(W.geo().geo, mat); ouest.name = 'rondpoint-loin'; ouest.matrixAutoUpdate = false; scene.add(ouest);   // T618
   // T618 : témoin sans dessin de l'Arc peint à l'horizon : le lieu qui dessine le vrai le nomme dans `remplace`, sa carte se replie alors
   const arc = new THREE.Object3D(); arc.name = 'arc-loin'; scene.add(arc);
+  // T782 : le même pour le dôme doré, que le lieu `invalides` dessinera
+  const dome = new THREE.Object3D(); dome.name = 'dome-loin'; scene.add(dome);
   reunirLieux(scene, [{ m: jardin }, { m: louvre, coupe: gl.net, pres: () => pres }, { m: rue }, { m: quai }, { m: champs }, { m: ouest }, { m: musee, si: riveMontree(scene) }]);
   const toits = new THREE.Mesh(royale.geo().geo, zinc);   // brouillard de la scène, comme les façades qu'il coiffe
   toits.name = 'lointain-royale'; toits.matrixAutoUpdate = false; scene.add(toits);
@@ -917,7 +921,7 @@ export function buildLointain(scene: THREE.Scene, sh: { dx: number; dy: number; 
   // compense celle que le monde donne au matériau du panorama, relue seulement quand elle change
   { const g = pano.geometry, m = pano.material as THREE.MeshBasicMaterial, c = g.attributes.color as THREE.BufferAttribute, vu = new THREE.Color(-1, -1, -1);
     FEUX_TOUR.geo = g; g.setDrawRange(0, g.index!.count - 6);
-    pano.onBeforeRender = (_r, _s, cam) => { suivrePanorama(pano, cam.position.x, cam.position.z); poserVrais(g, cam.position, pano.position.x, pano.position.z); plierGrue(g, cam.position.z);
+    pano.onBeforeRender = (_r, _s, cam) => { suivrePanorama(pano, cam.position.x, cam.position.z); poserVrais(g, cam.position, pano.position.x, pano.position.z, dome.visible); plierGrue(g, cam.position.z);
       poserArc(g, cam.position, pano.position.x, pano.position.z, ouest.visible && !ouest.userData.zc, arc.visible); if (g.drawRange.count < g.index!.count || vu.equals(m.color)) return;
       vu.copy(m.color); for (let k = c.count - 4; k < c.count; k++) c.setXYZ(k, TOUR.or[0] / Math.max(vu.r, 1e-3), TOUR.or[1] / Math.max(vu.g, 1e-3), TOUR.or[2] / Math.max(vu.b, 1e-3));
       c.needsUpdate = true; }; }

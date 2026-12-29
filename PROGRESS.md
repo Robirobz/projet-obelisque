@@ -9709,3 +9709,13 @@ toutes rouges. `check -- --lieu` : filtre gardé, les bassins protègent le lieu
 - Mesure sur 100 graines, réseau lent, main → T702 : courses au-delà d'une limite 24 → 16 ; médiane des 99es centiles 5,20 → 5,10 m (max 6,92 → 7,62) ; pas le plus irrégulier médian 0,81 → 0,75 m (max 3,17 → 1,92). Réseau courant : 10 → 12 courses sur 100.
 - L'essai juge désormais la course médiane de neuf avec les mêmes limites, et la pire avec un plafond nouveau, plus large qu'une course isolée (1 / 3 / 1 m ; 3 / 10 / 4 m). Sans prolongement des états ou sans lissage, les deux cas échouent. Aucun code du jeu changé.
 - Pilotes, 24 grilles, piste de main → T702 (simulation) : passages dans les larges 5,13 → 4,88, en tout 34,3 → 35,1, chocs > 3 m/s 4,96 → 3,67, > 8 m/s 0,88 → 0,58, coups de barrière 5,96 → 3,54, marge d'asphalte 0,68 → 0,67 m (s = 787), personne coincé.
+
+## T782 : le lointain du sud en pièces nommées (29 déc.)
+
+B716 : avant `bourbon`, `esplanade` et `invalides`, il fallait pouvoir éteindre ce que la place voit au sud. Six interrupteurs, emprises et limites dans `decor.md` (« The far south in named pieces »).
+
+- **Repli, pas découpe.** Des maillages séparés auraient ajouté des appels de dessin. `bourbon-loin` et `esplanade-loin` passent par `plierVille` (T503), `pont-loin` par `ecrireBloc` dans `t111-quai`, les arbres par des échelles nulles à leur rang, faites dans `scene.onBeforeRender`, donc envoyées dans la même image.
+- **À cheval sur x = 110.** Quatre objets de `lointain-ville` et le parapet (1 120 m d'un tenant). `serrerSud` ajoute avant `V.geo` des sommets doubles, que seul le repli dessine. Première version : parapet coupé en trois d'avance ; 1 à 309 pixels bougeaient par vue sur 5 vues à l'arrivée du découpage (écart jusqu'à 42 sur 255), et 2 à 8 triangles de plus. Les deux bouts sont maintenant dessinés, lieu ouvert, avec les triangles des extrémités cachées et de la dalle de chaussée que le lieu replie.
+- **Mesuré** (rendu logiciel, build de 5d9c3c4 contre celui-ci ; vues obélisque, entrée du pont, quai, pont, ouest, ballon) : 0 pixel de différence sur les six ; appels 80, 29, 29, 20, 21, 44 et triangles 119 255, 25 079, 21 091, 12 437, 12 023, 43 459, identiques ; 123 programmes ; page 4 611 145 → 4 613 691 octets. Pièces cachées, les comptes ne baissent pas : un repli garde ses triangles, réduits à un point.
+- **Essai** `t782.test.ts` (7) : rougit quand `bourbon-loin` perd son nom (3 échecs) et quand les images d'arbres ne se replient plus (1).
+- **Non vérifié** : iPhone, temps d'image, nuit et Noël pièces cachées. Aucune suite de rendu.
