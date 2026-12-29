@@ -2,7 +2,7 @@
 // en voiture, et avec la vie du lieu. Le paquet publié est ouvert comme le jeu l'ouvre.
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { charger } from './lieu/monde.mjs';
-import { fermerZone, makeProps, ouvrirZone, pushFromProps, STATICS, staticGap, stepClosures } from '@shared/world';
+import { fermerZone, makeProps, ouvrirZone, PONT, PORTE_MIN, pushFromProps, STATICS, staticGap, stepClosures } from '@shared/world';
 import { dansAire, dansZone } from '@shared/zones';
 import { DEFAULT_WALKER, makeWalker, stepWalker, WALKER_R } from '@shared/walker';
 import { DEFAULT_CAR, ecartV, makeCar, rayonV, stepCar } from '@shared/car';
@@ -14,10 +14,10 @@ import { degage, placeLibre, zoneAbsente } from '../src/jeu/lieu-memoire';
 
 const DT = 1 / 60;
 let q, gens;
-const ouvrir = () => { ouvrirZone(q.paquet.sim, q.cat.porte); for (let i = 0; i < 120; i++) stepClosures([], DT); };
-const fermer = () => { fermerZone(q.cat.nom, q.cat.porte); for (let i = 0; i < 150; i++) stepClosures([], DT); };
+const ouvrir = () => { ouvrirZone(q.paquet.sim, q.cat.porte); for (let i = 0; i < 270; i++) stepClosures([], DT); };
+const fermer = () => { fermerZone(q.cat.nom, q.cat.porte); for (let i = 0; i < 270; i++) stepClosures([], DT); };
 beforeAll(async () => {
-  q = await charger('bourbon', true, process.env.T788_PAQUET && { fichier: process.env.T788_PAQUET, version: 7 });
+  q = await charger('bourbon', true, process.env.T788_PAQUET && { fichier: process.env.T788_PAQUET, version: 8 });
   gens = peupler(q.paquet.sim, q.paquet.vie, q.cat).liste;
   ouvrir();
 }, 60_000);
@@ -71,26 +71,81 @@ describe('T788 : à pied de la place au palais', () => {
   });
 });
 
+// ---- B1246 : les deux trottoirs ----
+const droit = (w, dy, n) => { let saut = 0; for (let i = 0; i < n; i++) { const x = w.x, y = w.y; stepWalker(w, 0, dy, DEFAULT_WALKER, [], DT); saut = Math.max(saut, Math.hypot(w.x - x, w.y - y)); } return saut; };
+const CLOS = () => STATICS.filter(o => o.tag === 'ouv-pont' || o.tag === 'ouv-lisse' && Math.abs(o.y + 170.3) < 2 && Math.abs(Math.abs(o.x) - 20) < 10);
+describe('B1246 : les trottoirs du pont', () => {
+  it('porte ouverte, aller et retour à pied sur chacun, sans détour ni accroc', () => {
+    for (const x of [-16.7, -14.85, -12.95, -11, -9.1, 9.1, 11, 12.95, 14.85, 16.7]) {
+      const w = makeWalker(x, -160, -Math.PI / 2);
+      droit(w, -1, 420); expect(w.y, `aller à ${x}`).toBeLessThan(-178); expect(Math.abs(w.x - x)).toBeLessThan(0.05);
+      droit(w, 1, 420); expect(w.y, `retour à ${x}`).toBeGreaterThan(-162); expect(Math.abs(w.x - x)).toBeLessThan(0.05);
+    }
+  });
+
+  it('les clôtures rangées sont hors du pont, hors de la promenade du quai, et arrêtent un corps', () => {
+    const b = CLOS(); expect(b).toHaveLength(2);
+    for (const o of b) { expect(Math.abs(o.x) - o.hw).toBeGreaterThanOrEqual(19); expect(o.y + o.hh).toBeLessThan(-170.3); expect(o.y - o.hh).toBeCloseTo(-172, 6); }
+    for (const x of [-25, 25]) { const w = makeWalker(x, -166, 0); droit(w, -1, 300); expect(w.y).toBeCloseTo(-170.4 + WALKER_R, 1); }
+  });
+
+  it('porte fermée, on bute sur les deux trottoirs', () => {
+    fermer();
+    try { for (const x of [-16.7, -12, -8, 8, 12, 16.7]) { const w = makeWalker(x, -160, 0); droit(w, -1, 420); expect(w.y, `à ${x}`).toBeCloseTo(-168.6 + WALKER_R, 1); } } finally { ouvrir(); }
+  });
+
+  it('refermée sur quelqu\'un : il ressort côté place, poussé et non téléporté ; interrompue, elle repart d\'où elle est', () => {
+    const coince = [], sauts = [];
+    try {
+      for (const x of [-18.4, -15, -9, 7.3, 12, 18.4, 21, 28]) for (const y of [-169, -170.2, -171.4]) {
+        ouvrir(); if (STATICS.some(o => staticGap(o, x, y) < WALKER_R)) continue;
+        const w = makeWalker(x, y, 0); let saut = 0; fermerZone(q.cat.nom, q.cat.porte);
+        for (let i = 0; i < 330; i++) { stepClosures([], DT); saut = Math.max(saut, droit(w, 0, 1)); }
+        if (STATICS.some(o => staticGap(o, w.x, w.y) < WALKER_R - 0.02) || Math.abs(w.x) < 19 && w.y < -168.7) coince.push([x, y, +w.x.toFixed(2), +w.y.toFixed(2)]);
+        if (saut > 0.35) sauts.push([x, y, +saut.toFixed(2)]);
+      }
+      // à mi-course, la porte se rouvre
+      ouvrir(); fermerZone(q.cat.nom, q.cat.porte); for (let i = 0; i < 100; i++) stepClosures([], DT);
+      const l = PONT.levee; expect(l).toBeGreaterThan(0.2); expect(l).toBeLessThan(0.8);
+      PORTE_MIN[q.cat.porte] = 1; stepClosures([], DT); expect(Math.abs(PONT.levee - l)).toBeLessThan(0.01); PORTE_MIN[q.cat.porte] = 0;
+    } finally { ouvrir(); }
+    expect(coince).toEqual([]); expect(sauts).toEqual([]); expect(CLOS()).toHaveLength(2);
+  });
+});
+
 // ---- en voiture ----
 const cercles = c => [-1, 0, 1].map(o => [c.x + Math.cos(c.h) * o * ecartV(c), c.y + Math.sin(c.h) * o * ecartV(c)]);
 describe('T788 : la porte est à pied', () => {
   it('une voiture lancée droit dans l\'ouverture bute sur les bornes dessinées, avant le bord de la place', () => {
     const passe = [];
-    for (let x = -5.5; x <= 5.5; x += 0.25) {
-      const c = makeCar(x, -130, -Math.PI / 2);
+    for (const moto of [false, true]) for (let x = -17; x <= 17; x += 0.25) {
+      const c = makeCar(x, -150, -Math.PI / 2); if (moto) c.fin = true;
       for (let i = 0; i < 600; i++) { stepCar(c, { steer: 0, throttle: 1, brake: 0, handbrake: false }, DEFAULT_CAR, DT); }
       // sans les bornes, son nez atteint le bord invisible de la place, à -172
       const nez = Math.min(...cercles(c).map(p => p[1])) - rayonV(c);
-      if (nez < -170.9) passe.push([x, +nez.toFixed(2)]);
+      if (nez < -170.9) passe.push([moto ? 'moto' : 'voiture', x, +nez.toFixed(2)]);
     }
     expect(passe).toEqual([]);
   });
 
   it('un corps passe entre deux bornes, à tous les intervalles', () => {
-    for (const x of [-5.9, -4.25, -2.55, -1, 1, 2.55, 4.25, 5.9]) {
+    for (const x of [-7.45, -4.95, -2.65, -0.9, 0.9, 2.65, 4.95, 7.45]) {
       const w = makeWalker(x, -166, -Math.PI / 2); for (let i = 0; i < 240; i++) stepWalker(w, 0, -1, DEFAULT_WALKER, [], DT);
       expect(w.y, `intervalle à ${x}`).toBeLessThan(-175);
     }
+  });
+
+  it('les voitures automatiques passent entre leurs deux bornes sans en toucher une', () => {
+    const bornes = q.paquet.sim.solides.filter(o => o.tag === 'zone-borne' && o.y === -170.8); expect(bornes).toHaveLength(18);
+    const t = makeTraffic(14); let pres = 0, mini = 99;
+    for (let k = 0; k < 60 * 120; k++) {
+      stepTraffic(t, [], DT, [], true, true);
+      for (const { st } of t) if (Math.abs(st.y + 170.8) < 3) for (const o of bornes) {
+        const dx = o.x - st.x, dy = o.y - st.y, u = dx * Math.cos(st.h) + dy * Math.sin(st.h), v = dy * Math.cos(st.h) - dx * Math.sin(st.h);
+        if (Math.abs(u) < 2.25) { pres++; mini = Math.min(mini, Math.abs(v) - o.r - 0.95); }
+      }
+    }
+    expect(pres).toBeGreaterThan(100); expect(mini).toBeGreaterThan(0.05);
   });
 });
 

@@ -3,7 +3,7 @@
     python3 tools/lieux/commun/caches.py <lieu>        à refaire quand le bâti du lieu change ; puis les deux constructions d'usage
 
 Bâtit le lieu entier (au-dessus du plafond peut-être : l'échec de `lieu.py` ne compte pas ici), dessine ses maillages de tous les endroits où peut être la caméra (toute l'aire et 4 m autour, un œil tous les 3 m à quatre hauteurs jusqu'à
-7,5 m, et `YEUX_PLUS`, la rue du voisin ; T663 : `style.caches` de la fiche change le pas, les hauteurs, la marge, la finesse du dessin, ajoute les aires des voisins et une contre-épreuve ; B1066 : `dessin.SEUIL` tient pour jamais vu ce qui ne couvre pas plus de ce nombre de pixels d'une image), et note dans `<lieu>/caches.txt` la clef de chaque triangle jamais vu. `retirer` les ôte à la construction. Une clef est
+7,5 m, et `YEUX_PLUS`, la rue du voisin ; T855 : `style.caches.vus_de`, les lieux d'où l'on voit aussi celui-ci, yeux et murs : sans eux, ce que seul le voisin voit part, c'est ainsi que Marigny a perdu son côté ouest ; T663 : `style.caches` de la fiche change le pas, les hauteurs, la marge, la finesse du dessin, ajoute les aires des voisins et une contre-épreuve ; B1066 : `dessin.SEUIL` tient pour jamais vu ce qui ne couvre pas plus de ce nombre de pixels d'une image), et note dans `<lieu>/caches.txt` la clef de chaque triangle jamais vu. `retirer` les ôte à la construction. Une clef est
 celle des neuf coordonnées : une pièce déplacée ne correspond plus et reste dessinée, donc un fichier périmé coûte des triangles, jamais un trou. Demande `cc`.
 Une part du dessin par cœur libre, toutes sur le même fichier des triangles vus ; ce qui ne peut plus rien apprendre n'est pas dessiné (T717, caches_dessin.h) : le résultat est celui du dessin entier."""
 import base64, math, os, subprocess, sys, tempfile, zlib
@@ -64,6 +64,16 @@ def yeux_voisins(F, noms, R, pas=4.0, hauteurs=(1.3, 2.35, 5.2, 8.0)):
     return np.array([(x * pas, y * pas, z) for x, y in sorted(E) for z in hauteurs], '<f4')
 
 
+def murs_voisins(noms, R, creux):
+    """T855 : les murs des lieux `noms` (paquets livrés, sans leurs vues lointaines, leurs portes ni ce qui s'efface au-delà d'une portée), dans le repère `R` : ils cachent, ils ne sont pas triés."""
+    import voisin
+    L = []
+    for P in map(voisin.Paquet, noms):
+        for e in P.doc['mailles']:
+            if e.get('modele') or e.get('portee') or e['mat'].startswith(creux) or e['nom'].startswith(('repli', 'loin', 'porte')): continue
+            A, i = P.maille(e['nom']); p = A['position'][i]; x, y = R.lieu(p[:, 0].astype(float), -p[:, 2].astype(float)); L.append(np.stack([x, y, p[:, 1]], 1).reshape(-1, 9))
+    return np.concatenate(L).astype('<f4')
+
 
 def dessiner(d, programme, T, yeux, vu, reglages=()):
     """T717 : compile `programme`.c dans `d` et complète `vu` (un booléen par triangle) de ce que montrent les `yeux`. Les triangles déjà vus au départ ne sont pas cherchés."""
@@ -92,7 +102,8 @@ def main(nom):
     if os.path.exists(fichier(nom)): os.remove(fichier(nom))
     subprocess.run([sys.executable, os.path.join(ICI, '..', 'lieu.py'), nom], stdout=subprocess.DEVNULL)
     FF = fiches.fiches(); F = FF[nom]; st = F['paquet']['style']; o = st.get('caches') or {}; P = voisin.Paquet(nom); R = RepereLieu(*st.get('repere', (0, 0, 90))); T, K = [], []      # T575 : un lieu droit, dans le repère du jeu
-    aire = st.get('aire') or [[x - u, y - v, x + u, y + v, (r[0] if r else 0) - math.degrees(R.a)] for (x, y), u, v, *r in ((R.lieu(b[0], b[1]), *b[2:]) for b in F['catalogue']['aire'])]      # T580 : dans le repère du lieu
+    aires = lambda noms: [[x - u, y - v, x + u, y + v, (r[0] if r else 0) - math.degrees(R.a)] for (x, y), u, v, *r in ((R.lieu(b[0], b[1]), *b[2:]) for n in noms for b in FF[n]['catalogue']['aire'])]
+    aire = st.get('aire') or aires([nom])      # T580 : dans le repère du lieu
     creux = ('z-feuilles', 'z-vitrine', 'z-verre', *o.get('creux', ()))                                # `creux` (T580) : autres débuts de noms ou de matériaux qui ne cachent rien (ajouré, eau, vue d'un voisin qui s'efface)
     for n in o.get('modeles', ()):                                                                     # B1070 : modèles posés une seule fois (le noyau de toutes les statues), relevés à leur place
         A, i = P.maille(n); p = A['position'].astype(float); a, z, b, r, e = P.lire(*next(q for q in P.doc['inst'] if q['modele'] == n)['poses'], '<f4', 0).astype(float); K.append(clefs(p * e * 2, i)); p = p[i] * e
@@ -106,9 +117,21 @@ def main(nom):
     if o.get('sommets'): E = np.concatenate([E, np.array(o['sommets'], '<f4')])                    # T580 : yeux de plus [x, y, z], là où l'on grimpe
     if o.get('voisins'): E = np.concatenate([E, yeux_voisins(FF, o['voisins'], R)])                # T663
     reglages = ['-D%s=%s' % (k, v) for k, v in o.get('dessin', {}).items()]
+    S = T.reshape(-1, 3, 3); fines = np.linalg.norm(np.cross(S[:, 1] - S[:, 0], S[:, 2] - S[:, 0]), axis=1) / 2 < o.get('fines', 0)      # T855 : `fines` (m²) : `SEUIL` ne juge pas une face plus petite, une statue en est faite et se trouerait
+    def voir(d, Z, yeux, vu):
+        gros = dessiner(d, 'caches', Z, yeux, vu, reglages)
+        if not fines.any(): return gros
+        f = np.append(fines, np.zeros(len(Z) - len(T), bool)); return np.where(f, dessiner(d, 'caches', Z, yeux, vu | ~f, [q for q in reglages if 'SEUIL' not in q]), gros)
     with tempfile.TemporaryDirectory() as d:
-        vu = dessiner(d, 'caches', T, E, (K == 0) | tenus, reglages)                                             # clef nulle : rien à décider
-        if o.get('epreuve'): avant = vu; vu = dessiner(d, 'caches_epreuve', T, cameras(aire, *o['epreuve']), vu, [r for r in reglages if 'SEUIL' in r]); print('%s : la contre-épreuve garde %d triangles de plus' % (nom, int((vu & ~avant).sum())))
+        vu = voir(d, T, E, (K == 0) | tenus)                                             # clef nulle : rien à décider
+        if o.get('vus_de'):                                                                            # T855
+            avant = vu; M = murs_voisins(o['vus_de'], R, creux); vu = voir(d, np.concatenate([T, M]), yeux_voisins(FF, o['vus_de'], R), np.append(vu, np.ones(len(M), bool)))[:len(T)]
+            print('%s : les yeux de %s gardent %d triangles de plus' % (nom, ', '.join(o['vus_de']), int((vu & ~avant).sum())))
+        if o.get('epreuve'):
+            avant = vu; nb, graine, *px = o['epreuve']; fin = ['-DSEUIL=%d' % px[0]] if px else [r for r in reglages if 'SEUIL' in r]; vu = dessiner(d, 'caches_epreuve', T, cameras(aire, nb, graine), vu, fin)      # T855 : `epreuve` [caméras, graine, pixels] : ne rend que ce qui couvre plus de pixels
+            if o.get('vus_de'):                                                                        # T855 : la même épreuve depuis les aires des voisins, derrière leurs murs
+                vu = dessiner(d, 'caches_epreuve', np.concatenate([T, M]), cameras(aires(o['vus_de']), nb, graine), np.append(vu, np.ones(len(M), bool)), fin)[:len(T)]
+            print('%s : la contre-épreuve garde %d triangles de plus' % (nom, int((vu & ~avant).sum())))
     r = np.setdiff1d(K[~vu], np.append(K[vu], 0)).astype('<u4'); open(fichier(nom), 'w').write(base64.b64encode(r.tobytes()).decode() + '\n'); print('%s : %d triangles jamais vus sur %d, de %d yeux' % (nom, len(r), len(T), len(E)))
 
 

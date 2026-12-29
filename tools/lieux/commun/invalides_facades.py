@@ -1,4 +1,4 @@
-"""Façades d'`invalides` (T787, étape 2) : la façade nord, la cour d'honneur et ses portails, et ce qui sert à toutes, baies vraiment creusées,
+"""Façades d'`invalides` (T787, étapes 2 et 3) : la façade nord, la cour d'honneur et ses portails, et ce qui sert à toutes, baies vraiment creusées,
 encadrements en relief, lucarnes sculptées, arcades. Un mur est (origine `o`, direction `t`, normale `n`) ; `t` va vers la droite de qui le regarde.
 Proportions à l'estime d'après photo (docs/details-invalides.md). Les vitres, le bois et les sculptures plates sont des carreaux d'`invalides_atlas`, la pierre nue des
 murs (`PIERRE`) prend ses assises."""
@@ -10,14 +10,17 @@ from repere import oreilles
 from zones_outils import Maille
 
 PIERRE, PALE, SALE = (208, 196, 170), (224, 214, 192), (182, 169, 144)
-ARDOISE, PLOMB, OR, BRONZE, BOIS, IF = (78, 84, 100), (92, 98, 108), (206, 164, 70), (74, 92, 76), (86, 64, 46), (44, 62, 40)
+ARDOISE, PLOMB, OR, BRONZE, BOIS, IF = (88, 90, 95), (98, 99, 101), (226, 178, 66), (74, 86, 70), (86, 64, 46), (44, 62, 40)
 OCRE, QUAI = (208, 190, 156), (181, 168, 143)
 # aile nord : nu de la façade, fond, égout ; porche : demi-passage, demi-pavillon
 NORD, FOND, EGOUT, PORCHE, PAVILLON = 150.0, 170.0, 16.0, 3.2, 10.3
 # cour d'honneur : demi-largeur, nu sud ; pavillon d'angle carré et sa pile ; demi-largeur des portails ; travée des longs côtés, travée des avant-corps
 COUR, SUD, ANGLE, PILE, PORTAIL = 31.8, 269.6, 4.8, 1.25, 7.6
 AVANT = 13.0; TRAVEE_COUR = (SUD - FOND - 2 * ANGLE - AVANT) / 20
-CANONS_COUR = [(-29.2, y) for y in (182.0, 191.0, 200.0, 209.0, 218.0, 227.0)]
+# devant les piles, jamais devant une arcade ni l'avant-corps : on entre dans la galerie sans buter
+CANONS_COUR = [(-29.2, y) for y in (182.5, 190.2, 197.9, 205.6, 230.15, 237.85)]
+# clarté du mur du fond des galeries, bas et haut
+GALERIE = [0.95, 0.95, 0.6, 0.6]
 # au-dessus : hors de portée, une pièce y perd les faces que personne ne voit d'en bas
 HAUT = 4.5
 # contours des deux lucarnes sculptées, en mètres depuis l'axe et l'appui
@@ -182,10 +185,7 @@ class Facades:
         # la porte : imposte de bois sculpté, vantaux rabattus contre les joues du passage
         e = 0.42; self.carreau('bas', ot, T, N, [(-PORCHE, 4.8)] + [(PORCHE, 4.8)] + self.arc(0, PORCHE, 4.8, PORCHE, 8)[::-1][1:-1], (-PORCHE, 4.8, PORCHE, 8.0), -e, 0.95); self.boite_mur(ot, T, N, -PORCHE, 4.55, PORCHE, 4.85, -e - 0.2, -e + 0.12, BOIS, 'fbh')
         for s in (-1, 1): self.rect('portail', (s * PORCHE, yt + (0.7 if s > 0 else 3.8)), (0, s), (-s, 0), 0, 0.05, 3.1, 4.5, 0.09, 0.8); self.boite_mur((s * PORCHE, yt + (0.7 if s > 0 else 3.8)), (0, s), (-s, 0), 0, 0.05, 3.1, 4.5, 0, 0.09, BOIS, 'gdh', 0.7)
-        # le relief équestre du tympan sur son socle, en silhouette pleine (étape 3)
-        self.boite_mur(ot, T, N, -3.6, 15.4, 3.6, 16.8, 0, 0.6, PALE, 'fgdh')
-        for p in ([(-2.4, 18.0), (2.0, 18.0), (2.2, 19.9), (-2.6, 19.9)], [(1.2, 19.9), (2.0, 18.9), (3.4, 21.0), (2.7, 21.7)], [(-0.7, 19.9), (0.7, 19.9), (0.5, 22.3), (-0.4, 22.3)], [(-2.3, 16.8), (-1.7, 16.8), (-1.6, 18.0), (-2.3, 18.0)], [(1.2, 16.8), (1.7, 16.8), (1.9, 18.0), (1.2, 18.0)]):
-            Q.plan([(x, yt - 0.4, z) for x, z in p], PALE, N + (0,), 1.05)
+        self.relief_porche(ot, yt)
         # le passage : joues et berceau, sombres au milieu
         for y0, y1, ka, kb in ((yt, 154.0, 0.8, 0.5), (154.0, 165.0, 0.5, 0.5), (165.0, FOND, 0.5, 0.8)):
             for s in (-1, 1): Q.plan([(s * PORCHE, y0, 0), (s * PORCHE, y1, 0), (s * PORCHE, y1, 4.8), (s * PORCHE, y0, 4.8)], PALE, (-s, 0, 0), ks=[ka * 0.85, kb * 0.85, kb, ka])
@@ -215,7 +215,11 @@ class Facades:
         P = lambda s, f, z: (o[0] + t[0] * s - n[0] * f, o[1] + t[1] * s - n[1] * f, z); k = max(1, round((b - a) / 14)); Q = self.Q
         for i in range(k):
             u, v = a + (b - a) * i / k, a + (b - a) * (i + 1) / k; Q.plan([P(u, dedans, h), P(v, dedans, h), P(v, e, h), P(u, e, h)], PALE, (0, 0, -1), 0.7); p, q = (u, v) if not saute else (max(u, saute[1]), v) if saute[0] <= u else (u, min(v, saute[0]))
-            if q > p + 0.01: Q.plan([P(p, e, z0), P(q, e, z0), P(q, e, h), P(p, e, h)], OCRE, (*n, 0), ks=[0.72, 0.72, 0.46, 0.46])
+            # un panneau encadré et sa plaque tous les 5,6 m ; une porte tombe sur le joint de deux panneaux
+            bords = [p, *[x for x in sorted(X) if p + 0.5 < x < q - 0.5], q]
+            for g, d in zip(bords, bords[1:]) if q > p + 0.01 else []:
+                c = max(1, round((d - g) / 5.6)); l = (d - g) / c
+                for j in range(c): self.carreau('galerie', o, t, n, [(g + l * j, z0), (g + l * (j + 1), z0), (g + l * (j + 1), h), (g + l * j, h)], (g + l * j, z0, g + l * (j + 1), h), -e, ks=GALERIE)
         for x in X: self.rect('porte', o, t, n, x - 0.85, z0 + 0.02, x + 0.85, z0 + 3.5, 0.04 - e, 0.62)
 
     def cour_honneur(self):
@@ -273,7 +277,7 @@ class Facades:
         self.O.boite(-39, 155, 39, FOND - 4.2, 0, 20.0); self.O.boite(-39, SUD + 4.2, 39, SUD + 9, 0, 18.0); self.ombres_poly.append(([(-39, SUD), (39, SUD), (39, SUD + 6), (-39, SUD + 6)], 14.6))
         self.portail_nord(); self.portail_soldats()
         for x, y in CANONS_COUR:
-            self.canon(x, y, 1, 0); self.solide(x + 0.3, y, 2.0, 0.5, 'zone-canon', 1.1)
+            self.canon(x, y, 1, 0); self.solide(x + 0.1, y, 1.9, 0.5, 'zone-canon', 1.1)
 
     def bandeaux(self, o, t, n, a, b, d, bouts=''):
         """L'entablement entre les deux étages et la corniche de l'égout, avec leurs denticules."""
@@ -319,10 +323,10 @@ class Facades:
         o, t, n = (-COUR, SUD), (1, 0), (0, -1); Q = self.Q; S = 4.55; d = 0.2; u, v = COUR - PORTAIL, COUR + PORTAIL
         self.percer(o, t, n, u, v, 0, 7.0, [(COUR - S, 0.66, 0.6, 3.7, 0, 'porte'), (COUR, 1.3, 0.3, 4.2, 1.3, 'portail'), (COUR + S, 0.66, 0.6, 3.7, 0, 'porte')], d=d, prof=0.5, seg=8, bas=0.8, cadre=0.24, av=0.1, cle=True, appui=0)
         self.percer(o, t, n, u, v, 7.0, 15.0, [(COUR - S, 0.66, 8.9, 11.2, 0, 'croisee'), (COUR + S, 0.66, 8.9, 11.2, 0, 'croisee'), (COUR, 1.5, 8.4, 11.6, 1.5, None)], d=d, prof=0.45, seg=8, cadre=0.24, av=0.1, cle=True)
-        # la niche haute, et la statue du haut en silhouette (étape 3)
+        # la niche haute et sa statue
         for s in (-1, 1): Q.plan([(s * 1.5, SUD, 8.4), (s * 1.5, SUD + 2.0, 8.4), (s * 1.5, SUD + 2.0, 13.2), (s * 1.5, SUD, 13.2)], OCRE, (-s, 0, 0), 0.55)
         Q.plan([(-1.5, SUD + 2.0, 8.4), (1.5, SUD + 2.0, 8.4), (1.5, SUD + 2.0, 13.2), (-1.5, SUD + 2.0, 13.2)], OCRE, (0, -1, 0), 0.62); Q.plan([(-1.5, SUD, 13.15), (1.5, SUD, 13.15), (1.5, SUD + 2, 13.15), (-1.5, SUD + 2, 13.15)], OCRE, (0, 0, -1), 0.6)
-        Q.bloc(-0.9, SUD + 0.2, 0.9, SUD + 1.6, 8.4, 9.0, PALE, 'hsoe'); self.rond(0, SUD + 0.9, 0.62, 0.3, 9.0, 11.4, 7, BRONZE); self.rond(0, SUD + 0.9, 0.24, 0.2, 11.4, 11.95, 6, BRONZE)
+        Q.bloc(-0.9, SUD + 0.2, 0.9, SUD + 1.6, 8.4, 9.0, PALE, 'hsoe'); self.statue('invalides-capitaine', 0, SUD + 0.95, 9.0, -math.pi / 2, BRONZE)
         for s in (-S, S): self.disque('oculus', o, t, n, COUR + s, 12.75, 0.6, d + 0.03, 12, 0.2)
         for z0, z1 in ((7.0, 8.4), (14.0, 15.6)): self.entablement(o, t, n, COUR - 7.6, COUR + 7.6, z0, z1, 1.3, 0.6); self.frise('denticules', o, t, n, COUR - 7.7, COUR + 7.7, z0 + 0.6 * (z1 - z0), z0 + 0.87 * (z1 - z0), 1.66)
         for s in (-1, 1):

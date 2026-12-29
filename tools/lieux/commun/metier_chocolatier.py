@@ -453,6 +453,7 @@ def poser(A, liste):
 V, M, T, C = VITRINE, MARCHE, TABLE, COMPTOIR
 SALLE = dict(style='maison', vitrines=((0.2, 5.44), (6.95, 8.2)), comptoir=(4.3, 7.4))
 # la boutique modèle, 8,4 m : toutes les pièces y sont, c'est là que leur lumière est cuite
+MURALES = ('image-cacao', 'image-sucre')  # la sonde : le dos au mur
 MODELE = [
     ('tablette-geante', 0.45, -0.62, V), ('bonbons-noirs', 0.45, -0.28, V), ('socle-bas', 0.95, -0.6, V), ('cabosse', 0.95, -0.6, V + 0.12), ('coffret-ouvert-brun', 0.93, -0.2, V), ('socle-haut', 1.42, -0.6, V), ('rochers', 1.42, -0.6, V + 0.3), ('bonbons-couleurs', 1.42, -0.27, V), ('tablettes-1', 2.0, -0.55, V), ('plateau-bonbons', 1.95, -0.25, V), ('ballotins-bruns', 2.52, -0.6, V), ('coffret-ouvert-rouge', 2.42, -0.25, V),
     ('macarons-roses', 3.05, -0.5, V), ('socle-menthe', 3.5, -0.55, V), ('macarons-verts', 3.5, -0.55, V + 0.2), ('plateau-macarons', 3.4, -0.2, V), ('bocaux-1', 4.0, -0.6, V), ('plateau-fruits', 3.95, -0.25, V), ('bocaux-2', 4.5, -0.55, V), ('sucettes', 4.9, -0.55, V), ('ballotins-pastel', 5.2, -0.3, V), ('tablettes-2', 7.35, -0.3, V), ('tablette-geante-lait', 7.9, -0.55, V), ('plateau-ganaches', 7.45, -0.65, V),
