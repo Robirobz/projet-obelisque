@@ -28,6 +28,7 @@ const AVEC_PYTHON = /^(tools|shared\/lieux|client\/public\/zones)\//;
 const BASES = ['', 'client', 'client/public', 'client/src', 'tools', 'tools/lieux', 'shared', 'server'];
 // un nom de fichier seul (`path.join(dossier, n, 'fiche.json')`) désigne tous les fichiers de ce nom
 const NOM_SEUL = /^[\w-][\w.-]*\.(ts|mjs|js|cjs|json|html|txt|md|py|yml|yaml|jpg|png|webp)$/;
+const DANS_JSON = /"((?:client|shared|server|tools|docs)\/[\w./-]+)[" ]/g;
 const ailleurs = p => p === '..' || p.startsWith('../') || p.startsWith('/');
 const echappe = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
@@ -70,7 +71,8 @@ export function graphe(fichiers, contenu = f => fs.readFileSync(path.join(RACINE
   for (const f of fichiers) { const n = path.posix.basename(f); if (!noms.has(n)) noms.set(n, []); noms.get(n).push(f); }
   const motifs = new Map();
   const parMotif = m => {
-    if (!motifs.has(m)) { const re = new RegExp(`^${m.split('*').map(echappe).join('[^]*')}(/|$)`); motifs.set(m, fichiers.filter(f => re.test(f))); }
+    if (!motifs.has(m)) { // `**/` : zéro dossier ou plus
+      const re = new RegExp(`^${m.split('**/').map(x => x.split('*').map(echappe).join('[^]*')).join('(?:[^]*/)?')}(/|$)`); motifs.set(m, fichiers.filter(f => re.test(f))); }
     return motifs.get(m);
   };
   // `{a,b}` des motifs de `import.meta.glob`
@@ -88,7 +90,8 @@ export function graphe(fichiers, contenu = f => fs.readFileSync(path.join(RACINE
     if (propre.startsWith('@shared/')) bases = ['shared/' + propre.slice(8)];
     else if (imp) bases = propre.startsWith('.') ? [path.posix.join(path.posix.dirname(de), propre)] : propre.startsWith('*') ? [propre] : [];
     else bases = [path.posix.dirname(de), ...BASES].map(b => path.posix.join(b, propre.replace(/^\//, '')));
-    const r = !imp && NOM_SEUL.test(propre) ? [...(noms.get(propre) ?? [])] : [];
+    // `path.join(dossier, '../nom.json')` : le dossier de départ est inconnu, le nom suffit
+    const seul = propre.replace(/^(\.\.?\/)+/, ''), r = !imp && NOM_SEUL.test(seul) ? [...(noms.get(seul) ?? [])] : [];
     for (let b of bases) {
       if (ailleurs(b) || /^(client\/public|client|\.)?$/.test(b)) continue;
       if (b.includes('*')) {
@@ -107,6 +110,8 @@ export function graphe(fichiers, contenu = f => fs.readFileSync(path.join(RACINE
     let v = voisins.get(f);
     if (v) return v;
     v = new Set(); voisins.set(f, v);
+    // une liste tenue dans un JSON nomme des fichiers que son essai ouvre (`"client/src/decor/sud.ts madeleine"`)
+    if (f.endsWith('.json') && !SANS_LECTURE.test(f)) for (const [, c] of contenu(f).matchAll(DANS_JSON)) if (suivis.has(c)) v.add(c);
     if (!CODE.test(f)) return v;
     const texte = contenu(f), { imports, chaines } = lire(f, texte);
     for (const s of imports) for (const c of cibles(s, f, true)) v.add(c);

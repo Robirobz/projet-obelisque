@@ -79,6 +79,10 @@ describe('sur le dépôt réel', () => {
     expect(lit('lots.test.mjs', 'client/test/t302.test.mjs')).toBe(true);
     expect(lit('relais.test.mjs', 'server/index.ts')).toBe(true);
     expect(lit('lieux.test.mjs', 'tools/lieux/vignon/fiche.json')).toBe(true);
+    // nommé dans un JSON, par un `../nom.json`, par un motif `**/`
+    expect(lit('notables.test.mjs', 'client/src/decor/sud.ts')).toBe(true);
+    expect(lit('t492-scans.test.mjs', 'tools/lieux/commun/hommes_illustres.json')).toBe(true);
+    expect(lit('maths.test.ts', 'shared/gp.ts')).toBe(true);
     // un motif à accolades de import.meta.glob
     expect(lit('sons-coups.test.ts', 'client/src/jeu/plaquage.ts')).toBe(true);
   });

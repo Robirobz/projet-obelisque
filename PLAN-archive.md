@@ -12,6 +12,7 @@ dans nos T20 (coup de pied), T19 (riposte), T16 (détails) et T17 (conduite au j
 Dans le texte des rangées `-main`, les numéros sont ceux de `main` d'avant la fusion.
 
 ## Done (one line per merged task, newest first)
+- T760 (29 Dec, merged PR #338 and #342): loading screen, the street of the drawing is the bar, phrases never cut. Not seen on iPhone or WebKit.
 - 29 Dec: B1111, B1125 (PR #336, reviewed: no regression): no hitch on a bounce, a car always leaves the Louvre glass, no rearing. Left: B1128. Not run: rendering tests, iPhone, several phones.
 - 29 Dec: B1070, B1100, B1101 (PR #330, reviewed: no regression): Louvre view over the closed quay gate, falls into the basins, Magenta corner. Left: B1111, B1125. Not run: rendering tests, iPhone.
 - 29 Dec: T751, the interface in ten languages following the browser (PR #327), then the display and wording fixes of its review (fractions and units in Arabic, menu track names, cut titles, button labels, rules under the buttons). Left: native proofreading, his iPhone, rendering suites not run.
@@ -519,6 +520,7 @@ The owner asked (17 Dec) for one long autonomous night session to finish every t
 - T26 « camion » view stays ≈ +8 % frame time after the fixes: accepted. The truck itself costs ~0; the extra is 4–5 far-detail people gathered in that one view (same crowd size; the island view got 6 % cheaper). The perf guard still thins the crowd if needed.
 
 ## Tâches terminées
+| T760 | Loading screen: phrases never cut, the street of the drawing is the bar (owner, 29 Dec; `docs/domaines/performance.md`). Not seen on iPhone or WebKit | done | builder-visual | PR #338, #342 |
 | T741 | HD fronts: inside shared by trade, downloaded once (`docs/lieux/devantures-hd.md`) | done | builder-devanture | reviewed |
 | T742 | HD bakery base: second Paulo, `malesherbes` | done | builder-devanture | reviewed |
 | T744 | HD fronts: download asked again after a cut, struggling phone, running player (`docs/lieux/devantures-hd.md`). Left: iPhone | done | builder-gameplay | T741 |
