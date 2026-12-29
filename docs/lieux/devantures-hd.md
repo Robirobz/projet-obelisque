@@ -313,6 +313,22 @@ Un intérieur demandé par le propriétaire pour une adresse précise, différen
 |---|---|---|---|
 | (aucune pour l'instant) | | | |
 
+## Un métier sans adresse (T776)
+
+Un intérieur partagé se fait avant qu'une boutique le porte. Il coûte au joueur la ligne de `METIERS` dans la page ; son paquet n'est jamais téléchargé (le jeu ne demande que les métiers de ses adresses).
+
+1. `tools/lieux/commun/metier_<nom>.py`, sur le modèle de la boulangerie (`NOM`, `PIECES`, `MODELE`, `salle`, `poser`, `palette`, `LAMPES`…), plus `DEMOS` : `'etroite'` (4 à 5 m) et `'large'` (9 à 11 m), deux agencements différents, chacune `largeur`, `salle`, `pieces`, au besoin `porte` et `lampes`.
+2. `python3 tools/lieux/lieu.py --metier <nom>` : paquet, ligne de `metiers.json` et de `metiers.ts` (inscrit seul au premier passage) ; refait librement tant qu'il n'est pas sur `origin/main`.
+3. `cd client && node test/banc-metier.mjs <nom> [--sortie <dossier>]` : les chiffres, puis les deux boutiques dans le jeu (3 m de face, 3 m à 45°, 8 m, 11,5 m), planche `banc-<nom>.jpg`. Sans navigateur : `python3 tools/lieux/commun/banc_metier.py <nom>`.
+
+Bornes du banc : 6 000 triangles dont 4 500 au plus dedans, 4 Mio dont 1,4 laissé au dehors, 400 000 octets par paquet. Les démonstrations de la boulangerie ont 2 226 et 4 600 triangles, celles du restaurant 3 518 et 4 145 (dehors neutre : 350 à 418 ; une vraie devanture en demande environ 1 500).
+
+- Le banc habille `paulino` de malesherbes (11 m, à l'ombre) dans une copie temporaire du dépôt, port à part : plusieurs bancs à la fois, rien d'écrit dans le jeu. Il lui faut numpy, pillow et Chrome.
+- Fichiers : `tools/lieux/commun/banc_metier.py` (devanture neutre et mesures), `client/test/banc-metier.mjs` (photos).
+- Essais : `client/test/t776-metiers.test.mjs`, pour tout métier de `metiers.json` sans y toucher. Démonstrations et outil ne tournent qu'avec numpy et pillow (pas sur GitHub).
+- Plusieurs branches : chaque métier est son module et une ligne de `metiers.json` et `metiers.ts`, fusionnés en union (`.gitattributes`) ; le test refuse un doublon. Ne pas retoucher le dessin partagé (`devanture_pres.py`, `etalages_pres.py`) pour un métier.
+- Limite : le banc ne montre ni le soleil ni une façade de biais à la rue ; la devanture neutre n'a ni store ni enseigne.
+
 ## La devanture simple suit la HD (T758)
 
 **Règle (propriétaire, 29 déc.) : « à chaque fois ».** Au-delà de 12 m, une boutique qui a une devanture HD montre une photo de cette HD, faite par l'outil. On ne la dessine ni ne la retouche plus à la main : on change la HD, puis on relance. L'enseigne, le relief et les affiches du dehors restent ceux du constructeur du lieu.

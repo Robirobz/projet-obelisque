@@ -9647,3 +9647,13 @@ toutes rouges. `check -- --lieu` : filtre gardé, les bassins protègent le lieu
 - `gp-enligne` avec aspiration et DRS : réseau courant médiane 0,61 m, p99 1,86 m, pire pas irrégulier 0,20 m ; 250 ms : médiane 1,69, p99 5,29 m (limite 6), pire 1,14 m (limite 1,2) : marge faible sur le pire pas. Les essais de gigue se jouent au premier tour, donc sans DRS ; le DRS est exercé dans l'essai à trois tours et celui de B1144.
 - Part non lissée : saut maximal mesuré 0,86 en un pas (le relecteur disait 0,92) ; la lisser changerait l'équilibre des courses. `shared/drs.ts` : commentaire seul, rien à redéployer.
 - Page : 4 586,60 → 4 587,34 ko (gzip 2 361,93 → 2 362,10). Regard : course forcée au départ sans les lieux (la sonde ne les monte pas), 844×390 en français, signe allumé de lui-même à 2,5 s ; 568×320 en allemand, signe forcé.
+
+## T776 : un métier sans adresse, et son banc (29 déc.)
+
+Préalable à T777–T780. Détail d'usage : `docs/lieux/devantures-hd.md`, « Un métier sans adresse ».
+
+- `lieu.py --metier <m>` inscrit seul un métier nouveau dans `metiers.json` (une ligne par métier, fusion en union) ; `pres_paquets.py` bâtit en mémoire (`atelier_metier`, `assembler`) pour que le banc mesure sans rien écrire. Rebâtis après la refonte, les paquets de la boulangerie et du restaurant, et ceux de leurs adresses, n'ont pas changé d'un octet (`git status` propre).
+- Essai d'un troisième métier sans adresse dans le vrai dépôt, retiré ensuite : `lieux`, t736, t737, t741, t749, t750, t758 passent avec lui.
+- Banc : devanture neutre sur `paulino` de malesherbes, dans une copie temporaire. Trouvés en le faisant : (1) toutes les adresses HD sont à 4 à 6 rues de la place, le banc les ouvre par `allerZones` comme une téléportation ; (2) le jeu pose les pièces depuis le début de la façade de l'adresse : la boutique étroite, centrée, les montrait 3,25 m à côté, cachées (mesure ajoutée, rouge sans le décalage) ; (3) sous le rendu logiciel, la devanture large du restaurant ne finissait pas de se bâtir en 420 s par tranches : la copie la bâtit d'un trait. Un passage : 96 s (boulangerie), 106 s (restaurant).
+- Chiffres (étroite / large) : boulangerie 2 226 / 4 600 triangles (dedans 1 876 / 4 182), 2,92 Mio, adresse 31 992 / 40 008 octets ; restaurant 3 518 / 4 145 (dedans 3 168 / 3 727), 2,92 Mio, 33 888 / 44 904 octets ; paquets de métier 131 132 et 184 220 octets.
+- Non fait : essais de rendu (suite), vitest entier, rien sur iPhone.
