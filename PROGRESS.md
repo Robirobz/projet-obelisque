@@ -9761,7 +9761,7 @@ Relevé, portes, dimensions et reste à dessiner : `docs/details-orfevres.md`. L
 - Trouvé en route : depuis la v1 le mur ouest du beffroi ne se dessinait pas. `Masses.face` détourne du soleil la normale d'une face à l'ombre, puis prenait cette normale penchée pour celle d'un dessous et retournait la face. Jugé maintenant sur la vraie normale. Aucun contrôle du lieu ne le voyait : `test/t823-eglise.test.mjs` tire des rayons depuis la place (quatre essais, tous en échec sur la v4).
 - Premier essai à 38 630 triangles pour 37 822 permis : dessous des encadrements hauts ôtés, dos des prismes derrière u 41 non bâtis, arcs hauts à moins de pans.
 - Une façade éclairée de face reste plate malgré 0,5 à 0,95 m de saillie : un liseré d'ombre au nord de chaque contrefort et sous chaque corniche (deux triangles chacun) rend le relief lisible de loin.
-- Avant (v4), après (v5) : octets 1 128 820 puis 1 359 364 ; triangles 27 822 puis 37 754 ; appels 19 et 19 ; textures 19,7 puis 20,8 Mio (82 puis 87 %). Temps par image non mesuré, iPhone non vérifié.
+- Avant (v4), après (v5) : octets 1 128 820 puis 1 359 120 ; triangles 27 822 puis 37 797 ; appels 19 et 19 ; textures 19,7 puis 20,8 Mio (82 puis 87 %). Temps par image non mesuré, iPhone non vérifié.
 
 ## T822 : `arts`, étape 1, volumes, lumière et sol (29 décembre)
 

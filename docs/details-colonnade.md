@@ -77,7 +77,7 @@ Wikipédia, « Église Saint-Germain-l'Auxerrois de Paris » (dates, architectes
 - Ombres : corniches et contreforts portent un liseré d'ombre sur le mur au couchant, calculé sur le soleil du jeu ; l'ombre du porche sur le bas-côté est un pan oblique.
 - Jusqu'à la v4 les murs du beffroi mis à l'ombre se dessinaient à l'envers, donc pas du tout : on voyait au travers. `Masses.face` juge le dessous d'une face sur sa vraie normale ; `test/t823-eglise.test.mjs` tire des rayons depuis la place, ses quatre essais échouent sur la v4.
 - Limites : dos non bâtis (invisibles de la place) ; flancs de la nef et de la mairie peints, leurs vitres très bleues en vue rasante ; arcs-boutants absents ; décor sculpté simplifié [S] ; feuillage devant la rose de l'église ; pas de niveau de détail.
-- Budget v5 : 1 359 364 octets (65 %), 37 754 triangles, 19 appels, textures 20,8 Mio (87 %).
+- Budget v5 : 1 359 120 octets (65 %), 37 797 triangles, 19 appels, textures 20,8 Mio (87 %).
 
 ## Reste à dessiner
 

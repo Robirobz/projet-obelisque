@@ -250,10 +250,10 @@ class Eglise:
         t = brise(h, 1.45, 0.3, 4.9, 2.9, 7); f.mur(0, 11.3, [t]); f.creux(t, 0.9, 0.35, 'porche-l', st=(0.1, 0, 0.9, 0.9)); s, z = f.archivolte(t, 0.42, 0.24, pointe=1.1, pied=0.6); self.fleuron(M, x0 - 0.14, C, z - 0.15, 1.0)
         for s in (-1, 1): y = C + s * 2.25; M.bloc(x0 - 0.3, y - 0.27, x0, y + 0.27, 2.0, 6.0, e, 'snob', nb={'o': (1, 'niche')}); M.prisme(x0 - 0.1, y, 0.32, 0.02, 6.0, 7.4, 4, e)
         L = [brise(h + s * 1.05, 0.72, 12.9, 14.9, 1.1, 5) for s in (-1, 1)]; o = oeil(h, 1.0, 17.7, 8); f.mur(11.3, 16.3, L); f.mur(16.3, 19.7, [o])
-        for t in L: f.creux(t, 0.4, 0.12, 'lanc'); f.archivolte(t, 0.2, 0.12, pied=0.8)
-        f.creux(o, 0.35, 0.05, 'cadran', ou=None); f.archivolte(o, 0.28, 0.14, 'arc-m', ferme=True)
+        for t in L: f.creux(t, 0.4, 0.12, 'lanc'); f.archivolte(t, 0.2, 0.12, pied=0.8, dessous=False)
+        f.creux(o, 0.35, 0.05, 'cadran', ou=None); f.archivolte(o, 0.28, 0.14, 'arc-m', ferme=True, dessous=False)
         for g, k in (((x1, C + h), (x0, C + h)), ((x0, C - h), (x1, C - h))):
-            p = Pan(M, g, k, e); t = brise(p.L / 2, 1.3, 1.6, 6.0, 2.2, 4); q = brise(p.L / 2, 1.1, 12.9, 15.6, 1.6, 4); p.mur(0, 11.3, [t]); p.creux(t, 0.4, 0.15, 'verr'); p.archivolte(t, 0.32, 0.16, pied=0.4); p.mur(11.3, 19.7, [q]); p.creux(q, 0.4, 0.12, 'lanc'); p.archivolte(q, 0.25, 0.14, pied=0.4)
+            p = Pan(M, g, k, e); t = brise(p.L / 2, 1.3, 1.6, 6.0, 2.2, 4); q = brise(p.L / 2, 1.1, 12.9, 15.6, 1.6, 4); p.mur(0, 11.3, [t]); p.creux(t, 0.4, 0.15, 'verr'); p.archivolte(t, 0.32, 0.16, pied=0.4, dessous=False); p.mur(11.3, 19.7, [q]); p.creux(q, 0.4, 0.12, 'lanc'); p.archivolte(q, 0.25, 0.14, pied=0.4, dessous=False)
         tour = [(x1, C + h), (x0, C + h), (x0, C - h), (x1, C - h)]; k = 0.3; q = [(x1, C + h + k), (x0 - k, C + h + k), (x0 - k, C - h - k), (x1, C - h - k)]
         self.suivre(M, tour, 1.3, LARMIER, e)
         for z in (11.0, 19.4): self.suivre(M, tour, z, CORNICHE, e); [self.garde(M, g, r, z + 0.42, 1.15, 'bal-g', e) for g, r in zip(q, q[1:])]
