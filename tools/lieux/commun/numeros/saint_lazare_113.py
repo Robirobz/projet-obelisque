@@ -49,8 +49,8 @@ def tube(c):
 
 def images():
     r = {'113-c' + c: tube(c) for c in sorted(set(NOM))}
-    h = Panneau(1.0, H_B, 40, NOIR); h.rect(0, 0.018, 1.0, 0.034, OR); h.rect(0, H_B - 0.034, 1.0, H_B - 0.018, OR)
-    for k in range(10): h.rect(0.06 + 0.09 * k, 0.11, 0.09 + 0.09 * k, H_B - 0.11, (110, 94, 62))
+    h = Panneau(L_F, H_B, 40, NOIR); h.rect(0, 0.018, L_F, 0.034, OR); h.rect(0, H_B - 0.034, L_F, H_B - 0.018, OR)  # à la largeur posée : sans étirement
+    for k in range(10): h.rect(L_F * (0.06 + 0.09 * k), 0.11, L_F * (0.09 + 0.09 * k), H_B - 0.11, (110, 94, 62))
     r['113-peigne'] = h.fini()
     f = Panneau(L_F, H_F, 40, (14, 14, 16)); c, t = (112, 115, 120), f.k                  # la frise de fer : cadres et volutes fines, gris sur noir
     f.rect(0, 0, L_F, 0.03, c); f.rect(0, H_F - 0.03, L_F, H_F, c)
@@ -85,7 +85,7 @@ def morillard(F, s0, s1, H):
     for a, b in ((0.0, 0.2), (9.35, 9.55), (11.2, 11.4)): F.pan(X(a), X(b), 0.0, zh, 0.09, ANTHRA)
     F.joue(s0, -0.03, 0.09, 0.0, H, ANTHRA, -1); F.joue(s1, -0.03, 0.09, 0.0, H, ANTHRA, 1)
     # les baies : fond sombre en retrait, la glace, montants fins, l'imposte, les cartes
-    a, b = X(0.2), X(9.35); aplat(F, a, b, zs, zh, -0.3, '113-fond'); F.plat(a, b, -0.3, 0.02, zs, ANTHRA); F.verre(a, b, zs, zh, 0.0, False)
+    a, b = X(0.2), X(9.35); aplat(F, a, b, zs, zh, -0.6, '113-fond'); F.plat(a, b, -0.6, 0.02, zs, ANTHRA); F.joue(a, -0.6, 0.0, zs, zh, FOND, 1); F.joue(b, -0.6, 0.0, zs, zh, FOND, -1); F.verre(a, b, zs, zh, 0.0, False)
     for k in range(1, 10): m = 0.2 + 0.915 * k; F.pan(X(m) - 0.022, X(m) + 0.022, zs, zh, 0.035, FER)
     F.pan(a, b, 2.2, 2.24, 0.036, FER); F.pan(a, b, zs, zs + 0.04, 0.036, FER)
     for m in (1.57, 5.23, 8.89): F.mur(X(m) - 0.18, X(m) + 0.18, 1.08, 1.58, 0.045, '113-carte')
