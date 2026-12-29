@@ -523,9 +523,6 @@ The owner asked (17 Dec) for one long autonomous night session to finish every t
 - T26 « camion » view stays ≈ +8 % frame time after the fixes: accepted. The truck itself costs ~0; the extra is 4–5 far-detail people gathered in that one view (same crowd size; the island view got 6 % cheaper). The perf guard still thins the crowd if needed.
 
 ## Tâches terminées
-| T733 | Grand Prix on the Champs-Élysées (owner, 28–29 Dec; with T734, T735, T736b, T737b, T756) | done | builder | `jeu.md`. Left: online (B1063), render tests (B1064), frame time, which place fails on his phone |
-| T759 | Grand Prix: DRS button, 232 spectators, two waving flags, « Quitter » (owner, 29 Dec) | done | builder-gameplay | `jeu.md`. DRS within 1 s behind a rival, four zones, not on lap 1. Green flag waves 8 s from the green light, chequered from the leader's last 250 m on; at rest otherwise. Not seen on an iPhone; frame time, `passage.mjs`, `noel.mjs` not run |
-| T757 | README, CONTRIBUTING, `design.md` brought up to date for players and contributors | done | builder | Not checked: live page, server |
 | T733 | Grand Prix on the Champs-Élysées (owner, 28–29 Dec; with T734, T735, T736b, T737b, T756) | done | builder | PR #335. Left: B1063, B1064 |
 | T759 | Grand Prix: DRS button, 232 spectators, two waving flags, « Quitter » (owner, 29 Dec) | done | builder-gameplay | PR #335 |
 | T760 | Loading screen: phrases never cut, the street of the drawing is the bar (owner, 29 Dec) | done | builder-visual | PR #338 |

@@ -23,23 +23,12 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 
 | ID | Task | Status | Owner | Notes |
 |---|---|---|---|---|
+| T766 | CI: a PR runs only the tests its change can break, build alongside (owner, 29 Dec) | review | builder | `tests.md`. Under 2 min: 8 of 40 past PRs; full run ≈ 4 min. |
 | T761 | Grand Prix: leaving it shows « back to Paris », not the chequered card (owner, 29 Dec) | review | builder-gameplay | `jeu.md`. Not seen in game or iPhone |
 | T762 | Grand Prix: 3 stretches twice as wide (owner, 29 Dec) | review | builder-visual | 26 m over 120, 131, 159 m. Left: frame time, iPhone |
-| T763 | GP: faster AI racers | review | builder | `jeu.md` |
+| T763 | Grand Prix: AI racers about 10 s a lap faster (owner, 29 Dec) | review | builder-gameplay | `jeu.md`. Best laps 98.6 to 111.3 s simulated. Not seen in game. Follow-up B1138 |
 | T764 | Grand Prix online: waiting room, 2 to 8 (owner, 29 Dec) | review | builder | Remains: redeploy server, two iPhones, `multi` |
 | T765 | Grand Prix: absolute record of the best lap (owner, 29 Dec) | review | builder-gameplay | `reseau.md`. Remains: redeploy the server. Unseen on iPhone |
-| T743 | HD fronts: unlit inside, same look. Owner sees no difference (29 Dec). Frame time ×0.86, ×0.96 (10 m). Left: fresh-eyes review, iPhone | review | builder-devanture | T737; `devantures-hd.md` |
-| T760 | Loading screen: phrases never cut, the street of the drawing is the bar (owner, 29 Dec) | review | builder-visual | `performance.md`. Not seen on iPhone or WebKit |
-| T740 | `paix`: the other façades | todo | builder-visual | Textures full (`docs/lieux/paix.md`) |
-| T751 | Godot no. 41, Sonnet front agent (`devantures.md`); then assemble | doing | builder-devanture-simple | T746 |
-| T580 | Louvre follow-ups (owner, 27 Dec) | review | builder-visual | PR #319, #320 reviewed; B1070 last. What is left for a player: B1120, B1121, B1122, the rest in `louvre.md`. iPhone, frame time not verified. B876: evocations kept unless the owner says otherwise |
-| T731 | Rue d'Amsterdam open again (`havre.md`) | review | builder-visual | - |
-| T730 | Clichy ground (`clichy.md`) | review | builder-visual | - |
-| T650 | Server beyond 2,000 m (B913): `BORNE_M` 3,500 (positions, climbs), `ZONES_PROTO` 14, the six places at `proto` 14. Server redeployed on 28 Dec. Not run: `multi`, live server | review | builder-gameplay | T710 |
-| B1010 | `fayette`: bare corner wall (`angles_arrondis`) | review | | T651 |
-| B1011 | Shop names of the Maubeuge places: search homonyms, replace the common ones | review | builder | T710. `fayette` v4: names searched, 12 changed; 135 of sud and `peletier` unsearched (B962). INPI not reachable. |
-| B949 | Glazed office façade, plain ground floors | review | builder-visual | T651 |
-| T766 | CI: a PR runs only the tests its change can break, build alongside (owner, 29 Dec) | review | builder | `tests.md`. Under 2 min: 8 of 40 past PRs; full run ≈ 4 min. |
 | T743 | HD fronts: unlit inside, same picture. Owner sees no difference (29 Dec). Frame time ×0.86 (one shop full screen), ×0.96 (10 m). Left: fresh-eyes review, iPhone | review | builder-devanture | T737; `devantures-hd.md` |
 | T740 | `paix`: the other façades | todo | builder-visual | Textures full (`docs/lieux/paix.md`) |
 | B961 | `fayette`: step 3b leftovers (`fayette.md`) | todo | | T651 |
@@ -310,11 +299,7 @@ Owner, 23 Dec: everything about multiplayer and the server deployment is for lat
 | B1078 | (T710) `havre` v21 and `haussmann` v21: rebuilding them with unchanged tools gives another pack (neighbour views and some posts older than the tools; `haussmann` also has `opera` v14 to pick up): rebuild both with `--tours`, bump, compare | todo |
 | B1112 | (B1101) Loose leaf tufts, small trees: shared model, 19 packs | todo |
 | B1113 | (B1101) Façade piece drawn twice, 8 cm apart, `maubeuge3` (-58; 417) | todo |
+| B1138 | (T763) AI racers pass 0 to 2 times a race in the three wide stretches: too few | doing |
+| B1140 | (T764) Online: racers also stand, with their name, by the cabin | doing |
 | B1085 | (T738) Ouvrir `paix` : raccord avec `vendome` (`docs/lieux/paix.md`), bras Capucines/Casanova et hôtels d'angle | todo |
-| B1128 | (review of PR #336) Hop off the Louvre glass, follow-up: wiring tested through the game's step; the 0.6 s is continuous; 2 s of patience when steering would free the car; search spread over steps (4.8 to 1.8 ms at worst); unneeded hops 55 of 159 to 37 of 139; motorbike hop median 20 to 11 m. Cars still hop about 23 m: basins on all sides, no nearer place. Camera setback restarts when changing car. Left: post-merge review; not verified: iPhone, rendering tests | review |
-| B925 | T650: a place added after a server redeploy at `ZONES_PROTO` 12 opens on a server that lacks it: redeploy after all six, or raise the level | todo |
-| B1063 | (T733) Grand Prix online | todo |
 | B1064 | (T733) browser test of it | todo |
-| B1133 | (T764) Online race: names, same car colours | review |
-| B1138 | T763: few wide-part passes | todo |
-| B1140 | (T764) Racers still seen by the cabin | todo |
