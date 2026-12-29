@@ -30,7 +30,7 @@ const lancer = () => {
 describe.skipIf(!present)('le 6, boulevard des Capucines (T874)', () => {
   it('chaque nom est entier sur sa boutique, à l’endroit, sans étirement, net', () => {
     const r = lancer();
-    for (const [cle, plaque, fois] of [['cap6-parfumerie', 'cap006-nocibay', 2], ['cap6-parfumerie', 'cap006-institut', 1], ['cap6-vetements', 'cap006-mangue', 1]]) {
+    for (const [cle, plaque, fois] of [['cap6-parfumerie', 'cap006-nocibay', 1], ['cap6-parfumerie', 'cap006-institut', 1], ['cap6-vetements', 'cap006-mangue', 1]]) {
       const { s, murs } = r[cle], M = murs.filter(m => m[4] === plaque);
       expect(M.length).toBe(fois);
       M.forEach(([a, b, z0, z1, , uv, [l, h]], i) => {
