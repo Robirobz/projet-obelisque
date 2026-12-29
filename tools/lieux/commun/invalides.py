@@ -12,7 +12,7 @@ import facades as FC
 import gare as GA
 import invalides_atlas as AT
 import zones_outils as ZO
-from invalides_facades import ARDOISE, BOIS, BRONZE, COUR, FOND, IF, NORD, OCRE, OR, PALE, PIERRE, PLOMB, QUAI, SALE, SUD, Facades, Feuille
+from invalides_facades import ARDOISE, BOIS, BRONZE, COUR, FOND, HAUT, IF, NORD, OCRE, OR, PALE, PIERRE, PLOMB, QUAI, SALE, SUD, Facades, Feuille
 from repere import Repere, oreilles
 from zones_outils import ReliefRenvoi, lin
 
@@ -95,10 +95,11 @@ class Aiguille(Lit):
 
     def suivre(self, nom): self.ici = nom
 
-    def feuille(self, mat): return self.parts.setdefault((self.ici, mat), None) or self.parts.__setitem__((self.ici, mat), Feuille(self.o)) or self.parts[self.ici, mat]
-
-    @property
-    def baies(self): return self.feuille('z-monument-baies')
+    def poser(self, mat, pts, uvs, n, ks):
+        """Une face texturée, dans la feuille de son exposition : une teinte par exposition (`AT.EXPOSITIONS`), sans quoi le ciel bleuit la pierre à l'ombre."""
+        q = n[0] / math.sqrt(sum(v * v for v in n)); cle = ('soleil' if q > 0.3 else 'ciel' if q < -0.3 else 'ombre', mat)
+        if cle not in self.parts: self.parts[cle] = Feuille(self.o)
+        self.parts[cle].poser(pts, uvs, n, ks)
 
     def plan(self, pts, c, vers=None, k=1.0, normales=None, ks=None):
         if c == PIERRE and not normales and self.assises(pts, vers, k, ks): return
@@ -110,7 +111,7 @@ class Aiguille(Lit):
         """Une face droite de pierre nue : ses assises continuent d'une face à l'autre, elles viennent de la place du point (5,12 × 4 m)."""
         a, b, d = pts[:3]; u, v = [[q[i] - a[i] for i in range(3)] for q in (b, d)]; n = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]]; l = math.sqrt(sum(q * q for q in n))
         if l < 1e-6 or abs(n[2]) > 0.1 * l: return False
-        s = -1 / l if vers and sum(p * q for p, q in zip(n, vers)) < 0 else 1 / l; n = [q * s for q in n]; U = [(p[1] * n[0] - p[0] * n[1]) / 5.12 for p in pts]; m = math.floor(min(U)); self.feuille('z-monument-assises').poser(pts, [(q - m, p[2] / 4.0) for q, p in zip(U, pts)], n, [k * q for q in ks or [1.0] * len(pts)]); return True
+        s = -1 / l if vers and sum(p * q for p, q in zip(n, vers)) < 0 else 1 / l; n = [q * s for q in n]; U = [(p[1] * n[0] - p[0] * n[1]) / 5.12 for p in pts]; m = math.floor(min(U)); self.poser('assises', pts, [(q - m, p[2] / 4.0) for q, p in zip(U, pts)], n, [k * q for q in ks or [1.0] * len(pts)]); return True
 
 
 class Invalides(Facades, B.Brouillon):
@@ -171,6 +172,7 @@ class Invalides(Facades, B.Brouillon):
     def boite_mur(self, o, t, n, a, z0, b, z1, d0, d1, c, faces='fgdhb', k=1.0):
         """Une boîte accrochée à un mur, de `d0` à `d1` en avant : f face, g et d joues, h dessus, b dessous."""
         P = lambda s, d, z: (o[0] + t[0] * s + n[0] * d, o[1] + t[1] * s + n[1] * d, z); Q = self.Q
+        if z1 > HAUT: faces = faces.replace('h', '')
         if 'f' in faces: Q.plan([P(a, d1, z0), P(b, d1, z0), P(b, d1, z1), P(a, d1, z1)], c, (*n, 0), k)
         if 'g' in faces: Q.plan([P(a, d0, z0), P(a, d1, z0), P(a, d1, z1), P(a, d0, z1)], c, (-t[0], -t[1], 0), k)
         if 'd' in faces: Q.plan([P(b, d0, z0), P(b, d1, z0), P(b, d1, z1), P(b, d0, z1)], c, (t[0], t[1], 0), k)
@@ -205,12 +207,12 @@ class Invalides(Facades, B.Brouillon):
             pts = [(x + r0 * a, y + r0 * b, z0), (x + r0 * e, y + r0 * f, z0), (x + r1 * e, y + r1 * f, z1), (x + r1 * a, y + r1 * b, z1)]
             self.Q.plan(pts, c, (math.cos(m), math.sin(m), s), k, [N[i], N[i + 1], N[i + 1], N[i]], ks)
 
-    def colonne(self, x, y, z0, z1, r, n=9, c=PALE, base=True):
-        """Une colonne : plinthe, fût galbé, chapiteau évasé et son tailloir."""
+    def colonne(self, x, y, z0, z1, r, n=9, c=PALE, base=True, haute=False):
+        """Une colonne : plinthe, fût galbé, chapiteau évasé et son tailloir (`haute` : vue de loin, un seul dé pour les deux)."""
         Q = self.Q; h = r * 1.9
         if base: Q.bloc(x - 1.35 * r, y - 1.35 * r, x + 1.35 * r, y + 1.35 * r, z0, z0 + 0.6 * r, c, 'hsnoe'); self.rond(x, y, 1.2 * r, r, z0 + 0.6 * r, z0 + 1.1 * r, n, c)
-        self.rond(x, y, r, 0.86 * r, z0 + (1.1 * r if base else 0), z1 - h, n, c, ks=[0.92, 0.92, 1.0, 1.0]); self.rond(x, y, 0.88 * r, 1.3 * r, z1 - h, z1 - 0.3 * r, 6, c, 0.94)
-        Q.bloc(x - 1.35 * r, y - 1.35 * r, x + 1.35 * r, y + 1.35 * r, z1 - 0.3 * r, z1, c, 'snoe')
+        self.rond(x, y, r, 0.86 * r, z0 + (1.1 * r if base else 0), z1 - h, n, c, ks=[0.92, 0.92, 1.0, 1.0]); _ = haute or self.rond(x, y, 0.88 * r, 1.3 * r, z1 - h, z1 - 0.3 * r, 6, c, 0.94)
+        q = 1.2 if haute else 1.35; Q.bloc(x - q * r, y - q * r, x + q * r, y + q * r, z1 - (h if haute else 0.3 * r), z1, c, 'snoe')
 
     def pilastre(self, o, t, n, s, l, z0, z1, d=0.0, e=0.3):
         self.boite_mur(o, t, n, s - l, z0, s + l, z1 - 1.0, d, d + e, PALE, 'fgd'); self.boite_mur(o, t, n, s - l * 1.2, z1 - 1.0, s + l * 1.2, z1, d, d + e * 1.6, PALE, 'fgdb')
@@ -247,7 +249,7 @@ class Invalides(Facades, B.Brouillon):
         Q.bloc(x - lx + 0.5 * dx, y - ly + 0.5 * dy, x + lx + 0.5 * dx, y + ly + 0.5 * dy, 0.6, 1.05, BRONZE, 'hsnoe')
 
     def souche(self, x, y, z, lx=1.6, ly=0.8, h=3.0):
-        self.Q.bloc(x - lx / 2, y - ly / 2, x + lx / 2, y + ly / 2, z, z + h, BRIQUE, 'snoe'); self.Q.bloc(x - lx / 2 - 0.15, y - ly / 2 - 0.15, x + lx / 2 + 0.15, y + ly / 2 + 0.15, z + h, z + h + 0.35, PALE, 'hsnoe')
+        self.Q.bloc(x - lx / 2, y - ly / 2, x + lx / 2, y + ly / 2, z, z + h, BRIQUE, 'snoe'); self.Q.bloc(x - lx / 2 - 0.15, y - ly / 2 - 0.15, x + lx / 2 + 0.15, y + ly / 2 + 0.15, z + h, z + h + 0.35, PALE, 'snoe')
 
     def bordurer(self, P, l=0.32, h=0.1):
         """La bordure de pierre d'une pelouse : elle cache le bord flou de la feuille de sol."""
@@ -297,12 +299,12 @@ class Invalides(Facades, B.Brouillon):
         self.masse(-7.5, SUD + 4, 7.5, 345.0, 25.8, 9.5, faces='oe'); self.masse(-14.0, SUD + 6, 14.0, 342.0, 15.0, 0, faces='oe')
         for s in (-1, 1):
             Q = self.Q; Q.plan([(s * 14, SUD + 6, 15.0), (s * 14, 342, 15.0), (s * 7.5, 342, 18.6), (s * 7.5, SUD + 6, 18.6)], ARDOISE, (s, 0, 1))
-            self.travees((s * 14.0, SUD + 8), (0, 1), (s, 0), 62.0, [(8.0, 12.0, 1.2, 1.2, 'eglise')], 7.0); self.travees((s * 7.5, SUD + 8), (0, 1), (s, 0), 62.0, [(19.4, 22.8, 1.1, 1.1, 'eglise')], 7.0)
+            self.travees((s * 14.0, SUD + 8), (0, 1), (s, 0), 62.0, [(8.0, 12.0, 1.2, 1.2, 'eglise')], 7.0, seg=5); self.travees((s * 7.5, SUD + 8), (0, 1), (s, 0), 62.0, [(19.4, 22.8, 1.1, 1.1, 'eglise')], 7.0, seg=4)
             self.rond(s * 12.1, 345.0, 4.7, 4.7, 0, 15.0, 12, PIERRE); self.rond(s * 12.1, 345.0, 5.0, 3.6, 15.0, 17.6, 12, PLOMB); self.rond(s * 12.1, 345.0, 3.6, 0.2, 17.6, 19.0, 12, PLOMB)
             # murs du corridor : 32,3 et 37,7 m de l'axe
             for a, b, y0 in ((31.0, 32.4, SUD), (37.6, 39.0, SUD - 9)):
                 x0, x1 = sorted((s * a, s * b)); f = 'e' if (s > 0) == (a < 34) else 'o'; self.masse(x0, y0, x1, 338.4, 7.0, 0, PIERRE, faces=('oe'.replace(f, '') if a < 34 else '') + 'sn')
-                o, n = (s * (32.4 if a < 34 else 37.6), y0), (s if a < 34 else -s, 0); L = 338.4 - y0; k = round(L / 4.9); self.percer(o, (0, 1), n, 0, L, 0, 7.0, [(L * (i + 0.5) / k, 0.95, 1.2, 4.0, 0.35, 'croisee_b' if i % 3 == 1 else 'croisee') for i in range(k)], prof=0.3, seg=3, bas=0.78, cle=a > 34); self.boite_mur(o, (0, 1), n, 0, 5.3, 338.4 - y0, 5.6, 0, 0.12, PALE, 'fhb')
+                o, n = (s * (32.4 if a < 34 else 37.6), y0), (s if a < 34 else -s, 0); L = 338.4 - y0; k = round(L / 5.7); self.percer(o, (0, 1), n, 0, L, 0, 7.0, [(L * (i + 0.5) / k, 0.95, 1.2, 4.3, 0, 'croisee_b' if i % 3 == 1 else 'croisee') for i in range(k)], prof=0.3, bas=0.78, cle=a > 34); self.boite_mur(o, (0, 1), n, 0, 5.3, 338.4 - y0, 5.6, 0, 0.12, PALE, 'fhb')
             for x0, y0, x1, y1 in ((39.0, 278.0, 134.0, 292.0), (39.0, 390.0, 134.0, 404.0), (52.0, 292.0, 66.0, 390.0), (50.0, 262.0, 99.0, 278.0), (85.0, FOND, 99.0, 262.0)):
                 a, b = sorted((s * x0, s * x1)); self.masse(a, y0, b, y1, 15.0, 5.0, mur=False)
             # les fenêtres des ailes basses qui regardent le Dôme (encadrements : étape 2)
@@ -358,7 +360,7 @@ class Invalides(Facades, B.Brouillon):
             self.entablement(o, t, N, -7.25, 7.25, z0, z1, 4.1, 0.95, 'gd', m); Q.plan([(-7.25, 408.6, z0), (7.25, 408.6, z0), (7.25, 414.3, z0), (-7.25, 414.3, z0)], SALE, (0, 0, -1), 0.6)
             for s in (-1, 1): a, b = sorted((s * 7.25, s * 13.5)); Q.plan([(a, CENTRE, z0), (b, CENTRE, z0), (b, 412.3, z0), (a, 412.3, z0)], SALE, (0, 0, -1), 0.65)
         for s in (-1, 1):
-            for x, y in ((3.6, 413.5), (6.3, 413.5), (7.9, 411.6), (12.3, 411.6)): self.colonne(s * x, y, 2.3, 13.1, 0.74, 8); self.colonne(s * x, y, 17.0, 28.0, 0.66, 8, base=False)
+            for x, y in ((3.6, 413.5), (6.3, 413.5), (7.9, 411.6), (12.3, 411.6)): self.colonne(s * x, y, 2.3, 13.1, 0.74, 8); self.colonne(s * x, y, 17.0, 28.0, 0.66, 7, base=False, haute=True)
             u = (s, 0); self.boite_mur(o, u, N, 2.7, 0, 7.2, 2.3, 0, 4.4, PALE, 'fgdh'); self.boite_mur(o, u, N, 7.2, 0, 13.4, 2.3, 0, 2.4, PALE, 'fdh')
             self.boite_mur(o, u, N, 2.7, 15.4, 7.2, 17.0, 0, 4.2, PALE, 'fgdh'); self.boite_mur(o, u, N, 7.2, 15.4, 13.2, 17.0, 0, 2.2, PALE, 'fdh')
             self.boite_mur((s * 13.5, 402.0), (0, 1), (s, 0), 0, 28.0, 10.0, 31.0, 0, 0, PIERRE, 'f'); self.pan((s * 7.25, CENTRE), (0, 1), (s, 0), 0, 28.0, 4.0, 31.0, PIERRE)
@@ -386,7 +388,7 @@ class Invalides(Facades, B.Brouillon):
         for i in range(12):
             w = TRAVEE * i; m = (math.cos(w), math.sin(w)); t = (-m[1], m[0]); fort = i % 3 != 0; rc = 15.9 if fort else 14.9; p = (0.0, cy)
             if fort: self.boite_mur(p, t, m, -1.9, 34.2, 1.9, 45.6, 13.5, 15.0, PIERRE, 'fgd')
-            for s in (-0.95, 0.95): self.colonne(m[0] * rc + t[0] * s, cy + m[1] * rc + t[1] * s, 34.2, 45.6, 0.62, 7, base=False)
+            for s in (-0.95, 0.95): self.colonne(m[0] * rc + t[0] * s, cy + m[1] * rc + t[1] * s, 34.2, 45.6, 0.62, 6, base=False, haute=True)
             if fort: self.boite_mur(p, t, m, -2.0, 45.6, 2.0, 47.0, 13.5, 16.7, PALE, 'fgdb'); self.boite_mur(p, t, m, -2.4, 47.0, 2.4, 47.8, 13.5, 17.3, PALE, 'fgdbh')
             # contrefort en volute de l'attique et son pot à feu
             V = [(12.9, 48.0), (16.0, 48.0), (15.6, 49.4), (14.1, 50.6), (13.6, 53.6), (12.9, 54.4)]
@@ -399,8 +401,8 @@ class Invalides(Facades, B.Brouillon):
         couronne(13.4, 55.0, 55.4, PALE, 14.2); couronne(14.2, 55.4, 56.0); Q.prisme(0, cy, 14.2, 14.2, 56.0, 56.0, 20, PALE, True)
         # coupole : plomb, bague d'or, côtes doubles, trophées empilés entre deux côtes
         prof = [(13.1, 56.0), (13.0, 58.6), (12.4, 61.6), (11.1, 64.8), (9.0, 67.8), (6.6, 70.0), (4.6, 71.2)]; pente = [math.atan2(b[0] - a[0], b[1] - a[1]) for a, b in zip(prof, prof[1:])]
-        for (r0, z0), (r1, z1) in zip(prof, prof[1:]): self.rond(0, cy, r0, r1, z0, z1, 30, PLOMB)
-        self.rond(0, cy, 13.3, 13.25, 56.0, 57.0, 30, OR); rayon = lambda z: float(np.interp(z, [q[1] for q in prof], [q[0] for q in prof]))
+        for (r0, z0), (r1, z1) in zip(prof, prof[1:]): self.rond(0, cy, r0, r1, z0, z1, 24, PLOMB)
+        self.rond(0, cy, 13.3, 13.25, 56.0, 57.0, 24, OR); rayon = lambda z: float(np.interp(z, [q[1] for q in prof], [q[0] for q in prof]))
         for i in range(12):
             w = TRAVEE * i; m = (math.cos(w), math.sin(w))
             for ((r0, z0), (r1, z1)), e in zip(zip(prof, prof[1:]), pente):
@@ -485,8 +487,8 @@ class Invalides(Facades, B.Brouillon):
     def fond_sud(self):
         """Les immeubles de l'avenue de Tourville, derrière le parterre sud : un seul front du relevé, hauteur commune, fenêtres posées (il portait à lui seul la feuille de façades)."""
         o, t, n = (112.5, 469.7), (-1, 0), (0, -1); self.masse(-112.5, 469.7, 112.5, 482.0, 19.9, 4.5, faces='s')
-        for i in range(60):
-            s = 1.875 + 3.75 * i; self.rect('grand', o, t, n, s - 1.2, 0.1, s + 1.2, 3.9, 0.03, 0.85)
+        for i in range(45):
+            s = 5.0 * (i + 0.5); self.rect('grand', o, t, n, s - 1.2, 0.1, s + 1.2, 3.9, 0.03, 0.85)
             for z in (5.2, 9.0, 12.8, 16.3): self.rect('croisee_b' if (i * 5 + int(z)) % 4 == 1 else 'croisee', o, t, n, s - 0.65, z, s + 0.65, z + 2.4, 0.03, 0.95)
         for z in (4.4, 8.3, 15.6): self.boite_mur(o, t, n, 0, z, 225.0, z + 0.3, 0, 0.35, PALE, 'fhb')
 
@@ -494,7 +496,10 @@ class Invalides(Facades, B.Brouillon):
         super()._matieres(mailles, textures, mats, copies)
         # l'atlas des façades communes (11 Mio) ne servait qu'au front du fond, redessiné ici
         mailles[:] = [e for e in mailles if not e['mat'].startswith('z-mur')]; mats[:] = [e for e in mats if not e['nom'].startswith('z-mur')]; pris = {v for e in mats for v in e['tex'].values()}; textures[:] = [e for e in textures if e['nom'] in pris or not e['nom'].startswith('facade')]
-        noms = {'t111-quai': 'pierre', 'vcFlatP': 'lisse', 'z-monument-baies': 'baies', 'z-monument-assises': 'assises'}; mailles += [dict(nom='%s-%s-%s' % (self.nom, ou, noms[mat]), mat=mat, m=m) for (ou, mat), m in self.Q.parts.items()]; textures += AT.textures(); mats += AT.MATS
+        for (ou, mat), m in self.Q.parts.items():
+            if ou in AT.EXPOSITIONS: mailles.append(dict(nom='%s-%s-%s' % (self.nom, mat, ou), mat='z-monument-%s-%s' % (mat, ou), m=m))
+            else: mailles.append(dict(nom='%s-%s-%s' % (self.nom, ou, {'t111-quai': 'pierre', 'vcFlatP': 'lisse'}[mat]), mat=mat, m=m))
+        textures += AT.textures(); mats += AT.MATS
 
 
 def construire(nom, fiche):

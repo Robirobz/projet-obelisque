@@ -117,12 +117,12 @@ def assises():
     for i in range(8):
         coupes = [round((k + 0.5 * (i % 2) + r.uniform(-0.13, 0.13)) * n / 4) for k in range(4)]; bande = (y // a) == i
         for u, v in zip(coupes, coupes[1:] + [coupes[0] + n]):
-            q = bande & ((((x - u) % n) < (v - u))); t[q] *= 1 + 0.045 * r.randn(); ch[q] += 0.02 * r.randn()
+            q = bande & ((((x - u) % n) < (v - u))); t[q] *= 1 + 0.025 * r.randn(); ch[q] += 0.007 * r.randn()
             j = bande & (((x - u) % n) < 1.5); t[j] *= 0.80
         t[(y % a == 0) & bande] *= 0.76; t[(y % a == 1) & bande] *= 0.9; t[(y % a == a - 1) & bande] *= 1.05
     def bruit(px, py):
         g = np.fft.rfft2(r.randn(n, n)); fy, fx = np.fft.fftfreq(n)[:, None], np.fft.rfftfreq(n)[None]; b = np.fft.irfft2(g * np.exp(-2 * math.pi ** 2 * ((fx * px) ** 2 + (fy * py) ** 2)), (n, n)); return b / b.std()
-    t *= 1 + 0.028 * bruit(0.7, 0.7) + 0.03 * bruit(14, 14) + 0.028 * bruit(4, 60) + 0.02 * bruit(60, 40); c = np.array(PIERRE, float) * t[..., None]; c[..., 0] *= 1 + ch; c[..., 2] *= 1 - ch
+    t *= 1 + 0.028 * bruit(0.7, 0.7) + 0.02 * bruit(14, 14) + 0.022 * bruit(4, 60) + 0.018 * bruit(60, 40); c = np.array(PIERRE, float) * t[..., None]; c[..., 0] *= 1 + ch; c[..., 2] *= 1 - ch
     return np.clip(c, 0, 255).astype(np.uint8)
 
 
@@ -145,6 +145,8 @@ def uv(nom, a, b):
     x, y, w, h = CARREAUX[nom][:4]; return (x + 0.6 + (w - 1.2) * a) / W, 1 - (y + h - 0.6 - (h - 1.2) * b) / H
 
 
-GAIN = [1.0, 1.0, 1.0]
-MATS = [dict(nom='z-monument-baies', base='t38-vitres', tex={'map': 'invalides', 'roughnessMap': 'invalides-m', 'metalnessMap': 'invalides-m'}, coul=GAIN),
-        dict(nom='z-monument-assises', base='t38-vitres', tex={'map': 'assises', 'roughnessMap': 'assises-m', 'metalnessMap': 'assises-m'}, coul=GAIN)]      # `z-monument` : ce que `caches.py` sait élaguer
+# teintes par exposition, calées sur captures contre les murs lisses du même lieu : (assises, baies)
+EXPOSITIONS = dict(soleil=([1.9, 1.9, 2.0], [1.7, 1.7, 1.7]), ombre=([1.8, 1.65, 1.36], [1.6, 1.5, 1.25]), ciel=([2.3, 1.56, 0.86], [1.9, 1.35, 0.85]))
+# `z-monument` : ce que `caches.py` sait élaguer
+MATS = [dict(nom='z-monument-%s-%s' % (mat, ou), base='t38-vitres', tex={'map': im, 'roughnessMap': im + '-m', 'metalnessMap': im + '-m'}, coul=c)
+        for ou, teintes in EXPOSITIONS.items() for mat, im, c in zip(('assises', 'baies'), ('assises', 'invalides'), teintes)]

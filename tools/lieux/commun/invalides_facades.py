@@ -9,7 +9,7 @@ import zones_outils as ZO
 from repere import oreilles
 from zones_outils import Maille
 
-PIERRE, PALE, SALE, OMBRE = (208, 196, 170), (224, 214, 192), (182, 169, 144), (112, 104, 92)
+PIERRE, PALE, SALE = (208, 196, 170), (224, 214, 192), (182, 169, 144)
 ARDOISE, PLOMB, OR, BRONZE, BOIS, IF = (78, 84, 100), (92, 98, 108), (206, 164, 70), (74, 92, 76), (86, 64, 46), (44, 62, 40)
 OCRE, QUAI = (208, 190, 156), (181, 168, 143)
 # aile nord : nu de la façade, fond, égout ; porche : demi-passage, demi-pavillon
@@ -18,9 +18,11 @@ NORD, FOND, EGOUT, PORCHE, PAVILLON = 150.0, 170.0, 16.0, 3.2, 10.3
 COUR, SUD, ANGLE, PILE, PORTAIL = 31.8, 269.6, 4.8, 1.25, 7.6
 AVANT = 13.0; TRAVEE_COUR = (SUD - FOND - 2 * ANGLE - AVANT) / 20
 CANONS_COUR = [(-29.2, y) for y in (182.0, 191.0, 200.0, 209.0, 218.0, 227.0)]
+# au-dessus : hors de portée, une pièce y perd les faces que personne ne voit d'en bas
+HAUT = 4.5
 # contours des deux lucarnes sculptées, en mètres depuis l'axe et l'appui
-ARMURE = [(-1.0, 0), (1.0, 0), (1.05, 0.95), (1.2, 1.9), (1.05, 2.3), (0.6, 2.35), (0.42, 2.85), (0.45, 3.3), (0, 3.42), (-0.45, 3.3), (-0.42, 2.85), (-0.6, 2.35), (-1.05, 2.3), (-1.2, 1.9), (-1.05, 0.95)]
-CARTOUCHE = [(-1.3, 0), (1.3, 0), (1.32, 0.55), (1.12, 1.3), (0.55, 1.95), (0.3, 2.36), (-0.3, 2.36), (-0.55, 1.95), (-1.12, 1.3), (-1.32, 0.55)]
+ARMURE = [(-1.0, 0), (1.0, 0), (1.2, 1.9), (0.6, 2.35), (0.42, 3.3), (0, 3.42), (-0.42, 3.3), (-0.6, 2.35), (-1.2, 1.9)]
+CARTOUCHE = [(-1.3, 0), (1.3, 0), (1.15, 1.25), (0.3, 2.36), (-0.3, 2.36), (-1.15, 1.25)]
 
 
 class Feuille(Maille):
@@ -37,7 +39,7 @@ class Facades:
     # --------------------------------------------------------------- briques
     def carreau(self, nom, o, t, n, pts, cadre, d=0.0, k=1.0, ks=None):
         """Un polygone (le long du mur, hauteur) découpé dans un carreau étiré sur `cadre` = (a, z0, b, z1)."""
-        a, z0, b, z1 = cadre; self.Q.baies.poser([(o[0] + t[0] * s + n[0] * d, o[1] + t[1] * s + n[1] * d, z) for s, z in pts], [AT.uv(nom, (s - a) / (b - a), (z - z0) / (z1 - z0)) for s, z in pts], (*n, 0), ks or [k] * len(pts))
+        a, z0, b, z1 = cadre; self.Q.poser('baies', [(o[0] + t[0] * s + n[0] * d, o[1] + t[1] * s + n[1] * d, z) for s, z in pts], [AT.uv(nom, (s - a) / (b - a), (z - z0) / (z1 - z0)) for s, z in pts], (*n, 0), ks or [k] * len(pts))
 
     def rect(self, nom, o, t, n, a, z0, b, z1, d=0.0, k=1.0): self.carreau(nom, o, t, n, [(a, z0), (b, z0), (b, z1), (a, z1)], (a, z0, b, z1), d, k)
 
@@ -57,13 +59,16 @@ class Facades:
     @staticmethod
     def arc(m, l, zn, fl, seg): return [(m - l * math.cos(math.pi * j / seg), zn + fl * math.sin(math.pi * j / seg)) for j in range(seg + 1)] if fl else [(m - l, zn), (m + l, zn)]
 
-    def cadre(self, o, t, n, m, l, zb, zn, fl, d, seg, e=0.17, s=0.09, cle=False):
-        """L'encadrement en relief : piédroits, linteau ou archivolte, `s` en avant du nu ; une clef au milieu."""
+    def cadre(self, o, t, n, m, l, zb, zn, fl, d, seg, e=0.17, s=0.09, cle=False, chants=True):
+        """L'encadrement en relief : piédroits, linteau ou archivolte, `s` en avant du nu ; une clef au milieu ; `chants` : ses faces de côté."""
+        chants = chants and zb < HAUT
         A = self.arc(m, l, zn, fl, seg); B = [(m + (u - m) * (l + e) / l, zn + (z - zn) * (fl + e) / fl) for u, z in A] if fl else [(m - l - e, zn + e), (m + l + e, zn + e)]; P = lambda q, f: (o[0] + t[0] * q[0] + n[0] * (d + f), o[1] + t[1] * q[0] + n[1] * (d + f), q[1])
-        for v, w in ((-1, 0), (1, -1)): a, b = sorted((m + v * l, m + v * (l + e))); self.boite_mur(o, t, n, a, zb, b, B[w][1] if not fl else zn, d, d + s, PALE, 'f' + ('g' if v < 0 else 'd'))
+        for v, w in ((-1, 0), (1, -1)): a, b = sorted((m + v * l, m + v * (l + e))); self.boite_mur(o, t, n, a, zb, b, B[w][1] if not fl else zn, d, d + s, PALE, 'f' + ('' if not chants else 'g' if v < 0 else 'd'))
         for i in range(len(A) - 1):
-            self.Q.plan([P(A[i], s), P(A[i + 1], s), P(B[i + 1], s), P(B[i], s)], PALE, (*n, 0), 1.03); self.Q.plan([P(B[i], s), P(B[i + 1], s), P(B[i + 1], 0), P(B[i], 0)], PALE, (0, 0, 1), 1.0)
-        if cle: h = zn + fl; self.boite_mur(o, t, n, m - 0.16, h - 0.04, m + 0.16, h + e + 0.12, d, d + s + 0.1, PALE, 'fgdb')
+            self.Q.plan([P(A[i], s), P(A[i + 1], s), P(B[i + 1], s), P(B[i], s)], PALE, (*n, 0), 1.03); x, z = B[i + 1][0] - B[i][0], B[i + 1][1] - B[i][1]
+            # un chant tourné vers le ciel ne se voit jamais d'en bas
+            if chants and abs(z) > abs(x): self.Q.plan([P(B[i], s), P(B[i + 1], s), P(B[i + 1], 0), P(B[i], 0)], PALE, (-t[0] * z, -t[1] * z, x), 1.0)
+        if cle: h = zn + fl; self.boite_mur(o, t, n, m - 0.16, h - 0.04, m + 0.16, h + e + 0.12, d, d + s + 0.1, PALE, 'fgd' if zb < HAUT else 'f')
 
     def percer(self, o, t, n, a, b, z0, z1, baies, c=PIERRE, d=0.0, prof=0.35, seg=5, bas=1.0, haut=0.92, cadre=0.17, av=0.09, cle=False, appui=0.12, k=0.8):
         """Une bande de mur percée pour de vrai, de `a` à `b` : `baies` = [(centre, demi-largeur, bas, naissance, flèche, carreau)] ; tableaux et cintres rentrés de
@@ -72,40 +77,48 @@ class Facades:
         for m, l, zb, zn, fl, nom in sorted(baies, key=lambda q: q[0]):
             if m - l > s0 + 1e-6: self.pan(o, t, n, s0, z0, m - l, z1, c, d, bas, haut)
             s0 = m + l; A = self.arc(m, l, zn, fl, seg)
-            if zb > z0 + 1e-6: self.face(o, t, n, m - l, z0, m + l, zb, c, d); Q.plan([P(m - l, zb, g), P(m + l, zb, g), P(m + l, zb, prof), P(m - l, zb, prof)], PALE, (0, 0, 1), 0.9)
+            if zb > z0 + 1e-6: self.face(o, t, n, m - l, z0, m + l, zb, c, d); _ = zb < HAUT and Q.plan([P(m - l, zb, g), P(m + l, zb, g), P(m + l, zb, prof), P(m - l, zb, prof)], PALE, (0, 0, 1), 0.9)
+            if fl and seg % 2 == 0: Q.plan([P(m, zn + fl), P(m + l, z1), P(m - l, z1)], c, N, ks=[1.0, haut, haut])
             for (u, zu), (v, zv) in zip(A, A[1:]):
-                Q.plan([P(u, zu), P(v, zv), P(v, z1), P(u, z1)], c, N, ks=[1.0, 1.0, haut, haut]); Q.plan([P(u, zu, g), P(v, zv, g), P(v, zv, prof), P(u, zu, prof)], SALE, (t[0] * (m - (u + v) / 2), t[1] * (m - (u + v) / 2), -l), ks=[0.72, 0.72, 0.5, 0.5])
-            for s, e in ((m - l, 1), (m + l, -1)): Q.plan([P(s, zb, g), P(s, zb, prof), P(s, zn, prof), P(s, zn, g)], SALE, (t[0] * e, t[1] * e, 0), ks=[0.86, 0.6, 0.6, 0.86])
+                # l'écoinçon en éventail depuis le coin du haut : moitié moins de triangles
+                x = m - l if u + v < 2 * m - 1e-6 else m + l; Q.plan([P(u, zu), P(v, zv), P(x, z1)] + ([P(m - l, z1)] if abs(u + v - 2 * m) < 1e-6 else []), c, N, ks=[1.0, 1.0, haut] + ([haut] if abs(u + v - 2 * m) < 1e-6 else [])); _ = prof and Q.plan([P(u, zu, g), P(v, zv, g), P(v, zv, prof), P(u, zu, prof)], SALE, (t[0] * (m - (u + v) / 2), t[1] * (m - (u + v) / 2), -l), ks=[0.72, 0.72, 0.5, 0.5])
+            for s, e in ((m - l, 1), (m + l, -1)) if prof else (): Q.plan([P(s, zb, g), P(s, zb, prof), P(s, zn, prof), P(s, zn, g)], SALE, (t[0] * e, t[1] * e, 0), ks=[0.86, 0.6, 0.6, 0.86])
             if nom: A_ = [(m - l, zb), (m + l, zb)] + A[::-1]; self.carreau(nom, o, t, n, A_, (m - l, zb, m + l, zn + fl), d - prof, ks=[k + 0.1] * 2 + [k - 0.12] * len(A))
-            if cadre: self.cadre(o, t, n, m, l, zb, zn, fl, d, seg, cadre, av, cle)
-            if appui and zb > z0 + 0.3: self.boite_mur(o, t, n, m - l - 0.28, zb - 0.2, m + l + 0.28, zb, d, d + 0.17, PALE, 'fhb')
+            if cadre: self.cadre(o, t, n, m, l, zb, zn, fl, d, seg, cadre, av, cle, av > 0.06)
+            if appui and zb > z0 + 0.3: self.boite_mur(o, t, n, m - l - 0.28, zb - 0.2, m + l + 0.28, zb, d, d + 0.17, PALE, 'fhb' if zb < 9 else 'f')
         if b > s0 + 1e-6: self.pan(o, t, n, s0, z0, b, z1, c, d, bas, haut)
 
-    def travees(self, o, t, n, L, etages, pas, saute=()):
+    def travees(self, o, t, n, L, etages, pas, saute=(), seg=3):
         """Fenêtres d'un mur vu d'un peu loin, posées dessus dans leur encadrement en relief : `etages` = [(bas, naissance, flèche, demi-largeur, carreau)]."""
         k = max(1, int(L / pas)); m = (L - k * pas) / 2
         for i in range(k):
             s = m + (i + 0.5) * pas
             if any(a < s < b for a, b in saute): continue
             for zb, zn, fl, l, nom in etages:
-                self.carreau(nom, o, t, n, [(s - l, zb), (s + l, zb)] + self.arc(s, l, zn, fl, 5)[::-1], (s - l, zb, s + l, zn + fl), 0.02, 0.9); self.cadre(o, t, n, s, l, zb, zn, fl, 0.0, 5, 0.2, 0.12); self.boite_mur(o, t, n, s - l - 0.3, zb - 0.2, s + l + 0.3, zb, 0, 0.2, PALE, 'fh')
+                # l'encadrement est une plaque claire plus grande que la fenêtre, six triangles de moins qu'un vrai cadre
+                for e, q in ((0.2, 0.03), (0.0, 0.05)):
+                    pts = [(s - l - e, zb), (s + l + e, zb)] + self.arc(s, l + e, zn if fl else zn + e, fl + e if fl else 0, seg)[::-1]
+                    if e: self.Q.plan([(o[0] + t[0] * u + n[0] * q, o[1] + t[1] * u + n[1] * q, z) for u, z in pts], PALE, (*n, 0))
+                    else: self.carreau(nom, o, t, n, pts, (s - l, zb, s + l, zn + fl), q, 0.9)
+                self.boite_mur(o, t, n, s - l - 0.3, zb - 0.2, s + l + 0.3, zb, 0, 0.2, PALE, 'fh')
 
     def sculpture(self, nom, contour, o, t, n, s, z, d, e, recul, h):
         """Une lucarne sculptée : silhouette découpée dans son carreau, épaisse de `e`, et derrière elle le petit toit qui rejoint le comble."""
         L, H = AT.CARREAUX[nom][4:]; Q = self.Q; P = lambda q, f: (o[0] + t[0] * (s + q[0]) + n[0] * f, o[1] + t[1] * (s + q[0]) + n[1] * f, z + q[1])
         for T in oreilles(contour): self.carreau(nom, o, t, n, [(s + contour[i][0], z + contour[i][1]) for i in T], (s - L / 2, z, s + L / 2, z + H), d, 1.08)
-        for a, b in zip(contour[1:], contour[2:] + contour[:1]): Q.plan([P(a, d), P(b, d), P(b, d - e), P(a, d - e)], PALE, (t[0] * (b[1] - a[1]), t[1] * (b[1] - a[1]), a[0] - b[0]), 0.86)
+        for a, b in zip(contour[1:], contour[2:] + contour[:1]):
+            if abs(b[0] - a[0]) < 1.1 * abs(b[1] - a[1]): Q.plan([P(a, d), P(b, d), P(b, d - e), P(a, d - e)], PALE, (t[0] * (b[1] - a[1]), t[1] * (b[1] - a[1]), a[0] - b[0]), 0.86)
         l = 0.8; f, g = d - e, d - recul
         for v in (-1, 1): Q.plan([P((v * l, 0), f), P((v * l, h), f), P((v * l, h), g)], SALE, (t[0] * v, t[1] * v, 0), 0.8); Q.plan([P((v * l, h), f), P((0, h + 0.5), f), P((0, h + 0.5), g), P((v * l, h), g)], ARDOISE, (t[0] * v, t[1] * v, 1.5))
 
     def pot(self, x, y, z):
         """Un pot à feu sur son dé."""
-        self.Q.bloc(x - 0.36, y - 0.36, x + 0.36, y + 0.36, z, z + 0.85, PALE, 'hsoe'); self.rond(x, y, 0.16, 0.42, z + 0.85, z + 1.5, 6, PALE, 0.92); self.rond(x, y, 0.42, 0.2, z + 1.5, z + 1.9, 6, PALE); self.rond(x, y, 0.26, 0.05, z + 1.9, z + 2.6, 6, PALE, 1.04)
+        self.Q.bloc(x - 0.36, y - 0.36, x + 0.36, y + 0.36, z, z + 0.85, PALE, 'soe'); self.rond(x, y, 0.16, 0.42, z + 0.85, z + 1.5, 4, PALE, 0.92); self.rond(x, y, 0.42, 0.05, z + 1.5, z + 2.6, 4, PALE)
 
     def chaine(self, o, t, n, s, l, z0, z1, d=0.0):
         """Chaîne d'angle à bossages : une assise longue, une courte."""
-        k = round((z1 - z0) / 0.75)
-        for i in range(k): q = l if i % 2 else l * 0.78; h = (z1 - z0) / k; self.boite_mur(o, t, n, s - q, z0 + i * h, s + q, z0 + (i + 1) * h - 0.05, d, d + 0.12, PALE, 'fgd', 0.98 + 0.03 * math.sin(5 * i + s))
+        k = round((z1 - z0) / 1.5); h = (z1 - z0) / k; self.boite_mur(o, t, n, s - 0.78 * l, z0, s + 0.78 * l, z1, d, d + 0.05, PALE, 'f', 0.96)
+        for i in range(k): self.boite_mur(o, t, n, s - l, z0 + i * h, s + l, z0 + (i + 0.52) * h, d, d + 0.12, PALE, 'fgd', 0.98 + 0.03 * math.sin(5 * i + s))
 
     # --------------------------------------------------------------- façade nord
     def ordonnance(self, o, t, n, a, b, X, haut, attique):
@@ -156,7 +169,7 @@ class Facades:
         W = [math.pi * i / 16 for i in range(17)]; A = lambda q, w, e: (q * math.cos(w), e, zc + q * math.sin(w)); f = r + 0.35, R - 0.75
         for u, v in zip(W, W[1:]):
             m = (math.cos((u + v) / 2), 0, math.sin((u + v) / 2)); Nn = [(math.cos(w), 0, math.sin(w)) for w in (u, v, v, u)]
-            Q.plan([A(r, u, y), A(f[0], u, y), A(f[0], v, y), A(r, v, y)], PALE, (0, -1, 0)); Q.baies.poser([A(f[1], v, y), A(f[1], u, y), A(f[0], u, y), A(f[0], v, y)], [AT.uv('guirlande', *q) for q in ((0, 1), (1, 1), (1, 0), (0, 0))], (0, -1, 0), [1.0] * 4)
+            Q.plan([A(r, u, y), A(f[0], u, y), A(f[0], v, y), A(r, v, y)], PALE, (0, -1, 0)); Q.poser('baies', [A(f[1], v, y), A(f[1], u, y), A(f[0], u, y), A(f[0], v, y)], [AT.uv('guirlande', *q) for q in ((0, 1), (1, 1), (1, 0), (0, 0))], (0, -1, 0), [1.0] * 4)
             Q.plan([A(R - 0.75, u, y - 0.45), A(R + 0.25, u, y - 0.45), A(R + 0.25, v, y - 0.45), A(R - 0.75, v, y - 0.45)], PALE, (0, -1, 0))
             Q.plan([A(R - 0.75, u, y - 0.45), A(R - 0.75, u, y), A(R - 0.75, v, y), A(R - 0.75, v, y - 0.45)], SALE, (-m[0], 0, -m[2]), 0.7)
             Q.plan([A(r, u, y), A(r, u, yt), A(r, v, yt), A(r, v, y)], SALE, (-m[0], 0, -m[2]), 0.72)
@@ -190,11 +203,11 @@ class Facades:
         """Une bande d'arcades : le mur percé, l'archivolte en relief, l'imposte et la clef ; à l'étage un appui à balustres."""
         self.percer(o, t, n, a, b, z0, z1, [(x, r, z0, zn, r, fond) for x in X], d=d, prof=prof, seg=seg, bas=1.0 if z0 else 0.8, cadre=0, appui=0); P = lambda q, f: (o[0] + t[0] * q[0] + n[0] * (d + f), o[1] + t[1] * q[0] + n[1] * (d + f), q[1])
         bords = [a, *[v for x in X for v in (x - r, x + r)], b]
-        for u, v in zip(bords[::2], bords[1::2]): self.boite_mur(o, t, n, u, zn - 0.28, v, zn, d, d + 0.12, PALE, 'fhb') if v - u > 0.05 else None
+        for u, v in zip(bords[::2], bords[1::2]): self.boite_mur(o, t, n, u, zn - 0.28, v, zn, d, d + 0.12, PALE, 'f' if z0 else 'fb') if v - u > 0.05 else None
         for x in X:
             A, B = self.arc(x, r, zn, r, seg), self.arc(x, r + 0.24, zn, r + 0.24, seg)
             for i in range(seg): self.Q.plan([P(A[i], 0.06), P(A[i + 1], 0.06), P(B[i + 1], 0.06), P(B[i], 0.06)], PALE, (*n, 0), 1.04)
-            self.boite_mur(o, t, n, x - 0.17, zn + r - 0.05, x + 0.17, zn + r + 0.42, d, d + 0.2, PALE, 'fgdb')
+            self.boite_mur(o, t, n, x - 0.17, zn + r - 0.05, x + 0.17, zn + r + 0.42, d, d + 0.1, PALE, 'f')
             if z0 and not fond: self.rect('balustres', o, t, n, x - r, z0, x + r, z0 + 0.86, d - 0.25); self.boite_mur(o, t, n, x - r, z0 + 0.86, x + r, z0 + 1.02, d - 0.4, d - 0.12, PALE, 'fh')
 
     def fond_galerie(self, o, t, n, a, b, z0, h, X, e=4.0, dedans=0.8, saute=None):
@@ -208,7 +221,7 @@ class Facades:
     def cour_honneur(self):
         """Quatre côtés à deux étages d'arcades (longs côtés 10 + 3 + 10, avant-corps à fronton au milieu), pavillons carrés en saillie dans les quatre angles, comble d'ardoise
         et lucarnes à cartouche ; on passe sous le dernier arc et le pavillon d'angle sud vers les corridors."""
-        a, b, L, Q = FOND, SUD, SUD - FOND, self.Q; w = TRAVEE_COUR; g0, g1 = ANGLE + 10 * w, ANGLE + 10 * w + AVANT; r = 0.278 * w; bandes = ((0.0, 7.0, 4.9, 6.75, 6), (7.6, 13.4, 11.2, 13.2, 5))
+        a, b, L, Q = FOND, SUD, SUD - FOND, self.Q; w = TRAVEE_COUR; g0, g1 = ANGLE + 10 * w, ANGLE + 10 * w + AVANT; r = 0.278 * w; bandes = ((0.0, 7.0, 4.9, 6.75, 6), (7.6, 13.4, 11.2, 13.2, 4))
         for o, t, n, sens in (((-COUR, a), (0, 1), (1, 0), 1), ((COUR, b), (0, -1), (-1, 0), -1)):
             rive = (L - ANGLE - w, L) if sens > 0 else (0, ANGLE + w); y = lambda s: a + s if sens > 0 else b - s
             for z0, z1, zn, h, seg in bandes:
@@ -318,5 +331,5 @@ class Facades:
                 for z0, z1 in ((0.62, 7.0), (8.4, 14.0)): self.colonne(s * x, SUD - 0.95, z0, z1, 0.37, 8, base=z0 < 1)
             a, b = sorted((s * 3.55, s * 5.55)); [Q.bloc(a, SUD - 1.5 + 0.45 * i, b, SUD, 0, 0.2 + 0.2 * i, SALE, 'hs') for i in range(3)]
             for x, y in ((3.48, 5.62), (2.38, 2.72), (6.38, 6.72)): a, b = sorted((COUR + s * x, COUR + s * y)); self.rect('balustres', o, t, n, a, 8.4, b, 9.3, 1.0) if y - x > 1 else self.boite_mur(o, t, n, a, 8.4, b, 9.3, 0.9, 1.0, PALE, 'f'); self.boite_mur(o, t, n, a, 9.3, b, 9.45, 0.8, 1.1, PALE, 'fh')
-            self.solide(s * 4.95, SUD - 0.85, 2.65, 0.85, 'zone-portique', 8.0)
+            self.solide(s * 4.575, SUD - 0.85, 3.025, 0.85, 'zone-portique', 8.0)
         self.fronton(o, t, n, COUR - 7.6, COUR + 7.6, 15.6, 20.0, 1.3); self.disque('horloge', o, t, n, COUR, 17.35, 1.05, 1.36, 14, 0.2)
