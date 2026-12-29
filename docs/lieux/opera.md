@@ -95,5 +95,5 @@ Défaut : `loin-fayette-volumes`, copie cuite de la façade que `fayette` invent
 - **Choix** : ses 828 triangles du côté de `garnier` (sur 6 986) sont rangés à la fin du maillage sous la clé `garnier/voisin` (`style.limite.rendre`) ; le moteur ne les dessine plus quand `garnier` est montré. Le reste de la rue La Fayette se voit toujours de la place.
 - **Écarté** : le maillage dans `remplace` de `garnier` (plus de rue au loin) ; une maille à part (41 appels sur 40) ; le pan versé dans `loin-garnier-volumes` (dessiné deux fois, `fayette` ouvert, qui a le même).
 - **`opera` seul et `fayette` ouvert** : mêmes triangles, mêmes sommets, mêmes textures qu'en v14, dans un autre ordre d'indices.
-- **Paquet** : le v14 réécrit par `annexe.ecrire` avec `Limite.rendre`, pas rebâti : rebâtir reprend aussi `fayette` v17 (la vue passe de 6 986 à 8 794 triangles, 10 428 octets de plus, 1 324 triangles rendus). La fiche porte la clé : la prochaine construction la garde (B1228).
+- **Paquet** : le v14 réécrit par `annexe.ecrire` avec `Limite.rendre`, pas rebâti : rebâtir reprend aussi `fayette` v17 (la vue passe de 6 986 à 8 794 triangles, 10 428 octets de plus, 1 324 triangles rendus). La fiche porte la clé : la prochaine construction la garde (B1260).
 - **Vérifié** par `t854-diaghilev` (vrai moteur, les deux ordres d'ouverture) et `t715-murs`.

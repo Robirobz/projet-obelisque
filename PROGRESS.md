@@ -9788,7 +9788,7 @@ Préalable à T777–T780. Détail d'usage : `docs/lieux/devantures-hd.md`, « U
 - Remède : `Limite.rendre` (`limite.py`) range à la fin des indices les 828 triangles du côté de `garnier`, clé `garnier/voisin` ; `zones.ts` recoupe les lieux montrés à chaque ouverture ou fermeture (`boutsCaches`, noms des lieux montrés). Rien à la porte, aucun appel, aucun maillage de plus.
 - Mesuré, mêmes vues à la caméra de jeu, `opera` et `garnier` montrés, avant puis après : (428 ; 1076) cap -45, 49 appels puis 49, 110 250 triangles puis 109 462 ; autres vues, appels égaux et 788 triangles de moins. Les triangles dessinés de la maille passent de 6 986 à 6 158.
 - Paquet `opera` v15 : 1 772 884 octets (v14 : 1 772 764) ; un seul maillage diffère du v14, par l'ordre de ses indices.
-- Pas rebâti du relevé : essayé, la vue suivait aussi `fayette` v17 (B1228). Le v14 est réécrit par `annexe.lire`, `Limite.rendre`, `annexe.ecrire`.
+- Pas rebâti du relevé : essayé, la vue suivait aussi `fayette` v17 (B1260). Le v14 est réécrit par `annexe.lire`, `Limite.rendre`, `annexe.ecrire`.
 - Piège de photo : `lieu.mjs garnier --vue` saute de la porte au point demandé et photographie 20 images plus tard ; à la place Diaghilev, `garnier` n'était pas montré et le défaut non plus. Ouvrir la page avec le lieu retenu (`obelisque.lieu`) dans la place, puis attendre `garnier` et `opera` montrés.
 - Essai `t854-diaghilev` : rouge sans la recoupe de `zones.ts` (deux cas sur trois). `t715-murs` : `opera > garnier` de 221 points à 0.
 - Non fait : essais de rendu, vitest entier, temps d'image, iPhone.
