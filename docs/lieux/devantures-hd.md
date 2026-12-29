@@ -151,7 +151,8 @@ En ligne depuis la PR #322 (29 déc.). Relue à froid après la fusion : rien à
 | T749 | Verrou des intérieurs à part : marque dans la fiche, empreinte figée, l'outil refuse de les refaire sans ordre nommé, essai | tout de suite |
 | T744 (B1089) | Un échec réseau est définitif jusqu'à 45 m : réessayer après un délai, et au retour au premier plan, comme les lieux (`absente`, T441). Un téléphone qui peine garde la vitrine affichée (`presPermis` ne bloque que le chargement) : la retirer s'il peine de façon prolongée, sans clignotement | avant toute autre boutique |
 | T744 (B1090) | Un joueur qui court (6 m/s) ne lance aucun chargement : l'échange se fait à 4 m, sous ses yeux, quand il s'arrête. À pied, charger quelle que soit la vitesse ; la limite de 15 km/h reste pour les véhicules | avant toute autre boutique |
-| T745 | Une boulangerie d'un autre nom, sur le même métier | après T742 |
+| T745 | Une boulangerie d'un autre nom, sur le même métier, façade au soleil | en cours |
+| T750 | Deuxième métier partagé : le restaurant (`builder-interieur`) | en cours |
 | T743 | Matière sans éclairage pour l'intérieur (lumière déjà cuite), **à image égale**, puis refaire la mesure des deux vues (accord du propriétaire pour la mesure) | avant d'équiper des rues entières |
 | B1087 | Les pièces ont la normale de la façade : sur une façade au soleil, le dedans pourrait s'éclairer comme le mur. Non vu rue du Havre (trottoir à l'ombre) ni boulevard Malesherbes, dont ce côté tourne toujours le dos au soleil du jeu (T742) : à regarder sur la première boutique au soleil | avec T745, si sa façade est au soleil |
 | B1086 | Les murs de `havre-volumes2` passent devant la toile peinte des trois devantures simples : fond gris derrière la marchandise. Autres boutiques de la rue non regardées | gain visible même sans HD |
