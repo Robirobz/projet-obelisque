@@ -12,6 +12,7 @@ dans nos T20 (coup de pied), T19 (riposte), T16 (détails) et T17 (conduite au j
 Dans le texte des rangées `-main`, les numéros sont ceux de `main` d'avant la fusion.
 
 ## Done (one line per merged task, newest first)
+- 29 Dec: T754, follow-ups of T752/T753's review: a slow but live network gets through a jump (15 s without progress, 90 s at most, KB shown), the forced reload no longer hangs on `version.txt`, truer reasons, reload card opened when reloading is the remedy; new texts in the ten languages (T751). Not run: rendering tests, iPhone, real slow network.
 - 29 Dec: T753 (called T751 on its branch), a failed teleport says why, loads even at minimum sharpness, can be retried at once; T752, twenty taps top right, a warning, then the latest version without the cache (settings and records kept). Merged with this branch, not reviewed. Not run: rendering tests, iPhone, two phones online.
 - 29 Dec: T738, T739 (PR #324): start of the rue de la Paix (`paix`, child of `vendome`), survey and façades of n° 1, 3 and 5, closed: nothing changes in the game until B1085 opens it. `builder-visual` moves to `opus`, `medium` effort (owner). Not run: rendering tests, frame time, night, iPhone.
 - 29 Dec: T732, Godot no. 8 (`vignon.md`, v13): look approved by the owner; still open: his iPhone. Merged with this branch.
