@@ -10,6 +10,8 @@ vi.mock('../src/jeu/monde', async () => {
 vi.mock('../src/jeu/voiture', () => ({ get mode() { return jeu.mode; }, get driving() { return jeu.driving; } }));
 vi.mock('../src/jeu/trottinette', () => ({ enTrott: () => jeu.trott }));
 vi.mock('../src/decor/noel', () => ({ enNoel: () => jeu.noel }));
+const klaxons = vi.hoisted(() => [] as number[]);
+vi.mock('../src/audio', () => ({ honk: (volume: number) => { klaxons.push(volume); } }));
 
 import { partie } from '@shared/comportements/caracteres/boulistes';
 import { E_HELLO } from '@shared/emote';
@@ -63,6 +65,11 @@ describe('ce que le jeu leur passe', () => {
   });
 });
 describe('dans le jeu', () => {
+  it('chaque coup de klaxon du taxi sonne une fois, à sa voiture, moins fort de loin, plus du tout à 40 m', () => {
+    const a = PARKED[TAXI_GAREE], t = caracteres.c[TAXI], v: number[] = [];
+    for (const d of [4, 20, 60]) { walker.x = a.x; walker.y = a.y + d; klaxons.length = 0; t.klaxons++; pas(); pas(); expect(klaxons.length).toBe(1); v.push(klaxons[0]); }
+    expect(v[0]).toBeGreaterThan(v[1]); expect(v[1]).toBeGreaterThan(0); expect(v[2]).toBe(0);
+  });
   it('on se tait autour de qui parle, à 10 m, et seulement pendant qu\'il parle', () => {
     expect(silence(W.x + 2, W.y)).toBe(false); caracteres.parleur = SERVEUR;
     expect(silence(W.x + 2, W.y)).toBe(true); expect(silence(W.x + 11, W.y)).toBe(false); caracteres.parleur = -1;

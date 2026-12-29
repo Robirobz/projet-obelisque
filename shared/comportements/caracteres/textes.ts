@@ -15,6 +15,8 @@ export const G = {
   POINTE: 27, TIRE: 28, ACCROUPI: 29, MESURE: 30, FIGE: 31, REPLACE: 32, BRAS_CROISES: 33,
   // voiturier : droit, tapis, sifflet, courbette, portière, demi-courbette, deux doigts, chaussures, doigt ganté, mouchoir, chapeau
   DROIT: 34, TAPIS: 35, SIFFLET: 36, COURBETTE: 37, PORTIERE: 38, DEMI: 39, DEUX_DOIGTS: 40, CHAUSSURES: 41, DOIGT_GANT: 42, MOUCHOIR: 43, CHAPEAU: 44,
+  // taxi, sa voiture partie : debout dans la place vide, bras croisés
+  GARDE_PLACE: 45,
 } as const;
 
 /** Numéro de chaque phrase (`Caractere.phrase`, -1 : il se tait) : son rang dans PHRASES. */
@@ -24,7 +26,8 @@ export const P = {
   CONCERT: 11, DIRECTION: 12, MILLE: 13, QUATRE_MILLE: 14, MONTEZ: 15,
   BONNE: 16, PAS_BONNE: 17, ETAIT_BONNE: 18,
   MONSIEUR_DAME: 19, DERRIERE: 20, LIVRAISON: 21,
-  TOUR_OU: 22, OBELISQUE_OU: 23,
+  TROIS_MILLE: 22, QUATRE_HUIT: 23, CINQ_MILLE: 24, SIX_MILLE: 25, INTERETS: 26, TVA: 27, MA_VOITURE: 28, MA_PLACE: 29, POUET: 30,
+  TOUR_OU: 31, OBELISQUE_OU: 32,
 } as const;
 export interface Phrase { qui: readonly number[]; texte: string }
 export const PHRASES: readonly Phrase[] = [
@@ -50,6 +53,15 @@ export const PHRASES: readonly Phrase[] = [
   { qui: [VOITURIER], texte: 'Monsieur dame.' },
   { qui: [VOITURIER], texte: 'Derrière. Tout au fond.' },
   { qui: [VOITURIER], texte: 'Livraison ?' },
+  { qui: [TAXI], texte: 'Trois mille six.' },
+  { qui: [TAXI], texte: 'Quatre mille huit.' },
+  { qui: [TAXI], texte: 'Cinq mille dix.' },
+  { qui: [TAXI], texte: 'Six mille douze.' },
+  { qui: [TAXI], texte: 'Plus les intérêts.' },
+  { qui: [TAXI], texte: 'Plus la TVA.' },
+  { qui: [TAXI], texte: 'Ma voiture !' },
+  { qui: [TAXI], texte: 'C\'est ma place.' },
+  { qui: [TAXI], texte: 'Pouet pouet !' },
   { qui: [TOURISTE], texte: 'La tour Eiffel, c\'est par où ?' },
   { qui: [TOURISTE], texte: 'Et l\'obélisque, c\'est où ?' },
 ];
