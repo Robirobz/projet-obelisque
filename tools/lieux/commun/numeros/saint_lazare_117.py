@@ -65,14 +65,14 @@ def mot(texte, l, h, px, fond, c, g, t):
 
 def petit():
     """La seconde ligne du caisson, en bâton blanc."""
-    texte = 'DONER FAIT MAISON'; p = Panneau(1.9, 0.19, 60, CAISSON); e, esp = 0.15, 0.22
+    texte = 'DONER FAIT MAISON'; p = Panneau(1.9, 0.19, 48, CAISSON); e, esp = 0.15, 0.22
     hk = min(0.13 * p.k, (p.im.width - 8) / (large(texte, esp, e) + e))
     ecrire(p.d, (p.im.width - (large(texte, esp, e)) * hk) / 2, p.im.height / 2 + hk / 2, hk, texte, BLANC, e, esp)
     return p.fini()
 
 
 def rayures(n=26):
-    p = Panneau(4.8, 0.3, 24, BLANC)
+    p = Panneau(4.8, 0.3, 20, BLANC)
     for k in range(n): p.rect(4.8 * k / n, 0, 4.8 * (k + 0.55) / n, 0.3, VERT)
     return p.fini()
 
@@ -88,8 +88,8 @@ def broche():
 
 
 def images():
-    return {'117-kfd': mot('KFD', 1.5, 0.52, 48, NOIR, BLANC, 0.25, 0.14), '117-kfd-store': mot('KFD', 1.0, 0.3, 48, ROUGE, BLANC, 0.25, 0.14),
-            '117-beykoz': mot('BEYKOZ', 4.2, 0.86, 36, CAISSON, VERMILLON, 0.19, 0.085), '117-doner': petit(), '117-rayures': rayures(), '117-broche': broche(),
+    return {'117-kfd': mot('KFD', 1.5, 0.52, 36, NOIR, BLANC, 0.25, 0.14), '117-kfd-store': mot('KFD', 1.0, 0.3, 44, ROUGE, BLANC, 0.25, 0.14),
+            '117-beykoz': mot('BEYKOZ', 4.2, 0.86, 31, CAISSON, VERMILLON, 0.19, 0.085), '117-doner': petit(), '117-rayures': rayures(), '117-broche': broche(),
             '117-noir': uni(NOIR), '117-rouge': uni(ROUGE), '117-caisson': uni(CAISSON), '117-vert': uni(VERT)}
 
 
