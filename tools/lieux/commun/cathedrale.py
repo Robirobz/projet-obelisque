@@ -8,7 +8,7 @@ grise à la position du modèle, donc l'appareil de pierre sans coordonnées de 
 import math
 
 import numpy as np
-from PIL import Image, ImageFilter
+from PIL import Image
 
 from cathedrale_sculpture import CUIVRE, PLOMB as TON_PLOMB, Sculpture, cintre
 from repere import Repere
