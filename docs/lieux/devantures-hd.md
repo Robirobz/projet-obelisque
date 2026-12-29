@@ -444,6 +444,46 @@ Parfumeries, cosmétiques, savons et soins (pas les pharmacies) : `metier-beaute
 
 **Défauts** : les bouts du comptoir vitré sont pleins, gris bleu, et non transparents ; les bagues en relief ne se voient qu'à 1 m ; au-delà de 4,14 m, le mur du fond se répète en miroir ; les plateaux peints sont quatre, à alterner ; l'or en relief est plus pâle que l'or peint. Toutes les pièces ont été vues de près au banc (29 déc.).
 
+### Les chaussures (T840)
+
+`tools/lieux/commun/metier_chaussures.py`, métier `chaussures` : bottiers, chausseurs, boutiques de baskets. Aucune adresse encore ; vu au banc seulement.
+
+- **Ce qui se lit** : à 8 m, les rayons du sol au plafond et leurs filets de lumière ; à 3 m, les souliers de la vitrine, le fauteuil ou le banc d'essayage, la glace basse, les boîtes.
+- **La chaussure** : `forme` bâtit une coque ouverte (semelle, talon, doublure jusqu'au fond, languette, nœud ou bride) sur huit formes (`FORMES`). Sa peau est une image dépliée de 96 × 40 texels (`peau`) : du talon à la pointe en abscisse, de la semelle au col en ordonnée, la doublure et les petites couleurs au-dessus. Un modèle de plus : une ligne dans `MODELES`, une place dans l'atlas.
+- **La peau porte sa lumière** : une image ne reçoit pas la lumière cuite. Un soulier noir y est peint gris, ses reflets avec.
+- **Le mur du fond** : les mêmes chaussures, photographiées hors ligne par `cliche`. Panneaux `souliers`, `bottes`, `baskets`, `courses` (1,24 m) et `cartons` (0,50 m) ; `None` laisse 1,24 m de mur, un `~` au bout retourne l'image. `salle` ajoute en volume tiroirs, montants et bandeau : le plafond est à 2,95 m au plus, 2,57 m au moins.
+- **`salle`** : `mur`, `meuble`, `sol`, `estrade`, `tapis` en changent l'ambiance ; dessus de l'estrade à `VITRINE` (0,36 m), marches des gradins à +0,12, +0,27 et +0,42.
+- **Deux voisines différentes** : cuir et noyer contre toile et laque, autres panneaux, gradins contre podiums et cubes, autre modèle en tête.
+- **Sens des sièges** : le fauteuil et le banc regardent la rue à 0° ; le repose-pied du tabouret pointe vers le client, la glace basse vers le siège.
+- **Rayons de côté** : `etagere-bottier` et les `mur-*` se posent contre un mur (90° à gauche, -90° à droite). Le bas de l'autre flanc et le dos des languettes n'y sont pas bâtis : jamais de dos.
+- **À part** : `Atelier(…, {**CH.MATIERES}, {**CH.COULEURS}, …, chaud=CH.CHAUD, **CH.ATLAS)`, puis `CH.peindre(A)`, `CH.salle`, `CH.poser`. Non essayé.
+
+| Pièces | Triangles | Largeur × hauteur × profondeur de la première (m) | Quoi |
+|---|---|---|---|
+| `richelieu`, `derby`, `mocassin`, `boucle` | 122 à 134 | 0,29 × 0,11 × 0,08 | souliers de ville, une chaussure par pièce |
+| `bottine`, `chelsea` | 122 à 134 | 0,29 × 0,22 × 0,08 | bottines à lacets, à élastiques |
+| `escarpin`, `babies` | 126 à 138 | 0,26 × 0,14 × 0,07 | talon aiguille ; bride et boucle |
+| `course-corail`, `course-bleue`, `course-menthe`, `ville-blanche`, `ville-rose`, `toile` | 124 | 0,29 × 0,13 × 0,09 | baskets basses |
+| `montante-rouge`, `montante-noire` | 124 | 0,28 × 0,18 × 0,08 | baskets montantes |
+| `presentoir-course`, `presentoir-escarpin` | 196 à 198 | 0,30 × 0,35 × 0,14 | tablette inclinée et sa chaussure |
+| `fauteuil-cuir`, `fauteuil-vert` | 356 | 0,76 × 0,84 × 0,75 | fauteuil club |
+| `tabouret-noyer`, `tabouret-clair` | 146 | 0,39 × 0,43 × 0,70 | tabouret du chausseur, repose-pied incliné |
+| `banc-toile`, `banc-cuir` | 214 | 1,30 × 0,47 × 0,44 | banc d'essayage |
+| `miroir-bas`, `miroir-clair`, `miroir-pied` | 40 | 0,52 × 0,57 × 0,29 | glaces penchées, reflet peint ; 1,61 m pour la troisième |
+| `gradins-noyer`, `gradins-blancs`, `gradins-bouleau` | 24 à 70 | 0,90 × 0,42 × 0,61 | trois marches, deux pour le bouleau |
+| `podium-noyer`, `podium-blanc`, `podium-haut` | 90 à 126 | 0,57 × 0,16 × 0,56 | ronds de 16, 10 et 34 cm de haut |
+| `cube-corail`, `cube-canard`, `cube-noyer` | 20 | 0,36 × 0,30 × 0,36 | cubes de 30, 20 et 28 cm |
+| `table-basse`, `table-bouleau` | 48 | 0,90 × 0,42 × 0,50 | dessus à `TABLE` |
+| `boites-maison`, `boites-crues`, `boites-vives` | 60 à 100 | 0,36 × 0,46 × 0,23 | piles de quatre, trois et cinq boîtes |
+| `boite-maison`, `boite-vive` | 214 à 216 | 0,37 × 0,22 × 0,34 | boîte ouverte, papier de soie, une chaussure |
+| `cirage`, `embauchoirs`, `chausse-pieds` | 186 à 316 | 0,42 × 0,12 × 0,12 | le nécessaire du bottier |
+| `cadre-patron`, `affiche-course` | 12 | 0,50 × 0,66 × 0,02 | au mur, le dos à `d` = 0 |
+| `etagere-bottier` | 1 024 | 1,30 × 2,20 × 0,32 | rayonnage de mur, seize souliers |
+| `mur-corail`, `mur-canard` | 814 | 1,50 × 1,80 × 0,17 | seize baskets sur tablettes, à 0,30 m du sol |
+| `caisse`, `sacs-papier`, `spots`, `suspension-laiton`, `suspension-jaune` | 74 à 196 | 0,74 × 0,44 × 0,22 | repris des vêtements ; suspensions à z = 2,15, spots à 2,94 |
+
+Défauts laissés : les reflets de la vitre tachent les murs de côté unis et le devant du comptoir blanc ; pointes et lacets à facettes, visibles à moins de 50 cm ; deux pans `cartons` voisins se ressemblent, même retournés ; vu à l'ombre seulement, jamais sur une façade au soleil.
+
 ## Intérieurs à part
 Un intérieur demandé par le propriétaire pour une adresse précise, différent du standard de son métier. Il n'appartient qu'à cette adresse.
 - **Il ne dépend plus du métier** : tout est dans le paquet de l'adresse (pas de `metier`), comme Théma et Edenne. Tant qu'on ne la rebâtit pas, rien de ce qui change ailleurs ne l'atteint. La rebâtir, en revanche, relance sa recette avec le code du moment, métier compris : l'outil le dit et s'arrête (ci-dessous). Prix : son propre téléchargement et son propre atlas, comptés dans les mêmes bornes.
