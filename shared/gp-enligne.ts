@@ -48,6 +48,8 @@ export class SessionGp {
   /** dehors ; salon : j'attends ; course : j'ai une place */
   ou: 'dehors' | 'salon' | 'course' = 'dehors';
   salon: [number, string][] = [];
+  /** Instant (`ici`) où le premier du salon perd la main sans un geste ; 0 : pas de compte à rebours. */
+  mainFin = 0;
   etat: EtatCourse | null = null;
   /** La liaison est tombée ; la course continue, on se représentera à son retour. */
   coupe = false;
@@ -68,14 +70,21 @@ export class SessionGp {
   private dit(a: string, o: object = {}): void { if (!this.coupe) this.envoie({ t: 'gp', a, ...o }); }
 
   entrer(): void { this.ou = 'salon'; this.seul = false; this.etat = null; this.salon = []; this.sondes = 0; this.version++; this.dit('entre'); }
-  sortir(): void { if (this.ou !== 'dehors') this.dit('sort'); this.ou = 'dehors'; this.etat = null; this.salon = []; this.version++; }
+  /** Ce que j'ai quitté, redit au retour de la liaison : `tu`, la coupure l'a gardé ici ; n, k : ma place dans la course laissée. */
+  private adieu: { n?: number; k?: string; tu: boolean } | null = null;
+  sortir(): void { if (this.ou !== 'dehors') { const e = this.etat; this.adieu = { ...this.adieu, ...(e?.k && { n: e.n, k: e.k }), tu: this.coupe || !!this.adieu?.tu }; this.dit('sort'); } this.ou = 'dehors'; this.etat = null; this.salon = []; this.version++; }
   lancer(): void { this.dit('lance'); }
+  /** Un geste sur l'écran de la salle : je garde la main (le serveur n'écoute que le premier). */
+  present(): void { if (this.ou === 'salon' && this.mainFin) this.dit('la'); }
   /** Mes lieux du circuit sont là. */
   private pret(): void { if (!this.pretDit) { this.pretDit = true; this.dit('pret'); } }
   /** La liaison tombe, puis revient (nouveau `welcome`). */
   coupee(): void { this.coupe = true; this.version++; }
   reliee(): void {
     this.coupe = false; this.version++;
+    // le serveur m'a peut-être gardé ma place : je la reprends le temps de la rendre
+    const a = this.adieu;
+    if (a && (a.tu || this.ou === 'dehors')) { if (a.k) this.dit('revient', { n: a.n, k: a.k }); this.dit('sort'); a.tu = false; }
     if (this.ou === 'salon') this.dit('entre', { r: 1 });
     else if (this.etat) { this.dit('revient', { n: this.etat.n, k: this.etat.k }); if (this.pretDit) this.dit('pret'); }
   }
@@ -84,7 +93,7 @@ export class SessionGp {
     if (m.e === 'heure') { this.horloge.ajoute(Number(m.c), Number(m.s), this.ici()); return; }
     if (this.ou === 'dehors') return;
     if (m.e === 'choc') { this.recus.push({ s: Number(m.s), d: Number(m.d), x: Number(m.x), y: Number(m.y) }); return; }
-    if (m.e === 'salon') { if (this.ou === 'salon') this.salon = m.l as [number, string][]; }
+    if (m.e === 'salon') { if (this.ou === 'salon') { this.salon = m.l as [number, string][]; this.mainFin = m.r === undefined ? 0 : this.ici() + Number(m.r); } }
     else if (m.e === 'course') {
       const e = m as unknown as EtatCourse;
       if (this.seul || (this.ou === 'course' && this.etat!.n !== e.n)) return;
