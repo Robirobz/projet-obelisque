@@ -319,3 +319,67 @@ describe.skipIf(!aPython)('numeros (T747)', () => {
     expect(de(seul)[0][8]).toEqual({ fond: 'fx', pieces: ['q'] });
   });
 });
+
+// T826 : le 23, rue d'Arcole (`numeros/arcole_023.py`) : noms sur la boutique, non étirés et nets ; « CAFE » sur la joue gauche du seul café, à l'endroit.
+describe.skipIf(!present)('les deux devantures du 23, rue d’Arcole (T826)', () => {
+const code = `
+import json, sys
+sys.path[:0] = [sys.argv[1] + '/commun', sys.argv[1] + '/../map']
+from unittest.mock import MagicMock
+import numeros.arcole_023 as N
+N.aplat = MagicMock()
+images, r = N.images(), {}
+for cle, l in (('galerie', 5.4), ('tours', 6.6)):
+    F = MagicMock(); F.t, F.jour = (1.0, 0.0), (0.0, -1.0); F.q = lambda s, d, z: (s, d, z); F.R.uv.side_effect = lambda nom, u0, u1, v0, v1: (u0, u1, v0, v1)
+    N.FACADES[cle](F, 10.0, 10.0 + l, 3.9)
+    nom = 'arcole023-' + cle
+    joues = [dict(p=c.args[1], uv=c.kwargs['uv']) for c in F.E._verser.call_args_list if len({round(p[0], 3) for p in c.args[1]}) == 1]
+    r[cle] = dict(l=l, noms=[c.args[:4] for c in F.mur.call_args_list if c.args[5] == nom], px=images[nom][0].shape[1::-1], joues=joues, loin=cle in N.LOIN)
+print(json.dumps(r))`;
+const lancer = () => lu(python(code, outils));
+
+  it('chaque nom est sur sa boutique, sans étirement, à 80 texels par mètre au moins', () => {
+    const r = lancer();
+    for (const { l, noms, px: [w, h], loin } of Object.values(r)) {
+      expect(loin).toBe(true); expect(noms.length).toBe(1);
+      const [a, b, z0, z1] = noms[0];
+      expect(a).toBeGreaterThanOrEqual(10); expect(b).toBeLessThanOrEqual(10 + l + 1e-9); expect(z0).toBeGreaterThan(2.4);
+      expect(w / (b - a)).toBeGreaterThan(80); expect((w / (b - a)) / (h / (z1 - z0))).toBeCloseTo(1, 1);
+    }
+  });
+
+  it('le café seul a une joue lettrée, à gauche après la porte de l’immeuble, à l’endroit', () => {
+    const { galerie, tours } = lancer();
+    expect(galerie.joues).toEqual([]);
+    expect(tours.joues.length).toBe(1);
+    const { p, uv } = tours.joues[0];
+    expect(p[0][0]).toBeGreaterThan(10.5); expect(p[0][0]).toBeLessThan(tours.noms[0][0]);
+    for (let i = 0; i < 4; i++) expect(uv[i][0] > 0.5).toBe(p[i][1] > 0.5);
+  });
+});
+
+// T825 : le 3, boulevard du Palais (`numeros/palais_003.py`) : noms sur la boutique, non étirés et nets ; chaque boutique a sa forme au loin.
+describe.skipIf(!present)('les deux devantures du 3, boulevard du Palais (T825)', () => {
+const code = `
+import json, sys
+sys.path[:0] = [sys.argv[1] + '/commun', sys.argv[1] + '/../map']
+from unittest.mock import MagicMock
+import numeros.palais_003 as N
+N.aplat = MagicMock()
+images, r = N.images(), {}
+for cle, l, nom in (('palais-6', 4.8, 'palais003-guerite'), ('palais-7', 3.2, 'palais003-nom')):
+    F = MagicMock(); F.t, F.n = (1.0, 0.0), (0.0, -1.0); F.q = lambda s, d, z: (s, d, z); F.R.uv.side_effect = lambda n, u0, u1, v0, v1: (u0, u1, v0, v1)
+    N.FACADES[cle](F, 10.0, 10.0 + l, 3.45)
+    r[cle] = dict(l=l, noms=[c.args[:4] for c in F.mur.call_args_list if c.args[5] == nom], px=images[nom][0].shape[1::-1], loin=cle in N.LOIN)
+print(json.dumps(r))`;
+
+  it('chaque nom est sur sa boutique, sans étirement, à 80 texels par mètre au moins', () => {
+    for (const { l, noms, px: [w, h], loin } of Object.values(lu(python(code, outils)))) {
+      expect(loin).toBe(true); expect(noms.length).toBe(1);
+      const [a, b, z0, z1] = noms[0];
+      // La guérite du café dépasse du tronçon de 0,72 m au plus.
+      expect(a).toBeGreaterThanOrEqual(10 - 0.7); expect(b).toBeLessThanOrEqual(10 + l + 0.75); expect(z0).toBeGreaterThan(1.9);
+      expect(w / (b - a)).toBeGreaterThan(80); expect((w / (b - a)) / (h / (z1 - z0))).toBeCloseTo(1, 1);
+    }
+  });
+});
