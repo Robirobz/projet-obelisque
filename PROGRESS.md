@@ -9867,3 +9867,19 @@ Préalable à T777–T780. Détail d'usage : `docs/lieux/devantures-hd.md`, « U
 CI de la PR 367 rouge : `selection.test.mjs` (essais retenus pour un document au-delà d'un dixième ; un essai qui lance un sous-processus l'est toujours), et `t864-capucines1` sans numpy. Les sept essais par numéro deviennent des cas `client/test/numeros/<module>.mjs`, lus par `devantures-numeros.test.mjs` (un seul lancement de Python). Mesuré : essais retenus pour `docs/domaines/tests.md` 63 sur 592 avant, 57 sur 586 après (plafond 58,6 : la marge est de 1) ; 23 cas verts avec numpy, 1 vert et 22 sautés sans numpy ou sans python3 ; les sept cas de netteté rougissent quand les plaques sont réduites de moitié en largeur, et la garde rougit sans un cas. Sur GitHub (ni numpy ni Pillow), seule cette garde tourne.
 
 Conversion d'un essai à l'ancienne forme : `export const python` (le Python tel quel, qui imprime du JSON), `export const essais = ({ it, expect, lancer, tenir }) => { … }` (le corps du `describe`, sans « s'exécute »).
+## B1230 : la sonde des intérieurs partagés, suites de la relecture (29 déc.)
+
+- La sonde est sortie de `banc_metier.py` dans `sonde_metier.py`. Sièges, pièces murales, pièces en l'air : déclarés par chaque module, un oubli de siège est un défaut. Règles et angles morts : `devantures-hd.md`, « Un métier sans adresse ».
+- Cageots : bien posés, ils sont tous à 7 mm de leur tablette ; borne à 15 mm, donc 10 cm trop bas ou 15 cm trop haut sont dits.
+- La règle des pièces murales a trouvé la carte, le cadre et l'horloge du café, et la carte de l'épicerie, à 10 ou 11 cm du mur dans les démonstrations : remis au mur (`PLAT`). Dans `MODELE` ils restent : les y déplacer change l'empreinte des deux paquets (essayé).
+- `--adresse` sur les quatre adresses de métier : rien aux deux Paulo ; `vignon` et `amsterdam` ont de vrais défauts, listés dans la doc et non touchés.
+- Palace : `depart` 2,4 → 2,9, casier de 8,7 à 9,05, entre deux miroirs. Épicerie : jambons de 5,2 à 6,7, carte levée de 11 cm ; « À LA COUPE » se lit de face et à 45°.
+
+## B1231 : poses intérieures de `vignon` et `amsterdam` (29 déc.)
+
+- Rue Vignon : bouteille reculée de 3 cm et décalée de 2, épices avancées de 7 vers la rue et décalées de 3 (0 à 2 mm des couverts avant, 22 à 24 après, échantillonnage grossier) ; table nappée et son couvert avancés de 3 cm, alignés sur la voisine. Rue d'Amsterdam : une miche avancée de 2 cm. Aucun objet retiré, paquets de métier inchangés.
+- Fils de suspension laissés : leur haut est à 3,11 m, le plafond à 2,95. Raccourcis dans la page : 0 pixel changé sur neuf vues, bruit nul ; témoin coupé à 2,70 : 1 234 pixels au moins. Règle de la sonde inchangée.
+- Reste des deux lieux, paquets relus avant / après : mêmes maillages, matières, instances et vie ; les sommets changés sont à moins de 4 m des deux boutiques. Seule la texture `boutiques` diffère : recompression, 23 niveaux au plus chez les voisins à plus de 6,5 m.
+- Photo de loin de Vignon à 34,0 texels/m au lieu de 34,2 : l'ajustement de l'outil à son plafond d'octets.
+- Essais `B1231` de `t750` et `t745` : rouges avec les anciens paquets, verts avec les nouveaux.
+- Non fait : tests de rendu, vitest entier, iPhone.
