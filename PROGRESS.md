@@ -9431,3 +9431,10 @@ Deux demandes de fusion portaient chacune un `vignon-v14.txt` différent : coupe
 - Fait : titre et classes suivent la destination ; `TITRES.jour` = « RETOUR À PARIS » (`retourParis`, dix langues) et « PLACE DE LA CONCORDE » ; classe `retour`, SVG en ligne dans `#passage`. `jeu/gp.ts` non touché : ses deux boutons passent déjà par `rentrer`.
 - Vérifié : `t761.test.ts` (4 verts ; 3 rouges avec l'ancien `passage.ts`), tsc, essais voisins (gp, passage, langue, noel-foule, t263, t258, carte, icones), `docs.mjs`. Page : 4 554 762 → 4 556 642 octets, gzip 2 337 553 → 2 338 313. Carte regardée en page statique Chromium.
 - Non fait : essais de rendu (`passage.mjs`, `noel.mjs`, `regression`, `multi`), jeu lancé, iPhone.
+
+## T765 (29 déc.) : record absolu du meilleur tour du Grand Prix
+
+- Septième épreuve du leaderboard de T706, sans changement de table. Nom et plancher tirés du tracé (`shared/gp-record.ts`) : un changement de longueur ou de largeur ouvre un tableau neuf. Relecture `tourGp` (`shared/trace/verif.ts`) ; jeu `jeu/gp-record.ts`, cinq lignes de branchement dans `jeu/gp.ts`. Détails et limites : `docs/domaines/reseau.md`.
+- Serveur d'avant : il répondrait 422 et le téléphone jetterait le temps. Le serveur annonce donc ses épreuves (`ev`) et la page n'envoie une épreuve récente qu'à qui l'annonce.
+- Vérifié : tsc ; `gp-record`, `records`, `leaderboard`, `t727`, `verif`, `gp`, `drs`, `langue` (109 verts avant la fusion de la base, 6 sautés faute de Postgres) ; `gp-record` vert aussi sur la piste élargie de T762, non commitée ; serveur construit. Page : 4 556 607 → 4 558 283 octets (+1 676). Carte des résultats : copie statique à 844 × 390, sans défilement.
+- Non fait : essais de rendu (aucun accord), suite vitest complète, jeu lancé, iPhone, vrai Postgres pour cette épreuve.

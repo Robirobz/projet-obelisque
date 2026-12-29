@@ -100,7 +100,7 @@ function course(e: Epreuve, l: Point[], s: number): string | null {
 }
 /** Grand Prix : vitesse admise (la monoplace volet ouvert, chocs compris), trou le plus long entre deux points (s), ce que le centre de la
  *  voiture peut dépasser du bord de piste (m, les murets l'arrêtent avant), pas du suivi (m) et recul de la case de grille la plus lointaine. */
-export const V_GP = 1.15 * F1_DRS.maxSpeed;
+const V_GP = 1.15 * F1_DRS.maxSpeed;
 const TROU_S = 1.2, HORS_M = BORD + 1.2, SUIVI_M = 8;
 /** Abscisse rapportée à la ligne (m), de -LONGUEUR/2 à +LONGUEUR/2. */
 const delaLigne = (ds: number) => ds > LONGUEUR / 2 ? ds - LONGUEUR : ds < -LONGUEUR / 2 ? ds + LONGUEUR : ds;
