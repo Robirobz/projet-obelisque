@@ -133,3 +133,15 @@ Revenus : le feu de (1272,2 ; 2420,1), six corbeilles, deux réverbères (9 feux
 - **Ce qui reste nu l'est aussi sur les photos** : le milieu est un grand enrobé. Un seul arceau de plus sur deux (le second tombait sur une bordure) ; mobilier de la rive nord non repris.
 - **Coût** (`lieu.mjs`) : 36 appels (inchangé), 45 379 puis 46 001 triangles, 19,8 Mio, paquet 1 635 068 puis 1 644 488 octets, 1 227 243 téléchargés. L'ancienne fiche passée au nouvel outil rend le paquet v12 à l'octet près.
 - **Pas vérifié** : les feux ne changent pas de couleur ; nuit, temps d'image, iPhone.
+
+## B1082 : arbres du boulevard de Magenta et rive nord (29 déc., paquet v14)
+
+- **Cause** : les arbres s'arrêtaient à 40 m et le boulevard butait sur deux murs à 60 m à l'ouest et 48 m à l'est. Le relevé de la Ville est repris plus à l'est et n'est plus coupé.
+- **Boulevard ouvert** : `style.fuites` de genre « nu » (`rue_loin.py`, deux fronts sans arbres ni sol) sur 120 m à l'ouest et 110 m à l'est ; trottoirs et chaussée prolongés à plat. Rien n'y est jouable.
+- **Arbres** : `style.boulevard_loin` (`commun/boulevard_loin.py`), quatre rangs au relevé, chacun à sa place, son genre et sa hauteur : platanes, ormes, micocouliers, sophoras. Houppier entier à moins de 62 m du carrefour, trois cartes d'une face au-delà. Écrits du plus près au plus loin : les cartes proches cachent les suivantes au test de profondeur.
+- **Rive nord** : trois feux, un carré « zone de rencontre » sur poteau brun, un mât à crosse à carré de stationnement et flèche blanche sans texte, un grand panneau vitré **sans affiche**, quatre potelets le long de la bordure, quatre arceaux (`commun/poteaux.py`, pièce `poteaux`). Un mât à crosse reste refusé (-12, rive nord), pris par un arbre.
+- **Sources** : arbres et mobilier de la Ville, orthophoto et photos Panoramax de l'IGN (2025, oct. 2026). Les objets lus sur la seconde photo tombaient de 2 à 3 m dans la chaussée (erreur du GPS) : ramenés sur la bordure. Leur place vaut à 1,5 m près, celle du feu de (10,4 ; 389,3) à 3 m.
+- **Écart voulu** : les fronts au-delà du cadre sont des façades types à la hauteur des voisines, pas les vrais immeubles.
+- **Coût** (`lieu.mjs`) : 36 appels (inchangé), 46 001 puis 49 368 triangles au pire sur 60 000, paquet 1 644 488 puis 1 686 140 octets, 1 227 243 puis 1 258 519 téléchargés, images 19,8 Mio (inchangé). Houppiers : 630 puis 1 590 triangles, en un seul maillage. Feuilles à l'écran, calculées aux six vues du joueur (couche visible au test de profondeur, en écrans pleins) : 0,27 puis 0,21 au pire, vers l'ouest ; 0,09 puis 0,13 vers l'est.
+- **Voisins** : `maubeuge4` rebâti (v11). `maubeuge2` non : son sol lointain ne bouge que de 15 texels, de 3 niveaux sur 255 au plus ; il reste en v12.
+- **Essai** : `client/test/b1082.test.mjs`, rouge sur le paquet v13. **Pas vérifié** : nuit, temps d'image, iPhone.
