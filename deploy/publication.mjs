@@ -39,10 +39,10 @@ const modeles = fs.existsSync(path.join(DIST, manifeste)) ? JSON.parse(fs.readFi
 // la notice de licence accompagne les personnes, le code ne la demande pas
 // T190 : un paquet par lieu (sa fiche, tools/lieux/<nom>/fiche.json), récupéré à l'approche ; sans lui la sortie reste fermée
 const LIEUX = path.join(CLIENT, '..', 'tools', 'lieux');
-// T600 : avec ses paquets annexes, un par passage (`paquet.annexes`)
+// T600 : avec ses paquets annexes, un par passage (`paquet.annexes`) ; T736 : et ses devantures en haute définition (`paquet.pres`)
 const zones = fs.readdirSync(LIEUX).filter(n => fs.existsSync(path.join(LIEUX, n, 'fiche.json'))).flatMap(n => {
   const p = JSON.parse(fs.readFileSync(path.join(LIEUX, n, 'fiche.json'), 'utf8')).paquet;
-  return [`zones/${n}-v${p.version}.txt`, ...(p.annexes ?? []).map(a => `zones/${n}-${a.voisin}${a.porte ? `-${a.porte}` : ''}-v${a.version}.txt`)];
+  return [`zones/${n}-v${p.version}.txt`, ...(p.annexes ?? []).map(a => `zones/${n}-${a.voisin}${a.porte ? `-${a.porte}` : ''}-v${a.version}.txt`), ...(p.pres ?? []).map(d => `zones/${n}-pres-${d.cle}-v${d.version}.txt`)];
 });
 if (!zones.length) { console.error('publication : aucune fiche de lieu dans tools/lieux'); process.exit(1); }
 // T317 : version.txt accompagne toujours la page, avec la même version qu'elle
