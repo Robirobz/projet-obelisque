@@ -7,6 +7,7 @@ from PIL import Image, ImageFilter
 
 import bourbon as BB
 import bourbon_decor as DC
+import boutiques_esplanade as BE
 import brouillon as B
 import esplanade_decor as DE
 import facade_aerogare as FA
@@ -280,6 +281,7 @@ class Esplanade(B.Brouillon):
         tour = flou(L(p.masque(self.pelouses)), 1.1); Fe.ombre = np.maximum(Fe.ombre, np.round(np.clip(tour * ~herbe * 0.55, 0, 0.3) * 24) / 24); self.profil = Bordures(self.pelouses)
 
     def _matieres(self, mailles, textures, mats, copies):
+        self.BO.verser(BB.BR.VS.joindre, self.fin, self.V)
         super()._matieres(mailles, textures, mats, copies); BB.BR.VS.joindre(self.nu, self.Q); DC.effacables(mailles, copies)
         mailles += [dict(nom=k, mat='bois-arbre', m=m, modele=True) for k, m in DE.bois()]; copies.append(dict(nom='tilleuls', modele='tilleul', mat='bois-arbre', niveaux=DE.NIVEAUX, poses=self.poses['tilleul']))
         for bout, q in zip(('', '-sud'), trancher(self.nu, 'y', COUPE_SUD)): mailles.append(dict(nom=self.nom + '-edifices' + bout, mat='vcFlatP', m=q))
@@ -293,6 +295,7 @@ class Esplanade(B.Brouillon):
 def construire(nom, fiche):
     f = os.path.join(B.DONNEES, nom + '.json')
     if not os.path.exists(f): raise SystemExit('relevé absent : python3 tools/lieux/lieu.py %s --releve' % nom)
+    if fiche['paquet']['style']['commerces'] != BE.places(): raise SystemExit('la fiche ne suit plus la liste des commerces : python3 tools/lieux/commun/boutiques_esplanade.py, puis relancer')
     d = json.load(open(f, encoding='utf-8'))
     # largeurs entre bordures lues sur le relevé : le nombre de files les donnait trop étroites
     for r in d['chaussees']:

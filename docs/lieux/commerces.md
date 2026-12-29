@@ -818,15 +818,15 @@ OSM, relevé du 27 décembre 2026. **Façades et enseignes non relevées une à 
 | E | tabac | La Havane | La Havane (réel) |
 | E | pharmacie | Pharmacie Européenne | Pharmacie |
 
-## Esplanade des Invalides (`esplanade`, T784, 29 déc.) : relevé, rien de dessiné
+## Esplanade des Invalides (`esplanade`, T784, 29 déc.) : trois devantures ordinaires (T785), sans nom
 
-OpenStreetMap (ODbL), sans photo de devanture ; rue de Constantine sans commerce relevé. Divellec (18 rue Fabert, photo de 2021) est noté fermé ou vacant : ne pas le dessiner.
+OpenStreetMap (ODbL), aspects vus sur Panoramax ; rue de Constantine sans commerce relevé. Divellec (18 rue Fabert, photo de 2021) est noté fermé ou vacant : ne pas le dessiner.
 
 | Nom réel | Nom du jeu | Où (u ; v) | Source |
 |---|---|---|---|
-| Le Nusa | Le Nusa (réel) | 370 ; −137, 36 rue Fabert | OSM 2026-09, confirmé par `qui_est_la.py` |
-| Sandwicherie | Sandwicherie (métier) | 424 ; −137 | OSM 2026-08 |
-| La calèche dorée | La calèche dorée (réel) | 214 ; 84 | OSM 2026-11 |
+| Le Nusa | Le Nusa (réel) | 370 ; −137, 36 rue Fabert, clef `nusa` | OSM 2026-09, confirmé par `qui_est_la.py` ; dessiné |
+| Sandwicherie | Sandwicherie (métier) | 424 ; −137, 40 bis rue Fabert, clef `sandwicherie` | OSM 2026-08, confirmé par `qui_est_la.py` ; dessinée |
+| La calèche dorée | La calèche dorée (réel) | 214 ; 84, kiosque | OSM 2026-11 ; dessiné (`esplanade_decor.py`) |
 | Le Transit | Le Transit (réel) | 123 ; 100, aérogare | OSM sans date |
 | Bonne journée | Bonne journée (réel) | 10 ; 44, gare | OSM sans date |
 | Relay | Relai | 32 ; 58 et 158 ; 49, gare | OSM sans date |

@@ -32,6 +32,7 @@ ARETE = [(-91.0, -338.0), (-102.6, -338.9), (-110.3, -341.5), (-145.5, -360.1), 
 GRILLES = [[(-227.7, -449.4), (-169.1, -424.3), (-149.8, -416.1), (-71.7, -382.7), (-65.8, -381.1), (-59.6, -380.4), (-31.7, -380.6)], [(-28.5, -379.8), (-21.1, -379.7)],
            [(-18.0, -379.7), (19.1, -379.8)], [(22.2, -379.7), (29.6, -379.8)], [(32.7, -380.5), (39.6, -380.9), (46.1, -383.8), (50.6, -389.2), (52.4, -392.8), (54.7, -416.0)]]
 PIERRE, PALE, SALE, SOMBRE = (206, 198, 178), (216, 208, 190), (184, 175, 154), (150, 142, 124)
+ECUME = (232, 240, 242)
 SOUS = (96, 98, 100)                                                             # sous-face d'une corniche : le renvoi chaud des murs la dorait
 ZINC, ARDOISE, FONTE, LANTERNE, PAVE = (128, 134, 138), (84, 90, 98), (28, 42, 38), (244, 234, 208), (150, 143, 128)
 # réverbères : là où la place garde leurs halos de nuit (`lampesPont`, decor/sud.ts)
@@ -190,13 +191,13 @@ class Bourbon(BR.Brouillon):
         for i, G in enumerate(GRILLES): self.cloture(i, G)
         for g, h in zip(GRILLES, GRILLES[1:]):                                   # entre deux grilles, le socle d'une statue assise
             x, y = (g[-1][0] + h[0][0]) / 2, (g[-1][1] + h[0][1]) / 2; w = (h[0][0] - g[-1][0]) / 2 - 0.45; self.piedestaux.append((x, y))
-            self.bloc(x, y, w, 0.9, 0, 0.35, SALE); self.bloc(x, y, w - 0.1, 0.8, 0.35, 2.0, PIERRE); self.bloc(x, y, w, 0.9, 2.0, 2.25, PALE); self.solide(x, y, w, 0.9, 'zone-parapet', 2.3)
+            self.bloc(x, y, w, 0.9, 0, 0.35, SALE); self.bloc(x, y, w - 0.1, 0.8, 0.35, 2.0, PIERRE); self.bloc(x, y, w, 0.9, 2.0, 2.25, PALE); self.solide(x, y, w, 0.9, 'zone-terrasse', 2.3)
 
     def cloture(self, rang, G):
         """Clôtures du quai : devant les hôtels un bahut et ses barreaux ; de part et d'autre du palais un mur à piles en avancée et une grille
-        courte ; devant le portique la grille et son portail."""
+        courte ; devant le portique la grille et son portail. Solides `zone-terrasse` : la caméra reste du côté du joueur (T788)."""
         for a, b in zip(G, G[1:]):
-            L = math.dist(a, b); u = ((b[0] - a[0]) / L, (b[1] - a[1]) / L); q = lambda s, d=0.0: (a[0] + u[0] * s - u[1] * d, a[1] + u[1] * s + u[0] * d); self.solide((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, L / 2 + 0.42, 0.42, 'zone-parapet', 3.0, *u)
+            L = math.dist(a, b); u = ((b[0] - a[0]) / L, (b[1] - a[1]) / L); q = lambda s, d=0.0: (a[0] + u[0] * s - u[1] * d, a[1] + u[1] * s + u[0] * d); self.solide((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, L / 2 + 0.42, 0.42, 'zone-terrasse', 3.0, *u)
             mur = rang != 2 and a[0] > -71.8; h, z = (2.2, 3.0) if mur else (0.5, 3.3) if rang == 2 else (1.15, 3.2); portes = [s for s in ((-a[0] + 0.8,) if rang == 2 else [(p[0] - a[0]) * u[0] + (p[1] - a[1]) * u[1] for p in PORTAILS]) if 3 < s < L - 3 and rang in (0, 2)]
             bords = [0.0, *[v for s in portes for v in (s - 2.3, s + 2.3)], L]
             for s0, s1 in zip(bords[::2], bords[1::2]):
@@ -208,6 +209,26 @@ class Bourbon(BR.Brouillon):
                     else: self.bloc(*c, 0.32, 0.32, 0, 3.3, PIERRE, u, haut=False)
                     self.bloc(*c, 0.44, 0.44, 2.3 if mur else 3.3, 2.5 if mur else 3.55, PALE, u)
             for s in portes: self.B.pan(q(s - 2.0), q(s + 2.0), 0.08, 3.9, 'barreaux', None, 0.06); [self.bloc(*q(s + k * 2.02), 0.05, 0.05, 0, 3.7, FER, u) for k in (-1, 0, 1)]
+
+    # --------------------------------------------------------------- bassin
+    def bassin(self):
+        """Bassin rond de la cour de l'hôtel de Lassay. Place et rayon du relevé ; margelle, jet et hauteurs à l'estime, aucune photo trouvée.
+        L'eau est sur le matériau de la Seine, le jet en pierre blanche : ni maille ni matériau de plus."""
+        for q in self.p.bassins:
+            n = 24; x, y = sum(v[0] for v in q) / len(q), sum(v[1] for v in q) / len(q); R = sum(math.dist(v, (x, y)) for v in q) / len(q); C = lambda r, i, z: (x + r * math.cos(2 * math.pi * i / n), y + r * math.sin(2 * math.pi * i / n), z)
+            for i in range(n):
+                a = 2 * math.pi * (i + 0.5) / n; u = (math.cos(a), math.sin(a))
+                # du dehors vers l'eau : socle, fût, nez débordant, dessus, paroi mouillée
+                for (ra, za), (rb, zb), c, m in (((R + 0.1, 0.0), (R + 0.1, 0.14), SALE, (1, 0)), ((R + 0.1, 0.14), (R, 0.14), PIERRE, (0, 1)), ((R, 0.14), (R, 0.44), PIERRE, (1, 0)), ((R + 0.08, 0.44), (R + 0.08, 0.58), PALE, (1, 0)), ((R + 0.08, 0.58), (R - 0.5, 0.58), PALE, (0, 1)), ((R - 0.5, 0.58), (R - 0.5, 0.36), SALE, (-1, 0))):
+                    self.nu.plan([C(ra, i, za), C(ra, i + 1, za), C(rb, i + 1, zb), C(rb, i, zb)], c, (u[0] * m[0], u[1] * m[0], m[1]))
+                self.eau.face([(x, y, 0.4), C(R - 0.5, i, 0.4), C(R - 0.5, i + 1, 0.4)], (0, 0, 1), uv=[(0, 0)] * 3)
+            # ajutage, colonne qui monte, douze filets qui retombent en gerbe, écume au pied
+            self.nu.prisme(x, y, 0.22, 0.12, 0.3, 0.62, 8, PIERRE); self.nu.prisme(x, y, 0.05, 0.1, 0.62, 3.2, 6, ECUME); self.nu.prisme(x, y, 0.1, 0.0, 3.2, 3.5, 6, ECUME)
+            for i in range(12):
+                a = 2 * math.pi * i / 12; c, s = math.cos(a), math.sin(a); P = [(1.5 * t, 0.7 + 2.5 * (1 - t) + 4 * 0.9 * t * (1 - t) - 0.3 * t, 0.025 + 0.045 * t) for t in (0.0, 0.2, 0.4, 0.6, 0.8, 1.0)]
+                for (r0, z0, e0), (r1, z1, e1) in zip(P, P[1:]):
+                    B = [(x + c * r0 - s * k * e0, y + s * r0 + c * k * e0, z0) for k in (-1, 1)] + [(x + c * r1 - s * k * e1, y + s * r1 + c * k * e1, z1) for k in (1, -1)]; [self.nu.plan(B, ECUME, (c * k, s * k, 0.5 * k)) for k in (1, -1)]
+            self.nu.prisme(x, y, 1.75, 1.3, 0.4, 0.43, 12, ECUME, True)
 
     # --------------------------------------------------------------- palais et hôtels
     def cacher(self, c, z0, z1):
@@ -301,7 +322,7 @@ class Bourbon(BR.Brouillon):
         if n[0] < -0.9 and L > 6: BF.mur_nu(self.nu, a, b, n, 0, e, 4.1, [(1.3, 4.9, 0.7)], (PIERRE, PALE, SOUS)); return True
 
     def immeubles_pierre(self):
-        self.monuments(); self.pont(); self.quais(); super().immeubles_pierre()
+        self.monuments(); self.bassin(); self.pont(); self.quais(); super().immeubles_pierre()
         # B1199 : décroché de 1,35 m d'un immeuble du bout ouest, trop court pour recevoir un front : on voyait le ciel au travers
         a, b, h = (-261.65, -504.7), (-262.9, -505.2), FC.haut_maison(3); self.nu.plan([(*a, 0.0), (*b, 0.0), (*b, h), (*a, h)], PIERRE, (-0.37, 0.93, 0))
 
