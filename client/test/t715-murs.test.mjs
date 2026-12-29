@@ -15,6 +15,8 @@ const CONNUS = {
   'havre > augustin': [206, 'fond de la rue vu de havre à environ 1 000 pixels : gardé'], 'augustin > havre': [728, 'à corriger : murs d\'augustin rue de la Pépinière'],
   // `paix` est fermé (`horsJeu`) : la façade qui ferme la rue derrière sa porte doit rester debout jusqu'au raccord (B1085), qui l'ôtera
   'vendome > paix': [93, 'à ôter au raccord (B1085) : la façade qui ferme la rue de la Paix'], 'rivoli > paix': [197, 'à ôter au raccord (B1085) : la copie lointaine de cette façade, 93, et son sol, 104'],
+  // `invalides` est fermé : les façades de fond qu'`esplanade` dresse derrière sa porte sortent au raccord (T788), qui la rebâtit
+  'esplanade > invalides': [939, 'à ôter au raccord (T788) : le bout sud d\'esplanade'],
   // lieux qui ne se touchent pas
   'vignon > haussmann': [118, ENTRE('tronchet')], 'royale > malesherbes': [1634, ENTRE('madeleine')], 'madeleine > haussmann': [2, ENTRE('tronchet')], 'tronchet > malesherbes': [291, ENTRE('madeleine')],
   'haussmann > garnier': [582, ENTRE('opera')], 'haussmann > fayette': [137, ENTRE('opera')], 'havre > clichy': [40, ENTRE('amsterdam')],

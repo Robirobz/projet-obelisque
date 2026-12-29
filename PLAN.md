@@ -30,6 +30,8 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 | T783 | **Dessin de `bourbon`**, 4 étapes : 1 volumes, lumière, sol ; 2 façades ; 3 colonnade et statues ; 4 arbres et mobilier | review | builder | Étape 1 faite : pont à cinq arches, Seine, quais, port, volumes du palais et des hôtels, sol. 902 916 octets, 12 273 triangles, 19 appels, 16,1 Mio. Œuvres protégées : silhouettes génériques (propriétaire), à l'étape 3. Restent les étapes 2 à 4. Limites : arches aplaties (eau à −2,6 m), aucune photo nouvelle, iPhone non vérifié |
 | T784 | **Relevé et brouillon de `esplanade`** | review | builder | Fait, lieu fermé. Suite : T785 |
 | T785 | **Dessin de `esplanade`** : 1 volumes, lumière, sol ; 2 façades ; 3 édifices ; 4 arbres, mobilier | review | builder | Étape 1 faite : 1,53 Mo, 34 647 triangles, 24 appels, 17,6 Mio. Restent 2 à 4 ; iPhone non vérifié. `docs/details-esplanade.md` |
+| T784 | **Relevé et brouillon de `esplanade`** (Invalides) | review | builder | Brouillon fermé (`horsJeu`) : 1 521 348 octets, 44 763 triangles, 25 appels, 17,6 Mio ; porte (−264,7 ; −451,3), sortie (−205 ; −965) dégagée. `docs/details-esplanade.md`, notables, commerces. Zones autour de l'aérogare et des ailes ouest non praticables. Rien vu en jeu ; rue de Constantine sans photo. Raccord : T788. |
+| T786 | **Brouillon de `invalides`** | review | builder | Voir PROGRESS. Restent T787, T788. |
 | B1160 | Grand Prix, review of PR #349. Done: « ASPIRATION » sign above the DRS button, with hysteresis; slipstream and DRS in `gp-enligne` (limits unchanged, 250 ms: p99 5.29/6 m, worst step 1.14/1.2 m); wording fixed, value not smoothed. Limits: not seen on an iPhone; no rendering test. | review | builder | `PROGRESS.md` B1160 |
 | T740 | `paix`: the other façades | todo | builder-visual | Textures full (`docs/lieux/paix.md`) |
 | B961 | `fayette`: step 3b leftovers (`fayette.md`, last section) | review | builder-visual | Pack v17. Sober ground floors on side-street returns and cut corners, rooms and reflections in the recent building, `emploi` and new `jeux` trades, test `b961-fayette` counting façade tops. Roadway patches: already fixed in v6. +3,511 triangles at worst (47,698 of 60,000), same calls. Not verified: iPhone, frame time, night |
@@ -52,6 +54,8 @@ One row per street being built, kept by its own branch (owner, 28 Dec). Read eve
 | rue:bourbon | `claude/eloquent-hopper-iaxbkq` | 25 % (T783, étape 1 sur 4 faite) | porte sud de la place, rang 1 (0 ; −170), puis (−262 ; −450) vers `esplanade` ; y −170 à −480 | `rive-loin`, `sud`, `notables-loin`, `lointain` |
 | rue:esplanade | `claude/eloquent-hopper-iaxbkq` | 35 % (T785, étape 1 faite) | (−262 ; −450) depuis `bourbon`, puis (−205 ; −965) vers `invalides` ; de Fabert à Constantine | vue de `champs` (pont Alexandre III) |
 | rue:invalides | `claude/eloquent-hopper-iaxbkq` | 0 % | (−205 ; −965) depuis `esplanade` ; jusqu'au dôme (−62 ; −1325) | `notables-loin` |
+| rue:esplanade | `claude/eloquent-hopper-iaxbkq` | 10 % (T784, brouillon fait) | (−262 ; −450) depuis `bourbon`, puis (−205 ; −965) vers `invalides` ; de Fabert à Constantine | vue de `champs` (pont Alexandre III) |
+| rue:invalides | `claude/eloquent-hopper-iaxbkq` | 10 % | (−196 ; −975), jusqu'au dôme | `dome-loin` |
 
 ## Backlog (not ordered, not started)
 
