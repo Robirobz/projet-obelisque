@@ -78,9 +78,10 @@ export function stepKnocked(p: Ped, dt: number, sol = true): boolean {
   if (auRepos(p)) { p.amp = 0; p.down -= dt; }                                    // immobile tant que rien ne le touche (gisant.ts)
   else {
     depart(p);
+    const x0 = s.x, y0 = s.y;
     p.vz -= 16 * dt; p.z += p.vz * dt; s.x += s.vx * dt; s.y += s.vy * dt;
     if (p.z <= 0) { p.z = 0; if (p.vz < -3) p.vz = -p.vz * 0.25; else p.vz = 0; const f = Math.max(0, 1 - 6 * dt); s.vx *= f; s.vy *= f; }
-    if (sol) { collideStatics(s); bornerCorps(s, 1); }                              // glisse au sol sans traverser le décor
+    if (sol) { collideStatics(s, x0, y0); bornerCorps(s, 1); }                              // glisse au sol sans traverser le décor
     s.h = p.spin; p.tilt = Math.min(Math.PI / 2, p.tilt + TILT_CHUTE * dt); p.amp = 0;
     if (p.z === 0 && (p.tk || p.roue || det.hypot(s.vx, s.vy) < 0.3)) p.down -= dt;   // plaqué, ou emporté par une voiture : le temps court même en glissant
   }

@@ -2,7 +2,7 @@
 // descente, sans rendu et sans savoir qui conduit ; le jeu les branche (client/src/jeu/trottinette.ts). Voir docs/domaines/jeu.md.
 import * as det from './maths';
 import { ecartV, enHauteur, rayonV, type CarState } from './car';
-import { collideStatics, crosses, ecartBassin, horsVoitures, makeWalker, pousserHors, WALKER_R, type WalkerState } from './walker';
+import { collideStatics, crosses, ecartBassin, horsVoitures, makeWalker, pousserCoin, pousserHors, WALKER_R, type WalkerState } from './walker';
 import { DEUX_ROUES, DR_MOTO } from './deux-roues';
 import { G_MOTO, G_QUAD, G_ROSALIE, G_SCOOTER, G_VELO, GENRES, PARC, rondsDe } from './montures';
 import { boxU, boxV, deplacerRond, poserRonds, propNearest, pushFromProps, SCOOTER_R, SCOOTERS, STATICS, VELOS_PLACE, type Prop, type StaticShape } from './world';
@@ -174,12 +174,14 @@ export function aCote(s: Pose2, t: Trott, a: Autour): { x: number; y: number } |
   return null;
 }
 const venu = { x0: 0, y0: 0 }, coin: WalkerState = makeWalker(0, 0, 0);
-// Les coins de la caisse contre les obstacles : le corps recule d'autant qu'ils y entrent.
+// Les coins de la caisse contre les obstacles : le corps recule d'autant qu'ils y entrent. Dans l'eau ils ne comptent pas : leurs
+// poussées contraires annuleraient la sortie à pied (B1084).
 function caisse(m: Monture, s: WalkerState): void {
+  if (!s.vol && (s.eau || ecartBassin(s.x, s.y) <= 0)) return;
   const c = det.cos(s.h), n = det.sin(s.h);
   for (const [av, co] of GENRES[m.genre].caisse) {
     const x = s.x + c * av - n * co, y = s.y + n * av + c * co;
-    coin.z = s.z; coin.vol = s.vol; coin.x = x; coin.y = y; pousserHors(coin); s.x += coin.x - x; s.y += coin.y - y;
+    coin.z = s.z; coin.vol = s.vol; coin.x = x; coin.y = y; coin.vx = coin.vy = 0; pousserCoin(coin); s.x += coin.x - x; s.y += coin.y - y;
   }
 }
 const COINCE = 0.04, RENTRE = 0.25;
@@ -201,7 +203,7 @@ function avance(m: Monture, s: WalkerState, a: Autour, dt: number): number {
   const k = !m.rel.air && hauteurPente(s.x, s.y) > 0 ? PENTE_ENGIN : 1;
   s.x += s.vx * k * dt; s.y += s.vy * k * dt;
   const ix = s.x, iy = s.y;
-  caisse(m, s); collideStatics(s); horsVoitures(s, a.cars); borner(s, WALKER_R); venu.x0 = x0; venu.y0 = y0; pushFromProps(a.props, s, WALKER_R, venu);
+  caisse(m, s); collideStatics(s, x0, y0); horsVoitures(s, a.cars); borner(s, WALKER_R); venu.x0 = x0; venu.y0 = y0; pushFromProps(a.props, s, WALKER_R, venu);
   const perdu = det.hypot(s.x - ix, s.y - iy) / dt;
   if (s.z !== undefined) {
     const vx = s.vx, vy = s.vy, volait = m.rel.air, rebond = m.rel.bx !== undefined;
