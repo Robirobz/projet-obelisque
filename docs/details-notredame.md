@@ -50,10 +50,11 @@ Teintes : pierre nettoyée (214, 201, 176) (supposé ; médiane mesurée sur la 
 - **Préfecture et presbytère** (supposé) : baies en creux jusqu'au premier étage, peintes à plat au-dessus.
 - **Rues d'Arcole et du Cloître** : deux maisons voisines n'ont jamais le même dessin ; premier étage percé, les suivants à plat (`perces` 1, 1 075 triangles rendus). Seize devantures ordinaires. Stores vus sur photo rue d'Arcole (P e345214c, 3864090b, f2f7a366), à La Rosace et au Jongleur (P 608aba1f) ; les six autres, tous les bois et les présentoirs sont supposés.
 - **Clefs pour `numeros/`** (`python3 tools/lieux/commun/boutiques_notredame.py` donne places et largeurs) : rue d'Arcole `tours`, `galerie`, `cite-a`, `cite-b`, `cadeaux`, `cadeaux-s`, `label`, `touch` ; rue du Cloître `ombre`, `chimeres`, `creperie`, `rosace`, `jongleur`, `amr`, `forever`, `flan`.
-- **Essai d'une vraie devanture** (à la clef `rosace`, ôtée depuis, paquet revenu identique) : 120 triangles, 2 appels, 36 920 octets et 1,7 Mio de textures de plus. Les appels et l'essentiel des textures se paient une fois pour toutes ; une autre devanture coûte surtout ses triangles et ses lettres (non mesuré).
+- **Vraies devantures (v7)** : 23, rue d'Arcole (`galerie`, `tours`), 8, rue du Cloître (`rosace`, `jongleur`), dans `commun/numeros/`. Les quatre ensemble, contre v6 : 66 triangles de moins au pire (54 316), 2 appels de plus (25), 62 592 octets (1 640 296), 1,7 Mio de textures (21,1). Appels et feuille se paient à la première (B1332) ; la feuille est rangée la plus longue plaque d'abord (`serrer`) : 1024 × 256 au lieu de 336, mêmes texels. Un fond sombre à 0,12 m derrière chaque baie bouche le jour qui se voyait de biais au 23, rue d'Arcole. Reste 2 684 triangles sous 57 000 : en garder 1 900 pour les arbres et la vie.
+- **À confirmer** : « L'anal Souvenirs » (nom d'OpenStreetMap, faute probable) ; stores, bois et enseignes des douze autres commerces ; Au Jongleur et La Rosace d'après des photos du 25 juillet 2025.
 - **Refaire `caches.txt`** (`caches.py notredame`, puis `lieu.py`) après tout changement de volume : périmé, il ne fait pas de trou mais ne rend plus ses triangles.
 - Faible : verre des arcades très sombre ; préfecture nue ; devantures de remplissage voisines des commerces, un peu semblables ; deux pignons aveugles au renfoncement du Cloître (x 2499 et 2512).
-- Reste : arbres, vraies boutiques, monument à Jean-Paul II, raccord.
+- Reste : arbres, douze vraies boutiques, monument à Jean-Paul II, raccord.
 
 ## Sources
 Panoramax (instance OpenStreetMap France, photos de 2025) : 0ca5d80e, 174b5861, 9f84e93c, 8cf17a79, 35db8e7c, 7e4a7e2c, dcab37ce, bc3059b1, aef7fa2b. © les contributeurs d'OpenStreetMap (ODbL), Ville de Paris (ODbL), OpenCities.
