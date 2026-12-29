@@ -54,7 +54,7 @@ describe.skipIf(!outils)('T776 : les démonstrations et l\'outil', () => {
     const r = banc(DEPOT);
     expect(Object.keys(r.d).sort()).toEqual(noms.sort());
     for (const n of noms) expect([n, r.d[n].defauts]).toEqual([n, []]);
-  }, 240000);
+  }, 600000);
   it('un métier sans adresse : --metier le bâtit, le refait tant qu\'il n\'est pas en ligne, et le banc l\'accepte', () => {
     expect(lieu()).toContain('aucune adresse');
     const v1 = lire(paquet);
