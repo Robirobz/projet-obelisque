@@ -9073,6 +9073,14 @@ Détail dans `docs/lieux/peletier.md` (« B1080 ») et `docs/lieux/maubeuge3.md`
 - **Page** : 4 347 322 à 4 347 660 octets.
 - **Pas vérifié** : iPhone, temps de calcul par pas, plusieurs téléphones, tests de rendu ; le jeu n'a pas été ouvert.
 
+## T751 : interface multilingue (29 déc.)
+
+- **Fait** : fr, en, es, de, it, pt (Brésil), ru, ar, zh (simplifié), hi selon `navigator.languages`, sinon anglais. Un seul fichier, `client/src/jeu/textes.ts` (262 entrées). Français identique à avant. Règles : `docs/domaines/jeu.md`, « Languages ».
+- **Page** : 4 352,51 → 4 464,91 kB (+112,40), gzip 2 268,75 → 2 313,75 kB (+45,00).
+- **Laissé en français ou en l'état** : carte et monde 3D (enseignes, affiches, noms de rues et de lieux, aussi sur le plan et dans la confirmation de téléportation), titre du jeu, crédits, pseudos (noms propres), écrans de développeur (banc, rapport, ligne i/s, console).
+- **Vu** (Chromium, 844×390) : accueil (ar, ru, hi, de), boutons près d'une voiture et dedans (de, ar), à pied (hi), plan. Libellés de bouton mesurés contre le disque dans neuf langues traduites ; ceux qui débordaient ont été raccourcis ou coupés par un trait d'union conditionnel.
+- **Essais** : `langue.test.ts` ; 32 fichiers vitest voisins (363 tests avec lui), tsc, `docs.mjs`, `vite build`. Les scripts navigateur passent en `fr-FR`.
+- **Pas vérifié** : iPhone, traductions relues par des natifs, titres d'épreuves longs en course, essais de rendu (non lancés).
 ## B1091 : près d'un bassin, un corps au sec peut toujours repartir (29 déc.)
 
 - **Cause** : dehors, une poussée qui menait vers l'eau remettait le corps à sa place, vitesse nulle, à chaque pas. Entre la margelle et la haie des Tuileries (col de 0,38 m pour un corps de 0,84 m), toutes les directions finissaient ainsi. Même chose dans les creux entre les boîtes d'un bassin (`carrousel`, `champs`, Tuileries), entourés d'eau.
@@ -9100,3 +9108,64 @@ Détail dans `docs/lieux/maubeuge3.md` (« B1082 »).
 ## T751 : Godot 41, assemblage (29 déc.)
 
 `vignon` v14 (v13 ôtée), encre de « Batsha » mise à (0, 0, 0) ; relevé retéléchargé (`--releve`), annexes identiques. Mesuré : 59 093 triangles (v13 : 59 173), 27 appels, 1 640 492 octets (1 626 316), textures 22,6 Mio (22,4). `check --lieu vignon` et essais t506, t715, t732, t747, t751 verts (42 cas). Vitest entier et essais de rendu non lancés.
+## B1100 : retombée dans un bassin sans saut (29 déc., builder-gameplay)
+
+- **Cause** : le rebond visait une place libre sans regarder le vol. Au pied d'une pyramide, il touchait la face au pas suivant : trois rebonds perdus en 0,05 s, puis la poussée du sol jetait la voiture dehors d'un coup (3,59 m de trop dans le cas relevé).
+- **Rebond** (`volLibre`, `shared/pentes.ts`) : le vol est essayé tous les 30 cm avant de partir, au-dessus de la surface (sinon plus haut, quatre essais) et hors des obstacles (sinon un autre cap). Chaque rebond de suite monte plus haut. Un seul a suffi dans tous les vols essayés.
+- **Autre saut trouvé** : tombé au milieu d'un objet haut (vers 5,2 m), le corps en était jeté d'un pas, jusqu'à 1,16 m (voiture) et 0,64 m (vélo). `etale` borne la poussée à 0,15 m par pas de plus que la vitesse : voitures en vol, engins toujours.
+- **Mesures** (déplacement d'un pas moins la vitesse, au Louvre) : 3 360 vols de voitures et moto, au pire 1,16 m avant, 0,18 m après, 3 rebonds de suite avant, 1 après ; environ 2 700 vols d'engins, 0,64 m avant, 0,20 m après.
+- **Essayé et retiré** : étaler aussi la poussée du sol quand les rebonds sont épuisés. Dans un coin de bassin, l'avant et l'arrière se repoussaient sans fin et la voiture restait coincée. Reste donc la limite écrite dans `voitures.md`.
+- **Coût** : trouver la place libre prend 43 ms en médiane (39 avant) sur la machine d'essai, au pas de la retombée seulement (B1111). Page : 4 353 439 à 4 354 325 octets.
+- **Essai** : `b1100-retombees.test.mjs` (3), tous rouges sur l'ancien code.
+- **Pas vérifié** : iPhone, tests de rendu, plusieurs téléphones ; le nez des engins dans la haie des Tuileries n'est pas changé.
+## B1070 / T580 : entrée du pont du Carrousel vue du Louvre, porte fermée (29 déc., builder-visual)
+
+Détail dans `docs/lieux/louvre.md` (« B1070 »).
+
+- **Fait** : `louvre` v11, lanternes, deux statues, 35 traits du passage piéton, fonte verte, copiés de `galerie`. 59 975 → 59 798 triangles au pire, 40 appels, 1 909 056 → 1 918 952 octets. Deux constructions de suite : même fichier.
+- **Piège** : une teinte « au plus près » cherchée sur une feuille de façades rend une vitre pour un vert sombre, puis un brun une fois les vitres écartées. Une teinte absente se peint dans un coin libre, elle ne se cherche pas.
+- **Piège** : la clé de `caches.py` tombait pile entre deux pas d'arrondi pour un modèle posé (55 triangles reconnus sur 520) ; elle est deux fois plus fine pour les modèles.
+- **Essais** : `b1070.test.mjs` (9), `b1066`, `louvre` ; le cas B1052 de `louvre.test.mjs` est retiré, B1066 garde mieux la même chose (rouge avec une seule teinte : écart 28,1 pour 10 admis).
+- **Pas vérifié** : iPhone, nuit, temps d'image ; aucun essai de rendu lancé.
+## T753 : la téléportation dit pourquoi elle échoue, et charge même à la finesse minimale (29 déc.)
+
+- Cause : à la finesse minimale, `attente = 'finesse au minimum'` interdisait la charge, donc tout saut vers un lieu échouait en moins d'1 s ; un paquet en 404 restait en « échec » 30 s (120 s après trois) et le nouvel essai échouait même fichier revenu.
+- `jeu/zones.ts` : drapeau `saut` posé par `allerZones`, levé par `lacherCible` (la boucle du jeu continue d'annoncer la finesse pendant le saut, c'est pourquoi un drapeau et non un argument) ; `oublierEchecs` (`zones/zones.ts`) pour les seules zones visées ; `?zones=0` et serveur sans le lieu répondent sans rien fermer. `jeu/teleport-panne.ts` (nouveau, pur) ; `charger` et `sauter` rendent la panne au lieu d'un booléen.
+- Mesures (Chromium, rendu logiciel, 844x390 x2, finesse 0,75) : trois échecs de suite (404, 404 avec `version.txt` différent, hors ligne) en 4,4 à 4,7 s chacun, puis réussite vers le boulevard Malesherbes en 8,0 s ; finesse toujours 0,75 et arrivée dans la zone 6 s après (capture). À pleine finesse : 2,9 s.
+- Tests : les deux de `teleport-zones.test.mjs` tombent sans le drapeau ou sans `oublierEchecs` (vérifié). `zones-paquet.mjs` sorti de `zones-moteur.test.mjs` pour servir aux deux.
+- Page : 4 353 418 à 4 356 610 octets (+3 192).
+- Non vérifié : iPhone, deux téléphones en ligne, réseau lent réel, aucune suite de rendu.
+## T752 (29 déc.) : vingt appuis en haut à droite, puis recharger sans le cache
+
+Script `#recharge` de `client/index.html`, carte `#frais`, coin `#coin` ; décisions et limites dans `docs/domaines/livraison.md`. `versionPubliee` remplace maintenant les deux `('__BUILD__')`. `input.ts` : un appui dans le coin ne compte plus dans `look.tapes`. Piège trouvé à la sonde : le script et la carte portaient le même id, `getElementById` rendait le script (un test refuse maintenant les ids en double dans la page).
+
+Mesuré : page 4 353 418 -> 4 358 074 octets (+4 656 ; gzip -9 +1 226), par rapport à b443b770. Essais : `test/recharger.test.mjs` et `test/maj.test.mjs`, 26 verts. Sonde Chrome (SwiftShader, 844×390, toucher) : accueil et partie, 19 appuis rien, 20 la carte ; ANNULER laisse la partie ; hors ligne « pas de réseau » ; RECHARGER donne `?graine=3&v=…&neuf=…#x`, réglage `localStorage` gardé ; carte et rechargement avec le script du jeu planté. Non mesuré : durée de trame (rien n'est fait par image), iPhone.
+
+Fusion de main (PR #326, T752 et T753) : la carte « Recharger le jeu ? » et ses messages (`mot()` dans `#recharge`, sans le module du jeu), les refus et les pannes de téléportation (`refus*`, `raison*`) et « Chargement du lieu… » traduits dans les dix langues ; la raison technique du rapport reste en français. Page 4 361,87 → 4 495,59 ko (gzip 2 271,98 → 2 324,20). Vue dans Chromium en allemand et en arabe : carte et message de panne. Suites de rendu non lancées.
+## T754 (29 déc.) : un réseau lent passe, le rechargement ne reste plus coincé, raisons en mots de joueur
+
+- Cause : `chargerZonesDe` coupait à 15 s fixes, puis le retour au départ abandonnait le téléchargement, repris de zéro à chaque essai.
+- `patience` (`attente-lieu.ts`, pur) pour le seul saut : 15 s sans octet ni changement d'état, 90 s en tout, temps page visible (un tour de plus d'1 s compte 1 s). Reprise au lancement et zone parente : 15 s comme avant. Le moteur des zones (`ARRET` 20 s, `LONG` 120 s, en temps de jeu) n'est pas touché. Seul appelant de `allerZones` : la téléportation (portes, métro et morts ne passent pas par là).
+- Serveur : rien à changer (`muetMs` 60 s porte sur le silence, la boucle continue d'envoyer sous l'écran noir ; `absentMs` 10 min). Lu dans le code, pas essayé en ligne.
+- Raisons : 403/5xx « le serveur répond une erreur » ; aucun octet « le réseau ne répond pas » ; chargement abandonné « interrompu, réessaie ».
+- `#recharge` : `version.txt` retient 5 s au plus ; événement `obelisque-recharger` (paquet disparu, nouvelle version) ouvre la carte avec la raison.
+- Essais à l'horloge simulée (`teleport-zones.test.mjs`) : contre l'ancien code, 11 essais de `teleport*` et `recharger` tombent, plus « app quittée ».
+- Sonde Chrome (SwiftShader, 844×390, `#boucle&hd=0`, serveur local) : paquet de la Madeleine (2,0 Mo) servi à 80 Ko/s, arrivée après 30,0 s de noir, le compte des Ko monte ; paquet en 404, carte ouverte avec la raison en 4,7 s ; `version.txt` muet après RECHARGER, rechargement à 6,2 et 6,5 s (deux passages) ; aucune erreur de page. La limite de 15 s n'a pas été rejouée dans le navigateur sur l'ancien code. Après la sonde, le compte affiché ne garde que les zones en charge ou en chantier (il ajoutait les octets d'un essai abandonné) : couvert par les tests, pas revu au navigateur.
+- Page : 4 361 874 à 4 362 998 octets (+1 124), contre e7d6df5e. Non vérifié : iPhone, deux téléphones en ligne, réseau lent réel, app réellement quittée (simulé), aucune suite de rendu.
+
+## B1101 : maubeuge3 et maubeuge4, coin de la rue de Dunkerque (29 déc., builder-visual)
+
+- **Causes** : deux façades de fermeture de `maubeuge4` en travers de la rue (ouvert) ; fronts de `maubeuge3` coupés à 30 m de l'aire, noyau nu et ciel derrière (au repos). Remèdes, coût et reste : `docs/lieux/maubeuge3.md`, B1101.
+- **Méthode** : rayons lancés de huit yeux des deux rives vers la bouche de la rue, dans les deux états, sur les triangles des paquets. `fronts_net` seul ne changeait rien : la limite était `portee`. Renommer le paquet voisin avant de bâtir : chaque lieu lit celui de l'autre.
+- **Essai** : `b1101.test.mjs`, 531 rayons fautifs sur v14 et v11, aucun sur v15 et v12 (écart de profondeur admis : 2 m).
+- **À l'écran**, mêmes vues, lieux montés seuls : appels inchangés (40 à 43 au repos, 57 à 66 ouvert), environ 400 triangles de plus (mesuré avant la fusion de `main` et avant de tenir les rues de côté, qui en ôte 325 au pire du lieu).
+- **Touffe d'arbre détachée (B1112)** : multiplier par `ech` le débord `e` de `Houppiers._houppier`, une ligne, 0 triangle, 0 appel ; mais 19 paquets portent ce modèle (1 720 arbres, dont 336 sous l'échelle 0,6) et seraient à rebâtir. Effet calculé sur cet arbre : 35 cm de moins, le trou de ciel passe d'environ 1,1° à 0,3°. Pas essayé.
+- **Pas vérifié** : vitest entier (GitHub), suites de rendu, nuit, temps d'image, iPhone.
+## T755 (29 déc.) : suites de la revue de T754
+
+- Une coupure (`fetch` ou transfert en échec) finissait le saut au premier coup : `chargerZonesDe` redemande le paquet après 1, 2 puis 4 s tant que la patience dure (15 s sans progrès, 90 s en tout) ; jamais hors ligne, ni pour 403/404/410, paquet absent ou illisible, ni erreur 5xx. Un nouvel essai qui n'a rien reçu ne compte pas comme progrès.
+- App quittée en route : `recuperer` remettait `absente` à faux, donc une deuxième erreur page cachée comptait. Plus rien n'est demandé tant que la page est cachée.
+- 404 avec la version publiée égale à la nôtre : « introuvable pour le moment, réessaie plus tard » (dix langues), sans carte ; la carte garde la version nouvelle et la version inconnue. Ouverte page à jour, elle ne répète plus le motif.
+- ANNULER pendant `version.txt` ou pendant la liste des caches : plus rien n'est effacé.
+- Paquet du cache long à décoder : `enMain` (texte en main) fait dire « le téléphone a mis trop de temps ».
+- Essais : `teleport-zones`, `teleport-panne`, `recharger` ; 11 tombent sur l'ancien code. Non vérifié : iPhone, réseau faible réel, aucune suite de rendu.

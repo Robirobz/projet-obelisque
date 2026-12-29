@@ -12,6 +12,19 @@ export function zonesDuLieu(x: number, y: number): number[] {
 }
 /** Au plus, en tout (jeu/zones.ts). */
 export const LIEU_MAX_MS = 15000;
+/** T754, un saut (écran noir) : on attend tant que quelque chose arrive. Au plus SAUT_SANS_PROGRES_MS sans un octet ni un changement
+ *  d'état, SAUT_MAX_MS en tout. */
+export const SAUT_SANS_PROGRES_MS = LIEU_MAX_MS, SAUT_MAX_MS = 90000;
+/** Faut-il attendre encore ? `signe` change quand le chargement avance. Seul le temps où la page est visible compte : un tour de
+ *  plus d'une seconde est une page suspendue (app quittée), pas un réseau lent. */
+export function patience(t0: number): (t: number, signe: string, cachee: boolean) => boolean {
+  let avant = t0, total = 0, sans = 0, vu = '';
+  return (t, signe, cachee) => {
+    const dt = cachee ? 0 : Math.min(1000, Math.max(0, t - avant));
+    avant = t; total += dt; sans = signe === vu ? sans + dt : 0; vu = signe;
+    return total < SAUT_MAX_MS && sans < SAUT_SANS_PROGRES_MS;
+  };
+}
 /** Une zone, paquet en main : décodage et chantier, au barème (vitesse 1 du processeur ; 435 ms sur l'iPhone d'essai, à 0,7). Barrière
  *  entre deux zones : elle met 1,2 s à s'enfoncer (LIEN_S, zones.ts) avant que la seconde s'inscrive. */
 const ZONE_MS = 620, BARRIERE_MS = 1200;

@@ -34,13 +34,7 @@ describe('louvre', () => {
     expect(Math.abs(haut - 21.6)).toBeLessThan(0.3);
     for (const [u, v] of [[0, 45.6], [0, -45.6], [45.8, 0]]) expect(V.some(p => Math.hypot(p[0] - u, p[1] - v) < 0.3 && p[2] > 3), `pyramidion ${u}, ${v}`).toBe(true);
   });
-  it('quai vu porte fermée : une teinte pour les faces de volume au soleil, une autre pour celles à l\'ombre (B1052 : une seule, elles sortaient blanches)', () => {
-    const m = paquet.mailles.find(q => q.nom === 'loin-galerie-rue-dos'), n = m.att.normal.a, uv = m.att.uv.a, t = {};
-    // les volumes : tous leurs sommets au même point de la feuille ; au soleil : le dessus, ou tourné vers lui
-    for (let i = 0; i < n.length / 3; i++) { const q = t[`${uv[i * 2]} ${uv[i * 2 + 1]}`] ??= { soleil: 0, ombre: 0 }; if (n[i * 3 + 1] > 0.5) q.soleil++; else if (Math.abs(n[i * 3 + 1]) < 0.5) q.ombre++; }
-    const [clair] = Object.values(t).sort((a, b) => b.soleil + b.ombre - a.soleil - a.ombre);
-    expect(clair.ombre).toBeGreaterThan(100); expect(clair.soleil).toBe(0);
-  });
+  // B1052 (une seule teinte pour tous les volumes, blanche au soleil) : « chaque volume a la teinte qu'il a dans `galerie` » le garde depuis B1066 (b1066.test.mjs)
   it('quai vu porte fermée : la fonte des lampadaires et le tour des arches à l\'ombre ne sont plus à la teinte de la pierre (B1056)', async () => {
     const G = (await charger('galerie')).paquet, centres = (P, n, garder) => { const m = P.mailles.find(q => q.nom === n), p = m.att.position.a, r = []; for (let i = 0; i < m.idx.length; i += 3) { const t = [0, 1, 2].map(k => m.idx[i + k]); if (!garder || garder(m, t)) r.push([[0, 1, 2].map(a => t.reduce((q, j) => q + p[j * 3 + a], 0) / 3), t]); } return r; };
     const cle = c => c.map(v => Math.round(v * 50)).join(' '), ton = (m, j) => { const c = m.att.color; return Math.max(...c.a.slice(j * c.t, j * c.t + 3)); }, pas = (m, t) => t.every(j => ton(m, j) < 0.2), clair = (m, t) => t.every(j => ton(m, j) > 0.4);
@@ -53,7 +47,8 @@ describe('louvre', () => {
     const pierre = Object.entries(points.pierre).sort((a, b) => b[1] - a[1])[0][0];
     expect(points.pierre[pierre]).toBeGreaterThan(20);
     expect(nb.fonte).toBeGreaterThan(20); expect(nb.ombre).toBeGreaterThan(60);
-    expect(points.ombre.size).toBe(1); expect(points.fonte.size).toBe(1); expect(points.ombre.has(pierre)).toBe(false); expect(points.fonte.has(pierre)).toBe(false);
+    // B1070 : la fonte a ses verts, fût, arêtes et chapeau ; aucun n'est une teinte de pierre
+    expect(points.ombre.size).toBe(1); expect(Object.keys(points.pierre).filter(k => points.fonte.has(k))).toEqual([]); expect(points.ombre.has(pierre)).toBe(false);
   });
   it('passage de l\'Horloge vu porte fermée : murs, voûte et façade du fond portent l\'image cuite depuis la cour Carrée (B1056 : pierre pâle et plafond noir)', () => {
     // les bandes de `CUIT` (tools/lieux/commun/atlas_louvre.py) dans l'image du palais, 2 048 par 1 280

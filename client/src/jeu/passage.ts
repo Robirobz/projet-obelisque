@@ -22,6 +22,7 @@ import { lampesNoel, lampesNuit } from '../personnages/lampes';
 import { basculerNoel, preparerNoel } from '../decor/noel';
 import { entrerNoel, sortirNoel } from './noel';
 import { grondement, thud } from '../audio';
+import { t as texte } from './langue';
 
 type Monde = 'jour' | 'nuit' | 'noel';
 /** Cabine empruntée (la dernière dont on a approché la porte), et ce qui en dépend : place devant, dedans, cap vers la porte. */
@@ -30,7 +31,7 @@ const PORTES_ = [passageDe(SECRETE), passageDe(GIVREE)];
 let ici = PORTES_[0];
 /** Monde où mène la cabine empruntée : celui de sa porte, ou Paris de jour si l'on y est déjà. */
 const vers = (): Monde => { const m = ici.n === GIVREE ? 'noel' : 'nuit'; return monde === m ? 'jour' : m; };
-const TITRES: Record<Monde, [string, string]> = { jour: ['PARIS', 'PLACE DE LA CONCORDE'], nuit: ['CONCORDE PLAYA', 'WELCOME TO THE PLAYA'], noel: ['CONCORDE ON ICE', 'JOYEUX NOËL'] };
+const TITRES: Record<Monde, [string, string]> = { jour: ['PARIS', 'PLACE DE LA CONCORDE'], nuit: ['CONCORDE PLAYA', 'WELCOME TO THE PLAYA'], noel: ['CONCORDE ON ICE', texte('joyeuxNoel')] };
 const rang = (e: Etape) => ETAPES.findIndex(s => s[0] === e);
 const ecran = el('passage');
 
@@ -66,8 +67,8 @@ basculerNuit(scene, renderer, false);   // retient l'exposition, le ciel et la b
 ajouterUsageMonter({
   pret: () => pret,
   prend: () => { if (t >= 0) return true; if (!pret || enEntree()) return false; commencer(); return true; },
-  libelle: () => vers() !== 'jour' ? 'ENTRER' : 'RETOUR À PARIS',
-  aria: () => vers() !== 'jour' ? 'Entrer' : 'Retour à Paris',
+  libelle: () => vers() !== 'jour' ? texte('entrer') : texte('retourParis'),
+  aria: () => vers() !== 'jour' ? texte('entrerAria') : texte('retourParisAria'),
   icone: 'porte',
 });
 

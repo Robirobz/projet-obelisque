@@ -17,6 +17,9 @@ let L, G, loin, vrai;
 beforeAll(async () => {
   [L, G] = (await Promise.all(['louvre', 'galerie'].map(charger))).map(q => q.paquet);
   loin = lire(L.mailles.find(m => m.nom === 'loin-galerie-rue-dos')); vrai = G.mailles.filter(m => !m.modele && !/^(loin-|repli|porte)/.test(m.nom)).flatMap(lire);
+  // B1070 : et les statues de Petitot sur les socles du pont, un modèle posé une seule fois
+  const [a, z, b, r, e] = G.inst.find(l => l.nom === 'i-petitot').poses, c = Math.cos(r) * e, k = Math.sin(r) * e;
+  vrai.push(...lire(G.mailles.find(m => m.nom === 'petitot-loin')).map(q => ({ ...q, t: q.t.map(([x, y, h]) => [a + x * c - y * k, -b + x * k + y * c, h * e + z]) })));
 });
 /** Le triangle de `galerie` au même endroit (les trois sommets à 3 cm : les deux paquets arrondissent chacun à leur pas). */
 const grille = new Map(), centre = t => [0, 1, 2].map(k => (t[0][k] + t[1][k] + t[2][k]) / 3), proche = (a, b) => a.every(p => b.some(q => Math.hypot(...moins(p, q)) < 0.03));

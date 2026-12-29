@@ -19,6 +19,7 @@ import { nowMs, setAbri, setShake, setVerrou, shake } from './etat';
 import { body, camera, DT, el, meBody, renderer, scene, walker } from './monde';
 import { busy } from './plaquage';
 import { enEntree, mode, type UsageMonter } from './voiture';
+import { LANGUE, t, type Cle } from './langue';
 
 let foire: Foire | null = null, montree = false;
 completerZone('tuileries', { solides: () => solidesFoire() as SolidShape[], *mailles() { foire = yield* monterFoire(); return foire; }, montrer(on) { montree = on; if (!on) quitter(); } });
@@ -61,11 +62,13 @@ export function quitter(): void {
   if (abord < 0) return; piecesPlace(true); abord = -1; dedans = 0; setAbri(false); setVerrou(false); body.classList.remove('manege'); delete body.dataset.manege; gouttes(0);
   renderer.toneMappingExposure = expoBase(); camera.up.set(0, 1, 0); ventTrain(0, 0);
 }
+/** Le nom de chaque quai, dans l'ordre de QUAIS. */
+const NOMS_QUAIS: Cle[] = ['roue', 'tamponneuses', 'huit'];
 /** Le bouton MONTER devant un quai (inscrit par jeu/actions/foire.ts). */
 export const usageFoire: UsageMonter = {
   pret: () => quai >= 0,
   prend: () => { if (quai < 0) return false; const n = quai; fondu(() => monter(n)); return true; },
-  libelle: () => QUAIS[Math.max(0, quai)].nom, aria: () => `Monter : ${QUAIS[Math.max(0, quai)].nom.toLowerCase()}`, icone: 'monter',
+  libelle: () => t(NOMS_QUAIS[Math.max(0, quai)]), aria: () => { const nom = t(NOMS_QUAIS[Math.max(0, quai)]); return t('manegeMonter', { nom: LANGUE === 'de' ? nom : nom.toLowerCase() }); }, icone: 'monter',
 };
 export const descendre = (): void => { if (abord >= 0) fondu(quitter); };
 
