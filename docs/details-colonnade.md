@@ -96,4 +96,31 @@ Wikipédia, « Église Saint-Germain-l'Auxerrois de Paris » (dates, architectes
 
 ## Reste à dessiner
 
-Arcs-boutants, barrières basses des pelouses, boutiques, quai et Seine au sud (l'horizon y est vide), raccord.
+Arcs-boutants, barrières basses des pelouses, boutiques (branchement fait, étape 5), raccord.
+
+## Étape 5 : l'horizon au sud et le branchement des boutiques
+
+- Fichier : `commun/colonnade_horizon.py` (`style.horizon_sud`), sur les outils de `fleuve.py` et `pont_pierre.py`, mêmes lignes et mêmes teintes que `arts` et `pontneuf`. Quai du Louvre et parapet, berges, eau `z-seine`, maisons de la rive gauche, coupole de l'Institut, Pont Neuf (deux bras, statue), terre-plein, pointe et maisons de l'île. Un fond : aucun solide, aire inchangée.
+- Coût : 2 485 triangles, 1 appel. Deux maillages neufs, `colonnade-quais` et `colonnade-seine` ; maisons et volumes sont versés dans ceux du lieu.
+- Du sol, l'eau se voit peu : le parapet (1,14 m) la cache, sauf vers la rive d'en face.
+- **Au raccord, ôter `horizon_sud`** : `arts` et `pontneuf` dessinent les mêmes quais.
+- Feuilles allégées : une seule page de chaussée au lieu de deux (`une_page` ; la seconde servait douze triangles cachés) ; façades de 1560 à 1544 rangs, que rien ne lisait (`atlas_vide` [1072, 1576]).
+- Essais : `client/test/t823-horizon.test.mjs`, cinq (les deux de l'image échouent sur la v6).
+- Limites : troncs nus sur le quai à l'angle sud-est (B1286) ; loin, les maisons sont des façades plates ; liseré clair du ciel derrière elles, d'avant l'étape.
+- Budget v7 : 1 482 540 octets (71 %), 48 806 triangles, 24 appels, textures 21,0 Mio (88 % ; 21,005 au calcul exact, les rangs libres sont épuisés).
+
+**Boutiques** (`commun/boutiques_colonnade.py`, clefs et places imprimées en le lançant). Un fichier `numeros/<rue>_<numéro>.py` de `LIEU = 'colonnade'` ouvre la façade à sa clef ; sans fichier, le paquet est le même à l'octet près. Clef dessinée sans façade : la construction s'arrête.
+
+| Clef | Où, mètres du jeu | Largeur | Place |
+|---|---|---|---|
+| `v_cafpy` | 6 rue de l'Amiral-de-Coligny (1540,9 ; 148,6) | 4,6 | déduite |
+| `v_paristourisme` | même maison (1541,6 ; 142,6) | 4,6 | relevé OSM, à 2 m près |
+| `v_fumoir` | même maison, à l'angle (1543,4 ; 128,1) | 14 | déduite |
+| `v_ripaille` | 1 rue Perrault (1582,3 ; 125,8) | 6 | déduite |
+| `v_ocaras` | 3 rue Perrault (1589,2 ; 132,5) | 4 | relevé OSM, à 2 m près |
+| `v_cafearts` | quai du Louvre, à l'angle (1568,2 ; -33,1) | 8 | relevé OSM, à 2 m près |
+| `v_qj` | ancienne mairie, porte basse au sud, en applique | 2,6 | déduite |
+
+- Largeurs [S] : à reprendre sur photo dans `LIGNES` du numéro.
+- Coût de la première, mesuré avec une devanture provisoire de 60 triangles, ôtée depuis : +13 780 octets, +3 appels, +1,7 Mio de textures (feuille `boutiques`, verre), 36 triangles de moins en tout (le relief peint s'en va). Les sept avec ce même dessin : +17 940 octets, +172 triangles, aucun appel de plus que la première.
+- `v_ripaille`, `v_ocaras`, `v_qj` et `v_cafearts` ne se voient que de loin ou de biais : derrière une barrière, une grille ou hors de l'aire. Commencer par la rue de l'Amiral.

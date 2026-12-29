@@ -1,6 +1,6 @@
 {
  "paquet": {
-  "version": 6,
+  "version": 7,
   "constructeur": "colonnade",
   "releve": {
    "bbox": [
@@ -259,9 +259,11 @@
      107.9
     ]
    ],
+   "horizon_sud": true,
+   "une_page": true,
    "atlas_vide": [
-    1080,
-    1568
+    1072,
+    1576
    ],
    "bancs_releve": [
     [
@@ -282,5 +284,5 @@
    "mats": []
   }
  },
- "sha256": "ed920a071ce8f213cbc313ad341d643b663b5dcc87c2466f5aedbf9a2d3486c8"
+ "sha256": "5bf6df1e6acad5b540ffbbeec44e8d2b3874ad4c67dcf914e1a938ae0e9b3c98"
 }
