@@ -1,6 +1,6 @@
-# Pont-Neuf (`pontneuf`, T824) : relevé et étape 1
+# Pont-Neuf (`pontneuf`, T824) : relevé, étapes 1 et 2
 
-Quai du Louvre après le pont des Arts, Pont Neuf, statue d'Henri IV, square du Vert-Galant, place Dauphine. `horsJeu` ; étape 1 faite (volumes, lumière, sol), relue sur six vues. Coordonnées du jeu (obélisque, x est, y nord, tourné de 25,8°). Sauf mention, mesuré sur OSM (29 déc. 2026) à environ 1 m ; **supposé** = de mémoire ou estimé.
+Quai du Louvre après le pont des Arts, Pont Neuf, statue d'Henri IV, square du Vert-Galant, place Dauphine. `horsJeu` ; étapes 1 (volumes, lumière, sol) et 2 (façades, grain des pavés) faites, vues sur six vues. Coordonnées du jeu (obélisque, x est, y nord, tourné de 25,8°). Sauf mention, mesuré sur OSM (29 déc. 2026) à environ 1 m ; **supposé** = de mémoire ou estimé.
 
 ## Portes et aire
 - Ouest, vers `arts` : (1500, -63), normale (0,968 ; 0,250), chaussée du quai du Louvre (bordures y -74,6 et -50,4 à x 1500).
@@ -36,9 +36,18 @@ Choix par défaut de l'orchestrateur, non décisions du propriétaire : ne pas d
 - **Dessiné** : la Seine, quais et parapets, les deux bras avec arches, avant-becs, voûtes et vingt demi-lunes où l'on entre (`commun/pont_pierre.py`), le terre-plein, la statue en volume sur son socle dans sa grille (`commun/cavalier.py`), les deux escaliers et le square en contrebas (ni bancs ni arbres), la place Dauphine sablée, ses maisons et leurs combles en volumes percés de baies plates, l'horizon.
 - **Praticable** : le quai, les deux bras (le petit jusqu'à y -302), le terre-plein, la place et sa rue d'entrée, en 52 boîtes. Le parapet arrête au-dessus du square, des escaliers et de l'eau ; la grille arrête devant la statue (`t824`).
 - **Eau** : `z-seine` (`docs/lieux/fiche.md`, « Fleuve »), pas `t38-seine`, qui verdit passé x 110.
-- **Budget** : 31 822 triangles au pire, 16 appels, 4,3 Mio de textures.
-- **Faible à l'image** : façades nues, rez-de-chaussée aveugles, brique et pierre unies ; pavés en éventail trop grands ; quai nu sans arbres ; bout de l'île vide ; du quai, le pont se lit petit, derrière les voitures garées.
-- **Reste** : façades et deux pavillons d'entrée, commerces, 381 mascarons, candélabres du pont, statue détaillée, arbres du quai, du square et de la place, bancs. Au raccord : l'horizon double celui d'`arts` (Louvre, Institut) ; la passerelle des Arts n'est pas dessinée d'ici ; la porte est s'écrit dans la fiche d'`orfevres`.
+- **Budget (v3)** : 31 822 triangles au pire, 16 appels, 4,3 Mio de textures.
+- **Faible à l'image** : quai nu sans arbres ; bout de l'île vide ; du quai, le pont se lit petit, derrière les voitures garées.
+- **Reste** : vraies devantures (58 clefs, ci-dessous), 381 mascarons, candélabres du pont, statue détaillée, arbres du quai, du square et de la place, bancs. Au raccord : l'horizon double celui d'`arts` (Louvre, Institut) ; la passerelle des Arts n'est pas dessinée d'ici ; la porte est s'écrit dans la fiche d'`orfevres`.
+
+## Étape 2, les façades (29 déc., paquet v4)
+- **Dessiné** (`commun/facade_dauphine.py`) : les deux pavillons d'entrée (brique orangée, chaînes et encadrements de pierre, arcades, comble d'ardoise à lucarnes), puis les maisons de la place, de sa rue et des quais : 54 fronts, 16 modèles, 7 familles de mur. Deux voisines n'ont jamais le même modèle, ni à la fois le même mur et la même croisée. Baies en retrait vrai de 0,38 m, encadrements en saillie de 0,07 m, volets, corniches, rez-de-chaussée ouverts. L'autre rive n'a qu'une peinture variée.
+- **Sourcé** : arcades et logis au-dessus, brique, pierre et ardoise, pavillons d'angle conservés (W) ; teintes et rythme des pavillons d'après Panoramax. **Supposé** : hauteurs d'étage, modèle donné à chaque maison, volets, emplacement et largeur de chaque devanture.
+- **Devantures** : 58, toutes ordinaires, une clef chacune (`dauphine-n`, `orfevres-n`, `quai-n`, des rangs et non des numéros de rue). `python3 tools/lieux/commun/boutiques_dauphine.py` les donne avec leur position ; une facade de `numeros/` au même nom prend la place (essayé avec deux). Compter alors 3 appels et 1,7 Mio de plus dès la première : accorder ce budget avant.
+- **Pavés** : `style.grain_vrai` ; pierres de 10 cm au lieu de 37.
+- **Budget (v4)** : 39 986 triangles au pire, 20 appels, 10,1 Mio de textures, 946 924 octets.
+- **Devant la statue** : 80 appels et 152 000 triangles viennent surtout de la foule proche, non du paquet (20 appels, 39 986 triangles au plus) : sans personne à quelques mètres, 34 à 40 appels ; déduit des vues, non isolé.
+- **Faible à l'image** : étages hauts peints à plat ; portes toutes du même brun ; objets des vitrines grossiers ; ni cheminées ni descentes d'eau ; pignons de cour nus.
 
 ## Sources
 - **W** : Wikipédia en français, « Pont Neuf », « Place Dauphine » et « Square du Vert-Galant » (lues le 29 déc. 2026, faits seulement).

@@ -54,4 +54,38 @@ describe('arts (T822)', () => {
       expect(vues.size, `travées creusées de ${a}`).toBeGreaterThanOrEqual(Math.floor(L / pas));
     }
   });
+  // étape 3 : les édifices notables
+  const piece = nom => paquet.mailles.find(m => m.nom === nom);
+  // points d'une maille dans le repère de l'Institut : u le long de la façade, v vers le fleuve, z la hauteur
+  const C = [1443.55, -315.4], A = [0.992, 0.126];
+  const repere = nom => { const P = piece(nom).att.position.a, R = []; for (let i = 0; i < P.length; i += 3) { const x = P[i] - C[0], y = -P[i + 2] - C[1]; R.push([x * A[0] + y * A[1], y * A[0] - x * A[1], P[i + 1]]); } return R; };
+  it('l\'Institut : coupole dans l\'axe du pont, tambour et lanterne, deux ailes symétriques', () => {
+    const R = [...repere('arts-institut'), ...repere('arts-institut-dos')].filter(p => p[2] > 0.5 && p[1] < 45);
+    const haut = R.filter(p => p[2] > 20 && Math.abs(p[0]) < 12);
+    expect(Math.max(...haut.map(p => p[2]))).toBeGreaterThan(40); expect(Math.max(...haut.map(p => p[2]))).toBeLessThan(47);
+    // la lanterne tombe sur l'axe du tablier prolongé, à un mètre près
+    const l = haut.filter(p => p[2] > 38), u = l.reduce((t, p) => t + p[0], 0) / l.length, v = l.reduce((t, p) => t + p[1], 0) / l.length;
+    const x = C[0] + u * A[0] - v * A[1], y = C[1] + u * A[1] + v * A[0];
+    expect(Math.abs(x - axe(y))).toBeLessThan(1);
+    // rien au-dessus des combles hors de la coupole : la silhouette est la sienne
+    expect(Math.max(...R.filter(p => Math.abs(p[0]) > 15).map(p => p[2]))).toBeLessThan(28);
+    const g = Math.min(...R.map(p => p[0])), d = Math.max(...R.map(p => p[0]));
+    expect(d - g).toBeGreaterThan(80); expect(Math.abs(d + g)).toBeLessThan(6);
+  });
+  it('le tablier : des lames sur toute sa longueur et sa largeur, à plat', () => {
+    // dans l'atlas du palais, au ras du sol, entre les deux bouts du pont : une face sous chaque mètre de l'axe et de ses côtés
+    const m = piece('arts-institut'), P = m.att.position.a, T = [];
+    for (let t = 0; t < m.idx.length; t += 3) { const q = [0, 1, 2].map(k => m.idx[t + k] * 3); if (q.every(j => Math.abs(P[j + 1]) < 0.2)) T.push(q.map(j => [P[j], -P[j + 2]])); }
+    const dans = (x, y) => T.some(([a, b, c]) => { const f = (p, q) => (q[0] - p[0]) * (y - p[1]) - (q[1] - p[1]) * (x - p[0]), s = [f(a, b), f(b, c), f(c, a)]; return s.every(e => e >= -1e-3) || s.every(e => e <= 1e-3); });
+    const vides = []; for (let y = -105; y >= -249; y -= 1) for (const e of [-4.5, -2, 0.3, 2, 4.5]) if (!dans(axe(y) + e, y)) vides.push(`${y} ${e}`);
+    expect(vides).toEqual([]);
+  });
+  it('le verre du garde-corps longe les deux bords, transparent, et les bancs sont des solides', () => {
+    const m = piece('arts-verre'), P = m.att.position.a, cotes = [new Set(), new Set()];
+    for (let i = 0; i < P.length; i += 3) { const y = -P[i + 2], e = P[i] - axe(y); expect(Math.abs(e)).toBeGreaterThan(4); expect(P[i + 1]).toBeLessThan(1.2); cotes[e > 0 ? 1 : 0].add(Math.round(y / 5)); }
+    for (const c of cotes) expect(c.size).toBeGreaterThanOrEqual(28);
+    expect(paquet.mats.find(q => q.nom === 'z-verre').opac).toBeLessThan(0.5);
+    const bancs = k.monde.statics.filter(s => /banc/.test(s.tag) && s.y < -105 && s.y > -250);
+    expect(bancs.length).toBeGreaterThan(3); for (const b of bancs) expect(Math.abs(b.x - axe(b.y))).toBeLessThan(1.5);
+  });
 });
