@@ -9596,6 +9596,24 @@ Propriétaire : « réduire le temps à moins de 2 minutes, si c'est possible »
 - **Essais :** `gp-b1144.test.ts` (B1141) : tour aspiré à la limite accepté, rouge sur l'ancienne borne (`vitesse`) ; forgé sous 59 s le long de la corde refusé.
 - **Déploiement :** le serveur doit être redéployé. **Non fait :** vitest entier, essais navigateur.
 
+## T767 : le surcoût des devantures HD, étape A, diagnostic (29 déc.)
+
+Propriétaire : « essayons de voir si on peut réduire ce coût de 36 %. Je préfère assumer ce coût plutôt que de perdre en qualité visible. » Aucun code du jeu changé ; tableaux dans `docs/lieux/devantures-hd.md`, « Où part le temps ».
+
+- **Méthode** : sonde jetable (hors dépôt), modes alternés dans la même page, 4 à 6 tours, deux ou trois passages selon le mode ; second mode « tuiles » (profondeur finale remplie d'avance) pour écarter les gains propres au rendu logiciel ; requêtes d'occlusion pour les objets dessinés sans un pixel visible ; écart d'image pixel à pixel sur 6 vues (3 m, 45° des deux côtés, 10 m, 11,5 m, caméra du jeu).
+- **Résultat** : les 36 % de Paulo sont l'ordre de dessin en logiciel (×0,98 à ×1,00 en mode tuiles). Restent la salle éclairée d'Edenne et Théma, et 90 % des appels dessinés pour rien en plein cadre.
+- **À garder** : salle figée dans le même maillage (×0,78 à ×0,80 plein cadre, ×0,73 à x2, écart max 5, 13 sur 0,011 % des pixels en vue rasante) ; ensuite, objets entiers hors champ ou derrière la façade (×0,89 à ×0,91, mais ×0,96 à x2, image identique).
+- **Écartés** : dehors figé (le reflet rasant se voit), glace (rien d'inutile), ordre de dessin (gain du logiciel seul).
+- **Pièges** : figer un triangle dont un sommet sert à un triangle éclairé montre un raccord (35 à 75 sur 255) ; trier les triangles d'une rue par case change les égalités de profondeur (288 pixels sur la vue en enfilade) : garder leur ordre d'origine ; un rectangle de façade trop large perce une rue (6 pixels).
+- **Pas vérifié** : iPhone, nuit, paquets photo et personnes, Théma en plein cadre, coût du test de visibilité par image.
+
+### T767, étape B : salle figée d'Edenne et Théma (29 déc.)
+
+- **Fait** : `aFiger` et `figerDedans` (`zones/pres-lumiere.ts`), appel dans `chantierPres` (`zones/zones.ts`), sortie anticipée `SORTIE_FIGEE` (`decor/fenetres-nuit.ts`). Automatique pour toute devanture sans métier. Tableaux : `docs/lieux/devantures-hd.md`, « Salle figée sans métier ».
+- **Choix** : branche dans la matière commune (environ 1 % au pire sur les façades ordinaires, un mur plein cadre, ×1,006 à ×1,014 ; image identique) et non un programme à part ; seuil de rugosité 160 après 13/255 vus sur les objets satinés de Théma en vue rasante.
+- **Piège de mesure** : avec le paquet personnes, les passants bougent d'une image à l'autre (jusqu'à 239 sur 255 sans rien changer) ; les cacher par `layers` et exiger un témoin à 0.
+- **Essai** `t767-salle-figee.test.mjs` (12 cas, vrais paquets par le vrai moteur) : rouge sans l'appel, sans la sortie, ou sans le seuil de profondeur.
+- **Non fait** : `ab`, `perf`, `regression`, `multi`, vitest entier, iPhone, nuit et Noël en jeu, temps d'image avec les paquets.
 ## T768 : essais les plus longs découpés (29 déc.)
 
 **Où allait le temps** (profil V8, machine locale à 4 cœurs) : presque tout en simulation. Gaspillages dans les bancs :

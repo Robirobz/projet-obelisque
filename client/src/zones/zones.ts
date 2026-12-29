@@ -23,7 +23,7 @@ import { COTES, type PorteBarree } from '@shared/portes';
 import { deBase64, decompresser, lirePaquet, solPlat, type MailleZone, type MatZone, type PaquetZone, type TexZone } from './paquet';
 import { boutsCaches, decouper, garder, joindreAnnexe, type Decoupe } from './annexes';
 import { assembler, distancePres, menageNeuf, menager, noterEchec, noterPage, pese, peseMetier, refusMetier, refusPres, reglerPres, type Partage, type Proche } from './pres';
-import { auSoleil, BASE_DEDANS, CIEL_BAS, lumiereDedans, OEIL } from './pres-lumiere';
+import { auSoleil, BASE_DEDANS, CIEL_BAS, figerDedans, lumiereDedans, oeilDe, type Lumiere } from './pres-lumiere';
 import { LUM } from '../personnages/lum';
 import { hdBase } from '../hd';
 import { VITRE_LEVEE, VITRE_REFLET, vitreSansPalais } from '../decor/vitrages';
@@ -520,13 +520,14 @@ function chargerPres(p: Devanture): void {
 }
 /** T741 (B1085) : une texture envoyée à la carte ne se relit pas (contexte perdu : la page se recharge) : son image décodée et ses octets sont rendus. */
 function lacher(r: NonNullable<Recue>, t: TexZone, x: THREE.Texture): void { r.images.get(t.nom)?.close(); r.images.delete(t.nom); t.data = new Uint8Array(0); x.source.data = null; }
+const jour = (): Lumiere => { const de = (v: THREE.Color) => [v.r, v.g, v.b] as const; return { ciel: de(LUM.uSky.value), sol: de(LUM.uGround.value), soleil: de(LUM.uSun.value), vers: LUM.uSunDir.value.toArray(), env: hote!.scene.environmentIntensity }; };
+const METAL = { levee: VITRE_LEVEE, reflet: VITRE_REFLET };
 /** T743 : la matière sans éclairage du dedans d'un métier, et sa lumière posée sur ses sommets à la place des normales ; `null` : il garde la
  *  matière éclairée (tout autre maillage, une salle où entre le soleil, un masque absent). */
 function* dedansPlat(p: Devanture, m: MailleZone): Generator<void, THREE.Material | null, void> {
-  const M = p.metier, plan = M?.plans.get(m.mat), base = materiau(hote!.scene, BASE_DEDANS), c = p.cat, vers = LUM.uSunDir.value.toArray(), de = (v: THREE.Color) => [v.r, v.g, v.b] as const;
-  if (!M || !plan || !base || !M.masque || !CIEL_BAS.px.length || !m.att.normal || auSoleil(m.att.normal.a, vers)) return null;
-  const lumiere = { ciel: de(LUM.uSky.value), sol: de(LUM.uGround.value), soleil: de(LUM.uSun.value), vers, env: hote!.scene.environmentIntensity };
-  const { couleurs, voile } = yield* lumiereDedans(m, M.masque, CIEL_BAS, lumiere, { levee: VITRE_LEVEE, reflet: VITRE_REFLET }, [c.x + c.nx * OEIL.recul, OEIL.haut, -(c.y + c.ny * OEIL.recul)]);
+  const M = p.metier, plan = M?.plans.get(m.mat), base = materiau(hote!.scene, BASE_DEDANS), lumiere = jour();
+  if (!M || !plan || !base || !M.masque || !CIEL_BAS.px.length || !m.att.normal || auSoleil(m.att.normal.a, lumiere.vers)) return null;
+  const { couleurs, voile } = yield* lumiereDedans(m, M.masque, CIEL_BAS, lumiere, METAL, oeilDe(p.cat));
   m.att.color = { a: couleurs, t: 3 }; delete m.att.normal; delete m.att.aFen;
   const plat = variante(base, { ...plan, base: BASE_DEDANS, tex: { map: plan.tex.map }, uni: { uVoile: voile } }, M.tex); p.materiaux.push(plat); return plat;
 }
@@ -534,11 +535,11 @@ function* dedansPlat(p: Devanture, m: MailleZone): Generator<void, THREE.Materia
  *  variantes de ceux de la place, déjà liés ; un nom qu'elle ne porte pas est pris au lieu, puis à la place. T741 : l'atlas du métier d'abord,
  *  s'il n'est pas déjà là (un chantier interrompu se reprend où il en était), et ses pièces posées dans la salle. */
 function* chantierPres(p: Devanture): Generator<true | void, void, void> {
-  const { a } = p, h = hote!, r = p.recue!, q = r.paquet, tex = new Map(a.tex), mats = new Map(a.mats), M = p.metier; let attendu = 0;
+  const { a } = p, h = hote!, r = p.recue!, q = r.paquet, tex = new Map(a.tex), mats = new Map(a.mats), M = p.metier, masques = new Map<string, TexZone>(); let attendu = 0;
   for (const [t, de] of [...(M?.recue?.paquet.tex ?? []).map(t => [t, M!.recue!] as const), ...q.tex.map(t => [t, r] as const)]) {
     const partage = de !== r; if (partage && M!.tex.has(t.nom)) continue;
     while (envoiEnCours && attendu < ATTENTE_MAX) { attendu++; yield true; }
-    if (partage && t.c === 4) M!.masque = { l: t.l, h: t.h, data: t.data };
+    if (partage && t.c === 4) M!.masque = { l: t.l, h: t.h, data: t.data }; else if (!M && t.c === 4) masques.set(t.nom, { ...t });   // `lacher` vide `t.data`
     const x = textureDe(t, de.images.get(t.nom)); if (partage) M!.tex.set(t.nom, x); else { p.textures.push(x); tex.set(t.nom, x); } h.renderer.initTexture(x); lacher(de, t, x); yield true;
   }
   if (M && !M.pret) {
@@ -549,6 +550,9 @@ function* chantierPres(p: Devanture): Generator<true | void, void, void> {
   for (const d of q.mats) { const base = materiau(h.scene, d.base); if (!base) throw new Error(`matériau inconnu : ${d.base}`); const c = variante(base, d, tex); p.materiaux.push(c); mats.set(d.nom, c); }
   for (const brute of q.mailles) {
     const m = M?.mats.has(brute.mat) ? yield* assembler(brute, M.modeles, q.pieces!, p.cat) : brute;
+    // T767 : une devanture sans métier a sa salle dans le maillage du dehors : sa lumière s'y fige, sans le partager
+    const plan = q.mats.find(d => d.nom === m.mat), masque = plan?.base === 't38-vitres' && !plan.uni?.uVoileFige && masques.get(plan.tex.roughnessMap);
+    if (masque && CIEL_BAS.px.length && m.att.aFen) { const voile = yield* figerDedans(m, masque, p.cat, CIEL_BAS, jour(), METAL); if (voile) plan.uni = { ...plan.uni, uVoileFige: voile }; }
     const mat = (yield* dedansPlat(p, m)) ?? mats.get(m.mat) ?? materiau(h.scene, m.mat); if (!mat) throw new Error(`matériau inconnu : ${m.mat}`);
     const g = geometrieDe(m); g.setIndex(new THREE.BufferAttribute(traiteur(a, m, [...q.mats, ...a.paquet!.mats])(m.idx), 1)); g.computeBoundingSphere(); g.computeBoundingBox();
     const o = mailleDe(m, `zone-${a.cat.nom}-pres-${p.cat.cle}-${m.nom}`, g, mat); o.userData.eteint = o.userData.tue = true; inscrire(o); p.mailles.push(o);
