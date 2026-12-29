@@ -15,13 +15,15 @@ plaques = {n: q[0].shape[1::-1] for n, q in N.images().items()}
 N.BO = MagicMock(); N.BO.garnir.return_value = (0, 0, 0, ()); N.BO.PROF = MagicMock()   # la pièce vient du lieu
 r = {}
 for cle, s0, l in (('buffet', 0.0, 10.4), ('broche', 10.6, 7.6)):
-    F = MagicMock(); F.q = lambda s, d, z: (s, d, z); F.jour = (0.0, 1.0); F.n = F.t = (0.0, 1.0); F.R.uv = lambda n, u0, u1, v0, v1: (u0, u1, v0, v1)
+    F = MagicMock(); F.q = lambda s, d, z: (s, d, z); F.jour = (0.0, 1.0); F.n = F.t = (0.0, 1.0); dernier = []; F.R.uv = lambda n, u0, u1, v0, v1: (dernier.append(n), (u0, u1, v0, v1))[1]
+    poses = []; F.E._verser.side_effect = lambda M, P, *a, **k: poses.append((dernier[-1], P, k['uv']))
     N.FACADES[cle](F, s0, s0 + l, 3.58)
     noms = [(c.args[5], c.args[0], c.args[1], c.args[3] - c.args[2], (c.args[6] if len(c.args) > 6 else (0, 1))) for c in F.mur.call_args_list]
-    for c in F.E._verser.call_args_list:                                # les pans de toile en pente : bas gauche, bas droit, haut droit, haut gauche
-        a, b, _, d = c.args[1]; uv = c.kwargs['uv']
-        noms.append(('pente', a[0], b[0], math.dist(a[1:], d[1:]), (uv[0][0], uv[1][0])))
-    r[cle] = dict(s=(s0, s0 + l), noms=noms, pentes=[(c.args[1][0][0], c.args[1][1][0], math.dist(c.args[1][0][1:], c.args[1][3][1:]), c.kwargs['uv'][0][0] < c.kwargs['uv'][1][0]) for c in F.E._verser.call_args_list])
+    pentes = []
+    for n, (a, b, _, d), uv in poses:                                   # bas gauche, bas droit, haut droit, haut gauche : faces éclairées et pans en pente
+        noms.append((n, a[0], b[0], math.dist(a[1:], d[1:]), (uv[0][0], uv[1][0])))
+        if n == 'lazare104-toile': pentes.append((a[0], b[0], math.dist(a[1:], d[1:]), uv[0][0] < uv[1][0]))
+    r[cle] = dict(s=(s0, s0 + l), noms=noms, pentes=pentes)
 print(json.dumps(dict(r=r, plaques=plaques)))`;
 const lancer = () => {
   const r = spawnSync('python3', ['-c', code, outils], { encoding: 'utf8', env: { ...process.env, PYTHONDONTWRITEBYTECODE: '1' } });
@@ -47,7 +49,7 @@ describe.skipIf(!present)('les deux devantures du 104, rue Saint-Lazare (T776)',
   });
   it('« CAFÉ / LE St LAZARE » est sur la toile en pente, à l’endroit et sans étirement', () => {
     const { r, plaques } = lancer();
-    const [a, b, h, endroit] = r.buffet.pentes.find(([x, y]) => Math.abs(y - x - 4.2) < 0.01);
+    const [a, b, h, endroit] = r.buffet.pentes[0];
     expect(endroit).toBe(true); expect(b).toBeGreaterThan(a);
     const [l, ph] = plaques['lazare104-toile'];
     expect(Math.abs((l / (b - a)) / (ph / h) - 1)).toBeLessThan(0.2);
