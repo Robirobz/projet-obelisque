@@ -76,7 +76,7 @@ interface Active {
 }
 /** Ce que le jeu ajoute à une zone (la foire des Tuileries, jeu/foire.ts) : ses obstacles, inscrits avec ceux du paquet, ses maillages, montés
  *  par le même chantier puis montrés avec les autres (un maillage de `mobiles` règle lui-même sa vue), et l'annonce de l'ouverture. */
-export interface Plus { solides: () => SolidShape[]; mailles: () => Generator<void, { mailles: THREE.Mesh[]; mobiles: THREE.Mesh[] }, void>; montrer: (on: boolean) => void }
+export interface Plus { solides: () => SolidShape[]; aires?: () => BoxShape[]; mailles: () => Generator<void, { mailles: THREE.Mesh[]; mobiles: THREE.Mesh[] }, void>; montrer: (on: boolean) => void }
 const PLUS = new Map<string, Plus>();
 export function completerZone(nom: string, p: Plus): void { PLUS.set(nom, p); }
 let hote: Hote | null = null, images = 0, envoiEnCours = false, joueurX = 0, joueurY = 0;
@@ -262,7 +262,7 @@ function* chauffer(l: readonly THREE.Mesh[]): Generator<true, void, void> {
 function* chantier(a: Active): Generator<true | void, void, void> {
   const h = hote!, p = a.paquet!, plus = PLUS.get(a.cat.nom);
   a.deblai?.(p);
-  if (plus) p.sim.solides.push(...plus.solides());   // avant les gens : personne ne traverse un manège
+  if (plus) { p.sim.solides.push(...plus.solides()); if (plus.aires) p.sim.aire.push(...plus.aires()); }   // avant les gens : personne ne traverse un manège ou un train
   const mats = a.mats = new Map(), tex = a.tex = new Map<string, THREE.Texture>();
   let attendu = 0;
   for (const t of p.tex) {
