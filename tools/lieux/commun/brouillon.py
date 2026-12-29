@@ -506,6 +506,7 @@ class Brouillon:
 
     def arbres(self):
         d, p = self.d, self.p; pts, g = [], {}
+        if 'arbres' in self.st.get('fleuve', {}): self.troncs = self.FL.vie.troncs; return      # T822 : posés par quai_vie.py
         if 'arbres_releve' in self.st: return self.arbres_releve(*self.st['arbres_releve'])
         lignes = [(a[0] + (b[0] - a[0]) * i / n, a[1] + (b[1] - a[1]) * i / n) for al in d.get('alignements', []) for a, b in zip(PLN.points(al), PLN.points(al)[1:]) for n in [max(1, round(math.dist(a, b) / 6.5))] for i in range(n + 1)]
         for x, y in [tuple(a['p']) for a in d.get('arbres', []) if 'p' in a] + [tuple(a['p']) for a in d.get('ville', {}).get('arbres', [])] + lignes:
@@ -1137,6 +1138,7 @@ class Brouillon:
             if c['nom'] == 'platanes': c['poses'] = c['poses'] + VS.troncs_proches(self.st['voisin'])
         if 'parent' in self.fiche['catalogue']:
             q = self.poses.get('platane', []); j = self.rl
+            if 'arbres' in self.st.get('fleuve', {}): r = self.poses.get('arbre', []); q = [v for k in range(0, len(r), 5) if r[k + 1] == 0 for v in r[k:k + 5]]      # T822 : ceux du haut du quai
             if j: q = j.poses(q)
             RA.noter(nom, [(*j.jeu(*r[:2]), *j.jeu(*r[2:4]), r[4] * j.c - r[5] * j.s, r[4] * j.s + r[5] * j.c, *r[6:]) for r in self.rangees] if j else self.rangees, [(q[k], -q[k + 2], q[k + 3], q[k + 4]) for k in range(0, len(q), 5)])
         if self.rl:
@@ -1182,7 +1184,7 @@ class Brouillon:
                 q = self.st['pas_sol']; v = np.frombuffer(bytes(t['data']), np.uint8).reshape(-1, 2).copy(); v[:, 0] = np.minimum(255, v[:, 0].astype(int) // q * q + q // 2); t['data'] = v.tobytes()
         aire = [[round((a + c) / 2, 3), round((b + e) / 2, 3), round((c - a) / 2, 3), round((e - b) / 2, 3), *t] for a, b, c, e, *t in self.aire]
         trottoirs = [[[round(x, 2), round(y, 2)] for x, y in PLN.ponter(a, b)] for a, b in self.dalle]
-        vie = {'gens': [], 'garees': self.garees(), 'mobilier': self.mobilier, 'pelouses': [[[round(x, 1), round(y, 1)] for x, y in q] for q in self.vertes],
+        vie = {'gens': [[*g[:2], round(math.radians(g[2]), 2)] for g in self.st.get('gens', [])], 'garees': self.garees(), 'mobilier': self.mobilier, 'pelouses': [[[round(x, 1), round(y, 1)] for x, y in q] for q in self.vertes],
                'velos': [[round(x, 2), round(y, 2), round(h, 2)] for x, y, h in self.velos]}
         if self.rl:
             j = self.rl.jeu; aire = [self.rl.boite(b) for b in aire]; trottoirs = [[[round(v, 2) for v in j(*q)] for q in t] for t in trottoirs]; self.solides = [self.rl.solide(s) for s in self.solides]
