@@ -18,7 +18,7 @@ export interface Poste {
 /** Dans l'ordre des constantes ci-dessus ; on ajoute à la fin. Vérifiés contre le décor par client/test/caracteres-postes.test.ts. */
 export const POSTES: readonly Poste[] = [
   // angle nord-est de la rue Royale, dos à la façade : la rue elle-même n'a pas de zone de promeneurs
-  { nom: 'serveur', x: 24, y: 169.2, h: -Math.PI / 2, zone: 19 },
+  { nom: 'serveur', x: 24, y: 169.6, h: -Math.PI / 2, zone: 19 },
   // demi-place est, tourné au nord-est : la tour Eiffel et l'obélisque sont dans son dos
   { nom: 'touriste', x: 34, y: 20, h: 0.83, zone: 13 },
   // entre le trottoir et la portière de la voiture garée TAXI_GAREE, dos à elle
@@ -29,8 +29,10 @@ export const POSTES: readonly Poste[] = [
   // devant l'hôtel de l'ouest, face à la chaussée
   { nom: 'voiturier', x: -62, y: 166.2, h: -Math.PI / 2, zone: 10 },
 ];
-/** La table du serveur, contre la façade derrière son poste, hors de la zone des promeneurs. */
-export const TABLE = { x: 24, y: 170.4 };
+/** Le guéridon du serveur, un peu à droite derrière lui et sa chaise vide, contre la façade, hors de la zone des promeneurs : pleins
+ *  (STATICS de shared/world.ts), dessinés par client/src/decor/terrasse.ts. Rayon et hauteur du plateau (m) ; cap de la chaise. */
+export const TABLE = { x: 24.38, y: 170.21, r: 0.29, z: 0.74 };
+export const CHAISE = { x: 25.13, y: 170.39, r: 0.24, z: 0.88, h: Math.PI - 0.25 };
 /** La voiture du taxi : son rang dans PARKED (shared/world.ts). */
 export const TAXI_GAREE = 2;
 /** Le cochonnet au repos. */

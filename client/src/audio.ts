@@ -330,3 +330,5 @@ export function plaque(volume = 1): void { if (ctx) cloche(1180, 0.22 * volume, 
 export function coeur(volume = 1): void { if (!ctx) return; bruit(0.09, u => Math.sin(Math.PI * u), 'lowpass', 90, 55, 1.6 * volume); bruit(0.08, u => Math.sin(Math.PI * u), 'lowpass', 75, 50, 1.1 * volume, 0.16); }
 /** Culasse : deux clics. */
 export function culasse(): void { if (!ctx) return; bruit(0.03, u => 1 - u, 'highpass', 2400, 1800, 0.35, 0.12); bruit(0.04, u => 1 - u, 'highpass', 1900, 1500, 0.4, 0.26); }
+/** Tasse posée sur le marbre (T856b) : soucoupe, puis cuillère. */
+export function tasse(volume = 1, retard = 0): void { if (!ctx || volume <= 0.04) return; cloche(1900, 0.05 * volume, 0.1, retard); cloche(3150, 0.03 * volume, 0.22, retard + 0.07); }

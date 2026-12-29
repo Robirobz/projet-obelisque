@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { COINS, spawnPoint } from '@shared/proto';
 import { COTES } from '@shared/portes';
 import { makePeds, stepPeds } from '@shared/peds';
-import { COCHONNET, epingle, POSTES, RANGS, SERVEUR, TABLE, TAXI, TAXI_GAREE } from '@shared/comportements/caracteres/postes';
+import { CHAISE, COCHONNET, epingle, POSTES, RANGS, SERVEUR, TABLE, TAXI, TAXI_GAREE } from '@shared/comportements/caracteres/postes';
 import { laneDist, LANES, makeProps, PARKED, PED_ZONES, staticGap, STATICS, surfaceAt } from '@shared/world';
 
 describe('postes', () => {
@@ -24,7 +24,11 @@ describe('postes', () => {
   it('dans aucun solide, corps compris, et un passage de 1,2 m tout autour ; le taxi est contre sa voiture, pas dedans', () => {
     // sans la voiture garée du taxi (contrôle : c'est bien elle, et elle seule, qui est tout près)
     const pres = (x: number, y: number) => Math.min(...STATICS.map(s => staticGap(s, x, y)));
-    for (const q of [...POSTES, { ...TABLE, nom: 'table' }]) if (q.nom !== POSTES[TAXI].nom) expect(pres(q.x, q.y), q.nom).toBeGreaterThan(1.2);
+    // sa table et sa chaise sont à lui : tout près, mais il tient debout devant ; le passage se mesure sans elles
+    const terrasse = STATICS.filter(s => s.tag === 'gueridon' || s.tag === 'chaise'), autres = (x: number, y: number) => Math.min(...STATICS.filter(s => !terrasse.includes(s)).map(s => staticGap(s, x, y)));
+    expect(terrasse.length).toBe(2); expect(pres(POSTES[SERVEUR].x, POSTES[SERVEUR].y)).toBeGreaterThan(0.4);
+    for (const q of [POSTES[SERVEUR], { ...TABLE, nom: 'table' }, { ...CHAISE, nom: 'chaise' }]) expect(autres(q.x, q.y), q.nom).toBeGreaterThan(1.2);
+    for (const q of POSTES) if (q.nom !== POSTES[SERVEUR].nom && q.nom !== POSTES[TAXI].nom) expect(pres(q.x, q.y), q.nom).toBeGreaterThan(1.2);
     const t = POSTES[TAXI], v = PARKED[TAXI_GAREE], d = pres(t.x, t.y); expect(d).toBeGreaterThan(0.42); expect(d).toBeLessThan(1); expect(Math.hypot(v.x - t.x, v.y - t.y)).toBeLessThan(2.5);
     expect(pres(v.x, v.y)).toBeLessThan(0.05);
   });
