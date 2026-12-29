@@ -1,6 +1,6 @@
 {
  "paquet": {
-  "version": 10,
+  "version": 11,
   "constructeur": "chapelle",
   "releve": {
    "bbox": [
@@ -754,5 +754,5 @@
    ]
   }
  },
- "sha256": "5fc0ea2add4572afec2926113e691c8e3760f07c7a2876db1a8f847c1ee0d0ca"
+ "sha256": "af1db765472e0e6b9f72d4496bae0c17fa72ffaeeed97b2ef8415ff21bbd2f14"
 }

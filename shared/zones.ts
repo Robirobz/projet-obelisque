@@ -30,11 +30,13 @@ export const paquetAnnexe = (zone: string, a: AnnexeCat) => ({ nom: `${zone}-${c
 /** T736 (docs/lieux/devantures-hd.md) : une devanture en haute définition : milieu de son pied, normale vers la rue, demi-longueur (m). */
 export interface PresCat { cle: string; version: number; x: number; y: number; nx: number; ny: number; demi: number; octetsMax?: number; /** T741 : son dedans est celui de ce métier. */ metier?: string }
 /** Chargée sous CHARGE m et VITESSE m/s, montrée sous MONTRE, retirée au-delà de CACHE, rendue au-delà de LIBERE ; MONTREES à la fois ;
- *  ATTENTE : secondes de jeu laissées au téléchargement. Puis les plafonds d'une devanture, dedans
+ *  VITESSE ne vaut pas à pied (T744) ; ATTENTE : secondes de jeu laissées au téléchargement. Puis les plafonds d'une devanture, dedans
  *  du métier compris (T741 : un appel de plus avec un métier). MEMOIRE : tout ce que les devantures et les métiers gardés tiennent,
  *  textures et géométrie, avec la place d'une qui arrive (ARRIVEE : ses images décodées en plus) ;
- *  RESERVE : métiers gardés sans que personne ne s'en serve. */
-export const PRES = { CHARGE: 30, VITESSE: 4.2, MONTRE: 12, CACHE: 15, LIBERE: 45, MONTREES: 3, ATTENTE: 20, TRIANGLES: 6000, APPELS: 2, TEXTURES: 4 * 1024 * 1024, OCTETS: 400_000, MEMOIRE: 24 * 1024 * 1024, ARRIVEE: 8 * 1024 * 1024, RESERVE: 3 };
+ *  RESERVE : métiers gardés sans que personne ne s'en serve. T744 : retirées après PEINE s de peine (finesse au minimum ; 10 : au-delà des 9 s
+ *  que le garde-fou de `finesse.ts` met à alléger l'ombre et la foule, puis à remonter) ; permises de nouveau TREVE s plus tard au plus tôt (deux
+ *  fois plus à chaque retrait), après CALME s de suite sans peine. */
+export const PRES = { CHARGE: 30, VITESSE: 4.2, MONTRE: 12, CACHE: 15, LIBERE: 45, MONTREES: 3, ATTENTE: 20, TRIANGLES: 6000, APPELS: 2, TEXTURES: 4 * 1024 * 1024, OCTETS: 400_000, MEMOIRE: 24 * 1024 * 1024, ARRIVEE: 8 * 1024 * 1024, RESERVE: 3, PEINE: 10, CALME: 10, TREVE: 60 };
 /** La clé, dans `coupes` du paquet du lieu, des triangles de la devanture simple qu'elle remplace. */
 export const coupePres = (cle: string): string => `pres/${cle}`;
 export const paquetPres = (zone: string, p: PresCat) => ({ nom: `${zone}-pres-${p.cle}`, version: p.version, octetsMax: Math.min(p.octetsMax ?? PRES.OCTETS, PRES.OCTETS) });

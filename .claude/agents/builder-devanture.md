@@ -1,6 +1,6 @@
 ---
 name: builder-devanture
-description: Builds the high definition shop fronts shown when the player is close and slow (rue du Havre pilot, `docs/lieux/devantures-hd.md`) - one shop or a series: outside of each address, and placement of the inside. Not for the inside of a trade (builder-interieur) nor the simple fronts of a new place (builder-visual).
+description: Builds the high definition shop fronts shown when the player is close and slow (`docs/lieux/devantures-hd.md`) - one shop or a series: outside of each address, and placement of the inside. Not for the inside of a trade (builder-interieur) nor the simple fronts seen from the roadway (builder-devanture-simple, `docs/lieux/devantures.md`).
 model: opus
 effort: high
 disallowedTools: mcp__*, Skill

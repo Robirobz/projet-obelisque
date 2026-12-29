@@ -6,6 +6,7 @@
   python3 tools/lieux/lieu.py <nom> --nouveau --style rue|boulevard|jardin --cadre x0,x1,y0,y1 [--porte x,y,nx,ny] [--releve]
   python3 tools/lieux/lieu.py <nom> --annexes            # T600 : ne refait que les annexes, sur le paquet déjà construit
   python3 tools/lieux/lieu.py <nom> --pres               # T737 : ne refait que les devantures proches et leur coupe, sur le paquet déjà construit
+  python3 tools/lieux/lieu.py <nom> --pres --refaire-a-part <cle>   # T749 : rebâtit un intérieur à part (demande du propriétaire), sinon jamais touché
   python3 tools/lieux/lieu.py --catalogue               # ne refait que shared/lieux/ (aucun relevé)
   python3 tools/lieux/lieu.py <nom>|concorde --notables # édifices notables du relevé brut (docs/lieux/notables.md) ; ne bâtit rien
 
@@ -82,9 +83,10 @@ def de_front():
     return max(1, n)
 
 
-def batir(noms, tours=1, annexes=False, pres=False):
+def batir(noms, tours=1, annexes=False, pres=False, refaire=()):
     """T717 : construit les lieux (paquet, puis annexes de passage : T600) et refait `shared/lieux/` une seule fois."""
     tous = F.fiches(); noms = T.ordre(noms, tous)
+    for n in noms: F.verifier_a_part(n, tous[n], refaire)      # T749 : avant d'écrire quoi que ce soit
     with tempfile.TemporaryDirectory() as d:
         journal = lambda n: os.path.join(d, n + '.journal')
         def un(n):
@@ -93,7 +95,7 @@ def batir(noms, tours=1, annexes=False, pres=False):
             try:
                 if not annexes and not pres: lancer('zones.py', n, journal=journal(n), sortie=f)
                 if tous[n]['paquet'].get('annexes') and not pres: lancer(os.path.join(ICI, 'commun', 'annexe.py'), n, journal=journal(n), sortie=f)
-                if tous[n]['paquet'].get('pres'): lancer(os.path.join(ICI, 'commun', 'pres_paquets.py'), n, *([] if pres else ['--coupe']), journal=journal(n), sortie=f)      # T737 : la découpe des annexes vient d'ôter celle des devantures
+                if tous[n]['paquet'].get('pres'): lancer(os.path.join(ICI, 'commun', 'pres_paquets.py'), n, *([] if pres else ['--coupe']), *('--refaire-a-part=' + c for c in refaire), journal=journal(n), sortie=f)      # T737 : la découpe des annexes vient d'ôter celle des devantures
                 return True
             except subprocess.CalledProcessError: return False
             finally:
@@ -107,12 +109,13 @@ def batir(noms, tours=1, annexes=False, pres=False):
 
 def main():
     a = argparse.ArgumentParser()
-    a.add_argument('noms', nargs='*', metavar='nom'); a.add_argument('--tours', action='store_true'); a.add_argument('--releve', action='store_true'); a.add_argument('--nouveau', action='store_true'); a.add_argument('--catalogue', action='store_true'); a.add_argument('--notables', action='store_true'); a.add_argument('--annexes', action='store_true'); a.add_argument('--pres', action='store_true')
+    a.add_argument('noms', nargs='*', metavar='nom'); a.add_argument('--tours', action='store_true'); a.add_argument('--releve', action='store_true'); a.add_argument('--nouveau', action='store_true'); a.add_argument('--catalogue', action='store_true'); a.add_argument('--notables', action='store_true'); a.add_argument('--annexes', action='store_true'); a.add_argument('--pres', action='store_true'); a.add_argument('--refaire-a-part', action='append', default=[], metavar='cle')
     liste = lambda s: [float(v) for v in s.split(',')]
     a.add_argument('--cadre', type=liste); a.add_argument('--porte', type=liste); a.add_argument('--hauteur', type=float, default=20.0); a.add_argument('--style', choices=('rue', 'boulevard', 'jardin'), default='rue')
     o = a.parse_args()
     if o.catalogue: F.generer(); return
     if not o.noms: a.error('nom du lieu attendu')
+    if o.refaire_a_part and (not o.pres or len(o.noms) > 1 or o.nouveau): a.error('--refaire-a-part : avec --pres, un seul lieu')
     if o.nouveau and len(o.noms) > 1: a.error('--nouveau : un lieu à la fois')
     if o.notables:
         import notables as N
@@ -140,7 +143,7 @@ def main():
             f = os.path.join(F.LIEUX, nom, 'fiche.json'); d = json.load(open(f, encoding='utf-8')); d['paquet']['style']['allege'] = allege
             open(f, 'w', encoding='utf-8').write(json.dumps(d, ensure_ascii=False, indent=2) + '\n'); lancer('zones.py', nom)
         print('premier jet : %d %% du plafond (%s), %d %% visés' % (100 * part_prise(nom, F.fiches()[nom])[0], part_prise(nom, F.fiches()[nom])[1], 100 * PREMIER_JET)); F.generer(); reste = []
-    else: reste = batir(o.noms, TOURS if o.tours else 1, o.annexes, o.pres)
+    else: reste = batir(o.noms, TOURS if o.tours else 1, o.annexes, o.pres, o.refaire_a_part)
     lourds = 0
     for nom in o.noms:
         paquet = os.path.join(F.SORTIE, F.nom_paquet(nom, tous[nom])); n, plafond = os.path.getsize(paquet), tous[nom]['catalogue']['octetsMax']; lourds += n > plafond
