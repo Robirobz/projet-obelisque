@@ -6,10 +6,9 @@ import { POINTE_SKI } from '../glisse';
 import { COINS } from '../proto';
 import { ANNEAU, EPREUVES, projeter, sur, TIR, traceDe, type Epreuve, type Pt, type Trace as Piste } from '../stade';
 import { VITESSE } from '../vitesse';
-import { PLANCHERS, type EpreuveRec } from '../records';
+import { EPREUVE_GP, PLANCHERS, type EpreuveRec } from '../records';
 import { BORD, courbure, demi, DEPART_S, grille, LONGUEUR, PILOTES, projeter as projeterGp, type Projection } from '../gp';
 import { F1_DRS } from '../drs';
-import { EPREUVE_GP } from '../gp-record';
 import { CLE, lire, SAUT, type Point } from './trace';
 import { START_LINE } from '../world';
 
