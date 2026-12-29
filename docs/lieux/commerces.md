@@ -196,7 +196,7 @@ Relevé du 26 décembre 2026. Bâtis : rue Tronchet (T553, `tronchet.md`), rue d
 | Jour | Jours | Djawa | Djava | Maître Kebabier | Maître Kebabière |
 | Noir | Noire | Chez Meunier | Chez Meunière | Ernest & Valentin | Ernest & Valentine |
 | Pizza di Loretta | Pizza di Loretto | Café di Roma | Café di Rome | Hubsy | Hubsi |
-| Latte Cisternino | Latte Cisternina | Yapoké | Yapokou | Açai & You | Açai & Youpi |
+| Latte Cisternino | Latte Cisternina | Yapoké | Yapokou | Açai & You | Açai & Youpi ✓ |
 | Puffy Cookies | Puffin Cookies |   |   |   |   |
 
 ### Bouche
@@ -306,7 +306,7 @@ Appels : 2 à 3 par lieu (une feuille par bloc de rue, une vitre) ; 0 sur le bou
 
 ## Maubeuge nord (`maubeuge3`, T712, 27 déc.)
 
-État des noms (B1011) : ✓ cherché sur le web (27 déc. ; 28 déc. pour T722), aucun commerce de ce nom et de ce métier relevé ; (métier) nom de métier, rien à chercher ; (repris) nom déjà en jeu ; **sans marque : pas cherché** (B962, budget de recherches épuisé ; y compris des remplaçants de B962). Le registre des marques (INPI) n'est pas accessible aux robots : tout reste à y vérifier à la main.
+État des noms (B1011) : ✓ cherché sur le web (27 déc. ; 28 déc. pour T722), aucun commerce de ce nom et de ce métier relevé ; (métier) nom de métier, rien à chercher ; (repris) nom déjà en jeu ; (réel) petit indépendant gardé tel quel ; plus aucun nom inventé sans marque (B962, clos le 29 déc.). Le registre des marques (INPI) n'est pas accessible aux robots : tout reste à y vérifier à la main.
 
 T655, étape 3 (27 déc.) : les 33 noms sans marque de `maubeuge3` (ce tableau et la fin de celui de `maubeuge2`, depuis le n° 57 impair et le n° 76 pair) cherchés sur le web, 41 recherches (nom et métier seuls), puis marqués ✓. Sept remplacés : Bistrot du Toucan (un bistrot « Le Toucan » à Saint-Germain-en-Laye, un autre à Paris) devient Bistrot du Tamanoir ; La Griffe Nacrée (un salon de manucure « Griffe » à Paris) devient La Nacre Mutine ; Le Tarbouche Bleu (des restaurants « Le Tarbouche » hors de France) devient Le Zaatar Funambule ; La Cardamome Bleue (« Cardamome Café », restaurant indien à Paris) devient Le Fenugrec Rieur ; Café de l’Alambic (plusieurs cafés et bars « L'Alambic »), Pizza Mandoline (« La Mandoline », pizzeria à Grenoble) et Hôtel Maison Mirabelle (« Mirabelle », hôtel-restaurant à Langres) deviennent des noms de métier, leurs remplaçants cherchés ayant eux aussi un homonyme (Café du Watt Joyeux : une chaîne de cafés « Joyeux » ; Pizza du Grillon Ténor : des pizzerias « Le Grillon » ; Hôtel Maison Reinette : « Maison Rinette » à Dijon). Le théâtre du carrefour (`notables.json`) aurait pour nom Théâtre du Sextant Rieur ✓ ; il n'est pas dessiné (hors du cadre). Non posés dans le paquet v3, faute de pièces de vitrine ou de place au budget : fleuriste (L’Atelier Renoncule), cycles (Turin-Nice), les agences d'emploi et d'intérim, Le Linteau Bleu, Immobilière du Phare Rond, Antenne Colibri, Coiffure Mauve, le café du n° 65 (aucun front tourné vers l'axe à sa place), Le Cabas Rebondi, la garde d'enfants, les locaux sans nom ; le code de la route et l'auto-école (n° 89 et 91) sont au-delà de la porte de `maubeuge4`.
 
@@ -327,7 +327,7 @@ Source : OpenStreetMap (date du dernier passage), numéros rapprochés de la bas
 
 ## Maubeuge sud (T711, 27 décembre 2026)
 
-État des noms (B1011) : ✓ cherché sur le web (27 déc. ; 28 déc. pour T722), aucun commerce de ce nom et de ce métier relevé ; (métier) nom de métier, rien à chercher ; (repris) nom déjà en jeu ; **sans marque : pas cherché** (B962, budget de recherches épuisé ; y compris des remplaçants de B962). Le registre des marques (INPI) n'est pas accessible aux robots : tout reste à y vérifier à la main.
+État des noms (B1011) : ✓ cherché sur le web (27 déc. ; 28 déc. pour T722), aucun commerce de ce nom et de ce métier relevé ; (métier) nom de métier, rien à chercher ; (repris) nom déjà en jeu ; (réel) petit indépendant gardé tel quel ; plus aucun nom inventé sans marque (B962, clos le 29 déc.). Le registre des marques (INPI) n'est pas accessible aux robots : tout reste à y vérifier à la main.
 
 T653 (27 déc.) : les 32 noms propres de `maubeuge1` restés sans marque cherchés sur le web (40 recherches, nom et métier seuls), aucun commerce de ce nom relevé. Un remplacé : « La Feuille Somnolente » (une boutique du même métier porte à Paris un nom bâti de même) devient « L’Herbier Somnolent », cherché à son tour. Restent sans marque les noms de `maubeuge2` (après la Friperie solidaire).
 
@@ -438,7 +438,7 @@ Vus et absents du tableau :
 | 58 (1046,2140) | pharmacie | (pharmacie) | Pharmacie (métier) |
 | 43 (1031,2161) | restaurant | Tibet Kitchen | Tibet Kitchen (réel) |
 | 60 (1053,2153) | intérim | BGI | Emploi (métier) |
-| 45 (1039,2166) | publicité (bureau) | Publi Provence | (plaque discrète) (métier) |
+| 45 (1039,2166) | publicité (bureau) | Publi Provence | plaque lisse, posée (métier) |
 | 60 (1065,2162) | supermarché, chaîne | Franprix | Franpris (repris) |
 | 47 (1048,2178) | caviste, table | Taverna Baraonda | Taverna Baraonda (réel) |
 | 47 (1054,2185) | quincaillerie | Au Forum du Bâtiment | Au Forum du Bâtimant (repris) |
@@ -493,7 +493,7 @@ Vus et absents du tableau :
 | 92 (1253,2392) | beauté | Priya Indienne Esthétique | Priya Indienne Esthétique (réel) |
 | 92 (1259,2399) | restaurant | Wiloo | Wiloo (réel) |
 | 94 (1274,2407) | supérette | Shalu City Market | Shalu City Market (réel) |
-| 75 (1250,2428) | logistique (bureau) | ManPro | (plaque discrète) (métier) |
+| 75 (1250,2428) | logistique (bureau) | ManPro | plaque lisse, posée (métier) |
 | 94 (1275,2415) | coiffeur | Miss Fairouz | Miss Fairouz (réel) |
 | 94 (1279,2422) | intérim | SPI Travail Temporaire | Intérim (métier) |
 | 77 (1265,2439) | intérim | Vox Spi Intérim | Intérim (métier) |
@@ -514,7 +514,7 @@ Vus et absents du tableau :
 ## La Fayette et Le Peletier (T715, 27 déc. 2026)
 Futurs `fayette` (jusqu'à s 311) et `peletier`. Qui est là : OpenStreetMap du 27 déc. (dates de passage surtout vides ou 2025-2026), non recoupé sur le web ; devantures vues sur Panoramax (juillet 2024 et 2025) côté La Fayette seulement. G = nord-ouest, D = sud-est ; s depuis la porte d'`opera`. Noms repris : H&N, Monopris, Galeries Lafayotte. Banques, pharmacies, bâtiments publics : nom de métier.
 
-État des noms (B1011) : ✓ cherché sur le web (27 déc. ; 28 déc. pour T722), aucun commerce de ce nom et de ce métier relevé ; (métier) nom de métier, rien à chercher ; (repris) nom déjà en jeu ; **sans marque : pas cherché** (B962, budget de recherches épuisé ; y compris des remplaçants de B962). Le registre des marques (INPI) n'est pas accessible aux robots : tout reste à y vérifier à la main.
+État des noms (B1011) : ✓ cherché sur le web (27 déc. ; 28 déc. pour T722), aucun commerce de ce nom et de ce métier relevé ; (métier) nom de métier, rien à chercher ; (repris) nom déjà en jeu ; (réel) petit indépendant gardé tel quel ; plus aucun nom inventé sans marque (B962, clos le 29 déc.). Le registre des marques (INPI) n'est pas accessible aux robots : tout reste à y vérifier à la main.
 
 | s ; côté (x, y) | N° | Métier | Réel | Jeu |
 |---|---|---|---|---|
@@ -557,7 +557,7 @@ Futurs `fayette` (jusqu'à s 311) et `peletier`. Qui est là : OpenStreetMap du 
 | 553 D (761,1544) | | beauté | Color Forever | Color Fever ✓ |
 | 567 D (770,1562) | | restauration | mongoo | Mangoo (repris) |
 | 581 D (757,1573) | 38 Le Peletier | supérette | PrimaPrix | Primapris (repris) |
-| 586 G (733,1573) | | administration | DRAC Île-de-France | plaque lisse (métier) |
+| 586 G (733,1573) | | administration | DRAC Île-de-France | plaque lisse, posée (métier) |
 | 621 D (748,1611) | | reprographie | Copy-Top | Copy-Stop (repris) |
 | 622 G (730,1610) | | restauration | Goutu | Goutu (réel) |
 | 625 G (729,1613) | | opticien | Krys | Kriss (repris) |

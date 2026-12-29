@@ -38,10 +38,10 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 | B1010 | `fayette`: bare corner wall (`angles_arrondis`) | review | | T651 |
 | B1011 | Shop names of the Maubeuge places: search homonyms, replace the common ones | review | builder | T710. `fayette` v4: names searched, 12 changed; 135 of sud and `peletier` unsearched (B962). INPI not reachable. |
 | B949 | Glazed office façade, plain ground floors | review | builder-visual | T651 |
-| B960 | Other Maubeuge fiches: turn on the T651 keys (`fiche.md`) | todo | | T651 |
+| B960 | Other Maubeuge fiches: turn on the T651 keys (`fiche.md`) | review | `voisines_distinctes` "fronts" on in `fayette`, `peletier`, `maubeuge1`, `3`, `4` and `variantes` in `maubeuge4`: no two touching houses share a design in the six places (`t710-maubeuge.test.mjs`). `opera` rebuilt (v14) for its far view. Frame time and iPhone not checked | T651 |
 | B961 | `fayette`: step 3b leftovers (`fayette.md`) | todo | | T651 |
-| B1012 | `maubeuge2`: notables and plaques never seen in the game, plaque of no. 45 missing (rest done, T654) | todo | | T654 |
-| B950 | Maubeuge places, small leftovers (B950 to B953, B956, B962): `docs/lieux/maubeuge.md`, « Restes » | todo | | T710 |
+| B1012 | `maubeuge2`: notables and plaques never seen in the game, plaque of no. 45 missing (rest done, T654) | review | v12: smooth brass plaque at no. 45 (no name written), notables looked at in the game (ordinary buildings; Cité Napoléon out of sight). iPhone not checked | T654 |
+| B950 | Maubeuge places, small leftovers (B950 to B953, B956, B962): `docs/lieux/maubeuge.md`, « Restes » | review | List checked against the packs, settled lines removed. Fixed: « BUS » in the shared lane, plaques at no. 75 and 586 G, night-blue windows of the station. Left, listed there: Notre-Dame-de-Lorette, centre of the Magenta crossing, delivery crosses (no source), `fayette`/`opera` ground at a closed door. iPhone not checked | T710 |
 | T616, T617 | `amsterdam.md` | doing | | |
 | T729 | Opéra : B934, B935 (`garnier.md`) | review | | `garnier` v10, `opera` v12, with PR #302. Left: iPhone, frame time |
 | B1035 | `fayette` v13 rebuilt differs (far views): v14 | todo | | |
@@ -321,4 +321,5 @@ Owner, 23 Dec: everything about multiplayer and the server deployment is for lat
 | B1032 | T726: 151 draw calls at (58 ; 659), one pass for shop glass would save about 3; rebuild `havre` (18 old vertices, `t402`); bare horizon at the end of rue Saint-Lazare while `havre` is not loaded; a tight car turn out of rue Tronchet hits the lamp-post (8.1 ; 889) | todo |
 | B921 | (T714) Maubeuge y 2540–2950: no recent street photo (none at 2540–2650, 2020 after); redo shop fronts when some exist | todo |
 | B1072 | (B876) `tuileries`: no Vendôme column from the strip by the Castiglione gate ((404 ; 150), facing north); about 495 triangles left there | todo |
+| B1078 | (T710) `havre` v21 and `haussmann` v21: rebuilding them with unchanged tools gives another pack (neighbour views and some posts older than the tools; `haussmann` also has `opera` v14 to pick up): rebuild both with `--tours`, bump, compare | todo |
 | B925 | T650: a place added after a server redeploy at `ZONES_PROTO` 12 opens on a server that lacks it: redeploy after all six, or raise the level | todo |
