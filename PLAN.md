@@ -26,7 +26,7 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 | ID | Task | Status | Owner | Notes |
 |---|---|---|---|---|
 | T580 | **PRIORITY (owner, 27 Dec): Louvre follow-ups**, in order: the B rows below, then `louvre.md` | review | builder-visual | PR #319 merged and reviewed. 29 Dec, on the branch: the one sphinx in place (`galerie` v8, 59,675 of 60,000 triangles), B1072, B818. Limits: the sphinx is not visible from the garden (terrace wall of `carrousel`); its pier is taller than the real one. Not seen on an iPhone, frame time not measured. Left: `louvre.md` rows, B1070. B876: evocations kept unless the owner says otherwise. Merge once ready (owner) |
-| T738 | `paix`: rue de la Paix, three numbers, survey and draft (closed place) | doing | builder | Owner, 29 Dec: small test street |
+| T738 | `paix`: rue de la Paix, three numbers, survey and draft (closed place) | review | builder | Owner, 29 Dec: small test street. Survey `docs/details-paix.md` (odd side, n° 1, 3, 5), draft `paix` (`horsJeu`, not joined to `vendome`), 3 views in `docs/lieux/paix.md`. `check --lieu paix` green. Fronts still draft arcades (T739, T740); heights partly estimated; names not web-checked; no iPhone |
 | T739, T740 | `paix`: façades of the three numbers, versions A and B from one draft; keep the better | todo | builder-visual | After T738 |
 | T731 | Rue d'Amsterdam open again (`havre.md`) | review | builder-visual | - |
 | T730 | Clichy ground (`clichy.md`) | review | builder-visual | - |
@@ -325,4 +325,5 @@ Owner, 23 Dec: everything about multiplayer and the server deployment is for lat
 | B921 | (T714) Maubeuge y 2540–2950: no recent street photo (none at 2540–2650, 2020 after); redo shop fronts when some exist | todo |
 | B1078 | (T710) `havre` v21 and `haussmann` v21: rebuilding them with unchanged tools gives another pack (neighbour views and some posts older than the tools; `haussmann` also has `opera` v14 to pick up): rebuild both with `--tours`, bump, compare | todo |
 | B1072 | (B876) `tuileries`: Vendôme column seen from the strip by the Castiglione gate; drawn in the far city, pack untouched | review |
+| B1085 | (T738) `paix` avant raccord : rouvrir les bras des rues des Capucines et Casanova (retirés de l'aire), reprendre de `vendome` les hôtels d'angle | todo |
 | B925 | T650: a place added after a server redeploy at `ZONES_PROTO` 12 opens on a server that lacks it: redeploy after all six, or raise the level | todo |
