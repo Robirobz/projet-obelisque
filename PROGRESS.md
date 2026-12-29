@@ -9650,3 +9650,11 @@ toutes rouges. `check -- --lieu` : filtre gardé, les bassins protègent le lieu
 ## T770 : relevé des devantures autour de la gare Saint-Lazare (29 déc. 2026)
 
 Relevé seul, ni code ni paquet touché. Résultat : tableau « Devantures autour de la gare » de `docs/details-havre.md`, 59 lignes numérotées dans l'ordre de visibilité estimé d'après le plan. Méthode : commerces des fiches `havre`, `amsterdam`, `pepiniere` rapprochés des adresses, état actuel par OpenStreetMap et registre Sirene (`qui_est_la`), vues Panoramax regardées et non copiées, sources déjà écrites dans `details-havre.md` (T552) et `details-pepiniere.md`. HD (non redessinées) : 3 et 5 rue du Havre. Changés : 102 Saint-Lazare, 4 Amsterdam, 6 Havre (travaux). Les arcades de l'hôtel (`paquet.style`, clés `painjour`, `pharmacie`, `quai`, `verres`) ne sont pas dans la liste `commerces` de la fiche `havre`. Non vérifié : ordre de visibilité en jeu, lignes marquées « à confirmer ».
+
+## T769 : un fichier par numéro à `havre`, `pepiniere` et `amsterdam` (29 déc.)
+- `boutiques_numeros.py` (nouveau) : `module(lieu)` rend `boutiques` lui-même sans fichier de numéro, sinon une classe dérivée ; `brouillon.py` l'appelle pour tout lieu sans `style.boutiques` ni `style.boulevard`. `boutiques.py` : `poser` passe par `dessiner`, seul changement. `numeros/__init__.py` : lignes en table (`regler`), `LIEU` pour deux lieux (`vue`).
+- Identité : même relevé, même base, code d'avant et d'après, `lieu.py pepiniere amsterdam havre vignon`. Les 64 paquets de `client/public/zones`, `shared/` et les fichiers de `tools/lieux/<lieu>/` sont identiques octet pour octet. Rien de rebâti n'est poussé.
+- Reconstruire `havre` ou `amsterdam` change leur paquet en ligne (v26, v17), avec l'ancien code comme avec le nouveau.
+- Deux essais jetables bâtis et regardés à la caméra du jeu, puis retirés : `quai` renommé, une boutique neuve sous les arcades 7 et 8, `mandarine` redessinée ; quatre commerces ajoutés (111 et 119 vus en jeu, 105 et 102 bâtis mais cachés ou hors cadre). Le premier a montré qu'une `place` loin de tout mur disparaissait sans un mot : la construction s'arrête maintenant.
+- Budgets, part par devanture, clefs et repère : `docs/lieux/havre.md`, « Devantures : ce qu'un dessinateur doit savoir ».
+- Non fait : aucun test de rendu, vitest entier laissé à GitHub, rien sur iPhone.
