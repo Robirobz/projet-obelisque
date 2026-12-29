@@ -9050,3 +9050,27 @@ Détail dans `docs/lieux/peletier.md` (« B1080 ») et `docs/lieux/maubeuge3.md`
 - **Essais** : `t1084-bassins` (22 ; 18 échouent sur l'ancien code), `t580-bassins` resserré à 1,2 m partout.
 - **Page** : 4 347 322 à 4 347 660 octets.
 - **Pas vérifié** : iPhone, temps de calcul par pas, plusieurs téléphones, tests de rendu ; le jeu n'a pas été ouvert.
+
+## B1091 : près d'un bassin, un corps au sec peut toujours repartir (29 déc.)
+
+- **Cause** : dehors, une poussée qui menait vers l'eau remettait le corps à sa place, vitesse nulle, à chaque pas. Entre la margelle et la haie des Tuileries (col de 0,38 m pour un corps de 0,84 m), toutes les directions finissaient ainsi. Même chose dans les creux entre les boîtes d'un bassin (`carrousel`, `champs`, Tuileries), entourés d'eau.
+- **Règle** (`shared/walker.ts`) : `longer` essaie sept caps, de 0 à 67,5° de part et d'autre, et garde l'élan ; jamais plus serré que 0,2 m (`SERRE`), sauf si le corps l'était déjà. `creux` : de l'eau à moins de 5 m dans seize caps compte comme l'eau, on en sort à pied.
+- **SERRE** : à 0,15 un engin passait à 0,11 m du dessin de la margelle au Louvre (`t930-bassins` le refuse) ; à 0,3, deux corps à pied restaient bloqués aux Tuileries dans chacun des deux essais du bord ; 0,2 passe les deux.
+- **Engins** : au sol, les poussées des coins de la caisse qui mènent vers l'eau ne comptent plus, elles les ramenaient au même équilibre.
+- **Saut** (trouvé en route) : retombé contre des chaises, une haie ou entre des boîtes de bassin, un engin rebondissait sans fin, en l'air, donc sans pouvoir descendre (6 cas relevés aux Tuileries sur les sauts de l'essai). Après 3 rebonds de suite il reste au sol (`REBONDS`, `shared/pentes.ts`) ; les voitures partagent `rebondir`.
+- **Appelants** : `peds.ts` (l'élan d'un coup) et la marche à blanc de `voie.ts` passent maintenant la place d'avant le pas ; les autres ne font que sonder une place, le texte de `jeu.md` le dit.
+- **Coût** : `ecartBassin` rend la main tout de suite si la case de la grille ne tient aucun bassin (`mouillees`). Temps par pas non mesuré.
+- **Essais** : `b1091-bassins` (13 ; 4 échouent sur l'ancien code : le cas relevé, les Tuileries, `champs`, `carrousel`). Une passe trois fois plus dense, une fois : 13 sur 13. 26 fichiers voisins : 445 sur 445.
+- **Vu dans le jeu** (rendu logiciel, stick au doigt, depuis (557,13 ; 36,53), 2 s) : six caps sur huit éloignent de 3,8 à 9,3 m ; droit dans la haie 0,31 m, droit vers l'eau 0.
+- **Page** : 4 352 514 à 4 353 439 octets.
+- **Pas vérifié** : iPhone, plusieurs téléphones, tests de rendu ; la descente de voiture est essayée aux places que donne la portière, pas dans le jeu.
+
+## B1082 : maubeuge3, arbres du boulevard de Magenta et rive nord (29 déc., builder-visual)
+
+Détail dans `docs/lieux/maubeuge3.md` (« B1082 »).
+
+- **Cause** : la fiche coupait les arbres à 40 m et deux murs fermaient le boulevard à 60 et 48 m ; le relevé avait les arbres.
+- **Fluidité** : aucun appel de plus, 3 367 triangles de plus au pire. Le vrai coût d'un arbre est la surface de ses cartes à trous : ordre du plus près au plus loin, trois cartes d'une face au-delà de 62 m ; surface comptée hors du jeu sur les triangles du paquet, pas mesurée en temps d'image.
+- **Piège** : le GPS d'une photo à 360° se trompe de 2 à 3 m. Recaler les objets lus sur la bordure du plan de voirie avant de les poser ; `p_feux` ne refuse pas la chaussée, un feu y était tombé.
+- **Piège** : deux lieux qui se montrent l'un l'autre (`maubeuge3`, `maubeuge4`) ne se bâtissent pas à une version neuve : copier l'ancien paquet sous le nouveau numéro, puis rebâtir en alternance jusqu'à ce que rien ne change.
+- **Essai** : `b1082.test.mjs` (4), rouges sur le paquet v13.

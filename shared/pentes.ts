@@ -61,9 +61,9 @@ export function gradientPente(x: number, y: number, out: Gradient): Gradient {
 
 /** La hauteur d'un corps ou d'un engin. `z` : ses pieds ou ses roues ; `air` : il vole ; `choc` : vitesse d'arrivée sur la surface à ce
  *  pas (m/s, perpendiculaire), 0 sinon. */
-export interface Relief { z: number; vz: number; air: boolean; choc: number; /** montée par mètre parcouru au pas précédent, sur la surface */ pente?: number; /** vitesse à plat d'un rebond hors d'un obstacle (rebondir) */ bx?: number; by?: number }
+export interface Relief { z: number; vz: number; air: boolean; choc: number; /** montée par mètre parcouru au pas précédent, sur la surface */ pente?: number; /** vitesse à plat d'un rebond hors d'un obstacle (rebondir) */ bx?: number; by?: number; /** rebonds de suite */ nb?: number }
 export const relief = (): Relief => ({ z: 0, vz: 0, air: false, choc: 0 });
-export function razRelief(r: Relief): void { r.z = r.vz = r.choc = 0; r.air = false; r.pente = 0; r.bx = r.by = undefined; }
+export function razRelief(r: Relief): void { r.z = r.vz = r.choc = 0; r.air = false; r.pente = 0; r.nb = 0; r.bx = r.by = undefined; }
 const gr: Gradient = { gx: 0, gy: 0 };
 export interface Mobile { x: number; y: number; vx: number; vy: number }
 
@@ -109,15 +109,17 @@ export function pasRelief(r: Relief, s: Mobile, x0: number, y0: number, envol: b
   }
   return true;
 }
+const REBONDS = 3;
 /** Retombé sur un obstacle (un bassin, un mur) : un rebond le porte jusqu'à la place libre la plus proche, sans jamais sauter d'un
- *  endroit à l'autre. `libre(x, y)` : on peut s'y poser ; `ici` : là où il est suffit. Vrai s'il repart. */
+ *  endroit à l'autre. `libre(x, y)` : on peut s'y poser ; `ici` : là où il est suffit. Vrai s'il repart. Après REBONDS de suite (une haie, un mur
+ *  lui barre la route), il reste au sol, d'où les règles du sol le dégagent : sinon il rebondirait sans fin, sans pouvoir descendre (B1091). */
 export function rebondir(r: Relief, s: Mobile, ici: boolean, libre: (x: number, y: number) => boolean): boolean {
-  if (ici) return false;
+  if (ici || (r.nb ?? 0) >= REBONDS) { r.nb = 0; return false; }
   for (let d = 0.5; d <= 36; d += 0.5) for (let k = 0; k < 24; k++) {
     const c = det.cos(k * Math.PI / 12), n = det.sin(k * Math.PI / 12), x = s.x + c * (d + 0.6), y = s.y + n * (d + 0.6);
     if (!libre(s.x + c * d, s.y + n * d) || !libre(x, y)) continue;
     const t = Math.max(0.45, d / 10);
-    r.air = true; r.bx = s.vx = (x - s.x) / t; r.by = s.vy = (y - s.y) / t; r.vz = (hauteurPente(x, y) - r.z) / t + G * t / 2;
+    r.nb = (r.nb ?? 0) + 1; r.air = true; r.bx = s.vx = (x - s.x) / t; r.by = s.vy = (y - s.y) / t; r.vz = (hauteurPente(x, y) - r.z) / t + G * t / 2;
     return true;
   }
   return false;

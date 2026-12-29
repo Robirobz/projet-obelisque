@@ -177,7 +177,8 @@ function stepPedsInner(peds: Ped[], avoid: readonly Autre[], dt: number, go: rea
       continue;
     }
     if (p.stag > 0) { stepStagger(p, cars, dt); continue; }                         // titube après un coup : contre une carrosserie, il s'arrête (B494)
-    if (stepLunge(p, dt)) { collideStatics(s); horsVoitures(s, cars); continue; }   // son propre geste : pas vers la cible, ou bloqué après un plaquage
+    const lx = s.x, ly = s.y;
+    if (stepLunge(p, dt)) { collideStatics(s, lx, ly); horsVoitures(s, cars); continue; }   // son propre geste : pas vers la cible, ou bloqué après un plaquage
     if (p.tilt > 0) { depart(p); p.tilt = Math.max(0, p.tilt - RISE_RATE * dt); }                     // se relève
     const outside = s.x < z[0] - 0.5 || s.x > z[1] + 0.5 || s.y < z[2] - 0.5 || s.y > z[3] + 0.5;   // projeté sur la chaussée : il regagne sa zone
     let dx = p.tx - s.x, dy = p.ty - s.y; const d = det.hypot(dx, dy);
