@@ -73,9 +73,9 @@ Choix par défaut de l'orchestrateur, non décisions du propriétaire : ne pas d
 - **Repris à l'assemblage** : lettres de Bedos foncées et agrandies ; « LE CAVEAU DU PALAIS » du store de gauche élargi de 26 à 44 % du store, en lettres pleines (cernées sur les photos, illisibles à cette taille).
 - **Pierre des rez-de-chaussée** : `style.facade_dauphine.pierre_rez`, plus blonde et sans traînées, pour ce lieu seul ; seule la feuille est repeinte (ni triangle ni appel). Les étages gardent leurs teintes.
 - **Relief versé deux fois** (B1306) : corrigé dans `boutiques_dauphine.py`, qui sert aussi `orfevres` (sans numéro dessiné : son paquet ne change pas).
-- **Budget (v7)** : @BUDGET@
+- **Budget (v7)** : 50 949 triangles au pire (50 771 en v6), 28 appels (27), 15,5 Mio de textures (12,3), 1 232 308 octets (1 170 296).
 - **À confirmer** : le numéro de Raphaël Bedos (OpenStreetMap n'en donne pas : déduit de sa place) ; la partie à deux arcs du 19 (`dauphine-27`), peut-être au 17 ; la position du 15 dans la rangée ; le bas du côté sud du 13, caché par un échafaudage sur les photos.
-- **Faible à l'image** : à 8 m, le nom de Bedos et celui du store de gauche du 19 se devinent plus qu'ils ne se lisent.
+- **Faible à l'image** : le nom du store de gauche du 19 se lit du trottoir d'en face ; un peu plus loin (1819,8 ; -218,6), il se devine seulement.
 
 ## Sources
 - **W** : Wikipédia en français, « Pont Neuf », « Place Dauphine » et « Square du Vert-Galant » (lues le 29 déc. 2026, faits seulement).
