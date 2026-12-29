@@ -21,7 +21,7 @@ import { apaiser } from './temoins';
 import { acts } from './coups';
 import { annulerPieces } from './pas';
 import { allerZones, lacherCible } from './zones';
-import { autreVersion, messagePanne, type Panne } from './teleport-panne';
+import { aRecharger, autreVersion, messagePanne, type Panne } from './teleport-panne';
 import { noterSaut } from './rapport';
 import { K_ME } from './coups';
 import { aLaFermeture, fermerCarte, lacherDoigts, marquer, planSous, touche } from './carte';
@@ -61,6 +61,8 @@ async function direPanne(p: Panne, lieu: string): Promise<void> {
   if (p.quoi === 'absent' && await perimee()) p = { ...p, quoi: 'ancienne' };
   noterSaut(`téléportation ratée vers ${lieu} : ${p.quoi}, ${p.technique}`);
   dire(messagePanne(p));
+  // T754 : le remède est de recharger : la carte de T752 s'ouvre (#recharge, index.html), rien ne se recharge sans RECHARGER
+  if (aRecharger(p)) dispatchEvent(new CustomEvent('obelisque-recharger', { detail: messagePanne(p) }));
 }
 function annuler(): void { but = null; modale.classList.remove('on'); marquer(null); }
 function proposer(sx: number, sy: number): void {
@@ -74,6 +76,12 @@ function proposer(sx: number, sy: number): void {
   modale.classList.toggle('gauche', sx > innerWidth / 2); modale.classList.add('on');
 }
 
+const texteSaut = noir.querySelector('span')!, CHARGE = texteSaut.textContent ?? '';
+// T754 : ce qui est arrivé, pour qu'on voie qu'un réseau lent avance
+function recu(octets: number): void {
+  const t = octets ? `${CHARGE} ${Math.round(octets / 1024)} Ko` : CHARGE;
+  if (t !== texteSaut.textContent) texteSaut.textContent = t;
+}
 const attendre = () => new Promise<void>(r => { const fin = () => { clearTimeout(filet); r(); }; const filet = setTimeout(fin, 100); requestAnimationFrame(fin); });
 const HOTE: Hote = {
   refuse: () => pasAMoi() !== '',
@@ -90,7 +98,7 @@ const HOTE: Hote = {
     Object.assign(monSiege, makeSit());
     meBody.sur = meBody.z = 0; walker.vx = walker.vy = 0; acts.delete(net.id);
   },
-  charger: (p, de) => allerZones(p.x, p.y, de, attendre),
+  charger: (p, de) => { recu(0); return allerZones(p.x, p.y, de, attendre, recu); },
   arrivee: b => arrivee(b, allCarStates),
   poser(p) {
     const z = hauteurPente(p.x, p.y);

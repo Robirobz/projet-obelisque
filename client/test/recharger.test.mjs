@@ -139,6 +139,24 @@ describe('T752 : la carte', () => {
     expect(e.etat.textContent).toMatch(/délai dépassé/);
     expect([e.partis.length, e.oui.disabled]).toEqual([0, false]);
   });
+  it('T754 : la page arrive mais version.txt ne répond jamais : au bout de 5 s on recharge quand même', async () => {
+    let coupe = false;
+    const e = await carte({ reponse: site({ version: () => (coupe ? new Promise(() => {}) : rep(NEUVE)) }) });
+    coupe = true;
+    await e.bouton('fraisOui');
+    expect([e.partis.length, e.oui.disabled, e.minuteries.length]).toEqual([0, true, 2]);
+    e.minuteries[1](); await attendre();
+    expect(e.partis.length).toBe(1);
+    expect(new URL(e.partis[0]).searchParams.has('v')).toBe(false);
+  });
+  it('T754 : le jeu ouvre la carte avec sa raison, sans rien recharger', async () => {
+    const e = ouvrir();
+    e.ecoute['obelisque-recharger']({ detail: 'Lieu introuvable.' }); await attendre();
+    expect([e.ouverte(), e.partis.length]).toEqual([true, 0]);
+    expect(e.etat.textContent).toBe('Lieu introuvable. Une version plus récente existe.');
+    await e.bouton('fraisNon'); e.taper(20); await attendre();
+    expect(e.etat.textContent).toBe('Une version plus récente existe.');
+  });
   it('ANNULER pendant le téléchargement : rien ne se recharge ensuite', async () => {
     let finir;
     const e = await carte({ reponse: site({ jeu: () => new Promise(r => { finir = r; }) }) });

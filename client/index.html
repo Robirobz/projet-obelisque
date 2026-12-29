@@ -53,18 +53,20 @@
       .then(function (r) { return r.ok ? r.text() : ''; })
       .then(function (t) { return forme.test(t.trim()) ? t.trim() : ''; });
   }
-  function ouvrir() {
+  // motif (T754) : pourquoi le jeu ouvre la carte de lui-même
+  function ouvrir(motif) {
     var mien = ++tour;
+    function etat(texte) { dire(motif ? motif + ' ' + texte : texte); }
     el('frais').classList.add('on');
     el('fraisOui').disabled = false;
     el('fraisOui').hidden = !enLigne();
-    if (!enLigne()) return dire('Impossible ici : cette copie est ouverte depuis un fichier, il n’y a pas de version en ligne à recharger.');
-    dire('Recherche de la dernière version…');
+    if (!enLigne()) return etat('Impossible ici : cette copie est ouverte depuis un fichier, il n’y a pas de version en ligne à recharger.');
+    etat('Recherche de la dernière version…');
     publiee().then(function (v) {
       if (mien !== tour) return;
-      dire(!v || !forme.test(id) ? 'Version publiée inconnue : ce site ne donne pas de numéro de version.'
+      etat(!v || !forme.test(id) ? 'Version publiée inconnue : ce site ne donne pas de numéro de version.'
         : v === id ? 'Tu as déjà la dernière version.' : 'Une version plus récente existe.');
-    }, function () { if (mien === tour) dire('Pas de réseau : impossible de chercher la dernière version.'); });
+    }, function () { if (mien === tour) etat('Pas de réseau : impossible de chercher la dernière version.'); });
   }
   function fermer() { tour++; if (coupe) coupe.abort(); el('frais').classList.remove('on'); }
   function recharger() {
@@ -84,7 +86,11 @@
       return r.text();
     }).then(function (page) {
       if (page.indexOf('id="charge"') < 0) throw { raison: 'ce qui répond n’est pas le jeu (portail Wi-Fi ?).' };
-      return publiee().catch(function () { return ''; });
+      // la page est là : le numéro de version ne la retient que 5 s (T754)
+      return new Promise(function (suite) {
+        setTimeout(function () { suite(''); }, 5000);
+        publiee().then(suite, function () { suite(''); });
+      });
     }).then(function (v) {
       // les photos, les personnes et les lieux gardés par le jeu : ils se retéléchargeront
       var vider = typeof caches === 'undefined' ? Promise.resolve() : caches.keys().then(function (noms) {
@@ -119,6 +125,7 @@
     dernier = e.timeStamp;
     if (nombre >= APPUIS) { nombre = 0; ouvrir(); }
   }, ecoute);
+  addEventListener('obelisque-recharger', function (e) { if (!ouverte()) ouvrir(e.detail); });
   addEventListener('click', function (e) {
     var b = e.target.closest && e.target.closest('#fraisOui,#fraisNon');
     if (b) (b.id === 'fraisNon' ? fermer : recharger)();
