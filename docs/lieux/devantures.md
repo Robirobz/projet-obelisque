@@ -20,12 +20,20 @@ INTERDIT : L'INTÉRIEUR DU MAGASIN. Tu t'arrêtes à la vitre. Ni meubles, ni pr
 N'ajoute, ne change et ne retire rien derrière la vitre, même si la photo le montre, même pour rendre des triangles. À toi : panneau, lettres, montants, vitre, porte, rideau, store, enseigne, et ce qui est collé sur la vitre ou accroché dehors (carte, affiche).
 Si ton dessin remplace la devanture générique, garde l'intérieur déjà en place ; si c'est impossible, laisse un fond sombre uni et dis-le dans ton rapport.
 
+QUI EST LÀ : OPENSTREETMAP DÉCIDE, LA PHOTO NE DIT QUE L'ALLURE. En cas de conflit, OpenStreetMap gagne toujours, quelles que soient les dates. L'outil photo affiche les deux.
+- Même commerce des deux côtés : dessine-le d'après la photo.
+- Sur la photo mais plus dans OpenStreetMap (absent, fermé, vacant) : NE LE DESSINE PAS, ni son nom, ni ses couleurs, ni sa forme. Devanture neutre sans nom, rideau baissé si OpenStreetMap dit vacant. S'il est déjà dans le jeu, retire-le.
+- OpenStreetMap donne un autre commerce à cette place : dessine celui-là, nom et métier d'OpenStreetMap. Allure d'une photo où on le voit lui ; sans photo, devanture sobre de son métier, jamais celle de l'ancien.
+- Dans OpenStreetMap, invisible sur la photo : il existe, même règle.
+Même commerce sous une orthographe ou un nom voisin : ce n'est pas un conflit, prends l'orthographe d'OpenStreetMap. Cherche aussi le commerce à 40 m autour avant de le dire absent : les points sont souvent décalés. Aucun dessin avant ce tri ; chaque conflit va dans le rapport.
+
 CE QUI NE COMPTE PAS (« on se fout de l'immeuble, d'être plus précis sur les lieux, les vraies largeurs ») :
 étages, toit, porte de l'immeuble, position au mètre, largeur exacte, petits détails. Garde l'emplacement et la largeur qu'a déjà la boutique ; si la vraie manque, prends la place la plus proche. N'y passe pas de temps.
 
 AVANT DE CODER
 - Lis `docs/lieux/devantures.md` (pièges), `docs/lieux/enseignes.md` (noms), `docs/lieux/<lieu>.md`, et les domaines de tes fichiers.
 - Regarde la vraie devanture : `python3 tools/lieux/photo_devanture.py "<adresse>" <scratchpad>/photos` (`--tourne` pour viser à côté, `--large 40` pour les lettres). Ni Street View ni Google Maps. Les photos se regardent : jamais dans le dépôt, ni copiées, ni décalquées.
+- Trie d'abord : un tableau commerce | OpenStreetMap (nom, date) | photo (nom, date) | décision. Tu ne continues qu'avec ceux qu'OpenStreetMap connaît.
 - Écris pour chaque boutique cinq lignes : police / couleurs / forme en gros / enseigne sur la rue / signes distinctifs. C'est ton cahier des charges. Illisible ou caché : dis-le, n'invente pas.
 - Capture l'AVANT à la caméra du jeu, une vue de face et une de biais à 8 m : `npm run check -- --lieu <lieu> --images --vue x,y,cap`. Note les poses.
 
@@ -42,11 +50,12 @@ JUGER, PUIS REPRENDRE
 RENDRE
 - `npm run check -- --lieu <lieu>` vert, un essai par boutique (nom à l'endroit, non étiré, net ; enseigne lisible des deux sens), aucun test de rendu.
 - Les cinq lignes et les pièges nouveaux dans `docs/lieux/<lieu>.md`, ta ligne de PLAN à jour, branche poussée.
-- Rapport de 12 lignes au plus : chemin de la planche d'abord, puis les écarts qui restent avec la photo, le coût, ce qui n'est pas vérifié.
+- Rapport de 12 lignes au plus : chemin de la planche d'abord, puis les conflits entre OpenStreetMap et la photo, les écarts qui restent avec elle, le coût, ce qui n'est pas vérifié.
 ```
 
 ## Pourquoi : ce que l'essai a appris
 
+- **OpenStreetMap fait foi** (propriétaire, 29 déc. : « la référence absolue niveau "last update" » ; « si une devanture Panoramax n'existe plus, on ne la dessine pas »). Cas réel le jour même : au 8, OpenStreetMap a Le Beckett et n'a pas Tonegawa, que la photo du 21 juin 2025 montre. Absent ne prouve pas fermé (il a pu n'être jamais saisi) : la règle s'applique quand même, le rapport le dit et le propriétaire tranche.
 - **Dix numéros à la fois** : budget de triangles dépassé et étages mal dessinés. Un seul numéro se juge et se corrige vite.
 - **Passe 1 refusée** : l'effort était allé à l'enduit, aux persiennes, à la corniche et à la place exacte, derrière des vitrines et des lettres génériques.
 - **Couleurs** : une teinte de sommet sort bien plus sombre en jeu que la même peinte dans la feuille (blanc : 122 contre 200 sur 255), et la feuille tire un peu au bleu. Peindre blancs et gris dans la feuille (`aplat`). La photo et le jeu n'ont pas la même lumière : comparer le rapport entre deux teintes (bandeau sur panneau : 0,80 des deux côtés), pas les valeurs.
