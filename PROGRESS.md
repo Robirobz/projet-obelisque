@@ -8874,3 +8874,11 @@ Les gens qui bougent sont compris. **Limite** : si le paquet arrive tard (résea
 - Essai sur le 8, rue Godot-de-Mauroy : 2 boutiques, 5 leurres ; non montré à un témoin par le constructeur.
 - Images du jeu : `node test/lieu.mjs vignon --images --vue …` rend en 844 × 390, une devanture à 8 m y fait une centaine de pixels de large, floue une fois agrandie. La planche d'essai vient d'une capture à `deviceScaleFactor: 2` (retouche de `lieu/images.mjs` non gardée), pose (126, 694, 0) pour les deux boutiques.
 - `npm run check -- --lieu vignon --images` a rendu OK sans écrire de planche : la commande de `devantures.md` est à vérifier.
+## T747 (29 déc.) : un fichier par numéro pour les devantures
+
+- Déplacement sans redessin : `devantures_mauroy.py` devient `commun/devantures_outils.py` (outils) et `commun/numeros/godot_008.py` (le 8) ; `commun/numeros/__init__.py` trouve les fichiers d'un lieu dans l'ordre des noms et applique leurs `LIGNES` à `LISTE` après le tour des ambiances.
+- Preuve : `lieu.py vignon` avant et après, les quatre fichiers `vignon*` sont identiques entre eux et au dépôt (`vignon-v13.txt` sha256 d1e57e67…2a6) ; environ 22 s par construction.
+- Essai à la main, deux fichiers jetés (une ligne renommée, une ajoutée) : la construction passe, les autres clefs gardent boutique, enseigne et place à l'identique ; clef ou nom d'image en double et fichier incomplet arrêtent la construction avec leur message.
+- `construire` refuse une fiche dont `style.commerces` ne suit plus la liste : relancer `boutiques_vignon.py`.
+- Limite : `t715` (contraste des enseignes) lit la source de `LISTE`, pas les lignes des numéros.
+- Essai : `t747-numeros.test.mjs` (Python seul). Non lancés : vitest entier, tout test de rendu.
