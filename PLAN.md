@@ -26,7 +26,7 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 | ID | Task | Status | Owner | Notes |
 |---|---|---|---|---|
 | T761 | Grand Prix: leaving it shows « back to Paris », not the chequered card (owner, 29 Dec) | review | builder-gameplay | Card « RETOUR À PARIS » (ten languages, SVG of the Concorde at dusk) on every way back, also from the festival and Christmas (it replaces the world name shown since T64a). Way in unchanged. `t761.test.ts`. Page +1 880 B. Not verified: in the running game, iPhone; no rendering test. |
-| T762 | Grand Prix: 3 stretches twice as wide as now, for big overtakes (owner, 29 Dec) | doing | builder-visual | `shared/gp.ts` (track) |
+| T762 | Grand Prix: 3 stretches twice as wide (owner, 29 Dec) | review | builder-visual | 26 m over 120, 131, 159 m. Left: frame time, iPhone |
 | T763 | Grand Prix: AI racers about 10 s a lap faster (owner, 29 Dec) | todo | builder-gameplay | After T762: `piloter` |
 | T764 | Grand Prix online: waiting room, the first in decides: wait up to 8, or start from 2 (owner, 29 Dec; B1063) | doing | builder (opus) | Empty seats: AI. Racing alone stays possible |
 | T765 | Grand Prix: absolute record of the best lap, in Postgres like the biathlon (owner, 29 Dec) | review | builder-gameplay | `reseau.md`. Every lap traced, replayed, sent; board, announcement. Remains: redeploy the server. Not seen in game or iPhone |
