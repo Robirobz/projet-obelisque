@@ -69,9 +69,40 @@ export function collideStatics(s: WalkerState, ax = s.x, ay = s.y): void {
   const x0 = s.x, y0 = s.y, vx = s.vx, vy = s.vy; bassin = false;
   pousserHors(s);
   if (!bassin) { if (s.eau) s.eau = false; return; }
-  const e = ecartBassin(s.x, s.y), loin = det.hypot(s.x - x0, s.y - y0) > SAUT;
-  if (s.eau || ecartBassin(ax, ay) <= 0) { s.eau = loin || e < WALKER_R - 0.02; if (s.eau) sortirBassin(s, x0, y0, vx, vy); }
-  else if ((loin || e <= 0) && place(ax, ay) >= 0) { s.x = ax; s.y = ay; s.vx = s.vy = 0; }
+  let e = ecartBassin(s.x, s.y); const loin = det.hypot(s.x - x0, s.y - y0) > SAUT;
+  if (s.eau || ecartBassin(ax, ay) <= 0) { s.eau = loin || e < WALKER_R - 0.02; if (s.eau) sortirBassin(s, x0, y0, vx, vy); return; }
+  if ((loin || e < WALKER_R - 0.02) && place(ax, ay) >= 0) { longer(s, ax, ay, x0 - ax, y0 - ay, vx, vy); e = ecartBassin(s.x, s.y); }
+  if (e < WALKER_R - 0.02 && creux(s.x, s.y)) { s.eau = true; sortirBassin(s, s.x, s.y, s.vx, s.vy); }
+}
+/** Un corps serré (B1091) garde au moins cet écart (m) avec l'eau et avec le reste ; plus serré encore, il ne va que là où il l'est moins. */
+const SERRE = 0.2;
+/** Écart (m) à l'objet fixe le plus proche, bassins compris ; 0 dedans ou hors de l'aire. */
+function aise(x: number, y: number): number {
+  const pres = fixesPres(x, y); let g = SERRE;
+  for (let k = 0, n = pres ? pres.length : STATICS.length; k < n; k++) g = Math.min(g, staticGap(STATICS[pres ? pres[k] : k], x, y));
+  return dansAire(x, y, WALKER_R) ? Math.max(0, g) : 0;
+}
+/** Serré entre l'eau et autre chose, là où la poussée de l'un mène dans l'autre : le corps parti de (ax, ay) glisse du mieux qu'il peut vers où il
+ *  allait, (dx, dy), sans se serrer davantage ; si rien ne va, il reste là. Son élan suit, sans quoi il repartirait de zéro à chaque pas (B1091). */
+function longer(s: WalkerState, ax: number, ay: number, dx: number, dy: number, vx: number, vy: number): void {
+  const mini = aise(ax, ay);
+  s.x = ax; s.y = ay; s.vx = s.vy = 0;
+  // de 0 à 67,5° d'un côté puis de l'autre
+  for (let q = 0; q < 7; q++) {
+    const a = (q + 1 >> 1) * (q & 1 ? 1 : -1) * Math.PI / 8, k = det.cos(a), c = k * k, n = k * det.sin(a), mx = dx * c - dy * n, my = dy * c + dx * n;
+    const g = aise(ax + mx, ay + my); if (g <= 0 || g < mini) continue;
+    s.x = ax + mx; s.y = ay + my; s.vx = vx * c - vy * n; s.vy = vy * c + vx * n; return;
+  }
+}
+const CREUX = 5;
+/** (x, y) est un creux entre les boîtes d'un bassin : de l'eau à moins de CREUX m dans les seize caps, avant toute autre chose. Il compte comme l'eau. */
+function creux(x: number, y: number): boolean {
+  for (let q = 0; q < 16; q++) {
+    const c = det.cos(q * Math.PI / 8), n = det.sin(q * Math.PI / 8); let d = 0.1;
+    while (d <= CREUX && ecartBassin(x + c * d, y + n * d) > 0) { if (place(x + c * d, y + n * d) < 0) return false; d += 0.1; }
+    if (d > CREUX) return false;
+  }
+  return true;
 }
 /** La seule poussée des boîtes, sans la sortie des bassins : pour sonder une place (les coins d'une caisse, un point de chute), pas pour un corps. */
 export function pousserHors(s: WalkerState): void {
@@ -101,7 +132,7 @@ const SAUT = 1;
 let bassin = false;
 /** Distance (m) à la boîte de bassin la plus proche, 0 dedans ; Infinity s'il n'y en a pas à moins de 2,42 m. */
 export function ecartBassin(x: number, y: number): number {
-  const pres = fixesPres(x, y); let e = Infinity;
+  const pres = fixesPres(x, y); let e = Infinity; if (pres && !mouillees.has(pres)) return e;
   for (let k = 0, n = pres ? pres.length : STATICS.length; k < n; k++) { const sh = STATICS[pres ? pres[k] : k]; if (sh.tag === BASSIN) e = Math.min(e, staticGap(sh, x, y)); }
   return e;
 }
@@ -173,6 +204,8 @@ export function fixesPres(x: number, y: number): readonly number[] | null {
 const GRID_C = 4, GRID_M = 2, GRID_OX = WORLD.halfW + 40, GRID_OY = WORLD.halfH + 40, GRID_W0 = Math.ceil(2 * GRID_OX / GRID_C), GRID_H0 = Math.ceil(2 * GRID_OY / GRID_C);
 /** Case sans rien, la même partout : loin de la place la grille en a des dizaines de milliers. */
 const VIDE: number[] = [];
+/** Cases à portée d'un bassin : ailleurs `ecartBassin` répond sans rien parcourir (B1091). */
+const mouillees = new Set<readonly number[]>();
 let grid: number[][] = [], gridN = -1, gridA = -1, GRID_W = GRID_W0, GRID_H = GRID_H0, gridI = 0, gridJ = 0;
 function buildGrid(): void {
   GRID_W = GRID_W0; GRID_H = GRID_H0; gridI = gridJ = 0;
@@ -182,13 +215,13 @@ function buildGrid(): void {
     gridI = Math.max(gridI, Math.ceil((halfX(b) + 40 - b.x - GRID_OX) / GRID_C)); gridJ = Math.max(gridJ, Math.ceil((halfY(b) + 40 - b.y - GRID_OY) / GRID_C));
   }
   GRID_W += gridI; GRID_H += gridJ; const ox = GRID_OX + gridI * GRID_C, oy = GRID_OY + gridJ * GRID_C;
-  grid = new Array<number[]>(GRID_W * GRID_H).fill(VIDE); gridN = revSolides(); gridA = revAires();
+  grid = new Array<number[]>(GRID_W * GRID_H).fill(VIDE); mouillees.clear(); gridN = revSolides(); gridA = revAires();
   for (let i = 0; i < STATICS.length; i++) {
     const sh = STATICS[i], all = sh.tag === 'ouv-lisse', e = WALKER_R + GRID_M + 1e-3;
     const hw = sh.kind === 'circle' ? sh.r : halfX(sh), hh = sh.kind === 'circle' ? sh.r : halfY(sh);
     const ax = all ? 0 : Math.max(0, Math.floor((sh.x - hw - e + ox) / GRID_C)), bx = all ? GRID_W - 1 : Math.min(GRID_W - 1, Math.floor((sh.x + hw + e + ox) / GRID_C));
     const ay = all ? 0 : Math.max(0, Math.floor((sh.y - hh - e + oy) / GRID_C)), by = all ? GRID_H - 1 : Math.min(GRID_H - 1, Math.floor((sh.y + hh + e + oy) / GRID_C));
-    for (let y = ay; y <= by; y++) for (let x = ax; x <= bx; x++) { const k = y * GRID_W + x; if (grid[k] === VIDE) grid[k] = [i]; else grid[k].push(i); }
+    for (let y = ay; y <= by; y++) for (let x = ax; x <= bx; x++) { const k = y * GRID_W + x; if (grid[k] === VIDE) grid[k] = [i]; else grid[k].push(i); if (sh.tag === BASSIN) mouillees.add(grid[k]); }
   }
 }
 

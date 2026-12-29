@@ -2,7 +2,7 @@
   "//": "Rue du Havre et gare Saint-Lazare (T387, docs/details-haussmann.md). Dessiné dans son repère : y le long de la rue vers la gare (cap 124,7°), x vers la rue d'Amsterdam ; toutes les cotes de `style` y sont.",
   "rang": 5,
   "paquet": {
-    "version": 21,
+    "version": 22,
     "constructeur": "croisee",
     "releve": {
       "bbox": [
@@ -1682,7 +1682,52 @@
           "z-mur-ombre": "z-mur-dos"
         }
       }
-    ]
+    ],
+    "pres": [
+      {
+        "cle": "helmia",
+        "version": 1,
+        "x": -64.827,
+        "y": 1077.747,
+        "nx": 0.81212,
+        "ny": 0.5835,
+        "demi": 6.351,
+        "haut": 3.86
+      },
+      {
+        "cle": "marceau",
+        "version": 1,
+        "x": -71.275,
+        "y": 1086.723,
+        "nx": 0.81212,
+        "ny": 0.5835,
+        "demi": 4.401,
+        "haut": 3.48
+      },
+      {
+        "cle": "paulino",
+        "version": 1,
+        "x": -77.461,
+        "y": 1095.332,
+        "nx": 0.81212,
+        "ny": 0.5835,
+        "demi": 4.201,
+        "haut": 3.52
+      }
+    ],
+    "pres_coupe": {
+      "entiers": [
+        "havre-boutiques-ombre",
+        "havre-boutiques-verre",
+        "havre-mobilier2"
+      ],
+      "tailles": [
+        "havre-volumes2"
+      ],
+      "fonds": [
+        "havre-sol"
+      ]
+    }
   },
   "catalogue": {
     "octetsMax": 2097152,

@@ -203,7 +203,10 @@ function avance(m: Monture, s: WalkerState, a: Autour, dt: number): number {
   const k = !m.rel.air && hauteurPente(s.x, s.y) > 0 ? PENTE_ENGIN : 1;
   s.x += s.vx * k * dt; s.y += s.vy * k * dt;
   const ix = s.x, iy = s.y;
-  caisse(m, s); collideStatics(s, x0, y0); horsVoitures(s, a.cars); borner(s, WALKER_R); venu.x0 = x0; venu.y0 = y0; pushFromProps(a.props, s, WALKER_R, venu);
+  caisse(m, s);
+  // les poussées des coins qui mèneraient vers l'eau ne comptent pas : serré entre un bassin et une haie, elles figeaient l'engin (B1091)
+  if (!s.vol && ecartBassin(s.x, s.y) < WALKER_R - 0.02) { s.x = ix; s.y = iy; }
+  collideStatics(s, x0, y0); horsVoitures(s, a.cars); borner(s, WALKER_R); venu.x0 = x0; venu.y0 = y0; pushFromProps(a.props, s, WALKER_R, venu);
   const perdu = det.hypot(s.x - ix, s.y - iy) / dt;
   if (s.z !== undefined) {
     const vx = s.vx, vy = s.vy, volait = m.rel.air, rebond = m.rel.bx !== undefined;

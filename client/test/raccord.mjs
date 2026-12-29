@@ -75,10 +75,10 @@ if (!autre) { console.error('usage : npm run raccord -- <parent> <enfant> [--san
 const vite = await ouvrir(), M = await vite.ssrLoadModule('/test/lieu/passage.mjs').catch(e => { console.error(e); process.exit(2); });
 const arreter = (m, code) => { console.error(m); return vite.close().then(() => process.exit(code)); };
 let portes; try { portes = M.portesEntre(un, autre); } catch (e) { await arreter(e.message, 2); }
-const [A, B] = [portes[0].a, portes[0].b], tirets = n => new RegExp(`^${n}(-(${fs.readdirSync(path.join(depot, 'tools/lieux')).join('|')})(-[a-z]+)?)?-v\\d+\\.txt$`);
+const [A, B] = [portes[0].a, portes[0].b], tirets = n => new RegExp(`^${n}(-(${fs.readdirSync(path.join(depot, 'tools/lieux')).join('|')})(-[a-z]+)?|-pres-[a-z0-9]+)?-v\\d+\\.txt$`);
 const fiche = n => JSON.parse(fs.readFileSync(path.join(depot, 'tools/lieux', n, 'fiche.json'), 'utf8')).paquet;
 /** Les paquets vivants d'un lieu : le sien et ses annexes, à la version de la fiche : { fichier: contenu }. */
-const paquets = n => { const f = fiche(n), noms = new Set([`${n}-v${f.version}.txt`, ...(f.annexes ?? []).map(a => `${n}-${a.voisin}${a.porte ? `-${a.porte}` : ''}-v${a.version}.txt`)]); return Object.fromEntries(fs.readdirSync(PAQUETS).filter(q => tirets(n).test(q) && noms.has(q)).map(q => [q, fs.readFileSync(path.join(PAQUETS, q), 'latin1')])); };
+const paquets = n => { const f = fiche(n), noms = new Set([`${n}-v${f.version}.txt`, ...(f.annexes ?? []).map(a => `${n}-${a.voisin}${a.porte ? `-${a.porte}` : ''}-v${a.version}.txt`), ...(f.pres ?? []).map(d => `${n}-pres-${d.cle}-v${d.version}.txt`)]); return Object.fromEntries(fs.readdirSync(PAQUETS).filter(q => tirets(n).test(q) && noms.has(q)).map(q => [q, fs.readFileSync(path.join(PAQUETS, q), 'latin1')])); };
 
 // la référence se choisit avant de rebâtir : un paquet refait salit le dossier, et le code fusionné ne se reconnaîtrait plus (B1065)
 const json = option('--json'), { ref, nom: nomRef } = json ? { ref: null } : reference(git, valeur('--ref'));

@@ -8855,6 +8855,42 @@ Les gens qui bougent sont compris. **Limite** : si le paquet arrive tard (résea
 
 **Essais** : deux de plus dans `t580-grilles`, en échec sur v21. `t287` (témoin des haies basses) comptait les arceaux dans le feuillage : il les ôte maintenant aussi ; `tuileries.test` connaît la feuille `fer`.
 
+## T736 : devantures en haute définition près du joueur, le moteur (28 déc.)
+
+Contrat, règle et mode d'emploi : `docs/lieux/devantures-hd.md`. Aucun lieu n'a encore de `paquet.pres` dans cette tâche : le catalogue généré est inchangé.
+
+**Choix.** La règle (`pres.ts`) est une fonction pure appelée à chaque image, après la tranche de chantier des lieux ; elle écrit ses ordres dans les objets, sans allocation. L'échange passe par `recouper`, commun avec les annexes : les clés cachées d'un lieu sont celles de ses annexes et des devantures montrées, réécrites ensemble. `desinscrire` (`devant.ts`) est nouveau : la liste des matériaux suivis n'en perdait jamais, et une devanture chargée et rendue dix fois y aurait laissé ses textures.
+
+**Sonde dans le jeu** (rendu logiciel, `havre` seul au catalogue, deux paquets fabriqués avec les triangles mêmes des boutiques, hors du dépôt) :
+
+| | avant | après |
+|---|---|---|
+| copie exacte de la devanture simple, à 8 m | 81 appels, 149 844 triangles | 84, 149 844 |
+| même géométrie, texture à elle, à 8 m | 77 appels, 143 954 triangles | 80, 143 954 |
+
+Programmes : 123 avant tout chargement, 123 après chaque échange. Copie exacte : 115 points d'écart de plus de 8 niveaux entre avant et après, tous sur le personnage, contre 240 entre deux photos « avant » : l'échange ne se voit pas. Trois appels et non deux : le verre à deux faces est dessiné deux fois. En s'éloignant, la devanture à 66 m est rendue (sa texture et ses deux géométries aussi), celle à 38,6 m gardée. Ni erreur de page ni erreur WebGL.
+
+**Page** : 4 345 201 à 4 349 794 octets (`dist/index.html`, sur la base 9e1999a1).
+
+**Essais** : `t736-devantures-hd.test.mjs` (20). À chaque image, chaque devanture est ou simple ou proche, jamais les deux ni aucune. Dix-sept comportements retirés un à un font chacun tomber au moins un essai ; un dix-huitième (rendre à la fermeture du lieu, en plus de la règle) n'en faisait tomber aucun : il était en double, il a été ôté.
+
+**Non mesuré** : temps d'image, iPhone, vrai réseau lent. **À voir ensuite** : borner les devantures en mémoire à moins de 45 m avant d'en équiper toute une rue.
+
+## T737 : trois devantures en haute définition au `havre` (28 déc., builder-visual)
+
+Mode d'emploi, chiffres et limites : `docs/lieux/devantures-hd.md`, section « Devantures ».
+
+**Coupe.** Première version : chaque triangle de mur recoupé par cinq plans, 168 triangles de plus éteint. `tailler` garde des faces convexes entières et partage les sommets, le haut du mur part d'un bloc, la toile cachée est coupée sur toute sa hauteur : 80 de plus. Zéro n'est pas atteint : trois murs et une toile sont percés au bord des boutiques. `havre.test.mjs` passe de 59 787 à 59 867.
+
+**Vitre.** `recto` (champ de matériau du paquet) : une face au lieu de deux, 142 programmes avec et sans devantures proches.
+
+**Même image éteinte que `origin/main`** (644caa1b), cinq poses : écart médian nul ; pixels à plus de 6 niveaux, 2,3 à 15,2 % contre 2,7 à 13,3 % entre deux photos de `main`, tous sur passants, voitures, ombres, bord du trottoir et personnage ; allumées, 15 à 35 %.
+
+**Temps d'image.** Les deux premières passes ne comparaient rien : `presZones` n'agit qu'à l'image suivante du jeu et la boucle n'en laissait passer aucune (mêmes 122 911 triangles des deux côtés, rapports 0,995 et 1,006 pour la première, qui donnent le bruit). Corrigé : la mesure attend l'échange et s'arrête s'il n'a pas eu lieu. Puis une passe avant le tri des triangles (×2,08 et ×1,14) et une après (×1,77 et ×1,11).
+
+**Appels et triangles, éteint puis allumé, dernière version** : Théma 70 / 131 131, 74 / 143 122 ; Edenne 75 / 143 976, 81 / 159 442 ; Paulo 85 / 154 463, 89 / 164 087 ; les trois 91 / 181 684, 97 / 197 150.
+
+**Non fait** : vitest entier, `regression`, `multi`, `perf`. **Non vérifié** : iPhone.
 ## T580 / B878 : rive gauche des quais, `quai` v5 et `galerie` v6 (28 déc., builder-visual)
 
 **Cause.** Le mur d'en face plongeait dans l'eau au ras des façades : le quai bas, large de 20 à 30 m, manquait. Les deux péniches étaient donc contre le mur, à 147 m du joueur, et le mur était un plan d'une couleur. Trois images de maison servaient à toute la rive.
@@ -9005,3 +9041,27 @@ Détail dans `docs/lieux/peletier.md` (« B1080 ») et `docs/lieux/maubeuge3.md`
 - **Essais** : `t1084-bassins` (22 ; 18 échouent sur l'ancien code), `t580-bassins` resserré à 1,2 m partout.
 - **Page** : 4 347 322 à 4 347 660 octets.
 - **Pas vérifié** : iPhone, temps de calcul par pas, plusieurs téléphones, tests de rendu ; le jeu n'a pas été ouvert.
+
+## B1091 : près d'un bassin, un corps au sec peut toujours repartir (29 déc.)
+
+- **Cause** : dehors, une poussée qui menait vers l'eau remettait le corps à sa place, vitesse nulle, à chaque pas. Entre la margelle et la haie des Tuileries (col de 0,38 m pour un corps de 0,84 m), toutes les directions finissaient ainsi. Même chose dans les creux entre les boîtes d'un bassin (`carrousel`, `champs`, Tuileries), entourés d'eau.
+- **Règle** (`shared/walker.ts`) : `longer` essaie sept caps, de 0 à 67,5° de part et d'autre, et garde l'élan ; jamais plus serré que 0,2 m (`SERRE`), sauf si le corps l'était déjà. `creux` : de l'eau à moins de 5 m dans seize caps compte comme l'eau, on en sort à pied.
+- **SERRE** : à 0,15 un engin passait à 0,11 m du dessin de la margelle au Louvre (`t930-bassins` le refuse) ; à 0,3, deux corps à pied restaient bloqués aux Tuileries dans chacun des deux essais du bord ; 0,2 passe les deux.
+- **Engins** : au sol, les poussées des coins de la caisse qui mènent vers l'eau ne comptent plus, elles les ramenaient au même équilibre.
+- **Saut** (trouvé en route) : retombé contre des chaises, une haie ou entre des boîtes de bassin, un engin rebondissait sans fin, en l'air, donc sans pouvoir descendre (6 cas relevés aux Tuileries sur les sauts de l'essai). Après 3 rebonds de suite il reste au sol (`REBONDS`, `shared/pentes.ts`) ; les voitures partagent `rebondir`.
+- **Appelants** : `peds.ts` (l'élan d'un coup) et la marche à blanc de `voie.ts` passent maintenant la place d'avant le pas ; les autres ne font que sonder une place, le texte de `jeu.md` le dit.
+- **Coût** : `ecartBassin` rend la main tout de suite si la case de la grille ne tient aucun bassin (`mouillees`). Temps par pas non mesuré.
+- **Essais** : `b1091-bassins` (13 ; 4 échouent sur l'ancien code : le cas relevé, les Tuileries, `champs`, `carrousel`). Une passe trois fois plus dense, une fois : 13 sur 13. 26 fichiers voisins : 445 sur 445.
+- **Vu dans le jeu** (rendu logiciel, stick au doigt, depuis (557,13 ; 36,53), 2 s) : six caps sur huit éloignent de 3,8 à 9,3 m ; droit dans la haie 0,31 m, droit vers l'eau 0.
+- **Page** : 4 352 514 à 4 353 439 octets.
+- **Pas vérifié** : iPhone, plusieurs téléphones, tests de rendu ; la descente de voiture est essayée aux places que donne la portière, pas dans le jeu.
+
+## B1082 : maubeuge3, arbres du boulevard de Magenta et rive nord (29 déc., builder-visual)
+
+Détail dans `docs/lieux/maubeuge3.md` (« B1082 »).
+
+- **Cause** : la fiche coupait les arbres à 40 m et deux murs fermaient le boulevard à 60 et 48 m ; le relevé avait les arbres.
+- **Fluidité** : aucun appel de plus, 3 367 triangles de plus au pire. Le vrai coût d'un arbre est la surface de ses cartes à trous : ordre du plus près au plus loin, trois cartes d'une face au-delà de 62 m ; surface comptée hors du jeu sur les triangles du paquet, pas mesurée en temps d'image.
+- **Piège** : le GPS d'une photo à 360° se trompe de 2 à 3 m. Recaler les objets lus sur la bordure du plan de voirie avant de les poser ; `p_feux` ne refuse pas la chaussée, un feu y était tombé.
+- **Piège** : deux lieux qui se montrent l'un l'autre (`maubeuge3`, `maubeuge4`) ne se bâtissent pas à une version neuve : copier l'ancien paquet sous le nouveau numéro, puis rebâtir en alternance jusqu'à ce que rien ne change.
+- **Essai** : `b1082.test.mjs` (4), rouges sur le paquet v13.

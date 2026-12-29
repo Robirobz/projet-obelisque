@@ -12,6 +12,8 @@ dans nos T20 (coup de pied), T19 (riposte), T16 (détails) et T17 (conduite au j
 Dans le texte des rangées `-main`, les numéros sont ceux de `main` d'avant la fusion.
 
 ## Done (one line per merged task, newest first)
+- 29 Dec: basins (B1084), Notre-Dame-de-Lorette (B1080), Magenta crossing (B1081) (PR #321, reviewed: nothing blocking). Left: B1082, B1091. Not run: rendering tests, frame time, iPhone, night.
+- 29 Dec: T736, T737 (PR #322): high definition shop fronts when the player is close and slow, three shops of `havre` (`docs/lieux/devantures-hd.md`); owner's yes knowing the software frame time (×1.77 facing Paulo, ×1.11 for the three at 10 m). New agent `builder-devanture`. Not run: goldfish review, `regression`, `multi`, `perf`, iPhone.
 - 29 Dec: Louvre and Maubeuge follow-ups (PR #320, reviewed: nothing blocking): sphinx of the waterside terrace (`galerie` v8), Vendôme column seen from the Tuileries (B1072), nobody stays in a basin (B818; scooter case and long jumps: B1084), façades, « BUS » and plaques of the rue de Maubeuge (B960, B1012, B950). Left, low: seven touching pairs across gates share a design, road tint changes near the `maubeuge2`/`maubeuge3` gate, sphinx pier missing from far views. Not run: rendering tests, frame time, iPhone, night.
 - 29 Dec: T580 follow-ups, fourth batch (PR #319, reviewed: nothing blocking): trunks on the left bank (B878), quay gates and Horloge arches joined (`louvre` v10, B1066, B1041), Saint-Roch and two evocations in the Carrousel garden (B876), `raccord` reference (B1065). Left, low: rue Saint-Roch ground changes tint behind the barrier (y 223–236). Not run: rendering tests, frame time, iPhone, night.
 - 28 Dec: T580 follow-ups, third batch (PR #318, reviewed): left bank with boats (B878), Horloge passage with its gate closed (B1056), white line at the Tuileries east gate (B1055), hoops in the far view (B1054). The review found trees without trunks (B878), fixed in PR #319. Not run: rendering tests, frame time, iPhone.
@@ -495,6 +497,8 @@ The owner asked (17 Dec) for one long autonomous night session to finish every t
 - T26 « camion » view stays ≈ +8 % frame time after the fixes: accepted. The truck itself costs ~0; the extra is 4–5 far-detail people gathered in that one view (same crowd size; the island view got 6 % cheaper). The perf guard still thins the crowd if needed.
 
 ## Tâches terminées
+| T736 | HD shop fronts near the player: engine (`docs/lieux/devantures-hd.md`) | done | builder | PR #322 |
+| T737 | HD shop fronts: three shops of `havre`, before/after | done | builder-visual | PR #322 |
 | T720b | `npm run raccord -- <parent> <child>`: builds, judges the join (`controle.md`) | done | builder | 15 to 31 s without building; blocks, or only advises |
 | T684 | `main` into the linking streets (`rues-liaison.md`) | done | builder | |
 | T721 | **Secret teleport from the map, and the two entrances on it** (owner, 28 Dec): long press, confirmation; « Concorde Playa » and « Concorde on Ice » badges. `jeu.md`, « Secret teleport » | done | builder-gameplay | PR #293. tsc, targeted vitest; looked at in software Chrome (667 × 375). Left: iPhone; two phones online; no rendering suite run. Pin of a not yet loaded zone is approximate |
@@ -1644,3 +1648,11 @@ les notes ci-dessous disent l'état de chacun avant la réunion.
 | B950 | Maubeuge places, small leftovers (B950 to B953, B956, B962): `docs/lieux/maubeuge.md`, « Restes » | done | List checked against the packs, settled lines removed. Fixed: « BUS » in the shared lane, plaques at no. 75 and 586 G, night-blue windows of the station. Left, listed there: Notre-Dame-de-Lorette, centre of the Magenta crossing, delivery crosses (no source), `fayette`/`opera` ground at a closed door. iPhone not checked | T710 |
 | B818 | (T481) Tuileries, `carrousel`, `rondpoint` : on sort à pied d'un bassin, même règle pour tous (`jeu.md`) | done |
 | B1072 | (B876) `tuileries`: Vendôme column seen from the strip by the Castiglione gate; drawn in the far city, pack untouched | done |
+
+## Backlog fermé le 29 déc. (PR #321)
+
+| ID | Tâche | État | Notes | Source |
+|---|---|---|---|---|
+| B1080 | Notre-Dame-de-Lorette rebuilt from photos and LiDAR, one drawing for `peletier` v15 and `maubeuge1` v13 (`peletier.md`) | done | builder-visual | T710. Seen whole only from the end of rue Laffitte. Not run: frame time (+9,900 triangles at worst). |
+| B1081 | Boulevard de Magenta crossing, `maubeuge3` v13 (`maubeuge4` v10 follows): islands, paint, signals from photos (`maubeuge3.md`) | done | builder-visual | T710. North bank furniture left. |
+| B1084 | Basins (review of PR #320): a body outside is never carried in, whatever it rides; no exit longer than 1.21 m in one step, all six zones (`jeu.md`) | done | builder-gameplay | `t1084-bassins`. Not run: rendering tests. A body wedged between rim and hedge can freeze there: B1091. Not seen on an iPhone |
