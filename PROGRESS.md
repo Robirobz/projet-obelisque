@@ -9779,3 +9779,10 @@ Préalable à T777–T780. Détail d'usage : `docs/lieux/devantures-hd.md`, « U
 Choix non prévus par la fiche : la voix « Pouet pouet ! » quand sa voiture est partie ne compte pas comme un coup de klaxon ; une joute laissée en suspens le laisse reprendre ses occupations au bout de 6 s ; au-delà de 6 012 la somme reste écrite dans la paume et la phrase alterne ; le voiturier ne juge pas qui était déjà là quand on l'a câliné ou quand il commence.
 
 Essais : `caractere-taxi.test.ts` et `caractere-voiturier.test.ts`, plus un cas dans `caracteres-jeu.test.ts`. Chaque règle retirée du code (41 retraits, plus le câblage du klaxon) a fait échouer un essai. Aucun rendu, rien sur iPhone.
+
+## T856d : trois essais rouges depuis T856a (29 déc.)
+
+- `t263` : `noteCamera` était sur la ligne du tracé ; il est appelé avant la règle « rien ne cache le joueur », le tracé suit de nouveau la règle.
+- `t304` (« places 1 et 2 », 0,64 % d'écart) : la table `PLACES` refaite par T856a donnait à deux d'un même trio des corps dont les hanches annulaient leur tirage de pas. L'écriture (`SOSIES=1`) interdit maintenant moins de 3,5 % entre ceux qui marchent ensemble et mesure les foulées ; table réécrite. Contrôles de `sosies` (8 passés) : même modèle à moins de 2 m 113 paires (2 177 avec la place = rang), file sans jumeaux.
+- `file-joueur` : le joueur debout à sa place était poussé de 2 à 3 m par un promeneur marchant droit sur lui (dans l'essai, celui que l'essai venait de retirer de la file à cet endroit), puis passé. Cas ancien : sur les graines 0 à 299, 2 non servis à `4ae75435`, 5 après T856a, 0 avec `contourneMoi` (`file-crepes.ts`). Essai ajouté : poussé de 3,46 m sans la règle, moins de 0,3 m avec.
+- Sans la garde « à ma place ou à portée », la règle bloquait plus souvent la file d'un joueur tenu en retrait (6 graines sur 80 au lieu de 3) ; avec elle, 3, les mêmes que sans la règle (B1238).
