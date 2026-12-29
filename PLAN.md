@@ -65,7 +65,7 @@ Closed rows, each with its reason: "Backlog clos" in `PLAN-archive.md`.
 | B1203 | Buildings under 100 m² get no solid (people walk through), and two touching `aire` boxes leave a gap (T801, `montmartre`) |
 | B1207 | `bonnenouvelle`: draw the big cinema and the raised south pavement (wall, railing, steps) (T803) |
 | B1204 | `poissonniere` to `republique`, at each connection: write `parent`, `fermeture` barrier and `porte` -2 (T802–T806) |
-| B1212, B1213 | République (T806): monument (15,000 triangles), water mirror, basin; check shops |
+| B1212, B1213 | République: monument (15,000 triangles), water mirror, basin; check shops |
 | B1208 | `saintdenis`: traffic around the two arches not modelled; driving through the arch bollards never tried (T804) |
 | B1209 | `saintdenis`: shops marked "independent (real)" as a block, new names not searched: `qui_est_la.py` before the shop fronts (T804) |
 | B1211 | `saintmartin`: low walls and railings of the raised pavements, up to 3 m above the roadway (T805) |
