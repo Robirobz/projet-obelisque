@@ -1,7 +1,7 @@
 // T737 (docs/lieux/devantures-hd.md) : les trois devantures proches du havre et leur coupe, telles qu'elles sont publiées.
 import fs from 'node:fs';
 import { beforeAll, describe, expect, it } from 'vitest';
-import { nomPaquet, paquetPres, ZONES } from '@shared/zones';
+import { nomPaquet, paquetMetier, paquetPres, ZONES } from '@shared/zones';
 import { refusPres } from '../src/zones/pres';
 import { deBase64, decompresser, lirePaquet } from '../src/zones/paquet';
 
@@ -13,12 +13,12 @@ const local = (m, i, p) => [0, 1, 2].map(k => { const v = 3 * m.idx[i + k], P = 
 const bouts = m => { let o = m.idx.length - 3 * (m.coupes ?? []).reduce((n, c) => n + c[1], 0); return (m.coupes ?? []).map(([cle, n]) => ({ cle, de: o, a: o += 3 * n })); };
 
 describe('T737 : devantures proches du havre', () => {
-  let lieu; const pres = {};
-  beforeAll(async () => { lieu = await lire(cat); for (const p of cat.pres) pres[p.cle] = await lire(paquetPres(cat.nom, p)); });
+  let lieu, metier; const pres = {};
+  beforeAll(async () => { lieu = await lire(cat); for (const p of cat.pres) pres[p.cle] = await lire(paquetPres(cat.nom, p)); metier = await lire(paquetMetier('boulangerie')); });
 
   it('Théma, Edenne et Paulo, dans les bornes du moteur', () => {
     expect(cat.pres.map(p => p.cle)).toEqual(['helmia', 'marceau', 'paulino']);
-    for (const q of Object.values(pres)) expect(refusPres(q)).toBe('');
+    for (const q of Object.values(pres)) expect(refusPres(q, q.metier && metier)).toBe('');
   });
 
   it('le mur se dessine de la rue vers le fond', () => {
@@ -28,10 +28,10 @@ describe('T737 : devantures proches du havre', () => {
     }
   });
 
-  it('deux maillages, sur les programmes de la place, et une vitre d\'une seule face tournée vers la rue', () => {
+  it('deux maillages, trois quand le dedans est au métier (T741), sur les programmes de la place, et une vitre d\'une seule face tournée vers la rue', () => {
     for (const p of cat.pres) {
-      const q = pres[p.cle], [mur, voile] = q.mailles, mat = m => q.mats.find(x => x.nom === m.mat);
-      expect([q.mailles.length, mat(mur).base, mat(voile).base, mat(voile).recto]).toEqual([2, 't38-vitres', 'nappe-eau', 1]);
+      const q = pres[p.cle], murs = q.mailles.slice(0, -1), voile = q.mailles.at(-1), mat = m => [...q.mats, ...metier.mats].find(x => x.nom === m.mat);
+      expect([murs.length, ...murs.map(m => mat(m).base), mat(voile).base, mat(voile).recto]).toEqual([...(p.cle === 'paulino' ? [2, 't38-vitres'] : [1]), 't38-vitres', 'nappe-eau', 1]);
       for (let i = 0; i < voile.idx.length; i += 3) {
         const [a, b, c] = local(voile, i, p), n = (b[2] - a[2]) * (c[0] - a[0]) - (b[0] - a[0]) * (c[2] - a[2]), sol = (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]);
         expect(Math.max(Math.abs(n), Math.abs(sol)), `${p.cle} ${i}`).toBeGreaterThan(1e-5);

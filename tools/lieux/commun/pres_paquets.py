@@ -6,7 +6,7 @@
 dans `tools/lieux/<nom>/pres.py` (`RECETTES`). `paquet.pres_coupe` nomme les maillages qui cèdent : `entiers`, triangle par triangle,
 seulement ceux qui tiennent dans la boîte de la devanture ; `tailles`, coupés net à ses côtés et à
 son plafond (les murs qui passent derrière la glace) ; `fonds`, à ses côtés sur toute leur hauteur (la toile cachée derrière ces murs). Rien ne change à l'image tant qu'aucune devanture proche n'est montrée : les bouts restent dessinés."""
-import importlib.util, math, os, sys
+import hashlib, importlib, importlib.util, json, math, os, sys
 
 ICI = os.path.dirname(os.path.abspath(__file__))
 sys.path[:0] = [ICI, os.path.join(ICI, '..', '..', 'map')]
@@ -27,17 +27,35 @@ def coins(p):
     m, t = np.array((p['x'], p['y'])), np.array((-p['ny'], p['nx'])); return m - t * p['demi'], m + t * p['demi']
 
 
-def paquet(nom, p, recettes):
-    recette, plafond = recettes.RECETTES[p['cle']]; A = recette(*coins(p)); A.cuire(recettes.PROF, plafond); lus = A.mailles(); tex, mats = A.textures(); mailles = []
-    for k, q in enumerate(lus):
-        idx = q.pop('idx'); m = Maille({n: v.shape[1] for n, v in q.items()}); m.idx = idx
-        for n, v in q.items(): m.a[n] = v.reshape(-1).tolist()
-        mailles.append(dict(nom='pres-%s%s' % (p['cle'], '-voile' * k), mat=mats[k]['nom'], m=m, plans=1, ordre=k))
-    b64, _ = Z.paquet('%s-pres-%s' % (nom, p['cle']), p['version'], {'aire': [], 'solides': [], 'trottoirs': []}, {'gens': [], 'garees': [], 'mobilier': []}, mailles, tex, mats)
-    tri = sum(len(m['m'].idx) // 3 for m in mailles)
-    print('%s : %d triangles, %d octets, %.2f Mio de textures ; %s' % (p['cle'], tri, len(b64), A.octets_textures() / 1048576, A.compte))
-    if tri > TRIANGLES or len(b64) > min(OCTETS, p.get('octetsMax', OCTETS)) or A.octets_textures() > TEXTURES: raise SystemExit('%s : AU-DESSUS DES BORNES (%d triangles, %d octets)' % (p['cle'], TRIANGLES, OCTETS))
-    fiches.ecrire(os.path.join(fiches.SORTIE, '%s-pres-%s-v%d.txt' % (nom, p['cle'], p['version'])), b64); return A
+RIEN = {'aire': [], 'solides': [], 'trottoirs': []}, {'gens': [], 'garees': [], 'mobilier': []}
+def maille(nom, mat, q, ordre=0, **o):
+    q = dict(q); idx = q.pop('idx'); m = Maille({n: v.shape[1] for n, v in q.items()}); m.idx = idx
+    for n, v in q.items(): m.a[n] = v.reshape(-1).tolist()
+    return dict(nom=nom, mat=mat, m=m, plans=1, ordre=ordre, **o)
+def triangles(mailles): return sum(len(m['m'].idx) // 3 for m in mailles)
+
+
+def metier(nom):
+    """T741 : le paquet d'un métier : son atlas, et ses pièces dans leur repère, éclairées dans sa boutique modèle. Rend ce qu'une adresse en compte."""
+    fiche = fiches.metiers()[nom]; A = importlib.import_module('metier_' + nom).modele(); P = A.palettes[-1]; tex, mat = P.textures(); mailles = [maille(n, mat['nom'], q, modele=True) for n, q in A.pieces().items()]
+    b64, _ = Z.paquet('metier-' + nom, fiche['version'], *RIEN, mailles, tex, [mat]); f = os.path.join(fiches.SORTIE, fiches.nom_metier(nom, fiche['version'])); sha = hashlib.sha256(b64).hexdigest()
+    usage = [n for n, l in fiches.fiches().items() for p in l['paquet'].get('pres', []) if p.get('metier') == nom]
+    if os.path.exists(f) and fiche.get('sha256') != sha and len(usage) > 1: raise SystemExit('métier %s : son paquet change, et %d devantures s\'en servent : monter `version` dans metiers.json, puis refaire %s' % (nom, len(usage), sorted(set(usage))))
+    if len(b64) > OCTETS: raise SystemExit('métier %s : %d octets sur %d' % (nom, len(b64), OCTETS))
+    print('métier %s : %d pièces, %d triangles, %d octets, %.2f Mio de textures' % (nom, len(mailles), triangles(mailles), len(b64), P.octets() / 1048576)); fiches.ecrire(f, b64)
+    tous = {**fiches.metiers(), nom: {'version': fiche['version'], 'sha256': sha}}; fiches.ecrire(fiches.METIERS, json.dumps(tous, ensure_ascii=False, indent=1) + '\n'); return {'version': fiche['version'], 'sha': sha[:12], 'mat': mat['nom'], 'gpu': P.octets(), 'tri': {m['nom']: triangles([m]) for m in mailles}}
+
+
+def paquet(nom, p, recettes, metiers):
+    recette, plafond = recettes.RECETTES[p['cle']]; A = recette(*coins(p)); A.cuire(recettes.PROF, plafond); lus = A.mailles(); tex, mats = A.textures(); plus, tri, gpu, m = None, 0, A.octets_textures(), metiers.get(p.get('metier'))
+    if bool(m) != (len(A.palettes) > 1): raise SystemExit('%s : la fiche et la recette ne disent pas le même métier' % p['cle'])
+    if m:                                                                          # T741 : le dedans est au métier, ses pièces ne sont ici qu'une liste de places
+        mats.insert(1, dict(nom=m['mat'])); plus = {'metier': {'nom': p['metier'], 'version': m['version'], 'sha': m['sha']}, 'pieces': [[n, *(round(v, 3) for v in q)] for n, *q in A.poses]}; tri = sum(m['tri'][q[0]] for q in A.poses); gpu += m['gpu']
+    mailles = [maille('pres-%s%s' % (p['cle'], '-voile' if k == len(lus) - 1 else '-dedans' * k), mats[k]['nom'], q, min(k, 1)) for k, q in enumerate(lus)]
+    b64, _ = Z.paquet('%s-pres-%s' % (nom, p['cle']), p['version'], *RIEN, mailles, tex, [q for q in mats if 'base' in q], plus=plus); tri += triangles(mailles)
+    print('%s : %d triangles, %d octets, %.2f Mio de textures ; %s' % (p['cle'], tri, len(b64), gpu / 1048576, A.compte))
+    if tri > TRIANGLES or len(b64) > min(OCTETS, p.get('octetsMax', OCTETS)) or gpu > TEXTURES: raise SystemExit('%s : AU-DESSUS DES BORNES (%d triangles, %d octets)' % (p['cle'], TRIANGLES, OCTETS))
+    fiches.ecrire(os.path.join(fiches.SORTIE, '%s-pres-%s-v%d.txt' % (nom, p['cle'], p['version'])), b64)
 
 
 def tailler(A, faces, repere, plans):
@@ -105,7 +123,7 @@ def charger(nom):
 
 def construire(nom, paquets=True):
     fiche = fiches.fiches()[nom]
-    if paquets: recettes = charger(nom); [paquet(nom, p, recettes) for p in fiche['paquet']['pres']]
+    if paquets: recettes, l = charger(nom), fiche['paquet']['pres']; m = {n: metier(n) for n in sorted({p['metier'] for p in l if p.get('metier')})}; [paquet(nom, p, recettes, m) for p in l]
     couper(nom, fiche); fiches.empreinte(nom, fiche)
 
 

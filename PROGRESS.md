@@ -9019,3 +9019,19 @@ Détail dans `docs/lieux/peletier.md` (« B1080 ») et `docs/lieux/maubeuge3.md`
 - **Essais** : `t1084-bassins` (22 ; 18 échouent sur l'ancien code), `t580-bassins` resserré à 1,2 m partout.
 - **Page** : 4 347 322 à 4 347 660 octets.
 - **Pas vérifié** : iPhone, temps de calcul par pas, plusieurs téléphones, tests de rendu ; le jeu n'a pas été ouvert.
+
+## T741 : le dedans des devantures partagé par métier (29 déc., builder-devanture)
+
+Mode d'emploi, chiffres et limites : `docs/lieux/devantures-hd.md`, section « Intérieur partagé ».
+
+**Recette.** `Atelier` porte deux palettes, la sienne et celle du métier, et `dedans(pièce, pose)` range chaque triangle dans la salle ou dans une pièce. La refonte de l'outil a d'abord rendu les trois anciens paquets à l'octet près ; `helmia`, `marceau` et `havre-v22` n'ont pas changé. Une seconde construction de `lieu.py havre --pres` rend les mêmes fichiers.
+
+**Photos.** 1688 × 780, avant et après aux mêmes poses, sept vues : écart moyen de 1,5 à 2,6 sur 255, pixels à plus de 24 : 0,03 % de face à 3 m, 1,1 % à 11,5 m, où un passant bouge. La carte des écarts ne montre que les passants, leurs ombres, la voiture garée et le bord des corbeilles. Première série jetée : la caméra du jeu, derrière l'immeuble, l'ouvrait (T263), et la boutique n'était pas dessinée.
+
+**Mémoire.** La relecture de la PR #322 avait compté près de 8 Mio par boutique : textures, images décodées, géométrie deux fois. Images fermées et données de texture lâchées juste après `initTexture`, paquet lâché à la fin du chantier. Three.js ne relit une texture que si sa version change ; relu dans `WebGLTextures.js` 0.187, puis vu dans le jeu (de face à 3 m, le même écart de 1,56 avant et après ce changement). Gardé, lu dans le jeu : Théma 5 240 184 octets, Edenne 4 931 192, Paulo 2 031 171, métier 2 335 927.
+
+**Essais.** 16 dans `t741-interieur-partage.test.mjs` ; 19 lignes du moteur retirées ou inversées une à une, chacune fait échouer au moins un essai.
+
+**Pour T744**, dans les mêmes fonctions : un échec du métier met en échec chaque devanture qui l'attend, et la suivante le redemande (`demanderMetier` repart de zéro) ; une devanture part maintenant après `placePres`, qui peut la faire attendre quelques images le temps de rendre de la place ; retirer les devantures d'un téléphone qui peine laisse encore les métiers en réserve (`PRES.RESERVE`).
+
+Non lancés : `regression`, `multi`, `ab`, `perf`, vitest entier.

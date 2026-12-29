@@ -6,6 +6,7 @@ import base64, glob, hashlib, json, os, re, time, zlib
 DEPOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))
 RACINE = os.path.abspath(os.environ.get('LIEUX_RACINE') or DEPOT)
 LIEUX = os.path.join(RACINE, 'tools', 'lieux')
+METIERS = os.path.join(LIEUX, 'commun', 'metiers.json')
 CATALOGUE = os.path.join(RACINE, 'shared', 'lieux')
 SORTIE = os.path.join(RACINE, 'client', 'public', 'zones')
 ENTETE = "// Fichier généré par `python3 tools/lieux/lieu.py` depuis %s : ne pas modifier à la main.\n"
@@ -49,7 +50,7 @@ def noms_annexes(nom, fiche):
     return ['%s-%s%s-v%d.txt' % (nom, a['voisin'], '-' + a['porte'] if a.get('porte') else '', a['version']) for a in fiche['paquet'].get('annexes', [])]
 
 
-CHAMPS_PRES = ('cle', 'version', 'x', 'y', 'nx', 'ny', 'demi', 'octetsMax')
+CHAMPS_PRES = ('cle', 'version', 'x', 'y', 'nx', 'ny', 'demi', 'octetsMax', 'metier')
 
 
 def noms_pres(nom, fiche):
@@ -57,13 +58,23 @@ def noms_pres(nom, fiche):
     return ['%s-pres-%s-v%d.txt' % (nom, p['cle'], p['version']) for p in fiche['paquet'].get('pres', [])]
 
 
+def metiers():
+    """T741 : {métier : version, empreinte et poids de son paquet}, commun à tous les lieux."""
+    return json.load(open(METIERS, encoding='utf-8'))
+
+
+def nom_metier(m, version): return 'metier-%s-v%d.txt' % (m, version)
+
+
 def verifier_pres(tous):
+    connus = metiers()
     for nom, f in tous.items():
         l = f['paquet'].get('pres', [])
         if len({p.get('cle') for p in l}) < len(l): raise SystemExit('%s : deux `paquet.pres` ont la même `cle`' % nom)
         for p in l:
-            if not set(CHAMPS_PRES[:-1]) <= set(p) or not re.fullmatch(r'[a-z0-9]+', p['cle']) or p['demi'] <= 0 or abs(p['nx'] ** 2 + p['ny'] ** 2 - 1) > 1e-4:
+            if not set(CHAMPS_PRES[:-2]) <= set(p) or not re.fullmatch(r'[a-z0-9]+', p['cle']) or p['demi'] <= 0 or abs(p['nx'] ** 2 + p['ny'] ** 2 - 1) > 1e-4:
                 raise SystemExit('%s : une entrée de `paquet.pres` a cle (a-z, 0-9), version, x, y, nx, ny (normée), demi > 0 : %s' % (nom, p))
+            if p.get('metier', next(iter(connus))) not in connus: raise SystemExit('%s : métier inconnu : %s (tools/lieux/commun/metiers.json)' % (nom, p['metier']))
 
 
 def engins(nom, fiche):
@@ -136,9 +147,11 @@ def generer():
     for nom, l in (('LIEUX', [n for n in noms if not tous[n].get('horsJeu')]), ('HORS_JEU', [n for n in noms if tous[n].get('horsJeu')])):
         if l or nom == 'LIEUX': t += '\nexport const %s: ZoneCat[] = [\n' % nom + ''.join('  %s,\n' % ids[n] for n in l) + '].sort((a, b) => a.rang - b.rang).map(l => l.zone);\n'
     open(os.path.join(CATALOGUE, 'index.ts'), 'w', encoding='utf-8').write(t)
+    t = ENTETE % 'tools/lieux/commun/metiers.json' + '/** T741 (docs/lieux/devantures-hd.md) : la version du paquet de chaque métier, le dedans commun à ses devantures. */\nexport const METIERS: Record<string, number> = {\n' + ''.join("  %s: %d,\n" % (n, m['version']) for n, m in sorted(metiers().items())) + '};\n'
+    open(os.path.join(CATALOGUE, 'metiers.ts'), 'w', encoding='utf-8').write(t)
     for f in glob.glob(os.path.join(CATALOGUE, '*.ts')):
         n = os.path.basename(f)[:-3]
-        if n != 'index' and n not in tous: os.remove(f)
+        if n not in ('index', 'metiers') and n not in tous: os.remove(f)
 
 
 def empreinte(nom, fiche):

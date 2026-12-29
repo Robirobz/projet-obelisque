@@ -8,7 +8,7 @@ import { dansBoite } from './camera-mur';
 import * as THREE from 'three';
 import { desinscrire, inscrire } from '../decor/devant';
 import { fermerZone, GRILLE, ouvrirZone, PORTE_MIN } from '@shared/world';
-import { ANNEXE, CACHE_ZONES, CARREFOURS, cleAnnexe, paquetAnnexe, coupePres, paquetPres, PRES, type PresCat, CHARGES_MAX, LIEE, LOIN_M, nomPaquet, NIVEAU, PARENT, porteEntre, porteEnVue, porteProche, PAIRE, PORTES, porteVers, rangEn, revAires, sansMurs as estSansMurs, VUE_M, ZONES, type ZoneCat, type ZoneSim } from '@shared/zones';
+import { ANNEXE, CACHE_ZONES, CARREFOURS, cleAnnexe, paquetAnnexe, coupePres, paquetMetier, paquetPres, PRES, type PresCat, CHARGES_MAX, LIEE, LOIN_M, nomPaquet, NIVEAU, PARENT, porteEntre, porteEnVue, porteProche, PAIRE, PORTES, porteVers, rangEn, revAires, sansMurs as estSansMurs, VUE_M, ZONES, type ZoneCat, type ZoneSim } from '@shared/zones';
 import type { BoxShape, SolidShape } from '@shared/world';
 import { garer, passagesPeints, peuplerPas, type Garee, type Peuple } from '@shared/comportements/vie-zones';
 import { asseoir, type Assis } from '@shared/comportements/assis';
@@ -22,7 +22,7 @@ import { hypot } from '@shared/maths';
 import { COTES, type PorteBarree } from '@shared/portes';
 import { deBase64, decompresser, lirePaquet, solPlat, type MailleZone, type MatZone, type PaquetZone, type TexZone } from './paquet';
 import { boutsCaches, decouper, garder, joindreAnnexe, type Decoupe } from './annexes';
-import { distancePres, refusPres, reglerPres, type Proche } from './pres';
+import { assembler, distancePres, pese, peseMetier, refusMetier, refusPres, reglerPres, type Partage, type Proche } from './pres';
 import { hdBase } from '../hd';
 import { vitreSansPalais } from '../decor/vitrages';
 
@@ -432,8 +432,12 @@ function recouper(a: Active, cle?: string): void {
   for (const { g, d } of a.coupes) if (cle === undefined || d.bouts.some(b => b[0] === cle)) { const i = g.index!; g.setDrawRange(0, garder(d, i.array as Uint16Array, cachees)); i.needsUpdate = true; }
 }
 /** T736 : les devantures en haute définition de tous les lieux (docs/lieux/devantures-hd.md) : règle dans pres.ts, chacune chargée et rendue à part. */
-interface Devanture extends Proche { a: Active; cat: PresCat; coupe: AbortController | null; raison: string; /** Temps de jeu (s) du début du téléchargement. */ depuis: number; recue: Recue; chantier: Generator<true, void, void> | null; mailles: THREE.Mesh[]; textures: THREE.Texture[]; materiaux: THREE.Material[] }
-const DEVANTURES: Devanture[] = zones.flatMap(a => (a.cat.pres ?? []).map((cat): Devanture => ({ a, cat, d: Infinity, etat: 'repos', montree: false, ordre: '', voulue: false, coupe: null, raison: '', depuis: 0, recue: null, chantier: null, mailles: [], textures: [], materiaux: [] })));
+interface Devanture extends Proche { metier: Metier | null; a: Active; cat: PresCat; coupe: AbortController | null; raison: string; /** Temps de jeu (s) du début du téléchargement. */ depuis: number; recue: Recue; chantier: Generator<true | void, void, void> | null; mailles: THREE.Mesh[]; textures: THREE.Texture[]; materiaux: THREE.Material[] }
+/** T741 : un métier, le dedans commun à ses devantures de tous les lieux : un téléchargement, un atlas en mémoire, une matière. `gens` : celles qui
+ *  s'en servent ou l'attendent ; `attendu` : la raison de son échec, '' s'il est là ; `pret` : envoyé à la carte graphique, donc gardé un temps sans personne. */
+interface Metier extends Partage { nom: string; gens: Set<Devanture>; coupe: AbortController | null; attendu: Promise<string> | null; recue: Recue; pret: boolean; modeles: Map<string, MailleZone>; tex: Map<string, THREE.Texture>; mats: Map<string, THREE.Material> }
+const METIERS: Metier[] = [...new Set(ZONES.flatMap(z => (z.pres ?? []).flatMap(p => p.metier ?? [])))].map(nom => ({ nom, octets: 0, gens: new Set(), vu: 0, ordre: '', coupe: null, attendu: null, recue: null, pret: false, modeles: new Map(), tex: new Map(), mats: new Map() }));
+const DEVANTURES: Devanture[] = zones.flatMap(a => (a.cat.pres ?? []).map((cat): Devanture => ({ a, cat, metier: METIERS.find(m => m.nom === cat.metier) ?? null, octets: 0, d: Infinity, etat: 'repos', montree: false, ordre: '', voulue: false, coupe: null, raison: '', depuis: 0, recue: null, chantier: null, mailles: [], textures: [], materiaux: [] })));
 let presOn = true, presPermis = false;
 /** Coupe ou remet les devantures en haute définition (photos avant et après, à la même pose) : elles restent en mémoire. Rend si elles sont permises. */
 export function presZones(on?: boolean): boolean { if (on !== undefined) presOn = on; return presOn; }
@@ -442,10 +446,28 @@ function montrerPres(p: Devanture, on: boolean): void {
   p.montree = on; for (const o of p.mailles) { o.userData.eteint = o.userData.tue = !on; o.visible = on; }
   recouper(p.a, coupePres(p.cat.cle));
 }
+function rendreMetier(m: Metier): void {
+  m.coupe?.abort(); m.coupe = null; m.attendu = null; fermer(m.recue); m.recue = null; m.pret = false; m.octets = 0; m.modeles.clear();
+  for (const x of m.mats.values()) { desinscrire(x); x.dispose(); }
+  for (const x of m.tex.values()) x.dispose();
+  m.mats.clear(); m.tex.clear();
+}
+/** Une devanture s'en va ; après la dernière, le métier reste s'il était prêt (la règle le rendra : RESERVE, MEMOIRE), sinon il part aussi. */
+function quitterMetier(p: Devanture): void { const m = p.metier; if (m?.gens.delete(p) && !m.gens.size) { m.vu = E.t; if (!m.pret) rendreMetier(m); } }
+/** Le métier d'une devanture, demandé une fois pour toutes celles qui l'attendent. */
+function demanderMetier(m: Metier, p: Devanture): Promise<string> {
+  m.gens.add(p); if (m.attendu) return m.attendu;
+  const coupe = m.coupe = new AbortController(); let raison = '';
+  return m.attendu = chargerPetit(paquetMetier(m.nom), coupe, refusMetier, r => { raison = r; }).then(r => {
+    if (coupe.signal.aborted) { fermer(r); return 'abandonné'; }
+    if (r) { m.recue = r; m.octets = peseMetier(r.paquet); for (const x of r.paquet.mailles) m.modeles.set(x.nom, x); }
+    return r ? '' : `métier ${m.nom} : ${raison}`;
+  });
+}
 /** Rend tout, où qu'elle en soit : transfert, chantier, dessin, mémoire. Le lieu fermé, la règle le demande dans la même image (distance infinie). */
 function rendrePres(p: Devanture): void {
   if (p.montree) montrerPres(p, false);
-  p.coupe?.abort(); p.coupe = null; fermer(p.recue); p.recue = null; p.chantier = null; p.etat = 'repos'; p.raison = '';
+  p.coupe?.abort(); p.coupe = null; fermer(p.recue); p.recue = null; p.chantier = null; p.etat = 'repos'; p.raison = ''; p.octets = 0; quitterMetier(p);
   if (p.mailles.length) p.a.mailles = p.a.mailles.filter(o => !p.mailles.includes(o));
   for (const o of p.mailles) { o.removeFromParent(); o.geometry.dispose(); }
   for (const m of p.materiaux) { desinscrire(m); m.dispose(); }
@@ -457,21 +479,34 @@ function chargerPres(p: Devanture): void {
   // sans le bout à retirer, les deux devantures se dessineraient l'une sur l'autre
   if (!p.a.coupes.some(c => c.d.bouts.some(b => b[0] === coupePres(p.cat.cle)))) { raterPres(p, 'le paquet du lieu n\'a pas sa coupe'); return; }
   const coupe = p.coupe = new AbortController(); p.etat = 'charge'; p.depuis = E.t; p.raison = '';
-  void chargerPetit(paquetPres(p.a.cat.nom, p.cat), coupe, refusPres, r => { p.raison = r; }).then(r => {
+  // T741 : son paquet et celui de son métier ensemble ; tant que l'un des deux manque, la devanture simple reste entière
+  const sien = chargerPetit(paquetPres(p.a.cat.nom, p.cat), coupe, q => (q.metier?.nom !== p.cat.metier ? 'métier inattendu' : refusPres(q)), r => { p.raison = r; });
+  void Promise.all([sien, p.metier ? demanderMetier(p.metier, p) : '']).then(([r, non]) => {
     if (coupe.signal.aborted) { fermer(r); return; }
-    if (r) { p.recue = r; p.etat = 'chantier'; } else raterPres(p, p.raison);
+    const raison = r ? non || refusPres(r.paquet, p.metier?.recue?.paquet) : p.raison;
+    if (r && !raison) { p.recue = r; p.octets = pese(r.paquet, p.metier?.recue?.paquet); p.etat = 'chantier'; } else { fermer(r); raterPres(p, raison); }
   });
 }
+/** T741 (B1085) : une texture envoyée à la carte ne se relit pas (contexte perdu : la page se recharge) : son image décodée et ses octets sont rendus. */
+function lacher(r: NonNullable<Recue>, t: TexZone, x: THREE.Texture): void { r.images.get(t.nom)?.close(); r.images.delete(t.nom); t.data = new Uint8Array(0); x.source.data = null; }
 /** Son chantier : une texture par image, jamais dans celle où un autre paquet envoie les siennes. Rien à compiler : ses matériaux sont des
- *  variantes de ceux de la place, déjà liés ; un nom qu'elle ne porte pas est pris au lieu, puis à la place. */
-function* chantierPres(p: Devanture): Generator<true, void, void> {
-  const { a } = p, h = hote!, { paquet: q, images: vues } = p.recue!, tex = new Map(a.tex), mats = new Map(a.mats); let attendu = 0;
-  for (const t of q.tex) {
+ *  variantes de ceux de la place, déjà liés ; un nom qu'elle ne porte pas est pris au lieu, puis à la place. T741 : l'atlas du métier d'abord,
+ *  s'il n'est pas déjà là (un chantier interrompu se reprend où il en était), et ses pièces posées dans la salle. */
+function* chantierPres(p: Devanture): Generator<true | void, void, void> {
+  const { a } = p, h = hote!, r = p.recue!, q = r.paquet, tex = new Map(a.tex), mats = new Map(a.mats), M = p.metier; let attendu = 0;
+  for (const [t, de] of [...(M?.recue?.paquet.tex ?? []).map(t => [t, M!.recue!] as const), ...q.tex.map(t => [t, r] as const)]) {
+    const partage = de !== r; if (partage && M!.tex.has(t.nom)) continue;
     while (envoiEnCours && attendu < ATTENTE_MAX) { attendu++; yield true; }
-    const x = textureDe(t, vues.get(t.nom)); p.textures.push(x); tex.set(t.nom, x); h.renderer.initTexture(x); yield true;
+    const x = textureDe(t, de.images.get(t.nom)); if (partage) M!.tex.set(t.nom, x); else { p.textures.push(x); tex.set(t.nom, x); } h.renderer.initTexture(x); lacher(de, t, x); yield true;
   }
+  if (M && !M.pret) {
+    for (const d of M.recue!.paquet.mats) { const base = materiau(h.scene, d.base); if (!base) throw new Error(`matériau inconnu : ${d.base}`); M.mats.set(d.nom, variante(base, d, M.tex)); }
+    M.pret = true;
+  }
+  for (const [nom, c] of M?.mats ?? []) mats.set(nom, c);
   for (const d of q.mats) { const base = materiau(h.scene, d.base); if (!base) throw new Error(`matériau inconnu : ${d.base}`); const c = variante(base, d, tex); p.materiaux.push(c); mats.set(d.nom, c); }
-  for (const m of q.mailles) {
+  for (const brute of q.mailles) {
+    const m = M?.mats.has(brute.mat) ? yield* assembler(brute, M.modeles, q.pieces!, p.cat) : brute;
     const mat = mats.get(m.mat) ?? materiau(h.scene, m.mat); if (!mat) throw new Error(`matériau inconnu : ${m.mat}`);
     const g = geometrieDe(m); g.setIndex(new THREE.BufferAttribute(traiteur(a, m, [...q.mats, ...a.paquet!.mats])(m.idx), 1)); g.computeBoundingSphere(); g.computeBoundingBox();
     const o = mailleDe(m, `zone-${a.cat.nom}-pres-${p.cat.cle}-${m.nom}`, g, mat); o.userData.eteint = o.userData.tue = true; inscrire(o); p.mailles.push(o);
@@ -482,7 +517,8 @@ function* chantierPres(p: Devanture): Generator<true, void, void> {
 /** À chaque image : la règle, ses ordres, l'échange, puis une tranche d'un seul chantier. `libre` : aucun lieu n'a pris la tranche de cette image. */
 function imagePres(envoi: boolean, tranche: number, libre: boolean): void {
   for (const p of DEVANTURES) p.d = p.a.montree && montree(p.a) ? distancePres(p.cat, joueurX, joueurY) : Infinity;
-  reglerPres(DEVANTURES, hypot(E.vx, E.vy), presPermis, !presOn);
+  reglerPres(DEVANTURES, hypot(E.vx, E.vy), presPermis, !presOn, METIERS);
+  for (const m of METIERS) if (m.ordre) rendreMetier(m);
   for (const p of DEVANTURES) {
     if (p.montree !== p.voulue) montrerPres(p, p.voulue);
     if (p.ordre === 'charger') chargerPres(p); else if (p.ordre === 'rendre') rendrePres(p);
@@ -490,8 +526,8 @@ function imagePres(envoi: boolean, tranche: number, libre: boolean): void {
   }
   if (!libre) return;
   for (const p of DEVANTURES) if (p.etat === 'chantier') {
-    p.chantier ??= chantierPres(p); const t0 = performance.now();
-    try { for (;;) { const r = p.chantier.next(); if (r.done) p.etat = 'prete'; if (r.done || r.value || envoi || performance.now() - t0 >= tranche) break; } }
+    const c = p.chantier ??= chantierPres(p), t0 = performance.now();
+    try { for (;;) { const r = c.next(); if (r.done) { p.etat = 'prete'; p.recue = null; p.chantier = null; } if (r.done || r.value || envoi || performance.now() - t0 >= tranche) break; } }
     catch (err) { raterPres(p, String((err as Error)?.message ?? err)); }
     return;
   }
@@ -926,7 +962,7 @@ export function gareesOuvertes(): Garee[] | undefined {
 }
 /** État lisible de chaque zone (rapport iPhone, crochets de test). */
 export const etatZones = () => zones.map(a => ({ nom: a.cat.nom, etat: a.cycle.etat, echecs: a.cycle.echecs, raison: a.raison, mesures: a.mes, mailles: a.mailles.length, vue: a.montree, recu: a.recu, debut: a.t0, annexes: a.annexes.map(x => ({ cle: x.cle, etat: x.etat, vue: x.vue, coupee: x.coupee })),
-  pres: DEVANTURES.filter(p => p.a === a).map(p => ({ cle: p.cat.cle, etat: p.etat, montree: p.montree, d: p.d, raison: p.raison, appels: p.mailles.length, textures: p.textures.length })) }));
+  pres: DEVANTURES.filter(p => p.a === a).map(p => ({ cle: p.cat.cle, etat: p.etat, montree: p.montree, d: p.d, raison: p.raison, appels: p.mailles.length, textures: p.textures.length, octets: p.octets, metier: p.metier && { nom: p.metier.nom, pret: p.metier.pret, gens: p.metier.gens.size, octets: p.metier.octets } })) }));
 let jointes: ZoneSim['aire'] = [], jointesDe: ZoneSim['aire'] | null = null, jointesCle = '';
 /** T381 : à une porte ouverte entre deux zones, l'aire de la voisine (T582 : de chacune du carrefour) n'est pas un mur pour la caméra. */
 function airesJointes(a: ZoneSim['aire']): ZoneSim['aire'] {

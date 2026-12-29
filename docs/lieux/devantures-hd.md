@@ -1,4 +1,4 @@
-# Devantures en haute définition (T736, T737)
+# Devantures en haute définition (T736, T737, T741)
 
 Demande du propriétaire, 28 déc. : « autoriser chaque devanture de magasin / rez-de-chaussée à se charger en haute définition indépendamment si le joueur s'en approche », pour contourner le plafond par quartier (19 lieux sur 35 à 95 % ou plus d'au moins un plafond). Essai accepté le 28 déc. sur trois boutiques, avec photos avant et après.
 
@@ -6,7 +6,7 @@ Demande du propriétaire, 28 déc. : « autoriser chaque devanture de magasin / 
 - **Où** : lieu `havre`, trottoir s, trois devantures qui se suivent : Théma (`helmia`, 18,2 à 30,9), Edenne (`marceau`, 31,2 à 40), Paulo (`paulino`, 42 à 50,4).
 - **Quand** : téléchargée et bâtie à 30 m, à moins de 15 km/h (4,2 m/s) ; montrée à 12 m ; retirée au-delà de 15 m. La vitesse décide seulement de lancer le chargement, jamais de retirer une devanture montrée. Mémoire rendue au-delà de 45 m ou quand le lieu se ferme.
 - **Remplacer, pas ajouter** : la part de la devanture simple qu'elle couvre quitte le dessin (`coupes` d'`annexes.ts`). Même contour, mêmes teintes, même lumière : l'échange ne doit pas se voir.
-- **Bornes** : trois montrées au plus ; par devanture 6 000 triangles, 2 appels, 4 Mio de textures, 400 000 octets ; aucun programme de rendu nouveau.
+- **Bornes** : trois montrées au plus ; par devanture montée 6 000 triangles, 2 appels (3 quand son dedans est à un métier), 4 Mio de textures, 400 000 octets par paquet ; aucun programme de rendu nouveau.
 - **Sans elle** (absente, réseau lent, échec) : la devanture simple reste, rien ne bloque.
 
 ## Contrat entre le moteur (T736) et les paquets (T737)
@@ -28,9 +28,9 @@ Précisions du contrat, posées par le moteur :
 - **Échange** : les maillages proches et les triangles de la devanture simple changent dans le même appel, donc dans la même image.
 - **Mémoire** : géométries, matériaux et textures rendus au-delà de 45 m et quand le lieu se ferme ou n'est plus montré ; les matériaux quittent aussi la règle des objets devant la caméra (`desinscrire`, `decor/devant.ts`).
 - **Photos avant et après** : `__game.presZones(false)` retire les devantures proches à la même pose sans rien rendre, `presZones(true)` les remet. État de chacune : `__game.zones().zones[k].pres` (`etat` : `repos`, `charge`, `chantier`, `prete`, `echec` ; `montree`, `d` en mètres, `raison` d'un échec).
-- **Contrôle** : règle `budget-pres` de `node test/lieu.mjs havre` ; essais `t736-devantures-hd.test.mjs`. Les budgets du lieu ne comptent pas les devantures proches : jusqu'à 6 maillages (6 appels : vitre d'une face, voir plus bas) et 18 000 triangles de plus que ce qu'ils annoncent.
+- **Contrôle** : règle `budget-pres` de `node test/lieu.mjs havre` ; essais `t736-devantures-hd.test.mjs`. Les budgets du lieu ne comptent pas les devantures proches : jusqu'à 6 maillages, 9 avec des métiers (autant d'appels : vitre d'une face, voir plus bas), et 18 000 triangles de plus que ce qu'ils annoncent.
 - **Vitre** : `APPELS` compte les maillages. Un verre tiré de `nappe-eau` (transparent, deux faces) est dessiné en deux fois : une devanture d'un mur et d'une vitre fait alors 3 appels. T737 : `recto: 1` sur le matériau du paquet (`paquet.ts`, `zones.ts`) ne dessine que la face de la rue, sans programme nouveau : 2 appels, 6 pour trois.
-- **Limite** : le nombre de devantures gardées en mémoire à moins de 45 m n'est pas borné (4 Mio au plus chacune). Sans effet avec trois ; à borner avant d'en mettre dans toute une rue.
+- **Mémoire bornée** : 24 Mio en tout (`PRES.MEMOIRE`, T741, plus bas).
 
 ## Devantures (T737)
 **Ce qu'on voit de plus** : 128 texels par mètre contre 45, lettres d'enseigne en volume, bandeau, cadres, poignées, plinthe et seuil en relief, boutique de 3 m de fond derrière la vitre (rayonnages, comptoir, pains, paires de chaussures, bazar en volume, mur du fond peint, suspensions), reflet léger sur la vitre, affiches et horaires inventés, usure du bas, ombre de contact cuite. La devanture simple montre derrière ses glaces le mur gris de `havre-volumes2`, posé devant sa toile peinte.
@@ -45,7 +45,7 @@ Précisions du contrat, posées par le moteur :
 |---|---|---|---|---|
 | Théma | 5 842 | 223 948 | 3,88 Mio | 2 |
 | Edenne | 4 346 | 166 012 | 3,88 Mio | 2 |
-| Paulo | 5 968 | 197 624 | 3,88 Mio | 2 |
+| Paulo (v1, avant T741) | 5 968 | 197 624 | 3,88 Mio | 2 |
 
 `havre` v22 : 2 017 708 octets (v21 : 2 015 724). **Éteintes, 80 triangles de plus qu'avant** (59 867 au pire endroit, 59 787 en v21) : les murs et la toile qui passent d'une boutique à l'autre sont partagés au bord de chaque pièce. L'image éteinte est celle de `origin/main` aux cinq poses : seuls passants, voitures, ombres et personnage diffèrent, comme entre deux photos de `main`.
 
@@ -70,13 +70,58 @@ Précisions du contrat, posées par le moteur :
 - **Garder les plus courantes** : « garder en mémoire les vitrines les plus courantes pour éviter de les retélécharger ».
 - **Un agent dédié** : `.claude/agents/builder-devanture.md`.
 
-**Ce qui est déjà gardé.** Un paquet téléchargé est rangé sur le téléphone (`ranger`, `caches`, `zones.ts`) jusqu'à sa version suivante, ou jusqu'à ce que le navigateur fasse de la place : revenir devant Paulo ne le retélécharge pas, il est seulement remonté. Ce qui manque : chaque adresse a son fichier entier, donc deux Paulo font deux téléchargements et deux fois 3,88 Mio de textures.
+**Ce qui est déjà gardé.** Un paquet téléchargé est rangé sur le téléphone (`ranger`, `caches`, `zones.ts`) jusqu'à sa version suivante, ou jusqu'à ce que le navigateur fasse de la place : revenir devant Paulo ne le retélécharge pas, il il est seulement remonté. Le paquet d'un métier est rangé de la même façon (T741).
 
-## Intérieur partagé (T741, à faire)
-- Un paquet par métier, `metier-<metier>-v<n>.txt` : l'atlas de l'intérieur et des pièces à leur taille réelle, dans un repère local, lumière cuite. Le paquet d'une adresse garde l'extérieur, la vitre et la liste des pièces posées (pièce, place, rotation).
-- Au chantier, les pièces posées sont réunies en un seul maillage : une devanture passe à 3 appels au plus (extérieur, intérieur, vitre), sans programme nouveau.
-- Atlas et pièces d'un métier sont chargés une fois et partagés entre les devantures qui s'en servent ; rendus quand plus aucune ne s'en sert, sauf les derniers métiers vus, dans une limite de mémoire écrite dans `PRES` (ferme aussi B1085).
-- Preuve : Paulo de la rue du Havre refait en deux paquets, même photo qu'avant à la même pose.
+## Intérieur partagé (T741)
+Paulo de la rue du Havre est fait de deux paquets. Même photo qu'avant à 3 m de face, à 45 degrés et à 11,5 m : seuls les passants, leurs ombres et un grain plus faible que le bruit de la compression changent.
+
+- **Paquet du métier**, `metier-boulangerie-v1.txt` : un atlas (matières, mur du fond peint, ardoise) et 14 pièces à leur taille réelle, dans leur repère (x à droite vu de la rue, y en haut, z vers la rue), lumière cuite dans une boutique modèle, sans adresse. Rien ne s'y dessine seul.
+- **Paquet de l'adresse**, `havre-pres-paulino-v2.txt` : son dehors, sa vitre, ses affiches, **sa salle**, et la liste des pièces posées `[pièce, s, d, z, angle]`.
+- **Pourquoi la salle reste à l'adresse** (la première idée la mettait au métier) : sol, murs, plafond, mur du fond et comptoir suivent la largeur et le plafond de chaque boutique. Étirés, les briques et les pains se déforment ; répétés par travées, la lumière montre les raccords. Ils sont donc bâtis aux vraies cotes et éclairés sur place, mais peints avec l'atlas du métier : ils ne coûtent que leurs triangles.
+- **Au chantier** : l'atlas d'abord s'il n'est pas déjà là, une texture par image ; puis les pièces, une par étape, réunies avec la salle en un maillage trié de la rue vers le fond. Aucun programme nouveau (123 avant et après).
+- **Un métier manque, tarde, ou n'est pas de la version attendue** : la devanture simple reste entière. L'adresse porte la version et l'empreinte du métier pour lequel elle est faite ; le moteur vérifie la version, l'essai l'empreinte.
+
+| Mesuré | Avant | Après |
+|---|---|---|
+| Un Paulo : octets | 197 624 | 66 580 + 131 132 (métier) = 197 712 |
+| triangles, appels | 5 968, 2 | 5 970, 3 |
+| textures | 3,88 Mio | 0,97 + 1,95 (métier) = 2,92 Mio |
+| gardé en mémoire, en tout | 7,74 Mio | 4,16 Mio |
+| **Deux Paulo voisins** (calcul) : octets | 395 248 | 264 292 |
+| triangles, appels | 11 936, 4 | 11 940, 6 |
+| textures | 7,75 Mio | 3,90 Mio |
+| gardé en mémoire, en tout | 15,48 Mio | 6,10 Mio |
+
+Page : 4 352 514 → 4 357 019 octets. Temps d'image non mesuré : la même surface est peinte, avec un appel de plus.
+
+**Mémoire (ferme B1085).** Une image décodée est rendue dès qu'elle est envoyée à la carte (contexte perdu : la page se recharge), le reste du paquet à la fin du chantier : Théma et Edenne y gagnent aussi, sans que leur fichier change. Ce qui reste est compté (`pese`, `peseMetier`, `pres.ts`) : textures, et géométrie deux fois, dans le jeu et dans la carte.
+- `PRES.MEMOIRE`, 24 Mio pour toutes les devantures et tous les métiers, dont `PRES.ARRIVEE`, 8 Mio, pour celle qui arrive avec ses images décodées (Théma, la plus lourde : 7,50). Trois montrées au pire permis y tiennent. Le texte téléchargé, le temps d'être décodé, n'y est pas.
+- Avant un chargement, une chose est rendue par image : le métier inutilisé le plus ancien, puis la devanture cachée la plus lointaine, si elle l'est de plus de 3 m que celle qui arrive. Sinon celle-ci attend.
+- `PRES.RESERVE` : trois métiers restent prêts sans que personne ne s'en serve ; au-delà, le plus ancien part. Une devanture de plus dans la rue reprend l'atlas sans téléchargement.
+
+**Fichiers** : `tools/lieux/commun/metier_boulangerie.py` (palette, pièces, salle, boutique modèle), `tools/lieux/commun/metiers.json` (version et empreinte par métier), `shared/lieux/metiers.ts` (généré), `pres_paquets.py` (les deux paquets), `client/src/zones/pres.ts` (`assembler`, `placePres`), `zones.ts` (`demanderMetier`, `rendreMetier`). Essais : `t741-interieur-partage.test.mjs`.
+
+### Une seconde boulangerie (T742)
+1. Son dehors, d'après ses photos, dans `tools/lieux/<lieu>/pres.py`, comme `paulino` : `Atelier(...)` avec **sa** palette (enseigne, menuiserie, store, affiches) et `metier=BO.palette()`.
+2. Sa salle : `BO.salle(A, etals=[(s0, s1)], comptoir=(s0, s1), ardoises=[(s0, s1, z0, z1)], depart=0, prof=3.0, haut=2.95)`, en mètres le long de sa façade. `depart` décale le mur du fond, pour ne pas revoir le même.
+3. Ses pièces : `BO.poser(A, [('gradin-miches', s, d, z, angle), …])` ; `d` négatif derrière la glace, `z` : 0,42 sur l'étal (`ETAL`), 1,03 sur le comptoir (`COMPTOIR`), 2,2 pour une suspension. Une liste à elle : deux boutiques ne se ressemblent pas.
+4. Sa ligne de `paquet.pres` avec `"metier": "boulangerie"`, ses `pres_coupe`, puis `lieu.py <lieu> --pres`.
+
+Changer une matière ou une pièce du métier : nouvelle `version` dans `metiers.json`, et toutes ses adresses refaites avec une nouvelle version ; l'outil refuse de changer un métier déjà partagé sans cela. Une pièce ajoutée suit la même règle.
+
+| Pièce | Triangles | Largeur × hauteur × profondeur (m) |
+|---|---|---|
+| `baguettes-1`, `baguettes-2` | 468 | 0,42 × 0,77 × 0,40 |
+| `gradin-miches` | 324 | 0,82 × 0,33 × 0,56 |
+| `gradin-viennoiseries` | 440 | 1,48 × 0,24 × 0,62 |
+| `gateaux-1`, `gateaux-2` | 478, 448 | 0,44 × 0,48 × 0,44 |
+| `tarte-framboise`, `-citron`, `-chocolat` | 225 | 0,30 × 0,20 × 0,29 |
+| `corbeille-croissants`, `corbeille-comptoir` | 150, 120 | 0,30 × 0,15 × 0,30 |
+| `miche` | 51 | 0,27 × 0,09 × 0,28 |
+| `caisse` | 10 | 0,40 × 0,33 × 0,31 |
+| `suspension` (globe et fil) | 50 | 0,22 × 0,86 × 0,22 |
+
+**À savoir** : Paulo est à 30 triangles du plafond, une boutique de 11 m devra compter ses pièces. Le fil des suspensions est fait pour un plafond de 2,95 m. La lumière d'une pièce est la moyenne de ses places dans la boutique modèle : près d'une porte ou au fond, elle ne varie plus.
 
 ## Reste à faire
 
@@ -84,12 +129,11 @@ En ligne depuis la PR #322 (29 déc.). Relue à froid après la fusion : rien à
 
 | ID | Quoi | Quand |
 |---|---|---|
-| T741 | Intérieur partagé par métier : un seul téléchargement, une seule texture pour toutes les boulangeries (ci-dessus) | en premier |
 | T744 (B1089) | Un échec réseau est définitif jusqu'à 45 m : réessayer après un délai, et au retour au premier plan, comme les lieux (`absente`, T441). Un téléphone qui peine garde la vitrine affichée (`presPermis` ne bloque que le chargement) : la retirer s'il peine de façon prolongée, sans clignotement | avant toute autre boutique |
 | T744 (B1090) | Un joueur qui court (6 m/s) ne lance aucun chargement : l'échange se fait à 4 m, sous ses yeux, quand il s'arrête. À pied, charger quelle que soit la vitesse ; la limite de 15 km/h reste pour les véhicules | avant toute autre boutique |
 | T742 | Boulangerie : base, puis Paulo du boulevard Malesherbes (11 m, stores noirs, terrasse) et une boulangerie d'un autre nom | après T744 |
 | T743 | Matière sans éclairage pour l'intérieur (lumière déjà cuite), **à image égale**, puis refaire la mesure des deux vues (accord du propriétaire pour la mesure) | avant d'équiper des rues entières |
-| B1085 | Borner le nombre de devantures gardées en mémoire à moins de 45 m (4 Mio de textures, près de 8 en comptant les images décodées et la géométrie gardées deux fois ; calcul de la relecture) | avant d'équiper une rue entière |
+| B1087 | Les pièces ont la normale de la façade : sur une façade au soleil, le dedans pourrait s'éclairer comme le mur. Non vu ici (trottoir à l'ombre) : à regarder sur la première boutique au soleil | avec T742 |
 | B1086 | Les murs de `havre-volumes2` passent devant la toile peinte des trois devantures simples : fond gris derrière la marchandise. Autres boutiques de la rue non regardées | gain visible même sans HD |
 
 Défauts vus sur les photos : marchandises lisses, un peu jouet ; ardoise « PAINS » en double chez Paulo, une suspension cache son titre ; lettres en relief d'Edenne dédoublées vues de biais ; drapeau de Théma, sac en simple et panier en HD ; voisins restés simples plus pauvres à côté.

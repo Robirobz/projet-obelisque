@@ -3,7 +3,7 @@
 // exceptions connues (`exceptions.mjs`), plus grand étant pire.
 import { staticGap } from '@shared/world';
 import { ANNEXE, boiteAire, coupePres, PRES, ZONES } from '@shared/zones';
-import { refusPres } from '../../src/zones/pres';
+import { refusMetier, refusPres } from '../../src/zones/pres';
 import { defautsChaine, liens } from './chaine.mjs';
 import { garer } from '@shared/comportements/vie-zones';
 import { glisseMur, dansBoite, PRES_MIN, suivi, TAGS_PALAIS, tenirCamera } from '../../src/zones/camera-mur';
@@ -148,22 +148,24 @@ function annexes(k) {
   const l = k.paquet.annexes ?? [], o = l.reduce((n, a) => n + a.octets, 0), g = l.reduce((n, a) => n + a.gpu, 0), taux = Math.max(o / ANNEXE.OCTETS, g / ANNEXE.TEXTURES);
   return { valeur: o, taux, ok: taux <= 1, mesure: l.length ? `${l.map(a => a.cle).join(', ')} : ${o} octets sur ${ANNEXE.OCTETS} (${part(o, ANNEXE.OCTETS)}), textures ${(g / 1048576).toFixed(2)} Mio sur 4 (${part(g, ANNEXE.TEXTURES)})` : 'aucune annexe', points: [], aide: 'alléger la vue lointaine : `pixels` plus haut, `sol` plus court, `demi`' };
 }
+/** T741 : les triangles d'une devanture montée, pièces de son métier comprises. */
+const trianglesPres = (q, metier) => [...q.mailles, ...(q.pieces ?? []).map(p => metier?.mailles.find(m => m.nom === p[0])).filter(Boolean)].reduce((n, m) => n + m.idx.length / 3, 0);
 /** T736 (docs/lieux/devantures-hd.md) : chaque devanture en haute définition tient dans ses bornes, à part de celles du lieu, ne demande aucun
  *  programme de plus (bases et attributs de la place), ne nomme que des matériaux et textures connus, et sa devanture simple est coupée du lieu. */
 function pres(k) {
   const l = k.paquet.pres ?? [], faux = []; let taux = 0;
-  for (const { cle, absent, octets, octetsMax, paquet: q } of l) {
+  for (const { cle, absent, octets, octetsMax, paquet: q, metier } of l) {
     if (absent) { faux.push(`${cle} : ${absent} absent`); continue; }
-    const tri = q.mailles.reduce((n, m) => n + m.idx.length / 3, 0), refus = refusPres(q), tex = new Set([...q.tex, ...k.paquet.tex].map(t => t.nom)), mats = [...q.mats, ...k.paquet.mats];
-    taux = Math.max(taux, octets / octetsMax, tri / PRES.TRIANGLES, q.mailles.length / PRES.APPELS, q.gpu / PRES.TEXTURES);
+    const tri = trianglesPres(q, metier), refus = refusPres(q, metier) || (metier && refusMetier(metier)), tex = new Set([...q.tex, ...(metier?.tex ?? []), ...k.paquet.tex].map(t => t.nom)), siens = [...q.mats, ...(metier?.mats ?? [])], mats = [...siens, ...k.paquet.mats];
+    taux = Math.max(taux, octets / octetsMax, tri / PRES.TRIANGLES, q.mailles.length / (PRES.APPELS + +!!metier), (q.gpu + (metier?.gpu ?? 0)) / PRES.TEXTURES);
     if (octets > octetsMax) faux.push(`${cle} : ${octets} octets sur ${octetsMax}`);
     if (refus) faux.push(`${cle} : ${refus}`);
-    for (const m of q.mats) for (const n of Object.values(m.tex)) if (!tex.has(n)) faux.push(`${cle} : texture ${n} absente`);
-    for (const d of materiauxFaux({ mats: q.mats.map(m => ({ ...m, tex: {} })), tex: [], mailles: [] })) faux.push(`${cle} : ${d}`);
-    for (const m of q.mailles) for (const d of materiauxFaux({ mats: [], tex: [], mailles: [{ ...m, mat: baseDe({ mats }, m.mat) }] })) faux.push(`${cle} : ${d}`);
+    for (const m of siens) for (const n of Object.values(m.tex)) if (!tex.has(n)) faux.push(`${cle} : texture ${n} absente`);
+    for (const d of materiauxFaux({ mats: siens.map(m => ({ ...m, tex: {} })), tex: [], mailles: [] })) faux.push(`${cle} : ${d}`);
+    for (const m of [...q.mailles, ...(metier?.mailles ?? [])]) for (const d of materiauxFaux({ mats: [], tex: [], mailles: [{ ...m, mat: baseDe({ mats }, m.mat) }] })) faux.push(`${cle} : ${d}`);
     if (!k.paquet.mailles.some(m => m.coupes?.some(c => c[0] === coupePres(cle)))) faux.push(`${cle} : aucun bout ${coupePres(cle)} dans le paquet du lieu`);
   }
-  const dits = l.filter(p => !p.absent).map(p => `${p.cle} ${p.octets} octets, ${p.paquet.mailles.reduce((n, m) => n + m.idx.length / 3, 0)} triangles, ${p.paquet.mailles.length} appels, ${(p.paquet.gpu / 1048576).toFixed(2)} Mio`);
+  const dits = l.filter(p => !p.absent).map(p => `${p.cle} ${p.octets} octets, ${trianglesPres(p.paquet, p.metier)} triangles, ${p.paquet.mailles.length} appels, ${(p.paquet.gpu / 1048576).toFixed(2)} Mio${p.metier ? ` et ${p.metier.nom} (${p.metier.octets} octets, ${(p.metier.gpu / 1048576).toFixed(2)} Mio)` : ''}`);
   return { valeur: faux.length, taux, ok: !faux.length, mesure: l.length ? `${[...dits, ...faux].join(' ; ')}` : 'aucune devanture en haute définition', points: [], aide: `bornes d'une devanture (PRES, shared/zones.ts) : ${PRES.OCTETS} octets, ${PRES.TRIANGLES} triangles, ${PRES.APPELS} appels, ${PRES.TEXTURES / 1048576} Mio ; sa coupe se bâtit avec le paquet du lieu` };
 }
 function textures(k) {

@@ -3,6 +3,7 @@
 // joueur dans une zone sans jamais charger son paquet), les zones ouvertes sur ce téléphone, et l'aire de jeu = la place
 // plus les boîtes des zones ouvertes. Aucun import de valeur depuis world.ts (qui importe celui-ci) : pas de cycle.
 // Déterministe, sans rendu ; ouvrir et fermer sont des appels du client, la simulation ne télécharge rien.
+import { METIERS } from './lieux/metiers';
 import type { BoxShape, SolidShape } from './world';
 import { LIEUX } from './lieux';
 import * as det from './maths';
@@ -27,13 +28,18 @@ export const cleAnnexe = (a: Pick<AnnexeCat, 'voisin' | 'porte'>): string => (a.
 /** Le paquet d'une annexe du lieu `zone`, vu comme un paquet : nom, version, plafond. */
 export const paquetAnnexe = (zone: string, a: AnnexeCat) => ({ nom: `${zone}-${cleAnnexe(a)}`, version: a.version, octetsMax: a.octetsMax ?? ANNEXE.OCTETS });
 /** T736 (docs/lieux/devantures-hd.md) : une devanture en haute définition : milieu de son pied, normale vers la rue, demi-longueur (m). */
-export interface PresCat { cle: string; version: number; x: number; y: number; nx: number; ny: number; demi: number; octetsMax?: number }
+export interface PresCat { cle: string; version: number; x: number; y: number; nx: number; ny: number; demi: number; octetsMax?: number; /** T741 : son dedans est celui de ce métier. */ metier?: string }
 /** Chargée sous CHARGE m et VITESSE m/s, montrée sous MONTRE, retirée au-delà de CACHE, rendue au-delà de LIBERE ; MONTREES à la fois ;
- *  ATTENTE : secondes de jeu laissées au téléchargement. Puis les plafonds d'une devanture. */
-export const PRES = { CHARGE: 30, VITESSE: 4.2, MONTRE: 12, CACHE: 15, LIBERE: 45, MONTREES: 3, ATTENTE: 20, TRIANGLES: 6000, APPELS: 2, TEXTURES: 4 * 1024 * 1024, OCTETS: 400_000 };
+ *  ATTENTE : secondes de jeu laissées au téléchargement. Puis les plafonds d'une devanture, dedans
+ *  du métier compris (T741 : un appel de plus avec un métier). MEMOIRE : tout ce que les devantures et les métiers gardés tiennent,
+ *  textures et géométrie, avec la place d'une qui arrive (ARRIVEE : ses images décodées en plus) ;
+ *  RESERVE : métiers gardés sans que personne ne s'en serve. */
+export const PRES = { CHARGE: 30, VITESSE: 4.2, MONTRE: 12, CACHE: 15, LIBERE: 45, MONTREES: 3, ATTENTE: 20, TRIANGLES: 6000, APPELS: 2, TEXTURES: 4 * 1024 * 1024, OCTETS: 400_000, MEMOIRE: 24 * 1024 * 1024, ARRIVEE: 8 * 1024 * 1024, RESERVE: 3 };
 /** La clé, dans `coupes` du paquet du lieu, des triangles de la devanture simple qu'elle remplace. */
 export const coupePres = (cle: string): string => `pres/${cle}`;
 export const paquetPres = (zone: string, p: PresCat) => ({ nom: `${zone}-pres-${p.cle}`, version: p.version, octetsMax: Math.min(p.octetsMax ?? PRES.OCTETS, PRES.OCTETS) });
+/** T741 : le paquet d'un métier, le même pour tous les lieux. */
+export const paquetMetier = (nom: string) => ({ nom: `metier-${nom}`, version: METIERS[nom], octetsMax: PRES.OCTETS });
 export interface ZoneCat {
   nom: string; version: number;
   /** T563 : vélos garés du paquet, [x, y, cap] (généré) : des engins que le jeu pose tant que la zone est ouverte. */

@@ -84,7 +84,7 @@ async function sortir() { force = true; ou = [-60, -100]; await rester(...ou, 0.
 beforeEach(async () => { retards = {}; contenus = {}; permis = true; presZones(true); await sortir(); demandes.length = 0; abandons.length = 0; jetees.clear(); echanges = 0; avant = '00000'; pire = 0; });
 
 describe('T736 : la règle, sans rendu', () => {
-  const un = (d, etat = 'prete', montree = false) => ({ d, etat, montree, ordre: '', voulue: false });
+  const un = (d, etat = 'prete', montree = false) => ({ d, etat, montree, ordre: '', voulue: false, octets: 0, metier: null });
   const suivre = (l, ds) => ds.map(d => { l[0].d = d; reglerPres(l, 0, true); l[0].montree = l[0].voulue; return +l[0].montree; }).join('');
   it('distance au segment, pas au milieu', () => {
     const c = { cle: 'x', version: 1, x: 10, y: 20, nx: 0, ny: 1, demi: 6 };

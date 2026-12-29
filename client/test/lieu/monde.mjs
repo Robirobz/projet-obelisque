@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import zlib from 'node:zlib';
 import * as THREE from 'three';
-import { ANNEXE, cleAnnexe, nomPaquet, paquetAnnexe, paquetPres, ZONES } from '@shared/zones';
+import { ANNEXE, cleAnnexe, nomPaquet, paquetAnnexe, paquetMetier, paquetPres, ZONES } from '@shared/zones';
 import * as Lieux from '@shared/lieux';
 import { boxU, boxV, fermerZone, GRILLE, halfX, halfY, ouvrirZone, PORTE_MIN, staticGap, STATICS, stepClosures } from '@shared/world';
 import { WALKER_R } from '@shared/walker';
@@ -44,7 +44,7 @@ export async function charger(nom, avecAnnexes = true, autre) {
   // T736 : ses devantures en haute définition, à part : elles ne comptent pas dans les budgets du lieu
   const pres = await Promise.all((cat.pres ?? []).map(async c => {
     const paq = paquetPres(cat.nom, c), f = path.join(DOSSIER, nomPaquet(paq)); if (!fs.existsSync(f)) return { cle: c.cle, absent: nomPaquet(paq) };
-    const t = fs.readFileSync(f, 'utf8'); return { cle: c.cle, octets: t.length, octetsMax: paq.octetsMax, paquet: lirePaquet(await decompresser(deBase64(t)), paq, t.length) };
+    const t = fs.readFileSync(f, 'utf8'); return { cle: c.cle, octets: t.length, octetsMax: paq.octetsMax, paquet: lirePaquet(await decompresser(deBase64(t)), paq, t.length), ...c.metier && { metier: await lireMetier(c.metier) } };
   }));
   const joindre = () => {
     const p = lirePaquet(brut.slice(), cat, texte.length);
@@ -61,6 +61,8 @@ export async function charger(nom, avecAnnexes = true, autre) {
   };
   return { cat, paquet: Object.assign(joindre(), { gzip: zlib.gzipSync(texte, { level: 6 }).length }), relire: joindre };
 }
+/** T741 : le paquet d'un métier, le dedans commun à ses devantures. */
+export async function lireMetier(nom) { const paq = paquetMetier(nom), t = fs.readFileSync(path.join(DOSSIER, nomPaquet(paq)), 'utf8'); return lirePaquet(await decompresser(deBase64(t)), paq, t.length); }
 async function lireAnnexe(cat, a) {
   const paq = paquetAnnexe(cat.nom, a), texte = fs.readFileSync(path.join(DOSSIER, nomPaquet(paq)), 'utf8'), brut = await decompresser(deBase64(texte));
   const relire = () => lirePaquet(brut.slice(), paq, texte.length), v = [...ZONES, ...HORS_JEU].find(z => z.nom === a.voisin);
