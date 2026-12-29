@@ -53,10 +53,6 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 | T490 (Louvre) | **The Louvre**: `docs/lieux/louvre.md` | doing | orchestrator | |
 | T558 | **Notables around the square**: Rivoli front, Saint-Florentin done (T506) | doing | other session | With T504 (B876) |
 | T72 | **Realistic people, then the square** (owner, 22 Dec: "pedestrians look really bad"; he likes cars, fluidity and gameplay) | doing | orchestrator | Stay on WebGL2. Limits: judged on a recent iPhone; same start, at most 25 MB loaded after play starts; crowd size stays, far detail gives way first; no character customisation; MIT files allowed if needed; reference shots never enter the repo. Now: T295 (daylight), independent look |
-| T751 | **Téléportation : la raison de l'échec, et charger même à la netteté minimale** (owner, 29 Dec: « les bugs doivent avoir une raison » ; « même en netteté minimale ça devrait être possible ») | review | builder-gameplay | Fait (29 déc.) : un saut charge même à la finesse minimale (8,0 s en rendu logiciel), redemande aussitôt une zone en échec ; message disant la raison (et « Pas maintenant : … »), « Chargement du lieu… » sous le noir, raison dans le rapport. Vu en navigateur : absent, ancienne version, hors ligne, réussite. Reste : jamais sur iPhone ni en ligne ; réseau faible et « pas de place » en vitest seulement. |
-| T752 | **Vingt appuis en haut à droite : avertir, puis recharger la dernière version sans cache** (owner, 29 Dec: « ça éviterait les gens qui gardent une vieille version ») | doing | builder-gameplay | Suite de T317 ; réglages et records gardés |
-| T751 | **Téléportation : la raison de l'échec, et charger même à la netteté minimale** (owner, 29 Dec: « les bugs doivent avoir une raison » ; « même en netteté minimale ça devrait être possible ») | doing | builder-gameplay | Echec constaté dans le navigateur le 29 déc. : paquet retiré par une publication (404), finesse au minimum, nouvel essai refusé pendant 30 s |
-| T752 | **Recharger sans cache** | review | builder | — |
 
 ## Rues en cours
 

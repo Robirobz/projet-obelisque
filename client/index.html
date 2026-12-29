@@ -628,7 +628,7 @@ body.passage #plan,body.ailleurs #plan{display:none}
 #tele-mot.on{display:block}
 #saut{position:fixed;inset:0;z-index:7;background:#000;opacity:0;pointer-events:none;transition:opacity .2s}
 #saut.on{opacity:1;pointer-events:auto;touch-action:none}
-/* T751 : un saut qui charge le dit, après 0,8 s seulement */
+/* T753 : un saut qui charge le dit, après 0,8 s seulement */
 #saut span{position:absolute;left:0;right:0;bottom:calc(28px + var(--sb));text-align:center;color:#fff;font-size:14px;opacity:0}
 #saut.on span{opacity:.9;transition:opacity .3s .8s!important;animation:saut-charge 1s ease-in-out infinite alternate}
 @keyframes saut-charge{to{color:#777}}

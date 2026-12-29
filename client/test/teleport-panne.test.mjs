@@ -1,4 +1,4 @@
-// T751 : la raison d'un échec de téléportation, et la charge à la finesse minimale (moteur des zones réel, sans rendu).
+// T753 : la raison d'un échec de téléportation, et la charge à la finesse minimale (moteur des zones réel, sans rendu).
 import { describe, expect, it } from 'vitest';
 import { autreVersion, messagePanne, panneZone } from '../src/jeu/teleport-panne';
 

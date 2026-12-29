@@ -43,7 +43,7 @@ const pasAMoi = (): string => {
     vol: enVol() || !!c && (c.drift.t > 0 || reliefDe(c).air), portiere: enEntree(),
   });
 };
-// assez long pour lire la raison (T751)
+// assez long pour lire la raison (T753)
 const LIRE_MS = 5000;
 function dire(t: string): void {
   mot.textContent = t; mot.classList.add('on'); clearTimeout(motFin); motFin = window.setTimeout(() => mot.classList.remove('on'), LIRE_MS);

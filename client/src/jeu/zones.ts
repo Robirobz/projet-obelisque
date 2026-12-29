@@ -94,7 +94,7 @@ export async function chargerZonesDe(x: number, y: number, paquets: () => boolea
   } finally { viserZones(-1, -1); }
 }
 let cible: { x: number; y: number; vx: number; vy: number } | null = null, toutFermer = false;
-// T751 : un saut charge sous l'écran noir, qui ne coûte aucune image : la finesse au minimum ne le retient pas (marcher vers une zone, si)
+// T753 : un saut charge sous l'écran noir, qui ne coûte aucune image : la finesse au minimum ne le retient pas (marcher vers une zone, si)
 let saut = false;
 /** T721 : les zones suivent de nouveau mon joueur. */
 export const lacherCible = (): void => { cible = null; toutFermer = saut = false; };

@@ -1,4 +1,4 @@
-// T751 (owner, 29 déc. : « les bugs doivent avoir une raison ») : pourquoi une téléportation a échoué, en mots de joueur, et la
+// T753 (owner, 29 déc. : « les bugs doivent avoir une raison ») : pourquoi une téléportation a échoué, en mots de joueur, et la
 // raison technique pour le rapport copié. Pur : ni page ni monde.
 
 /** horsligne, reseau (rien ne vient), lent (encore en route au bout du délai), appareil (arrivé mais pas monté à temps), absent (la

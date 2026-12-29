@@ -36,7 +36,7 @@ export function noterImage(now: number, enJeu: boolean): void {
   prec = now;
   while (images.length && now - images[0][0] > GARDE_S * 1000) images.shift();
 }
-// T751 : la dernière téléportation ratée, avec sa raison technique (jeu/teleport.ts)
+// T753 : la dernière téléportation ratée, avec sa raison technique (jeu/teleport.ts)
 let sautRate = '';
 export function noterSaut(t: string): void { sautRate = t.slice(0, 200); }
 const changements: string[] = [];
