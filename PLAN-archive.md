@@ -12,6 +12,7 @@ dans nos T20 (coup de pied), T19 (riposte), T16 (détails) et T17 (conduite au j
 Dans le texte des rangées `-main`, les numéros sont ceux de `main` d'avant la fusion.
 
 ## Done (one line per merged task, newest first)
+- T760 (29 Dec, merged PR #338 and #342): loading screen, the street of the drawing is the bar, phrases never cut. Not seen on iPhone or WebKit.
 - 29 Dec: plan sorted on the owner's word (quick read and quick try on his phone, accepted): 36 finished rows out of `PLAN.md`, 26 shortened to what is left; lists at the end of this file. Every row was compared with the code and the docs by reading; no test nor rendering run, server level 15 online confirmed by the owner (H8 closed).
 - 29 Dec: B1111, B1125 (PR #336, reviewed: no regression): no hitch on a bounce, a car always leaves the Louvre glass, no rearing. Left: B1128. Not run: rendering tests, iPhone, several phones.
 - 29 Dec: B1070, B1100, B1101 (PR #330, reviewed: no regression): Louvre view over the closed quay gate, falls into the basins, Magenta corner. Left: B1111, B1125. Not run: rendering tests, iPhone.
