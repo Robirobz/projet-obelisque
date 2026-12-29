@@ -1,0 +1,204 @@
+{
+ "//": "Tenu à la main (docs/lieux/notables.md)",
+ "liste": [
+  {
+   "osm": "w176396893",
+   "nom": "Pont des Arts",
+   "x": 1430,
+   "y": -207,
+   "rang": 1,
+   "etat": "à faire",
+   "traits": [
+    "tablier de planches claires, 11 m de large",
+    "sept arches d'acier sur piles de pierre",
+    "garde-corps à croisillons sombres doublé de verre, lanternes et bancs"
+   ],
+   "sources": [
+    "docs/details-arts.md"
+   ],
+   "tache": "T822",
+   "cout": "à la main : tablier, arches, piles, garde-corps, mobilier : environ 6 000 triangles",
+   "note": "vu sur les photos Panoramax et paris.fr citées"
+  },
+  {
+   "osm": "r2354933",
+   "nom": "Jardin de l'Infante",
+   "x": 1361,
+   "y": -64,
+   "rang": 2,
+   "etat": "à faire",
+   "traits": [
+    "grille sombre à pointes dorées",
+    "fossé de gazon au pied de la façade",
+    "jardin en contrebas, le long du quai"
+   ],
+   "sources": [
+    "docs/details-arts.md"
+   ],
+   "tache": "T822",
+   "cout": "grille, fossé et gazon : environ 1 500 triangles",
+   "note": "vu sur photos Panoramax"
+  },
+  {
+   "osm": "w200164068",
+   "nom": "Port des Saints-Pères",
+   "x": 1175,
+   "y": -282,
+   "rang": 2,
+   "etat": "à faire",
+   "traits": [
+    "quai bas pavé de la rive gauche",
+    "mur de pierre en talus",
+    "péniches amarrées"
+   ],
+   "sources": [
+    "docs/details-arts.md"
+   ],
+   "tache": "T822",
+   "cout": "mur et quai lointains (quais.py) : environ 600 triangles",
+   "note": "traits de mémoire, à vérifier sur photos libres"
+  },
+  {
+   "osm": "r967665",
+   "nom": "Institut de France",
+   "x": 1470,
+   "y": -303,
+   "rang": 1,
+   "etat": "à faire",
+   "traits": [
+    "coupole à lanternon dorée en partie",
+    "deux ailes courbes en avant-corps",
+    "portique à colonnes dans l'axe du pont"
+   ],
+   "sources": [
+    "docs/details-arts.md"
+   ],
+   "tache": "T822",
+   "cout": "volume lointain avec coupole et portique : environ 2 500 triangles",
+   "note": "traits de mémoire, à vérifier sur photos libres"
+  },
+  {
+   "osm": "n4537514537",
+   "nom": "Nicolas de Condorcet",
+   "x": 1532,
+   "y": -276,
+   "rang": 3,
+   "etat": "pas visible",
+   "traits": [
+    "statue en pied",
+    "socle de pierre",
+    "au bord du quai"
+   ],
+   "sources": [
+    "docs/details-arts.md"
+   ],
+   "raison": "petite statue de la rive gauche, derrière les arbres du quai de Conti"
+  },
+  {
+   "osm": "w62297666",
+   "nom": "Hôtel de Garsaulan",
+   "x": 1351,
+   "y": -334,
+   "rang": 3,
+   "etat": "rien de particulier",
+   "traits": [
+    "façade de pierre",
+    "comble d'ardoise",
+    "trois à quatre étages"
+   ],
+   "sources": [
+    "docs/details-arts.md"
+   ],
+   "raison": "hôtel de la rive gauche, pris dans le rang du quai Malaquais"
+  },
+  {
+   "osm": "r967664",
+   "nom": "Hôtel de la Monnaie",
+   "x": 1592,
+   "y": -358,
+   "rang": 2,
+   "etat": "à faire",
+   "traits": [
+    "longue façade classique de pierre",
+    "avant-corps central à colonnes",
+    "toits bas et réguliers"
+   ],
+   "sources": [
+    "docs/details-arts.md"
+   ],
+   "tache": "T822",
+   "cout": "volume lointain sur le quai de Conti : environ 800 triangles",
+   "note": "traits de mémoire, à vérifier sur photos libres"
+  },
+  {
+   "osm": "w233604300",
+   "nom": "Centre de Secours La Monnaie",
+   "x": 1594,
+   "y": -252,
+   "rang": 3,
+   "etat": "pas visible",
+   "traits": [
+    "ponton flottant",
+    "bâtiment bas",
+    "au pied du quai de Conti"
+   ],
+   "sources": [
+    "docs/details-arts.md"
+   ],
+   "raison": "bateau-caserne bas, masqué par le pont et la rive"
+  },
+  {
+   "osm": "w62298397",
+   "nom": "Hôtel de Transylvanie",
+   "x": 1308,
+   "y": -349,
+   "rang": 3,
+   "etat": "rien de particulier",
+   "traits": [
+    "brique et pierre",
+    "hautes fenêtres",
+    "comble d'ardoise"
+   ],
+   "sources": [
+    "docs/details-arts.md"
+   ],
+   "raison": "hôtel de la rive gauche, pris dans le rang du quai Malaquais"
+  },
+  {
+   "osm": "w53570787",
+   "nom": "Square du Vert Galant",
+   "x": 1660,
+   "y": -193,
+   "rang": 2,
+   "etat": "à faire",
+   "traits": [
+    "pointe de l'île en proue",
+    "saule pleureur à la pointe",
+    "quai de pierre au ras de l'eau"
+   ],
+   "sources": [
+    "docs/details-arts.md"
+   ],
+   "tache": "T822",
+   "cout": "pointe, saule et arbres lointains : environ 700 triangles",
+   "note": "vu sur la photo Panoramax du 28 juin 2026"
+  },
+  {
+   "osm": "w148485612",
+   "nom": "École nationale supérieure des beaux-arts",
+   "x": 1282,
+   "y": -455,
+   "rang": 3,
+   "etat": "pas visible",
+   "traits": [
+    "cour et portail",
+    "façades classiques",
+    "hors de la vue du quai"
+   ],
+   "sources": [
+    "docs/details-arts.md"
+   ],
+   "raison": "en retrait du quai Malaquais, masquée par le front bâti"
+  }
+ ]
+}

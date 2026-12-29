@@ -1,0 +1,43 @@
+# Orfèvres : de la sortie du Pont Neuf au parvis (T825, relevé et brouillon)
+
+29 déc. 2026. Lieu `orfevres`, `horsJeu` : ni `parent` (`pontneuf` sans fiche) ni barrière. Repère du jeu en mètres (obélisque, x est, y nord, tourné de 25,8°). « OSM » : OpenStreetMap ; « Ville » : données de la Ville de Paris ; « (s) » : supposé ; le reste mesuré sur ces données.
+
+## Portes (milieu de chaussée)
+- **Ouest**, quai des Orfèvres : (1850 ; -270,8), normale (0,883 ; -0,469). Le quai commence au Pont Neuf, (1748 ; -218,6) : à `pontneuf` d'aller jusqu'à x 1850.
+- **Est**, vers `notredame` : (2270 ; -360,4), normale (0,999 ; -0,034). Le quai du Marché-Neuf finit à la rue de la Cité (x 2292), laissée à `notredame`.
+
+## Sol et eau
+- **Quai des Orfèvres** : sens unique, chaussée environ 9 m (bordures y -353,1 et -344,0 à x 2060), trottoirs environ 2 m. Parapet côté Seine (x ; y) : 1855 ; -281, 1900 ; -304, 1950 ; -333, 2000 ; -346, 2060 ; -355.
+- **Boulevard du Palais**, à y -260 : grille x 2107,7, trottoir ouest 9 m, chaussée 14,4 m (x 2116,8 à 2131,2), trottoir est 7,5 m, façades x 2138,7.
+- **Quai du Marché-Neuf** : chaussée 13 m, trottoirs 3,9 et 3,7 m, parapet y -367 (x 2160) à -373 (x 2265), façades nord y -347 à -352. Ligne axiale jaune, stationnement des deux côtés (photo).
+- **Pont Saint-Michel** : 30,8 m entre murs, chaussée 17,9 m, axe x 2107,7. Arches de pierre à médaillons (photo) ; N et couronne, nombre d'arches : trois (s).
+- **Seine** : niveau, hauteur du parapet (1 m) et du mur de quai, berge basse : (s), à reprendre du Louvre (`quais.py`).
+
+## Palais de Justice et Sainte-Chapelle
+- Façade sud : environ 260 m, égout courant 21 m, aile sud 42 m vers (2022 ; -328), angle nord-est jusqu'à 47 m. Pierre crème pâle, baies en plein cintre, tourelle d'angle, toits d'ardoise (Ville : #2A2E52).
+- Façade boulevard : pierre grise plus foncée, soubassement à bossages, colonnes ; dôme à y environ -200 (hauteur (s)).
+- **Grille de la cour du Mai** : x 2110 à 2111, y -194 à -231, portails à y -202,6 et -213,7, fer noir et or, muret de pierre ; hauteur 5 m, portail central 7 m (s).
+- **Sainte-Chapelle** : 36 m de long, 17 m de large, faîte 42,5 m, flèche 33,25 m au-dessus : sommet 75,75 m (Wikipédia). Rose ouest 9 m (même source), peu visible depuis le boulevard (s). Emprise OSM x 2053 à 2100, y -239 à -254. Tourelles ouest 46 m, pinacles 35 m (OSM).
+
+## Arbres et mobilier
+- Arbres (Ville) : marronniers du quai des Orfèvres, environ 11 m ; platanes du boulevard, 20 m ; peupliers du Marché-Neuf, 20 m.
+- Dans la bande : 89 lampes, 18 arceaux vélo, 17 bancs, 5 terrasses, 5 feux, 3 arrêts. Lanternes en fonte sur le parapet, caisses vertes de bouquinistes en face (photo, rive gauche).
+- Esplanade pavée de la rue de Lutèce, lisses basses en fer ; terrasse à store vert à l'angle du 3, stores rouges au coin du Marché-Neuf.
+
+## Teintes (photo au soir couvert, sombres : à éclaircir (s))
+Pierre #736a5c, pavillon gris #626157, toit de la chapelle #808483, flèche #5c626b, dôme #767e82, or #81653c (jeu : plus vif), fer #555650 ; Ville : toit chapelle #B3B2B8, flèche #4F4F4F.
+
+## À dessiner à la main (le brouillon n'a que des façades courantes, les arbres et le mobilier)
+1. Parapet, mur de quai, eau, berge : `tools/lieux/commun/quais.py` (matières `t111-quai`, `t38-seine`, candélabres, bouquinistes).
+2. Pont Saint-Michel.
+3. Grille dorée et cour du Mai.
+4. Sainte-Chapelle et flèche, visibles par-dessus la grille.
+5. Façades du Palais (sud, tourelle, boulevard, dôme) à la place des immeubles générés.
+6. Tours de Notre-Dame et rose au bout du Marché-Neuf (décor lointain, avec `notredame`).
+
+Non repris : palissades et bâche publicitaire de chantier vues côté quai, barrières de police, personnes. Places de stationnement posées à la main (`style.garees_main`, nouveau champ de `brouillon.py`).
+
+## Sources
+- OSM et Ville (relevé `lieu.py --releve`, données brutes hors dépôt).
+- Wikipédia, « Sainte-Chapelle ».
+- Panoramax (CC BY-SA, regardées, non versées) : quai `00f6d6d6-c3cf-48e1-bd6d-5e020bcbf0ec`, `b6273178-e3ef-43bd-95e7-bf9afe4b3635`, `c7a63f53-36a9-43f3-9846-eb6bed769d9f`, `c4f9cb07-8353-4867-8a28-a95166aee54d` (juil. 2025) ; grille et chapelle `89ad2aae-92c7-4695-9943-aad47184a1c6`, `b3d5ca51-9182-447b-b0dc-848b71b12d91` (oct. 2025), `000e5fb1-d8c0-46ee-9007-14255696d033`, `69baaa23-67bb-4973-b33e-97076a728e44` ; boulevard `46b8ddd9-5947-4041-ac06-f0c3a34efa1f` ; pont `752a5f6f-f5bc-43e9-993a-77aa726a6dc9` ; Marché-Neuf `528d6a17-546e-4bc3-af12-b84039b3fac6` ; face sud `74b24ae0-12a6-461d-9dd5-dccc2bcdbb3b`.

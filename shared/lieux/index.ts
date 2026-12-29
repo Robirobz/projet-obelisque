@@ -1,11 +1,13 @@
 // Fichier généré par `python3 tools/lieux/lieu.py` depuis les fiches de tools/lieux/ : ne pas modifier à la main.
 import type { ZoneCat } from '../zones';
 import { lieu as amsterdam } from './amsterdam';
+import { lieu as arts } from './arts';
 import { lieu as augustin } from './augustin';
 import { lieu as carree } from './carree';
 import { lieu as carrousel } from './carrousel';
 import { lieu as champs } from './champs';
 import { lieu as clichy } from './clichy';
+import { lieu as colonnade } from './colonnade';
 import { lieu as elysees } from './elysees';
 import { lieu as etoile } from './etoile';
 import { lieu as fayette } from './fayette';
@@ -23,10 +25,13 @@ import { lieu as maubeuge1 } from './maubeuge1';
 import { lieu as maubeuge2 } from './maubeuge2';
 import { lieu as maubeuge3 } from './maubeuge3';
 import { lieu as maubeuge4 } from './maubeuge4';
+import { lieu as notredame } from './notredame';
 import { lieu as opera } from './opera';
+import { lieu as orfevres } from './orfevres';
 import { lieu as paix } from './paix';
 import { lieu as peletier } from './peletier';
 import { lieu as pepiniere } from './pepiniere';
+import { lieu as pontneuf } from './pontneuf';
 import { lieu as quai } from './quai';
 import { lieu as rivoli } from './rivoli';
 import { lieu as rohan } from './rohan';
@@ -76,5 +81,10 @@ export const LIEUX: ZoneCat[] = [
 ].sort((a, b) => a.rang - b.rang).map(l => l.zone);
 
 export const HORS_JEU: ZoneCat[] = [
+  arts,
+  colonnade,
+  notredame,
+  orfevres,
   paix,
+  pontneuf,
 ].sort((a, b) => a.rang - b.rang).map(l => l.zone);
