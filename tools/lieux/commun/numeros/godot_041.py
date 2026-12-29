@@ -31,7 +31,7 @@ LIGNES = {
     'pinson': ('GO', 250, 3.6, 'majouja', 'MAJOUJA', 'tables', 'T', 'G', dict(c=(40, 70, 54)))}
 
 NUIT, SAPIN, CREME = (30, 33, 44), (40, 70, 54), (238, 226, 196)
-ORANGE, ENCRE, RAIE, BLANC = (228, 126, 30), (24, 14, 8), (54, 60, 126), (232, 232, 230)
+ORANGE, ENCRE, RAIE, BLANC = (240, 118, 40), (24, 14, 8), (54, 60, 126), (232, 232, 230)
 
 # « Batsha » à nous : pleins et empattements, x de gauche à droite, hauteur 1 = la capitale, bas de casse à 0,66 ; (avance, formes)
 # r : rectangle ; t : trait (points, épaisseur) ; o : anneau (centre, rayons, épaisseurs de côté et de dessus, part gardée à droite de x)
@@ -65,11 +65,11 @@ def images():
     """Les plaques des deux devantures, pour la feuille des boutiques."""
     r = {'godot041-nuit': uni(NUIT), 'godot041-sapin': uni(SAPIN), 'godot041-creme': uni(CREME)}
     # la planchette : bois orange à veines, nom noir
-    t = Panneau(1.3, 0.6, 100, ORANGE)
-    for k in range(14): z = 0.02 + 0.041 * k; t.rect(0, z, 1.3, z + 0.008 + 0.006 * (k % 3), ((206, 104, 20), (238, 142, 42), (214, 112, 24))[k % 3])
-    serifs(t, 0.65, 0.14, 0.34, 'Batsha', ENCRE); r['godot041-planche'] = t.fini()
-    s = Panneau(3.9, 0.2, 40, BLANC)                                                 # la toile du store : une laize sur deux bleue
-    for k in range(0, 17, 2): s.rect(k * 3.9 / 17, 0, (k + 1) * 3.9 / 17, 0.2, RAIE)
+    t = Panneau(1.1, 0.5, 150, ORANGE)
+    for k in range(14): z = 0.015 + 0.034 * k; t.rect(0, z, 1.1, z + 0.007 + 0.005 * (k % 3), tuple(min(255, v + (-22, 14, -14)[k % 3]) for v in ORANGE))
+    serifs(t, 0.55, 0.133, 0.234, 'Batsha', ENCRE); r['godot041-planche'] = t.fini()
+    s = Panneau(3.9, 0.2, 100, BLANC)                                                # la toile du store : 17 bandes blanches, comme sur la photo
+    for k in range(0, 33, 2): s.rect(k * 3.9 / 33, 0, (k + 1) * 3.9 / 33, 0.2, RAIE)
     r['godot041-store'] = s.fini()
     a = Panneau(0.56, 0.8, 70, (24, 26, 34))                                          # l'affiche de la vitre : petit store orange et blanc à festons, des lignes
     for k in range(7): c = ((226, 92, 50), BLANC)[k % 2]; a.rect(0.08 * k, 0.69, 0.08 * k + 0.08, 0.79, c); a.d.ellipse([*a.P(0.08 * k, 0.73), *a.P(0.08 * k + 0.08, 0.65)], fill=c)
@@ -109,7 +109,7 @@ def batsha(F, s0, s1, H):
     bois(0, 4.0, zh, H - 0.08); F.bloc(s0, s1, 0.0, 0.16, H - 0.08, H, NUIT, 'fh')
     F.joue(s0, -0.02, 0.1, 0, H - 0.08, NUIT, -1); F.joue(s1, -0.02, 0.1, 0, H - 0.08, NUIT, 1)
     # planchette, puis le store : sa pente et son lambrequin dans la même toile
-    F.mur(X(2.2), X(3.5), H - 0.67, H - 0.09, 0.13, 'godot041-planche')
+    F.mur(X(2.42), X(3.52), H - 0.62, H - 0.12, 0.13, 'godot041-planche')
     zb, zt, d1, a, b = 2.42, H - 0.7, 0.55, X(0.02), X(3.86); u0, u1, v0, v1 = F.R.uv('godot041-store', 0, 1, 0, 1)
     F.E._verser(F.E.rasant, [F.q(a, d1, zb), F.q(b, d1, zb), F.q(b, 0.11, zt), F.q(a, 0.11, zt)], (*F.jour, 0), None, uv=[(u0, v0), (u1, v0), (u1, v1), (u0, v1)])
     F.mur(a, b, zb - 0.2, zb, d1, 'godot041-store')
