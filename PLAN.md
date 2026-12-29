@@ -41,6 +41,12 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 | T778 | Intérieur partagé : café, salon de thé | review | builder-interieur | Environ 65 boutiques. `metier_cafe.py` : 38 pièces, trois genres (zinc, coffee shop, salon de thé), mur du fond au choix. Paquet 390 428 octets, atlas 2,19 Mio ; bancs 4 675 et 4 966 triangles. Aucune adresse, rien vu au soleil ni sur iPhone ; aucun essai de rendu. B1169, B1170 non utilisés |
 | T779 | Intérieur partagé : beauté, parfumerie | review | builder-interieur | Métier `beaute`, sans adresse encore : 32 pièces, 246 932 octets, atlas 1,95 Mio, deux décors (`clair`, `ancien`), matières au choix. Banc : 4,5 m 4 407 triangles dedans, 11 m 4 470 (plafond 4 500). Reste : bouchons un peu pixelisés à 3 m, travées reprises au-delà de 8,28 m, `gradin-ancien` lourd (1 712). `devantures-hd.md`, « La beauté ». B1171, B1172 non utilisés |
 | T780 | Intérieur partagé : bijoux et montres | review | builder-interieur | Métier `bijoux`, 48 pièces, deux styles (joaillier feutré, boutique de montres claire), aucune adresse encore. 4 452 triangles dedans au plus (démonstrations de 4,6 et 10,6 m), 2,43 Mio, 290 372 octets. Vu au banc, à l'ombre seulement. `devantures-hd.md`, « Bijoux et montres ». B1173 et B1174 non utilisés |
+| T840 | Intérieur partagé : chaussures | doing | builder-interieur | Métier `chaussures`, environ 30 boutiques, sans adresse encore, comme T777 à T780 : deux ambiances, mêmes bornes (propriétaire, 29 déc.). |
+| T841 | Intérieur partagé : opticien | doing | builder-interieur | Métier `opticien`, environ 30 boutiques, sans adresse encore, comme T777 à T780 : deux ambiances, mêmes bornes (propriétaire, 29 déc.). |
+| T842 | Intérieur partagé : hall d'hôtel | doing | builder-interieur | Métier `hotel`, environ 40 adresses, sans adresse encore, comme T777 à T780 : deux ambiances, mêmes bornes (propriétaire, 29 déc.). |
+| T843 | Intérieur partagé : épicerie, primeur, bio | doing | builder-interieur | Métier `epicerie`, environ 25 boutiques, sans adresse encore, comme T777 à T780 : deux ambiances, mêmes bornes (propriétaire, 29 déc.). |
+| T844 | Intérieur partagé : pharmacie | doing | builder-interieur | Métier `pharmacie`, environ 15 boutiques, sans adresse encore, comme T777 à T780 : deux ambiances, mêmes bornes (propriétaire, 29 déc.). |
+| T845 | Intérieur partagé : chocolatier | doing | builder-interieur | Métier `chocolatier`, environ 15 boutiques, sans adresse encore, comme T777 à T780 : deux ambiances, mêmes bornes (propriétaire, 29 déc.). |
 
 ## Rues en cours
 
