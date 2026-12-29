@@ -3,14 +3,14 @@
 import { readFileSync } from 'node:fs';
 // @ts-expect-error module Node, absent des types du client
 import vm from 'node:vm';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { poserTextes, scriptTextes } from '../src/jeu/vite-textes';
 import { JEU, PAGE, type Langue } from '../src/jeu/textes';
 import { ordinal } from '../src/jeu/langue';
 import { deNom } from '../../shared/names';
 import { EMOTES } from '../../shared/emote';
 import { GENRES } from '../../shared/montures';
-import { EPREUVES } from '../../shared/stade';
+import { EPREUVES, TRACES } from '../../shared/stade';
 import { VITESSE } from '../../shared/vitesse';
 import { QUAIS } from '../../shared/foire';
 
@@ -67,10 +67,45 @@ describe('T751 : le fichier de traduction', () => {
     const noms = readFileSync(new URL('../src/emotes.ts', import.meta.url), 'utf8').match(/NOMS_EMOTES: Cle\[\] = \[([^\]]*)\]/)![1].match(/\w+/g) as string[];
     expect(noms.map((k: string) => TOUS[k].fr)).toEqual([...EMOTES]);
   });
+  it('les noms de pistes du menu des courses sont traduits, sans toucher à shared/', () => {
+    for (const e of EPREUVES) {
+      const x = TOUS[`${e.id}Piste`];
+      expect(x.fr).toBe(TRACES[e.trace].nom);
+      for (const l of LANGUES.filter(l => l !== 'fr')) expect(x[l], `${e.id} ${l}`).not.toBe(x.fr);
+    }
+    expect(readFileSync(new URL('../src/jeu/stade.ts', import.meta.url), 'utf8')).not.toMatch(/TRACES\[[^\]]*\]\.nom/);
+  });
   it('les rangs et le « de » élidé', () => {
     expect([1, 2, 3, 4, 11, 12, 13, 21].map(n => ordinal(n, 'en'))).toEqual(['1st', '2nd', '3rd', '4th', '11th', '12th', '13th', '21st']);
     expect([ordinal(1, 'fr'), ordinal(2, 'fr'), ordinal(1, 'de'), ordinal(3, 'it'), ordinal(2, 'pt'), ordinal(2, 'ru'), ordinal(2, 'zh')]).toEqual(['1er', '2e', '1.', '3º', '2º', '2-е', '2']);
     expect(JEU.calinNom.fr.replace('{nom}', deNom('Alice'))).toContain('Câlin d’Alice');
+  });
+});
+
+describe('T751 : fractions et unités en arabe (de droite à gauche)', () => {
+  const enLangue = async (lang: string) => {
+    vi.stubGlobal('document', { documentElement: { lang } });
+    vi.resetModules();
+    const m = await import('../src/jeu/langue');
+    vi.unstubAllGlobals();
+    return m;
+  };
+  it('une suite de nombres ou une vitesse reste un seul bloc de gauche à droite', async () => {
+    const { t, bloc } = await enLangue('ar');
+    const fraction = /\u2066\u20681\u2069 ?\/ ?\u20685\u2069\u2069/;
+    expect(t('tourCompte', { a: 1, b: 5 })).toMatch(fraction);
+    expect(t('tourBarre', { a: 1, b: 5 })).toMatch(fraction);
+    expect(t('loopingAccelere', { but: 60 })).toContain('\u2066\u206860\u2069 km/h\u2069');
+    expect(bloc('0 km/h')).toBe('\u20660 km/h\u2069');
+  });
+  it('rien n’est ajouté dans les autres langues', async () => {
+    const { t, bloc } = await enLangue('de');
+    expect(t('tourCompte', { a: 1, b: 5 }) + bloc('0 km/h')).not.toMatch(/[\u2066-\u2069]/);
+  });
+  it('la ligne de course isole de même la place et la vitesse', () => {
+    const src = readFileSync(new URL('../src/jeu/stade.ts', import.meta.url), 'utf8');
+    expect(src).toContain('bloc(`${rang(classe)} / ${e.coureurs}`)');
+    expect(src).toContain('bloc(`${Math.round(v * 3.6)} km/h`)');
   });
 });
 

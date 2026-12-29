@@ -8,9 +8,13 @@ export const LANGUE: Langue = ecrite && ecrite in JEU.toi ? ecrite as Langue : '
 export type Cle = keyof typeof JEU;
 /** Une valeur insérée dans une phrase ; en arabe (de droite à gauche), isolée pour que pseudo, temps ou « km/h » gardent leur ordre. */
 const isoler = (x: string): string => LANGUE === 'ar' ? `\u2068${x}\u2069` : x;
+/** « 1 / 8 », « 42 km/h » : en arabe, le tout se lit de gauche à droite, sinon les nombres et l'unité s'inversent. */
+export const bloc = (x: string): string => LANGUE === 'ar' ? `\u2066${x}\u2069` : x;
+/** Les mêmes suites dans un texte à trous : « {a}/{b} », « {but} km/h ». */
+const SUITES = /\{\w+\}(?:(?: ?\/ ?\{\w+\})+| km\/h)/g;
 /** Le texte `cle`, ses `{variables}` remplacées. */
 export function t(cle: Cle, v: Record<string, string | number> = {}): string {
-  return JEU[cle][LANGUE].replace(/\{(\w+)\}/g, (tout, k: string) => (k in v ? isoler(String(v[k])) : tout));
+  return JEU[cle][LANGUE].replace(SUITES, bloc).replace(/\{(\w+)\}/g, (tout, k: string) => (k in v ? isoler(String(v[k])) : tout));
 }
 
 /** « 1er », « 2nd », « 3. » : le rang d'arrivée. */
