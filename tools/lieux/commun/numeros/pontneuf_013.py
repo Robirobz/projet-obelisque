@@ -25,7 +25,7 @@ LIEU = 'pontneuf'
 PIERRE, TRAIT = (198, 192, 168), (150, 143, 122)
 TOILE, ENCRE, BOIS, BOIS2, GLACE, CREME, BLANC = (190, 186, 170), (44, 40, 38), (52, 34, 26), (78, 54, 40), (32, 31, 28), (232, 222, 192), (236, 236, 230)
 NO_SO = (0.4, 10.7)                        # du coin sud-ouest au coin nord-ouest du pavillon (`masses[0].poly` de la fiche) : le côté ouest
-BOISERIE, GRIS = (104, 74, 50), (138, 138, 134)
+BOISERIE = (104, 74, 50)
 R_ARC, R_INT, FOND = 1.3, 0.93, -0.36      # arc de la fiche (demi-largeur 1,3), bord bas du lambrequin, retrait du fond (les baies ordinaires sont à -0,38 et -0,43)
 
 
@@ -128,7 +128,7 @@ def images():
     r['pontneuf013-toile'] = w.fini()
     b = Panneau(3.3, 0.3, 120, (198, 198, 193))
     for k in range(20): b.d.ellipse([*b.P(k * 0.165 + 0.005, 0.07), *b.P(k * 0.165 + 0.16, -0.07)], fill=(186, 186, 181))
-    b.baton(0.5, 2.05, 0.11, 0.11, 'RAPHAEL BEDOS', GRIS, 0.13, 0.0, 0.45); b.rect(1.135, 0.235, 1.15, 0.25, GRIS); b.rect(1.17, 0.235, 1.185, 0.25, GRIS)
+    b.baton(0.4, 2.2, 0.085, 0.15, 'RAPHAEL BEDOS', ENCRE, 0.17, 0.0, 0.45); b.rect(1.135, 0.25, 1.157, 0.272, ENCRE); b.rect(1.177, 0.25, 1.199, 0.272, ENCRE)
     r['pontneuf013-bedos'] = b.fini()
     g = Panneau(2.6, 2.3, 48, BOISERIE); g.rect(0.22, 0.55, 1.62, 2.2, GLACE); g.rect(1.78, 0.12, 2.42, 2.2, GLACE); g.rect(0.22, 0.1, 1.62, 0.44, (80, 54, 36)); g.rect(0.3, 0.16, 1.54, 0.38, (122, 88, 60))
     for a, z in ((0.3, 0.75), (1.82, 0.9)): g.d.line([g.P(a, z), g.P(a + 0.35, z + 1.2)], fill=(52, 60, 66), width=round(0.09 * g.k))

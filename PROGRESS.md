@@ -9774,6 +9774,15 @@ Relevé, portes, dimensions et reste à dessiner : `docs/details-orfevres.md`. L
 - **Essais** : `t826-facades` (creux des 35 arcades au rayon, 16 devantures et leur store avec un témoin sans, table de `commerces.md`, branchement) ; les deux premiers échouent sur le paquet v5.
 - **Pas mesuré** : temps par image, iPhone, suites de rendu, vitest entier.
 
+### T826, assemblage des devantures closes (v7, 29 déc. 2026)
+
+- **Assemblées** : `numeros/arcole_023.py` (Galerie Notre Dame, Aux Tours de Notre-Dame) et `numeros/cloitre_008.py` (La Rosace, Au Jongleur de Notre Dame), reconnues par le témoin avant l'assemblage. Témoin du relevé : sans ces deux fichiers, le lieu rebâti est identique à v6, à l'octet près.
+- **Coût**, v6 puis v7 (`lieu.mjs`, au pire) : triangles 54 382 puis 54 316 ; appels 23 puis 25 ; octets 1 577 704 puis 1 640 296 ; textures 19,4 puis 21,1 Mio.
+- **Feuille des boutiques** : `ranger` part du plus haut et empilait mal cinq bandeaux longs ; `Boutiques.serrer` range la feuille couchée, 1024 × 256 au lieu de 1024 × 336 (21,5 Mio avant), aucun texel changé. Seulement pour ce lieu.
+- **Jour de biais** : au 23, rue d'Arcole, on voyait la rue à travers la façade entre une glace et son poteau en saillie. Un fond sombre par boutique (`vraie`, quatre quadrilatères), dessin des numéros inchangé ; essai au rayon dans `t826-facades`, rouge sur le paquet sans fond.
+- **Surcoût de la première planche** : B1332 (le numéro B1310 annoncé est pris par T890, sur une autre branche).
+- **Pas mesuré** : temps par image, iPhone, suites de rendu, vitest entier.
+
 ## T823 : `colonnade`, étape 1, volumes, lumière et sol (29 décembre)
 
 - Constructeur `commun/colonnade.py` sur `Brouillon` : faces rangées en trois lumières (soleil, ombre, creux) d'après le soleil du lieu et les ombres portées ; façade est entièrement à l'ombre l'après-midi, d'où des gains chauds. Un dessus de pierre à l'ombre prend la normale du mur : sinon il vire au bleu du ciel.
@@ -10113,3 +10122,24 @@ Relevé, portes, dimensions et reste à dessiner : `docs/details-orfevres.md`. L
 - **Catalogue** : `arts` était déjà au catalogue, sur la carte (deux noms) et au niveau 16. Ajouté : liste des lieux ouverts de `zones.md`, `README.md` (36 lieux en jeu : 48 fiches moins les 12 de `HORS_JEU`), ligne `rue:arts` de « Rues en cours », `docs/lieux/arts.md`.
 - **À accorder avec `pontneuf`** : sa fiche garde la porte provisoire (1500 ; -63), normale (0,968 ; 0,25) ; `arts` a tranché (1500 ; -63,6), normale (0,967 ; 0,254).
 - Non vérifié : iPhone, temps d'image, nuit, neige, jeu en ligne ; aucune suite de rendu, pas de vitest entier.
+
+## T823 : `colonnade`, étape 7, les traversées de la porte (29 décembre)
+
+`client/test/t823-traversees.test.mjs`, 17 essais (184 s mesurées), sur le banc de `t822` ; aucun paquet, fiche ni code de jeu touché.
+
+- Passage `carree` et `colonnade`, à pied et en sprint, dans les deux sens : de face, en biais, demi-tour sur la porte et dans la voûte ; poussé en travers, le corps reste en deçà des murs.
+- Ouverture : parti à 130 m dans `louvre` (le carrefour charge à 90 m), la Colonnade s'ouvre à 199 à 207 m de sa porte, avant l'entrée dans la cour. Depuis la Colonnade, aucun point n'est à plus de 150 m de la porte : la cour et le `louvre` restent chargés, il n'y a pas d'ouverture à juger dans ce sens.
+- Serveur d'un niveau sous celui du lieu (lu au catalogue) : fermé.
+- Voitures : aucune aire roulante, aucune voiture garée, le relais les refuse ; venue du `louvre`, elle s'arrête à l'entrée de la cour, sans atteindre la porte de la Colonnade.
+- Sud, vers `pontneuf` : aucune porte au catalogue ; la rangée de bornes arrête marcheur et sprinteur, dessinée à moins de 1,2 m.
+- Échecs provoqués puis défaits : solide dans la voûte, aire élargie, bornes du sud ôtées et aire allongée, maille `colonnade-mobilier1` ôtée, carrefour vidé, `carree` sans `pietons`, garde du niveau neutralisée, aire du lieu allongée au catalogue.
+- Aucun défaut de géométrie trouvé. Aucun test de rendu lancé, rien vérifié sur iPhone.
+## T824 : `pontneuf`, assemblage des vraies devantures (29 décembre)
+
+- Paquet v7 : quatre clefs dessinées sur 58 (13, place du Pont-Neuf ; 15 et 19, place Dauphine). 50 949 triangles au pire (50 771 en v6), 28 appels (27), 15,5 Mio de textures (12,3), 1 232 308 octets (1 170 296).
+- **Relief versé deux fois** (B1306, B1308, B1326 : le même défaut) : `boutiques_dauphine.py` demandait `rendre(nom, False)`, qui donne un maillage `<lieu>-boutiques-relief`, alors que ce relief est déjà écrit dans les volumes du lieu (`B.V`). Mesuré sur le paquet fautif : 3 844 triangles dans ce maillage, dont 3 751 retrouvés à l'identique (au cm) dans les volumes. Corrigé (`True`), maillage disparu. Essai dans `t824-facades.test.mjs`, rouge sur le paquet fautif. `orfevres` passe par le même fichier : il suffit de le rebâtir.
+- **Feuille des glaces** : retirée du paquet quand aucun numéro ne pose de glace (`z-vitrine`).
+- **Lettres** : Bedos foncé, seuil de contraste revenu à 80 ; le nom du store de gauche du 19 élargi et en lettres pleines (contour essayé en deux épaisseurs : empâté dans les deux cas). Essai « aucun nom n'est écrasé » : chasse entre 0,8 et 1,05, elle était d'environ 0,44.
+- **Pierre** : `facade_dauphine.pierre_rez` repeint les cases `z_refend` et `z_enduit` pour ce lieu seul, puis rend les teintes d'origine, que `orfevres` partage. Premier ton trop jaune au soleil sur le pavillon, adouci.
+- Vues avant et après : `lieu.mjs --vue`, six poses ; appels 41 à 48 contre 40 à 47 ; triangles 76 092 à 95 129 contre 75 914 à 94 951. Sur la dernière prise, le pavillon est sous l'ombre d'un nuage du jeu (vérifié : d'une prise à l'autre, seule la feuille des devantures a changé dans le paquet).
+- Non fait : tests de rendu, temps d'image, vitest entier, iPhone.
