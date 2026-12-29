@@ -1,5 +1,5 @@
 // Passage secret (T64a) : près de la porte de la cabine marquée d'arc-en-ciel, le bouton MONTER (#enter, touche E / Entrée)
-// devient ENTRER (RETOUR À PARIS dans la place de nuit). Un appui lance la séquence : la porte s'ouvre, on entre, elle se
+// devient ENTRER (QUITTER dans la place de nuit). Un appui lance la séquence : la porte s'ouvre, on entre, elle se
 // referme, l'écran s'éteint sur un choc sourd puis un grondement, une lumière colorée paraît sous la porte, le titre, et l'on
 // ressort de la même cabine dans l'autre monde. Les commandes sont gelées pendant la séquence (durée fixe, DUREE_PASSAGE) ;
 // un coup ou une chute avant d'avoir franchi le seuil l'annule. Le monde de nuit est propre à chaque téléphone.
@@ -60,7 +60,7 @@ function commencer(): void {
   // le titre n'est écrit dans la page qu'au passage : rien ne le trahit avant d'avoir franchi la porte ; celui du retour reste le nom du monde quitté
   const but = vers(), [a, b] = TITRES[but === 'jour' ? monde : but]; ecran.firstElementChild!.textContent = a; ecran.lastElementChild!.textContent = b; ecran.classList.toggle('givre', ici.n === GIVREE); ecran.classList.toggle('gp', ici.n === COURSE);
 }
-// T733 : « Retour à Paris » depuis la course, à pied devant la cabine
+// T733 : « Quitter » touché pendant la course, à pied devant la cabine
 brancherGp(() => { ici = PORTES_[2]; commencer(); });
 function finir(): void {
   t = -1; setAbri(false); vuePassage?.ouvrir(0, ici.n); vuePassage?.lueur(0, 0, ici.n); renderer.toneMappingExposure = expoBase();
@@ -72,8 +72,8 @@ basculerNuit(scene, renderer, false);   // retient l'exposition, le ciel et la b
 ajouterUsageMonter({
   pret: () => pret,
   prend: () => { if (t >= 0) return true; if (!pret || enEntree()) return false; commencer(); return true; },
-  libelle: () => vers() !== 'jour' ? 'ENTRER' : 'RETOUR À PARIS',
-  aria: () => vers() !== 'jour' ? 'Entrer' : 'Retour à Paris',
+  libelle: () => vers() !== 'jour' ? 'ENTRER' : 'QUITTER',
+  aria: () => vers() !== 'jour' ? 'Entrer' : 'Quitter',
   icone: 'porte',
 });
 

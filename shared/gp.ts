@@ -21,7 +21,7 @@ export const peutPartir = (prets: number, attente: number): boolean => prets >= 
 export function texteAttente(prets: number, attente: number, souci: string): [string, string] {
   const reste = Math.ceil(ATTENTE_LIEUX - attente), fin = souci && ` (${souci})`;
   return reste > 0 ? [`CIRCUIT ${prets}/${LIEUX.length}`, `Chargement du décor, encore ${reste} s au plus${fin}`]
-    : ['CIRCUIT INDISPONIBLE', `Le décor n'arrive pas : revenez à Paris, ou patientez, il est redemandé${fin}`];
+    : ['CIRCUIT INDISPONIBLE', `Le décor n'arrive pas : touchez QUITTER, ou patientez, il est redemandé${fin}`];
 }
 /** Feux de départ : secondes de décompte avant le vert (les cinq feux s'allument un à un, un par seconde, puis s'éteignent). */
 export const DECOMPTE = 6, FEUX = 5;

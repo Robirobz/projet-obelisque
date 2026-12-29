@@ -6,6 +6,7 @@
 import { enGp, fixerGp } from './gp-etat';
 import { collideCars, F1_CAR, stepCar, type CarInput, type CarState } from '@shared/car';
 import { BARRIERES, classement, COULOIR, distanceCouloir, FEUX, feuxAllumes, feuxVerts, grille, LIEUX, nouvelleCourse, peutPartir, piloter, stepCourse, texteAttente, TOURS, type Course } from '@shared/gp';
+import { INDISPONIBLE, nouveauDrs, ouvrirDrs, OUVERT, reglageDrs, stepDrs } from '@shared/drs';
 import { COURSE, devantPorte, ARRET, HOTE, TOUTES_CABINES } from '@shared/passage';
 import { poserRuban, STATICS } from '@shared/world';
 import { desinscrire, inscrire } from '@shared/zones';
@@ -16,9 +17,11 @@ import { decorGp, RUBAN, type DecorGp } from '../decor/gp';
 import type { PaquetZone } from '../zones/paquet';
 import { carteGp, type CarteGp } from './gp-carte';
 import { fmtTime } from '@shared/lap';
-import { ai, body, cars, DT, el, fleetColors, fleetModels, meBody, scene, walker } from './monde';
+import { ai, body, cars, DT, el, fleet, fleetColors, fleetModels, meBody, scene, walker } from './monde';
 import { ajouterUsageMonter, auVolant, driving, leaveCarTo, mode } from './voiture';
 import { ding } from '../audio';
+import { readCarInput } from '../input';
+import { reglerF1 } from '../tuning';
 import { neuve } from './explosions';
 import { hypot } from '@shared/maths';
 
@@ -38,6 +41,27 @@ let autosAvant: { x: number; y: number; h: number }[] = [], circuAvant: { x: num
 const modelesAvant: number[] = [], teintesAvant: number[] = [];
 const autos: CarState[] = [], entrees: CarInput[] = Array.from({ length: PILOTES_IA }, () => ({ steer: 0, throttle: 0, brake: 0, handbrake: false }));
 
+// T757 : le DRS de chacun, ses commandes du pas, et l'ouverture dessinée de son volet (0 fermé, 1 ouvert, en VOLET_T secondes)
+const VOLET_T = 0.15, gaz = new Float32Array(PILOTES_IA + 1), frein = new Float32Array(PILOTES_IA + 1), volets = new Float32Array(PILOTES_IA + 1);
+let drs = nouveauDrs();
+const place = (k: number): number => k === 0 ? F1_SLOT : cars.length + k - 1;
+function sansDrs(): void { drs = nouveauDrs(); reglerF1(F1_CAR); volets.fill(0); for (let k = 0; k <= PILOTES_IA; k++) fleet.volet(place(k), 0); }
+function pasDrs(c: Course): void {
+  const moi = readCarInput(); gaz[0] = moi.throttle; frein[0] = moi.brake;
+  for (let k = 1; k <= PILOTES_IA; k++) { gaz[k] = entrees[k - 1].throttle; frein[k] = entrees[k - 1].brake; }
+  stepDrs(drs, c, gaz, frein, DT); reglerF1(reglageDrs(drs, 0));
+  for (let k = 0; k <= PILOTES_IA; k++) {
+    const but = drs.etat[k] === OUVERT ? 1 : 0; if (volets[k] === but) continue;
+    volets[k] = but ? Math.min(1, volets[k] + DT / VOLET_T) : Math.max(0, volets[k] - DT / VOLET_T); fleet.volet(place(k), volets[k]);
+  }
+}
+/** Mon DRS, pour son bouton (actions/drs.ts) : son état (shared/drs.ts), −1 quand je ne cours pas. */
+export const monDrs = (): number => course && course.pilotes[0].fini === Infinity ? drs.etat[0] : -1;
+export function ouvrirMonDrs(): void {
+  if (monDrs() <= INDISPONIBLE) return;
+  const moi = readCarInput(); if (ouvrirDrs(drs, 0, moi.throttle, moi.brake)) reglerF1(reglageDrs(drs, 0));
+}
+
 export function entrerGp(): void {
   if (enGp()) return; fixerGp(true); course = null; prets = attente = 0; souci = '';
   autosAvant = cars.map(c => ({ x: c.s.x, y: c.s.y, h: c.s.h }));
@@ -49,7 +73,7 @@ export function entrerGp(): void {
   decor.montrer(true); body.classList.add('gp');
 }
 export function sortirGp(): void {
-  if (!enGp()) return; fixerGp(false); course = null;
+  if (!enGp()) return; fixerGp(false); course = null; sansDrs();
   for (const b of BARRIERES) { const i = STATICS.indexOf(b); if (i >= 0) STATICS.splice(i, 1); }
   // T737b : le lieu de la cabine se remonte avec ses arbres pendant l'écran noir du retour ; jeu/passage.ts le relâche ensuite
   desinscrire(COULOIR.nom); garderZones([HOTE]); poserRuban(0);
@@ -62,7 +86,7 @@ function poser(s: CarState, x: number, y: number, h: number): void { s.x = x; s.
 
 /** La grille et le décompte. */
 function partir(): void {
-  course = nouvelleCourse(); vert = false; insisterGardees(true); neuve(F1_SLOT); hud.classList.remove('fini'); dernier = '';
+  course = nouvelleCourse(); vert = false; insisterGardees(true); neuve(F1_SLOT); sansDrs(); hud.classList.remove('fini'); dernier = '';
   course.grille.forEach((rang, k) => {
     const g = grille(rang);
     if (k === 0) { const c = cars[F1_SLOT]; poser(c.s, g.x, g.y, g.h); c.px = g.x; c.py = g.y; c.ph = g.h; }
@@ -88,10 +112,10 @@ export function stepGp(): void {
       if (vert) insisterGardees(false);
     }
   }
-  for (let k = 1; k <= PILOTES_IA; k++) { const s = autos[k]; if (c.ph !== 'feux') stepCar(s, piloter(c, autos, k, F1_CAR, DT, entrees[k - 1]), F1_CAR, DT); ai[k - 1].v = hypot(s.vx, s.vy); }
+  for (let k = 1; k <= PILOTES_IA; k++) { const s = autos[k]; if (c.ph !== 'feux') { const f1 = reglageDrs(drs, k); stepCar(s, piloter(c, autos, k, f1, DT, entrees[k - 1]), f1, DT); } ai[k - 1].v = hypot(s.vx, s.vy); }
   // mêmes chocs de carrosserie pour tous ; ni dégâts ni explosion en course
   for (let a = 0; a < autos.length; a++) for (let b = a + 1; b < autos.length; b++) collideCars(autos[a], autos[b], F1_CAR);
-  stepCourse(c, autos, DT, vert);
+  stepCourse(c, autos, DT, vert); pasDrs(c);
   if (feuxVerts(c)) decor.allumer(FEUX, true); else decor.allumer(feuxAllumes(c));
   carte.suivre(autos);
   afficher(c);
@@ -121,7 +145,7 @@ function afficher(c: Course): void {
   }
 }
 
-/** Au chargement : le décor (caché), l'écran et ses boutons. « Retour à Paris » pose le joueur à pied devant la cabine, d'où le
+/** Au chargement : le décor (caché), l'écran et ses boutons. « Quitter » pose le joueur à pied devant la cabine, d'où le
  *  passage le ramène (`rentrer`, fourni par jeu/passage.ts). MONTER ne sert à rien en course. */
 export function brancherGp(rentrer: () => void): void {
   decor = decorGp(scene);
@@ -130,7 +154,7 @@ export function brancherGp(rentrer: () => void): void {
   const quitter = (): void => {
     if (!enGp() || !course) return;
     const cab = TOUTES_CABINES[COURSE], p = devantPorte(cab, ARRET);
-    leaveCarTo(p.x, p.y, cab.h + Math.PI); meBody.down = meBody.stag = 0; walker.vx = walker.vy = 0; course = null;
+    leaveCarTo(p.x, p.y, cab.h + Math.PI); meBody.down = meBody.stag = 0; walker.vx = walker.vy = 0; course = null; sansDrs();
     body.classList.remove('gp'); hud.classList.remove('fini', 'depart'); rentrer();
   };
   el('gpEncore').onclick = () => { if (enGp() && course) partir(); };

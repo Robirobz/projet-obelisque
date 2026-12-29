@@ -8,16 +8,17 @@ import { deblayer } from '../src/zones/deblai';
 import { deBase64, decompresser, lirePaquet } from '../src/zones/paquet';
 import { avancer, cycleNeuf, type Entree } from '../src/zones/cycle';
 import { decorGp } from '../src/decor/gp';
-import { GROUPES, publicGp, spectateurs } from '../src/decor/gp-public';
+import { GROUPES, MARCHE, PORTEURS, publicGp, spectateurs } from '../src/decor/gp-public';
 
 const textes = import.meta.glob('../public/zones/*.txt', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
 const lire = async (n: string) => { const cat = ZONES.find(z => z.nom === n)!; return lirePaquet(await decompresser(deBase64(textes[`../public/zones/${nomPaquet(cat)}`])), cat); };
 
 describe('T737b : le public du Grand Prix', () => {
   const gens = spectateurs();
-  it('quelques dizaines de personnes, la moitié à la ligne de départ, toutes derrière la barrière et tournées vers la piste', () => {
-    expect(gens.length).toBeGreaterThanOrEqual(45); expect(gens.length).toBeLessThanOrEqual(GROUPES.reduce((n, g) => n + g.n, 0)); expect(gens.length).toBeLessThanOrEqual(64);
-    expect(gens.filter(g => Math.hypot(g.x - pose(DEPART_S).x, g.y - pose(DEPART_S).y) < 45).length).toBeGreaterThanOrEqual(20);
+  it('près de deux cents personnes, serrées à la ligne de départ, des deux côtés, toutes derrière la barrière et tournées vers la piste', () => {
+    expect(gens.length).toBeGreaterThanOrEqual(200); expect(gens.length).toBeLessThanOrEqual(GROUPES.reduce((n, g) => n + g.n, 0)); expect(gens.length).toBeLessThanOrEqual(240);
+    for (const cote of [-1, 1]) expect(gens.filter(g => projeter(g.x, g.y).ecart * cote > 0).length).toBeGreaterThan(70);
+    expect(gens.filter(g => Math.hypot(g.x - pose(DEPART_S).x, g.y - pose(DEPART_S).y) < 45).length).toBeGreaterThanOrEqual(34);
     for (const g of gens) {
       const d = distanceCouloir(g.x, g.y), q = projeter(g.x, g.y), p = pose(q.s), vers = Math.atan2(p.y - g.y, p.x - g.x);
       expect(d).toBeGreaterThan(0.25); expect(d).toBeLessThan(1.8); expect(Math.abs(q.ecart)).toBeGreaterThan(bordure(q.s)); expect(Math.cos(g.h - vers)).toBeGreaterThan(0.85);
@@ -31,12 +32,31 @@ describe('T737b : le public du Grand Prix', () => {
   });
   it('un seul maillage immobile, léger, les pieds au sol, les têtes à hauteur d\'homme et des bras levés', () => {
     const m = publicGp(), g = m.geometry; g.computeBoundingBox(); const b = g.boundingBox!;
-    expect(m.count).toBe(1); expect(g.index!.count / 3).toBeLessThan(16000); expect(g.index!.count / 3).toBeGreaterThan(gens.length * 80);
-    expect(b.min.y).toBeGreaterThan(0.05); expect(b.min.y).toBeLessThan(0.15); expect(b.max.y).toBeGreaterThan(2); expect(b.max.y).toBeLessThan(2.6);
+    expect(m.count).toBe(1); expect(g.index!.count / 3).toBeLessThan(40000); expect(g.index!.count / 3).toBeGreaterThan(gens.length * 80);
+    expect(b.min.y).toBeGreaterThan(0.05); expect(b.min.y).toBeLessThan(0.15); expect(b.max.y).toBeGreaterThan(3.5); expect(b.max.y).toBeLessThan(4.6);
     for (const v of g.getAttribute('position').array) if (!Number.isFinite(v)) throw new Error('sommet perdu');
-    // personne ne déborde sur la piste, bras compris
-    const p = g.getAttribute('position'); for (let i = 0; i < p.count; i += 3) expect(distanceCouloir(p.getX(i), -p.getZ(i))).toBeGreaterThan(-0.6);
+    // personne ne déborde sur la piste, bras compris (les drapeaux, plus haut, flottent au-dessus)
+    const p = g.getAttribute('position'); for (let i = 0; i < p.count; i++) if (p.getY(i) < 2.6) expect(distanceCouloir(p.getX(i), -p.getZ(i))).toBeGreaterThan(-0.6);
     console.log('public', gens.length, 'personnes', g.index!.count / 3, 'triangles', p.count, 'sommets');
+  });
+  it('T757 : deux porteurs de drapeau à la ligne, un de chaque côté : le vert du départ, le damier de l\'arrivée', async () => {
+    expect(PORTEURS.map(p => p.damier)).toEqual([false, true]);
+    const [a, b] = PORTEURS.map(p => projeter(p.x, p.y)); expect(a.ecart * b.ecart).toBeLessThan(0);
+    for (const q of [a, b]) { expect(Math.abs(q.s - DEPART_S)).toBeLessThan(8); expect(Math.abs(q.ecart) - bordure(q.s)).toBeGreaterThan(0.45); }
+    // la marche ne touche ni un mur, ni un arbre, ni la porte de la cabine, ni un spectateur
+    const solides = STATICS.filter(s => s.tag !== 'gp'), p = await lire(HOTE); deblayer(p, distanceCouloir, 0, 1); solides.push(...p.sim.solides);
+    const porte = devantPorte(TOUTES_CABINES[COURSE], ARRET);
+    for (const o of PORTEURS) { for (const s of solides) expect(staticGap(s, o.x, o.y), s.tag).toBeGreaterThan(0.6); expect(Math.hypot(o.x - porte.x, o.y - porte.y)).toBeGreaterThan(2); for (const g of gens) expect(Math.hypot(g.x - o.x, g.y - o.y)).toBeGreaterThan(1.1); }
+    // le tissu est au-dessus de la tête, au bout du bras : ses sommets blancs, noirs et verts, près de chaque marche
+    const g = publicGp().geometry, pos = g.getAttribute('position'), col = g.getAttribute('color');
+    for (const o of PORTEURS) {
+      let vert = 0, blanc = 0, noir = 0, bas = Infinity;
+      for (let i = 0; i < pos.count; i++) if (pos.getY(i) > MARCHE + 1.9 && Math.hypot(pos.getX(i) - o.x, -pos.getZ(i) - o.y) < 2) {
+        const [r, v, bl] = [col.getX(i), col.getY(i), col.getZ(i)]; if (v > 4 * r && v > 2 * bl) vert++; else if (r > 0.8 && bl > 0.8) blanc++; else if (r < 0.01 && v < 0.01) noir++; else continue;
+        bas = Math.min(bas, pos.getY(i));
+      }
+      expect(vert, 'vert').toBe(o.damier ? 0 : 384); expect(blanc, 'blanc').toBe(o.damier ? 192 : 0); expect(noir, 'noir').toBe(o.damier ? 192 : 0); expect(bas).toBeGreaterThan(2.6);
+    }
   });
   it('caché hors de la course, montré avec le circuit', () => {
     const scene = new THREE.Scene(), sol = new THREE.MeshStandardMaterial(); sol.name = 'sol'; scene.add(new THREE.Mesh(new THREE.PlaneGeometry(1, 1), sol));

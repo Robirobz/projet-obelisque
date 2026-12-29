@@ -6,6 +6,7 @@ import { DEFAULT_CAM } from '../src/tuning';
 import { describe, expect, it } from 'vitest';
 import { collideCars, F1_CAR, makeCar, stepCar, type CarInput, type CarState } from '@shared/car';
 import { BARRIERES, bordure, COULOIR, courbure, demi, distanceCouloir, ETROIT, LARGE, LIEUX, classement, DECOMPTE, DEPART_S, DUREE_VERT, FEUX, feuxAllumes, feuxVerts, REACTION, grille, LONGUEUR, nouvelleCourse, piloter, PILOTES, PISTE, pose, projeter, stepCourse, TOURS, ATTENTE_LIEUX, LIEUX_MIN, peutPartir, texteAttente } from '@shared/gp';
+import { nouveauDrs, ouvrirDrs, reglageDrs, stepDrs } from '@shared/drs';
 import { inWorld, laneDist, LANES, makeProps, staticGap, STATICS } from '@shared/world';
 import { inscrire, desinscrire, horsAire, ZONES, nomPaquet } from '@shared/zones';
 import { deBase64, decompresser, lirePaquet, POSE } from '../src/zones/paquet';
@@ -21,12 +22,14 @@ function courir(secondes: number) {
   const c = nouvelleCourse(), autos: CarState[] = c.grille.map(r => { const g = grille(r); return makeCar(g.x, g.y, g.h); });
   const inp: CarInput[] = autos.map(() => ({ steer: 0, throttle: 0, brake: 0, handbrake: false }));
   let horsPiste = -Infinity;
+  // T757 : tous avec le DRS, moi compris
+  const drs = nouveauDrs(), gaz = new Float32Array(PILOTES), frein = new Float32Array(PILOTES);
   // l'aire de course : sans elle, stepCar ramène les voitures sur la place
   inscrire(COULOIR);
   for (let i = 0; i < secondes / DT; i++) {
-    autos.forEach((a, k) => stepCar(a, piloter(c, autos, k, F1_CAR, DT, inp[k]), F1_CAR, DT));
+    autos.forEach((a, k) => { const f1 = reglageDrs(drs, k); stepCar(a, piloter(c, autos, k, f1, DT, inp[k]), f1, DT); gaz[k] = inp[k].throttle; frein[k] = inp[k].brake; });
     for (let a = 0; a < autos.length; a++) for (let b = a + 1; b < autos.length; b++) collideCars(autos[a], autos[b], F1_CAR);
-    stepCourse(c, autos, DT);
+    stepCourse(c, autos, DT); stepDrs(drs, c, gaz, frein, DT); ouvrirDrs(drs, 0, gaz[0], frein[0]);
     for (const a of autos) { const q = projeter(a.x, a.y); horsPiste = Math.max(horsPiste, Math.abs(q.ecart) - demi(q.s)); }
   }
   desinscrire(COULOIR.nom);
@@ -186,7 +189,7 @@ describe('grand prix : la course', () => {
     expect(peutPartir(n, 0)).toBe(true); expect(peutPartir(n - 1, ATTENTE_LIEUX - DT)).toBe(false);
     expect(peutPartir(n - 1, ATTENTE_LIEUX)).toBe(true); expect(peutPartir(LIEUX_MIN, ATTENTE_LIEUX)).toBe(true); expect(peutPartir(LIEUX_MIN - 1, 1e6)).toBe(false);
     expect(texteAttente(3, 10, 'etoile : x')).toEqual([`CIRCUIT 3/${n}`, `Chargement du décor, encore ${ATTENTE_LIEUX - 10} s au plus (etoile : x)`]);
-    const [titre, sous] = texteAttente(0, ATTENTE_LIEUX, ''); expect(titre).toBe('CIRCUIT INDISPONIBLE'); expect(sous).toContain('revenez à Paris'); expect(sous).not.toContain('(');
+    const [titre, sous] = texteAttente(0, ATTENTE_LIEUX, ''); expect(titre).toBe('CIRCUIT INDISPONIBLE'); expect(sous).toContain('touchez QUITTER'); expect(sous).not.toContain('(');
   });
   it('rien ne bouge avant le vert', () => {
     const { autos } = courir(DECOMPTE - 0.1);

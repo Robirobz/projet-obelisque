@@ -8,8 +8,10 @@ export interface CamConfig { dist: number; height: number; lookAhead: number; st
 export const DEFAULT_CAM: CamConfig = { dist: 7.2, height: 2.95, lookAhead: 5, stiffness: 4.5, fov: 60, fovBoost: 14 };
 export const car: CarConfig = { ...DEFAULT_CAR };
 /** Réglages de conduite de la voiture partagée i (la monoplace et la moto ont les leurs). */
-export const carOf = (i: number): CarConfig => (i === F1_SLOT ? F1_CAR : i === MOTO_SLOT ? (hiver ? SCOOTER : MOTO_CAR) : car);
-let hiver = false;
+export const carOf = (i: number): CarConfig => (i === F1_SLOT ? f1 : i === MOTO_SLOT ? (hiver ? SCOOTER : MOTO_CAR) : car);
+let hiver = false, f1: CarConfig = F1_CAR;
+/** Grand Prix : la monoplace volet ouvert ou fermé (shared/drs.ts). */
+export const reglerF1 = (c: CarConfig): void => { f1 = c; };
 /** Monde de Noël : la moto devient un scooter des neiges. */
 export const setHiver = (on: boolean) => { hiver = on; };
 export const cam: CamConfig = { ...DEFAULT_CAM };
