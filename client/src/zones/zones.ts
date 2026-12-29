@@ -219,7 +219,7 @@ function rater(a: Active, raison: string): void { a.etatPaquet = a.absente ? 'co
 /** Le chantier : une étape par texture (envoyée à la carte graphique avec ses mipmaps), une par maillage, puis les programmes, puis une image où tout est dessiné à taille nulle. */
 function* chantier(a: Active): Generator<void, void, void> {
   const h = hote!, p = a.paquet!, plus = PLUS.get(a.cat.nom);
-  a.deblai = deblaiDe(zones.indexOf(a)); a.deblai?.(p);
+  a.deblai?.(p);
   if (plus) p.sim.solides.push(...plus.solides());   // avant les gens : personne ne traverse un manège
   const mats = new Map<string, THREE.Material | null>(), tex = new Map<string, THREE.Texture>();
   let attendu = 0;
@@ -636,6 +636,8 @@ export function pasZones(t: number, x: number, y: number, vx: number, vy: number
     // T735 : une zone gardée ne dépend ni du serveur (la course est à ce téléphone), ni du nombre de ses échecs
     const garde = gardees.has(k), retour = E.retour === true || garde, monte = cycle.etat === 'chantier' || cycle.etat === 'ouverte' || cycle.etat === 'dedans', sourd = !retour && niveau < cat.proto, permis = retour || (peutCharger && !sourd);
     E.retour = retour; E.insiste = garde;
+    // choisi avant le chantier : plusieurs pas passent avant l'image qui le commence
+    if (!monte) a.deblai = deblaiDe(k);
     E.doitFermer = (monte && a.deblai !== deblaiDe(k)) || (!retour && (doitFermer || sourd)); E.peutCharger = permis;
     E.vise ||= vise >= 0 && (k === vise || (k === viseAussi && zones[vise].inscrite));
     E.vise ||= garde;

@@ -60,7 +60,7 @@ describe('grand prix : le circuit', () => {
     expect(pire).toBeGreaterThan(2 * MUR);
   });
   it('les lieux traversés sont dégagés de ce qui se démonte, et de rien d\'autre ; ce qui reste est à plus de 20 cm des murets', async () => {
-    let otes = 0, arbres = 0, pire = Infinity, avant = Infinity;
+    let otes = 0, arbres = 0, vus = 0, pire = Infinity, avant = Infinity;
     for (const n of LIEUX) {
       const cat = ZONES.find(z => z.nom === n)!, lire = async () => lirePaquet(await decompresser(deBase64(textes[`../public/zones/${nomPaquet(cat)}`])), cat), p = await lire(), q = await lire();
       deblayer(q, distancePiste, MUR, MUR + 1);
@@ -70,6 +70,16 @@ describe('grand prix : le circuit', () => {
       // les troncs dessinés et les troncs solides partent ensemble
       const nb = (x: typeof p) => [x.inst.find(i => i.nom === 'platanes')!.poses.length / POSE, x.sim.solides.filter(o => o.tag === 'zone-arbre').length], [ia, sa] = nb(p), [ib, sb] = nb(q);
       expect(ia - ib, n).toBe(sa - sb); arbres += ia - ib; otes += p.sim.solides.length - q.sim.solides.length;
+      // le feuillage taillé en rideau : plus une feuille au-dessus d'un arbre retiré, aucune de moins sur un arbre gardé
+      const feuilles = (x: typeof p, o: { x: number; y: number }) => { let c = 0; for (const m of x.mailles) if (m.mat === 'z-feuilles' && !m.modele) { const a = m.att.position.a; for (let k = 0; k < m.idx.length; k += 3) { const [i, j, l] = [m.idx[k] * 3, m.idx[k + 1] * 3, m.idx[k + 2] * 3]; if (a[i + 1] + a[j + 1] + a[l + 1] > 9 && Math.hypot((a[i] + a[j] + a[l]) / 3 - o.x, (a[i + 2] + a[j + 2] + a[l + 2]) / 3 + o.y) < 3.4) c++; } } return c; };
+      const garde = new Set(q.sim.solides.map(o => `${o.x} ${o.y}`)); let sur = 0, retires = 0;
+      for (const o of p.sim.solides) if (o.tag === 'zone-arbre' && distancePiste(o.x, o.y) < 9.9) { const f = feuilles(p, o); if (garde.has(`${o.x} ${o.y}`)) expect(feuilles(q, o), `${n} ${o.x} ${o.y}`).toBe(f); else { sur += f; retires++; expect(feuilles(q, o), `${n} ${o.x} ${o.y}`).toBe(0); } }
+      if (retires > 10) expect(sur / retires, n).toBeGreaterThan(5);
+      vus += retires;
+      // un rang coupé se referme : des faces retirées sont tournées en travers des bouts, chacune contre un arbre gardé
+      let bouts = 0;
+      q.mailles.forEach((m, k) => { const a = m.att.position.a, b = p.mailles[k].att.position.a; for (let i = 0; i < a.length; i += 3) if (a[i] !== b[i]) { bouts++; expect(Math.min(...q.sim.solides.filter(o => o.tag === 'zone-arbre').map(o => Math.hypot(o.x - a[i], o.y + a[i + 2])))).toBeLessThan(8); } });
+      if (n === 'elysees') expect(bouts).toBeGreaterThan(8);
       q.mailles.forEach((m, k) => {
         const o = p.mailles[k]; expect(m.idx.length).toBe(m.tri * 3); expect(m.idx.length).toBeLessThanOrEqual(o.idx.length);
         if (m.coupes) expect(m.coupes.map(c => c[0])).toEqual(o.coupes!.map(c => c[0]));
@@ -80,7 +90,7 @@ describe('grand prix : le circuit', () => {
       });
     }
     console.log('retirés', otes, 'dont arbres', arbres, 'plus proche avant', avant.toFixed(2), 'après', pire.toFixed(2));
-    expect(avant).toBeLessThan(0.5); expect(arbres).toBeGreaterThan(50); expect(pire).toBeGreaterThan(MUR + 0.2);
+    expect(avant).toBeLessThan(0.5); expect(arbres).toBeGreaterThan(50); expect(vus).toBeGreaterThan(50); expect(pire).toBeGreaterThan(MUR + 0.2);
   });
   it('l\'aire de course contient toute la piste, que les lieux soient ouverts ou non', () => {
     inscrire(COULOIR);
@@ -140,7 +150,7 @@ describe('grand prix : la course', () => {
     try {
       const { c, horsPiste } = courir(400);
       expect(horsPiste).toBeLessThan(PISTE_DEMI);
-      for (const p of c.pilotes) { expect(p.tour).toBe(TOURS); expect(p.meilleur).toBeGreaterThan(60); expect(p.meilleur).toBeLessThan(100); }
+      for (const p of c.pilotes) { expect(p.tour).toBe(TOURS); expect(p.meilleur).toBeGreaterThan(60); expect(p.meilleur).toBeLessThan(110); }
       expect(c.ph).toBe('fini');
       const ordre = classement(c); expect(ordre.length).toBe(PILOTES);
       for (let i = 1; i < ordre.length; i++) expect(c.pilotes[ordre[i]].fini).toBeGreaterThanOrEqual(c.pilotes[ordre[i - 1]].fini);

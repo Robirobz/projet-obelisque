@@ -247,8 +247,9 @@ describe('moteur', () => {
     vi.stubGlobal('fetch', async u => (u.includes('/etoile-') && refus-- > 0 ? new Response('', { status: 404 }) : new Response(packs[u.split('/').pop()])));
     brancherZones({ scene, renderer: { initTexture() {}, compileAsync: async () => {} }, camera: new THREE.PerspectiveCamera(), veille() {} });
     let t = 5000; const passes = [], vus = new Set(), degager = p => { passes.push(p.nom); };
-    // serveur d'avant (niveau 1), rien de permis, joueur à la cabine : la course n'en dépend pas
-    const jouer = async (n, dt = DT) => { for (let i = 0; i < n; i++) { t += dt; pasZones(t, -95, 0, 0, 0, false, false, [], 1); imageZones(false); vus.add(gardeesPretes()); await new Promise(r => setTimeout(r, 1)); } };
+    // serveur d'avant (niveau 1), rien de permis, joueur à la cabine : la course n'en dépend pas ; trois pas par image, comme un téléphone
+    // qui peine : les lieux se rechargeaient alors sans fin, le chantier refermé avant sa première image
+    const jouer = async (n, dt = DT) => { for (let i = 0; i < n; i++) { for (let q = 0; q < 3; q++) pasZones(t += dt / 3, -95, 0, 0, 0, false, false, [], 1); imageZones(false); vus.add(gardeesPretes()); await new Promise(r => setTimeout(r, 1)); } };
     garderZones(LIEUX, degager);
     await jouer(150); expect(vus.has(4)).toBe(false); expect(vus.has(-1)).toBe(true);
     await jouer(700, 0.05); expect(gardeesPretes()).toBe(4); expect(passes.sort()).toEqual([...LIEUX].sort());

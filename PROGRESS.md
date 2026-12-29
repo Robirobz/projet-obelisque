@@ -8912,6 +8912,18 @@ Paquets corrigés en place, sans rebâtir (B1041) : `louvre` v9, `tuileries` v23
 - **B1065, suite de la revue** : la référence se choisit avant de rebâtir (un paquet refait salissait le dossier et ramenait la référence à `origin/main`, le code jugé lui-même). Depuis une branche fusionnée de plusieurs commits, c'est le premier parent de la fusion qui l'a fait entrer dans la ligne principale, plus le parent de son dernier commit. `b1065-reference.test.mjs` passe de 4 à 7 cas ; les trois nouveaux échouent sur l'ancien code. Limite : une branche entrée par avance rapide n'a pas de fusion, seul son dernier commit compte.
 - Essais, tous en échec sur les anciens paquets remis à la version attendue (six échecs) ou sur `carrousel` privé de ses arceaux : `louvre.test.mjs` (deux), `t580-grilles.test.mjs` (quatre), `b1065-reference.test.mjs`. Aucun essai de rendu lancé ; temps d'image non mesuré ; rien vu sur un iPhone.
 
+## T735 — Grand Prix : décor présent, circuit sinueux (29 déc.)
+
+Retour du propriétaire sur T734 : tout est blanc autour, et le parcours est monotone, en ligne droite.
+
+- **Cause du blanc, reproduite :** paquets servis, le décor est là tout le long du tour ; `/zones/` en 404, l'image est celle du propriétaire (23 appels, 51 283 triangles, sol nu). Les quatre lieux ne sont pas dans la page : ce sont des fichiers à côté (`rondpoint-v13`, `elysees-v13`, `georgev-v11`, `etoile-v10`). La course partait sans eux après 45 s. Pourquoi ils manquaient sur son téléphone n'est pas prouvé : copie publiée sans eux, version changée, ou réseau (un échec n'était redemandé qu'au bout de 30 s, et un serveur en ligne d'avant pouvait les refuser).
+- **Remède :** décompte tenu à zéro tant que les quatre ne sont pas montés (`stepCourse(…, pret)`), nouvel essai toutes les 4 s sans limite (`insiste`, `cycle.ts`), message « CIRCUIT n/4 » ou « NOUVEL ESSAI ». Vu en 404 : la course ne part pas, le message alterne.
+- **Piste (`shared/gp.ts`) :** ligne médiane en lacets, chaque sens à 5,6 m d'elle, arcs de rayon choisi. 2 867 m, 40 virages de plus de 12° dans les deux sens, rayon le plus court 15 m (épingle de 222° autour du Rond-Point), plus longue droite 185 m, 53 % du tour en courbe ; l'ancienne, même calcul : 2 539 m, 8 virages, 363 m, 26 %. Meilleurs tours des pilotes simulés : 89,9 à 99,8 s.
+- **Dégagement (`zones/deblai.ts`) :** 227 solides sur 2 559 retirés des paquets lus, dont 116 arbres ; le reste est à 5,52 m de l'axe au moins (muret : 5,25 m). Chaque feuille part avec l'arbre le plus proche ; les rangs taillés coupés montraient leur dedans, une face de l'arbre retiré les referme.
+- **Défaut trouvé en regardant :** avec plusieurs pas de simulation par image, un lieu dégagé se refermait avant la première image de son chantier et se rechargeait sans fin. Le dégagement est choisi avant le chantier ; `zones-moteur.test.mjs` joue trois pas par image et échouait sans cela.
+- **Coût :** rendu logiciel 844 × 390, 42 à 76 appels et 58 263 à 125 151 triangles aux onze poses du tour regardées, 92 et 147 436 pendant le montage. PAGE. Un maillage de plus (`gp-ruban`) et une carte de 64 × 2048, aucun programme ajouté, aucune passe plein écran.
+- **Non vérifié :** temps d'image ; `regression`, `multi`, `ab`, `perf`, vitest entier non lancés ; iPhone.
+
 ## T734 — Grand Prix sur les Champs-Élysées (28 déc.)
 
 Retour du propriétaire sur T733 : pas le bon lieu (sa carte : les Champs, pas un anneau autour de l'obélisque), pas les bonnes voitures (des monoplaces), pas le bon écran d'attente (arc-en-ciel hors sujet).
