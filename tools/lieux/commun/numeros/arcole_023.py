@@ -21,10 +21,11 @@ from devantures_outils import Panneau, aplat, uni
 
 LIEU = 'notredame'
 
-ROUGE, SOMBRE, RABAT = (170, 46, 36), (128, 30, 30), (206, 112, 60)            # Galerie : toile, lambrequin, rabats
+ROUGE, SOMBRE, RABAT = (192, 44, 32), (160, 32, 28), (206, 112, 60)            # Galerie : toile, lambrequin, rabats
 VIF, VIFSOMBRE, FESTON = (252, 92, 44), (212, 46, 32), (240, 224, 208)        # le café : toile, lambrequin, feston
-BLANC, NOIR, FOND, GRIS = (244, 240, 236), (30, 27, 26), (14, 13, 13), (122, 126, 130)
+BLANC, NOIR, FOND, GRIS = (244, 240, 236), (30, 27, 26), (40, 30, 25), (162, 144, 116)
 CREME, AMPOULE = (208, 196, 174), (255, 208, 130)
+PALE = (218, 196, 188)                                                        # le petit nom du café, blanc passé
 HL = 0.4                                                                      # hauteur des lambrequins
 L_G, L_C, PORTE = 5.4, 6.6, 1.2                                             # `PORTE` : la porte de l'immeuble, à gauche du café
 BOIS = (132, 82, 42)
@@ -33,11 +34,17 @@ BOIS = (132, 82, 42)
 def images():
     """Les plaques : lambrequins nommés, joue « CAFE », toiles et teintes peintes."""
     r = {}
-    g = Panneau(L_G, HL, 110, SOMBRE); g.baton(0.62, L_G - 0.62, 0.075, 0.25, 'GALERIE NOTRE DAME', BLANC, 0.125, 0.0, 0.42); r['arcole023-galerie'] = g.fini()
-    l = L_C - PORTE; t = Panneau(l, HL, 110, VIFSOMBRE); t.baton(1.0, l - 1.0, 0.13, 0.21, 'AUX TOURS DE NOTRE DAME', BLANC, 0.12, 0.0, 0.36)
+    g = Panneau(L_G, HL, 110, SOMBRE); 
+    for a, b, mot in ((0.36, 2.1, 'GALERIE'), (2.45, 3.75, 'NOTRE'), (4.1, 5.1, 'DAME')): g.baton(a, b, 0.11, 0.18, mot, BLANC, 0.09, 0.0, 0.42)
+    r['arcole023-galerie'] = g.fini()
+    l = L_C - PORTE; t = Panneau(l, HL, 110, VIFSOMBRE); t.baton(2.95, l - 0.3, 0.15, 0.13, 'AUX TOURS DE NOTRE DAME', PALE, 0.11, 0.0, 0.36)
     for k in range(round(l / 0.22)): x = 0.11 + k * 0.22; t.d.ellipse([*t.P(x - 0.11, 0.075), *t.P(x + 0.11, -0.075)], fill=FESTON)
     t.rect(0, 0.04, l, 0.075, FESTON); r['arcole023-tours'] = t.fini()
-    c = Panneau(1.5, 0.9, 120, VIF); c.baton(0.09, 1.41, 0.18, 0.5, 'CAFE', BLANC, 0.155, 0.0, 0.46); r['arcole023-cafe'] = c.fini()
+    c = Panneau(1.5, 0.9, 120, VIF); c.baton(0.14, 1.26, 0.07, 0.32, 'CAFE', BLANC, 0.155, 0.0, 0.46); r['arcole023-cafe'] = c.fini()
+    # derrière les glaces : un fond brun et quelques lueurs chaudes, sans pièce de plus
+    f = Panneau(1.2, 2.0, 16, FOND)
+    for x, z, a, q in ((0.3, 1.55, 0.09, (150, 104, 58)), (0.85, 1.62, 0.07, (176, 128, 70)), (0.55, 0.95, 0.2, (76, 52, 36)), (0.95, 0.7, 0.13, (96, 64, 40))): f.d.ellipse([*f.P(x - a, z + 0.6 * a), *f.P(x + a, z - 0.6 * a)], fill=q)
+    r['arcole023-fond'] = f.fini()
     for nom, q in (('rouge', ROUGE), ('rabat', RABAT), ('vif', VIF), ('gris', GRIS), ('creme', CREME), ('bois', BOIS), ('lueur', AMPOULE)): r['arcole023-' + nom] = uni(q)
     return r
 
@@ -55,7 +62,7 @@ def store(F, s0, s1, z, d, chute, nom, dessous):
 
 def baie(F, a, b, z0, z1, porte=False):
     """Une glace noire devant son fond sombre ; `porte` : le montant du milieu et la poignée."""
-    F.pan(a, b, z0, z1, -0.06, FOND); F.verre(a, b, z0, z1, 0.0, False)
+    aplat(F, a, b, z0, z1, -0.06, ('arcole023-fond', (0, 1), (0, 1))); F.verre(a, b, z0, z1, 0.0, False)
     if porte:
         m = (a + b) / 2; F.pan(m - 0.04, m + 0.04, z0, z1, 0.015, (52, 50, 48)); F.pan(m + 0.09, m + 0.14, 0.95, 1.35, 0.02, (176, 172, 160))
 
@@ -63,8 +70,8 @@ def baie(F, a, b, z0, z1, porte=False):
 def galerie(F, s0, s1, H):
     """Store rouge sombre à deux rabats brun orangé, le nom sur le lambrequin ; montant gris, deux glaces et la porte au milieu."""
     k = (s1 - s0) / L_G; X = lambda m: s0 + m * k; z = min(H - 0.05, 3.55); zl = z - 0.9; bas = zl - 0.02; dp = 1.15
-    baie(F, X(0.38), X(1.9), 0.5, bas); F.pan(X(0.38), X(1.9), 0, 0.5, 0.06, NOIR); baie(F, X(2.02), X(3.45), 0.05, bas, True); baie(F, X(3.57), X(5.0), 0.5, bas); F.pan(X(3.57), X(5.0), 0, 0.5, 0.06, NOIR)
-    aplat(F, X(0.0), X(0.38), 0, zl, 0.11, 'arcole023-gris')
+    baie(F, X(0.52), X(1.9), 0.5, bas); F.pan(X(0.52), X(1.9), 0, 0.5, 0.06, NOIR); baie(F, X(2.02), X(3.45), 0.05, bas, True); baie(F, X(3.57), X(5.0), 0.5, bas); F.pan(X(3.57), X(5.0), 0, 0.5, 0.06, NOIR)
+    aplat(F, X(0.0), X(0.52), 0, zl, 0.11, 'arcole023-gris')
     F.pan(X(5.0), s1, 0, zl, 0.1, (62, 66, 62)); F.joue(X(5.0), -0.02, 0.1, 0, zl, NOIR, -1)
     for a, b in ((1.9, 2.02), (3.45, 3.57)): F.pan(X(a), X(b), 0, zl, 0.1, NOIR)
     F.pan(s0, s1, zl, H, 0.02, (62, 34, 30))
