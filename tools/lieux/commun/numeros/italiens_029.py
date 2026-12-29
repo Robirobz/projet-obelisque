@@ -60,15 +60,15 @@ def creneau(t, x, z, c=ROUGE, f=BLANC):
 def images():
     r = {'italiens029-' + n: uni(c) for n, c in (('pierre', PIERRE), ('store', CREME), ('ardoise', ARDOISE), ('noir', NOIR), ('lanterne', LANTERNE), ('lumiere', LUMIERE), ('gris', GRIS), ('tringle', (222, 216, 200)), ('vert', (62, 102, 46)), ('bois', (58, 40, 34)), ('jardiniere', BLANC))}
     # la brasserie : le nom, fin, sur la pierre
-    t = Panneau(3.5, 0.82, 44, PIERRE); mot(t, 1.75, 0.09, 0.66, 'NOURRA', (244, 226, 190), 0.12, 0.2, l=3.4, ombre=(96, 62, 46)); r['italiens029-nom'] = t.fini()
+    t = Panneau(3.5, 0.82, 34, PIERRE); mot(t, 1.75, 0.09, 0.66, 'NOURRA', (244, 226, 190), 0.12, 0.2, l=3.4, ombre=(96, 62, 46)); r['italiens029-nom'] = t.fini()
     # le lambrequin : blanc à créneaux rouges, petits mots gris, ampoules dessous (12,8 m × 0,84 de la largeur)
-    t = Panneau(10.8, 0.46, 28, BLANC); t.rect(0, 0, 10.8, 0.1, (46, 30, 26))
+    t = Panneau(10.8, 0.46, 21, BLANC); t.rect(0, 0, 10.8, 0.1, (46, 30, 26))
     for x in (0.2, 1.95, 3.75, 5.55, 7.3, 9.0, 10.6): creneau(t, x, 0.11)
     for x, m in ((1.08, 'BRASSERIE'), (2.85, 'LIBANAISE'), (4.65, 'NOURRA'), (8.15, 'SALON')): mot(t, x, 0.17, 0.17, m, (88, 78, 72), 0.12, l=1.3)
     for k in range(24): x = 0.2 + 0.45 * k + 0.05 * (k * 7 % 3); z = 0.05 + 0.01 * (k * 5 % 3); t.d.ellipse([*t.P(x - 0.055, z + 0.055), *t.P(x + 0.055, z - 0.045)], fill=(255, 150, 128) if k % 4 else (255, 214, 150))
     r['italiens029-lambrequin'] = t.fini()
     # la salle : sombre, chaude, des lueurs inégales, des colonnes de verdure, les cartes blanches à la porte
-    t = Panneau(12.8, 2.4, 11, (26, 17, 12))
+    t = Panneau(12.8, 2.4, 6, (26, 17, 12))
     for x, z, a, c in ((0.9, 1.5, 0.55, (104, 62, 28)), (2.6, 1.1, 0.3, (190, 126, 58)), (4.4, 1.65, 0.8, (78, 46, 24)), (4.7, 0.9, 0.25, (232, 172, 92)), (6.9, 1.4, 0.45, (132, 80, 36)), (8.4, 1.8, 0.22, (255, 200, 120)), (9.6, 0.7, 0.6, (70, 44, 26)), (11.9, 1.5, 0.3, (160, 100, 44))):
         t.d.ellipse([*t.P(x - a / 2, z + a / 3), *t.P(x + a / 2, z - a / 3)], fill=c)
     for x, w in ((0.6, 0.9), (2.9, 0.95), (6.0, 1.3), (9.3, 0.9)):
@@ -77,28 +77,28 @@ def images():
     for x in (11.0, 12.1): t.rect(x, 0.45, x + 0.45, 1.45, (206, 200, 188)); [t.rect(x + 0.1, z, x + 0.35, z + 0.04, (96, 84, 76)) for z in (0.75, 0.95, 1.15)]
     r['italiens029-salon'] = t.fini()
     # l'enseigne verticale : crème, lettres brun rouge empilées
-    t = Panneau(0.62, 2.1, 44, (240, 214, 176)); t.d.rectangle([*t.P(0.03, 2.07), *t.P(0.59, 0.03)], outline=(176, 140, 104), width=round(0.025 * t.k))
+    t = Panneau(0.62, 2.1, 30, (240, 214, 176)); t.d.rectangle([*t.P(0.03, 2.07), *t.P(0.59, 0.03)], outline=(176, 140, 104), width=round(0.025 * t.k))
     for i, q in enumerate('NOURRA'): mot(t, 0.31, 1.73 - 0.32 * i, 0.25, q, (134, 52, 40), 0.14)
     r['italiens029-vertical'] = t.fini()
     # le petit store gris de la porte : nom allumé, lambrequin blanc à bouts rouges
-    t = Panneau(1.7, 0.68, 38, GRIS); mot(t, 0.85, 0.33, 0.25, 'NOURRA', (255, 214, 120), 0.17, l=1.2)
+    t = Panneau(1.7, 0.68, 28, GRIS); mot(t, 0.85, 0.33, 0.25, 'NOURRA', (255, 214, 120), 0.17, l=1.2)
     t.rect(0, 0, 1.7, 0.22, BLANC); [t.rect(x, 0, x + 0.11, 0.22, ROUGE) for x in (0.0, 1.59)]; mot(t, 0.85, 0.06, 0.11, 'BRASSERIE LIBANAISE', (80, 70, 66), 0.13, l=1.4); r['italiens029-porche'] = t.fini()
     # le restaurant : bandeau noir
-    t = Panneau(8.7, 0.46, 40, NOIR)
+    t = Panneau(8.7, 0.46, 30, NOIR)
     ideos(t, 1.05, 0.11, 0.25, '川味火锅', (232, 228, 220))
     t.d.ellipse([*t.P(2.35, 0.4), *t.P(3.0, 0.06)], fill=(196, 44, 40)); ideos(t, 2.45, 0.15, 0.15, '川味火', (240, 232, 220), 0.14, 1.1)
     ideos(t, 3.9, 0.1, 0.27, '川味火锅川味火', (222, 52, 44), 0.14, 1.12)
     mot(t, 7.4, 0.1, 0.25, 'FONDUE CHINOISE', (236, 232, 224), 0.15, 0.16, 'plume', l=2.45); r['italiens029-bandeau'] = t.fini()
-    t = Panneau(1.75, 0.5, 56, (66, 46, 62)); t.d.rectangle([*t.P(0.03, 0.47), *t.P(1.72, 0.03)], outline=(196, 176, 150), width=round(0.025 * t.k))
-    ideos(t, 0.1, 0.09, 0.33, '川', (244, 240, 232), 0.17); mot(t, 1.07, 0.13, 0.25, 'SHU YAN', (244, 240, 232), 0.16, 0.16, 'plume', l=1.2); r['italiens029-panneau'] = t.fini()
+    t = Panneau(1.75, 0.5, 40, (66, 46, 62)); t.d.rectangle([*t.P(0.03, 0.47), *t.P(1.72, 0.03)], outline=(196, 176, 150), width=round(0.025 * t.k))
+    ideos(t, 0.08, 0.12, 0.26, '川', (244, 240, 232), 0.17); mot(t, 1.1, 0.1, 0.31, 'SHU YAN', (255, 250, 240), 0.19, 0.1, 'plume', l=1.2); r['italiens029-panneau'] = t.fini()
     t = Panneau(2.1, 0.62, 30, (38, 46, 62)); ideos(t, 0.07, 0.07, 0.47, '川味火锅', (240, 240, 236), 0.12, 1.12); r['italiens029-hauts'] = t.fini()
     # la salle du soir : sombre, lueurs chaudes et rouges ; la carte rétroéclairée
-    t = Panneau(9.0, 2.6, 12, (20, 17, 15))
+    t = Panneau(9.0, 2.6, 6, (20, 17, 15))
     for x, z, a, c in ((0.8, 1.7, 0.35, (150, 100, 46)), (1.9, 1.1, 0.5, (72, 50, 30)), (3.3, 1.9, 0.2, (255, 206, 128)), (3.9, 0.9, 0.3, (172, 40, 32)), (5.1, 1.5, 0.7, (58, 46, 34)), (6.2, 2.0, 0.25, (220, 156, 76)), (6.6, 1.0, 0.35, (108, 70, 36)), (8.1, 1.8, 0.4, (132, 36, 28))):
         t.d.ellipse([*t.P(x - a / 2, z + a / 3), *t.P(x + a / 2, z - a / 3)], fill=c)
     for x in (0.4, 2.5, 4.4, 7.3): t.rect(x, 0.2, x + 0.3, 0.95, (44, 38, 32))
     r['italiens029-soir'] = t.fini()
-    t = Panneau(0.66, 1.2, 30, (70, 20, 24))
+    t = Panneau(0.66, 1.2, 20, (70, 20, 24))
     for z, c in ((0.82, (226, 120, 96)), (0.45, (240, 170, 130)), (0.1, (206, 84, 80))): t.d.ellipse([*t.P(0.1, z + 0.28), *t.P(0.56, z)], fill=c)
     r['italiens029-carte'] = t.fini()
     return r
