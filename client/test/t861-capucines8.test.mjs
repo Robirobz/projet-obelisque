@@ -49,6 +49,12 @@ describe.skipIf(!present)('les trois devantures du 8, boulevard des Capucines (T
     expect(petit[1]).toBeLessThan(glaces[0][1]); expect(petit[3]).toBeLessThan(glaces[0][2]);
     const zaza = r['cap8-vetements2'].noms[0]; expect(zaza[1] - zaza[0]).toBeCloseTo(1.5, 5); expect(zaza[2]).toBeCloseTo(2, 5);
   });
+  it('« PARIS 1876 » est centré sous « NC », comme sur la photo', () => {
+    const [nom, paris] = ['lancelot', 'paris'].map((c) => lancer()['cap8-magasin'].noms.find((q) => q[4].endsWith(c)));
+    // milieu de l'encre, mesuré sur les plaques : « NC » à 1,91 m du bord de la sienne, « PARIS 1876 » à 1,175 m
+    expect(Math.abs(paris[0] + 1.175 - (nom[0] + 1.91))).toBeLessThan(0.03);
+    expect(paris[1] - paris[0]).toBeCloseTo(2.3, 5); expect(paris[3]).toBeLessThan(nom[2]);
+  });
   it('200 triangles au plus par devanture', () => {
     for (const { tri } of Object.values(lancer())) expect(tri).toBeLessThanOrEqual(200);
   });

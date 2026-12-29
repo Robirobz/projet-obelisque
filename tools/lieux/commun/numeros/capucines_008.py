@@ -2,7 +2,7 @@
 d'angle est lu sur les photos Panoramax du 29 oct. 2026, regardées seulement (travaux, à confirmer). Noms du jeu : `commerces.md`. Mètres depuis le bord gauche vu de la rue.
 
 Lancelot (`cap8-magasin`)
-  police : grandes capitales au trait égal, demi-grasses, sur le bandeau noir au-dessus de l'entrée, « LA » et la fin roses, « NC » blanches ; « PARIS 1876 » demi-gras dessous, calé à droite
+  police : grandes capitales au trait égal, demi-grasses, sur le bandeau noir au-dessus de l'entrée, « LA » et la fin roses, « NC » blanches ; « PARIS 1876 » demi-gras dessous, centré sous « NC »
   couleurs : contreplaqué clair presque orangé, bandeau noir, pierre claire, lettres blanches et roses, stores rouges à l'étage
   forme en gros : palissade à panneaux et montants, entrée sombre aux deux tiers, bandeau, entresol à baies cintrées, trois stores rouges au-dessus
   enseigne sur la rue : aucune (les affiches à visage de la photo sont sur le kiosque, devant : non posées)
@@ -133,10 +133,10 @@ def magasin(F, s0, s1, H):
     for z in (1.42, 1.62): A(3.7, 5.1, z, z + 0.07, 0.175, 'socle')
     fond(F, X(10.4), X(13.2), zh, 'capucines008-sombre'); F.verre(X(10.4), X(13.2), 0.05, zh, 0.0, False)
     for a, b in ((10.4, 10.55), (11.74, 11.86), (13.05, 13.2)): A(a, b, 0.0, zh, 0.14, 'noir')
-    g0, g1, q0, q1 = X(8.95), X(13.65), X(11.18), X(13.48)                          # le nom : 4,7 m, sur l'entrée, « PARIS 1876 » dessous, à droite
+    g0, g1, q0, q1 = X(8.95), X(13.65), X(9.68), X(11.98)                          # le nom : 4,7 m, sur l'entrée, « PARIS 1876 » dessous, centré sous « NC »
     F.mur(g0, g1, 2.74, 3.38, 0.19, 'capucines008-lancelot'); F.mur(q0, q1, 2.45, 2.73, 0.19, 'capucines008-paris')
     for u, v, z0, z1 in ((0.45, 8.98, zh, zb), (13.62, 17.15, zh, zb), (8.95, 13.65, 3.36, zb), (8.95, 13.65, 2.72, 2.755),      # le bandeau autour, à cheval sur le bord des plaques
-                         (8.95, 13.65, zh, 2.46), (8.95, 11.2, 2.45, 2.73), (13.46, 13.65, 2.45, 2.73)): A(u, v, z0, z1, 0.193, 'bandeau')
+                         (8.95, 13.65, zh, 2.46), (8.95, 9.7, 2.45, 2.73), (11.96, 13.65, 2.45, 2.73)): A(u, v, z0, z1, 0.193, 'bandeau')
     F.plat(X(0.45), X(17.15), 0.0, 0.19, zh, NOIR, False); F.plat(X(0.45), X(17.15), 0.0, 0.19, zb, PIERRE)
     for i in range(6): a = 0.45 + i * 16.7 / 6; F.mur(X(a), X(a + 16.7 / 6), zb, H + 0.02, 0.05, 'capucines008-baie')
     for a, b in ((0.0, 0.45), (17.15, 17.6)): A(a, b, 0.0, H + 0.02, 0.2, 'pierre')
