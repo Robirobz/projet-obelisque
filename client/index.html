@@ -508,6 +508,14 @@ body.gp #gp{display:block}body.passage #gp{display:none}body.gp #enter,body.gp #
 #gpNote{position:absolute;bottom:22%;left:22%;right:22%;text-align:center;font-size:clamp(12px,2.4vw,16px);font-weight:600}
 #gp button{pointer-events:auto;border:1px solid #fff6;border-radius:999px;background:#000a;color:#fff;font:inherit;padding:8px 16px}
 #gpQuitter{position:absolute;top:calc(env(safe-area-inset-top) + 44px);left:50%;transform:translateX(-50%);font-size:12px!important;font-weight:600!important}
+/* T756 : la rampe des cinq feux prend la place du bandeau jusqu'au départ ; la petite carte du circuit, en haut à droite */
+#gpRampe{display:none;position:absolute;top:calc(var(--st) + 6px);left:50%;transform:translateX(-50%);gap:8px;padding:6px 10px;border-radius:12px;background:#0b0c0fd9}
+#gpRampe i{width:32px;height:32px;border-radius:50%;background:#33110f}
+#gpRampe:is(.f1,.f2,.f3,.f4,.f5) i:first-child,#gpRampe:is(.f2,.f3,.f4,.f5) i:nth-child(2),#gpRampe:is(.f3,.f4,.f5) i:nth-child(3),#gpRampe:is(.f4,.f5) i:nth-child(4),#gpRampe.f5 i:nth-child(5){background:#ff1f1f;box-shadow:0 0 10px #ff2a2a}
+#gpRampe.vert i{background:#2dff5a;box-shadow:0 0 10px #2dff5a}
+#gp.depart #gpRampe{display:flex}#gp.depart #gpHaut{display:none}#gp.depart #gpQuitter{top:calc(var(--st) + 58px)}
+#gpCarte{position:absolute;top:calc(var(--st) + 6px);right:calc(var(--sr) + 8px);width:clamp(140px,25vw,230px);border-radius:12px;background:#0b0c0f59}
+#gp.fini #gpCarte{display:none}
 #gpFin{display:none;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);pointer-events:auto;background:#000c;border-radius:16px;padding:12px 22px;text-align:center;max-height:80vh;overflow:auto}
 #gp.fini #gpFin{display:block}#gp.fini #gpQuitter{display:none}
 #gpListe{margin:8px 0;padding-left:22px;text-align:left;font-size:clamp(11px,2.4vw,15px);line-height:1.35}#gpListe .moi{color:#ffd34d}
@@ -659,7 +667,7 @@ body.trott .pedal:not(#enter){display:none!important}body.trott #enter{font-size
 <div id="fade"></div>
 <div id="tele" role="dialog" aria-labelledby="teleNom"><div><b id="teleNom"></b><span>S'y téléporter ?</span><button id="teleNon">ANNULER</button><button id="teleOui">ALLER</button></div></div>
 <div id="tele-mot" role="status"></div><div id="saut" aria-hidden="true"></div>
-<div id="gp"><div id="gpHaut"><span id="gpTour"></span><span id="gpPlace"></span><span id="gpTemps"></span></div><div id="gpFeux"></div><div id="gpNote"></div><button id="gpQuitter">RETOUR À PARIS</button><div id="gpFin">ARRIVÉE<ol id="gpListe"></ol><button id="gpEncore">RECOMMENCER</button><button id="gpRentrer">RETOUR À PARIS</button></div></div>
+<div id="gp"><div id="gpHaut"><span id="gpTour"></span><span id="gpPlace"></span><span id="gpTemps"></span></div><div id="gpRampe" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><canvas id="gpCarte" aria-hidden="true"></canvas><div id="gpFeux"></div><div id="gpNote"></div><button id="gpQuitter">RETOUR À PARIS</button><div id="gpFin">ARRIVÉE<ol id="gpListe"></ol><button id="gpEncore">RECOMMENCER</button><button id="gpRentrer">RETOUR À PARIS</button></div></div>
 <div id="passage" aria-hidden="true"><b></b><span></span></div>
 <div id="murmure" aria-live="polite"></div>
 

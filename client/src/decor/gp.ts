@@ -8,12 +8,14 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { BARRIERE_EP, BORD, bordure, courbure, demi, DEPART_S, FEUX, grille, LARGE, LONGUEUR, PILOTES, pose, TRONCONS } from '@shared/gp';
 import { WORLD } from '@shared/world';
 import { materiau, variante } from '../zones/zones';
-import { box, colored, vcFlat, type Part } from './outils';
+import { box, colored, cyl, vcFlat, type Part } from './outils';
 import { publicGp } from './gp-public';
 
 const ROUGE = 0xc8282c, BLANC = 0xf2f2ee, NOIR = 0x17181c, BETON = 0xb9b7b0, BETON2 = 0xa9a7a1;
-/** Lampe éteinte et allumée (rouge pur, à 1 : au-delà, le rendu la tire au rose). */
-const ETEINT = new THREE.Color(0x2a0806), ALLUME = new THREE.Color(1, 0, 0);
+/** Lampe éteinte, rouge (pur, à 1 : au-delà, le rendu le tire au rose) et verte (à 2 : à 1, terne, T756). */
+const ETEINT = new THREE.Color(0x2a0806), ALLUME = new THREE.Color(1, 0, 0), VERT = new THREE.Color(0, 2, 0.25);
+/** T756 : la rampe des feux, lue depuis la queue de grille : un boîtier d'1,3 m par feu, sous la traverse, au-dessus de la caméra. */
+const BOITIER = 1.3, ECART_FEU = 1.5, LAMPE = 0.54, BAS_FEU = 3.4;
 const SOIR = { soleil: 0xffc27a, hemi: 0xc9b6d8, brume: 0xe8b98c };
 /** Dessus du ruban : au-dessus des bordures (0,12 m) qu'il recouvre là où la piste traverse un trottoir. Les voitures y roulent
  *  (`poserRuban`). MURET : hauteur des murets, depuis la chaussée. */
@@ -93,7 +95,7 @@ function ruban(scene: THREE.Scene): THREE.Mesh | null {
   const o = new THREE.Mesh(g, mat); o.name = 'gp-ruban'; o.receiveShadow = true; return o;
 }
 
-export interface DecorGp { montrer(n: boolean): void; /** Nombre de feux rouges allumés, de gauche à droite. */ allumer(n: number): void }
+export interface DecorGp { montrer(n: boolean): void; /** Nombre de feux allumés, de gauche à droite, rouges ou (T756, au départ) verts. */ allumer(n: number, vert?: boolean): void }
 export function decorGp(scene: THREE.Scene): DecorGp {
   const p: Part[] = [];
   /** Un pavé posé sur le ruban en (x, y), tourné selon le cap h : longueur le long du cap, hauteur, largeur, base à z0. */
@@ -102,20 +104,20 @@ export function decorGp(scene: THREE.Scene): DecorGp {
   // la ligne à damier d'un bord à l'autre, le portique au-dessus, d'un muret à l'autre
   const cases = Math.round(demi(DEPART_S) * 2), large = demi(DEPART_S) * 2 / cases, mur = bordure(DEPART_S) + 0.15, carreaux = Math.round(mur * 2 / 0.72), pas = mur * 2 / carreaux;
   for (let k = 0; k < cases; k++) for (let j = 0; j < 2; j++) { const q = pose(DEPART_S + j * 0.8, (k + 0.5 - cases / 2) * large); pave(q.x, q.y, q.h, 0.8, 0.012, large, 0, (k + j) % 2 ? NOIR : BLANC); }
-  for (const s of [-1, 1]) { const q = pose(DEPART_S, s * mur); pave(q.x, q.y, q.h, 0.3, 5.1, 0.3, 0, NOIR); }
-  for (let k = 0; k < carreaux; k++) for (let j = 0; j < 2; j++) { const q = pose(DEPART_S, (k + 0.5 - carreaux / 2) * pas); pave(q.x, q.y, q.h, 0.25, 0.4, pas + 0.03, 4.3 + j * 0.4, (k + j) % 2 ? NOIR : BLANC); }
+  for (const s of [-1, 1]) { const q = pose(DEPART_S, s * mur); pave(q.x, q.y, q.h, 0.3, BAS_FEU + BOITIER + 0.8, 0.3, 0, NOIR); }
+  for (let k = 0; k < carreaux; k++) for (let j = 0; j < 2; j++) { const q = pose(DEPART_S, (k + 0.5 - carreaux / 2) * pas); pave(q.x, q.y, q.h, 0.25, 0.4, pas + 0.03, BAS_FEU + BOITIER + j * 0.4, (k + j) % 2 ? NOIR : BLANC); }
   // Les cases de la grille : un trait devant le nez de chaque voiture et deux retours
   for (let k = 0; k < PILOTES; k++) {
     const g = grille(k), c = Math.cos(g.h), s = Math.sin(g.h);
     const trait = (av: number, lat: number, l: number, ep: number) => pave(g.x + c * av - s * lat, g.y + s * av + c * lat, g.h, l, 0.012, ep, 0, BLANC);
     trait(2.4, 0, 0.18, 2.5); for (const cote of [-1.25, 1.25]) trait(1.8, cote, 1.2, 0.14);
   }
-  // Les cinq feux : un boîtier noir sous la traverse, une lampe par boîtier, tournée vers la grille
+  // Les cinq feux : un boîtier noir sous la traverse, une lampe ronde par boîtier, tournée vers la grille
   const lampes: Part[] = [], depart = pose(DEPART_S);
   for (let k = 0; k < FEUX; k++) {
-    const e = (FEUX - 1) / 2 - k, q = pose(DEPART_S, e * 1.1);
-    pave(q.x, q.y, q.h, 0.24, 0.9, 0.92, 3.4, NOIR);
-    lampes.push([box(0.1, 0.7, 0.7, 0, 0, 0).rotateY(depart.h).translate(q.x - Math.cos(depart.h) * 0.16, RUBAN + 3.85, -q.y + Math.sin(depart.h) * 0.16), 0]);
+    const e = (FEUX - 1) / 2 - k, q = pose(DEPART_S, e * ECART_FEU);
+    pave(q.x, q.y, q.h, 0.24, BOITIER, ECART_FEU + 0.02, BAS_FEU, NOIR);
+    lampes.push([cyl(LAMPE, LAMPE, 0.1, 20).rotateZ(Math.PI / 2).rotateY(depart.h).translate(q.x - Math.cos(depart.h) * 0.16, RUBAN + BAS_FEU + BOITIER / 2, -q.y + Math.sin(depart.h) * 0.16), 0]);
   }
   const f = new Faces(); murets(f); vibreurs(f);
   const m = new THREE.Mesh(mergeGeometries([colored(p), f.geometrie()])!, vcFlat); m.name = 'gp-circuit'; m.visible = false; scene.add(m);
@@ -123,10 +125,10 @@ export function decorGp(scene: THREE.Scene): DecorGp {
   const feux = new THREE.Mesh(colored(lampes), vcFlat); feux.name = 'gp-feux'; feux.visible = false; scene.add(feux);
   const foule = publicGp(); foule.visible = false; foule.userData.mobile = true; scene.add(foule);
   const teintes = feux.geometry.attributes.color as THREE.BufferAttribute, parLampe = teintes.count / FEUX;
-  let allumes = -1;
-  const allumer = (n: number): void => {
-    if (n === allumes) return; allumes = n;
-    for (let i = 0; i < teintes.count; i++) { const c = Math.floor(i / parLampe) < n ? ALLUME : ETEINT; teintes.setXYZ(i, c.r, c.g, c.b); }
+  let allumes = -1, verts = false;
+  const allumer = (n: number, vert = false): void => {
+    if (n === allumes && vert === verts) return; allumes = n; verts = vert;
+    for (let i = 0; i < teintes.count; i++) { const c = Math.floor(i / parLampe) >= n ? ETEINT : vert ? VERT : ALLUME; teintes.setXYZ(i, c.r, c.g, c.b); }
     teintes.needsUpdate = true;
   };
   // T734 : la course est loin de la place : `mobile` les tient hors des pièces de la place que les lieux cessent de dessiner

@@ -9081,3 +9081,15 @@ Détail dans `docs/lieux/peletier.md` (« B1080 ») et `docs/lieux/maubeuge3.md`
 - **Essais** : `t1084-bassins` (22 ; 18 échouent sur l'ancien code), `t580-bassins` resserré à 1,2 m partout.
 - **Page** : 4 347 322 à 4 347 660 octets.
 - **Pas vérifié** : iPhone, temps de calcul par pas, plusieurs téléphones, tests de rendu ; le jeu n'a pas été ouvert.
+
+## T756 — Grand Prix : feux rouges puis verts, petite carte (29 déc.)
+
+(Commandée sous le numéro T738, déjà pris par la rue de la Paix.) Règles et décisions : `docs/domaines/jeu.md`, « Grand Prix ».
+
+- **Constat :** le portique de T733 avait bien cinq feux, rouges seulement, larges de 0,7 m : 9 px depuis la dernière case de la grille, à 844 × 390. Au vert, « PARTEZ » s'affichait par-dessus.
+- **Feux :** même maillage, même matériau ; lampes rondes de 1,08 m, bas des boîtiers à 3,4 m (caméra de poursuite à 2,95 m), 340 triangles de plus par le calcul. Vert à 2 : à 1, il est terne sous la lumière du soir. Rampe de cinq pastilles à la place du bandeau jusqu'à 2,5 s après le vert.
+- **Réaction des concurrents :** 0,20 à 0,45 s. Le joueur qui part au signal prend plus de 1,5 m à chacun en une seconde (essai). Course simulée : 338 à 376 s, meilleurs tours 112 à 124 s, aucune voiture au bord (1,57 m de reste).
+- **Carte :** image de 460 × 196 px, montrée sur un quart de la largeur (142 px à 568, 211 à 844). Étirée 2,2 fois d'abord : l'aller et le retour se touchaient ; 2,6 fois et un trait plus fin les séparent.
+- **Mesures :** page 4 379 524 → 4 382 046 octets (+2 522). Sonde en rendu logiciel, voiture arrêtée sur la grille : 71 à 74 appels, 135 000 à 153 000 triangles à 844 × 390 (39 à 76 appels en T737b).
+- **Essais :** quatre des nouveaux échouent quand on retire la réaction, le vert ou le saut des dessins inutiles.
+- **Non mesuré :** temps d'image, iPhone réel, sons. La course n'a pas été conduite dans la sonde : le joueur y reste sur la grille.

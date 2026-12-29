@@ -5,7 +5,7 @@
 // cinq lieux sont chargés et gardés ouverts ; le décompte les attend, un temps borné (T736b, `peutPartir`).
 import { enGp, fixerGp } from './gp-etat';
 import { collideCars, F1_CAR, stepCar, type CarInput, type CarState } from '@shared/car';
-import { BARRIERES, classement, COULOIR, distanceCouloir, feuxAllumes, grille, LIEUX, nouvelleCourse, peutPartir, piloter, stepCourse, texteAttente, TOURS, type Course } from '@shared/gp';
+import { BARRIERES, classement, COULOIR, distanceCouloir, FEUX, feuxAllumes, feuxVerts, grille, LIEUX, nouvelleCourse, peutPartir, piloter, stepCourse, texteAttente, TOURS, type Course } from '@shared/gp';
 import { COURSE, devantPorte, ARRET, HOTE, TOUTES_CABINES } from '@shared/passage';
 import { poserRuban, STATICS } from '@shared/world';
 import { desinscrire, inscrire } from '@shared/zones';
@@ -14,6 +14,7 @@ import { gardeeRatee, gardeesPretes, garderZones, insisterGardees } from '../zon
 import { deblayer } from '../zones/deblai';
 import { decorGp, RUBAN, type DecorGp } from '../decor/gp';
 import type { PaquetZone } from '../zones/paquet';
+import { carteGp, type CarteGp } from './gp-carte';
 import { fmtTime } from '@shared/lap';
 import { ai, body, cars, DT, el, fleetColors, fleetModels, meBody, scene, walker } from './monde';
 import { ajouterUsageMonter, auVolant, driving, leaveCarTo, mode } from './voiture';
@@ -22,7 +23,7 @@ import { neuve } from './explosions';
 import { hypot } from '@shared/maths';
 
 // Rien ne s'exécute à l'import (cycle avec la voiture et le réseau) : tout se branche par `brancherGp`, depuis jeu/passage.ts
-let decor: DecorGp, hud: HTMLElement, feux: HTMLElement, note: HTMLElement, tour: HTMLElement, rangEl: HTMLElement, temps: HTMLElement, liste: HTMLElement;
+let decor: DecorGp, hud: HTMLElement, feux: HTMLElement, note: HTMLElement, tour: HTMLElement, rangEl: HTMLElement, temps: HTMLElement, liste: HTMLElement, rampe: HTMLElement, carte: CarteGp;
 const RANG_CACHE = -9500, PILOTES_IA = 7;
 /** Teintes des sept concurrents (la mienne garde la sienne, celle de la Concorde). */
 const TEINTES = [0x1466c8, 0xf2f2f2, 0x15171b, 0xf07818, 0x1e9e5a, 0xf2c21a, 0x8a2bb8];
@@ -55,7 +56,7 @@ export function sortirGp(): void {
   for (let k = 0; k < PILOTES_IA; k++) { fleetModels[cars.length + k] = modelesAvant[k]; fleetColors[cars.length + k] = teintesAvant[k]; }
   cars.forEach((c, i) => { const q = autosAvant[i]; poser(c.s, q.x, q.y, q.h); c.px = q.x; c.py = q.y; c.ph = q.h; });
   ai.forEach((a, i) => { const q = circuAvant[i]; poser(a.st, q.x, q.y, q.h); a.v = q.v; a.gone = q.gone; });
-  decor.montrer(false); body.classList.remove('gp'); hud.classList.remove('fini');
+  decor.montrer(false); body.classList.remove('gp'); hud.classList.remove('fini', 'depart');
 }
 function poser(s: CarState, x: number, y: number, h: number): void { s.x = x; s.y = y; s.h = h; s.vx = s.vy = s.vf = s.slip = s.steer = s.hit = 0; }
 
@@ -91,24 +92,26 @@ export function stepGp(): void {
   // mêmes chocs de carrosserie pour tous ; ni dégâts ni explosion en course
   for (let a = 0; a < autos.length; a++) for (let b = a + 1; b < autos.length; b++) collideCars(autos[a], autos[b], F1_CAR);
   stepCourse(c, autos, DT, vert);
-  decor.allumer(feuxAllumes(c));
+  if (feuxVerts(c)) decor.allumer(FEUX, true); else decor.allumer(feuxAllumes(c));
+  carte.suivre(autos);
   afficher(c);
 }
 
-// --- Affichage : feux, tour, place, meilleur tour, résultats ---
+// --- Affichage : feux (la rampe de l'écran répète celle du portique, T756), tour, place, meilleur tour, résultats ---
 const ordinal = (n: number) => n === 1 ? '1er' : `${n}e`;
 let dernier = '';
 const RIEN = ['', ''] as const;
 function afficher(c: Course): void {
   const moi = c.pilotes[0], ordre = classement(c), pos = ordre.indexOf(0) + 1;
-  const [titre, sous] = vert ? RIEN : texteAttente(prets, attente, souci), feu = titre ? titre : c.ph !== 'feux' && c.t < 1.2 ? 'PARTEZ' : moi.fini !== Infinity && c.ph !== 'fini' ? ordinal(pos) : '';
-  const n = Math.min(TOURS, moi.tour + 1), chrono = moi.fini !== Infinity ? moi.fini : Math.max(0, c.t), rouges = feuxAllumes(c);
-  const cle = `${feu}|${n}|${pos}|${c.ph}|${Math.floor(chrono * 10)}|${rouges}|${sous}`;
+  const [titre, sous] = vert ? RIEN : texteAttente(prets, attente, souci), feu = titre ? titre : moi.fini !== Infinity && c.ph !== 'fini' ? ordinal(pos) : '';
+  const n = Math.min(TOURS, moi.tour + 1), chrono = moi.fini !== Infinity ? moi.fini : Math.max(0, c.t), rouges = feuxAllumes(c), verts = feuxVerts(c);
+  const cle = `${feu}|${n}|${pos}|${c.ph}|${Math.floor(chrono * 10)}|${rouges}|${sous}|${verts}`;
   if (cle === dernier) return;
   // un bip par feu qui s'allume, un autre au vert
   const avant = dernier.split('|');
-  if (rouges > Number(avant[5] ?? 0)) ding(false); else if (feu !== avant[0] && feu && vert) ding(feu === 'PARTEZ');
+  if (rouges > Number(avant[5] ?? 0)) ding(false); else if (verts && avant[7] !== 'true') ding(true); else if (feu !== avant[0] && feu && vert) ding(false);
   dernier = cle;
+  hud.classList.toggle('depart', vert && (c.ph === 'feux' || verts)); rampe.className = verts ? 'vert' : `f${rouges}`;
   feux.textContent = feu; note.textContent = sous; tour.textContent = `TOUR ${n}/${TOURS}`; rangEl.textContent = `${ordinal(pos)} / ${c.pilotes.length}`;
   temps.textContent = fmtTime(chrono) + (moi.meilleur !== Infinity ? ` · meilleur ${fmtTime(moi.meilleur)}` : '');
   if (c.ph === 'fini' && !hud.classList.contains('fini')) {
@@ -122,12 +125,13 @@ function afficher(c: Course): void {
  *  passage le ramène (`rentrer`, fourni par jeu/passage.ts). MONTER ne sert à rien en course. */
 export function brancherGp(rentrer: () => void): void {
   decor = decorGp(scene);
-  hud = el('gp'); feux = el('gpFeux'); note = el('gpNote'); tour = el('gpTour'); rangEl = el('gpPlace'); temps = el('gpTemps'); liste = el('gpListe');
+  hud = el('gp'); feux = el('gpFeux'); note = el('gpNote'); tour = el('gpTour'); rangEl = el('gpPlace'); temps = el('gpTemps'); liste = el('gpListe'); rampe = el('gpRampe');
+  carte = carteGp(el('gpCarte') as HTMLCanvasElement, TEINTES);
   const quitter = (): void => {
     if (!enGp() || !course) return;
     const cab = TOUTES_CABINES[COURSE], p = devantPorte(cab, ARRET);
     leaveCarTo(p.x, p.y, cab.h + Math.PI); meBody.down = meBody.stag = 0; walker.vx = walker.vy = 0; course = null;
-    body.classList.remove('gp'); hud.classList.remove('fini'); rentrer();
+    body.classList.remove('gp'); hud.classList.remove('fini', 'depart'); rentrer();
   };
   el('gpEncore').onclick = () => { if (enGp() && course) partir(); };
   el('gpQuitter').onclick = quitter; el('gpRentrer').onclick = quitter;

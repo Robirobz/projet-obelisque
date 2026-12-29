@@ -364,6 +364,7 @@ Details of each finished task in `PLAN-archive.md` (`grep -n '^| T7 ' PLAN-archi
 
 ## Log (newest first; one line per finished task or decision: date, who, what)
 
+- 29 déc., builder-visual : T756 à relire, Grand Prix : cinq feux rouges puis verts au portique et en haut de l'écran, petite carte translucide du circuit.
 - 29 déc., builder-visual : T737b à relire, Grand Prix : piste élargie par endroits, tour par le Petit et le Grand Palais (3 835 m), 60 spectateurs, cabine sur le trottoir à la ligne de départ.
 - 29 déc., builder-gameplay : T736b (Grand Prix) à relire : attente des lieux bornée à 45 s, entrée directe au volant.
 - 29 déc., builder-visual : T735 à relire, Grand Prix : la course ne part plus sans ses quatre lieux (le monde blanc) et le circuit serpente (2 867 m, 40 virages, épingle au Rond-Point).

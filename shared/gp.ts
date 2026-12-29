@@ -217,6 +217,8 @@ export interface Course { ph: Phase; /** secondes depuis le vert (négatif : les
 const ADRESSE = [1, 0.99, 0.97, 0.95, 0.93, 0.91, 0.89, 0.87], LIGNE = [0, 1.6, -0.8, 0.6, -1.8, 1, -1.4, 0.2];
 /** Ce qu'un concurrent laisse entre lui et le bord : sa ligne la plus écartée, et ce que la courbe le tire au plus vers l'intérieur (m). */
 const GARDE = 1.6, CORDE = 2.9;
+/** Temps de réaction de chaque concurrent après le vert (s, T756) : le joueur, qui voit le vert venir, peut partir avant eux. */
+export const REACTION = [0, 0.24, 0.32, 0.28, 0.4, 0.34, 0.2, 0.45];
 const RANGS = [7, 0, 1, 2, 3, 4, 5, 6];
 
 export function nouvelleCourse(): Course {
@@ -248,8 +250,11 @@ export function stepCourse(c: Course, autos: CarState[], dt: number, pret = true
   if (c.ph === 'course' && moi.fini !== Infinity && (c.pilotes.every(p => p.fini !== Infinity) || c.t - moi.fini >= ATTENTE_FIN)) c.ph = 'fini';
 }
 
-/** Nombre de feux rouges allumés au portique : 0 puis un de plus par seconde jusqu'à cinq, tous éteints au vert. */
+/** Nombre de feux rouges allumés au portique : 0 puis un de plus par seconde jusqu'à cinq, jusqu'au vert. */
 export const feuxAllumes = (c: Course): number => c.ph === 'feux' ? Math.max(0, Math.min(FEUX, Math.floor(c.t + DECOMPTE))) : 0;
+/** T756 : au départ, les cinq feux passent au vert, assez longtemps pour que la queue de grille soit passée dessous (s). */
+export const DUREE_VERT = 2.5;
+export const feuxVerts = (c: Course): boolean => c.ph === 'course' && c.t < DUREE_VERT;
 
 /** Les indices des pilotes, du premier au dernier : les arrivés par leur temps, puis les autres par mètres courus. */
 export function classement(c: Course): number[] {
@@ -275,7 +280,7 @@ const A: Pose = { x: 0, y: 0, h: 0 }, B: Pose = { x: 0, y: 0, h: 0 }, VISE: Pose
 export function piloter(c: Course, autos: CarState[], k: number, cfg: CarConfig, dt: number, out: CarInput): CarInput {
   const p = c.pilotes[k], a = autos[k], n = projeter(a.x, a.y, p.s, PA);
   out.handbrake = false; out.steer = 0; out.throttle = 0; out.brake = 0;
-  if (c.ph === 'feux') return out;
+  if (c.ph === 'feux' || c.t < REACTION[k]) return out;
   const v = a.vx * det.cos(a.h) + a.vy * det.sin(a.h);
   if (p.recul > 0) {
     p.recul -= dt; out.brake = 1; out.steer = n.ecart > 0 ? 0.6 : -0.6; return out;

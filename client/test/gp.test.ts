@@ -1,9 +1,11 @@
 import * as THREE from 'three';
 import { garderZones, zonesGardees } from '../src/zones/zones';
-import { decorGp } from '../src/decor/gp';
+import { decorGp, RUBAN } from '../src/decor/gp';
+import { carteGp, cadre, CADENCE, CARTE_H, CARTE_L, MARGE, MOI } from '../src/jeu/gp-carte';
+import { DEFAULT_CAM } from '../src/tuning';
 import { describe, expect, it } from 'vitest';
 import { collideCars, F1_CAR, makeCar, stepCar, type CarInput, type CarState } from '@shared/car';
-import { BARRIERES, bordure, COULOIR, courbure, demi, distanceCouloir, ETROIT, LARGE, LIEUX, classement, DECOMPTE, DEPART_S, feuxAllumes, grille, LONGUEUR, nouvelleCourse, piloter, PILOTES, PISTE, pose, projeter, stepCourse, TOURS, ATTENTE_LIEUX, LIEUX_MIN, peutPartir, texteAttente } from '@shared/gp';
+import { BARRIERES, bordure, COULOIR, courbure, demi, distanceCouloir, ETROIT, LARGE, LIEUX, classement, DECOMPTE, DEPART_S, DUREE_VERT, FEUX, feuxAllumes, feuxVerts, REACTION, grille, LONGUEUR, nouvelleCourse, piloter, PILOTES, PISTE, pose, projeter, stepCourse, TOURS, ATTENTE_LIEUX, LIEUX_MIN, peutPartir, texteAttente } from '@shared/gp';
 import { inWorld, laneDist, LANES, makeProps, staticGap, STATICS } from '@shared/world';
 import { inscrire, desinscrire, horsAire, ZONES, nomPaquet } from '@shared/zones';
 import { deBase64, decompresser, lirePaquet, POSE } from '../src/zones/paquet';
@@ -147,6 +149,31 @@ describe('grand prix : la course', () => {
     for (let i = 0; i < (DECOMPTE + 1) / DT; i++) { stepCourse(c, autos, DT); const n = feuxAllumes(c); if (n !== vus[vus.length - 1]) vus.push(n); }
     expect(vus).toEqual([0, 1, 2, 3, 4, 5, 0]); expect(c.ph).toBe('course');
   });
+  it('T756 : au vert, les cinq feux verts, un temps borné, puis plus rien, même aux tours suivants', () => {
+    const c = nouvelleCourse(), autos = c.grille.map(r => { const p = grille(r); return makeCar(p.x, p.y, p.h); }), vus: string[] = [];
+    for (let i = 0; i < 200 / DT; i++) {
+      stepCourse(c, autos, DT); const e = feuxVerts(c) ? 'vert' : `${feuxAllumes(c)}`;
+      if (e !== vus[vus.length - 1]) { vus.push(e); if (e === 'vert') { expect(c.t).toBeGreaterThanOrEqual(0); expect(c.t).toBeLessThan(DT); } else if (vus.length > 7) expect(c.t).toBeCloseTo(DUREE_VERT, 1); }
+    }
+    expect(vus).toEqual(['0', '1', '2', '3', '4', '5', 'vert', '0']);
+  });
+  it('T756 : les concurrents réagissent après le vert, chacun à son temps ; qui part au signal est devant eux à l’accélération', () => {
+    const c = nouvelleCourse(), autos = c.grille.map(r => { const g = grille(r); return makeCar(g.x, g.y, g.h); }), depart = autos.map(a => ({ x: a.x, y: a.y })), bouge = autos.map(() => Infinity);
+    const inp: CarInput[] = autos.map(() => ({ steer: 0, throttle: 0, brake: 0, handbrake: false }));
+    inscrire(COULOIR);
+    try {
+      while (c.t < 1) {
+        // le joueur garde les gaz depuis les feux : le jeu le repose sur sa case jusqu'au vert
+        autos.forEach((a, k) => { if (c.ph !== 'feux') stepCar(a, k ? piloter(c, autos, k, F1_CAR, DT, inp[k]) : { ...inp[0], throttle: 1 }, F1_CAR, DT); });
+        stepCourse(c, autos, DT);
+        autos.forEach((a, k) => { if (bouge[k] === Infinity && Math.hypot(a.x - depart[k].x, a.y - depart[k].y) > 1e-6) bouge[k] = c.t; });
+      }
+    } finally { desinscrire(COULOIR.nom); }
+    expect(bouge[0]).toBeLessThan(2.5 * DT);
+    for (let k = 1; k < PILOTES; k++) { expect(bouge[k], `pilote ${k}`).toBeGreaterThan(0.19); expect(Math.abs(bouge[k] - REACTION[k]), `pilote ${k}`).toBeLessThan(3 * DT); }
+    const fait = autos.map((a, k) => Math.hypot(a.x - depart[k].x, a.y - depart[k].y));
+    for (let k = 1; k < PILOTES; k++) expect(fait[0] - fait[k], `pilote ${k}`).toBeGreaterThan(1.5);
+  });
   it('T735 : sans les lieux du circuit, le décompte ne commence jamais, et repart de zéro quand ils sont là', () => {
     const c = nouvelleCourse(), autos = c.grille.map(r => { const p = grille(r); return makeCar(p.x, p.y, p.h); });
     for (let i = 0; i < 300 / DT; i++) stepCourse(c, autos, DT, false);
@@ -219,5 +246,66 @@ describe('grand prix : les lieux', () => {
   it('le décor de la course n\'est pas pris pour une pièce de la place (que les lieux cessent de dessiner)', () => {
     const scene = new THREE.Scene(), sol = new THREE.MeshStandardMaterial(); sol.name = 'sol'; scene.add(new THREE.Mesh(new THREE.PlaneGeometry(1, 1), sol)); decorGp(scene);
     for (const nom of ['gp-circuit', 'gp-feux', 'gp-ruban', 'gp-public']) expect(scene.getObjectByName(nom)!.userData.mobile, nom).toBe(true);
+  });
+});
+
+describe('T756 : les feux du portique', () => {
+  const scene = new THREE.Scene(), sol = new THREE.MeshStandardMaterial(); sol.name = 'sol'; scene.add(new THREE.Mesh(new THREE.PlaneGeometry(1, 1), sol));
+  const d = decorGp(scene), feux = scene.getObjectByName('gp-feux') as THREE.Mesh, col = feux.geometry.attributes.color as THREE.BufferAttribute, n = col.count / FEUX;
+  /** La teinte de chaque lampe ; tous ses sommets ont la même. */
+  const lampes = () => Array.from({ length: FEUX }, (_, k) => {
+    const t = new Set<string>(); for (let i = k * n; i < (k + 1) * n; i++) t.add(col.getX(i) > 0.9 && col.getY(i) < 0.1 ? 'rouge' : col.getY(i) > 0.9 && col.getX(i) < 0.1 ? 'vert' : Math.max(col.getX(i), col.getY(i), col.getZ(i)) < 0.05 ? 'éteint' : 'autre');
+    return [...t].join('+');
+  });
+  it('s’allument en rouge un à un, passent tous au vert, s’éteignent', () => {
+    for (let k = 0; k <= FEUX; k++) { d.allumer(k); expect(lampes()).toEqual(Array.from({ length: FEUX }, (_, i) => i < k ? 'rouge' : 'éteint')); }
+    d.allumer(FEUX, true); expect(lampes()).toEqual(Array(FEUX).fill('vert'));
+    d.allumer(0); expect(lampes()).toEqual(Array(FEUX).fill('éteint'));
+  });
+  it('les couleurs ne sont renvoyées à la carte graphique qu’au changement', () => {
+    d.allumer(2); const v = col.version; for (let i = 0; i < 100; i++) d.allumer(2); expect(col.version).toBe(v); d.allumer(3); expect(col.version).toBe(v + 1);
+  });
+  it('larges d’un mètre, au-dessus de la caméra de la voiture qui passe dessous', () => {
+    feux.geometry.computeBoundingBox(); const b = feux.geometry.boundingBox!;
+    expect(b.max.y - b.min.y).toBeGreaterThan(1); expect(b.min.y).toBeGreaterThan(RUBAN + DEFAULT_CAM.height + 0.3);
+  });
+});
+
+describe('T756 : la petite carte', () => {
+  /** Une toile qui note ce qu’on y dessine. */
+  const toile = () => {
+    const lignes: number[][] = [], ronds: { x: number; y: number; r: number; teinte: string }[] = [], n = { images: 0, traits: 0 };
+    const ctx = { fillStyle: '', strokeStyle: '', lineWidth: 0, lineJoin: '', beginPath() {}, closePath() {}, fill() {}, fillRect() {}, clearRect() { ronds.length = 0; }, stroke() { n.traits++; }, drawImage() { n.images++; },
+      lineTo(x: number, y: number) { lignes.push([x, y]); }, arc(x: number, y: number, r: number) { ronds.push({ x, y, r, teinte: ctx.fillStyle }); } };
+    return { lignes, ronds, n, t: { width: 0, height: 0, getContext: () => ctx } as unknown as HTMLCanvasElement };
+  };
+  const TEINTES = [1, 2, 3, 4, 5, 6, 7], monter = () => { const e = toile(), f = toile(); return { e, f, c: carteGp(e.t, TEINTES, () => f.t) }; };
+  const voitures = () => nouvelleCourse().grille.map(r => ({ ...grille(r) }));
+  it('le circuit entier tient dans l’image, dessiné une seule fois, au chargement', () => {
+    const { e, f, c } = monter(), xs = f.lignes.map(l => l[0]), ys = f.lignes.map(l => l[1]), traits = f.n.traits;
+    expect(f.lignes.length).toBeGreaterThan(900);
+    for (const [v, max] of [[xs, CARTE_L], [ys, CARTE_H]] as const) { expect(Math.min(...v)).toBeGreaterThan(MARGE - 1); expect(Math.min(...v)).toBeLessThan(MARGE + 2); expect(Math.max(...v)).toBeLessThan(max - MARGE + 1); expect(Math.max(...v)).toBeGreaterThan(max - MARGE - 2); }
+    const a = voitures(); for (let i = 0; i < 600; i++) { a[0].x += 0.5; c.suivre(a); }
+    expect(f.n.traits).toBe(traits); expect(e.n.traits).toBe(0); expect(e.n.images).toBeGreaterThan(20);
+  });
+  it('huit voitures à leur place, la mienne plus grosse, d’une teinte à elle, dessinée par-dessus', () => {
+    const { e, c } = monter(), a = voitures(), k = cadre(); a.forEach((v, i) => Object.assign(v, pose(i * 400))); c.suivre(a);
+    const pleins = e.ronds.filter((_, i) => i % 2 === 1); expect(pleins.length).toBe(PILOTES);
+    const moi = pleins[pleins.length - 1]; expect(moi.teinte).toBe(MOI); expect(pleins.filter(p => p.teinte === MOI).length).toBe(1);
+    expect(Math.abs(moi.x - k.x(a[0].x))).toBeLessThanOrEqual(0.5); expect(Math.abs(moi.y - k.y(a[0].y))).toBeLessThanOrEqual(0.5);
+    for (const p of pleins.slice(0, -1)) expect(moi.r).toBeGreaterThan(p.r * 1.3);
+    for (let i = 1; i < PILOTES; i++) { const p = pleins.find(q => q.teinte === `#00000${i}`)!; expect(Math.hypot(p.x - k.x(a[i].x), p.y - k.y(a[i].y))).toBeLessThan(1); }
+  });
+  it('dix dessins par seconde au plus, aucun quand rien ne bouge', () => {
+    const { e, c } = monter(), a = voitures();
+    for (let i = 0; i < 300; i++) c.suivre(a); expect(e.n.images).toBe(1);
+    for (let i = 0; i < 300; i++) { a[0].x -= 1; c.suivre(a); } expect(e.n.images).toBeGreaterThan(40); expect(e.n.images).toBeLessThanOrEqual(1 + 300 / CADENCE);
+    expect(60 / CADENCE).toBeLessThanOrEqual(10);
+  });
+  it('l’aller et le retour de l’avenue ne se confondent pas', () => {
+    // au trait de 4,5 px bordé (8,5), il faut plus que l'épaisseur du trait entre les deux sens, en travers de l'avenue
+    const k = cadre(), loin: number[] = [];
+    for (let s = 700; s < 1500; s += 50) { const p = pose(s), q = PISTE.filter((o, i) => Math.abs(o.x - p.x) < 1 && Math.min(Math.abs(i - s), LONGUEUR - Math.abs(i - s)) > 300); for (const o of q) loin.push(Math.abs(k.y(o.y) - k.y(p.y))); }
+    expect(loin.length).toBeGreaterThan(10); expect(Math.min(...loin)).toBeGreaterThan(8.5);
   });
 });
