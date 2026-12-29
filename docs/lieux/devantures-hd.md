@@ -56,8 +56,8 @@ Précisions du contrat, posées par le moteur :
 | Edenne | 4 346 | 166 012 | 3,88 Mio | 2 |
 | Paulo (v1, avant T741) | 5 968 | 197 624 | 3,88 Mio | 2 |
 | Paulo, bd Malesherbes (T742) | 5 987 | 78 184, plus le métier (131 132) | 3,34 Mio, dont métier 1,95 | 3 |
-| Le Roi du Pot-au-Feu, rue Vignon (T750) | 5 984 | 65 492, plus le métier (184 220) | 3,48 Mio, dont métier 1,95 | 3 |
-| Land&Donkeys, rue d'Amsterdam (T745) | 5 613 | 86 680, plus le métier (131 132) | 3,34 Mio, dont métier 1,95 | 3 |
+| Le Roi du Pot-au-Feu, rue Vignon (T750) | 5 984 | 65 484, plus le métier (184 220) | 3,48 Mio, dont métier 1,95 | 3 |
+| Land&Donkeys, rue d'Amsterdam (T745) | 5 613 | 86 684, plus le métier (131 132) | 3,34 Mio, dont métier 1,95 | 3 |
 
 `havre` v22 : 2 017 708 octets (v21 : 2 015 724). **Éteintes, 80 triangles de plus qu'avant** (59 867 au pire endroit, 59 787 en v21) : les murs et la toile qui passent d'une boutique à l'autre sont partagés au bord de chaque pièce. L'image éteinte est celle de `origin/main` aux cinq poses : seuls passants, voitures, ombres et personnage diffèrent, comme entre deux photos de `main`.
 
@@ -231,6 +231,7 @@ Page : 4 352 514 → 4 357 019 octets. Temps d'image non mesuré : la même surf
 2. Sa salle : `BO.salle(A, etals=[(s0, s1)], comptoir=(s0, s1), ardoises=[(s0, s1, z0, z1)], depart=0, prof=3.0, haut=2.95)`, en mètres le long de sa façade. `depart` décale le mur du fond, pour ne pas revoir le même.
 3. Ses pièces : `BO.poser(A, [('gradin-miches', s, d, z, angle), …])` ; `d` négatif derrière la glace, `z` : 0,42 sur l'étal (`ETAL`), 1,03 sur le comptoir (`COMPTOIR`), 2,2 pour une suspension. Une liste à elle : deux boutiques ne se ressemblent pas.
 4. Sa ligne de `paquet.pres` avec `"metier": "boulangerie"`, ses `pres_coupe`, puis `lieu.py <lieu> --pres`.
+5. **Sonder ses poses** (B1230) : `python3 tools/lieux/commun/banc_metier.py --adresse <lieu> <clé>`, quelques secondes, sans navigateur. À lancer dès l'étape 3, avant de cuire ; « rien », ou chaque ligne regardée en jeu.
 
 **Ce que la première a montré** (Paulo, boulevard Malesherbes, `tools/lieux/malesherbes/pres.py`, essais `t742-paulo-malesherbes.test.mjs`) : aucun code ajouté au métier.
 - **11 m tiennent sous 6 000 triangles** : 21 pièces, la pâtisserie dans la grande vitrine, le pain dans celle du coin, un seul panier de baguettes (468 triangles). Rien n'est aminci ; il reste 13 triangles.
@@ -345,7 +346,7 @@ Métier prêt, sans adresse (29 déc.) : `metier-vetements-v2.txt`, 50 pièces, 
 ### Le café et le salon de thé (T778)
 Pas encore d'adresse : `metier-cafe-v2.txt`, 38 pièces, 10 341 triangles, 390 904 octets, atlas de 2,19 Mio (`tools/lieux/commun/metier_cafe.py`). Le paquet est près des 400 000 octets : une pièce de plus se paie d'une autre, ou va dans la recette de l'adresse.
 - **Trois genres, un atlas.** Café au zinc : damier, lambris vert, miroir et sirops, percolateur, guéridons, rotin tressé vert et crème. Coffee shop : lames et tasseaux de chêne, zelliges, machine et moulin, ardoise. Salon de thé : papier sauge, niches à théières, fauteuils, gâteaux.
-- **Mur du fond choisi morceau par morceau** : `murs=((s0, s1, 'zinc' | 'coffee' | 'salon', départ),)`, large de 2,84, 2,76 et 2,68 m ; plus long, il repart en miroir. Le reste est un mur nu (`ton`), à garnir de `carte`, `horloge`, `cadre`, `journaux`, `etagere-*`, posés à `d` = `CA.FOND`. Deux cafés voisins : ni le même morceau, ni le même comptoir.
+- **Mur du fond choisi morceau par morceau** : `murs=((s0, s1, 'zinc' | 'coffee' | 'salon', départ),)`, large de 2,84, 2,76 et 2,68 m ; plus long, il repart en miroir. Le reste est un mur nu (`ton`), à garnir de `carte`, `horloge`, `cadre`, `journaux`, `etagere-*`, posés à `d` = `CA.FOND` pour les étagères, `CA.PLAT` pour ce qui est plat (à `FOND`, une horloge ou un cadre flotte à 10 cm du mur, B1230). Deux cafés voisins : ni le même morceau, ni le même comptoir.
 - **Salle** : `CA.salle(A, comptoir=(s0, s1), facade='zinc' | 'chene' | 'metro', dessus='zinc' | 'c-marbre', murs=…, ton='c-creme', lambris=('vert', 1.05) ou None, sol='carreau' | 'chene', banquettes=((s0, s1),), coussins=(…))`, avant les pièces.
 - **Tables** : `CA.dresser(s, d, table, gauche, droite, milieu, jeu)` rend la table, ses chaises face à elle et ce qui est dessus (T850 : elles lui tournaient le dos). **Une chaise posée à la main a son dossier vers le fond à 0° : à gauche d'une table, +90 ; à droite, -90.** Un dossier va jusqu'à 0,8 m du milieu de la table (0,93 pour `fauteuil`) : deux tables à 1,65 m au moins si leurs chaises se tournent le dos. `tabouret` à `d` = -1,20, sinon son repose-pied entre dans la barre du comptoir ; `plante-tombante` au ras du bord (`d` = le bord − 0,085), ses tiges passent devant. Hauteurs : `CA.T` sur la table, `CA.C` sur le comptoir, 1,95 pour une lampe. Le comptoir tient de `d` = -2,2 à -1,55 : pièces vers -1,85.
 
@@ -456,6 +457,7 @@ Parfumeries, cosmétiques, savons et soins (pas les pharmacies) : `metier-beaute
 - **Le mur du fond** : les mêmes chaussures, photographiées hors ligne par `cliche`. Panneaux `souliers`, `bottes`, `baskets`, `courses` (1,24 m) et `cartons` (0,50 m) ; `None` laisse 1,24 m de mur, un `~` au bout retourne l'image. `salle` ajoute en volume tiroirs, montants et bandeau : le plafond est à 2,95 m au plus, 2,57 m au moins.
 - **`salle`** : `mur`, `meuble`, `sol`, `estrade`, `tapis` en changent l'ambiance ; dessus de l'estrade à `VITRINE` (0,36 m), marches des gradins à +0,12, +0,27 et +0,42.
 - **Deux voisines différentes** : cuir et noyer contre toile et laque, autres panneaux, gradins contre podiums et cubes, autre modèle en tête.
+- **Format** (m, le long de la façade) : `estrades=((s0, s1),)`, une par vitrine, jamais devant la porte ; `comptoir=(s0, s1)`, un seul, ou `None` ; `tapis=(s0, s1, d0, d1, matière)`, un seul, `d0` au fond, `d1` vers la rue.
 - **Sens des sièges** : le fauteuil et le banc regardent la rue à 0° ; le repose-pied du tabouret pointe vers le client, la glace basse vers le siège.
 - **Rayons de côté** : `etagere-bottier` et les `mur-*` se posent contre un mur (90° à gauche, -90° à droite). Le bas de l'autre flanc et le dos des languettes n'y sont pas bâtis : jamais de dos.
 - **À part** : `Atelier(…, {**CH.MATIERES}, {**CH.COULEURS}, …, chaud=CH.CHAUD, **CH.ATLAS)`, puis `CH.peindre(A)`, `CH.salle`, `CH.poser`. Non essayé.
@@ -529,7 +531,8 @@ Défauts laissés : les reflets de la vitre tachent les murs de côté unis et l
 `tools/lieux/commun/metier_hotel.py`, métier `hotel` : grands hôtels et petits hôtels de charme. Aucune adresse encore ; vu au banc seulement. C'est un salon vu à travers la vitre, pas un étalage.
 
 - **Ce qui se lit** : à 8 m, l'escalier rouge entre deux rideaux ou la porte d'ascenseur en laiton, le lustre, le casier à clés ; à 3 m, comptoir, sièges, bouquet, lampes, damier ou parquet.
-- **Deux styles** dans le même atlas, `salle(A, style=…)` : `palace` (damier de marbre, boiseries crème et or, comptoir d'acajou) et `charme` (parquet, papier peint bleu-vert, bibliothèque, comptoir à tasseaux). Le mur peint fait 4,14 m par style, lu en aller et retour depuis `depart`.
+- **Deux styles** dans le même atlas, `salle(A, style=…)` : `palace` (damier de marbre, boiseries crème et or, comptoir d'acajou) et `charme` (parquet, papier peint bleu-vert, bibliothèque, comptoir à tasseaux). Le mur peint fait 4,14 m par style, lu en aller et retour depuis `depart`. Au palace, un miroir en arche de 1,62 m revient tous les 4,14 m : `depart` se règle pour que le `casier` tombe entre deux (démonstration large : 2,9 et s = 9,05).
+- **`salle` d'abord** : elle s'appelle avant toute autre matière du dedans (le dallage se règle sur la première), donc avant `poser` ; sinon l'outil s'arrête et le dit.
 - **`salle`** : `comptoirs` [(s0, s1)], dessus à `COMPTOIR` (1,18 m), de d −2,45 à −1,95, le réceptionniste derrière ; `tapis` [(s0, s1, d0, d1)] : ce qui est dessus se pose à `TAPIS`, et non à `SOL`.
 - **L'axe de la porte** : `baie` (l'escalier peint en perspective) avec guéridon, bouquet et lustre devant, ou `ascenseur`. Laisser 0,7 m libre jusqu'à lui et jusqu'au comptoir.
 - **Sièges** : ouverts vers la rue à 0° ; un angle positif les tourne vers la droite, négatif vers la gauche. Ils regardent leur table.
@@ -566,7 +569,8 @@ Pas encore d'adresse : `metier-epicerie-v1.txt`, 37 pièces, 10 182 triangles, 3
 - **Un tas de fruits** : une nappe peinte qui bombe, et des fruits en volume serrés dessus, le bord d'abord (`GARNI` : combien par espèce). Ne pas baisser `GARNI` pour gagner des triangles : retirer un cageot.
 - **L'étal** : `etals=((s0, s1, d, z, gradins),)` dans `salle`, garni par `*EP.ranger(s0 + 0.02, d, z, (rang de devant…), (rang de derrière…))`, un cageot tous les 41 cm, `None` laisse une place. Alterner les couleurs, jamais deux espèces voisines du même ton.
 - **Mur peint** : `murs=((s0, s1, 'primeur' | 'fine' | 'frais', départ),)`, 6,4 m en tout ; `cotes=(('g' | 'd', d0, d1, morceau, départ),)` met les mêmes rayons sur un mur de côté, qui sinon reste nu et clair.
-- **Hauteurs** : `EP.T` sur une table (`tables`), `EP.C` sur le comptoir, 1,95 pour ce qui pend (`cone`, `abat-jour`, `jambons`, `balance-pendue`), `EP.FOND` en profondeur pour `carte`. Rien devant la carte : les jambons la cachent si elle est à leur hauteur.
+- **Comptoir et tables** : `comptoir=(s0, s1)`, un seul, avec `facade` et `dessus` du café ; `tables=((s0, s1, d0, d1, hauteur[, matière]),)`, `d0` au fond, `d1` vers la rue, hauteur `EP.TABLE` ; ce qui est dessus se pose à `EP.T`.
+- **Hauteurs** : `EP.T` sur une table (`tables`), `EP.C` sur le comptoir, 1,95 pour ce qui pend (`cone`, `abat-jour`, `jambons`, `balance-pendue`), `EP.PLAT` en profondeur pour `carte`. Rien devant la carte : les jambons la cachent si elle est à leur hauteur, de face comme de biais (démonstration large : pendus 1,85 m plus loin, au-dessus du comptoir).
 - **Primeur, bio** : chêne, carreaux de terre cuite, étal à deux gradins, vrac et balance. **Épicerie fine** : `facade='zinc'`, `sol='noyer'`, `lambris=('noyer', 0.95)`, vitrine, jambons, tables.
 - **Supérette de quartier** : murs `frais` sur la moitié du fond et `fine` sur le reste, `cotes` des deux côtés, sol `carreau`, deux `gondole` en travers à 1,7 m de la vitre, un étal d'un seul gradin (six cageots) d'un côté de la porte, comptoir de chêne court et sa `balance` de l'autre, deux `cone`. Ni vitrine à la coupe ni jambons. Recette non photographiée.
 - **Intérieur à part** : `MATIERES`, `COULEURS`, `ATLAS` et `peindre(A)`, comme la boulangerie.
@@ -594,9 +598,9 @@ Pas encore d'adresse : `metier-epicerie-v1.txt`, 37 pièces, 10 182 triangles, 3
 | `chevalet`, `carte` | 40 ; 36 | 0,53 × 1,13 × 0,04 ; 1,16 × 0,82 × 0,04 |
 | `cone`, `abat-jour` | 142 ; 310 | 0,38 × 1,00 × 0,38 ; 0,47 × 1,01 × 0,46 |
 
-**Mesuré au banc** (dedans / total avec la devanture neutre) : 4,7 m primeur 4 498 / 4 848 triangles, 40 848 octets ; 10,6 m épicerie fine 4 484 / 4 950, 52 796 octets ; 3,53 Mio. Il ne reste presque rien sous le plafond de 4 500 : retirer une pièce avant d'en ajouter une.
+**Mesuré au banc** (dedans / total avec la devanture neutre) : 4,7 m primeur 4 498 / 4 848 triangles, 40 848 octets ; 10,6 m épicerie fine 4 484 / 4 950, 53 004 octets ; 3,53 Mio. Il ne reste presque rien sous le plafond de 4 500 : retirer une pièce avant d'en ajouter une.
 
-**Défauts restants** : vus de près, les jambons finissent en pointe et leur couenne est un pan net ; les herbes sont pâles sur le noyer ; la tablette de verre de la vitrine est peinte, donc opaque ; le mur peint se répète au-delà de 2,3 m d'un même morceau (retourné). La sonde de T850 croit les cageots enfoncés dans leur tablette penchée : `VOULUS` le lui dit.
+**Défauts restants** : vus de près, les jambons finissent en pointe et leur couenne est un pan net ; les herbes sont pâles sur le noyer ; la tablette de verre de la vitrine est peinte, donc opaque ; le mur peint se répète au-delà de 2,3 m d'un même morceau (retourné). Un cageot penché repose sur une tablette penchée, que la sonde croirait traversée : `VOULUS` l'admet, à 1,5 cm près en hauteur.
 
 ### La pharmacie (T844)
 
@@ -605,7 +609,7 @@ Pas encore d'adresse : `metier-epicerie-v1.txt`, 37 pièces, 10 182 triangles, 3
 - **Ce qui se lit** : à 8 m, le bandeau vert et les murs d'étuis de toutes les couleurs, ou les boiseries et la faïence ; à 3 m, les mots des rayons, les postes de vente, le tube géant, les pyramides ; dans l'ancienne, pots, bocaux, tiroirs, alambic.
 - **Deux styles** dans le même atlas, `salle(A, style=…)` : `moderne` (blanc et vert, postes de vente séparés) et `ancien` (noyer, laiton, comptoir à panneaux).
 - **Le mur va par travées** de 1,06 m environ, `travees=(…)` de gauche à droite. `moderne` : `visage`, `corps`, `bebe`, `solaire`, `sante`, `ordonnance`. `ancien` : `faience`, `bocaux`, `tiroirs`, `chevrettes`, `etuis`, `niche`. `None` : pan uni à garnir d'une affiche. `-nom` : la même sans son mot au bandeau ; un mot ne se met qu'une fois par boutique. Deux travées pareilles côte à côte : l'une est retournée d'elle-même.
-- **`gauche`, `droite`** : trois travées par mur de côté ; vide : mur uni. `vitrines` [(s0, s1)], podiums, dessus à `VITRINE` (0,42 m) ; `comptoirs` [(s0, s1)], dessus à `COMPTOIR` (1,08 m), à couper en postes de 1,25 m dans le style moderne ; `ton` : la matière des pans unis.
+- **`gauche`, `droite`** : trois travées par mur de côté ; vide : mur uni. `vitrines` [(s0, s1)], podiums, dessus à `VITRINE` (0,42 m) ; `comptoirs` [(s0, s1)], dessus à `COMPTOIR` (1,08 m), à couper en postes de 1,25 m dans le style moderne ; `ton` : la matière des pans unis ; `sol` : celle du sol, sans quoi `'dalle'` au moderne et `'chene'` à l'ancien.
 - **Deux voisines différentes** : changer de style, sinon l'ordre des travées, la place des pans unis et la marchandise de tête (tube géant, pyramides, parasol, coin des bébés).
 - **Lampes** : jamais devant un mot du bandeau. De la rue, une suspension à d = -1,35 se projette plus loin du milieu de la vue : la poser entre deux mots.
 - **Façade au soleil (B1087)** : non essayé.
@@ -707,12 +711,22 @@ Un intérieur partagé se fait avant qu'une boutique le porte. Il coûte au joue
 1. `tools/lieux/commun/metier_<nom>.py`, sur le modèle de la boulangerie (`NOM`, `PIECES`, `MODELE`, `salle`, `poser`, `palette`, `LAMPES`…), plus `DEMOS` : `'etroite'` (4 à 5 m) et `'large'` (9 à 11 m), deux agencements différents, chacune `largeur`, `salle`, `pieces`, au besoin `porte` et `lampes`.
 2. `python3 tools/lieux/lieu.py --metier <nom>` : paquet, ligne de `metiers.json` et de `metiers.ts` (inscrit seul au premier passage) ; refait librement tant qu'il n'est pas sur `origin/main`.
 3. `cd client && node test/banc-metier.mjs <nom> [--sortie <dossier>]` : les chiffres, puis les deux boutiques dans le jeu (3 m de face, 3 m à 45°, 8 m, 11,5 m), planche `banc-<nom>.jpg`. Sans navigateur : `python3 tools/lieux/commun/banc_metier.py <nom>`.
-4. `python3 tools/lieux/commun/banc_metier.py --sonde <nom>` (T850, sans navigateur) : les pièces qui se traversent, un pied enfoncé dans son support, une chaise ou un fauteuil dos à sa table, dans les deux démonstrations et la boutique modèle. Ce qu'elle trouve dans `DEMOS` est un défaut du banc (`t776` tombe) ; `MODELE`, jamais vu, n'est dit que par `--sonde`, mais une pièce dans une autre y prend une lumière fausse. Un contact voulu se déclare dans le module, par débuts de noms : `VOULUS = (('totem-', 'vue-'),)`. **Elle ne voit pas** une cabine ou une porte inaccessible, une pièce qui flotte, deux morceaux d'une même pièce : à l'œil. Restent dits, sans être vus en jeu : 4 contacts du modèle du restaurant, 1 de la beauté (les corriger change leur paquet).
+4. `python3 tools/lieux/commun/banc_metier.py --sonde <nom>` (T850, B1230, sans navigateur) : la sonde, plus bas, sur les deux démonstrations et la boutique modèle. Ce qu'elle trouve dans `DEMOS` est un défaut (`t776` tombe) ; `MODELE`, jamais vu, n'est dit que par `--sonde`, mais une pièce dans une autre y prend une lumière fausse.
+5. **Quand une adresse le porte** : ses poses à elle, avant de cuire, `python3 tools/lieux/commun/banc_metier.py --adresse <lieu> <clé>` (sans rien : toutes les adresses de métier du jeu), code 1 s'il y a un défaut.
+
+**La sonde** (`sonde_metier.py`) lit la géométrie posée. Elle dit : deux pièces qui se traversent, un pied enfoncé, une pièce qui ne touche à rien (2,5 cm), une pièce murale face au mur ou à plus de 4 cm de lui, un siège dos à sa table (1,2 m) ou à son miroir (0,9 m), la porte barrée (moins de 0,7 m libre devant une pièce, 1,2 m devant un étal, une estrade ou un comptoir). Le module lui déclare, avant `MODELE` :
+- `SIEGES = {'chaise': (0, 1), 'tabouret': None}` : toute pièce au nom de siège, avec le côté vers lequel on s'y assoit à 0° (`(0, 1)` : la rue). Un nom oublié est un défaut, un côté démenti par le dossier aussi. `None` : sans dossier, ni face ni dos, donc jamais contrôlé.
+- `MURALES` : les pièces pendues au mur. `EN_LAIR` : débuts de noms de ce que tient un support invisible (rampe, présentoir).
+- `VOULUS = (('totem-', 'vue-'), ('cageot-', 'etal', 0.015))` : contact voulu, par débuts de noms ; avec un troisième terme, l'écart de hauteur admis, en mètres. Le mettre dès que la pièce est posée sur l'autre.
+
+**Elle ne voit pas**, à l'œil donc : un comptoir face à la porte à plus de 1,2 m (admis : il est à 1,4 m au moins) ; une cabine inaccessible ; deux morceaux d'une même pièce ; ce que `EN_LAIR` excuse ; une pièce de plus de 2,5 cm trop haute qui touche une voisine ; un siège au nom inhabituel, ou loin de toute table ; ce qui est peint (un casier à cheval sur un miroir, un titre caché).
+
+**Restent dits, jamais vus en jeu** (`MODELE`, les corriger change le paquet) : 4 contacts au restaurant, 1 à la beauté, et des pièces plates à 10 cm du mur, 4 au café, 1 à l'épicerie. **Aux adresses en jeu** : `vignon`, `havre` et `malesherbes`, rien ; `amsterdam`, quatre lignes seulement, **à laisser** : les fils de suspension montent à 3,11 m, 16 cm au-dessus du plafond qui les cache (B1231 : raccourcis à 2,95 dans la page, aucun pixel ne change sur neuf vues, dont deux par-dessous).
 
 Bornes du banc : 6 000 triangles dont 4 500 au plus dedans, 4 Mio dont 1,4 laissé au dehors, 400 000 octets par paquet. Les démonstrations de la boulangerie ont 2 226 et 4 600 triangles, celles du restaurant 3 262 et 4 145 (dehors neutre : 350 à 418 ; une vraie devanture en demande environ 1 500).
 
 - Le banc habille `paulino` de malesherbes (11 m, à l'ombre) dans une copie temporaire du dépôt, port à part : plusieurs bancs à la fois, rien d'écrit dans le jeu. Il lui faut numpy, pillow et Chrome.
-- Fichiers : `tools/lieux/commun/banc_metier.py` (devanture neutre et mesures), `client/test/banc-metier.mjs` (photos).
+- Fichiers : `tools/lieux/commun/banc_metier.py` (devanture neutre et mesures), `sonde_metier.py` (la sonde), `client/test/banc-metier.mjs` (photos).
 - Essais : `client/test/t776-metiers.test.mjs`, pour tout métier de `metiers.json` sans y toucher. Démonstrations et outil ne tournent qu'avec numpy et pillow (pas sur GitHub).
 - Plusieurs branches : chaque métier est son module et une ligne de `metiers.json` et `metiers.ts`, fusionnés en union (`.gitattributes`) ; le test refuse un doublon. Ne pas retoucher le dessin partagé (`devanture_pres.py`, `etalages_pres.py`) pour un métier.
 - Limite : le banc ne montre ni le soleil ni une façade de biais à la rue ; la devanture neutre n'a ni store ni enseigne.
@@ -747,8 +761,8 @@ Bornes du banc : 6 000 triangles dont 4 500 au plus dedans, 4 Mio dont 1,4 laiss
 | Théma | 22,7 → 12,6 | 14,9 → 12,8 | 38,9 texels/m | `havre` v25 : 2 014 092 (−3 616 sur le lieu bâti), 64 843 (−276) |
 | Edenne | 16,5 → 9,2 | 15,6 → 11,8 | 38,9 | même paquet |
 | Paulo, rue du Havre | 19,0 → 9,5 | 22,6 → 17,6 | 38,9 | même paquet |
-| Land&Donkeys | 21,8 → 11,2 | 13,5 → 12,4 | 40,4 | `amsterdam` v16 : 1 617 612 (−836), 46 680 (−32) |
-| Le Roi du Pot-au-Feu | 24,1 → 11,1 | 10,7 → 7,7 | 34,2 | `vignon` v17 : 1 640 328 (−580), 55 900 (−68) |
+| Land&Donkeys | 21,8 → 11,2 | 13,5 → 12,4 | 40,4 | `amsterdam` v17 : 1 617 764 (−684), 46 680 (−32) |
+| Le Roi du Pot-au-Feu | 24,1 → 11,1 | 10,7 → 7,7 | 34,0 | `vignon` v18 : 1 640 476 (−432), 55 900 (−68) |
 | Paulo, bd Malesherbes | 11,3 → 6,5 | 12,1 → 9,4 | 37,6 | `malesherbes` v15 : 1 839 668 (−4 276), 43 524 (−13) |
 
 ΔE mesurés à la première livraison. Refaites depuis le lieu bâti, les six devantures donnent le même écart qu'elle, à 0,4 près au plus (mêmes poses, même cadre pour les deux, un peu plus large que celui du tableau). Textures décodées : 13 312 octets de moins (`havre`), 16 384 de moins (`malesherbes`), autant qu'avant ailleurs. Appels de la vue, devanture simple, mêmes poses au Roi du Pot-au-Feu : 14, 16, 16, 15 avant comme après. Voisins : la feuille `boutiques` est encodée une seule fois de plus que le lieu bâti, quel que soit le nombre de reprises : sur les texels que lisent les autres boutiques, 3,4 à 4,4 sur 255 d'écart moyen au canal le plus touché, 62 au pire.

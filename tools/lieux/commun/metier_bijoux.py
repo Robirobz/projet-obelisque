@@ -368,6 +368,8 @@ PIECES.update({n + '-soleil': retourne(PIECES[n]) for n in MURALES})
 
 
 # la boutique modèle, 8,4 m : toutes les pièces y sont, c'est là que leur lumière est cuite
+SIEGES = {'fauteuil': (0, -1)}  # la sonde : de quel côté on s'y assoit, à 0° ; None : sans dossier
+EN_LAIR = ('rampe',)  # la sonde : le rail tient au linteau
 MODELE = [
     ('socle-3', 0.5, -0.5, ETAL), ('buste-emeraude', 0.5, -0.5, ETAL + 0.32), ('socle-2', 0.9, -0.42, ETAL), ('buste-perles', 0.9, -0.42, ETAL + 0.2), ('socle-1', 1.3, -0.4, ETAL), ('buste-or', 1.3, -0.4, ETAL + 0.1), ('cones-1', 0.7, -0.2, ETAL), ('cones-2', 1.12, -0.2, ETAL), ('potence-1', 1.7, -0.32, ETAL), ('plateau-bagues', 2.08, -0.28, ETAL), ('buste-rubis', 2.4, -0.48, ETAL),
     ('gradin-velours', 3.0, -0.42, ETAL), ('gradin-suede', 4.0, -0.42, ETAL), *[(n, 2.72 + 0.18 * i, -0.3, ETAL + 0.08) for i, n in enumerate(('montre-cuir', 'montre-acier', 'montre-sport', 'montre-doree'))], *[(n, 3.72 + 0.18 * i, -0.42, ETAL + 0.16) for i, n in enumerate(('montre-verte', 'montre-rose', 'montre-sobre', 'montre-claire'))],
