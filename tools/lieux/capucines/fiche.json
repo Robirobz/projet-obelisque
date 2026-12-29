@@ -2,7 +2,7 @@
   "//": "T800 : boulevard des Capucines et début du boulevard des Italiens, de l'Opéra à la porte vers `montmartre` (783 ; 1126), docs/details-capucines.md. Premier jet, fermé (`horsJeu`), sans raccord avec `garnier`. `style.aire` est tenue à la main, repère du lieu (origine à la porte, y le long du boulevard, x à droite, côté sud).",
   "rang": 39,
   "paquet": {
-    "version": 3,
+    "version": 4,
     "constructeur": "boutiques_capucines",
     "releve": {
       "bbox": [
@@ -1132,14 +1132,20 @@
         [
           772.0,
           1142.9,
-          806.2,
-          1102.4
+          819.1,
+          1087.1
         ],
         [
           464.5,
           924.8,
           479.8,
           937.7
+        ],
+        [
+          803.2,
+          1075.4,
+          819.6,
+          1089.3
         ]
       ],
       "trottoir_enrobe": {
@@ -1275,6 +1281,14 @@
           297.3,
           6,
           6
+        ],
+        [
+          19.59,
+          381.87,
+          55.99,
+          360.87,
+          7,
+          3.4
         ]
       ],
       "sans_fermeture": [
