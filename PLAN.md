@@ -39,7 +39,7 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 | T776 | Banc d'essai d'un dedans de métier sans adresse | review | builder-gameplay | Fait : `lieu.py --metier` sans adresse, `node test/banc-metier.mjs <métier>` (deux boutiques de `DEMOS`, planche, chiffres), essai `t776-metiers`. Limites : banc sur une façade à l'ombre, démonstrations et outil non essayés sur GitHub (pas de numpy). `devantures-hd.md`, « Un métier sans adresse » |
 | T777 | Intérieur partagé : vêtements | doing | builder-interieur | Propriétaire, 29 déc. : « faire les 4 premiers d'un coup. Comme ça plus tard, quand on s'occupera des devantures, on aura l'intérieur de prêt ». Environ 100 boutiques. Après T776. B1167, B1168 |
 | T778 | Intérieur partagé : café, salon de thé | doing | builder-interieur | Environ 65 boutiques. Après T776. B1169, B1170 |
-| T779 | Intérieur partagé : beauté, parfumerie | doing | builder-interieur | Environ 35 boutiques. Après T776. B1171, B1172 |
+| T779 | Intérieur partagé : beauté, parfumerie | review | builder-interieur | Métier `beaute`, sans adresse encore : 32 pièces, 246 932 octets, atlas 1,95 Mio, deux décors (`clair`, `ancien`), matières au choix. Banc : 4,5 m 4 407 triangles dedans, 11 m 4 470 (plafond 4 500). Reste : bouchons un peu pixelisés à 3 m, travées reprises au-delà de 8,28 m, `gradin-ancien` lourd (1 712). `devantures-hd.md`, « La beauté ». B1171, B1172 non utilisés |
 | T780 | Intérieur partagé : bijoux et montres | doing | builder-interieur | Environ 35 boutiques. Après T776. B1173, B1174 |
 
 ## Rues en cours

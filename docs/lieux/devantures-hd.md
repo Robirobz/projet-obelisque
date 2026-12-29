@@ -298,6 +298,36 @@ Les autres sont neutres. Trattoria : `table-vichy`, `bougie`, `carafe`. Brasseri
 
 **Défauts** : nappes blanches du fond presque nues ; reflets des miroirs peints, donc fixes ; l'ardoise cache un peu le comptoir ; comptoir et banquette clairs, unis ; chaises aux tubes anguleux de très près ; `table-ronde`, `table-bois`, `bouteilles-1`, `tireuse` vues dans le jeu au seul essai de 11 m ; `verres`, `bougie`, `cadre-3` jamais vues dans le jeu telles que publiées. À l'échange, le dedans change d'un coup ; le dehors garde ses teintes (B1108), à un peu près : le store HD fonce sous un nuage, le simple non.
 
+### La beauté (T779)
+Parfumeries, cosmétiques, savons et soins (pas les pharmacies) : `metier-beaute-v1.txt`, 32 pièces, 6 833 triangles, 246 932 octets, atlas de 1,95 Mio (`tools/lieux/commun/metier_beaute.py`). Aucune adresse ne le porte encore : boutiques d'essai au banc (T776).
+- **Se lit de loin** par les rayons de flacons éclairés par derrière, l'image à la fleur, les flacons géants et le gradin en vitrine ; à 3 m par le nuancier et ses rouges, le miroir lumineux, le plateau d'essai et ses languettes, les coffrets noués.
+- **Deux décors** : `BE.salle(A, style='clair' | 'ancien', vitrines=((s0, s1),), comptoir=(s0, s1), depart=…)`. `clair` : laque et chêne, travées de parfum, maquillage, soins. `ancien` : armoires de noyer, bocaux d'ambre et de cobalt, tiroirs, glace. `meuble`, `caisson` (comptoir) et `sol` prennent une autre matière : `sol='marbre', meuble='laque', caisson='chene'` donne une boutique de soins.
+- **Mur peint** : 8,28 m sur 1,5 m de haut par décor, repris du début au-delà ; les murs de côté montrent les mêmes rayons, pris ailleurs. L'image à la fleur est à 3,8 m, la glace ancienne à 3,7, le maquillage à 1,7 : `depart` les place. Meubles bas, corniche et podium de vitrine sont en volume.
+- **Verre** : peint (`verre`), même programme que le reste : bord sombre, fond épais, niveau du parfum, deux reflets. Les étiquettes ne portent que des filets.
+- **Hauteurs** : `BE.V` sur le podium, `BE.T` sur une table, `BE.C` sur le comptoir ; 2,4 pour une suspension, 2,3 pour un lustre, 1,65 à 1,9 pour un cadre ou le miroir mural (posés à 90 ou -90 degrés sur les murs de côté).
+- **Dos** : toutes les pièces de vitrine sont peintes derrière aussi et se tournent de 180 degrés (vu : `maquillage`, `gradin-clair`). `miroir-mural` n'a pas de dos.
+- **Intérieur à part** : `MATIERES`, `COULEURS` et `peindre(A)`, comme la boulangerie (essayé hors du jeu : l’atlas et la lumière se font ; aucune photo).
+
+| Pièce | Triangles | Largeur × hauteur × profondeur (m) |
+|---|---|---|
+| `flacon-geant-rose`, `-noir` ; `-goutte` | 56 ; 250 | 0,27 × 0,43 × 0,12 ; 0,30 × 0,44 × 0,29 |
+| `bonbonne` ; `vaporisateur-1`, `-2` | 215 ; 208 | 0,27 × 0,46 × 0,26 ; 0,24 × 0,16 × 0,12 |
+| `plateau-clair` ; `plateau-ancien` | 226 ; 314 | 0,54 × 0,18 × 0,30 ; 0,54 × 0,21 × 0,33 |
+| `gradin-clair` ; `gradin-ancien` | 812 ; 1 712 | 0,84 × 0,46 × 0,43 |
+| `maquillage` ; `tabouret` | 478 ; 194 | 0,56 × 0,32 × 0,33 ; 0,38 × 0,56 |
+| `miroir` ; `miroir-mural` | 160 ; 86 | 0,34 × 0,44 × 0,16 ; 0,68 de diamètre |
+| `coffrets-1`, `-2` ; `sac-clair`, `-sombre` | 76 ; 26 | 0,31 × 0,28 × 0,23 ; 0,22 × 0,31 × 0,11 |
+| `bouquet` ; `caisse` | 254 ; 22 | 0,34 × 0,35 × 0,32 ; 0,28 × 0,29 × 0,16 |
+| `savons` ; `savons-emballes` ; `soins` | 160 ; 70 ; 552 | 0,60 × 0,22 × 0,26 ; 0,54 × 0,24 × 0,19 ; 0,64 × 0,24 × 0,19 |
+| `socle-bas`, `-haut`, `-noyer` | 18 | 0,31 de côté ; 0,14, 0,32, 0,20 de haut |
+| `table-claire`, `table-noyer` | 110 | 1,20 × 0,80 × 0,56 |
+| `image-fleur`, `image-rose` | 28 | 0,64 × 0,94 × 0,04 |
+| `suspension` ; `lustre` | 50 ; 216 | 0,20 × 0,65 ; 0,46 × 0,67 × 0,42 |
+
+**Mesuré au banc** (dedans / total avec la devanture neutre) : 4,5 m ancienne 4 407 / 4 757 triangles, 42 024 octets ; 11 m claire 4 470 / 4 916, 49 656 octets ; 2,92 Mio. Il ne reste que 30 à 90 triangles sous le plafond de 4 500 : un seul gradin par boutique, et retirer une pièce avant d'en ajouter une.
+
+**Défauts restants** : à 3 m le mur peint montre ses pixels sur les bouchons ronds ; les flacons ronds en volume ont des facettes visibles de près ; le bouquet reste simple ; au-delà de 8,28 m les mêmes travées reviennent ; les deux flacons géants carrés ont la même forme.
+
 ## Intérieurs à part
 Un intérieur demandé par le propriétaire pour une adresse précise, différent du standard de son métier. Il n'appartient qu'à cette adresse.
 - **Il ne dépend plus du métier** : tout est dans le paquet de l'adresse (pas de `metier`), comme Théma et Edenne. Tant qu'on ne la rebâtit pas, rien de ce qui change ailleurs ne l'atteint. La rebâtir, en revanche, relance sa recette avec le code du moment, métier compris : l'outil le dit et s'arrête (ci-dessous). Prix : son propre téléchargement et son propre atlas, comptés dans les mêmes bornes.
