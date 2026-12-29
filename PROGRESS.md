@@ -9450,6 +9450,7 @@ Deux demandes de fusion portaient chacune un `vignon-v14.txt` différent : coupe
 - Pas lancés : vitest entier (GitHub), `ab`, `perf`, `regression`, `multi`. Pas vérifié : iPhone.
 - **Temps d'image** (accord du propriétaire, sonde hors dépôt, deux passages) : ×0,86 plein cadre, ×0,96 à 10 m ; témoin éteint ×1,00. Geler l'autre page (SIGSTOP) pendant chaque mesure resserre les quartiles à 1 ou 2 %.
 - **CI rouge puis corrigée** : `zones.ts` lisait trois constantes dans `ciel.ts`, `palais.ts` et `materiaux.ts` et entraînait ainsi tout le décor ; `garde-boucle`, qui monte la boucle avec un faux `hd.ts`, tombait (8 essais). Elles sont maintenant dans `pres-lumiere.ts`, `vitrages.ts` et `personnages/lum.ts`, sans import du décor. Un import ajouté à `zones.ts` : lancer aussi `garde-boucle`.
+- **Suite de la relecture (29 déc.)** : `t743-paquets-reels` monte les vraies matières (`buildLointain`) et le vrai ciel (`ciel`) ; vu rouge sans `voiler(mat, zinc)`, sans `CIEL_BAS`, sans `p.materiaux.push(plat)`, sans le vidage de `plans` et `masque`, avec `fog: false` sur la matière des façades, et sans le masque dans `peseMetier` (90 ko par métier, maintenant compté ; `etatZones` le montre). Image, paquets et programmes inchangés ; aucun test de rendu.
 
 ## T760 : écran de chargement, une seule barre et des phrases entières (29 déc.)
 

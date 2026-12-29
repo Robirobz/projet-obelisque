@@ -14,6 +14,7 @@ Dans le texte des rangées `-main`, les numéros sont ceux de `main` d'avant la 
 ## Done (one line per merged task, newest first)
 - 29 Dec: T733 to T737b, T756, T759 (PR #335), Grand Prix on the Champs-Élysées: circuit, places, lights, mini-map, DRS, public, flags. Follow-ups: T761 to T765 (B1063 is now T764). Not run: rendering tests (B1064), frame time, iPhone.
 - 29 Dec: T757, README, CONTRIBUTING and `design.md` brought up to date for players and contributors. Not checked: live page, server.
+- 29 Dec: T743, unlit inside of the HD trade fronts in the shade (PR #340, reviewed: nothing a player sees; tests and docs completed). Frame time ×0.86 (one shop full screen), ×0.96 (10 m). Not run: rendering tests, iPhone.
 - T760 (29 Dec, merged PR #338 and #342): loading screen, the street of the drawing is the bar, phrases never cut. Not seen on iPhone or WebKit.
 - 29 Dec: plan sorted on the owner's word (quick read and quick try on his phone, accepted): 36 finished rows out of `PLAN.md`, 26 shortened to what is left; lists at the end of this file. Every row was compared with the code and the docs by reading; no test nor rendering run, server level 15 online confirmed by the owner (H8 closed).
 - 29 Dec: B1111, B1125 (PR #336, reviewed: no regression): no hitch on a bounce, a car always leaves the Louvre glass, no rearing. Left: B1128. Not run: rendering tests, iPhone, several phones.
@@ -1732,6 +1733,11 @@ les notes ci-dessous disent l'état de chacun avant la réunion.
 | B1101 | (B1081) Magenta corner: same façades, `maubeuge4` open or not (`maubeuge3` v15, `maubeuge4` v12; 36 calls, 49,671 triangles). iPhone, night, frame time not verified | done |
 | B1100 | (B1091) A car landing in a Louvre basin jumped up to 3.6 m in one frame: the bounce now follows a flight checked to arrive, pushes in the air are spread over frames, cars and rides. Not seen on an iPhone | done |
 
+## Tâches archivées : T743 (29 déc.)
+
+| ID | Task | Status | Owner | Notes |
+|---|---|---|---|---|
+| T743 | HD trade fronts in the shade: unlit inside, light baked on arrival (not the identical picture: `devantures-hd.md`). Owner sees no difference (29 Dec). Frame time ×0.86 (one shop full screen), ×0.96 (10 m). Fresh-eyes review 29 Dec, its test and doc gaps closed. Not seen on iPhone | done | builder-devanture | T737; `devantures-hd.md` |
 ## Backlog fermé le 29 déc. (tri du plan, accord du propriétaire)
 
 Raison, puis ancien texte.
