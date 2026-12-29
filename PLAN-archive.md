@@ -12,6 +12,11 @@ dans nos T20 (coup de pied), T19 (riposte), T16 (détails) et T17 (conduite au j
 Dans le texte des rangées `-main`, les numéros sont ceux de `main` d'avant la fusion.
 
 ## Done (one line per merged task, newest first)
+- **T841** (29 Dec) : intérieur partagé, métier sur PR 369 ; fusionnée ; relecture non constatée ici.
+- **T842** (29 Dec) : intérieur partagé, métier sur PR 369 ; fusionnée ; relecture non constatée ici.
+- **T843** (29 Dec) : intérieur partagé, métier sur PR 369 ; fusionnée ; relecture non constatée ici.
+- **T844** (29 Dec) : intérieur partagé, métier sur PR 369 ; fusionnée ; relecture non constatée ici.
+- **T845** (29 Dec) : intérieur partagé, métier sur PR 369 ; fusionnée ; relecture non constatée ici.
 - **T827** (29 Dec): `galerie` v9, 3 675 triangles et 4 appels libérés sans perte visible, pour le raccord d'`arts`.
 - 29 Dec: T776–T780 (PR #365) : quatre intérieurs partagés de plus (vêtements, café, beauté, bijoux) et le banc d'un métier sans adresse ; relecture à froid après la fusion.
 - **T828** (29 déc.) : `capucines`, dessin 1 : hauteurs mesurées, pignons fermés, terrasses vitrées ôtées des immeubles, neuf rues latérales ouvertes (B1201), trottoirs d'enrobé. Lieu fermé, pas relu ; rendu non mesuré, rien vu sur iPhone. Plafond connu `garnier > capucines` de `t715-murs` relevé de 159 à 164 : même mur, à ôter au raccord (B1216).
@@ -533,6 +538,11 @@ The owner asked (17 Dec) for one long autonomous night session to finish every t
 - T26 « camion » view stays ≈ +8 % frame time after the fixes: accepted. The truck itself costs ~0; the extra is 4–5 far-detail people gathered in that one view (same crowd size; the island view got 6 % cheaper). The perf guard still thins the crowd if needed.
 
 ## Tâches terminées
+| T841 | Intérieur partagé : opticien | review | builder-interieur | Métier `opticien`, 57 pièces, deux styles (opticien clair rétroéclairé, lunetier en noyer et bleu canard). 4 483 triangles dedans au plus (démonstrations de 4,6 et 10,6 m), 2,43 Mio, 245 008 octets. Vu au banc, à l'ombre seulement. `devantures-hd.md`, « Opticiens ». |
+| T842 | Intérieur partagé : hall d'hôtel | review | builder-interieur | Métier `hotel`, 32 pièces, deux styles (palace au grand escalier, hôtel de charme à l'ascenseur de laiton). 4 410 triangles dedans au plus (démonstrations de 4,8 et 10,8 m), 2,43 Mio, 273 924 octets. Vu au banc, à l'ombre seulement. `devantures-hd.md`, « Les halls d'hôtel ». |
+| T843 | Intérieur partagé : épicerie, primeur, bio | review | builder-interieur | Métier `epicerie` prêt, sans adresse (environ 25 boutiques) : 37 pièces dont quinze cageots de fruits et légumes, trois morceaux de mur peint ; démonstrations primeur (4,7 m, 4 498 triangles dedans sur 4 500) et épicerie fine (10,6 m, 4 484). Vu au banc, pièces vues de près ; sonde T850 sans défaut. Reste : façade au soleil jamais photographiée, rien sur iPhone. `devantures-hd.md`, « L'épicerie, le primeur et le bio ». |
+| T844 | Intérieur partagé : pharmacie | review | builder-interieur | Métier `pharmacie`, sans adresse : officine moderne blanche et verte, vieille officine à boiseries. 41 pièces, 12 travées de mur au choix. Bornes tenues : 4 841 triangles au plus (11 m), 3,53 Mio. Vu au banc, jamais dans une rue ni sur iPhone. Usage : `devantures-hd.md`, « La pharmacie » ; détail : `PROGRESS.md`. |
+| T845 | Intérieur partagé : chocolatier | review | builder-interieur | Métier `chocolatier`, 37 pièces, deux styles (maison de chocolat brune et laiton, confiserie pastel). 4 112 triangles dedans au plus (démonstrations de 4,5 et 11 m), 2,43 Mio, 380 720 octets. Vu au banc, à l'ombre seulement ; sonde de T850 passée. `devantures-hd.md`, « Le chocolatier ». |
 | T827 | `galerie`: free 3,675 triangles and 4 draw calls, no visible loss, so that `arts` can join | done (branche `claude/brave-brown-jrwdkw`) | builder-visual | `node test/lieu.mjs --raccord galerie --porte 1108,-146,0.994,0.11` must return 0 on both ; fait : pire endroit 54 382 triangles, 34 appels, il reste juste 6 appels pour `arts` |
 | T733 | Grand Prix on the Champs-Élysées (owner, 28–29 Dec; with T734, T735, T736b, T737b, T756) | done | builder | PR #335. Left: B1063, B1064 |
 | T759 | Grand Prix: DRS button, 232 spectators, two waving flags, « Quitter » (owner, 29 Dec) | done | builder-gameplay | PR #335 |
