@@ -43,8 +43,7 @@ def triangles(mailles): return sum(len(m['m'].idx) // 3 for m in mailles)
 
 def metier(nom, adresses=False):
     """`adresses` (T758, `--metier`) : tous ses lieux sont refaits à la suite ; sa version monte si elle est en ligne, au lieu de refuser. T741 : le paquet d'un métier : son atlas, et ses pièces dans leur repère, éclairées dans sa boutique modèle. Rend ce qu'une adresse en compte."""
-    fiche = fiches.metiers()[nom]; A = importlib.import_module('metier_' + nom).modele(); P = A.palettes[-1]; tex, mat = P.textures(); mailles = [maille(n, mat['nom'], q, modele=True) for n, q in A.pieces().items()]
-    faire = lambda: Z.paquet('metier-' + nom, fiche['version'], *RIEN, mailles, tex, [mat])[0]; b64 = faire()
+    fiche = dict(fiches.metiers().get(nom) or {'version': 1}); P, mat, mailles, faire = atelier_metier(nom, fiche); b64 = faire()
     if adresses and fiches.change_en_ligne(fiches.nom_metier(nom, fiche['version']), b64): enlever(fiches.nom_metier(nom, fiche['version'])); fiche['version'] = fiches.monter(nom); b64 = faire()
     f = os.path.join(fiches.SORTIE, fiches.nom_metier(nom, fiche['version'])); sha = hashlib.sha256(b64).hexdigest()
     usage, publie, ici = [n for n, _ in fiches.adresses_du_metier(nom)], fiches.en_ligne(os.path.basename(f)), open(f, 'rb').read() if os.path.exists(f) else None
@@ -52,7 +51,13 @@ def metier(nom, adresses=False):
         raise SystemExit('métier %s v%d : son paquet change, et %s : monter `version` dans metiers.json et celle de ses adresses (%s), ou lancer `python3 tools/lieux/lieu.py --metier %s`, qui fait tout' % (nom, fiche['version'], 'il est déjà en ligne' if publie not in (None, b64) else '%d devantures s\'en servent' % len(usage), ', '.join(sorted(set(usage))), nom))
     if len(b64) > OCTETS: raise SystemExit('métier %s : %d octets sur %d' % (nom, len(b64), OCTETS))
     print('métier %s : %d pièces, %d triangles, %d octets, %.2f Mio de textures' % (nom, len(mailles), triangles(mailles), len(b64), P.octets() / 1048576)); fiches.ecrire(f, b64)
-    tous = {**fiches.metiers(), nom: {'version': fiche['version'], 'sha256': sha}}; fiches.ecrire(fiches.METIERS, json.dumps(tous, ensure_ascii=False, indent=1) + '\n'); return {'version': fiche['version'], 'sha': sha[:12], 'mat': mat['nom'], 'gpu': P.octets(), 'tri': {m['nom']: triangles([m]) for m in mailles}}
+    fiches.ecrire_metiers({**fiches.metiers(), nom: {'version': fiche['version'], 'sha256': sha}}); return {'version': fiche['version'], 'sha': sha[:12], 'mat': mat['nom'], 'gpu': P.octets(), 'tri': {m['nom']: triangles([m]) for m in mailles}}
+
+
+def atelier_metier(nom, fiche):
+    """La palette, le matériau, les maillages du métier et de quoi en faire le paquet, à la version que dit `fiche` à l'appel ; rien n'est écrit."""
+    A = importlib.import_module('metier_' + nom).modele(); P = A.palettes[-1]; tex, mat = P.textures(); mailles = [maille(n, mat['nom'], q, modele=True) for n, q in A.pieces().items()]
+    return P, mat, mailles, lambda: Z.paquet('metier-' + nom, fiche['version'], *RIEN, mailles, tex, [mat])[0]
 
 
 def enlever(f):
@@ -62,7 +67,7 @@ def enlever(f):
 
 def refaire_metier(nom):
     """T758 : le métier, et la place faite à ses adresses : celles bâties pour un autre paquet que le sien s'effacent, avec une version de plus si elles sont en ligne."""
-    if nom not in fiches.metiers(): raise SystemExit('métier inconnu : %s (%s)' % (nom, ', '.join(fiches.metiers())))
+    if nom not in fiches.modules_metiers(): raise SystemExit('métier inconnu : %s (%s) : il lui faut tools/lieux/commun/metier_%s.py' % (nom, ', '.join(fiches.modules_metiers()), nom))
     tous, l = fiches.fiches(), fiches.adresses_du_metier(nom)
     for n in sorted({n for n, _ in l}): fiches.verifier_a_part(n, tous[n])         # avant d'écrire quoi que ce soit
     m = metier(nom, True)
@@ -73,13 +78,20 @@ def refaire_metier(nom):
             if fiches.en_ligne(f, sans_git=False) is not None: fiches.monter(n, p['cle'])
 
 
-def paquet(nom, p, recettes, metiers):
-    recette, plafond = recettes.RECETTES[p['cle']]; A = recette(*coins(p)); A.cuire(recettes.PROF, plafond); lus = A.mailles(); tex, mats = A.textures(); plus, tri, gpu, m = None, 0, A.octets_textures(), metiers.get(p.get('metier'))
+def assembler(nom, p, A, metiers):
+    """Le paquet d'une adresse, de son atelier cuit : (de quoi le refaire à la version de `p`, ses octets, triangles et textures comptés, métier compris). Rien n'est écrit."""
+    lus = A.mailles(); tex, mats = A.textures(); plus, tri, gpu, m = None, 0, A.octets_textures(), metiers.get(p.get('metier'))
     if bool(m) != (len(A.palettes) > 1): raise SystemExit('%s : la fiche et la recette ne disent pas le même métier' % p['cle'])
     if m:                                                                          # T741 : le dedans est au métier, ses pièces ne sont ici qu'une liste de places
         mats.insert(1, dict(nom=m['mat'])); plus = {'metier': {'nom': p['metier'], 'version': m['version'], 'sha': m['sha']}, 'pieces': [[n, *(round(v, 3) for v in q)] for n, *q in A.poses]}; tri = sum(m['tri'][q[0]] for q in A.poses); gpu += m['gpu']
     mailles = [maille('pres-%s%s' % (p['cle'], '-voile' if k == len(lus) - 1 else '-dedans' * k), mats[k]['nom'], q, min(k, 1)) for k, q in enumerate(lus)]
-    faire, fichier = lambda: Z.paquet('%s-pres-%s' % (nom, p['cle']), p['version'], *RIEN, mailles, tex, [q for q in mats if 'base' in q], plus=plus)[0], lambda: '%s-pres-%s-v%d.txt' % (nom, p['cle'], p['version']); b64 = faire(); tri += triangles(mailles)
+    faire = lambda: Z.paquet('%s-pres-%s' % (nom, p['cle']), p['version'], *RIEN, mailles, tex, [q for q in mats if 'base' in q], plus=plus)[0]; b64 = faire(); tri += triangles(mailles)
+    return faire, b64, tri, gpu
+
+
+def paquet(nom, p, recettes, metiers):
+    recette, plafond = recettes.RECETTES[p['cle']]; A = recette(*coins(p)); A.cuire(recettes.PROF, plafond)
+    faire, b64, tri, gpu = assembler(nom, p, A, metiers); fichier = lambda: '%s-pres-%s-v%d.txt' % (nom, p['cle'], p['version'])
     print('%s : %d triangles, %d octets, %.2f Mio de textures ; %s' % (p['cle'], tri, len(b64), gpu / 1048576, A.compte))
     if tri > TRIANGLES or len(b64) > min(OCTETS, p.get('octetsMax', OCTETS)) or gpu > TEXTURES: raise SystemExit('%s : AU-DESSUS DES BORNES (%d triangles, %d octets)' % (p['cle'], TRIANGLES, OCTETS))
     if fiches.change_en_ligne(fichier(), b64): enlever(fichier()); p['version'] = fiches.monter(nom, p['cle']); b64 = faire()
