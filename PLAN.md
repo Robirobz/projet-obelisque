@@ -23,15 +23,15 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 
 | ID | Task | Status | Owner | Notes |
 |---|---|---|---|---|
+| T767 | HD shop fronts: cut their extra frame time without any visible loss (owner, 29 Dec: "je préfère assumer ce coût plutôt que de perdre en qualité visible") | review | builder-devanture | Room of Edenne and Théma baked in its own mesh; any future lone shop too. Same image by eye (mean ≤ 0.34, max 9 of 255). Extra time at 3 m, hidden pixels skipped: 25 → 5 %; 10 m: 23–29 → 19–23 %. Paulo's 36 % was the software renderer's draw order. No pack, program or draw call more. Not seen: iPhone, night. `devantures-hd.md` |
 | B1160 | Grand Prix, review of PR #349. Done: « ASPIRATION » sign above the DRS button, with hysteresis; slipstream and DRS in `gp-enligne` (limits unchanged, 250 ms: p99 5.29/6 m, worst step 1.14/1.2 m); wording fixed, value not smoothed. Limits: not seen on an iPhone; no rendering test. | review | builder | `PROGRESS.md` B1160 |
 | T769 | **Devantures autour de la gare Saint-Lazare** (propriétaire, 29 déc.) : brancher `numeros/` pour `havre` | doing | builder | Paquet identique tant qu'aucun numéro n'est dessiné ; méthode : `docs/lieux/devantures.md` |
-| T770 | Même demande : qui est là, numéro par numéro (cours du Havre et de Rome, rue Saint-Lazare, débuts des rues d'Amsterdam, de Rome et du Havre) | doing | builder | Puis un dessinateur par numéro. Sauf Théma, Edenne, Paulo (HD) |
+| T770 | Même demande : qui est là, numéro par numéro (cours du Havre et de Rome, rue Saint-Lazare, débuts des rues d'Amsterdam, de Rome et du Havre) | review | builder | Relevé fait : tableau numéroté de `docs/details-havre.md` (59 lignes, « dessiner », « neuf », « HD », « à confirmer »). Reste : un dessinateur par numéro. Limites : ordre de visibilité estimé, non mesuré ; numéros des arcades `verres` et `quai` à établir ; aucun test de rendu |
 | T740 | `paix`: the other façades | todo | builder-visual | Textures full (`docs/lieux/paix.md`) |
 | B961 | `fayette`: step 3b leftovers (`fayette.md`) | todo | | T651 |
 | B912 | (T594) Basin rims block three faces | todo | | Owner's choice |
 | B1005 | Place Vendôme, what is left: `docs/lieux/vendome.md` | todo | | Owner decides |
 | T457 | **Heavy bakes off the main thread** (ground, wall, clouds, hair), same pixels | todo | builder | After T444 |
-| T768 | Longest tests split, shared benches, no check removed (owner, 29 Dec) | review | builder | `tests.md`. Measured on GitHub (run 52537429702, all 571 files green): touched files 12 to 14 % shorter at equal machine speed, whole run 5 to 7 %, longest file 125 s (`b1100-retombees`, not split). Not yet measured: a PR that sorts its tests. Eight lots not done (account limit not checked); next gain: B1145 |
 | T700–T705 | **Champs-Élysées jusqu'à l'Étoile**, la suite, dans l'ordre : `docs/lieux/champs-reste.md` | todo | | |
 | T72 | **Realistic people, then the square** (owner, 22 Dec: "pedestrians look really bad"; he likes cars, fluidity and gameplay) | doing | orchestrator | Stay on WebGL2. Limits: judged on a recent iPhone; same start, at most 25 MB loaded after play starts; crowd size stays, far detail gives way first; no character customisation; MIT files allowed if needed; reference shots never enter the repo. Now: T295 (daylight), independent look |
 
@@ -297,5 +297,6 @@ Owner, 23 Dec: everything about multiplayer and the server deployment is for lat
 | B1078 | (T710) `havre` v21 and `haussmann` v21: rebuilding them with unchanged tools gives another pack (neighbour views and some posts older than the tools; `haussmann` also has `opera` v14 to pick up): rebuild both with `--tours`, bump, compare | todo |
 | B1112 | (B1101) Loose leaf tufts, small trees: shared model, 19 packs | todo |
 | B1113 | (B1101) Façade piece drawn twice, 8 cm apart, `maubeuge3` (-58; 417) | todo |
+| B1142 | (T767) Near HD fronts, skip whole objects out of view or behind the frontage: same image, small gain | todo | ×0.89–0.91 at 3 m, ×0.96 at 10 m. Needs a proven wall rectangle per street |
 | B1085 | (T738) Ouvrir `paix` : raccord avec `vendome` (`docs/lieux/paix.md`), bras Capucines/Casanova et hôtels d'angle | todo |
 | B1064 | (T733) browser test of it | todo |

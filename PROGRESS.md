@@ -9596,6 +9596,24 @@ Propriétaire : « réduire le temps à moins de 2 minutes, si c'est possible »
 - **Essais :** `gp-b1144.test.ts` (B1141) : tour aspiré à la limite accepté, rouge sur l'ancienne borne (`vitesse`) ; forgé sous 59 s le long de la corde refusé.
 - **Déploiement :** le serveur doit être redéployé. **Non fait :** vitest entier, essais navigateur.
 
+## T767 : le surcoût des devantures HD, étape A, diagnostic (29 déc.)
+
+Propriétaire : « essayons de voir si on peut réduire ce coût de 36 %. Je préfère assumer ce coût plutôt que de perdre en qualité visible. » Aucun code du jeu changé ; tableaux dans `docs/lieux/devantures-hd.md`, « Où part le temps ».
+
+- **Méthode** : sonde jetable (hors dépôt), modes alternés dans la même page, 4 à 6 tours, deux ou trois passages selon le mode ; second mode « tuiles » (profondeur finale remplie d'avance) pour écarter les gains propres au rendu logiciel ; requêtes d'occlusion pour les objets dessinés sans un pixel visible ; écart d'image pixel à pixel sur 6 vues (3 m, 45° des deux côtés, 10 m, 11,5 m, caméra du jeu).
+- **Résultat** : les 36 % de Paulo sont l'ordre de dessin en logiciel (×0,98 à ×1,00 en mode tuiles). Restent la salle éclairée d'Edenne et Théma, et 90 % des appels dessinés pour rien en plein cadre.
+- **À garder** : salle figée dans le même maillage (×0,78 à ×0,80 plein cadre, ×0,73 à x2, écart max 5, 13 sur 0,011 % des pixels en vue rasante) ; ensuite, objets entiers hors champ ou derrière la façade (×0,89 à ×0,91, mais ×0,96 à x2, image identique).
+- **Écartés** : dehors figé (le reflet rasant se voit), glace (rien d'inutile), ordre de dessin (gain du logiciel seul).
+- **Pièges** : figer un triangle dont un sommet sert à un triangle éclairé montre un raccord (35 à 75 sur 255) ; trier les triangles d'une rue par case change les égalités de profondeur (288 pixels sur la vue en enfilade) : garder leur ordre d'origine ; un rectangle de façade trop large perce une rue (6 pixels).
+- **Pas vérifié** : iPhone, nuit, paquets photo et personnes, Théma en plein cadre, coût du test de visibilité par image.
+
+### T767, étape B : salle figée d'Edenne et Théma (29 déc.)
+
+- **Fait** : `aFiger` et `figerDedans` (`zones/pres-lumiere.ts`), appel dans `chantierPres` (`zones/zones.ts`), sortie anticipée `SORTIE_FIGEE` (`decor/fenetres-nuit.ts`). Automatique pour toute devanture sans métier. Tableaux : `docs/lieux/devantures-hd.md`, « Salle figée sans métier ».
+- **Choix** : branche dans la matière commune (environ 1 % au pire sur les façades ordinaires, un mur plein cadre, ×1,006 à ×1,014 ; image identique) et non un programme à part ; seuil de rugosité 160 après 13/255 vus sur les objets satinés de Théma en vue rasante.
+- **Piège de mesure** : avec le paquet personnes, les passants bougent d'une image à l'autre (jusqu'à 239 sur 255 sans rien changer) ; les cacher par `layers` et exiger un témoin à 0.
+- **Essai** `t767-salle-figee.test.mjs` (12 cas, vrais paquets par le vrai moteur) : rouge sans l'appel, sans la sortie, ou sans le seuil de profondeur.
+- **Non fait** : `ab`, `perf`, `regression`, `multi`, vitest entier, iPhone, nuit et Noël en jeu, temps d'image avec les paquets.
 ## T768 : essais les plus longs découpés (29 déc.)
 
 **Où allait le temps** (profil V8, machine locale à 4 cœurs) : presque tout en simulation. Gaspillages dans les bancs :
@@ -9615,9 +9633,20 @@ Propriétaire : « réduire le temps à moins de 2 minutes, si c'est possible »
 **Sélection** : 1379 fichiers changés un à un ; chaque morceau est retenu partout où l'original l'était, sauf `gp-tours` pour ce que la course ne lit pas (paquets des lieux) et `alloc-nuit` pour le décor du festival, que garde `alloc-festival`.
 **Prévu, non mesuré sur GitHub** : plus long lot d'un passage entier 215 s puis 199 ; sur les 40 dernières PR rejouées, 14 trient et leur plus long lot médian passe de 214 à 112 s (137 au plus), hors installation.
 **Mesuré sur GitHub** (passage 52537429702, 571 fichiers verts) : 5792 s, contre 6107 et 6260 sur deux passages de `main` (52522206645, 52532353771) où les fichiers non touchés allaient à la même vitesse (écart d'environ 1 %) ; les fichiers touchés passent de 2982 et 3068 s à 2635. Un troisième passage (52524678384) avait des machines 19 % plus rapides : comparer deux passages sans cette correction ne veut rien dire. Plus long lot, installation comprise : 270 s, contre 284 et 337 sur 52524678384 et 52532353771. La baisse de 5604 à 5163 s prévue plus haut mêlait des mesures de passages différents.
+
+**Suites de la relecture (29 déc.).** Une part de banc sans fichier ne rougissait nulle part. `outils-essais.test.mjs` compare maintenant ce que
+chaque banc déclare aux appels des fichiers présents (manquant, en double, en trop) pour les 11 bancs découpés ; une fonction de banc à paramètre
+absente de sa table est refusée aussi. 17 mutations essayées (`PARTS` ± 1, clé ajoutée, fichier retiré, copié, appel en commentaire, banc neuf),
+toutes rouges. `check -- --lieu` : filtre gardé, les bassins protègent le lieu ; commande entière mesurée à 46 s pour `louvre` et pour `carrousel`
+(étape `zones` lancée seule pour `louvre` : 41 s avec les bassins, 25 s sans).
+
 ## B1160 — signe « ASPIRATION » et aspiration dans l'essai en ligne (29 déc)
 
 - Signe : `client/src/jeu/gp-aspi.ts` (hystérésis 0,3 / 0,1, attentes 0,25 s et 1,2 s). Simulation 8 voitures, 200 s : part brute 540 changements, signe 209, 553 s allumé. Réglages mesurés (changements, secondes allumé) : 0,15/0,8 : 280, 517 ; 0,25/0,8 : 267, 487 ; 0,25/1,2 : 209, 553 (retenu) ; 0,3/1,5 : 175, 594.
 - `gp-enligne` avec aspiration et DRS : réseau courant médiane 0,61 m, p99 1,86 m, pire pas irrégulier 0,20 m ; 250 ms : médiane 1,69, p99 5,29 m (limite 6), pire 1,14 m (limite 1,2) : marge faible sur le pire pas. Les essais de gigue se jouent au premier tour, donc sans DRS ; le DRS est exercé dans l'essai à trois tours et celui de B1144.
 - Part non lissée : saut maximal mesuré 0,86 en un pas (le relecteur disait 0,92) ; la lisser changerait l'équilibre des courses. `shared/drs.ts` : commentaire seul, rien à redéployer.
 - Page : 4 586,60 → 4 587,34 ko (gzip 2 361,93 → 2 362,10). Regard : course forcée au départ sans les lieux (la sonde ne les monte pas), 844×390 en français, signe allumé de lui-même à 2,5 s ; 568×320 en allemand, signe forcé.
+
+## T770 : relevé des devantures autour de la gare Saint-Lazare (29 déc. 2026)
+
+Relevé seul, ni code ni paquet touché. Résultat : tableau « Devantures autour de la gare » de `docs/details-havre.md`, 59 lignes numérotées dans l'ordre de visibilité estimé d'après le plan. Méthode : commerces des fiches `havre`, `amsterdam`, `pepiniere` rapprochés des adresses, état actuel par OpenStreetMap et registre Sirene (`qui_est_la`), vues Panoramax regardées et non copiées, sources déjà écrites dans `details-havre.md` (T552) et `details-pepiniere.md`. HD (non redessinées) : 3 et 5 rue du Havre. Changés : 102 Saint-Lazare, 4 Amsterdam, 6 Havre (travaux). Les arcades de l'hôtel (`paquet.style`, clés `painjour`, `pharmacie`, `quai`, `verres`) ne sont pas dans la liste `commerces` de la fiche `havre`. Non vérifié : ordre de visibilité en jeu, lignes marquées « à confirmer ».
