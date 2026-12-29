@@ -1,0 +1,40 @@
+# `esplanade` : esplanade des Invalides (T784, 29 déc.)
+
+Deuxième des trois lieux de la Concorde aux Invalides, derrière `bourbon`. Repère du lieu : origine à la tête sud du pont Alexandre III (jeu −379 ; −510), **u** vers le dôme, **v** vers l'est. Origine des cotes : **OSM** / **Ville** (relevé, `tools/lieux/esplanade`), **web**, **photo** (vue, non mesurée), **estime**.
+
+## Sources vues
+
+- Wikimedia Commons (regardées, non commitées) : « Pelouse @ Les Invalides @ Paris (34892260185).jpg » (G. Vellut, CC BY 2.0, 2017, dôme) ; « Pelouse-Invalides-pont-AlexandreIII(Paris).jpg » (Celette, CC BY-SA 3.0, 2011, pont) ; « Esplanade des Invalides, Succursale of Air France, Paris.jpg » (Britchi Mirela, CC BY-SA 3.0, 2011, aérogare) ; « Paris 75007 Avenue du Maréchal-Gallieni 01.jpg » (Freepenguin, CC BY-SA 3.0, 2012) ; « Paris 20140417 - Esplanade des Invalides 1.jpg » (G. Baviere, CC BY-SA 2.0, mail et pétanque) ; « 18 rue Fabert, Paris 7e.jpg » et « Rue Fabert, Paris 7e 1.jpg » (Polymagou, CC BY-SA 4.0, 2021) ; « P1200248 Paris VII rue Fabert rwk.jpg » (Mbzt, CC BY-SA 3.0, 2013).
+- Pages : Wikipédia « Esplanade des Invalides » et « Pont Alexandre-III ». **Aucune photo de la rue de Constantine vue.**
+
+## Dimensions
+
+- Esplanade : 487 m sur 275 m (web) ; façade Fabert v −136, façade Constantine v +135 (OSM).
+- Pelouses : six parterres (web), de chaque côté de l'axe, v ±15 à 65 ; bandes u 59–189, 210–317, 327–482 ; la suivante (504–644) est à `invalides` (OSM). Bordure de pierre basse et allée de gravier (photo).
+- Avenue du Maréchal-Gallieni : |v| < 11 environ, chaussée et deux trottoirs, lampadaires en bordure (OSM, photo). Rue Saint-Dominique à u ≈ 200, rue de Grenelle à u ≈ 325, quai u −10 à 0, rond-point du Bleuet u ≈ 472 (OSM). Douves des Invalides dès u ≈ 505.
+- Mails de tilleuls argentés (web) : quinconces |v| 65–120 sur u 200–480, et v −185 à −135, 150 à 185 (OSM). Sol stabilisé clair, pétanque (photo). 1203 arbres OSM et 1061 Ville dans le relevé ; hauteur des troncs sous la couronne environ 3 m (photo, estime).
+- Aérogare des Invalides : u 31–127, v 86–111, égout 12 m, plus une aile v 83–87 (7 m) (OSM, BD TOPO). Corps bas en pierre claire, hautes baies en plein cintre, pavillon à grand arc et horloge, balustrade (photo). Perrons et murets devant ; graffitis et enseigne de compagnie : à ne pas reproduire.
+- Ailes ouest : u 48–76 (v −114 à −67) et u 92–107 (v −112 à −71) (OSM). Bloc du ministère : u 52–188, v 136–231, égout 11 m (OSM).
+- Fabert : égouts 16 à 26 m ; Constantine : 13,5 à 21,5 m (BD TOPO). Fabert : haussmannien en pierre claire, balcons de fer noir, stores, persiennes gris clair, terrasses à jardinières (photo).
+- Mobilier relevé : 208 lampadaires, 18 bancs, 2 bassins, 67 kiosques (ponctuels, non vérifiés). Lampadaires de fonte sombre à lanterne, environ 5 à 6 m (photo, estime).
+- Tranchée : murs rouges relevés v −65 à −45, u 0–200 (nature non vérifiée).
+
+## Teintes (médianes de pixels, photo)
+
+Pelouse au soleil `#627d1c` (plus sombre, 2011 : `#3f5e10`) ; pierre de l'aérogare `#c0b997` ; chaussée par temps gris `#676a5e`. Gravier beige clair, toits de zinc gris, ors du pont : estime.
+
+## Ce que le brouillon fait (et ne fait pas)
+
+- Bâti OSM en volumes, barrières espacées de 5,5 m, arbres Ville un tous les 6,9 m au plus (budget). Aire découpée autour de l'aérogare et des ailes ouest : ces zones ne sont pas praticables.
+- Non dessiné : façades, pont, statues, mobilier fin, pelouses texturées (T785).
+
+## Raccord (T788)
+
+- Porte vers `bourbon` : (−272,2 ; −454,4), normale (−0,894 ; −0,447). Sortie vers `invalides` (−205 ; −965) : dégagée, non ouverte.
+- Il faudra rebâtir `bourbon` avec la porte de l'enfant. En attendant, `remplace` masque `zone-bourbon-bourbon-murs-dos` en entier (effet non vérifié) : n'ôter plutôt que le pan x ≈ −299,7 (y −520 à −338).
+- `ZONES_PROTO` à 16 et serveur à redéployer à la main. Porte à 3046 m pour une borne à 3500 m.
+- `--raccord bourbon` (avant `bourbon` v2) : POSSIBLE ; marges du parent 38 251 tri / 4 000, 20 appels / 6, 979 848 octets / 62 000 ; enfant à garder 2 400 tri et 5 appels ; atlas différent à 31,5 % (`atlas_ici`).
+
+## Commerces, œuvres
+
+`docs/lieux/commerces.md` et `tools/lieux/esplanade/notables.json`. Peut-être protégés (auteur non établi) : buste du général Gouraud, stèle Taine (tous deux hors de l'aire).
