@@ -27,7 +27,7 @@ N_GAR = [(1.3, 4.9, 0.7, 0)]
 N_FET = [(1.0, 8.4, 1.0, 1)]
 # nom : (x, y du coin haut gauche en texels, largeur, hauteur en mètres, pied en mètres)
 PIECES = {'min-a': (2, 2, PM, HM_, 0), 'min-b': (74, 2, PM, HM_, 0), 'pav': (146, 2, PAV, HM_, 0), 'las-a': (270, 2, PL, HL, 0), 'las-b': (351, 2, PL, HL, 0), 'pal': (432, 2, 3.25, HP, 0), 'gar': (432, 275, PG, HG, 0),
-          'mur': (270, 366, 6.0, 6.0, 0), 'fut': (270, 514, 2.0, 0.3, 0), 'table': (418, 459, 3.6, 2.4, 0), 'lucarne': (418, 521, 1.7, 2.3, 0), 'fete': (2, 522, 4.2, 4.6, 5.0)}
+          'mur': (270, 366, 6.0, 6.0, 0), 'fut': (270, 514, 2.0, 0.3, 0), 'lucarne': (418, 521, 1.7, 2.3, 0), 'fete': (2, 522, 4.2, 4.6, 5.0)}
 FACES = ('dessus', 'face', 'clair', 'sombre', 'dessous')
 MATIERES = {'min': MINISTRE, 'las': LASSAY, 'pal': PALAIS, 'blanc': MARBRE_BLANC, 'brique': (150, 92, 70), 'ardoise': (92, 98, 108), 'chene': CHENE, 'noir': SOMBRE}
 CASE, NX, NY = 8, 466, 521                                                        # le nuancier
@@ -144,7 +144,6 @@ def feuille():
     for nom, ton, g, f in (('min-a', MINISTRE, 1, lambda m: _ministere(m, 0)), ('min-b', MINISTRE, 2, lambda m: _ministere(m, 1)), ('pav', MINISTRE, 3, _pavillon), ('las-a', LASSAY, 4, lambda m: _lassay(m, 0)), ('las-b', LASSAY, 5, lambda m: _lassay(m, 1)),
                            ('pal', PALAIS, 6, _palais), ('gar', PALAIS, 7, _garde), ('fete', PALAIS, 8, _fete)): m = M(nom, ton, g); f(m); m.coller()
     m = M('mur', PALAIS, 9); m.assises(0, 0, 6, 6, 0.5, (1.1, 1.7), 0.004, 0.014, 0.012); m.refends(0, 0, 6, 6, 0.5, 0.016, 0.02); _coulures(m, 6, 0.5, 6, 10); m.coller()
-    m = M('table', PALAIS, 10); m.cadre(0.3, 0.3, 3.3, 2.1, 0.25, CHAMB, True); m.rect(0.3, 0.3, 3.3, 2.1, -0.1); [_figure(m, 0.72 + 0.43 * i, 0.32, (1.62, 1.5, 1.7, 1.45, 1.6, 1.52)[i], PALAIS, -0.1) for i in range(6)]; m.coller()
     m = M('lucarne', LASSAY, 11); m.rid = 0.2; _fenetre(m, 0.85, 0.5, 0.3, 1.85, 1, LASSAY, 2); m.coller()
     m = M('fut', MINISTRE, 12)                                                    # un demi-fût cannelé déroulé : la lumière tourne avec lui
     t = np.linspace(-1, 1, m.W); m.c *= ((0.98 - 0.26 * (t > 0.1) * (t - 0.1) - 0.1 * t * t) * (1 - 0.13 * (np.mod(t * 7, 1) < 0.3)))[None, :, None]; _poser(m)

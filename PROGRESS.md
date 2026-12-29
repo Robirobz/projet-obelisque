@@ -9762,6 +9762,19 @@ Dessin, photos, décisions et limites : `docs/details-bourbon.md`, « Dessiné �
 - **Mesuré** (`lieu.mjs`), avant puis après : 902 916 puis 1 093 708 octets ; 12 273 puis 21 859 triangles au pire ; 19 puis 21 appels ; textures 16,1 puis 17,9 Mio.
 - **Essais** : `t783-facades.test.mjs` (6), dont 5 rougissent sur le paquet v3 ; le sixième, aucune boutique, y passait déjà.
 - **Non vérifié** : iPhone, temps d'image, nuit et Noël avec le lieu ouvert. Aucune suite de rendu, vitest entier non lancé.
+## T783 : `bourbon`, étape 3, portique et sculptures (29 déc.)
+
+Dessin, sources, décisions et limites : `docs/details-bourbon.md`, « Dessiné à l'étape 3 ».
+
+- **Rang** 37 → 44 (`poissonniere` avait pris 37), paquet v5.
+- **Statues tassées d'un tiers** au premier essai sur `bois-arbre` : son shader rabat ce qui dépasse la fourche d'un arbre (3 m). Modèle au quart, pose à l'échelle 4 ; l'essai le garde.
+- **Statues absentes** quand la pose était à l'origine : la distance se mesure de la pose, pas des sommets. Elle est au milieu des six.
+- **Jour sous les rampants** : bandeau effilé vers l'égout, trouvé par l'essai du fronton, corrigé.
+- **Mesuré** (`lieu.mjs`), avant puis après : 1 093 708 puis 1 276 804 octets ; 21 859 puis 29 550 triangles au pire ; 21 puis 24 appels ; textures 17,9 puis 19,3 Mio. Vue du pont (0 ; −176) : 52 puis 54 appels, 68 881 puis 71 286 triangles.
+- **Essais** : `t783-portique.test.mjs` (7), dont 6 rougissent sur le paquet v4 ; le septième, mur du fond et perron, y passait déjà.
+- **Doublon de rang** `esplanade`/`montmartre` (38) au moment du push : `lieu.py` écrit le paquet puis s'arrête avant `shared/lieux/` ; ces fichiers ont été générés avec le rang 45 prévu, en mémoire. À relancer (`lieu.py bourbon`) quand T785 l'aura poussé ; d'ici là deux essais de `zones` restent rouges.
+- **Non vérifié** : iPhone, temps d'image, nuit et Noël avec le lieu ouvert. Aucune suite de rendu, vitest entier non lancé.
+
 ## T784 : relevé et brouillon de `esplanade` (29 déc.)
 
 - `tools/lieux/esplanade/` (fiche, candidats, notables), `tools/lieux/commun/esplanade.py` (barrières à 5,8 m, arbres à 6,9 m, bâtiments dans l'aire rendus solides, un pavillon du quai retiré), `client/public/zones/esplanade-v1.txt`, `shared/lieux/esplanade.ts` ; `docs/details-esplanade.md`, section dans `docs/lieux/commerces.md` (et « Relay | Relai » dans la table des marques). Fermé par `horsJeu`.

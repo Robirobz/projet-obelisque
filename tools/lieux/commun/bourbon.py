@@ -7,6 +7,9 @@ import numpy as np
 
 import bourbon_atlas as AT
 import bourbon_facades as BF
+import bourbon_portique as BP
+import bourbon_sculpture as BS
+import zones_tuileries_statues as ST
 import brouillon as BR
 import facades as FC
 import sol_lieu as SL
@@ -30,7 +33,6 @@ GRILLES = [[(-227.7, -449.4), (-169.1, -424.3), (-149.8, -416.1), (-71.7, -382.7
 PIERRE, PALE, SALE, SOMBRE = (206, 198, 178), (216, 208, 190), (184, 175, 154), (150, 142, 124)
 SOUS = (96, 98, 100)                                                             # sous-face d'une corniche : le renvoi chaud des murs la dorait
 ZINC, ARDOISE, FONTE, LANTERNE, PAVE = (128, 134, 138), (84, 90, 98), (28, 42, 38), (244, 234, 208), (150, 143, 128)
-COLONNES = (-18.75, -15.2, -11.55, -8.05, -4.45, -0.9, 2.55, 6.15, 9.7, 13.25, 16.85, 20.45)
 # réverbères : là où la place garde leurs halos de nuit (`lampesPont`, decor/sud.ts)
 LAMPES = [(-16.1, NORD - z) for z in (17.0, 50.0, 83.0, 116.0, 149.0)] + [(16.1, NORD - z) for z in (33.5, 66.5, 99.5, 132.5)]
 PORTAILS = [(-192.0, -434.1), (-141.0, -412.3)]                                    # devant les deux pavillons du ministère
@@ -84,7 +86,7 @@ class Bourbon(BR.Brouillon):
         p.bati |= ~self.terre; p.libre &= self.terre
         self.masses = [(p.immeubles[i][0], i) for i in range(len(p.immeubles)) if any(p.immeubles[i][1] is d['batiments'][k] for k in (16, 17, 21, 25))]
         p.exclus |= {i for i, (_, b) in enumerate(p.immeubles) if any(b is d['batiments'][k] for k in (2, 4, 6, 7, 9, 16, 17, 18, 19, 20, 21, 25))}
-        self.rangs = p.rangees(); self.Q, self.nu = (ReliefRenvoi(self.O, (1, 1, 1), FC.RENVOI, 0.4) for _ in range(2)); self.eau = Maille({'position': 3, 'normal': 3, 'uv': 2}); self.M, self.B = BF.Fronts(), BF.Fers()
+        self.rangs = p.rangees(); self.Q, self.nu = (ReliefRenvoi(self.O, (1, 1, 1), FC.RENVOI, 0.4) for _ in range(2)); self.eau = Maille({'position': 3, 'normal': 3, 'uv': 2}); self.M, self.B, self.S, self.piedestaux = BF.Fronts(), BF.Fers(), BP.Portique(), []
 
     # --------------------------------------------------------------- sol
     def hors_chaussee(self): return self.terre & ~self.p.chaussee
@@ -183,8 +185,8 @@ class Bourbon(BR.Brouillon):
         A = [(a[0] + (b[0] - a[0]) * (EAU_SUD - a[1]) / (b[1] - a[1]), EAU_SUD) for a, b in zip(ARETE, ARETE[1:]) if a[1] > EAU_SUD >= b[1]] + [q for q in ARETE if q[1] < EAU_SUD] + [(-700.0, -653.1), (-700.0, EAU_SUD)]
         for t in oreilles(A): self.eau.face([(*A[i], EAU) for i in t], (0, 0, 1), uv=[(0, 0)] * 3)
         for i, G in enumerate(GRILLES): self.cloture(i, G)
-        for g, h in zip(GRILLES, GRILLES[1:]):                                   # entre deux grilles, le socle nu d'une statue assise (la statue : étape 3)
-            x, y = (g[-1][0] + h[0][0]) / 2, (g[-1][1] + h[0][1]) / 2; w = (h[0][0] - g[-1][0]) / 2 - 0.45
+        for g, h in zip(GRILLES, GRILLES[1:]):                                   # entre deux grilles, le socle d'une statue assise
+            x, y = (g[-1][0] + h[0][0]) / 2, (g[-1][1] + h[0][1]) / 2; w = (h[0][0] - g[-1][0]) / 2 - 0.45; self.piedestaux.append((x, y))
             self.bloc(x, y, w, 0.9, 0, 0.35, SALE); self.bloc(x, y, w - 0.1, 0.8, 0.35, 2.0, PIERRE); self.bloc(x, y, w, 0.9, 2.0, 2.25, PALE); self.solide(x, y, w, 0.9, 'zone-parapet', 2.3)
 
     def cloture(self, rang, G):
@@ -245,24 +247,10 @@ class Bourbon(BR.Brouillon):
         self.nu.prisme(cx, cy, r, r, z0, e, 12, PIERRE)
         for i in range(3): a, b = math.pi / 6 * i, math.pi / 6 * (i + 1); self.nu.prisme(cx, cy, r * math.cos(a), r * math.cos(b) if i < 2 else 0.0, e + hr * math.sin(a), e + hr * math.sin(b), 12, ZINC)
 
+    TONS = (PIERRE, PALE, SALE, SOUS, ZINC)
+
     def portique(self):
-        """Perron de 30 marches entre ses joues, podium, douze fûts nus, entablement et fronton (le décor sculpté : étape 3)."""
-        Q = self.nu; x0, x1, X0, X1 = -18.4, 20.0, -20.4, 21.7; H = 4.6; y0, y1, yp = -389.9, -400.9, -406.3
-        for i in range(30):
-            a, b = y0 + (y1 - y0) * i / 30, y0 + (y1 - y0) * (i + 1) / 30; h0, h1 = H * i / 30, H * (i + 1) / 30
-            Q.plan([(x0, a, h0), (x1, a, h0), (x1, a, h1), (x0, a, h1)], SALE, (0, 1, 0)); Q.plan([(x0, a, h1), (x1, a, h1), (x1, b, h1), (x0, b, h1)], PALE, (0, 0, 1))
-        for a, b in ((X0, x0), (x1, X1)): Q.bloc(a, yp, b, y0 + 0.4, 0, H, PIERRE, 'hsnoe'); Q.bloc(a - 0.12, yp, b + 0.12, y0 + 0.52, H, H + 0.3, PALE)
-        Q.bloc(x0, yp, x1, y1, 0, H, PALE, 'h'); self.cacher([(X0, yp), (X1, yp), (X1, y1), (X0, y1)], 0, H)
-        for x in COLONNES:
-            Q.prisme(x, -402.1, 1.05, 0.95, H, H + 0.5, 8, PALE); Q.prisme(x, -402.1, 0.85, 0.72, H + 0.5, 16.8, 8, PALE); Q.prisme(x, -402.1, 0.74, 1.1, 16.8, 18.4, 8, PALE)
-            self.O.boite(x - 0.7, -402.8, x + 0.7, -401.4, H, 18.4)
-        a, b, s, n = -19.9, 21.5, -416.0, -400.5; m = (a + b) / 2; e, z = 20.6, 27.4
-        Q.bloc(a, s, b, yp + 0.2, 0, 18.4, SALE); Q.bloc(a, s, b, n, 18.4, e - 0.6, PIERRE, 'snoe'); Q.bloc(a, yp, b, n, 18.4, 18.4, SOUS, 'b'); Q.bloc(a - 0.7, s, b + 0.7, n + 0.7, e - 0.6, e, PALE)
-        for d, y, c, ze in ((0.7, n + 0.7, PALE, 0.0), (-1.3, n + 0.72, SALE, 0.65)):                # tympan en creux dans le bandeau du fronton
-            Q.plan([(a - d, y, e + ze), (b + d, y, e + ze), (m, y, z - ze * 1.4)], c, (0, 1, 0))
-        Q.plan([(a - 0.7, s, e), (b + 0.7, s, e), (m, s, z)], PIERRE, (0, -1, 0))
-        for u, v in ((a - 0.7, m), (b + 0.7, m)): Q.plan([(u, s, e), (u, n + 0.7, e), (v, n + 0.7, z), (v, s, z)], ZINC, (u - m, 0, 40))
-        self.cacher([(a, s), (b, s), (b, yp), (a, yp)], 0, z - 2); self.O.boite(a, yp, b, n, 18.4, z - 3)
+        S = self.S; BP.perron(self); [S.colonne(BP.X1 - x) for x in BP.COLONNES]; S.fond(); S.entablement(); BP.mats(self); BP.silhouettes(self.nu)
 
     def monuments(self):
         d = self.d; self.portique()
@@ -303,7 +291,7 @@ class Bourbon(BR.Brouillon):
     def flancs(self, a, b, n, L, e):
         """Les murs pleins de part et d'autre du portique."""
         if not ombre(n) or L < 0.8 or n[1] < -0.5: return False
-        BF.flanc(self.M.mur(a, b, n), 0, e, n[1] > 0.9 and L > 9); return True
+        BF.flanc(self.M.mur(a, b, n), 0, e, n[1] > 0.9 and L > 9 and (self.S, 'instruction' if a[0] > 0 else 'promethee')); return True
 
     def corps_de_garde(self, a, b, n, L, e):
         if ombre(n) and L > 4: BF.garde(self.M.mur(a, b, n), n[1] > 0.9); return True
@@ -315,7 +303,9 @@ class Bourbon(BR.Brouillon):
     def _matieres(self, mailles, textures, mats, copies):
         super()._matieres(mailles, textures, mats, copies); nom = self.nom
         mailles += [dict(nom=nom + '-palais', mat='vcFlatP', m=self.nu), dict(nom=nom + '-pont', mat='z-monument-quai', m=self.Q), dict(nom=nom + '-seine', mat='t38-seine', m=self.eau), dict(nom=nom + '-fronts', mat='z-monument-fronts', m=self.M), dict(nom=nom + '-fers', mat='z-grille-bourbon', m=self.B, ordre=1)]
-        textures += AT.textures(); mats += AT.mats(FC.RENVOI)
+        mailles.append(dict(nom=nom + '-portique', mat='z-monument-portique', m=self.S)); pres, loin = BP.figures(self, self.piedestaux); mailles += [dict(nom='statues', mat='z-statue', m=pres, modele=True), dict(nom='statues-loin', mat='z-statue', m=loin, modele=True)]
+        copies.append(dict(nom='i-statues', modele='statues', mat='z-statue', niveaux=[['statues-loin', BP.LOIN]], poses=[BP.CENTRE[0], 0.0, -BP.CENTRE[1], 0.0, BP.ECHELLE])); textures += AT.textures() + BS.textures() + [dict(nom='grain', l=256, h=256, c=1, data=ST.grain(), rep=1, aniso=2)]
+        mats += AT.mats(FC.RENVOI) + BS.mats(FC.RENVOI) + [dict(nom='z-statue', base='bois-arbre', tex={'uEcorce': 'grain'})]
 
 
 def construire(nom, fiche):
