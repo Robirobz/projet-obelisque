@@ -293,8 +293,5 @@ Owner, 23 Dec: everything about multiplayer and the server deployment is for lat
 | B1078 | (T710) `havre` v21 and `haussmann` v21: rebuilding them with unchanged tools gives another pack (neighbour views and some posts older than the tools; `haussmann` also has `opera` v14 to pick up): rebuild both with `--tours`, bump, compare | todo |
 | B1112 | (B1101) Loose leaf tufts, small trees: shared model, 19 packs | todo |
 | B1113 | (B1101) Façade piece drawn twice, 8 cm apart, `maubeuge3` (-58; 417) | todo |
-| B1138 | (T763) AI racers pass 0 to 2 times a race in the three wide stretches: too few | review | Slipstream (new rule, player too) and AI driving. 24 grids, simulated: wide 0.9 → 6.2 passes a race, all 19 → 36, contacts 6.5 → 3.5. `jeu.md`. Not seen in game |
-| B1140 | (T764) Online: racers also stand, with their name, by the cabin | review | Not reproduced: a racer draws no other player (`syncNet`, since T733); the `jeu.md` limit was wrong. No game change; `gp-absents.test.ts` pins it. Not tried between two phones |
-| B1141 | (B1138) The server's trace check must not refuse honest Grand Prix laps driven in the slipstream | review | It did (64.2 s lap, 226 m for 171 allowed): bound now derived from `ASPI` and DRS, 378 m. Fastest forged lap 62.9 → 59.2 s. Server to redeploy. `reseau.md` |
 | B1085 | (T738) Ouvrir `paix` : raccord avec `vendome` (`docs/lieux/paix.md`), bras Capucines/Casanova et hôtels d'angle | todo |
 | B1064 | (T733) browser test of it | todo |
