@@ -8,6 +8,7 @@ import brouillon as B
 import caches as CA
 import cathedrale as CT
 import cathedrale_sculpture as CS
+import facade_cite as FCT
 import facades as FC
 import ile_cite as IC
 from croisee import FeuilleCroisee
@@ -24,6 +25,12 @@ class NotreDame(B.Brouillon):
     # la feuille n'est plus pliée en deux : son repli laissait vides les deux tiers des texels
     FEUILLE = FeuilleCroisee
 
+    def __init__(self, nom, fiche, d): super().__init__(nom, fiche, d); self.FA.pieces = FCT.peindre
+
+    def faire_aire(self):
+        super().faire_aire()
+        if hasattr(self.BO, 'brancher'): self.BO.brancher(self.FA, self.V, self.st['repere'])
+
     def volume_nu(self, v):
         if v['genre'] == 'cathedrale':
             x, y, rot = v['pose']; self.PI = ReliefRenvoi(self.O, (1, 1, 1), FC.RENVOI, 0.4)
@@ -31,7 +38,7 @@ class NotreDame(B.Brouillon):
             for c, h in self.ND.emprises(): self.ombre_poly(c, h)
             self.pleins = self.pied_cathedrale(v); self.murs_sol += self.pleins
         elif v['genre'] == 'masse':
-            m = IC.Masse(self.PI, self.V, self.O, self.p, self.rl, v)
+            m = IC.Masse(self.PI, self.V, self.O, self.p, self.rl, v, self.FA)
             for c, h in m.batir(self.contours(v)): self.ombre_poly(c, h)
             self.murs_sol += m.murs; self.pleins += m.murs
         else: super().volume_nu(v)
