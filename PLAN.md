@@ -25,10 +25,8 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 
 | ID | Task | Status | Owner | Notes |
 |---|---|---|---|---|
-| T741 | HD shop fronts: inside shared by trade, downloaded once (owner, 29 Dec; `devantures-hd.md`). Paulo rebuilt as a bakery pack (14 pieces, one atlas) plus its own outside; same photos. One trade download and atlas for all; memory of all fronts capped at 24 MiB (closes B1085). Two Paulos: textures 7.75 → 3.90 MiB, 3 draw calls each instead of 2. Left: fresh-eyes review, iPhone; frame time not measured | review | builder-devanture | T736 |
 | T744 | HD shop fronts: retry after a failure, withdrawn when the phone struggles, loaded while running (`devantures-hd.md`). Not tried on an iPhone | review | builder-gameplay | T741 |
 | T741 | HD shop fronts: inside shared by trade, downloaded once (owner, 29 Dec; `devantures-hd.md`). Paulo as bakery pack plus own outside, same photos. On the branch. Left: fresh-eyes review, iPhone, frame time | review | builder-devanture | T736 |
-| T744 | HD shop fronts: network and slow-phone recovery, load while running (B1089, B1090; `devantures-hd.md`) | todo | builder-gameplay | T741 |
 | T742 | HD bakery 2: Paulo of `malesherbes`, own outside, trade pack as is | todo | builder-devanture | T741 |
 | T745 | HD bakery 3: another name, own outside, trade pack as is | todo | builder-devanture | T742 |
 | T749 | Special shop insides are never overwritten (owner, 29 Dec): lock in the tool and test (`devantures-hd.md`) | doing | builder-gameplay | T741 |
