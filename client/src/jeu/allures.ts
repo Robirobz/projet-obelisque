@@ -3,6 +3,7 @@
 import * as THREE from 'three';
 import { PARLE } from '@shared/comportements/caracteres/etat';
 import { epingle, RANGS } from '@shared/comportements/caracteres/postes';
+import { hypot } from '@shared/maths';
 import { enNoel } from '../decor/noel';
 import type { Pose } from '../people';
 import { APPUI } from '../personnages/caracteres/allure';
@@ -29,7 +30,7 @@ export function renderAllures(dt: number): void {
   for (let k = 0; k < qui.length; k++) {
     const c = caracteres.c[qui[k]], slot = SLOT_PED + c.rang, lot = objets.lots[k]; lot.vider();
     const p = la && c.rang >= 0 && shown(c.rang) ? peds[c.rang] : null, corps = p ? people.habille(slot) : -1;
-    pres[k] = p && corps >= 0 && aPortee(Math.hypot(p.st.x - camera.position.x, p.st.y + camera.position.z), pres[k] === 1) ? 1 : 0;
+    pres[k] = p && corps >= 0 && aPortee(hypot(p.st.x - camera.position.x, p.st.y + camera.position.z), pres[k] === 1) ? 1 : 0;
     if (!pres[k] || !os.lire(slot)) continue;
     lot.habiller(os, corps, () => people.reposDe(slot)); majs[k](c, os, p!, dt);
   }
@@ -37,7 +38,7 @@ export function renderAllures(dt: number): void {
   for (const c of caracteres.c) {
     if (c.geste === dernier[c.qui]) continue; dernier[c.qui] = c.geste;
     if (!la || c.rang < 0 || !ALLURES[c.qui]?.son) continue;
-    const s = peds[c.rang].st, v = 1 - Math.hypot(s.x - camera.position.x, s.y + camera.position.z) / PORTEE_SON; if (v > 0) ALLURES[c.qui].son!(c.geste, v);
+    const s = peds[c.rang].st, v = 1 - hypot(s.x - camera.position.x, s.y + camera.position.z) / PORTEE_SON; if (v > 0) ALLURES[c.qui].son!(c.geste, v);
   }
   const s = la && caracteres.parleur >= 0 ? caracteres.c[caracteres.parleur] : null;
   if (s && s.rang >= 0 && s.phrase >= 0 && shown(s.rang) && people.os(SLOT_PED + s.rang, B.head, M, repos)) { repos.y += 0.2; tete.copy(repos).applyMatrix4(M); bulle.montrer(s.phrase, s.tp, PARLE, tete, camera); }
