@@ -31,6 +31,7 @@ import { lieu as peletier } from './peletier';
 import { lieu as pepiniere } from './pepiniere';
 import { lieu as poissonniere } from './poissonniere';
 import { lieu as quai } from './quai';
+import { lieu as republique } from './republique';
 import { lieu as rivoli } from './rivoli';
 import { lieu as rohan } from './rohan';
 import { lieu as rondpoint } from './rondpoint';
@@ -68,6 +69,7 @@ export const LIEUX: ZoneCat[] = [
   peletier,
   pepiniere,
   quai,
+  republique,
   rivoli,
   rohan,
   rondpoint,
