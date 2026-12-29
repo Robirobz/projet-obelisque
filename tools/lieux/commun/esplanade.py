@@ -111,7 +111,7 @@ class Esplanade(B.Brouillon):
     # --------------------------------------------------------------- arrêts, arbres
     def fermer_rue(self, u, w):
         """Barrières de ville à travées larges, d'une seule face : le bord de l'aire fait plus d'un kilomètre."""
-        GA.barriere(Repere(self.F, *u, math.atan2(w[1] - u[1], w[0] - u[0]), self.solide), math.dist(u, w), pas=PAS_BARRIERE)
+        GA.barriere(Repere(self.F, *u, math.atan2(w[1] - u[1], w[0] - u[0]), self.solide), math.dist(u, w), pas=PAS_BARRIERE, dos=False)
 
     def meubler_rue(self): pass                                                  # le mobilier de rue relevé vient à l'étape 4
 

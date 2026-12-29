@@ -4,7 +4,7 @@ Premier des trois lieux de la Concorde aux Invalides. Repère du jeu (x est, y v
 
 ## Sources vues
 
-- Photos (Wikimedia Commons, regardées, non commitées) : « Pont de la Concorde Palais Bourbon Paris.jpg » (CC0, 2012) ; « Pont de la Concorde and Palais Bourbon, 17 August 2013.jpg » (CC BY 2.0). Aucune photo prise au sol sur le quai, le trottoir du pont ou les hôtels : **à faire par T783** (Commons limitait le débit).
+- Photos (Wikimedia Commons, regardées, non commitées) : « Pont de la Concorde Palais Bourbon Paris.jpg » (CC0, 2012) ; « Pont de la Concorde and Palais Bourbon, 17 August 2013.jpg » (CC BY 2.0). Photos au sol et des hôtels : « Dessiné à l'étape 2 ».
 - Pages : Wikipédia « Pont de la Concorde (Paris) » et « Palais Bourbon » ; résumé de recherche citant Structurae (travées).
 
 ## Le pont
@@ -39,7 +39,7 @@ Pierre du pont et des colonnes `#d8d2c2`, pierre salie en pied `#9a907c`, mur de
 - **Sol et tablier à fournir par le lieu** : `remplace` éteint `pont-loin`, `bourbon-loin`, `bourbon-massifs`, `esplanade-loin` ; derrière, il n'y a que le socle nu. Le tablier doit rester **exactement à la hauteur actuelle** : les voitures du trafic y roulent encore.
 - Trafic : la file 0 passe sur le pont en x = ±5 et saute à y ≈ −302 (`LANE_END`), soit au milieu du pont, dans l'aire (B1175). Lu dans `shared/world.ts`, pas vu en jeu.
 - Porte ouest vers `esplanade` : vers (−262 ; −450), à garder dégagée ; rien d'ouvert. L'aire du quai va jusqu'à x ≈ −272.
-- Réserve pour ce raccord : 4 000 triangles, 6 appels, 62 Ko. Après l'étape 1 : 902 916 octets (43 %), 12 273 triangles au pire, 19 appels, textures 16,1 Mio (67 %).
+- Réserve pour ce raccord : 4 000 triangles, 6 appels, 62 Ko. Après l'étape 2 : 1 093 708 octets (52 %), 21 859 triangles au pire, 21 appels, textures 17,9 Mio (75 %).
 - Commerces : aucun sur les fronts de l'aire. Le bar flottant Rosa Bonheur (−266 ; −395), indépendant, se verra du quai.
 - Droits, « Silhouettes génériques » (propriétaire, 29 déc.) : Albert Ier (Armand Martial, † 1960), monument Briand (Landowski † 1961, Bouchard † 1960), « La sphère des droits de l'homme » (Walter De Maria † 2013), « Promesse de Bonheur » (M. Papa Rostkowska † 2008). Un volume simple à leur place, sans copier l'œuvre : ni pose, ni visage, ni détail reconnaissable. À dessiner à l'étape 3 (`notables.json`, champ `droits`).
 - Bords du cadre (T783) : aucune façade de bout de rue au-dessus du fleuve, qui compte comme bâti (`p.bati`) ; elles barraient `quai` et `champs` (T715).
@@ -48,10 +48,32 @@ Pierre du pont et des colonnes `#d8d2c2`, pierre salie en pied `#9a907c`, mur de
 
 Tout est dans `tools/lieux/commun/bourbon.py` ; l'aire est écrite à la main dans la fiche (11 boîtes, au ras des parapets et des grilles).
 
-- **Pont** : tablier à 0, demi-largeur 19, chaussée 21 m (web), trottoirs de 7,85 m jusqu'au parapet. Cinq arches de 25, 28, 31, 28, 25 m, quatre piles, un dé par pile. Parapet plein de 1,1 m.
+- **Pont** : tablier à 0, demi-largeur 19, chaussée 21 m (web), trottoirs de 7,85 m jusqu'au parapet. Cinq arches de 25, 28, 31, 28, 25 m, quatre piles, un dé par pile. Parapet de 1,1 m (ajouré à l'étape 2).
 - **Hauteurs resserrées** : l'eau de la place est à −2,6 m (environ 6 m en vrai). Naissance des arches à −2,35, clef à −0,55, port à −1,9. Les arches sont donc plus plates qu'en vrai.
 - **Seine** : celle de la place, plus une nappe de même matière au sud-ouest, où la vraie rive s'écarte. `pont-loin` caché retire aussi le coin de sol lointain qui la couvrait (`decor.md`, « The far south in named pieces »).
 - **Palais et hôtels** : volumes, toits, perron de 30 marches, douze fûts lisses, entablement et fronton nus, en pierre lisse (`vcFlatP`) ; pont, quais et grilles en pierre appareillée (`t111-quai`).
 - **Socles nus** des quatre statues assises entre les grilles, aux places OSM.
 - **Photos** : aucune nouvelle vue. Commons a répondu 429 à chaque essai du 29 déc. ; les cotes « estime » restent donc des estimations.
-- **Reste** : étape 2, façades, baies, balustres, barreaux et portes des grilles ; étape 3, chapiteaux, frise, fronton, statues, silhouettes génériques ; étape 4, arbres (ceux du brouillon sont restés), mobilier, bateaux du port, drapeaux.
+- **Reste** : étape 3, chapiteaux, frise, fronton, statues, silhouettes génériques ; étape 4, arbres (ceux du brouillon sont restés), mobilier, bateaux du port, drapeaux.
+
+## Dessiné à l'étape 2 : les façades (T783, 29 déc.)
+
+Fichiers : `commun/bourbon_facades.py` (les ordonnances), `commun/bourbon_atlas.py` (feuille peinte 512 × 640, son masque, feuille des fers), `commun/bourbon.py` (où elles se posent). Essai : `client/test/t783-facades.test.mjs`.
+
+Photos regardées, aucune copiée ni commitée (Commons : 429 à chaque essai) :
+
+- **Ministère** : diplomatie.gouv.fr (façade nord), paris-promeneurs.com (deux). Treize travées entre deux pavillons ; colonnes doriques puis ioniques, marbre rouge sombre et médaillons blancs ; porte cintrée, balcon et niches aux pavillons ; corniche à modillons, balustrade ; grille à pointes dorées.
+- **Hôtel de Lassay** : plaquette de l'Assemblée nationale (PDF, pages 2, 11, 12). Refends et baies cintrées en bas, fenêtres droites entre pilastres, balustrade à vases, ardoise, lucarnes cintrées, souches de brique.
+- **Palais, cour, pont, quais, immeubles** : Flickr, numéros dans `notables.json` ; immeubles de l'est : 7526494078, 52079518008, 52076722987.
+
+Décisions :
+
+- **Creux vrais** : 0,38 m aux hôtels et au palais, 0,36 aux immeubles (`style.creux_baies`, 0,27 sans la clé). À plat, faute de pouvoir s'en approcher : l'étage de Lassay (50 m au moins derrière la grille) et les fronts sur cour.
+- **Ombre et soleil** : les fronts au nord et à l'est lisent la feuille peinte (`z-monument-fronts`, dérivée de `t38-vitres`), les murs au soleil restent en couleurs de sommet, baies percées. Aucun programme nouveau.
+- **Balustres et barreaux** : deux feuilles découpées par panneau (`z-grille-bourbon`), balustres entre les dés du pont et par endroits sur les quais.
+- **Pas de boutique** : `rdc_sobre: "retours"`, `voisines_distinctes: "fronts"`. `allege_hors_plein` garde leur relief aux fronts des boîtes `relief_plein` malgré `allege`.
+- **Triangles jamais vus ôtés** (`tools/lieux/bourbon/caches.txt`, 4 284 sur 23 579). Les yeux du relevé sont ceux de la seule aire de `bourbon` : **refaire `python3 tools/lieux/commun/caches.py bourbon` puis `lieu.py bourbon` à toute retouche de forme et à l'ouverture d'`esplanade`**, sinon des trous se verront.
+
+Mesuré : 1 093 708 octets, 21 859 triangles au pire, 21 appels, textures 17,9 Mio.
+
+Limites : ni les marches ni les deux sphinx de Lassay ; sa grille est dessinée sans photo ; niches du ministère peintes, pas sculptées ; bas-reliefs des murs pleins évoqués, pas copiés ; iPhone et temps d'image non vérifiés.

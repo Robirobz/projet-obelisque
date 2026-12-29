@@ -2,7 +2,7 @@
   "//": "T781, T783 : volumes, lumière et sol dessinés, façades et décor à venir (pont de la Concorde, palais Bourbon, quai d'Orsay ; docs/details-bourbon.md). Fermé (`horsJeu`) jusqu'au raccord T788 ; `remplace` : les pièces du lointain de T782 ; porte ouest vers `esplanade` prévue vers (-262 ; -450), à garder dégagée. `aire`, `voile`, `coiffes`, `ecran` sont réécrits à chaque construction, sauf ceux que nomme `style.main`.",
   "rang": 37,
   "paquet": {
-    "version": 3,
+    "version": 4,
     "constructeur": "bourbon",
     "releve": {
       "bbox": [
@@ -118,7 +118,36 @@
       "main": [
         "voile"
       ],
-      "enrobe_lisse": true
+      "enrobe_lisse": true,
+      "caches": {
+        "creux": [
+          "z-grille"
+        ],
+        "epreuve": [
+          4000,
+          783
+        ]
+      },
+      "voisines_distinctes": "fronts",
+      "rdc_sobre": "retours",
+      "relief_plein": [
+        [
+          75,
+          -385,
+          97,
+          -366
+        ],
+        [
+          74,
+          -441,
+          80,
+          -409
+        ]
+      ],
+      "variantes": true,
+      "angles_arrondis": true,
+      "allege_hors_plein": true,
+      "creux_baies": 0.36
     }
   },
   "catalogue": {
