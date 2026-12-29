@@ -9180,7 +9180,7 @@ Non lancés : `regression`, `multi`, `ab`, `perf`, vitest entier.
 - **Fait** : fr, en, es, de, it, pt (Brésil), ru, ar, zh (simplifié), hi selon `navigator.languages`, sinon anglais. Un seul fichier, `client/src/jeu/textes.ts` (262 entrées). Français identique à avant. Règles : `docs/domaines/jeu.md`, « Languages ».
 - **Page** : 4 352,51 → 4 464,91 kB (+112,40), gzip 2 268,75 → 2 313,75 kB (+45,00).
 - **Laissé en français ou en l'état** : carte et monde 3D (enseignes, affiches, noms de rues et de lieux, aussi sur le plan et dans la confirmation de téléportation), titre du jeu, crédits, pseudos (noms propres), écrans de développeur (banc, rapport, ligne i/s, console).
-- **Vu** (Chromium, 844×390) : accueil (ar, ru, hi, de), boutons près d'une voiture et dedans (de, ar), à pied (hi), plan. Libellés de bouton mesurés contre le disque dans neuf langues traduites ; ceux qui débordaient ont été raccourcis ou coupés par un trait d'union conditionnel.
+- **Vu** (Chromium, 844×390) : accueil (ar, ru, hi, de), boutons près d'une voiture et dedans (de, ar), à pied (hi), plan. Libellés regardés sur ces vues seulement : la mesure de chaque libellé contre son disque n'a été faite qu'à la relecture (ci-dessous).
 - **Essais** : `langue.test.ts` ; 32 fichiers vitest voisins (363 tests avec lui), tsc, `docs.mjs`, `vite build`. Les scripts navigateur passent en `fr-FR`.
 - **Pas vérifié** : iPhone, traductions relues par des natifs, titres d'épreuves longs en course, essais de rendu (non lancés).
 ## B1091 : près d'un bassin, un corps au sec peut toujours repartir (29 déc.)
@@ -9262,6 +9262,13 @@ Fermés (relecture de T749). Ni l'un ni l'autre ne pouvait arriver sur une bouti
 - Sonde Chrome (SwiftShader, 844×390, `#boucle&hd=0`, serveur local) : paquet de la Madeleine (2,0 Mo) servi à 80 Ko/s, arrivée après 30,0 s de noir, le compte des Ko monte ; paquet en 404, carte ouverte avec la raison en 4,7 s ; `version.txt` muet après RECHARGER, rechargement à 6,2 et 6,5 s (deux passages) ; aucune erreur de page. La limite de 15 s n'a pas été rejouée dans le navigateur sur l'ancien code. Après la sonde, le compte affiché ne garde que les zones en charge ou en chantier (il ajoutait les octets d'un essai abandonné) : couvert par les tests, pas revu au navigateur.
 - Page : 4 361 874 à 4 362 998 octets (+1 124), contre e7d6df5e. Non vérifié : iPhone, deux téléphones en ligne, réseau lent réel, app réellement quittée (simulé), aucune suite de rendu.
 
+### T751, suite : défauts de la relecture (29 déc.)
+
+- **Arabe** : les marques d'isolement posées autour de chaque valeur retournaient « 1 / 8 » en « 8 / 1 » et « 0 km/h » en « km/h 0 ». `t()` isole désormais de gauche à droite toute suite `{a}/{b}` et `{v} km/h` (`bloc()`, `langue.ts`), la ligne de course aussi. Essai dans `langue.test.ts`, rouge sans le remplacement.
+- **Menu des courses** : noms de pistes traduits côté client (`sprintPiste`, `individuellePiste`, `groupePiste`) ; titres à `clamp(14px,2.25vw,17px)` (« ENTRAÎNEMENT AU TIR » dépassait aussi en français, de 14 px) et traits d'union conditionnels en ru et de ; cartes alignées à droite en arabe.
+- **Boutons** : chaque libellé des boutons ronds mesuré dans son bouton, dix langues, 667×375 : corrigés it ABBRACCIO (65 px pour un disque de 60), de SCHLÄGER et ru ДЫХАНИЕ (police réduite). Le « ÉTRANGLER » français (62 px pour 62) est laissé.
+- **Règle de course** : marge de 140 px de chaque côté, elle ne passe plus sous QUITTER ni sous le classement (français compris). Plan en arabe : « Fond » du bon côté du crédit.
+- **Vu** (Chromium, 667×375) : course de masse (ar, ru, it, de), menu (ar, ru, de), plan (ar). Français : mêmes textes, mot pour mot.
 ## B1101 : maubeuge3 et maubeuge4, coin de la rue de Dunkerque (29 déc., builder-visual)
 
 - **Causes** : deux façades de fermeture de `maubeuge4` en travers de la rue (ouvert) ; fronts de `maubeuge3` coupés à 30 m de l'aire, noyau nu et ciel derrière (au repos). Remèdes, coût et reste : `docs/lieux/maubeuge3.md`, B1101.

@@ -12,6 +12,7 @@ dans nos T20 (coup de pied), T19 (riposte), T16 (détails) et T17 (conduite au j
 Dans le texte des rangées `-main`, les numéros sont ceux de `main` d'avant la fusion.
 
 ## Done (one line per merged task, newest first)
+- 29 Dec: T751, the interface in ten languages following the browser (PR #327), then the display and wording fixes of its review (fractions and units in Arabic, menu track names, cut titles, button labels, rules under the buttons). Left: native proofreading, his iPhone, rendering suites not run.
 - 29 Dec: T741, T742: inside of the high definition shop fronts shared by trade (`metier-boulangerie-v1`), worn by the Paulo of `havre` and of `malesherbes` (`docs/lieux/devantures-hd.md`). Reviewed: nothing blocking. Not run: rendering tests, frame time, iPhone, night.
 - 29 Dec: T751 (Godot; the ten languages are T751 too), 41 rue Godot-de-Mauroy, first number drawn with the method of `devantures.md` (Sonnet), recognised at the first try, one retouch: Batsha redrawn, Chichisan (closed) gone, Majouja in its place; `vignon` v14. Merged on the owner's yes. To confirm: Majouja's look (no photo), order of the two shops. Not run: rendering tests, iPhone.
 - 29 Dec: boulevard de Magenta opened and planted (B1082), bodies wedged beside basins walk out (B1091) (PR #323, reviewed: nothing blocking). Left: B1100, B1101. Not run: rendering tests, frame time, iPhone, night.
@@ -1676,6 +1677,7 @@ les notes ci-dessous disent l'état de chacun avant la réunion.
 | B1080 | Notre-Dame-de-Lorette rebuilt from photos and LiDAR, one drawing for `peletier` v15 and `maubeuge1` v13 (`peletier.md`) | done | builder-visual | T710. Seen whole only from the end of rue Laffitte. Not run: frame time (+9,900 triangles at worst). |
 | B1081 | Boulevard de Magenta crossing, `maubeuge3` v13 (`maubeuge4` v10 follows): islands, paint, signals from photos (`maubeuge3.md`) | done | builder-visual | T710. North bank furniture left. |
 | B1084 | Basins (review of PR #320): a body outside is never carried in, whatever it rides; no exit longer than 1.21 m in one step, all six zones (`jeu.md`) | done | builder-gameplay | `t1084-bassins`. Not run: rendering tests. A body wedged between rim and hedge can freeze there: B1091. Not seen on an iPhone |
+| T751L | (T751 en double : langues) Interface en 10 langues selon le navigateur (`jeu.md`, « Languages »). Reste : relecture par des natifs, iPhone, rendu non lancé | done | builder | |
 
 ## Backlog fermé le 29 déc. (PR #323)
 
