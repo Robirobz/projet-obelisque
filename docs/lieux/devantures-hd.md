@@ -100,7 +100,7 @@ Page : 4 352 514 → 4 357 019 octets. Temps d'image non mesuré : la même surf
 - Avant un chargement, une chose est rendue par image : le métier inutilisé le plus ancien, puis la devanture cachée la plus lointaine, si elle l'est de plus de 3 m que celle qui arrive. Sinon celle-ci attend.
 - `PRES.RESERVE` : trois métiers restent prêts sans que personne ne s'en serve ; au-delà, le plus ancien part. Une devanture de plus dans la rue reprend l'atlas sans téléchargement.
 
-**Fichiers** : `tools/lieux/commun/metier_boulangerie.py` (palette, pièces, salle, boutique modèle), `tools/lieux/commun/metiers.json` (version et empreinte par métier), `shared/lieux/metiers.ts` (généré), `pres_paquets.py` (les deux paquets), `client/src/zones/pres.ts` (`assembler`, `placePres`), `zones.ts` (`demanderMetier`, `rendreMetier`). Essais : `t741-interieur-partage.test.mjs`.
+**Fichiers** : `tools/lieux/commun/metier_boulangerie.py` (palette, pièces, salle, boutique modèle), `tools/lieux/commun/metiers.json` (version et empreinte par métier), `shared/lieux/metiers.ts` (généré), `pres_paquets.py` (les deux paquets), `client/src/zones/pres.ts` (`assembler`, `placePres`), `zones.ts` (`demanderMetier`, `rendreMetier`). Essais : `t741-interieur-partage.test.mjs`, `t749-interieurs-a-part.test.mjs` (intérieurs à part).
 
 ### Une seconde boulangerie (T742)
 1. Son dehors, d'après ses photos, dans `tools/lieux/<lieu>/pres.py`, comme `paulino` : `Atelier(...)` avec **sa** palette (enseigne, menuiserie, store, affiches) et `metier=BO.palette()`.
@@ -128,7 +128,10 @@ Changer une matière ou une pièce du métier : nouvelle `version` dans `metiers
 Un intérieur demandé par le propriétaire pour une adresse précise, différent du standard de son métier. Il n'appartient qu'à cette adresse.
 - **Il ne dépend plus du métier** : tout est dans le paquet de l'adresse (pas de `metier`), comme Théma et Edenne. Un changement du métier ne peut donc pas l'atteindre. Prix : son propre téléchargement et son propre atlas, comptés dans les mêmes bornes.
 - **Il est figé** : seuls les mots du propriétaire sur cette boutique permettent d'y toucher. Ni nouvelle version du métier, ni reconstruction du lieu, ni économie, ni harmonisation.
-- **Verrou de l'outil** : à faire (T749). D'ici là, la règle tient par les consignes des deux agents.
+- **Verrou de l'outil** (T749). La marque, dans son entrée de `paquet.pres` : `"aPart": {"demande": "les mots du propriétaire", "date": "2026-12-29"}`, sans `metier` (l'outil le refuse). L'outil y écrit `sha256`.
+  - **Faire une boutique à part** d'une standard : ôter `metier`, monter `version`, poser la marque ; dans sa recette, ôter `metier=…`, `taille`, `y0`, `libres`, passer `{**BO.MATIERES, …}` et `{**BO.COULEURS, …}` à `Atelier`, puis `BO.peindre(A)` : salle et pièces vont dans son atlas. Puis la commande ci-dessous.
+  - **La bâtir, ou la changer à la demande du propriétaire** : `python3 tools/lieux/lieu.py <lieu> --pres --refaire-a-part <cle>` ; déjà en ligne, monter d'abord `version` (les téléphones gardent le paquet d'une version).
+  - **Tout autre passage** la saute et le dit ; il s'arrête si son paquet manque ou n'a plus l'empreinte : le reprendre dans Git. Elle reste coupée du lieu et publiée. La marque ne s'enlève que sur ses mots.
 
 | Boutique | Lieu | Demande du propriétaire | Date |
 |---|---|---|---|
@@ -140,7 +143,6 @@ En ligne depuis la PR #322 (29 déc.). Relue à froid après la fusion : rien à
 
 | ID | Quoi | Quand |
 |---|---|---|
-| T749 | Verrou des intérieurs à part : marque dans la fiche, empreinte figée, l'outil refuse de les refaire sans ordre nommé, essai | tout de suite |
 | T744 (B1089) | Un échec réseau est définitif jusqu'à 45 m : réessayer après un délai, et au retour au premier plan, comme les lieux (`absente`, T441). Un téléphone qui peine garde la vitrine affichée (`presPermis` ne bloque que le chargement) : la retirer s'il peine de façon prolongée, sans clignotement | avant toute autre boutique |
 | T744 (B1090) | Un joueur qui court (6 m/s) ne lance aucun chargement : l'échange se fait à 4 m, sous ses yeux, quand il s'arrête. À pied, charger quelle que soit la vitesse ; la limite de 15 km/h reste pour les véhicules | avant toute autre boutique |
 | T742 | Paulo du boulevard Malesherbes (11 m, stores noirs, terrasse), sur le métier de T741 tel quel | en parallèle de T744 |

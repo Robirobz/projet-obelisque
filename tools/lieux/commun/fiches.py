@@ -74,7 +74,36 @@ def verifier_pres(tous):
         for p in l:
             if not set(CHAMPS_PRES[:-2]) <= set(p) or not re.fullmatch(r'[a-z0-9]+', p['cle']) or p['demi'] <= 0 or abs(p['nx'] ** 2 + p['ny'] ** 2 - 1) > 1e-4:
                 raise SystemExit('%s : une entrée de `paquet.pres` a cle (a-z, 0-9), version, x, y, nx, ny (normée), demi > 0 : %s' % (nom, p))
+            if 'aPart' in p and 'metier' in p: raise SystemExit('%s : %s est un intérieur à part (`aPart`) et a encore `metier` : le retirer, tout doit être dans son paquet' % (nom, p['cle']))
+            if 'aPart' in p and not (p['aPart'].get('demande') and p['aPart'].get('date')): raise SystemExit('%s : %s : `aPart` dit la demande du propriétaire (`demande`) et sa date (`date`)' % (nom, p['cle']))
             if p.get('metier', next(iter(connus))) not in connus: raise SystemExit('%s : métier inconnu : %s (tools/lieux/commun/metiers.json)' % (nom, p['metier']))
+
+
+def verifier_a_part(nom, fiche, refaire=()):
+    """T749 : les intérieurs à part (`aPart`) sont figés. Refuse tout si le paquet de l'un manque ou n'est plus celui de sa marque ; rend les clés
+    à ne pas rebâtir. `refaire` : les boutiques que l'ordre `--refaire-a-part` nomme."""
+    verifier_pres({nom: fiche}); l = [p for p in fiche['paquet'].get('pres', []) if 'aPart' in p]; inconnues = sorted(set(refaire) - {p['cle'] for p in l})
+    if inconnues: raise SystemExit('%s : --refaire-a-part %s : aucune boutique à part de ce nom' % (nom, ', '.join(inconnues)))
+    gardees = [p for p in l if p['cle'] not in refaire]
+    for p in gardees:
+        f = os.path.join(SORTIE, '%s-pres-%s-v%d.txt' % (nom, p['cle'], p['version'])); sha = p['aPart'].get('sha256')
+        if not os.path.exists(f): raise SystemExit('%s : intérieur à part %s : %s manque : le reprendre dans Git, ou, à la demande du propriétaire, `--pres --refaire-a-part %s`' % (nom, p['cle'], os.path.basename(f), p['cle']))
+        if hashlib.sha256(open(f, 'rb').read()).hexdigest() != sha: raise SystemExit('%s : intérieur à part %s : %s n\'est pas le paquet de sa marque : le reprendre dans Git, ou, à la demande du propriétaire, `--pres --refaire-a-part %s`' % (nom, p['cle'], os.path.basename(f), p['cle']))
+    return [p['cle'] for p in gardees]
+
+
+def noter_a_part(nom, cle, sha):
+    """Écrit l'empreinte dans la marque de la boutique `cle`, sans toucher au reste de la fiche."""
+    f = os.path.join(LIEUX, nom, 'fiche.json'); t = open(f, encoding='utf-8').read()
+    for m in re.finditer(r'\{', t):
+        try: o, fin = json.JSONDecoder().raw_decode(t, m.start())
+        except ValueError: continue
+        if o.get('cle') == cle and 'aPart' in o: break
+    else: raise SystemExit('%s : pas de boutique à part %s' % (nom, cle))
+    bout = t[m.start():fin]
+    if 'sha256' in o['aPart']: bout = re.sub(r'("sha256"\s*:\s*)"[^"]*"', lambda q: q[1] + '"%s"' % sha, bout)
+    else: bout = re.sub(r'("aPart"\s*:\s*\{\s*)', lambda q: q[1] + '"sha256": "%s", ' % sha, bout)
+    ecrire(f, t[:m.start()] + bout + t[fin:])
 
 
 def engins(nom, fiche):

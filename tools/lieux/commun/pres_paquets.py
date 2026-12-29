@@ -1,6 +1,7 @@
 """T737 (docs/lieux/devantures-hd.md) : les paquets proches des devantures d'un lieu, et leur coupe dans le paquet du lieu.
 
   python3 tools/lieux/lieu.py <nom> --pres         # les deux, sur le paquet déjà construit, en quelques secondes
+  python3 tools/lieux/lieu.py <nom> --pres --refaire-a-part <cle>   # T749 : sur demande du propriétaire, rebâtit aussi cet intérieur à part
 
 `paquet.pres` dit où est chaque devanture (contrat du moteur) et jusqu'à quelle hauteur elle remplace la simple (`haut`) ; sa recette est
 dans `tools/lieux/<nom>/pres.py` (`RECETTES`). `paquet.pres_coupe` nomme les maillages qui cèdent : `entiers`, triangle par triangle,
@@ -39,7 +40,7 @@ def metier(nom):
     """T741 : le paquet d'un métier : son atlas, et ses pièces dans leur repère, éclairées dans sa boutique modèle. Rend ce qu'une adresse en compte."""
     fiche = fiches.metiers()[nom]; A = importlib.import_module('metier_' + nom).modele(); P = A.palettes[-1]; tex, mat = P.textures(); mailles = [maille(n, mat['nom'], q, modele=True) for n, q in A.pieces().items()]
     b64, _ = Z.paquet('metier-' + nom, fiche['version'], *RIEN, mailles, tex, [mat]); f = os.path.join(fiches.SORTIE, fiches.nom_metier(nom, fiche['version'])); sha = hashlib.sha256(b64).hexdigest()
-    usage = [n for n, l in fiches.fiches().items() for p in l['paquet'].get('pres', []) if p.get('metier') == nom]
+    usage = [n for n, l in fiches.fiches().items() for p in l['paquet'].get('pres', []) if p.get('metier') == nom and 'aPart' not in p]
     if os.path.exists(f) and fiche.get('sha256') != sha and len(usage) > 1: raise SystemExit('métier %s : son paquet change, et %d devantures s\'en servent : monter `version` dans metiers.json, puis refaire %s' % (nom, len(usage), sorted(set(usage))))
     if len(b64) > OCTETS: raise SystemExit('métier %s : %d octets sur %d' % (nom, len(b64), OCTETS))
     print('métier %s : %d pièces, %d triangles, %d octets, %.2f Mio de textures' % (nom, len(mailles), triangles(mailles), len(b64), P.octets() / 1048576)); fiches.ecrire(f, b64)
@@ -56,6 +57,7 @@ def paquet(nom, p, recettes, metiers):
     print('%s : %d triangles, %d octets, %.2f Mio de textures ; %s' % (p['cle'], tri, len(b64), gpu / 1048576, A.compte))
     if tri > TRIANGLES or len(b64) > min(OCTETS, p.get('octetsMax', OCTETS)) or gpu > TEXTURES: raise SystemExit('%s : AU-DESSUS DES BORNES (%d triangles, %d octets)' % (p['cle'], TRIANGLES, OCTETS))
     fiches.ecrire(os.path.join(fiches.SORTIE, '%s-pres-%s-v%d.txt' % (nom, p['cle'], p['version'])), b64)
+    if 'aPart' in p: p['aPart']['sha256'] = hashlib.sha256(b64).hexdigest(); fiches.noter_a_part(nom, p['cle'], p['aPart']['sha256'])
 
 
 def tailler(A, faces, repere, plans):
@@ -121,10 +123,12 @@ def charger(nom):
     s = importlib.util.spec_from_file_location('pres_' + nom, os.path.join(ICI, '..', nom, 'pres.py')); m = importlib.util.module_from_spec(s); s.loader.exec_module(m); return m
 
 
-def construire(nom, paquets=True):
-    fiche = fiches.fiches()[nom]
-    if paquets: recettes, l = charger(nom), fiche['paquet']['pres']; m = {n: metier(n) for n in sorted({p['metier'] for p in l if p.get('metier')})}; [paquet(nom, p, recettes, m) for p in l]
+def construire(nom, paquets=True, refaire=()):
+    fiche = fiches.fiches()[nom]; gardees = fiches.verifier_a_part(nom, fiche, refaire)
+    for p in fiche['paquet']['pres']:
+        if p['cle'] in gardees: print('%s : intérieur à part (%s, %s), gardé tel quel' % (p['cle'], p['aPart']['demande'], p['aPart']['date']))
+    if paquets: recettes, l = charger(nom), [p for p in fiche['paquet']['pres'] if p['cle'] not in gardees]; m = {n: metier(n) for n in sorted({p['metier'] for p in l if p.get('metier')})}; [paquet(nom, p, recettes, m) for p in l]
     couper(nom, fiche); fiches.empreinte(nom, fiche)
 
 
-if __name__ == '__main__': construire(sys.argv[1], '--coupe' not in sys.argv)
+if __name__ == '__main__': construire(sys.argv[1], '--coupe' not in sys.argv, [a.split('=', 1)[1] for a in sys.argv if a.startswith('--refaire-a-part=')])

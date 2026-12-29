@@ -300,8 +300,8 @@ class Atelier:
         idx = idx[np.argsort(-np.round(vers, 2), kind='stable')].reshape(-1).tolist()      # de la rue vers le fond : ce qu'un objet cache n'est pas peint pour rien
         return {'position': V[:, :3], 'normal': V[:, 3:6], 'uv': V[:, 6:8], 'aFen': np.zeros((nv, 4)), 'idx': idx}
     def mailles(self):
-        """Les maillages de l'adresse : le solide de chaque palette (dehors, puis la pièce peinte avec celle du métier), les voiles. Les pièces posées n'y sont pas."""
-        sortie = [self.solide([i for i, d in enumerate(self.de) if d == (p, None)], pal, self.k.get, lambda P, N: (self.place(P), N), (self.t, self.n)) for p, pal in enumerate(self.palettes)]; p, w, idx = [], [], []
+        """Les maillages de l'adresse : le solide de chaque palette (dehors, puis la pièce peinte avec celle du métier), les voiles. Les pièces posées n'y sont pas, sauf sans métier (T749, intérieur à part) : elles sont alors à l'adresse."""
+        sortie = [self.solide([i for i, d in enumerate(self.de) if d[0] == p and (d[1] is None or len(self.palettes) == 1)], pal, self.k.get, lambda P, N: (self.place(P), N), (self.t, self.n)) for p, pal in enumerate(self.palettes)]; p, w, idx = [], [], []
         for P, nom, r in self.V: idx += [len(p) + j for j in (0, 1, 2, 0, 2, 3)]; p += list(self.place(P)); w += [self._uv(self.cadres[nom], *q, VOILE) for q in ((r[0], r[1]), (r[2], r[1]), (r[2], r[3]), (r[0], r[3]))]
         return [*sortie, {'position': np.array(p), 'uv': np.array(w), 'idx': idx}]
     def pieces(self):

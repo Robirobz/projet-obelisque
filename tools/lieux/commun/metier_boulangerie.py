@@ -17,13 +17,20 @@ MUR = 8.28                                                                      
 ETAL, COMPTOIR = 0.42, 1.03                                                         # dessus de l'étal et du comptoir
 
 
+# T749 : un intérieur à part les reprend dans son propre atlas (`{**MATIERES, …}`, `{**COULEURS, …}`, puis `peindre(A)`)
+MATIERES = {
+        'laiton': ((196, 150, 84), 'brosse', 0.12, 0.36, 0.65, 3), 'bois': ((150, 98, 56), 'bois', 0.28, 0.7, 0.0, 4), 'croute': ((206, 134, 66), 'croute', 0.3, 0.9, 0.0, 5), 'dore': ((218, 142, 62), 'croute', 0.24, 0.6, 0.0, 6),
+        'osier': ((176, 126, 72), 'tresse', 0.34, 0.9, 0.0, 7), 'carreau': ((196, 184, 164), 'pierre', 0.1, 0.45, 0.0, 9), 'creme': ((226, 212, 186), 'peint', 0.05, 0.9, 0.0, 10)}
+COULEURS = {'lumiere': (255, 250, 238), 'c-noir': (28, 26, 28), 'c-mie': (240, 196, 132), 'c-framboise': (196, 40, 62, 0.4), 'c-rose': (236, 158, 176), 'c-pistache': (164, 186, 112), 'c-cafe': (140, 92, 58), 'c-chocolat': (70, 40, 26), 'c-jaune': (238, 196, 92), 'c-ardoise': (44, 46, 48), 'c-farine': (240, 226, 200)}
+
+
 def palette():
     """L'atlas du métier : changer une matière, une couleur ou leur ordre change tous les paquets qui s'en servent (nouvelle version du métier, adresses refaites)."""
-    A = Palette('metier-' + NOM, {
-        'laiton': ((196, 150, 84), 'brosse', 0.12, 0.36, 0.65, 3), 'bois': ((150, 98, 56), 'bois', 0.28, 0.7, 0.0, 4), 'croute': ((206, 134, 66), 'croute', 0.3, 0.9, 0.0, 5), 'dore': ((218, 142, 62), 'croute', 0.24, 0.6, 0.0, 6),
-        'osier': ((176, 126, 72), 'tresse', 0.34, 0.9, 0.0, 7), 'carreau': ((196, 184, 164), 'pierre', 0.1, 0.45, 0.0, 9), 'creme': ((226, 212, 186), 'peint', 0.05, 0.9, 0.0, 10)},
-        {'lumiere': (255, 250, 238), 'c-noir': (28, 26, 28), 'c-mie': (240, 196, 132), 'c-framboise': (196, 40, 62, 0.4), 'c-rose': (236, 158, 176), 'c-pistache': (164, 186, 112), 'c-cafe': (140, 92, 58), 'c-chocolat': (70, 40, 26), 'c-jaune': (238, 196, 92), 'c-ardoise': (44, 46, 48), 'c-farine': (240, 226, 200)},
-        CHAUD, (704, 512), 256, ((512, 256, 704, 512),))
+    A = Palette('metier-' + NOM, MATIERES, COULEURS, CHAUD, (704, 512), 256, ((512, 256, 704, 512),)); peindre(A); return A
+
+
+def peindre(A):
+    """Les deux images du métier, dans une palette ou un atelier."""
     # le mur du fond : pains debout, miches, ardoises
     p = Peinture(MUR, HAUT - SOL, (704, 256), (206, 190, 160)); R = random.Random(8)
     for x in np.arange(0, 8.3, 0.2):
@@ -44,7 +51,7 @@ def palette():
             mot(d, w / 2, q * 0.2, q * 0.11, lignes[0], (240, 214, 150), 0.13); d.line([(w * 0.2, q * 0.26), (w * 0.8, q * 0.26)], fill=(220, 200, 160), width=4)
             for i, t in enumerate(lignes[1:]): mot(d, w / 2, q * (0.4 + 0.135 * i), q * 0.07, t, (232, 230, 222), 0.12)
         return feuille(l, h, (40, 42, 45), f) * 1.5
-    A.tuile('ardoise', ardoise(112, 128, ('PAINS', 'CAMPAGNE', 'SEIGLE', 'COMPLET', 'NOIX')), 0.95); return A
+    A.tuile('ardoise', ardoise(112, 128, ('PAINS', 'CAMPAGNE', 'SEIGLE', 'COMPLET', 'NOIX')), 0.95)
 
 
 # ---------------------------------------------------------------- les pièces, dessinées autour de (0, 0, 0) : `s` à droite, `d` vers la rue, `z` depuis leur support
