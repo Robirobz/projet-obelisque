@@ -26,7 +26,7 @@ LIGNES = {'sudexpres': dict(place=[[59.0, 137.45], 7.0], metier='mode', rang='T'
 
 CREME, MONTANT, NOIR, BLANC = (232, 227, 214), (240, 237, 226), (18, 18, 18), (244, 244, 240)
 ZH, ZF = 2.85, 3.55                                                                 # haut des glaces et du bandeau, ceux du 107
-LN, HN, PN = 3.5, 0.7, 50                                                           # le nom : plaque et texels par mètre
+LN, HN, PN = 3.5, 0.7, 45                                                           # le nom : plaque et texels par mètre
 # la cursive, à nous : un tracé souple par geste, case de 1 (hauteur des minuscules) : (avance, chemins)
 LIEE = {'e': (0.66, [[(0.02, 0.36), (0.3, 0.52), (0.48, 0.82), (0.36, 1.0), (0.17, 0.82), (0.07, 0.42), (0.17, 0.05), (0.4, 0.02), (0.66, 0.3)]]),
         'x': (0.76, [[(0.0, 0.74), (0.18, 0.98), (0.33, 0.62), (0.44, 0.16), (0.58, 0.0), (0.76, 0.26)], [(0.72, 0.98), (0.5, 0.74), (0.24, 0.24), (0.0, 0.0)]]),
