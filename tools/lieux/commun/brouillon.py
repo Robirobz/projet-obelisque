@@ -68,6 +68,7 @@ ESSENCES = {'Prunus': ((0.8, 0.34, 1.2), 0.95, 0.95), 'Aesculus': ((0.7, 0.86, 0
 
 DONNEES = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'map', 'data')
 GARE = (0x1d2126, 0x8f959a, 0xd9dbda, 0x1f3350, 0x6b1f22, 0x4a4f54)                 # teintes des voitures garées
+SABLE_PLACE = (206, 186, 146)                                                          # T824 : le sable tassé d'une place, moins clair que le gravier d'un jardin
 STYLES = ('rue', 'boulevard', 'jardin')
 OMBRE_X, OMBRE_Y = SH[0] * SH[2], SH[1] * SH[2]                                  # ombre au sol d'un mètre de hauteur
 VOILE = [{'recul': 120, 'noms': ['t163-peinture', 't244-traces', 'ombres-mobilier', 'bordure', 'eau-bassin', 't111-quai', 't38-seine']},
@@ -609,8 +610,9 @@ class Brouillon:
         Fe.rgb += (np.asarray(self.st.get('herbe', HERBE), float)[None, None, :] * raies[..., None] - Fe.rgb) * q[..., None]; Fe.masque[herbe] = (0, 0, 255, 0)
         if not rue_:
             pl = np.clip(q + gris(L(p.bati | p.eau), 1.0), 0, 1); Fe.peindre(np.clip(gris(pl, 2.2) * 2.2, 0, 1) * (1 - pl) * sable, (158, 146, 120), 0.45)
+        sables = np.zeros(Fe.x.shape, bool)
         for q in self.st['fleuve'].get('sable', []) if self.FL else ():           # T824 : terre-plein sablé dans une rue de pierre
-            m = L(p.masque([[self.FL.l(v) for v in q]])) & ~ch; Fe.rgb[m] = GRAVIER; Fe.masque[m] = (0, 0, GRAIN_SABLE, 0)
+            m = L(p.masque([[self.FL.l(v) for v in q]])) & ~ch; sables |= m; Fe.rgb[m] = SABLE_PLACE; Fe.masque[m] = (0, 0, GRAIN_SABLE, 0)
         fl = Fe.part(p.fleurs)
         Fe.peindre(fl, (88, 112, 62)); Fe.masque[fl > 0.5] = (0, 0, 255, 0)
         Fe.rgb[L(p.eau)] = (40, 58, 50)
@@ -633,6 +635,7 @@ class Brouillon:
             za, zb, ray = k[g]; Fe.trainee(dr, Fe.px(x + OMBRE_X * za, y + OMBRE_Y * za), Fe.px(x + OMBRE_X * zb, y + OMBRE_Y * zb), ray)
         r3 = np.random.RandomState(31); nap = lambda m: np.asarray(Image.fromarray((r3.rand(max(2, int(Fe.LY / m)), max(2, int(Fe.LX / m))) * 255).astype(np.uint8)).resize((Fe.W, Fe.H), Image.BICUBIC), float) / 255
         fond, creux, net = self.st.get('ombrage', (0.86 if not rue_ else 0.62, 0.6, 8)); taches = fond - creux * np.clip((0.62 * nap(1.5) + 0.38 * nap(5.0) - 0.53) * net, 0, 1)
+        taches = np.where(sables, np.clip(taches + 0.2, 0.42, 0.82), taches)      # T824 : sous un quinconce, l'ombre se referme
         if self.st.get('couvert'):
             # T384 : couvert presque continu : ombre dense et chaude, percée de taches de soleil de 0,6 à 2 m (un cinquième du sol)
             t = 0.55 * nap(1.1) + 0.45 * nap(2.7); trou = np.clip((t - np.quantile(t, 0.68)) * 9, 0, 1); taches = 0.74 - 0.68 * trou

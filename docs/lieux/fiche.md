@@ -193,12 +193,14 @@ Restés dans leur lieu (propres à lui, ou mêlés à ses tirages) : église, se
 | relief (T825) | facultatifs : `rangees[].combles` [[haut, retrait]…] tirés au sort, `rangees[].bouts` (cote des deux bouts) ; `grilles[].or` ({} : pointes et frise dorées ; `motif` : hauteur de l'écu couronné) ; `ponts_pierre[].bossages`, `modillons` [saillie, haut] (corniche), `medaillons` (rayon) ; `socle` d'un `mur` de `contour` : assise basse qui reste là où le voisin dessine le parapet |
 | longueurs (T826) | facultatives, pour alléger : `pas` d'un mur (11 m) et d'un `quai_bas` (14 m), `troncons` du parapet d'un `ponts_loin` (8) |
 | `cite` | { `chapelle` { `pose` }, `perrons` [{ `haut`, `bas`, `z`, `n` }], `notredame` { `pose` } } : Sainte-Chapelle à ses cotes, perron, silhouette lointaine de Notre-Dame (`commun/palais_cite.py`, T825) |
-| `sable` | polygones de sol sablé dans une rue de pierre |
+| `sable` | polygones de sol sablé dans une rue de pierre ; l'ombre des arbres s'y referme |
 | `arbres` (T822, `commun/quai_vie.py`, comme les clés suivantes) | { `x` [de, à], `echelles` [mini, maxi], `plus` [[x, y, hauteur]] } : les arbres du relevé de la Ville à moins de 14 m derrière un parapet et sur les quais bas marqués `arbres`, en vrais arbres de la place (`arbre`, un seul lot, 11,5 m à l'échelle 1) au lieu du kit de platanes ; un tronc tombé sur la chaussée du plan recule de 2,4 m au plus ; un grand arbre du quai bas avance vers l'eau de 2,5 m au plus, ou rapetisse, pour que son houppier ne traverse pas le parapet |
+| `arbres`, suite (T824) | `pleins` 1 : tout tronc du sol est solide, même hors du sol jouable du plan ; `lots` [{ `x`, `y` : [de, à], `z`, `echelles`, `decale` [dx, dy] }] : tous les arbres du relevé d'un rectangle, loin d'un parapet ou en contrebas (`z` < 0 : sans solide, ils ombrent les sols nus) |
 | `quai_bas` : `arbres`, `nuance` [x0, x1], `pas_nuance` | pavé par carreaux de `pas_nuance` mètres (4 d'office) teintés sommet par sommet : mousse au pied du mur, passage clair, ombre des arbres ; bittes d'amarrage tous les 17 m |
 | `peniches` | [{ `x`, `l`, `large`, `coque`, `roof`, `terrasse`, `rive` [i, k] }] : bord à quai, passerelle posée |
 | `bouquinistes` | [{ `ligne` [a, b] : le parapet, fleuve à droite, `etals` : abscisses en m, `ouvertes` : rangs ouverts }] : quatre boîtes de 2 m par étal, sans nom |
 | `bancs`, `haies`, `buissons` | [x, y, cap du regard en degrés] : siège, devant gardé libre ; lignes ; [x, y, rayon] |
+| les mêmes en contrebas, `bittes` (T824) | quatrième valeur `z` d'un banc (dessiné, sans siège) ou d'un buisson ; haie { `ligne`, `large`, `haut`, `z` } ; `bittes` [[x, y, z]] |
 
 **L'eau (T824).** Une nappe de matière `z-seine` est dessinée par le jeu avec la Seine de la place (`t38-seine`, réglage de l'est : `EAU_EST`, `lumiere.md`), quelles que soient la base et la couleur inscrites au paquet. Rien à régler ni à rebâtir ; chaque nappe est faite de quadrilatères de quatre sommets dont les colonnes (même x) vont d'une rive à l'autre.
 
