@@ -1,4 +1,4 @@
-"""Feuilles d'`invalides` (T787, étape 2) : les menuiseries, vitraux et sculptures plates (`invalides`, 1024 × 512) et la pierre d'appareil des grands murs
+"""Feuilles d'`invalides` (T787) : les menuiseries, vitraux et sculptures plates (`invalides`, 1024 × 1024, la moitié basse pour les notables de l'étape 3) et la pierre d'appareil des grands murs
 (`assises`, répétée). Tout est dessiné ici, en mètres, par le champ de hauteurs de l'Opéra (`opera.Relief`) ; proportions à l'estime d'après les
 photos de docs/details-invalides.md, aucune n'est copiée. `NOMS` donne la taille de chaque carreau, que les façades étirent sur leurs baies."""
 import math
@@ -8,14 +8,18 @@ import numpy as np
 from opera import SUR, Relief
 from zones_outils import webp
 
-W, H, COTE = 1024, 512, 512
+W, H, COTE = 1024, 1024, 512
 # nom : (x, y du haut, largeur, hauteur en texels, largeur, hauteur en mètres)
 CARREAUX = {
     'croisee': (0, 0, 128, 256, 1.4, 2.8), 'croisee_b': (128, 0, 128, 256, 1.4, 2.8), 'porte': (256, 0, 128, 256, 1.6, 3.2), 'portail': (384, 0, 176, 256, 4.4, 6.4), 'grand': (560, 0, 144, 256, 2.5, 4.4),
     'eglise': (704, 0, 112, 256, 1.8, 4.1), 'haute': (816, 0, 104, 256, 2.0, 4.9), 'cadran': (920, 0, 104, 104, 1.3, 1.3), 'horloge': (920, 104, 104, 104, 1.6, 1.6), 'nu': (920, 208, 104, 48, 1.0, 0.46),
     'armure': (0, 256, 176, 232, 2.6, 3.43), 'cartouche': (176, 256, 192, 164, 2.8, 2.4), 'balustres': (176, 420, 192, 80, 2.3, 0.96), 'tympan': (368, 256, 416, 128, 13.0, 4.0), 'bas': (368, 384, 224, 112, 4.4, 2.2),
-    'denticules': (592, 384, 256, 40, 4.0, 0.625), 'modillons': (592, 424, 256, 40, 4.0, 0.625), 'guirlande': (784, 256, 160, 100, 2.4, 1.5), 'oculus': (944, 256, 80, 80, 1.6, 1.6), 'attique': (944, 336, 80, 80, 1.2, 1.2)}
+    'denticules': (592, 384, 256, 40, 4.0, 0.625), 'modillons': (592, 424, 256, 40, 4.0, 0.625), 'guirlande': (784, 256, 160, 100, 2.4, 1.5), 'oculus': (944, 256, 80, 80, 1.6, 1.6), 'attique': (944, 336, 80, 80, 1.2, 1.2),
+    # étape 3, le Dôme : champ de plomb entre deux côtes, vitrail, porte dorée, trophée d'armes, caissons, armes du fronton, festons, frise dorique ; la cour : mur des galeries
+    'coupole': (0, 512, 192, 512, 5.2, 15.4), 'vitrail': (192, 512, 144, 288, 3.2, 6.4), 'doree': (336, 512, 152, 272, 4.2, 7.6), 'trophee': (488, 512, 128, 272, 2.7, 6.0), 'galerie': (616, 512, 272, 272, 5.6, 5.6), 'caissons': (888, 512, 136, 136, 4.9, 2.45),
+    'armes': (192, 800, 400, 104, 14.0, 3.4), 'feston': (616, 784, 272, 72, 4.4, 1.15), 'frise': (616, 856, 408, 68, 6.0, 1.0)}
 PALE, PIERRE, SALE = (222, 212, 188), (208, 196, 170), (182, 169, 144)
+DORE, PLOMB = (222, 172, 66), (86, 82, 76)
 MENUISERIE, BOIS, SOMBRE, VERRE = (196, 190, 174), (72, 58, 46), (40, 36, 32), (40, 46, 52)
 
 
@@ -108,7 +112,79 @@ def carreaux():
     R = Carreau('guirlande', PALE); R.r_(0, 0, 2.4, 0.16, 0.12); R.r_(0, 1.32, 2.4, 1.5, 0.12); R.filet(0.16, 0.08, 0.06); R.filet(1.24, 0.08, 0.06)
     for k in range(13): x = 0.12 + 2.16 * k / 12; z = 0.98 - 0.52 * math.sin(math.pi * k / 12); [R.bosse(x + dx, z + dz, 0.13, 0.12, 0.16, None, 0.6 * k) for dx, dz in ((0, 0), (0.05, 0.1), (-0.05, -0.08))]
     R.bosse(0.06, 0.86, 0.12, 0.3, 0.16); R.bosse(2.34, 0.86, 0.12, 0.3, 0.16); r.append(R)
-    return {q.nom: q.rendre() for q in r}
+    return {q.nom: q.rendre() for q in r + notables()}
+
+
+def _faisceau(R, x, z, k, c, r):
+    """Des armes en gerbe : drapeaux, piques et palmes de part et d'autre d'un casque sur une cuirasse, un bouclier rond dessous."""
+    for s in (-1, 1):
+        for i in range(4): w = 0.35 + 0.34 * i + 0.08 * r.randn(); l = k * (0.98 - 0.12 * i); R.bosse(x + s * math.sin(w) * l * 0.62, z + 0.25 * k + math.cos(w) * l * 0.55, 0.13 * k, 0.5 * l, 0.12 * k, c, -s * w)
+        R.bosse(x + s * 0.42 * k, z - 0.32 * k, 0.3 * k, 0.14 * k, 0.14 * k, c, s * 0.7); R.bosse(x + s * 0.3 * k, z + 0.22 * k, 0.15 * k, 0.17 * k, 0.16 * k, c)
+    R.bosse(x, z, 0.32 * k, 0.4 * k, 0.24 * k, c); R.bosse(x, z + 0.55 * k, 0.2 * k, 0.24 * k, 0.3 * k, c); R.bosse(x, z + 0.8 * k, 0.24 * k, 0.1 * k, 0.24 * k, c); R.bosse(x, z - 0.62 * k, 0.26 * k, 0.26 * k, 0.2 * k, c); R.anneau(x, z - 0.62 * k, 0.17 * k, 0.21 * k, 0.05 * k)
+
+
+def notables():
+    """Les carreaux de l'étape 3."""
+    r = []
+    # un champ de la coupole : tables de plomb, chute de trophées dorés qui s'amincit vers le haut (le carreau suit le champ, pincé par la géométrie), deux lucarnes rondes cachées dans l'or
+    R = Carreau('coupole', PLOMB); m = 2.6; g = np.random.RandomState(12); R.c *= (1 + 0.05 * g.randn(1, R.w // 24 + 1).repeat(24, 1)[:, :R.w])[..., None]
+    for z in np.arange(1.1, 15.4, 1.1): R.filet(z, 0.06, 0.03)
+    for x in (0.12, 5.08): R.r_(x - 0.12, 0, x + 0.12, 15.4, 0.1, DORE)
+    for z in np.arange(0.3, 15.4, 0.55): [R.bosse(x, z, 0.1, 0.16, 0.1) for x in (0.12, 5.08)]
+    _faisceau(R, m, 1.9, 1.75, DORE, g); _faisceau(R, m, 5.4, 1.9, DORE, g); _faisceau(R, m, 8.9, 1.75, DORE, g); _faisceau(R, m, 12.0, 1.4, DORE, g)
+    for z in (3.6, 7.15, 10.45): R.bosse(m, z, 0.95, 0.24, 0.2, DORE); [R.bosse(m + s * 1.1, z - 0.2, 0.2, 0.42, 0.2, DORE, s * 0.4) for s in (-1, 1)]
+    for z, k in ((4.55, 0.42), (11.0, 0.36)): R.anneau(m, z, k, k + 0.16, 0.14, DORE); R.disque(m, z, k, -0.1, (22, 22, 24))
+    R.bosse(m, 14.2, 0.55, 0.7, 0.2, DORE); [R.bosse(m + s * 0.7, 13.9, 0.24, 0.5, 0.16, DORE, s * 0.7) for s in (-1, 1)]; r.append(R)
+    # grande fenêtre du Dôme : verre verdâtre à petits plombs, barres de fer, bordure claire
+    R = Carreau('vitrail', (92, 96, 90)); q = (R.X2 % 0.2 > 0.022) & (R.Y2 % 0.27 > 0.022); T = 0.72 + 0.56 * R.r.rand(64, 64); t = T[(R.X2 / 0.2).astype(int) % 64, (R.Y2 / 0.27).astype(int) % 64]; k = R.Y2 / R.Z
+    R.c[q] = (np.array([116, 128, 120]) * (t * (0.78 + 0.6 * k))[..., None])[q]; R.m[q] = 0.7
+    for x in (0.8, 1.6, 2.4): R.r_(x - 0.03, 0, x + 0.03, 6.4, 0.05, (44, 46, 46), 0.0)
+    for z in np.arange(0.8, 6.4, 0.8): R.r_(0, z - 0.025, 3.2, z + 0.025, 0.05, (44, 46, 46), 0.0)
+    R.r_(0, 0, 0.1, 6.4, 0.06, (92, 90, 80), 0.0); R.r_(3.1, 0, 3.2, 6.4, 0.06, (92, 90, 80), 0.0); r.append(R)
+    # porte dorée : médaillon rond en haut de chaque vantail, petit panneau, grand ovale
+    R = Carreau('doree', DORE); R.r_(0, 7.2, 4.2, 7.6, 0.12, DORE); R.r_(2.07, 0, 2.13, 7.2, -0.12, (60, 42, 22))
+    for x in (1.06, 3.14):
+        for z0, z1 in ((0.25, 3.5), (3.75, 4.95), (5.2, 6.95)): R.r_(x - 0.92, z0, x + 0.92, z1, 0.08, plus=True); R.r_(x - 0.8, z0 + 0.12, x + 0.8, z1 - 0.12, -0.12, (170, 126, 56), plus=True)
+        R.anneau(x, 6.08, 0.56, 0.76, 0.16, DORE); R.disque(x, 6.08, 0.56, 0.0, (196, 148, 58)); R.bosse(x, 6.08, 0.32, 0.42, 0.18, DORE); R.bosse(x, 4.35, 0.6, 0.34, 0.16, DORE)
+        d = np.hypot((R.X2 - x) / 0.58, (R.Y2 - 1.88) / 1.32); R._pose((d >= 0.86) & (d < 1.05), 0.14, DORE, None, False); R.bosse(x, 1.9, 0.34, 0.7, 0.18, DORE); [R.bosse(x + s * 0.2, 1.3, 0.1, 0.4, 0.1, DORE, s * 0.4) for s in (-1, 1)]
+    r.append(R)
+    # table à trophée d'armes suspendu
+    R = Carreau('trophee', PIERRE); m = 1.35; R.r_(0.0, 0, 2.7, 6.0, 0.0); [R.r_(a, 0, b, 6.0, 0.1, PALE) for a, b in ((0, 0.14), (2.56, 2.7))]; [R.r_(0, a, 2.7, b, 0.1, PALE) for a, b in ((0, 0.14), (5.86, 6.0))]; g = np.random.RandomState(5)
+    _faisceau(R, m, 3.5, 1.15, PALE, g); _faisceau(R, m, 1.75, 0.95, PALE, g); [R.bosse(m + s * 0.14 * k, 5.3 - 0.12 * k, 0.12, 0.2, 0.12, PALE, s * 0.6) for s in (-1, 1) for k in range(4)]; R.bosse(m, 0.62, 0.2, 0.4, 0.14, PALE); r.append(R)
+    # le mur des galeries de la cour : soubassement, panneau encadré, plaque de marbre gravée (texte illisible)
+    R = Carreau('galerie', (206, 186, 150)); R.r_(0, 0, 5.6, 0.95, 0.07, (196, 184, 158)); R.filet(0.9, 0.12, 0.07); R.filet(4.95, 0.14, 0.08); R.r_(0, 5.15, 5.6, 5.6, 0.03, (212, 200, 172)); g = R.r
+    b = np.repeat(np.repeat(g.randn(18, 18), R.hh // 18 + 1, 0), R.w // 18 + 1, 1)[:R.hh, :R.w]; R.c *= (1 + 0.012 * b)[..., None]; R.c *= (0.9 + 0.1 * np.clip(R.Y2 / 1.6, 0, 1))[..., None]
+    for x0, x1 in ((0.35, 5.25),):
+        for e, h in ((0.0, 0.05), (0.09, -0.05)): R.r_(x0 + e, 1.25 + e, x1 - e, 4.7 - e, h, plus=True)
+    R.r_(1.9, 2.1, 3.7, 3.6, 0.07, (226, 222, 212)); R.r_(1.98, 2.18, 3.62, 3.52, 0.06)
+    for i in range(7): l = 0.62 if i == 0 else 0.7 * (0.7 + 0.3 * g.rand()); z = 3.36 - 0.17 * i; q = (np.abs(R.X2 - 2.8) < l) & (np.abs(R.Y2 - z) < 0.028) & (np.sin(R.X2 * 70 + i * 2) > -0.4); R.c[q] = (150, 128, 84)
+    r.append(R)
+    # demi-coupole à caissons au-dessus de la fenêtre du milieu
+    R = Carreau('caissons', (196, 172, 118)); x, z = R.X2 - 2.45, R.Y2; d, w = np.hypot(x, z), np.arctan2(z, x); a = (w / math.pi * 9) % 1; e = (np.clip(d, 0.01, 2.45) / 2.45 * 4) % 1; q = (a > 0.16) & (a < 0.84) & (e > 0.18) & (e < 0.82) & (d > 0.6); R.h[q] = -0.12; R.c[q] = (168, 134, 74); R.bosse(2.45, 0.3, 0.42, 0.42, 0.2, DORE)
+    for i in range(9):
+        for j in (1, 2, 3): u, v = math.pi * (i + 0.5) / 9, 2.45 * (j + 0.5) / 4; R.bosse(2.45 + v * math.cos(u), v * math.sin(u), 0.1, 0.1, 0.1, DORE)
+    r.append(R)
+    # fronton sud : deux écus couronnés entre des palmes
+    R = Carreau('armes', PIERRE); m = 7.0; R.pierres(0.6, 1.5, 0.03)
+    for s in (-1, 1):
+        for k in range(9): R.bosse(m + s * (1.5 + 0.36 * k), 0.95 - 0.07 * k + 0.1 * math.sin(3 * k), 0.17, 0.62 - 0.045 * k, 0.24, PALE, -s * (0.7 + 0.09 * k))
+        R.bosse(m + s * 0.55, 1.25, 0.5, 0.66, 0.34, PALE, s * 0.12); R.anneau(m + s * 0.55, 1.25, 0.3, 0.36, 0.05); R.bosse(m + s * 1.35, 0.5, 0.5, 0.3, 0.3, PALE)
+    R.bosse(m, 2.18, 0.5, 0.26, 0.36, PALE); [R.bosse(m + 0.2 * k, 2.45, 0.08, 0.2, 0.26, PALE) for k in (-2, -1, 0, 1, 2)]; r.append(R)
+    # feston entre deux chapiteaux
+    R = Carreau('feston', PIERRE); R.r_(0, 1.03, 4.4, 1.15, 0.08, PALE)
+    for i in range(3):
+        a = 0.2 + 1.35 * i
+        for k in range(11): R.bosse(a + 1.3 * k / 10, 0.86 - 0.42 * math.sin(math.pi * k / 10), 0.12, 0.11, 0.16, PALE, 0.5 * k)
+    for i in range(4): R.bosse(0.2 + 1.34 * i, 0.72, 0.1, 0.32, 0.16, PALE); R.bosse(0.2 + 1.34 * i, 0.96, 0.15, 0.1, 0.2, PALE)
+    r.append(R)
+    # frise dorique : triglyphes, et tour à tour un trophée, un écu fleuronné
+    R = Carreau('frise', PIERRE); R.filet(0.0, 0.07, 0.06); R.filet(0.9, 0.09, 0.08)
+    for i in range(4):
+        x = 0.38 + 1.5 * i; R.r_(x - 0.34, 0.08, x + 0.34, 0.9, 0.13, PALE); [R.r_(x + v - 0.045, 0.1, x + v + 0.045, 0.8, -0.1, plus=True) for v in (-0.17, 0.0, 0.17)]; u = x + 0.75
+        if i % 2: R.bosse(u, 0.5, 0.26, 0.3, 0.16, PALE); R.anneau(u, 0.5, 0.16, 0.2, 0.05)
+        else: [R.bosse(u + s * 0.13, 0.48, 0.06, 0.36, 0.1, PALE, -s * 0.6) for s in (-1, 1)]; R.bosse(u, 0.42, 0.15, 0.18, 0.14, PALE); R.bosse(u, 0.68, 0.12, 0.12, 0.16, PALE)
+    r.append(R)
+    return r
 
 
 def assises():

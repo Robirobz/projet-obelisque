@@ -9868,6 +9868,16 @@ Dessin, mesures et limites : `docs/details-esplanade.md`, « Dessiné à l'étap
 - Marché aux flèches : porte, Dôme et retour par les deux corridors, les deux galeries, le pavillon d'angle sud-est.
 - Non fait : essais de rendu, vitest entier, temps d'image, iPhone.
 
+## T787 : invalides, étape 3, notables (29 déc.)
+
+- Fait : Dôme redessiné (tambour, attique, coupole à côtes et champs de trophées dorés, lanterne ajourée, flèche, vitraux, niches garnies), tympan du grand portail (cavalier entre deux figures) et ses deux gardiens assis, statue de la cour, canons sur affût, panneaux au fond des galeries. Choix et cotes : `docs/details-invalides.md`.
+- Budget (`lieu.mjs invalides`), étape 2 puis 3 : 1 001 616 puis 1 199 452 octets (745 317 puis 893 423 téléchargés) ; 39 929 puis 49 041 triangles au pire ; 22 appels et 13 matières, inchangés ; 8,6 puis 11,4 Mio ; 232 puis 234 solides.
+- Image entière, 18 vues : de 2 890 à 10 443 triangles de plus selon la vue (pire vue 156 660 puis 163 323, aux canons) ; au plus 2 appels de plus, souvent moins.
+- Trouvé à l'image : sculptures multipliées deux fois par leur échelle (cavalier de 10 m, buste noyé dans l'arc puis ôté par `caches.py`) ; ciel visible sous les corniches rondes du Dôme (pas de dessous) ; bout de la nef en mur beige devant la coupole. Des trous larges dans le tambour ne venaient que de la sonde : le jeu cache les mailles derrière sa propre caméra.
+- **Arrêt de 1,8 s dans la galerie est** : un canon de la cour (y 200 du repère) devant le milieu d'une arcade (199,8) ; le marcheur glissait dessus. Les canons sont devant les piles, hors de l'avant-corps. Refait aux flèches : 0,1 s d'arrêt au plus. À l'ouest, il n'y a pas de canon et l'arrêt de 1,5 s de l'étape 1 ne se reproduit pas ; sa cause n'est pas établie.
+- Essai `client/test/t787-invalides.test.mjs` : cinq essais de plus (19) ; sur le paquet v3, quatre échouent, celui des niches passe (elles étaient déjà garnies).
+- Non fait : essais de rendu, vitest entier, temps d'image, iPhone.
+
 ## T781 : temps d'image avant et après la PR #354 (29 déc. 2026), à titre indicatif
 
 **Rendu logiciel (SwiftShader) sur un ordinateur à 4 cœurs : coût relatif seulement, pas la cadence d'un téléphone.** A = 88bf3021, B = 5a816081. Outil : `client/test/ab-zones.mjs` (neuf), 844 × 390, finesse 1, sans paquets photo ni personnes, 16 paires, médiane des rapports B/A, deux passes, `flock` de mesure. Bruit : B contre B -2,5 et -0,7 % ; témoins de la place +1,1 à +2,4 % ; quartiles des paires larges (environ -5 à +12 %). Une image coûte 150 à 260 ms.
