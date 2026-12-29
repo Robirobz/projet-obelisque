@@ -1,16 +1,15 @@
-// T827 : la place rendue par `galerie` pour l'ouverture de `arts` (quai jusqu'au pont des Arts) : ce que le raccord demande au parent reste libre,
-// et le sol n'a plus qu'un maillage de bordures et un de peinture, sur une seule feuille.
+// T827, T822 : `galerie`, raccordée à `arts` au bout est du quai, garde de la marge sous ses plafonds, et le sol n'a plus qu'un maillage de bordures et un de peinture, sur une seule feuille.
 import { expect, it } from 'vitest';
 import { charger, preparer } from './lieu/index.mjs';
 import { controler, PLAFONDS } from './lieu/regles.mjs';
 
-/** Raccord médian (`node test/lieu.mjs --raccord`) : ce que le parent garde pour la vue de son enfant. */
-const RACCORD = { triangles: 4000, appels: 6 };
+/** La place réservée au raccord est dépensée (T822) : il reste 5 % de marge sous chaque plafond. */
+const PART = 0.95;
 
-it('galerie garde la place du raccord vers l\'est', async () => {
+it('galerie, une fois raccordée à l\'est, tient sous 95 % de ses plafonds', async () => {
   const { cat, paquet } = await charger('galerie'), r = controler(preparer(cat, paquet), ['budget-triangles', 'budget-appels']);
-  expect(r['budget-triangles'].valeur).toBeLessThanOrEqual(PLAFONDS.triangles - RACCORD.triangles);
-  expect(r['budget-appels'].valeur).toBeLessThanOrEqual(PLAFONDS.appels - RACCORD.appels);
+  expect(r['budget-triangles'].valeur).toBeLessThanOrEqual(PLAFONDS.triangles * PART);
+  expect(r['budget-appels'].valeur).toBeLessThanOrEqual(PLAFONDS.appels * PART);
 });
 
 it('bordures et peinture : un maillage chacune, d\'un bout à l\'autre du quai, sur la même feuille', async () => {

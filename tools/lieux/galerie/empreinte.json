@@ -1,6 +1,6 @@
 {
  "paquet": {
-  "version": 9,
+  "version": 10,
   "constructeur": "quais",
   "releve": {
    "bbox": [
@@ -29,7 +29,8 @@
    "caches": {
     "voisins": [
      "quai",
-     "louvre"
+     "louvre",
+     "arts"
     ],
     "creux": [
      "z-ajoure",
@@ -228,8 +229,49 @@
       916
      ]
     ]
+   },
+   "partage": {
+    "pre": "loin-arts",
+    "cote": -1,
+    "ligne": [
+     [
+      1094.65,
+      -128.4
+     ],
+     [
+      1113.3,
+      -301.5
+     ]
+    ],
+    "lignes": {
+     "t38-seine": [
+      [
+       1070.0,
+       -178.0
+      ],
+      [
+       1083.0,
+       -300.0
+      ]
+     ]
+    },
+    "entiers": [
+     "z-sol",
+     "z-bordure",
+     "z-peinture",
+     "z-fer",
+     "z-ajoure"
+    ],
+    "plat": {
+     "t111-quai": null,
+     "t38-seine": [
+      112,
+      120,
+      108
+     ]
+    }
    }
   }
  },
- "sha256": "803c3fdf88d47bcb3a61a67076436ee0860c798728f206da4864a4f7787789a5"
+ "sha256": "dedf1eced742ee82cd89520342cfce56e5bc688c90201daca4f559bcd17eee28"
 }
