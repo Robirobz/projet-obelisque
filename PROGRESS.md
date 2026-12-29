@@ -9775,3 +9775,15 @@ Relevé, portes, dimensions et reste à dessiner : `docs/details-orfevres.md`. L
 - Après fusion d'`arts` v4 : `arts-mur` lointain dans l'entrée de la place Dauphine (63 points à `t715-murs`). `arts` rebâti, l'essai passe sans exception (vérifié) ; son paquet n'est pas à cette tâche, donc cas connu provisoire, à ôter avec sa prochaine construction, qui lui donnera aussi l'eau.
 - `t824` : solides ôtés, 4 essais sur 15 tombent (les deux bras, la terrasse, la statue). L'aire seule tient déjà le joueur hors de l'eau : le solide est vérifié à moins de 1 m du bord praticable (1,4 m sur la terrasse).
 - Temps par image non mesuré, iPhone non vérifié.
+
+## T824 : `pontneuf`, étape 2, façades et grain des pavés (29 décembre)
+
+- Nouveaux : `commun/facade_dauphine.py` (feuille de 1024 x 1024, deux pavillons, maisons par familles) et `commun/boutiques_dauphine.py` (58 clefs, branchement de `numeros/`). `fleuve.py` gagne `masses[].cotes`, `brouillon.py` `style.facade_dauphine` et `style.grain_vrai`.
+- Pavés : la feuille du lieu est 3,72 fois celle de la place et le détail se comptait en parts de feuille, d'où des pierres de 37 cm. `uEchSol` (`decor/sol.ts`, 1 par défaut) rend 10 cm ; seule la matière du sol de `pontneuf` le change.
+- Sans les nouvelles clefs rien ne bouge : la fiche v3 rebâtie avec le nouveau code rend le v3 du dépôt à l'octet près. `arts` non rebâti (relevé absent de cet arbre), son paquet n'est pas touché.
+- Avant (v3), après (v4), `lieu.mjs` : triangles 31 822 puis 40 100 ; appels 16 puis 20 ; textures 4,3 puis 10,1 Mio ; octets 656 864 puis 947 388. Page : 62 octets de plus (4 605 338 puis 4 605 400).
+- Six vues fixes, avant puis après : 32 à 38 appels puis 34 à 40 ; 54 521 à 79 582 triangles puis 65 598 à 83 791.
+- Premier jet à 54 766 triangles : côtés de cour rendus nus, encadrements seulement sous 11 m, côtés secondaires peints.
+- `t824-facades` : sans retrait, sans `grain_vrai`, avec deux voisines pareilles et une clef en double, 5 essais sur 6 tombent.
+- Branchement essayé avec deux devantures d'un autre lieu, puis ôtées : 1 024 108 octets, 11,8 Mio, 23 appels, 41 122 triangles au bilan du constructeur (38 215 sans elles).
+- Temps par image non mesuré, iPhone non vérifié.

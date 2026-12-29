@@ -1106,6 +1106,7 @@ class Brouillon:
         self.voirie()
         if self.FL: self.FL.batir()
         if 'facade_seine' in self.st: import facade_seine; self.FS = facade_seine.Seine(self, self.st['facade_seine'])      # T822 : palais, grille et maisons d'un bord de Seine
+        if 'facade_dauphine' in self.st: import facade_dauphine; self.FD = facade_dauphine.Maisons(self, self.st['facade_dauphine'])      # T824 : maisons d'une place, sur les côtés de volumes laissés nus
         if 'profil' in self.st:                                                    # T651 : files, piste et couloir à la place des tirets de l'axe
             self.profil = PR.Profil(self.p, self.st['profil'], self.passages); self.traits = [t for t in self.traits if t[3] or not self.profil.dans(*t[0])]
         if self.st.get('repli') == 'madeleine':
@@ -1123,6 +1124,7 @@ class Brouillon:
         self.peindre_sol(); sol = self.mailler_sol()
         mailles, textures, mats = SL.rendre_sol(nom, self.Fe, sol, self.aretes, self.traits, [m for m in self.plaques()], self.profil.bordurettes if self.profil else (), bool(self.st.get('une_page')))
         mats[0]['sel'] = self.st.get('sel', 1)                                     # à changer quand le base64 du paquet écrit par hasard un nom refusé (zones.md)
+        if self.st.get('grain_vrai'): mats[0]['uni'] = {**mats[0].get('uni', {}), 'uEchSol': round(self.Fe.ech, 4)}      # T824 : le grain du sol compte en mètres, pas en parts d'une feuille agrandie
         if eaux := (self.EA.plans if self.genre == 'jardin' else []):
             n0 = len(self.G.idx)
             for q, c, zw in eaux: self.G.reflet(c, zw, 105.0 if abs(aire_s(q)) > 300 else 40.0, n0)
@@ -1254,6 +1256,7 @@ class Brouillon:
             for i in range(1, nb): a, reste = trancher(reste, axe, o + long * i / nb); mailles.append(dict(nom='%s-%s%d' % (nom, base, i), mat=mat, m=a, **k)) if a.tri() else None
             if reste.tri(): mailles.append(dict(nom='%s-%s%d' % (nom, base, nb), mat=mat, m=reste, **k))
         if 'facade_seine' in self.st: a, b, c = self.FS.rendre(nom); mailles += a; textures += b; mats += c      # T822
+        if 'facade_dauphine' in self.st: a, b, c = self.FD.rendre(nom); mailles += a; textures += b; mats += c      # T824
         if self.FL: mailles += self.FL.mailles(nom); mats += self.FL.mats()
         elif self.jeu == 'pierre': mailles += self.FA.mailles(nom, (self.p.y0 + self.st.get('rangees_jusqu', self.p.y1)) / 2) if self.fronts and self.st.get('blocs') != 1 else self.FA.mailles(nom); textures += self.FA.textures(); mats += self.FA.mats()
         else:

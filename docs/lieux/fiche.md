@@ -186,13 +186,15 @@ Restés dans leur lieu (propres à lui, ou mêlés à ses tirages) : église, se
 | `eau` | [[x0, x1, y nord en x0, en x1, y sud en x0, en x1], …] |
 | `rives` | [{ `murs` [{ `ligne`, `solide`, `garde` }] : mur de quai et parapet (`dos` : sa face côté terre aussi, au-dessus d'une trémie) ; `quai_bas` [{ `mur`, `bord` }] : quai bas entre ces deux lignes }] |
 | `escaliers`, `sols` | [haut, bas, largeur, marches] ; { `poly`, `z`, `teinte`, `pas`, `bordure` } |
-| `masses`, `rangees`, `domes`, `grilles` | volumes nus à comble et baies plates (`rez` : teinte d'un rez-de-chaussée de pierre percé), files de maisons, coupole, grille |
+| `masses`, `rangees`, `domes`, `grilles` | volumes nus à comble et baies plates (`rez` : teinte d'un rez-de-chaussée de pierre percé ; `cotes`, au besoin : { rang du côté ou `*` : `pignon` (mur nu), `loin` (peint), ou { `m`, `n`, `rez`, `etages`, `larg`, `toit` }, une maison de `facade_dauphine` }), files de maisons, coupole, grille |
 | `ponts`, `ponts_loin` | { `axe`, `large`, `arcs`, `travees`, `lampes` } : pont métallique praticable à garde-corps solide ; silhouette de pont de pierre |
 | `ponts_pierre` | { `axe`, `large`, `debut`, `fin`, `piles`, `pile`, `demi_lune`, `bec`, `naissance`, `clef`, `culee` } : pont de pierre où l'on marche et roule, clés en tête de `commun/pont_pierre.py` ; son tablier est le sol ordinaire du lieu |
 | `cavaliers` | { `centre`, `cap`, `emprise`, `socle`, `enclos` } : statue équestre en volume et son solide ; `enclos` [demi-côtés] quand une grille l'entoure (`commun/cavalier.py`) |
 | `sable` | polygones de sol sablé dans une rue de pierre |
 
 **L'eau (T824).** `t38-seine` ne lit que la position : passé x 110 elle tourne à l'olive, sa houle s'éteint au loin et, au ras, elle renvoie une berge olive ; vue d'un parapet, un pré. Rien dans la géométrie n'y peut, et y toucher changerait la Concorde. `z-seine` recolore `eau-bassin`, déjà liée par la place. Un lieu déjà bâti la prend à sa prochaine reconstruction.
+
+`style.facade_dauphine` (`commun/facade_dauphine.py`, avec `fleuve`) : { `coupe`, `maisons` { nom : { `famille`, `etages`… } } }, les modèles que les `cotes` nomment ; deux matières, quatre appels sur deux blocs, une feuille de 1024 x 1024. Exemple : `pontneuf`. `style.grain_vrai` : true compte le détail du sol en mètres vrais quand la feuille du lieu est plus grande que la place (uniforme `uEchSol`, 1 ailleurs) ; sans lui, ses pavés grandissent d'autant.
 
 `style.facade_seine` (`commun/facade_seine.py`, avec `fleuve`) : les fronts du Louvre côté Seine et de la rive d'en face, sur l'atlas `rue` ; deux maillages, `<nom>-mur` et `<nom>-mur-dos`. Points en mètres du jeu, le dehors à droite de la marche.
 
