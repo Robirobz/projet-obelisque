@@ -1,35 +1,47 @@
-# Les Invalides (lieu `invalides`, T786)
+# Les Invalides (lieu `invalides`, T786, T787)
 
 L'Hôtel des Invalides, de la grille du fossé au pied du Dôme. Enfant d'`esplanade`, brouillon **fermé** (`horsJeu`). Mètres du jeu, relevé OpenStreetMap du 29 déc. Repère de la fiche : origine (−200 ; −965), y vers le Dôme (cap −68,6°), x vers l'ouest. Dessin : `tools/lieux/commun/invalides.py` (le contour OSM de l'hôtel n'a pas de trous, ses cours seraient pleines).
 
 ## Parcours (y du repère) et passages réels
-Porte (y 11) → pont et grille (25 à 33) → esplanade basse (42 à 149) → porche nord (145 à 172) → cour d'honneur (170 à 269) → angles sud, corridors de Metz et de Nîmes (x ±35, 264 à 344) → flancs du Dôme → pied de sa façade sud (413 à 445), où est sa vraie entrée. Tous existent dans OSM (les corridors en `access=yes`). La cour est `access=private` dans OSM ; elle se visite par la porte nord (musée de l'Armée). Galeries de la cour, fossé, église et cours latérales : non praticables.
+Porte (y 11) → pont et grille (25 à 33) → esplanade basse (42 à 149) → porche nord (145 à 172) → cour d'honneur (170 à 269) → angles sud, corridors de Metz et de Nîmes (x ±35, 264 à 344) → flancs du Dôme → pied de sa façade sud (413 à 445), où est sa vraie entrée. Tous existent dans OSM (les corridors en `access=yes`). La cour est `access=private` dans OSM ; elle se visite par la porte nord (musée de l'Armée). Les galeries du rez-de-chaussée de la cour se marchent (T787). Fossé, église et cours latérales : non praticables.
+
+Marché aux flèches le 29 déc. (joueur seul, sans foule qui gêne) : porte, pont, porche, cour, les deux corridors, pied du Dôme et retour, plus les deux galeries.
 
 ## Cotes
 | Ouvrage | Dessiné | Source |
 |---|---|---|
-| Façade nord | 195 m, égout 16 m, comble à 22,5 m ; pavillon central 22 m, cintre à 28,5 m | musée : 195 m, 22 m au centre ; le reste à l'estime |
-| Fossé, parapets | bord intérieur du relevé (y 26 et 41, x ±101), parapet 1,2 m ; fossé non creusé | OSM ; hauteur à l'estime |
-| Pavillons d'entrée | 5,6 × 4,5 m, 7,4 m au faîte | emprises OSM (4 × 5,3 m) ; hauteur à l'estime, petits sur la photo |
-| Cour d'honneur | 64 × 100 m, deux étages d'arcades (7 et 14 m), travées de 5,3 m, galeries de 0,8 m | musée : 102 × 64 m ; hauteurs et travées à l'estime |
+| Façade nord | 195 m, égout 16 m, comble à 22,5 m ; pavillon central 22 m, grand arc en plein cintre au-dessus du faîte des ailes, passage 6,4 × 8 m | musée : 195 m, 22 m au centre ; la vraie porte est plus étroite (environ 3,8 × 7,2 m sur photo), élargie pour la caméra ; hauteurs à l'estime |
+| Fossé | creusé à 4 m, murs à joints, fond d'herbe, parapet 1,2 m, pont plein | OSM pour le tracé ; profondeur à l'estime |
+| Pavillons d'entrée | 5,6 × 4,5 m, 7,8 m au faîte | emprises OSM (4 × 5,3 m) ; hauteur à l'estime |
+| Cour d'honneur | 64 × 100 m, deux étages d'arcades (7 et 14 m) creuses de 3 m ou plus ; 19 travées de 5,24 m sur les longs côtés (8 à 10 en avant-corps à fronton, 1,2 m), 13 sur les courts | musée : 102 × 64 m ; nombre de travées, hauteurs et saillie à l'estime d'après photo |
 | Lucarnes | fronton de pierre, simples (les vraies : environ 3 × 2,5 m, à trophées, une soixantaine dans la cour) | musée |
-| Saint-Louis | nef 28 m, égout 25,5, faîte 33 m | OSM |
-| Dôme | socle 54 × 68 m, 28 m ; tambour 28 à 56 ; coupole 56 à 78 ; flèche à 101 m | OSM pour le plan ; musée « plus de 101 m » (Wikipédia : 107 ; OSM s'arrête à 86) ; niveaux à l'estime d'après photo |
+| Église des Soldats | nef 28 m, égout 25,5, faîte 33 m | OSM |
+| Dôme, façade sud | colonnes basses 2,3 à 13,1 ; entablement 15,4 ; colonnes hautes 17 à 28 ; entablement 31 ; fronton 34,4 m | niveaux à l'estime d'après la coupe et la vue de face du musée |
+| Dôme, tambour et coupole | tambour 34,2 à 47,8 (12 fenêtres, 12 paires de colonnes, 8 sur contrefort) ; attique 48 à 56 ; coupole 71,2 ; lanterne 84 ; flèche 98 ; croix 101 m | mêmes vues ; musée « plus de 101 m » (Wikipédia : 107 ; OSM s'arrête à 86) |
 | Ailes | 15 m, comble à 20 m | OSM, approchées |
 
+## Choix de l'étape 1 (T787)
+- **Joints seulement aux murs du fossé, parapets et murets** : aux façades, les mêmes joints plus gros que nature faisaient de la brique. Là, murs lisses, assombris au pied et sous la corniche par la couleur des sommets. Aucun programme de shader ajouté.
+- **Fossé** : la feuille de sol est pliée (`repere` dans la fiche) ; cette branche de `Brouillon.mailler_sol` ignorait `nappe` et `hors_chaussee`, donc un sol plat le couvrait. Elle les appelle maintenant (deux lignes ; leurs versions de base font la même chose qu'avant). Une fente de 25 cm, hors d'atteinte, relie le fossé au bord du cadre : sans trou, la dalle n'a pas de pont à croiser.
+- **`caches.txt`** : triangles jamais vus depuis l'aire, ôtés au montage. **À refaire après toute retouche de forme**, avant `lieu.py` : `python3 tools/lieux/commun/caches.py invalides`.
+- **135 000 triangles au sud du Dôme** : ils venaient de la place de la Concorde et du lointain de la ville, 1 à 1,3 km derrière l'hôtel mais dans le cadre en regardant au nord (`ornements` 32 914, `lieux-loin` 10 192, cartes, bois, écrans, foules) ; l'hôtel n'en fait que 8 838. Un troisième palier de voile (recul 985 m, juste après l'entrée de la cour) cache 13 pièces : 13 appels et environ 33 600 triangles de moins. Comparé en 12 points avec et sans : écart égal à celui de l'animation du personnage, rien ne disparaît.
+
 ## Teintes (à l'œil sur les photos, non mesurées au pixel)
-Pierre (204, 192, 166), pâle (217, 207, 184), ardoise (78, 84, 100), plomb de la coupole (92, 98, 108), dorures (202, 164, 74), canons en bronze (74, 92, 76), ifs (44, 62, 40).
+Pierre (208, 196, 170), pâle (224, 214, 192), murs du fossé (181, 168, 143), ardoise (78, 84, 100), plomb de la coupole (92, 98, 108), dorures (206, 164, 70), canons en bronze (74, 92, 76), ifs (44, 62, 40).
 
 ## Sources et photos
 - Musée de l'Armée : fiches « La façade nord » et « église royale », dossier pédagogique de l'Hôtel (PDF) ; Wikipédia (Hôtel et Dôme) ; Mérimée PA00088714 (non ouverte).
-- Regardées : façade nord 1, Dôme dehors 2, lucarnes 2, plan et coupe 2. **Aucune** vue d'ensemble de la cour, de la façade de Saint-Louis, des canons de près ni des corridors (Wikimedia Commons a limité le débit). Rien n'est recopié ni versionné.
+- Regardées : façade nord de face et sa grille, cour d'ensemble, Dôme sud de face et de trois quarts, lucarnes, vue axonométrique, plan du XVIIe siècle, coupe. **Pas vues** : portail de l'église des Soldats de près, passages, corridors, canons de près. Aucune requête à Wikimedia (images refusées aux robots) : ne pas contourner. Rien n'est recopié ni versionné.
 
 ## Droits et noms
-- Architecture et sculptures du XVIIe siècle (Bruant, Hardouin-Mansart, Coustou, Coysevox) : domaine public. Le relief équestre (Coustou, repris par Cartellier selon Wikipédia) et la statue de la cour sur Saint-Louis (Seurre, d'après les textes, dates non vérifiées) sont des silhouettes sans visage.
+- Architecture et sculptures du XVIIe siècle (Bruant, Hardouin-Mansart, Coustou, Coysevox) : domaine public. Le relief équestre (Coustou, repris par Cartellier selon Wikipédia) et la statue de la cour sur l'église des Soldats (Seurre, d'après les textes, dates non vérifiées) sont des silhouettes sans visage.
 - « La Défense du Foyer » (Émile Boisseau, 1842-1923) : libre, hors de l'aire, non dessinée. Buste de Gouraud, stèle de Taine, monument voisin : auteurs **à confirmer**, non dessinés.
 - Commerces : aucun sur le parcours (une billetterie dans l'hôtel), rien dans `commerces.md`.
 
 ## Reste
-- **T787** : lucarnes à trophées, pots à feu, statues, portail de Saint-Louis, hauteurs d'après d'autres photos, teintes mesurées, fossé creusé.
-- **Raccord (T788)** : la porte est passée de (−205 ; −965) à (−196 ; −975,2) : l'aire d'`esplanade` descend 11 m plus loin au sud que prévu et ne doit pas dépasser la porte. Rebâtir `esplanade` avec `invalides` pour enfant (garder 2 400 triangles et 5 appels), ouvrir son bord sud sur le pont (x −6 à 6), ôter son bout sud (ses façades de fond sont dans l'aire d'ici : cas connu `esplanade > invalides` de `t715-murs.test.mjs`, à retirer). Ici, `sans_bout` "soe" évite l'inverse, et la carte lointaine du dôme (`dome-loin`) est dans `remplace`.
+- **Étape 2, façades** : encadrements et bossages, lucarnes à trophées, grilles, portail de l'église des Soldats, corridors encore nus, portes des galeries.
+- **Étape 3, notables** : relief équestre du porche (silhouette propre aujourd'hui), statues et groupes, pots à feu, canons.
+- **Étape 4** : arbres et vie. Le budget de triangles de l'étape 1 est presque plein (25 835 sur 26 000).
+- Toutes étapes : teintes mesurées au pixel, hauteurs marquées « à l'estime ».
+- **Raccord (T788)** : la feuille de sol d'`esplanade` va jusqu'à y ≈ 51 du repère, à plat : dans la vraie chaîne elle couvrirait le devant du fossé creusé tant que son `cadre` ne s'arrête pas à la porte. Son aire finit à 7 m de la porte. la porte est passée de (−205 ; −965) à (−196 ; −975,2) : l'aire d'`esplanade` descend 11 m plus loin au sud que prévu et ne doit pas dépasser la porte. Rebâtir `esplanade` avec `invalides` pour enfant (garder 2 400 triangles et 5 appels), ouvrir son bord sud sur le pont (x −6 à 6), ôter son bout sud (ses façades de fond sont dans l'aire d'ici : cas connu `esplanade > invalides` de `t715-murs.test.mjs`, à retirer). Ici, `sans_bout` "soe" évite l'inverse, et la carte lointaine du dôme (`dome-loin`) est dans `remplace`.
 - **Serveur** : `BORNE_M` 3 500 suffit ; `ZONES_PROTO` 16, redéploiement à la main avec la chaîne.

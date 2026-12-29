@@ -9788,6 +9788,15 @@ Cotes, sources et reste à faire : `docs/details-esplanade.md`, « Dessiné à l
 - Mesuré : 803 100 octets environ, 14 761 triangles au pire, 16 appels, 15,7 Mio de textures (`npm run check -- --lieu invalides`). Une sonde de quatre vues (`lieu.mjs --seul --vue`), faite avant le portique solide du Dôme et le retrait des arbres de l'esplanade basse : ces deux retouches n'ont pas été regardées.
 - Pièges : le contour OSM de l'hôtel n'a pas de trous ; le bord `s` du cadre et les côtés dressaient des façades de fond chez le parent (`sans_bout`) ; la porte doit être au bord de l'aire du parent ; `sol` [640, 1024] pour passer sous 75 % de textures.
 - Wikimedia Commons a répondu 429 pendant toute la tâche : photos tirées des PDF du musée de l'Armée.
+## T787 : invalides, étape 1, volumes, lumière, sol (29 déc.)
+
+- Fait : façade sud du Dôme à deux ordres, avant-corps, entablements et fronton, tambour à colonnes jumelées, coupole côtelée d'or ; porche nord recalé ; cour à arcades creuses dont les galeries se marchent, corniche, combles, avant-corps ; sols distincts (pavés, gravier, pelouses bordées) ; fossé creusé à 4 m. Cotes, choix, sources : `docs/details-invalides.md`.
+- Budget (`lieu.mjs invalides`) : 1 057 900 octets, 25 835 triangles au pire, 17 appels, 15,7 Mio. Vues au sud du Dôme : 51 appels, environ 113 000 triangles (134 248 et 64 avant). Avant : 792 444 octets, 14 399 triangles, 16 appels, 15,7 Mio.
+- Code commun : deux lignes de `Brouillon.mailler_sol` (feuille de sol pliée) appellent `nappe` et `hors_chaussee` au lieu de `sol_perce` et `~chaussee` ; les autres paquets n'ont pas été rebâtis (`bourbon` n'a pas de `repere`, `esplanade` a sa propre `mailler_sol`).
+- Trouvé en route : le fossé dessiné était caché sous un sol plat, vu par l'essai et non à l'image ; le ciel passait entre les murs du fond à côté des avant-corps ; les débords de toit sans dessous laissaient voir les arbres.
+- Essai `client/test/t787-invalides.test.mjs` (9) : six échouent sur le paquet v1 ; celui du ciel échoue sans la joue du fond.
+- Non fait : essais de rendu, vitest entier, temps d'image, iPhone.
+
 ## T777 : l'intérieur partagé des vêtements (29 déc.)
 
 - Fichiers : `tools/lieux/commun/metier_vetements.py`, `client/public/zones/metier-vetements-v1.txt`, une ligne dans `metiers.json` et `shared/lieux/metiers.ts`. Aucun outil partagé touché ; paquets de la boulangerie et du restaurant inchangés. Aucune adresse, donc aucune image de devanture simple à refaire.
