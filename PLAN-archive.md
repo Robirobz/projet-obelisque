@@ -12,6 +12,7 @@ dans nos T20 (coup de pied), T19 (riposte), T16 (détails) et T17 (conduite au j
 Dans le texte des rangées `-main`, les numéros sont ceux de `main` d'avant la fusion.
 
 ## Done (one line per merged task, newest first)
+- **T827** (29 Dec): `galerie` v9, 3 675 triangles et 4 appels libérés sans perte visible, pour le raccord d'`arts`.
 - 29 Dec: T768 (PR #351, reviewed), longest tests split into files that share benches, no check removed; a guard checks every part has its file. Open: B1145.
 - 29 Dec: T758 (PR #346, reviewed), a simple front is the photo of its HD front, always, made by the tool. Follow-up after the review: a remake starts from the place before its photos (`avant-photos.zon`), so remakes no longer wear the sheet (B1161), weigh against that place (B1162), and t758 no longer freezes four weights (B1163). Not run: rendering tests (`check` alone, `--impact`, `--profond`, `regression`, `multi`, `ab`, `perf`), iPhone.
 - 29 Dec: B1138, B1140, B1141 (PR #349), Grand Prix: slipstream (+8 % top speed, player and AI alike) and AI driving where the track opens and closes, about 6 passes a race in the wide stretches instead of 1 (simulation); server trace check accepts honest laps in the slipstream. Not run: rendering tests, `multi`, frame time, iPhone, two real phones. Server to redeploy (owner's yes awaited).
@@ -529,6 +530,7 @@ The owner asked (17 Dec) for one long autonomous night session to finish every t
 - T26 « camion » view stays ≈ +8 % frame time after the fixes: accepted. The truck itself costs ~0; the extra is 4–5 far-detail people gathered in that one view (same crowd size; the island view got 6 % cheaper). The perf guard still thins the crowd if needed.
 
 ## Tâches terminées
+| T827 | `galerie`: free 3,675 triangles and 4 draw calls, no visible loss, so that `arts` can join | done (branche `claude/brave-brown-jrwdkw`) | builder-visual | `node test/lieu.mjs --raccord galerie --porte 1108,-146,0.994,0.11` must return 0 on both ; fait : pire endroit 54 382 triangles, 34 appels, il reste juste 6 appels pour `arts` |
 | T733 | Grand Prix on the Champs-Élysées (owner, 28–29 Dec; with T734, T735, T736b, T737b, T756) | done | builder | PR #335. Left: B1063, B1064 |
 | T759 | Grand Prix: DRS button, 232 spectators, two waving flags, « Quitter » (owner, 29 Dec) | done | builder-gameplay | PR #335 |
 | T760 | Loading screen: phrases never cut, the street of the drawing is the bar (owner, 29 Dec) | done | builder-visual | PR #338 |
@@ -933,6 +935,7 @@ Checked against the code and the domain files of 309f345; no rendering test was 
 | ID | Settled by | Original row |
 |---|---|---|
 | H1 | partly: walk, run and south road overtaken by T50, T73, T77 and later tests on his iPhone (short row kept) | Test the latest build on iPhone: fluidity with the real-size square; driving room on the narrower south road; how people now walk, run, stand and get up (T2), and a new percentage for characters versus the earlier 40 % / 16 Dec |
+| B1188 | (T821) le brouillon de `lieu.py` ne dessine ni eau, ni ponts, ni quais (`pontneuf`, `arts`) | réglé par `style.fleuve` (T822) | — | — |
 | B440 | Bout de voie de la rue Royale en pleine rue : réglé par T194 le 25 déc. (reste vu des 45 derniers mètres avant le carrefour, B772) |
 | B628 | devenu T411 (propriétaire, 25 déc.) |
 | B633 | devenu T412 (propriétaire, 25 déc.) |

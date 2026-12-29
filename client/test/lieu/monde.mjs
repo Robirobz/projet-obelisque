@@ -214,7 +214,8 @@ export function dessiner(G, cat, paquet, monde, seulRepli = false) {
     if (!PLAT.includes(base)) echantillons(m.att.position.a, m.idx, poser, 0.15, rect, zMax);
   }
   if (seulRepli) return d;
-  const modeles = new Map(paquet.mailles.filter(m => m.modele).map(m => { const p = []; echantillons(m.att.position.a, m.idx, (x, y, z) => p.push(x, y, z), 0.12); return [m.nom, p]; }));
+  const bruts = new Map(paquet.mailles.filter(m => m.modele).map(m => [m.nom, m]));
+  const modeles = new Map([...bruts.values()].map(m => { const p = []; echantillons(m.att.position.a, m.idx, (x, y, z) => p.push(x, y, z), 0.12); return [m.nom, p]; }));
   // un arbre de la place : son tronc, un disque de 25 cm de rayon à hauteur de corps et de genou
   const tronc = [];
   for (let a = 0; a < 6.28; a += 0.5) for (const h of [0.5, 1, 2.9]) tronc.push(0.25 * Math.cos(a), 0.25 * Math.sin(a), h);
@@ -223,6 +224,12 @@ export function dessiner(G, cat, paquet, monde, seulRepli = false) {
     for (let q = 0; q < lot.poses.length; q += 5) {
       const x = lot.poses[q], y = -lot.poses[q + 2], c = Math.cos(lot.poses[q + 3]), s = Math.sin(lot.poses[q + 3]), e = lot.poses[q + 4];
       if (x < G.X0 - 6 || y < G.Y0 - 6 || x > G.X0 + G.L * PAS + 6 || y > G.Y0 + G.H * PAS + 6) continue;
+      // T826 : un monument (cotes divisées par 5, origine à 84 m du sol) : aux cotes du jeu avant d'être échantillonné. Sans sa hauteur, aucun de ses murs ne comptait comme dessiné
+      if (e > 2 && bruts.has(lot.modele)) {
+        const { att: { position: { a } }, idx } = bruts.get(lot.modele), P = new Float32Array(a.length);
+        for (let k = 0; k < a.length; k += 3) { P[k] = x + (a[k] * c + a[k + 2] * s) * e; P[k + 1] = a[k + 1] * e + lot.poses[q + 1]; P[k + 2] = lot.poses[q + 2] + (a[k + 2] * c - a[k] * s) * e; }
+        echantillons(P, idx, poser, 0.15, rect, zMax); continue;
+      }
       for (let k = 0; k < p.length; k += 3) poser(x + (p[k] * c - p[k + 1] * s) * e, y + (p[k] * s + p[k + 1] * c) * e, p[k + 2] * e);
     }
   }
