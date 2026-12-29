@@ -8918,3 +8918,22 @@ Paquets `rohan` v7 et `carrousel` v7. Règles et décision sur les œuvres : `do
 **Essai.** `b876.test.mjs`, huit cas ; sept échouent sur les anciens paquets, le huitième garde la colonne de `rivoli`, inchangé.
 
 **Pas vérifié.** iPhone, temps d'image, tests de rendu, nuit. Aucune photo des deux œuvres du jardin trouvée sur les hôtes permis.
+
+## T580 / B1041, B1066 : `louvre` v10, rebâti en entier, rive gauche et voûtes (28 déc., builder-visual)
+
+Règles et chiffres : `docs/lieux/louvre.md`, « Rebâtir `louvre` ».
+
+| | v9 | v10 |
+|---|---|---|
+| Triangles au pire (60 000) | 59 986 | 59 975 |
+| Appels, textures | 40, 24,0 Mio | 40, 24,0 Mio |
+| Octets (téléchargés) | 1 907 756 | 1 909 056 (1 423 462) |
+| `loin-galerie-rue-dos`, `porte-galerie` | 480, 468 | 632, 518 |
+
+- **La « dérive » de B1041 n'en était pas une** : T706 rogne le bord des trottoirs dans la feuille, et les voisins avaient changé. Deux constructions de suite : même fichier.
+- **Teintes** : écart moyen de couleur entre volumes au même point de feuille, pesé par l'aire : 14,3 sur v9, 5,4 sur v10 (sur 255).
+- **Ciel autour des arches** : rayons qui s'échappent, 10, 18 et 13 aux trois guichets et 35 à l'Horloge sur v9 ; aucun sur v10.
+- **Triangles jamais vus.** `caches.py` n'en trouvait que neuf : des éclats d'un pixel vus de très loin gardaient tout. Seuil d'un pixel à la finesse d'un téléphone : 250 (246 retirés). Piège : deux murs dans le même plan. L'outil garde l'un, le jeu montrait l'autre ; une baie du passage de Rivoli perdait sa vitre, d'où `tenus`.
+- **Mesurer un retrait** : comparer deux chargements du jeu ne prouve rien (le témoin, même paquet deux fois, change jusqu'à 46 317 pixels). Il faut la même image, dessinée avec puis sans les triangles dans la même page.
+- **Code partagé** (`palais_louvre.py`, `vue_lointaine.py`, `caches.py`) : `carrousel`, `carree`, `galerie`, `rohan`, `rivoli` et `havre` bâtis avec l'ancien et le nouveau code sortent identiques à l'octet ; `caches.txt` de `havre` aussi.
+- **Pas vérifié** : iPhone, temps d'image, nuit, tests de rendu.
