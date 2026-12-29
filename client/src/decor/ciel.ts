@@ -1,5 +1,6 @@
 // Pièce « ciel » : brume, ciel peint, carte d'environnement, soleil d'été et son ombre dynamique qui suit le joueur.
 import * as THREE from 'three';
+import { reduireCiel, type CielBas } from '../zones/pres-lumiere';
 import { BIAIS, JOUR, OMBRE_CENTRE, OMBRE_DEMI, OMBRE_FOND, SH } from '../soleil';
 import { AIR, AIR_HEX, couleurAir, lobeAir, versToile } from './air';
 import { canvasTex, rng } from './outils';
@@ -154,6 +155,8 @@ export function* toileEnv(ciel: CanvasImageSource, photo: boolean): Generator<vo
 /** Déroule d'un trait un travail écrit en morceaux (au chargement). */
 const fini = <T>(g: Generator<void, T>): T => { for (;;) { const r = g.next(); if (r.done) return r.value; } };
 
+/** T743 : la carte des reflets en petit (linéaire), vide avant `ciel()`. */
+export const CIEL_BAS: CielBas = { l: 64, h: 32, px: new Float32Array(0) };
 /** Brume, ciel, carte d'environnement, lumières (T36) ; le soleil et son ombre suivent le joueur. */
 export function ciel(d: Decor): void {
   const { scene, renderer } = d;
@@ -163,6 +166,8 @@ export function ciel(d: Decor): void {
   voute.name = 'ciel'; scene.add(voute);   // nommé pour la nuit du passage secret (T64a, decor/nuit.ts)
   // Reflets : le ciel sert de carte d'environnement aux carrosseries, aux vitres et à l'eau
   const toile = fini(toileEnv(skyTex.image as HTMLCanvasElement, false)), envSrc = new THREE.CanvasTexture(toile); envSrc.colorSpace = THREE.SRGBColorSpace; envSrc.mapping = THREE.EquirectangularReflectionMapping;
+  // T743 : la même toile en petit, pour la lumière cuite au dedans des devantures proches (les niveaux flous ne changent plus ensuite, ciel-photo.ts)
+  CIEL_BAS.px = reduireCiel(toile.getContext('2d')!.getImageData(0, 0, toile.width, toile.height).data, toile.width, toile.height).px;
   const pm = new THREE.PMREMGenerator(renderer), env = pm.fromEquirectangular(envSrc).texture; scene.environment = env; pm.dispose(); envSrc.dispose();
   scene.environmentIntensity = JOUR.env;
   // T38 : `envMapIntensity` d'un matériau n'agit que si la carte lui est donnée en propre (sinon Three.js applique l'intensité de

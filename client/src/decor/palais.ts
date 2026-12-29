@@ -19,7 +19,7 @@ import { LANTERNON, lanternonGeo } from './lanternon';
 import { frontonParts } from './fronton';
 import type { Decor } from './contexte';
 
-const VITRE_REFLET = 1.9, VITRE_LEVEE = 0.22;   // T38 : gain du reflet d'environnement sur les vitres des façades (1 + gain), relèvement de leur normale
+export const VITRE_REFLET = 1.9, VITRE_LEVEE = 0.22;   // T38 : gain du reflet d'environnement sur les vitres des façades (1 + gain), relèvement de leur normale
 const STONE = '#dfdcd3';
 function stoneBase(g: G, w: number, h: number, color = STONE, seed = 2): void { g.fillStyle = color; g.fillRect(0, 0, w, h); speckle(g, w, h, w * h / 60, 0.035, seed); }
 

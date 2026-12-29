@@ -25,7 +25,7 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 
 | ID | Task | Status | Owner | Notes |
 |---|---|---|---|---|
-| T743 | HD fronts: unlit inside, same picture | todo | builder-devanture | T737 |
+| T743 | HD fronts: unlit inside, same picture. Both Paulo and Land&Donkeys; sun-facing restaurant, Théma and Edenne stay lit. No program or call more; mean difference ≤ 1.7/255 at 4 poses. Left: frame time (owner's yes), iPhone | review | builder-devanture | T737 |
 | T740 | `paix`: the other façades | todo | builder-visual | Textures full (`docs/lieux/paix.md`) |
 | T751 | Interface en 10 langues (`jeu.md`, « Languages »). Reste : relecture par des natifs, iPhone | review | builder | |
 | T580 | Louvre follow-ups (owner, 27 Dec) | review | builder-visual | PR #319, #320 reviewed; B1070 last. What is left for a player: B1120, B1121, B1122, the rest in `louvre.md`. iPhone, frame time not verified. B876: evocations kept unless the owner says otherwise |

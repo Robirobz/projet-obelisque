@@ -71,9 +71,30 @@ Précisions du contrat, posées par le moteur :
 - Bien au-delà des 5 % de la règle 3b. Cause lue dans les matériaux, pas isolée par une mesure : derrière la glace, un mur gris sans texture (`vcFlat`) laisse la place à la matière des façades (`t38-vitres`), sur plusieurs couches de marchandises.
 - Avant le tri des triangles de la rue vers le fond : ×2,08 et ×1,14 (une passe). Une seule passe aussi après le tri : l'écart entre les deux n'est pas confirmé.
 - Le rendu logiciel peint tout au processeur ; la part d'un iPhone n'est pas connue, **rien n'y a été mesuré**.
-- Piste si l'iPhone le sent : une matière sans éclairage pour l'intérieur, dont la lumière est déjà cuite (un programme et un appel de plus par devanture).
+- Piste suivie par T743 (section suivante) ; ces deux rapports n'ont pas été remesurés depuis.
 
 **Limites** : à 12 m, contour, bandeau et enseigne ne bougent pas, mais **l'intérieur de la vitrine change d'un coup** (Edenne : rideau sombre, puis rayonnages éclairés) ; pas de store (ces trois devantures n'en ont pas), pas de version de nuit propre, intérieur sans vendeur ni client. Première arrivée devant les trois : 8 à 9 s avant que tout soit montré, en rendu logiciel.
+
+## Intérieur sans éclairage (T743, 29 déc.)
+L'atlas du métier porte déjà lampes et ombres ; la matière éclairée du jeu n'y ajoutait que le ciel, sur sept lectures de texture par pixel (compté dans le code, pas mesuré). `zones/pres-lumiere.ts` calcule ce gain une fois, par sommet, à l'arrivée ; la salle se dessine ensuite avec une lecture. Mêmes triangles, même atlas, mêmes paquets.
+
+- **Quand** : intérieur partagé d'un métier (son maillage est déjà à part) **et** salle que le soleil n'atteint pas (sa normale tourne le dos au soleil). Aujourd'hui : les deux Paulo et Land&Donkeys.
+- **Restent éclairés, image inchangée** : le Roi du Pot-au-Feu (soleil et ombres de nuages passent dans sa salle, cela ne se cuit pas) ; Théma et Edenne (dehors et salle en un seul maillage : les séparer coûterait un appel de plus). Une boutique à part, qui n'a plus qu'un maillage, reste éclairée aussi.
+- **Aucun programme de plus** : la salle emprunte celui des façades du lointain, lié au chargement (`BASE_DEDANS`, `lointain-plat`). 123 programmes avant et après, devanture montrée (142 et 142 avec le paquet photo) ; 3 appels par devanture avant et après. Conditions du partage : `color` en trois flottants, carte, brouillard, opaque, une face ; en changer une crée un programme à l'arrivée (`t743-paquets-reels.test.mjs`).
+- **Ce qui est cuit** : gain du ciel par normale ; reflet du ciel sur le laiton, pour un œil à 3 m de la vitrine et 1,7 m de haut ; voile du ciel sur la matière mate, une seule valeur par boutique (`uVoile`).
+
+Écart avant / après, mêmes poses, zone de l'intérieur, 844 × 390 à x2, rendu logiciel, nuages arrêtés dans les deux pages, sans les paquets photo ni personnes ; moyenne R / V / B sur 255, puis part des pixels au-delà de 8 :
+
+| Boutique | Face, 3 m | 45° | Près, 1,2 m | 11,5 m (passants compris) |
+|---|---|---|---|---|
+| Paulo, `havre` | 0,41 / 0,27 / 0,41 ; 0,06 % | 0,34 / 0,27 / 0,33 ; 0,34 % | 0,33 / 0,20 / 0,49 ; 0 % | 0,57 / 0,41 / 0,59 |
+| Paulo, `malesherbes` | 0,33 / 0,21 / 0,41 ; 0,04 % | 0,31 / 0,29 / 0,42 ; 0,29 % | 0,25 / 0,20 / 0,46 ; 0 % | 0,68 / 0,46 / 0,62 |
+| Land&Donkeys | 1,10 / 1,35 / 1,31 ; 0,59 % | 0,98 / 1,13 / 1,14 ; 0,96 % | 1,15 / 1,62 / 1,55 ; 1,89 % | 1,13 / 1,40 / 1,31 |
+| Roi du Pot-au-Feu (reste éclairé) | 0 | 0 | 0 | 0,64 / 0,61 / 0,34 |
+
+- Écart maximal, de face à 3 m : 80 (Paulo `havre`), 45 (Paulo `malesherbes`), 62 (Land&Donkeys), sur la tige en laiton des présentoirs, dont le reflet ne suit plus l'œil. Autre reste visible seulement sur l'écart amplifié : les fruits de Land&Donkeys, 10 à 15 au plus de près.
+- Avec le paquet photo (Paulo `havre` et Land&Donkeys) : de 0,2 à 1,6 aux trois poses proches, comme sans.
+- **Pas vérifié** : temps d'image (accord du propriétaire attendu), iPhone. `ab.mjs` ne sait pas aller devant une devanture : la mesure demande une sonde à part.
 
 ## Décisions du propriétaire (29 déc.)
 - **En ligne** : les trois boutiques du pilote sont publiées telles quelles, malgré le coût mesuré ci-dessus (« Oui pour la mise en ligne de ces trois boutiques »).
@@ -205,7 +226,7 @@ En ligne depuis la PR #322 (29 déc.). Relue à froid après la fusion : rien à
 | B1106 | Une adresse en ligne dont la recette change sans nouvelle `version` est réécrite sous le même nom, sans un mot : la refuser comme un métier en ligne | à décider |
 | B1107 | Intérieur à part pour un restaurant : `metier_restaurant.py` n'expose pas encore `MATIERES`, `COULEURS` et `peindre(A)`, les étapes ci-dessus ne valent que pour la boulangerie | à faire avant la première demande |
 | B1114 | Joue du store des deux Paulo : même entaille que celle fermée au Roi du Pot-au-Feu (B1108), lue dans la recette, pas photographiée | avec la prochaine reprise d'un Paulo |
-| T743 | Matière sans éclairage pour l'intérieur (lumière déjà cuite), **à image égale**, puis refaire la mesure des deux vues (accord du propriétaire pour la mesure) | avant d'équiper des rues entières |
+| T743 | Fait, sauf la mesure du temps d'image des deux vues (sonde prête, à lancer après l'accord du propriétaire) | avant d'équiper des rues entières |
 | B1087 | Façade au soleil : vu et corrigé dans le paquet de l'adresse (T745) ; reste la marque « au soleil » pour les gradins et les baguettes | avant une seconde boulangerie au soleil |
 | B1102 | Land&Donkeys : d'après des vues de rue d'octobre 2026, le vrai commerce est la devanture noire voisine (s 362 à 371) ; la bleu clair (s 374 à 382) en est un autre. Dessin du jeu gardé | décision du propriétaire |
 | B1086 | Les murs de `havre-volumes2` passent devant la toile peinte des trois devantures simples : fond gris derrière la marchandise. Autres boutiques de la rue non regardées | gain visible même sans HD |
