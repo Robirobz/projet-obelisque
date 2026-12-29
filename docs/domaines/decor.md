@@ -310,6 +310,7 @@ Read in full before editing the paths that the table of `CLAUDE.md` sends here. 
 - T296: the opened fir leaves its lamp points in the air.
 - Standing with the back to a parked car, the player is still hidden (28 % visible): cars are outside T263's rule (B555). The plain grey strip behind the east wall and its floating top seen from a balloon remain (B554).
 
+- Bridge fences (T788, B1246): two blocks of the merged temporary mesh (`CLOTURES`, `decor/portail.ts`) slide off the bridge in 4 s while the south gate is held open (`PONT`, `pasPont`, `shared/world.ts`), on a walkable quay strip; never put scenery behind them on the bridge, it would show. Closing pushes people towards the square. Test: `t788-traversee`.
 - The four street openings are closed by solid obstacles (T33a); rue Royale, bridge and avenue (T121) have lifting barriers for AI cars, and under a barrier raised for one a player can still nose in up to the invisible limit 1.7 m behind it, and is pushed back when it lowers.
 - The Seine is shown (T38) but from the square it is only a thin band beyond the quay parapet.
 - Kerbs are visual only.

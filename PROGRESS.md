@@ -9973,3 +9973,10 @@ Dessin, mesures et limites : `docs/details-esplanade.md`, « Dessiné à l'étap
 ## T788 : traversées à pied de la porte du pont (29 déc.)
 
 Essais : `client/test/t788-traversee.test.mjs` (échoue avec le paquet v7 pour la voiture ; avec un mur posé sur le pont pour le parcours et les promeneurs ; sans la voiture dans `stepWalker` pour le flanc). Bornes : `tools/lieux/commun/bourbon_decor.py`, paquet v8 (relevé refait, reconstruction v7 identique avant le changement). Détail : `docs/details-bourbon.md`.
+
+## T788 (B1246, B1247) : trottoirs du pont ouverts (29 Dec)
+
+- Mesuré : tablier de 38 m entre bords (`EDGE.bridgeHalf` 19) ; avant, 13 m libres au milieu. Le solide suit le dessin à l'ouverture ; à la fermeture il prend sa largeur d'un coup au bord du monde et avance vers la place en 4 s : le faire revenir de côté balayait les gens sur 12 m.
+- Appels et triangles, avant puis après (rendu logiciel, vue du jeu) : ouvert face 71/102 346 puis 70/100 212 ; trottoir x = 14, 66/91 679 puis 65/90 233 ; trottoir x = -14, 65/89 630 puis 65/90 368 ; retour 94/247 577 puis 94/243 687 ; fermé face 34/54 129 puis 32/51 211. Aucun programme de shader ajouté.
+- Contre-épreuves : sans `pasPont`, 4 essais de `t788-traversee` échouent ; avec le paquet v8, 3.
+- Bornes : `rv` 0,55 laissait passer la moto (0,40 m de demi-vide pour un rayon de 0,42 m, elle se faufilait), d'où 0,75.
