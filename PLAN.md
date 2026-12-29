@@ -23,7 +23,6 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 
 | ID | Task | Status | Owner | Notes |
 |---|---|---|---|---|
-| T766 | CI: a PR runs only the tests its change can break, build alongside (owner, 29 Dec) | review | builder | `tests.md`. Under 2 min: 8 of 40 past PRs; full run ≈ 4 min. |
 | T761 | Grand Prix: leaving it shows « back to Paris », not the chequered card (owner, 29 Dec) | review | builder-gameplay | `jeu.md`. Not seen in game or iPhone |
 | T762 | Grand Prix: 3 stretches twice as wide (owner, 29 Dec) | review | builder-visual | 26 m over 120, 131, 159 m. Left: frame time, iPhone |
 | T763 | Grand Prix: AI racers about 10 s a lap faster (owner, 29 Dec) | review | builder-gameplay | `jeu.md`. Best laps 98.6 to 111.3 s simulated. Not seen in game. Follow-up B1138 |

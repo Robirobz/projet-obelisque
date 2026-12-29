@@ -9,7 +9,8 @@ import { fileURLToPath } from 'node:url';
 import ts from 'typescript';
 
 export const RACINE = fileURLToPath(new URL('../../', import.meta.url));
-export const ESSAI = /^client\/test\/.*\.test\.\w+$/;
+// le motif de vitest (vitest.config.ts garde celui par défaut), sous client/ entier et pas seulement test/
+export const ESSAI = /^client\/.*\.(test|spec)\.[cm]?[jt]sx?$/;
 // Un changement de l'un d'eux lance tout : ils décident de ce qui tourne, ou de comment.
 export const TOUT = /(^|\/)package(-lock)?\.json$|(^|\/)tsconfig[^/]*\.json$|(^|\/)(vite|vitest)\.config\.\w+$|^\.github\/|^client\/test\/(selection|check|lots|durees|impact)\.mjs$|^client\/test\/durees-essais\.json$/;
 export const DOCUMENT = /\.md$|^docs\//;
@@ -20,7 +21,9 @@ const CODE = /\.(ts|mjs|js|cjs)$/, SUITES = ['', '.ts', '.mjs', '.js', '.json', 
 // Ces fichiers tournent dans le navigateur ou des deux côtés : ils ne lisent rien, leurs chaînes (adresses, textes) ne sont pas des lectures.
 const SANS_LECTURE = /^(client\/src|shared)\//;
 const PARCOURT = /\b(readdir|readdirSync|opendir|opendirSync|globSync|cpSync)\b/;
-// Un essai qui demande à Git la liste du dépôt peut lire n'importe quoi.
+// Ce qu'un sous-processus lit (`grep -r x src`, un script Python, un serveur) ne se déduit pas de ses arguments : un essai qui en lance un,
+// lui-même ou par un banc, est toujours retenu. De même s'il demande à Git la liste du dépôt.
+const LANCE = /['"`](node:)?(child_process|worker_threads|cluster|esbuild)['"`]/;
 const LIT_TOUT = /['"`](ls-files|ls-tree)['"`]/;
 // Un script Python n'est pas analysé : on lui prête tout `tools/`, les fiches et les paquets des lieux.
 const AVEC_PYTHON = /^(tools|shared\/lieux|client\/public\/zones)\//;
@@ -105,7 +108,7 @@ export function graphe(fichiers, contenu = f => fs.readFileSync(path.join(RACINE
     }
     return r;
   };
-  const voisins = new Map(), litTout = new Set();
+  const voisins = new Map(), toujours = new Set();
   const de = f => {
     let v = voisins.get(f);
     if (v) return v;
@@ -116,22 +119,22 @@ export function graphe(fichiers, contenu = f => fs.readFileSync(path.join(RACINE
     const texte = contenu(f), { imports, chaines } = lire(f, texte);
     for (const s of imports) for (const c of cibles(s, f, true)) v.add(c);
     if (SANS_LECTURE.test(f)) return v;
+    if (LANCE.test(texte) || LIT_TOUT.test(texte)) toujours.add(f);
     const parcourt = PARCOURT.test(texte);
     for (const s of chaines.flatMap(accolades)) for (const c of cibles(s, f, false, parcourt)) v.add(c);
-    if (LIT_TOUT.test(texte)) litTout.add(f);
     return v;
   };
   const essais = new Map();
   for (const e of fichiers.filter(f => ESSAI.test(f))) {
     const vus = new Set([e]), pile = [e];
-    let tout = false, python = false;
+    let retenu = false, python = false;
     while (pile.length) {
       const f = pile.pop();
       for (const g of de(f)) if (!vus.has(g)) { vus.add(g); pile.push(g); }
-      if (litTout.has(f)) tout = true;
+      if (toujours.has(f)) retenu = true;
       if (f.endsWith('.py') && !python) { python = true; for (const g of fichiers) if (AVEC_PYTHON.test(g)) vus.add(g); }
     }
-    essais.set(e, { fichiers: vus, tout });
+    essais.set(e, { fichiers: vus, toujours: retenu });
   }
   return essais;
 }
@@ -150,8 +153,8 @@ export function choisir(changes, essais) {
     if (!lecteurs.length && !DOCUMENT.test(fichier)) return entier(`aucun essai connu ne lit ${fichier}`);
     for (const e of lecteurs) choisis.add(e);
   }
-  // ceux qui lisent tout le dépôt tournent à chaque changement, documents compris
-  for (const e of tous) if (essais.get(e).tout) choisis.add(e);
+  // ceux qui lancent un sous-processus ou lisent tout le dépôt tournent à chaque changement, documents compris
+  for (const e of tous) if (essais.get(e).toujours) choisis.add(e);
   if (choisis.size > PART_TOUT * tous.length) return entier(`${choisis.size} essais sur ${tous.length} concernés`);
   const docs = changes.every(c => DOCUMENT.test(c.fichier));
   return { tout: false, raison: docs ? 'documents seuls' : `${changes.length} fichier(s) changé(s)`, essais: tous.filter(e => choisis.has(e)) };
