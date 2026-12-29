@@ -11,3 +11,13 @@ export function lieuxDemandes(argv) {
   }
   return [...new Set(noms)];
 }
+
+/** T748 : les options d'images de `check.mjs --lieu`, à passer à `lieu.mjs` (elles se perdaient : « OK » sans rien écrire). */
+export function optionsImages(argv) {
+  const o = [];
+  for (let i = 0; i < argv.length; i++) {
+    if (['--images', '--court', '--net'].includes(argv[i]) || argv[i].startsWith('--vue=')) o.push(argv[i]);
+    else if (argv[i] === '--vue') o.push(argv[i], argv[++i] ?? '');
+  }
+  return o;
+}
