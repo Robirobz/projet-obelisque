@@ -27,7 +27,7 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 |---|---|---|---|---|
 | T761 | Grand Prix: leaving it shows « back to Paris », not the chequered card (owner, 29 Dec) | review | builder-gameplay | `jeu.md`. Also from the festival and Christmas. Not seen in game or iPhone |
 | T762 | Grand Prix: 3 stretches twice as wide (owner, 29 Dec) | review | builder-visual | 26 m over 120, 131, 159 m. Left: frame time, iPhone |
-| T763 | Grand Prix: AI racers about 10 s a lap faster (owner, 29 Dec) | doing | builder-gameplay | `piloter` |
+| T763 | Grand Prix: AI racers about 10 s a lap faster (owner, 29 Dec) | review | builder-gameplay | `gp-pilote.ts`: best laps 98.6-111.3 s (was 110-122), more passes, not in the wide stretches (B1138). `jeu.md`; browser not run. |
 | T764 | Grand Prix online: waiting room, the first in decides: wait up to 8, or start from 2 (owner, 29 Dec; B1063) | doing | builder (opus) | Empty seats: AI. Racing alone stays possible |
 | T765 | Grand Prix: absolute record of the best lap, in Postgres like the biathlon (owner, 29 Dec) | review | builder-gameplay | `reseau.md`. Every lap traced, replayed, sent; board, announcement. Remains: redeploy the server. Not seen in game or iPhone |
 | T743 | HD fronts: unlit inside, same picture | todo | builder-devanture | T737 |
@@ -244,6 +244,7 @@ Closed rows, each with its reason: "Backlog clos" in `PLAN-archive.md`.
 | B906 | (T573) `champs`: Petit Palais porch, (-481 ; -140) heading 225: the raised camera sees sky through missing faces of the pack | todo |
 | B1062 | (T581) `havre`: mansards with round windows south of it; free 1,500 triangles first | todo |
 | B870 | (T490) notables marked B870 (`notables.json`): Olympic cauldron, Mort de Laïs, caryatids, pediments | todo |
+| B1138 | T763: AI racers seldom pass in the double-width stretches (0 to 2 a race) | todo |
 
 ## For later: multiplayer and server deployment
 

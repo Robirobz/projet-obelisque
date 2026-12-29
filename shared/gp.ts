@@ -2,7 +2,7 @@
 // horloge) : le tracé, les barrières (boîtes solides posées dans STATICS le temps du monde), la grille, les feux, le compte des
 // tours, le classement et la conduite des concurrents. Les voitures roulent avec `stepCar`, comme toutes les autres.
 import * as det from './maths';
-import type { CarConfig, CarInput, CarState } from './car';
+import type { CarState } from './car';
 import type { BoxShape } from './world';
 import { boiteAire, type ZoneSim } from './zones';
 
@@ -137,6 +137,7 @@ export function demi(s: number): number {
 /** De l'axe de la piste au dehors de ses barrières (m), à l'abscisse s. */
 export const bordure = (s: number): number => demi(s) + BORD + BARRIERE_EP;
 
+const A: Pose = { x: 0, y: 0, h: 0 }, B: Pose = { x: 0, y: 0, h: 0 };
 /** Courbure signée (1/m, positive à gauche) autour de l'abscisse s, prise sur 12 m. */
 export function courbure(s: number): number {
   const a = pose(s - 6, 0, A).h, b = pose(s + 6, 0, B).h;
@@ -220,10 +221,9 @@ export interface Pilote {
 export type Phase = 'feux' | 'course' | 'fini';
 export interface Course { ph: Phase; /** secondes depuis le vert (négatif : les feux) */ t: number; pilotes: Pilote[]; /** rang de grille de chaque pilote */ grille: number[] }
 
-// Adresse et trajectoire des sept concurrents (le pilote 0 est le joueur, qui part en queue de grille)
-const ADRESSE = [1, 0.99, 0.97, 0.95, 0.93, 0.91, 0.89, 0.87], LIGNE = [0, 1.6, -0.8, 0.6, -1.8, 1, -1.4, 0.2];
-/** Ce qu'un concurrent laisse entre lui et le bord : sa ligne la plus écartée, et ce que la courbe le tire au plus vers l'intérieur (m). */
-const GARDE = 1.6, CORDE = 2.9;
+// Adresse et préférence de ligne des sept concurrents (le pilote 0 est le joueur, qui part en queue de grille). Les plus adroits
+// partent loin de la pole : ils ont à doubler (T763)
+const ADRESSE = [1, 0.89, 0.93, 0.87, 0.97, 0.91, 0.99, 0.95], LIGNE = [0, 1.6, -0.8, 0.6, -1.8, 1, -1.4, 0.2];
 /** Temps de réaction de chaque concurrent après le vert (s, T756) : le joueur, qui voit le vert venir, peut partir avant eux. */
 export const REACTION = [0, 0.24, 0.32, 0.28, 0.4, 0.34, 0.2, 0.45];
 const RANGS = [7, 0, 1, 2, 3, 4, 5, 6];
@@ -274,49 +274,3 @@ export function classement(c: Course): number[] {
   return p.map((_, k) => k).sort((a, b) => p[a].fini !== p[b].fini ? p[a].fini - p[b].fini : p[b].couru - p[a].couru);
 }
 export const place = (c: Course, k = 0) => classement(c).indexOf(k) + 1;
-
-/** Le tracé juste devant : vitesse à ne pas dépasser (m/s) pour le virage le plus serré des `loin` prochains mètres. */
-function vitesseSure(s: number, loin: number, lat: number): number {
-  let v = Infinity;
-  for (let d = 0; d < loin; d += 5) {
-    const a = pose(s + d, 0, A).h, b = pose(s + d + 8, 0, B).h, tourne = Math.abs(det.atan2(det.sin(b - a), det.cos(b - a)));
-    if (tourne < 0.02) continue;
-    // ce qu'on peut encore perdre en freinant d'ici là (15 m/s² : en deçà des freins)
-    const w = lat * 8 / tourne; v = Math.min(v, Math.sqrt(w + 2 * 15 * Math.max(0, d - 4)));
-  }
-  return v;
-}
-const A: Pose = { x: 0, y: 0, h: 0 }, B: Pose = { x: 0, y: 0, h: 0 }, VISE: Pose = { x: 0, y: 0, h: 0 }, PA: Projection = { s: 0, ecart: 0 }, PB: Projection = { s: 0, ecart: 0 };
-
-/** La conduite du concurrent k (k ≥ 1) : suivre sa ligne, lever le pied avant les virages, déboîter pour doubler, reculer s'il est coincé. */
-export function piloter(c: Course, autos: CarState[], k: number, cfg: CarConfig, dt: number, out: CarInput): CarInput {
-  const p = c.pilotes[k], a = autos[k], n = projeter(a.x, a.y, p.s, PA);
-  out.handbrake = false; out.steer = 0; out.throttle = 0; out.brake = 0;
-  if (c.ph === 'feux' || c.t < REACTION[k]) return out;
-  const v = a.vx * det.cos(a.h) + a.vy * det.sin(a.h);
-  if (p.recul > 0) {
-    p.recul -= dt; out.brake = 1; out.steer = n.ecart > 0 ? 0.6 : -0.6; return out;
-  }
-  p.bloque = v < 1 && c.t > 1 ? p.bloque + dt : 0;
-  if (p.bloque > 1.2) { p.bloque = 0; p.recul = 1; }
-  // sa ligne, tirée vers la corde de la courbe où il entre ; là où la piste s'élargit, chacun s'écarte davantage (T762) : on s'y étale
-  const k0 = courbure(n.s + 8), large = demi(n.s + 8), corde = large - CORDE;
-  let ecart = p.ligne * (large / 6.4 + Math.max(0, large - 8) / 2) + Math.max(-corde, Math.min(corde, k0 * 80));
-  // une voiture juste devant, à peu près sur la même ligne : on passe de l'autre côté
-  for (let j = 0; j < autos.length; j++) {
-    if (j === k) continue;
-    const o = projeter(autos[j].x, autos[j].y, c.pilotes[j].s, PB);
-    let d = o.s - n.s; if (d > LONGUEUR / 2) d -= LONGUEUR; else if (d < -LONGUEUR / 2) d += LONGUEUR;
-    if (d > 0 && d < 6 + Math.max(0, v) * 0.45 && Math.abs(o.ecart - ecart) < 2.3) ecart = o.ecart > 0 ? o.ecart - 2.6 : o.ecart + 2.6;
-  }
-  ecart = Math.max(GARDE - large, Math.min(large - GARDE, ecart));
-  const vise = pose(n.s + 5 + Math.max(0, v) * 0.35, ecart, VISE);
-  const cap = det.atan2(vise.y - a.y, vise.x - a.x) - a.h, angle = det.atan2(det.sin(cap), det.cos(cap));
-  // l'angle de roues qui mène au point visé, rapporté à ce que le volant permet à cette vitesse
-  const l = Math.max(3, det.hypot(vise.x - a.x, vise.y - a.y)), roues = det.atan2(2 * cfg.wheelbase * det.sin(angle), l);
-  out.steer = Math.max(-1, Math.min(1, roues * (1 + Math.abs(v) / cfg.steerFalloff) / cfg.steerMax));
-  // après l'arrivée, on fait son tour d'honneur au pas
-  const sure = p.fini !== Infinity ? 9 : Math.min(cfg.maxSpeed * (0.62 + 0.3 * p.adresse), vitesseSure(n.s, 130, 15 * p.adresse * p.adresse));
-  if (v < sure) out.throttle = Math.min(1, p.adresse + 0.02); else if (v > sure + 1.5) out.brake = Math.min(1, (v - sure) / 6);
-  return out;
-}

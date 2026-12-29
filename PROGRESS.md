@@ -9474,3 +9474,10 @@ Deux demandes de fusion portaient chacune un `vignon-v14.txt` différent : coupe
 - **Essais :** trois larges, contraste, virage à la suite et étalement des pilotes dans `gp.test.ts` ; 334 voitures lancées contre les murets, toutes tenues.
 - **Vu en rendu logiciel** (six poses, voitures posées à la main, 844 × 390, à côté de la même place avant) : 59 à 117 appels et 148 319 à 292 219 triangles après, 58 à 121 et 139 958 à 285 876 avant ; une image chacune, paquets encore en route sur la dernière.
 - **Non vérifié :** temps d'image, gain du DRS sur le nouveau tour, iPhone ; `regression`, `multi`, `ab`, `perf` et vitest entier non lancés.
+
+## T763 Pilotes PNJ du Grand Prix (29 Dec)
+
+- New `shared/gp-pilote.ts`: minimum-curvature line (biharmonic relaxation, strides 32 to 1, computed once), speed from the line's curvature over 150 m, passing and one-move defence. `piloter` and `vitesseSure` left `shared/gp.ts`; `ADRESSE` reshuffled. `jeu-domaines.test.ts`: `gp-record` in layer 2 (imports the records and the world only).
+- Traps: a follow limit of `d - 6.5` kept the last grid slot from starting; a passer aiming 0.2 m past a car's width stopped dead behind a stationary car at 640 m (now 1 m, and the side is kept from the car's own offset or its target).
+- Simulation (seat 0 driven by the same driver unless said): best laps 98.6-111.3 s (old 110.0-122.2); position changes per race 26, 22, 16 for three grid orders (old 5, 13, 20), player absent 33, stopped 40, slow on the line 11; in the three wide stretches (+90 m) 0 to 2 (old 1 to 7); hard contacts 0-2, wall touches 2-5 steps, longest slow spell 2.0 s. Computer drive of the player's car at its limit: 68.4 s a lap.
+- The stopped-car test also passes with the old driver (it is a safety test); the lap-time and inside-line tests fail on it.

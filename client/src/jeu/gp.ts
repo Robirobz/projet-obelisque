@@ -5,7 +5,8 @@
 // cinq lieux sont chargés et gardés ouverts ; le décompte les attend, un temps borné (T736b, `peutPartir`).
 import { enGp, fixerGp } from './gp-etat';
 import { collideCars, F1_CAR, stepCar, type CarInput, type CarState } from '@shared/car';
-import { agiteDamier, agiteVert, BARRIERES, classement, COULOIR, distanceCouloir, FEUX, feuxAllumes, feuxVerts, grille, LIEUX, nouvelleCourse, peutPartir, piloter, stepCourse, texteAttente, TOURS, type Course } from '@shared/gp';
+import { agiteDamier, agiteVert, BARRIERES, classement, COULOIR, distanceCouloir, FEUX, feuxAllumes, feuxVerts, grille, LIEUX, nouvelleCourse, peutPartir, stepCourse, texteAttente, TOURS, type Course } from '@shared/gp';
+import { piloter, trajectoire } from '@shared/gp-pilote';
 import { INDISPONIBLE, nouveauDrs, ouvrirDrs, OUVERT, reglageDrs, stepDrs } from '@shared/drs';
 import { COURSE, devantPorte, ARRET, HOTE, TOUTES_CABINES } from '@shared/passage';
 import { poserRuban, STATICS } from '@shared/world';
@@ -97,6 +98,8 @@ function partir(): void {
     else poser(ai[k - 1].st, g.x, g.y, g.h);
   });
   decor.allumer(0);
+  // la trajectoire des concurrents se calcule une fois, sous le voile : pas d'à-coup au vert
+  trajectoire(0);
   auVolant(F1_SLOT); departRecordGp(cars[F1_SLOT].s);
 }
 
