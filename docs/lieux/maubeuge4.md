@@ -93,3 +93,7 @@ Huit arceaux (six avant T710, cinq après) et trois vélos à prendre. À l'oues
 ## B1081 (29 déc., paquet v10)
 
 Rebâti parce qu'il montre le sol de `maubeuge3` v13 à sa porte ; rien d'autre ne change.
+
+## B1082 (29 déc., paquet v11)
+
+Rebâti parce qu'il montre le carrefour, les arbres et la rive nord de `maubeuge3` v14 à sa porte ; rien d'autre ne change. @@M4@@
