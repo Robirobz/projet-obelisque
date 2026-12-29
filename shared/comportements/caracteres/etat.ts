@@ -72,7 +72,7 @@ export interface Caracteres {
   /** Les places peuvent changer de main : plus de six personnages, ou l'un d'eux dans une zone. */ readonly tourne: boolean;
 }
 /** Conduite d'un personnage : appelée à chaque pas où il est debout, libre, à sa place et à moins de 30 m du joueur. */
-export type Conduite = (s: Caracteres, c: Caractere, p: Ped, e: Entree, dt: number) => void;
+export type Conduite = (s: Caracteres, c: Caractere, p: Ped, e: Entree, dt: number, /** Tous les promeneurs : qui est sur son chemin (cycliste). */ tous: readonly Ped[]) => void;
 
 export const makeCaracteres = (postes: readonly Poste[] = POSTES): Caracteres => { const depart = auDepart(postes); return { t: 0, parleur: -1, examen: 0, tourne: postes.length > RANGS.length || postes.some(q => q.lieu !== undefined), c: postes.map((q, qui) => ({
   qui, poste: q, rang: RANGS[depart.indexOf(qui)] ?? -1, allure: PAS, quitte: 0, geste: G.REPOS, tg: 0, phrase: -1, tp: 0, face: q.h, pivot: 5, temps: 0, date: -1e9, bx: q.x, by: q.y, marche: false,

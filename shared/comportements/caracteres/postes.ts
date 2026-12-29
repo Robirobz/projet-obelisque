@@ -34,7 +34,7 @@ export const POSTES: readonly Poste[] = [
   // gardienne : trottoir est de la rue Royale, dos à la première porte cochère
   { nom: 'gardienne', lieu: 'royale', x: 13.3, y: 230.4, h: Math.PI, zone: 19 },
   // cycliste : sur la piste au sud de l'obélisque, dans sa moitié nord (un potelet est sur l'autre, en x = -23,6)
-  { nom: 'cycliste', x: 20, y: -21.9, h: Math.PI, zone: 13 },
+  { nom: 'cycliste', itinerant: true, x: 20, y: -21.9, h: Math.PI, zone: 13 },
   // dame du banc : debout devant le premier banc des Champs-Élysées (son siège : banc.ts)
   { nom: 'dame du banc', lieu: 'champs', x: -115, y: -14.9, h: Math.PI / 2, zone: 12 },
   // bouquiniste : sur le quai, dos au parapet, devant la Grande Galerie
@@ -42,7 +42,7 @@ export const POSTES: readonly Poste[] = [
   // agent : au bout est du passage (-34,9 ; 33,1) du terre-plein, tourné vers les bandes
   { nom: 'agent', x: -11.5, y: 35.5, h: Math.PI, zone: 0 },
   // influenceur : 2 m devant la fontaine nord, dos à elle ; devant lui, la place de son trépied
-  { nom: 'influenceur', x: 0.3, y: 53.4, h: -Math.PI / 2, zone: 0 },
+  { nom: 'influenceur', itinerant: true, x: 0.3, y: 53.4, h: -Math.PI / 2, zone: 0 },
   // chaisière : derrière les chaises du bassin rond des Tuileries
   { nom: 'chaisière', lieu: 'tuileries', x: 233, y: 37.2, h: -1.26, zone: 15 },
   // dame aux pigeons : à 3 m de la volée la plus proche de l'obélisque (point d'appui (9,4 ; 23,8)), tournée vers elle
