@@ -27,7 +27,7 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 |---|---|---|---|---|
 | T733 | Grand Prix by a site cabin on the Champs-Élysées (owner, 28 Dec) | review | builder-gameplay | Solo, 7 AI cars (`jeu.md`); circuit redone by T734, T735. Left: online (B1063), render tests (B1064). |
 | T734 | Grand Prix sur les Champs-Élysées, monoplaces, attente à damier | review | builder-gameplay | Circuit refait par T735. |
-| T735 | Grand Prix : décor présent toute la course (fini le sol blanc), circuit à vrais virages (owner, 29 déc.) | review | builder-visual | Blanc : paquets `zones/*.txt` absents, la course partait sans eux ; elle attend ses 4 lieux (T736b : 45 s au plus). Piste refaite. Reste : temps d'image, essais de rendu. |
+| T735 | Grand Prix : décor présent, circuit à vrais virages (owner, 29 déc.) | review | builder-visual | Blanc : paquets `zones/*.txt` absents, la course partait sans eux ; elle attend ses 4 lieux (T736b : 45 s au plus). Piste refaite. Reste : temps d'image, essais de rendu. |
 | T736b | Grand Prix : départ bloqué, entrée directe au volant (owner, 29 déc.) | review | builder-gameplay | Attente bornée à 45 s (`jeu.md`). Reste : quel lieu échoue chez lui, inconnu. |
 | T741 | HD shop fronts: inside shared by trade, downloaded once (owner, 29 Dec; `devantures-hd.md`) | todo | builder-devanture | T736 |
 | T742 | HD bakery base: Paulo of `malesherbes`, then another bakery; outside per address | todo | builder-devanture | T741 |
