@@ -135,9 +135,11 @@ Chaque numéro a deux moitiés : la conduite (`shared/`, prouvée par des essais
 
 Le propriétaire les juge ensemble sur son iPhone. Numéros de réserve pour ce qu'on trouve en route : B1228 à B1239, donnés dans les briefs.
 
-## 6. Réserve
+## 6. Les huit suivants (T865 à T872)
 
-Dans l'ordre de préférence : la gardienne qui vient de laver (« Je viens de laver ! ») ; le cycliste furieux (« La piste ! ») ; la dame du banc qui juge votre style à chaque passage ; le bouquiniste (« C'est pas un musée. ») ; l'agent au sifflet (« Circulez ! ») ; l'influenceur qui refait la même photo ; la chaisière d'autrefois qui réclame dix sous ; la dame aux pigeons, en guerre contre qui les fait s'envoler.
+Demandés par le propriétaire le 29 décembre : « Une fois que tu auras mis en place les 5 premiers, je veux bien que tu bosses sur les 8 suivants et que tu les mettes en place et que tu merges dans la foulée. » Numéros de réserve : B1261 à B1276.
+
+Dans l'ordre, de T865 à T872 : la gardienne qui vient de laver (« Je viens de laver ! ») ; le cycliste furieux (« La piste ! ») ; la dame du banc qui juge votre style à chaque passage ; le bouquiniste (« C'est pas un musée. ») ; l'agent au sifflet (« Circulez ! ») ; l'influenceur qui refait la même photo ; la chaisière d'autrefois qui réclame dix sous ; la dame aux pigeons, en guerre contre qui les fait s'envoler.
 
 Gestes sans paroles, pour tous : épaules levées et paumes ouvertes avec « pff » ; « mon œil » ; la main molle de « oh là là » ; la main à plat au-dessus de la tête, « j'en ai marre » ; la bise à deux.
 
