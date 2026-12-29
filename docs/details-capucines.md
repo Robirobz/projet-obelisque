@@ -46,7 +46,7 @@ Dates et auteurs ci-dessous : de mémoire, non vérifiés.
 ## Limites du premier jet
 - **Au raccord** : une façade de `garnier` ferme encore le boulevard entre y 15 et 35 (`garnier-murs`) : à ôter alors, avec sa ligne `garnier > capucines` des cas connus de `test/t715-murs` (B1216).
 - Aire tenue à la main (173 boîtes dans la fiche) ; les neuf rues latérales s'ouvrent sur 25 à 40 m environ, Louis-le-Grand et Helder comprises (B1201).
-- Façades ordinaires, relief réduit (`style.relief` 1,5) ; aucune devanture, aucun monument dessiné ; terrasses vitrées basses du relevé retirées.
+- Façades ordinaires, relief réduit (`style.relief` 1,5) ; aucune devanture, aucun monument dessiné ; terrasses vitrées basses du relevé retirées. Commerces recoupés, teintes, terrasses et ordre de dessin (T846) : `docs/lieux/capucines-commerces.md`.
 - Sources : OpenStreetMap (© les contributeurs, ODbL), Ville de Paris (ODbL), IGN BD TOPO (Licence Ouverte 2.0), Panoramax.
 
 ## Volumes, lumière et sol (T828, paquet v2)
