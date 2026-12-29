@@ -191,6 +191,8 @@ Relevé du 26 décembre 2026. Bâtis : rue Tronchet (T553, `tronchet.md`), rue d
 | Flam's | Flan's | Frichti | Frichto | Cojean | Cojeanne |
 | spok | spock | Lina's | Lino's | Label Ferme | La Belle Ferme |
 | Land&Monkeys | Land&Donkeys | Mongoo | Mangoo | Xing Fu Tang | Xing Fou Tang |
+| Indiana Café | Indiano Café | Jean Louis David | Jean Louis Davit | Karafun | Karafin |
+| Promovacances | Promovacanses | Boulinier | Boulimier | | |
 | Amorino | Amorina | Comptoirs Richard | Comptoirs Richarde | Good News | Good Nems |
 | Midoré | Mi-Dorée | Bacha Coffee | Pacha Coffee | Café Kitsuné | Café Kitsouné |
 | Drinks&Co | Drings&Co | L'Écluse | L'Éclisse | Copains | Copines |
@@ -803,3 +805,47 @@ Source : OpenCities/OSM (© les contributeurs d'OpenStreetMap, ODbL), date du de
 | ? | (1434, 1382) N | restauration rapide, 2026-11-08 | Bollynan Grands Boulevards | Bollynan Grands Boulevards (réel) |
 | ? | (1451, 1341) S | café, 2025-08-01 | Starbucks | Starbocks |
 | ? | (1463, 1344) S | supérette, 2025-08-09 | Utile Paris Poissonnière | Utila Paris Poissonnière |
+
+## Boulevard de Bonne-Nouvelle (`bonnenouvelle`, T803, 29 déc.)
+
+Source : OpenCities/OSM (© les contributeurs d'OpenStreetMap, ODbL), date du dernier passage. Commerces à façade sur le boulevard, de la porte à la suivante (37), rues latérales exclues ; **aucun recoupé** par `qui_est_la.py`, devantures à voir avant de dessiner. N° « ? » : adresse non donnée. N : côté 9e et 10e ; S : côté 2e. Aucun n'est encore dessiné.
+
+| N° | Position, côté | Activité, date | Réel | Jeu |
+|---|---|---|---|---|
+| 6 | (1465, 1389) N | restauration rapide, 2025-08-01 | Fête à Crêpe | Fête à Crêpe (réel) |
+| ? | (1474, 1346) S | restauration rapide, 2025-08-01 | New Crêperie | New Crêperie (réel) |
+| ? | (1476, 1391) N | atelier, sans date | Paint Invaders | Paint Invaders (réel) |
+| ? | (1484, 1348) S | club, 2025-06-18 | Rex Club | Rex Club (réel) |
+| ? | (1492, 1383) N | presse, 2025-08-01 | kiosque de paris | kiosque de paris (réel) |
+| ? | (1507, 1353) S | cinéma, 2026-05-27 | Le Grand Rex | Le Grand Rex (réel) |
+| ? | (1517, 1399) N | restaurant, 2026-10-07 | Marie Belle | Marie Belle (réel) |
+| ? | (1536, 1356) S | restauration rapide, 2026-05-21 | Momo House | Momo House (réel) |
+| ? | (1532, 1401) N | restaurant, 2025-06-18 | Indiana Café | Indiano Café |
+| ? | (1540, 1362) S | bar, 2026-05-21 | Madeleine | Madeleine (réel) |
+| ? | (1546, 1404) N | glacier, 2025-06-18 | Amorino | Amorina |
+| ? | (1559, 1364) S | restaurant, 2026-05-21 | Bambina | Bambina (réel) |
+| 35 | (1567, 1366) S | restaurant, 2026-05-21 | Bistro Jad | Bistro Jad (réel) |
+| 35 | (1576, 1368) S | restaurant, 2026-05-21 | Babille | Babille (réel) |
+| ? | (1591, 1368) S | restaurant, 2026-09-18 | Rosie Lou | Rosie Lou (réel) |
+| ? | (1623, 1366) S | restaurant, 2026-09-18 | Chez Tara J'ai Faim | Chez Tara J'ai Faim (réel) |
+| ? | (1624, 1373) S | opticien, 2026-09-18 | Panam'Optic | Panam'Optic (réel) |
+| ? | (1633, 1375) S | restaurant, 2026-09-18 | Little Yak | Little Yak (réel) |
+| ? | (1640, 1375) S | restaurant, 2026-09-18 | Famille Géorgienne | Famille Géorgienne (réel) |
+| ? | (1645, 1377) S | café, 2025-12-09 | Broadway | Broadway (réel) |
+| ? | (1655, 1376) S | supérette, 2026-09-18 | Carrefour City | *Carrouf City* |
+| ? | (1672, 1381) S | bar, 2026-09-18 | Liam's | Liam's (réel) |
+| ? | (1685, 1383) S | bar, 2026-09-18 | Le Grand B | Le Grand B (réel) |
+| 19 | (1694, 1383) S | pharmacie, 2026-09-18 | Pharmacie du Globe | Pharmacie du Globe (réel) |
+| 17 | (1700, 1385) S | restauration rapide, 2026-09-18 | Almanara | Almanara (réel) |
+| ? | (1706, 1385) S | beauté, 2026-09-18 | Vanilla Beauty | Vanilla Beauty (réel) |
+| 11 | (1728, 1387) S | bar, 2026-09-18 | Pratolina | Pratolina (réel) |
+| 9 | (1746, 1388) S | décoration, 2026-09-18 | Deco Bazar | Deco Bazar (réel) |
+| 9 | (1758, 1392) S | chaussures, 2026-09-18 | Pegashoes | Pegashoes (réel) |
+| ? | (1762, 1433) N | café, 2026-05-22 | Au Petit Duc | Au Petit Duc (réel) |
+| ? | (1761, 1436) N | restauration rapide, 2026-08-16 | Le Cristal 1981 | Le Cristal 1981 (réel) |
+| 7 | (1773, 1394) S | librairie, 2026-09-18 | Boulinier | Boulimier |
+| ? | (1781, 1435) N | pharmacie, 2026-05-22 | Pharmacie Bonne Nouvelle | Pharmacie Bonne Nouvelle (réel) |
+| ? | (1788, 1436) N | habillement, 2026-05-22 | D&M Outlet | D&M Outlet (réel) |
+| ? | (1796, 1393) S | cigarettes électroniques, 2025-12-09 | Naturo vape | Naturo vape (réel) |
+| 10bis | (1795, 1437) N | bijoux, 2026-05-22 | Bijoux Bonne Nouvelle | Bijoux Bonne Nouvelle (réel) |
+| ? | (1802, 1439) N | café, 2026-05-22 | Foam | Foam (réel) |
