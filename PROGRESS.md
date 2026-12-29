@@ -9604,3 +9604,9 @@ Propriétaire : « essayons de voir si on peut réduire ce coût de 36 %. Je pr�
 - **Piège de mesure** : avec le paquet personnes, les passants bougent d'une image à l'autre (jusqu'à 239 sur 255 sans rien changer) ; les cacher par `layers` et exiger un témoin à 0.
 - **Essai** `t767-salle-figee.test.mjs` (12 cas, vrais paquets par le vrai moteur) : rouge sans l'appel, sans la sortie, ou sans le seuil de profondeur.
 - **Non fait** : `ab`, `perf`, `regression`, `multi`, vitest entier, iPhone, nuit et Noël en jeu, temps d'image avec les paquets.
+## B1160 — signe « ASPIRATION » et aspiration dans l'essai en ligne (29 déc)
+
+- Signe : `client/src/jeu/gp-aspi.ts` (hystérésis 0,3 / 0,1, attentes 0,25 s et 1,2 s). Simulation 8 voitures, 200 s : part brute 540 changements, signe 209, 553 s allumé. Réglages mesurés (changements, secondes allumé) : 0,15/0,8 : 280, 517 ; 0,25/0,8 : 267, 487 ; 0,25/1,2 : 209, 553 (retenu) ; 0,3/1,5 : 175, 594.
+- `gp-enligne` avec aspiration et DRS : réseau courant médiane 0,61 m, p99 1,86 m, pire pas irrégulier 0,20 m ; 250 ms : médiane 1,69, p99 5,29 m (limite 6), pire 1,14 m (limite 1,2) : marge faible sur le pire pas. Les essais de gigue se jouent au premier tour, donc sans DRS ; le DRS est exercé dans l'essai à trois tours et celui de B1144.
+- Part non lissée : saut maximal mesuré 0,86 en un pas (le relecteur disait 0,92) ; la lisser changerait l'équilibre des courses. `shared/drs.ts` : commentaire seul, rien à redéployer.
+- Page : 4 586,60 → 4 587,34 ko (gzip 2 361,93 → 2 362,10). Regard : course forcée au départ sans les lieux (la sonde ne les monte pas), 844×390 en français, signe allumé de lui-même à 2,5 s ; 568×320 en allemand, signe forcé.

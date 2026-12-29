@@ -24,6 +24,7 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 | ID | Task | Status | Owner | Notes |
 |---|---|---|---|---|
 | T767 | HD shop fronts: cut their extra frame time without any visible loss (owner, 29 Dec: "je préfère assumer ce coût plutôt que de perdre en qualité visible") | review | builder-devanture | Room of Edenne and Théma baked in its own mesh; any future lone shop too. Same image by eye (mean ≤ 0.34, max 9 of 255). Extra time at 3 m, hidden pixels skipped: 25 → 5 %; 10 m: 23–29 → 19–23 %. Paulo's 36 % was the software renderer's draw order. No pack, program or draw call more. Not seen: iPhone, night. `devantures-hd.md` |
+| B1160 | Grand Prix, review of PR #349. Done: « ASPIRATION » sign above the DRS button, with hysteresis; slipstream and DRS in `gp-enligne` (limits unchanged, 250 ms: p99 5.29/6 m, worst step 1.14/1.2 m); wording fixed, value not smoothed. Limits: not seen on an iPhone; no rendering test. | review | builder | `PROGRESS.md` B1160 |
 | T758 | Simple front = photo of its HD front, always (owner, 29 Dec), made by `lieu.py <place> --pres`; shared inside: `lieu.py --metier <trade>`. All six done, no pack heavier (`devantures-hd.md`). Not run: rendering tests, iPhone | review | builder-devanture | T737 |
 | T740 | `paix`: the other façades | todo | builder-visual | Textures full (`docs/lieux/paix.md`) |
 | B961 | `fayette`: step 3b leftovers (`fayette.md`) | todo | | T651 |

@@ -17,7 +17,8 @@ export const F1_DRS: CarConfig = { ...F1_CAR, maxSpeed: F1_CAR.maxSpeed * 1.1, a
 
 /** L'aspiration (B1138), la même pour tous, sans bouton : derrière une autre monoplace, de `pres` à `loin` m et à moins de `cote` m
  *  de côté, à plus de `vite` m/s, l'air pousse moins : `pointe` de vitesse maximale et `reprise` d'accélération en plus, `trainee` de
- *  traînée en moins. Chaque bord est un fondu (`fondu` m) : rien ne saute. */
+ *  traînée en moins. Chaque bord est un fondu quand les places ou les vitesses changent ; l'écart de côté se mesure sur le cap de
+ *  celui qui suit, si bien qu'en tournant la part peut changer de beaucoup en un pas (seuls les réglages changent, pas la voiture). */
 export const ASPI = { pres: 2, loin: 45, cote: 2.6, vite: 20, fondu: 10, pointe: 0.08, reprise: 0.25, trainee: 0.5 };
 const fondu = (v: number): number => Math.max(0, Math.min(1, v));
 /** La part d'aspiration (0 à 1) dont profite la voiture k : celle de la voiture la mieux placée devant elle. */

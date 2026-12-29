@@ -28,6 +28,7 @@ import { ding } from '../audio';
 import { readCarInput } from '../input';
 import { reglerF1 } from '../tuning';
 import { neuve } from './explosions';
+import { pasSigne } from './gp-aspi';
 import { arretRecordGp, brancherRecordGp, departRecordGp, pasRecordGp } from './gp-record';
 import { hypot } from '@shared/maths';
 
@@ -51,14 +52,19 @@ const autos: CarState[] = [], entrees: CarInput[] = Array.from({ length: PILOTES
 // T759 : le DRS de chacun, ses commandes du pas, et l'ouverture dessinée de son volet (0 fermé, 1 ouvert, en VOLET_T secondes)
 const VOLET_T = 0.15, gaz = new Float32Array(PILOTES_IA + 1), frein = new Float32Array(PILOTES_IA + 1), volets = new Float32Array(PILOTES_IA + 1);
 let drs = nouveauDrs();
+// B1160 : « ASPIRATION » au-dessus du DRS ; la page n'est touchée que quand le signe change
+const signe = { vu: false, t: 0 };
+let aspi: HTMLElement;
+function signaler(part: number, court: boolean): void { const avant = signe.vu; if (pasSigne(signe, part, DT, court) !== avant) aspi.hidden = !signe.vu; }
 const place = (k: number): number => k === 0 ? F1_SLOT : cars.length + k - 1;
-function sansDrs(): void { drs = nouveauDrs(); reglerF1(F1_CAR); volets.fill(0); for (let k = 0; k <= PILOTES_IA; k++) fleet.volet(place(k), 0); }
+function sansDrs(): void { drs = nouveauDrs(); reglerF1(F1_CAR); signaler(0, false); volets.fill(0); for (let k = 0; k <= PILOTES_IA; k++) fleet.volet(place(k), 0); }
 /** T764 : le volet d'une voiture conduite ailleurs s'ouvre là-bas ; sans gaz, il reste fermé ici. */
 const ici = (k: number): boolean => session.ou !== 'course' || session.mienne(k);
 function pasDrs(c: Course): void {
   const moi = readCarInput(); gaz[0] = moi.throttle; frein[0] = moi.brake;
   for (let k = 1; k <= PILOTES_IA; k++) { gaz[k] = ici(k) ? entrees[k - 1].throttle : 0; frein[k] = entrees[k - 1].brake; }
   stepDrs(drs, c, autos, gaz, frein, DT); reglerF1(reglageDrs(drs, 0));
+  signaler(drs.aspi[0], c.ph === 'course' && c.pilotes[0].fini === Infinity);
   for (let k = 0; k <= PILOTES_IA; k++) {
     const but = (ici(k) ? drs.etat[k] === OUVERT : session.volets[k]) ? 1 : 0; if (volets[k] === but) continue;
     volets[k] = but ? Math.min(1, volets[k] + DT / VOLET_T) : Math.max(0, volets[k] - DT / VOLET_T); fleet.volet(place(k), volets[k]);
@@ -175,7 +181,7 @@ function afficher(c: Course): void {
 export function brancherGp(rentrer: () => void): void {
   decor = decorGp(scene); brancherRecordGp();
   pilotes = pilotesGp(scene, buildLabel, () => [maTeinte, ...TEINTES], (k, t) => { fleetColors[place(k)] = t; });
-  hud = el('gp'); feux = el('gpFeux'); note = el('gpNote'); tour = el('gpTour'); rangEl = el('gpPlace'); temps = el('gpTemps'); liste = el('gpListe'); rampe = el('gpRampe');
+  hud = el('gp'); feux = el('gpFeux'); note = el('gpNote'); tour = el('gpTour'); rangEl = el('gpPlace'); temps = el('gpTemps'); liste = el('gpListe'); rampe = el('gpRampe'); aspi = el('gpAspi'); aspi.textContent = texte('aspiration');
   const quitter = (): void => {
     if (!enGp() || !course) return;
     const cab = TOUTES_CABINES[COURSE], p = devantPorte(cab, ARRET);
