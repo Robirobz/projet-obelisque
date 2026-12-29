@@ -7,6 +7,7 @@ from PIL import Image, ImageFilter
 
 import bourbon as BB
 import brouillon as B
+import facade_aerogare as FA
 import facades as FC
 import gare as GA
 import plan_lieu as PLN
@@ -20,7 +21,7 @@ from zones_outils import Maille, ReliefRenvoi
 PAS_BARRIERE = 5.8                 # m
 ECART_ARBRES = 6.9                 # m : les quinconces sont à 5 m, leurs diagonales à 7 m restent
 # un point de chaque bâtiment dessiné ici : (point, dessin). Les hauteurs sans égout relevé sont des estimes
-EDIFICES = [((-98.0, 80.0), 'aerogare'), ((-85.0, 100.0), 7.0), ((-140.0, 20.0), 'pavillon'), ((-145.0, 100.0), 'ministere'), ((90.0, 68.0), 5.5), ((90.0, 99.0), 5.5),
+EDIFICES = [((-98.0, 80.0), 'aerogare'), ((-85.0, 100.0), None), ((-140.0, 20.0), 'pavillon'), ((-145.0, 100.0), 'ministere'), ((90.0, 68.0), 5.5), ((90.0, 99.0), 5.5),
             ((-24.0, -27.0), None), ((24.0, -22.5), None), ((-9.5, 515.5), 5.0), ((9.5, 515.5), 5.0)]
 # deux petits corps accolés à l'aérogare, trop petits pour les immeubles du plan (relevé, égout 7 m)
 ANNEXE = [(-79.4, 122.9), (-66.6, 122.9), (-66.6, 126.5), (-68.3, 126.5), (-68.3, 129.7), (-79.4, 129.7)]
@@ -140,9 +141,9 @@ class Esplanade(B.Brouillon):
             self.nu.plan([(*F[i], z + h), (*F[i + 1], z + h), (*G[i + 1], z + h), (*G[i], z + h)], BB.PALE, (0, 0, 1))
 
     def aerogare(self, c):
-        """Long corps bas entre deux pavillons plus hauts, qui débordent de 1 à 2 m sur les côtés (emprise relevée, égout 12 m aux pavillons)."""
-        for y0, y1, z in ((-99.0, 51.0, 11.1), (51.0, 107.0, 9.9), (107.0, 999.0, 11.1)):
-            q = net(couper(couper(c, 1, y0, 1), 1, y1, -1)); self.masse(q, 0, z, socle=True, bandeau=(z - 2.1,)); self.acrotere(q, z)
+        """L'emprise relevée dit ses quatre côtés à 60 cm près ; ses façades sont dans `facade_aerogare.py`."""
+        x0, x1, y0, y1 = min(v[0] for v in c), max(v[0] for v in c), min(v[1] for v in c), max(v[1] for v in c); self.gare = (x0 + 0.6, x1 - 0.5, y0, y1)
+        FA.aerogare(self.nu, *self.gare); self.cacher([(x0, y0), (x1, y0), (x1, y1), (x0, y1)], 0, FA.HAUT)
         for k in range(3): self.bloc(-95.8, 29.9 + 0.2 * k, 4.8 - 0.35 * k, 1.5 - 0.2 * k, 0.15 * k, 0.15 * (k + 1), BB.PALE)
 
     def rampe(self, y, e):
