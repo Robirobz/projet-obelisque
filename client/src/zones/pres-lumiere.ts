@@ -22,6 +22,8 @@ export function voiler(m: Prete, aussi?: Prete): void {
 type V3 = readonly [number, number, number];
 /** Le ciel des reflets (la toile de `toileEnv`) en petit : `px`, linéaire, de haut en bas, dans le sens de `equirectUv`. */
 export interface CielBas { l: number; h: number; px: Float32Array }
+/** Celui du jeu, rempli par `ciel()` (decor/ciel.ts), vide avant. Tenu ici : `zones.ts` ne doit pas entraîner tout le décor. */
+export const CIEL_BAS: CielBas = { l: 64, h: 32, px: new Float32Array(0) };
 /** Lumières du jour, en linéaire : `ciel` et `sol` de l'hémisphère et le soleil, intensités comprises ; `vers` : du sol vers le soleil ; `env` : part de la carte des reflets. */
 export interface Lumiere { ciel: V3; sol: V3; soleil: V3; vers: V3; env: number }
 /** Ce que la matière vitrée fait de plus au métal (palais.ts) : normale relevée, reflet renforcé. */

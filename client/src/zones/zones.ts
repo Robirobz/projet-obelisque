@@ -23,12 +23,10 @@ import { COTES, type PorteBarree } from '@shared/portes';
 import { deBase64, decompresser, lirePaquet, solPlat, type MailleZone, type MatZone, type PaquetZone, type TexZone } from './paquet';
 import { boutsCaches, decouper, garder, joindreAnnexe, type Decoupe } from './annexes';
 import { assembler, distancePres, menageNeuf, menager, noterEchec, noterPage, pese, peseMetier, refusMetier, refusPres, reglerPres, type Partage, type Proche } from './pres';
-import { auSoleil, BASE_DEDANS, lumiereDedans, OEIL } from './pres-lumiere';
-import { CIEL_BAS } from '../decor/ciel';
-import { VITRE_LEVEE, VITRE_REFLET } from '../decor/palais';
-import { LUM } from '../personnages/materiaux';
+import { auSoleil, BASE_DEDANS, CIEL_BAS, lumiereDedans, OEIL } from './pres-lumiere';
+import { LUM } from '../personnages/lum';
 import { hdBase } from '../hd';
-import { vitreSansPalais } from '../decor/vitrages';
+import { VITRE_LEVEE, VITRE_REFLET, vitreSansPalais } from '../decor/vitrages';
 
 /** Un paquet nomme ses matériaux ; ce sont ceux de la place, retrouvés par leur nom sur un maillage simple déjà dans la scène
  *  (donc déjà compilés pour cette forme : aucun programme de plus). Toujours le matériau d'origine, jamais sa variante du paquet

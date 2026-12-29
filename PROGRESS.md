@@ -9427,7 +9427,7 @@ Deux demandes de fusion portaient chacune un `vignon-v14.txt` différent : coupe
 
 ## T743 (29 déc.) : intérieur des devantures proches sans éclairage
 
-- `zones/pres-lumiere.ts` (nouveau) : gain du ciel par sommet, reflet figé du laiton, voile du ciel par boutique. `zones.ts` (`dedansPlat`) remplace la matière du seul maillage du dedans ; le ciel en petit (`CIEL_BAS`) sort de `decor/ciel.ts`. Paquets inchangés. Tableau des écarts et limites : `docs/lieux/devantures-hd.md`, « Intérieur sans éclairage ».
+- `zones/pres-lumiere.ts` (nouveau) : gain du ciel par sommet, reflet figé du laiton, voile du ciel par boutique. `zones.ts` (`dedansPlat`) remplace la matière du seul maillage du dedans ; le ciel en petit (`CIEL_BAS`) est rempli par `decor/ciel.ts`. Paquets inchangés. Tableau des écarts et limites : `docs/lieux/devantures-hd.md`, « Intérieur sans éclairage ».
 - **Programme prêté** : façades et toits du lointain partageaient déjà un programme, par l'égalité fortuite de leurs clés (crochet des façades sur les toits). Accrocher les seuls toits donnait 125 programmes et changeait leur brume ; `voiler(mat, zinc)` rend le partage explicite : 123, comme avant.
 - **Piège des nuages** : deux pages côte à côte n'ont pas les nuages au même endroit ; au Roi du Pot-au-Feu, éclairé dans les deux, l'écart moyen allait de 4 à 21 sur 255. Comparer nuages arrêtés. C'est aussi pourquoi une salle au soleil garde la matière éclairée.
 - **Voile** : sans lui, Land&Donkeys perdait 7 à 8 de bleu. Pesé par sommet, les petits fruits le faussaient ; par aire, 2,06 de bleu de près ; par place prise dans la vue depuis l'œil, 1,55.
@@ -9436,6 +9436,8 @@ Deux demandes de fusion portaient chacune un `vignon-v14.txt` différent : coupe
 - Essais : `t743-sans-eclairage`, `t743-paquets-reels` (11) ; ils tombent si la salle redevient éclairée, si la règle du soleil saute, si la clé partagée ou le format de `color` change. Ciblés : 164 passés ; `--lieu` havre, amsterdam, malesherbes, vignon verts.
 - Pas lancés : vitest entier (GitHub), `ab`, `perf`, `regression`, `multi`. Pas vérifié : iPhone.
 - **Temps d'image** (accord du propriétaire, sonde hors dépôt, deux passages) : ×0,86 plein cadre, ×0,96 à 10 m ; témoin éteint ×1,00. Geler l'autre page (SIGSTOP) pendant chaque mesure resserre les quartiles à 1 ou 2 %.
+- **CI rouge puis corrigée** : `zones.ts` lisait trois constantes dans `ciel.ts`, `palais.ts` et `materiaux.ts` et entraînait ainsi tout le décor ; `garde-boucle`, qui monte la boucle avec un faux `hd.ts`, tombait (8 essais). Elles sont maintenant dans `pres-lumiere.ts`, `vitrages.ts` et `personnages/lum.ts`, sans import du décor. Un import ajouté à `zones.ts` : lancer aussi `garde-boucle`.
+
 ## B1128 : suites de la relecture du saut hors du verre (29 déc., builder-gameplay)
 
 - **Les six constats sont vrais**, vérifiés sur la base 3fc2f434 avec les scripts de la relecture et les miens.

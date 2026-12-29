@@ -6,8 +6,7 @@ import * as THREE from 'three';
 import { nomPaquet, paquetMetier, paquetPres, ZONES } from '@shared/zones';
 import { deBase64, decompresser, lirePaquet } from '../src/zones/paquet';
 import { brancherZones, etatZones, imageZones, pasZones, viserZones } from '../src/zones/zones';
-import { BASE_DEDANS, voiler } from '../src/zones/pres-lumiere';
-import { CIEL_BAS } from '../src/decor/ciel';
+import { BASE_DEDANS, CIEL_BAS, voiler } from '../src/zones/pres-lumiere';
 import { LUM } from '../src/personnages/materiaux';
 
 const texte = nom => readFileSync(new URL(`../public/zones/${nom}`, import.meta.url), 'utf8'), scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(140), VERS = new THREE.Vector3(-0.793, 0.507, 0.336);
