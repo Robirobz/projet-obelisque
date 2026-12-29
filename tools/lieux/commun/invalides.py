@@ -309,7 +309,10 @@ class Invalides(Facades, B.Brouillon):
                 a, b = sorted((s * x0, s * x1)); self.masse(a, y0, b, y1, 15.0, 5.0, mur=False)
             # les fenêtres des ailes basses qui regardent le Dôme (encadrements : étape 2)
             for o, n, L in (((s * 52.0, 292.0), (-s, 0), 98.0), ((s * 39.0, 404.0), (0, 1), 50.0), ((s * 39.0, 390.0), (-s, 0), 14.0)): self.travees(o, (0, 1) if n[0] else (s, 0), n, L, [(1.4, 4.4, 0.4, 0.85, 'croisee'), (7.4, 10.2, 0, 0.8, 'croisee_b')], 4.9)
-            a, b = sorted((s * 8.0, s * 31.0)); self.masse(a, SUD + 5, b, 276.0, 14.2, 4.0, mur=False, faces='n')
+            # le revers de l'aile sud de la cour ; il passe au-dessus du corridor, avec son dessous : sans lui on voyait le ciel au travers
+            a, b = sorted((s * 8.0, s * 31.0)); self.pan((b, 276.0), (-1, 0), (0, 1), 0, 0, 23.0, 7.0, PIERRE, pas=30.0); self.O.boite(a + 0.3, SUD + 5.3, b - 0.3, 275.7, 0, 13.7)
+            a, b = sorted((s * 8.0, s * 39.4)); self.masse(a, SUD + 5, b, 276.0, 14.2, 4.0, z0=7.0, mur=False, faces='n')
+            a, b = sorted((s * 31.0, s * 39.0)); Q.plan([(a, SUD - 0.9, 6.95), (b, SUD - 0.9, 6.95), (b, 276.0, 6.95), (a, 276.0, 6.95)], PIERRE, (0, 0, -1), 0.7)
 
     def dome(self):
         """Le Dôme : bloc carré de 28 m à deux ordres superposés, portique sud en trois plans, tambour de douze travées et huit contreforts à colonnes

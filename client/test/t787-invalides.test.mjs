@@ -130,3 +130,10 @@ it('portail de l’église des Soldats : colonnes détachées, porte au fond, et
   }
   for (const x of [-1.7, 1.7, -4.5, 4.5, 7.3]) expect(pris(x, 268.8), `socle ${x}`).toBe(true);
 });
+
+it('au bout nord des corridors, l’aile de la cour a son revers et son dessous : ni ciel ni envers de façade au-dessus du passage', () => {
+  for (const s of [-1, 1]) for (const x of [33.2, 35, 36.8]) for (const z of [7.4, 9, 11, 13]) {
+    const h = tirer([s * x, 300, 1.7], [0, -24, z - 1.7], 60)[0], y = h && 300 - h[1] * 24 / Math.hypot(24, z - 1.7);
+    expect(y, `${s * x}, ${z} m`).toBeGreaterThan(275.5);
+  }
+});
