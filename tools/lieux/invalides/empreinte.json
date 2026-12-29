@@ -1,6 +1,6 @@
 {
  "paquet": {
-  "version": 4,
+  "version": 5,
   "constructeur": "invalides",
   "releve": {
    "bbox": [
@@ -164,6 +164,13 @@
    "main": [
     "voile"
    ],
+   "arbres_releve": [
+    -125,
+    125,
+    14,
+    480
+   ],
+   "essences": true,
    "caches": {
     "voisins": [
      "esplanade"
@@ -175,5 +182,5 @@
    }
   }
  },
- "sha256": "4513ff8f117e6983430bb5f9aa27b778a7a47bea7639574b7db52824046127c3"
+ "sha256": "a5654278497b10ff1f90a08b9863beec863cad00388173c32b81c01929c6f589"
 }

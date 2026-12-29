@@ -44,8 +44,17 @@ Refait aux flèches le 29 déc. après les notables (foule du jeu au calme) : po
 - **Canons** : dessinés sur affût, au bord du fossé (la batterie) et dans la cour, un solide chacun. Dans la cour, devant les piles : l'un d'eux, devant le milieu d'une arcade est, arrêtait 1,8 s celui qui entrait dans la galerie. Les vrais, plus serrés, sont sur des pieds.
 - **Cadrans solaires** de la cour : non dessinés, sur aucune photo regardée.
 
+## Choix de l'étape 4 (T787, arbres et vie)
+- **Aucun grand arbre au jardin nord** (photo de la façade) : les 206 points d'OpenStreetMap y sont des **ifs taillés** en cône bombé, 202 au nord (étiquettes de hauteur 5 et 2 m, en alternance, gardées telles quelles) et 4 au parvis. L'espèce n'est pas au relevé : elle vient des photos. À l'estime : largeur (trois quarts de la hauteur) et hauteur des quatre du sud (3,3 m). Avant, ces points sortaient en platanes ; les 14 cônes de la façade et les 2 du parvis, inventés, sont retirés. Un if est rentré dans sa pelouse (2,5 m au plus) quand relevé et bordure se contredisent ; deux points confondus n'en font qu'un.
+- **Copies** : `invalides_decor.py`, un modèle à trois finesses (132, puis au-delà de 13 m et de 34 m, 30 triangles), une tuile de feuillage de 256 sur le programme des troncs : aucun programme de plus. Le modèle reste sous 3 m : au-dessus, ce programme l'étire.
+- **Caméra** : dos à un if de 5 m, elle est dedans ; il s'ouvre en entier et le joueur reste en vue (regardé en jeu). D'où deux exceptions au contrôle, `camera-masse` 38,9 et `camera-coupe` 48,5 pour mille.
+- **Relevé de la Ville** : tilleuls en mail des deux côtés du parvis, platanes et essences mêlées des abords ; `style.arbres_releve` manquait, la branche écrite à l'étape 1 ne servait pas.
+- **À l'estime** : plots noirs au bord des pelouses de l'arrivée et panneau sans texte (photo), huit bancs verts (quatre devant la façade nord, quatre au parvis). Un plot n'est jamais au pied d'un if : il lui faisait un tronc.
+- **Lampadaires** : aucun au relevé dans le jardin, la cour ni le parvis ; aucun dessiné. Ceux de la rue, au nord, sont dans le cadre d'`esplanade` (T788).
+- **Visiteurs** : 52 personnes debout placées à la main (deux visites guidées, photographes, couples des galeries contre le mur du fond), prises sur les 150 du lieu ; l'axe et le passage des galeries restent libres.
+
 ## Teintes (à l'œil sur les photos, non mesurées au pixel)
-Pierre (208, 196, 170), pâle (224, 214, 192), murs du fossé (181, 168, 143), ardoise (88, 90, 95), plomb (98, 99, 101), dorures (226, 178, 66), bronze (74, 86, 70), ifs (44, 62, 40).
+Pierre (208, 196, 170), pâle (224, 214, 192), murs du fossé (181, 168, 143), ardoise (88, 90, 95), plomb (98, 99, 101), dorures (226, 178, 66), bronze (74, 86, 70), ifs (74, 98, 46), assombris au pied.
 
 ## Sources et photos
 - Musée de l'Armée : fiches « La façade nord » et « église royale », dossier pédagogique de l'Hôtel (PDF) ; Wikipédia (Hôtel et Dôme) ; Mérimée PA00088714 (non ouverte).
@@ -59,7 +68,8 @@ Pierre (208, 196, 170), pâle (224, 214, 192), murs du fossé (181, 168, 143), a
 ## Reste
 - **Étape 2, façades** : faite (choix ci-dessus).
 - **Étape 3, notables** : faite (choix ci-dessus). Non fait : grille nord plus fine, cadrans solaires, ordre corinthien des chapiteaux.
-- **Étape 4** : arbres et vie. Il reste 5 959 triangles sous son plafond de 55 000 (49 041 au pire), 8 appels sur 30, 300 548 octets sur 1 500 000, 6,6 Mio de textures sur 18.
+- **Étape 4** : faite (choix ci-dessus). Au pire 54 244 triangles sur 55 000, 27 appels sur 30, 1 276 424 octets sur 1 500 000, 11,5 Mio de textures sur 18 (compteur de `lieu.mjs`).
+- **B1262** : galerie est, en longeant le mur du fond de tout près, on bute 1,9 s sur l'angle du mur en avancée (y 213) ; rien au milieu de la galerie.
 - Toutes étapes : teintes mesurées au pixel, hauteurs marquées « à l'estime ».
 - **Raccord (T788)** : la feuille de sol d'`esplanade` va jusqu'à y ≈ 51 du repère, à plat : dans la vraie chaîne elle couvrirait le devant du fossé creusé tant que son `cadre` ne s'arrête pas à la porte. Son aire finit à 7 m de la porte. la porte est passée de (−205 ; −965) à (−196 ; −975,2) : l'aire d'`esplanade` descend 11 m plus loin au sud que prévu et ne doit pas dépasser la porte. Rebâtir `esplanade` avec `invalides` pour enfant (garder 2 400 triangles et 5 appels), ouvrir son bord sud sur le pont (x −6 à 6), ôter son bout sud (ses façades de fond sont dans l'aire d'ici : cas connu `esplanade > invalides` de `t715-murs.test.mjs`, à retirer). Ici, `sans_bout` "soe" évite l'inverse, et la carte lointaine du dôme (`dome-loin`) est dans `remplace`.
 - **Serveur** : `BORNE_M` 3 500 suffit ; `ZONES_PROTO` 16, redéploiement à la main avec la chaîne.

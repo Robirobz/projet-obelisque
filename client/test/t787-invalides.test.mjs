@@ -1,4 +1,4 @@
-// T787, étapes 1 à 3 : volumes, façades et notables d'`invalides` (façade sud du Dôme, arcades creuses et marchables, fossé creusé, palier du voile de la place).
+// T787, étapes 1 à 4 : volumes, façades, notables, ifs et vie d'`invalides` (façade sud du Dôme, arcades creuses et marchables, fossé creusé, palier du voile de la place).
 // Contre-essai : T787_PAQUET=<invalides-v1.txt sorti de Git> T787_VERSION=1, six des neuf échouent ; celui du ciel derrière l'arcade échoue sans « la joue du fond » de `invalides.py`.
 import { beforeAll, expect, it } from 'vitest';
 import * as THREE from 'three';
@@ -185,4 +185,32 @@ it('chaque canon arrête le joueur, et l’on passe entre deux canons et derriè
     expect(pris(s * x, 28.4), `canon ${s * x}`).toBe(true); expect(peint([s * x, 24, 0.86], [s * x, 29, 0.86], 6), `bouche ${s * x}`).toBeLessThan(4);
     if (x < 34) for (let y = 28; y < 38; y += 0.5) expect(pris(s * (x + 3), y), `entre ${s * x} ; ${y}`).toBe(false);
   }
+});
+
+// ---- Étape 4 : ifs, tilleuls, visiteurs. Contre-essai : le paquet v4 les fait échouer tous les trois.
+/** Repère de la simulation vers celui de la fiche. */
+const fiche = (X, Y) => [-(X + 200) * 0.93106 - (Y + 965) * 0.36488, (X + 200) * 0.36488 - (Y + 965) * 0.93106];
+const copies = nom => { const P = p.inst.find(i => i.nom === nom)?.poses ?? []; return Array.from({ length: P.length / 5 }, (_, i) => ({ X: P[i * 5], Y: -P[i * 5 + 2], ech: P[i * 5 + 4] })); };
+
+it('jardin nord : des ifs taillés, hauts et bas, chacun plein, et aucun grand arbre', () => {
+  const ifs = copies('ifs').map(c => ({ ...c, l: fiche(c.X, c.Y) })), nord = ifs.filter(c => c.l[1] < 150);
+  const bas = nord.filter(c => Math.abs(c.ech * 2.9 - 2) < 0.02), hauts = nord.filter(c => Math.abs(c.ech * 2.9 - 5) < 0.02);
+  expect(bas.length + hauts.length).toBe(nord.length); expect(Math.min(bas.length, hauts.length)).toBeGreaterThan(80); expect(ifs.length - nord.length).toBe(4);
+  for (const c of ifs) expect(p.sim.solides.some(s => staticGap(s, c.X, c.Y) <= 0), `if ${c.l}`).toBe(true);
+  for (const n of ['platanes', 'tilleuls']) for (const c of copies(n)) { const [x, y] = fiche(c.X, c.Y); expect(Math.abs(x) < 92 && y > 24 && y < 150, `${n} ${x} ${y}`).toBe(false); }
+});
+
+it("l'axe de la porte au Dôme et le fond des deux galeries restent libres de plots, de bancs, d'ifs et de gens debout", () => {
+  const gens = p.vie.gens.map(([X, Y]) => fiche(X, Y)); expect(gens.length).toBeGreaterThan(40);
+  for (const [x, y0, y1] of [[0, 42, 268], [33.8, 180, 257], [-33.8, 180, 257]]) for (let y = y0; y < y1; y += 0.5) {
+    if (Math.abs(x) > 1 || y < 150) expect(pris(x, y), `${x} ; ${y}`).toBe(false);
+    expect(gens.some(g => Math.hypot(g[0] - x, g[1] - y) < 0.7), `gens ${x} ; ${y}`).toBe(false);
+  }
+});
+
+it('les visiteurs debout sont hors de tout solide, dans la cour, les galeries, le jardin et le parvis', () => {
+  const gens = p.vie.gens.map(([X, Y]) => fiche(X, Y));
+  for (const [x, y] of gens) expect(pris(x, y), `${x} ; ${y}`).toBe(false);
+  const dans = (x0, x1, y0, y1) => gens.filter(([x, y]) => Math.abs(x) >= x0 && Math.abs(x) < x1 && y > y0 && y < y1).length;
+  expect(dans(0, 30, 170, 270)).toBeGreaterThan(14); expect(dans(32, 36, 170, 270)).toBeGreaterThan(4); expect(dans(0, 60, 40, 145)).toBeGreaterThan(6); expect(dans(0, 40, 408, 460)).toBeGreaterThan(12);
 });

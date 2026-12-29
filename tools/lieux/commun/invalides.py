@@ -10,10 +10,12 @@ import numpy as np
 import brouillon as B
 import facades as FC
 import gare as GA
+import esplanade_decor as DE
 import invalides_atlas as AT
+import invalides_decor as DI
 import zones_outils as ZO
 from invalides_dome import Dome
-from invalides_facades import ARDOISE, COUR, FOND, HAUT, IF, NORD, OR, PALE, PIERRE, PLOMB, QUAI, SALE, SUD, Facades, Feuille
+from invalides_facades import ARDOISE, COUR, FOND, HAUT, NORD, OR, PALE, PIERRE, PLOMB, QUAI, SALE, SUD, Facades, Feuille
 from invalides_notables import Notables
 from repere import Repere, oreilles
 from zones_outils import ReliefRenvoi, lin
@@ -361,21 +363,17 @@ class Invalides(Dome, Notables, Facades, B.Brouillon):
         p(-27, 409, 27, 409, 0, 1, 2.0, 0.5)
 
     def arbres_releve(self, x0, x1, y0, y1):
-        gardes = []
-        for a in sorted(self.d['ville']['arbres'], key=lambda a: (round(a['p'][1]), a['p'][0])):
-            x, y = a['p']
-            # pas de grands arbres devant la façade nord (photo de la fiche du musée), ni dans le fossé
-            if y < 14 or (abs(x) < 101 and 24 < y < NORD) or bool(au_fosse(np.array(x), y)): continue
-            if all(math.dist(a['p'], b['p']) >= 8.0 for b in gardes): gardes.append(a)
+        """Les ifs taillés du relevé d'OpenStreetMap ; de la Ville, les tilleuls en mail et le reste espacé ; rien dans le fossé ni dans les cours fermées."""
+        haut = lambda x, y: y < 14 or (abs(x) < 101 and 24 < y < 400) or bool(au_fosse(np.array(x), y)); gardes, tous = [], [a for a in self.d['ville']['arbres'] if not haut(*a['p'])]; mail = [a for a in tous if a.get('genre') == 'Tilia' and abs(a['p'][0]) < 50 and a['p'][1] > 410]
+        for a in sorted((a for a in tous if a not in mail), key=lambda a: (round(a['p'][1]), a['p'][0])):
+            if all(math.dist(a['p'], b['p']) >= 6.0 for b in gardes): gardes.append(a)
         self.d = {**self.d, 'ville': {**self.d['ville'], 'arbres': gardes}}
-        super().arbres_releve(x0, x1, y0, y1)
-        self.vertes = [c for c, _ in self.p.contours(self.p.herbe, 0.5, 25.0)]
+        super().arbres_releve(x0, x1, y0, y1); DE.mails(self, sorted(mail, key=lambda a: (a['p'][1], a['p'][0])))
+        P = PELOUSES + [miroir(P) for P in PELOUSES]; self.vertes = P; DI.meubler(self, P, DI.planter_ifs(self, P))
 
     def fond_sud(self):
         """Le parterre sud et, derrière lui, les immeubles de l'avenue de Tourville : un seul front du relevé, hauteur commune, fenêtres posées (il portait à lui seul la feuille de façades)."""
-        # parterre sud : pelouses bordées, deux ifs
         self.bordurer(PELOUSES[3]); self.bordurer(miroir(PELOUSES[3]))
-        for x in (-19.0, 19.0): self.rond(x, 426.0, 1.7, 1.2, 0, 2.0, 9, IF, ks=[0.7, 0.7, 1, 1]); self.rond(x, 426.0, 1.2, 0.1, 2.0, 4.2, 9, IF); self.solide(x, 426.0, 1.3, 1.3, 'zone-if', 3.5)
         o, t, n = (112.5, 469.7), (-1, 0), (0, -1); self.masse(-112.5, 469.7, 112.5, 482.0, 19.9, 4.5, faces='s')
         for i in range(45):
             s = 5.0 * (i + 0.5); self.rect('grand', o, t, n, s - 1.2, 0.1, s + 1.2, 3.9, 0.03, 0.85)
@@ -389,7 +387,7 @@ class Invalides(Dome, Notables, Facades, B.Brouillon):
         for (ou, mat), m in self.Q.parts.items():
             if ou in AT.EXPOSITIONS: mailles.append(dict(nom='%s-%s-%s' % (self.nom, mat, ou), mat='z-monument-%s-%s' % (mat, ou), m=m))
             else: mailles.append(dict(nom='%s-%s-%s' % (self.nom, ou, {'t111-quai': 'pierre', 'vcFlatP': 'lisse'}[mat]), mat=mat, m=m))
-        textures += AT.textures(); mats += AT.MATS
+        textures += AT.textures(); mats += AT.MATS; DI.rendre(self, mailles, textures, mats, copies)
 
 
 def construire(nom, fiche):
@@ -397,4 +395,5 @@ def construire(nom, fiche):
     if not os.path.exists(f): raise SystemExit('relevé absent : python3 tools/lieux/lieu.py %s --releve' % nom)
     d = json.load(open(f, encoding='utf-8'))
     d = {**d, 'batiments': [b for b in d['batiments'] if hors_hotel(b)], 'parties': [], 'murs': [], 'grilles': [], 'portails': []}
-    sim, vie, mailles, *reste = Invalides(nom, fiche, d).rendre(); return (sim, vie, B.CA.retirer(nom, mailles), *reste)
+    E = Invalides(nom, fiche, d); sim, vie, mailles, *reste = E.rendre(); vie['gens'] = [[*(round(v, 2) for v in E.rl.jeu(x, y)), round(h + E.rl.a, 3)] for x, y, h in DI.visiteurs()]
+    return (sim, vie, B.CA.retirer(nom, mailles), *reste)
