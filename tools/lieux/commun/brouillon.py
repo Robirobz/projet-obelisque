@@ -693,8 +693,8 @@ class Brouillon:
         if self.rl:                                                               # deux moitiés, chacune sur sa colonne de la feuille repliée
             Y = p.Y[:, None] < Fe.pli
             for Fe.cote, a, b, m in ((0, y0, Fe.pli, Y), (1, Fe.pli, y1, ~Y)):
-                sol_perce(sol, Fe.uv, [x0, x1], [(a, b)], [])
-                for ext, trous in p.contours(~p.chaussee & m, 0.4, 6.0): SL.dalles(sol, Fe, [PLN.ponter(ext, trous)], oreilles)
+                self.nappe(sol, [x0, x1], [(a, b)], [])                          # T787 : comme sans repli, un lieu peut percer son sol
+                for ext, trous in p.contours(self.hors_chaussee() & m, 0.4, 6.0): SL.dalles(sol, Fe, [PLN.ponter(ext, trous)], oreilles)
             Fe.cote = None
         else:
             self.nappe(sol, [x0, x1], list(zip(bornes, bornes[1:])), eaux)
