@@ -215,6 +215,8 @@ Restés dans leur lieu (propres à lui, ou mêlés à ses tirages) : église, se
 
 `style.institut` { `centre`, `axe` } (`commun/institut.py`, avec `fleuve`) : le palais de l'Institut, `centre` sous la coupole, `axe` le long de la façade ; atlas à lui, deux maillages. Propre à `arts`.
 
+`style.horizon_sud` (`commun/colonnade_horizon.py`, constructeur `colonnade`, sans `fleuve`) : `true` dessine en fond, sans solide, les quais, la Seine, la rive gauche et le Pont Neuf ; à ôter quand le raccord les montre.
+
 Avec `facade_seine` : `une_page` (une seule page de textures de sol). L'aire doit frôler le parapet à moins de 1,2 m (`marche-mur-invisible`) ; des boîtes tournées se recouvrent d'au moins 1,5 m.
 
 **Constructeur `republique` (T806)** : le brouillon, plus les murs dessinés au dedans de l'aire rendus solides (le café de l'esplanade, les avancées des fronts) et `solides_plus` `[[x, y, demi-long, demi-large, angle]]` (jeu) pour ce que le relevé dessine sans mur et les recoins fermés derrière les fronts (`commun/republique.py`).

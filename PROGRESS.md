@@ -9799,6 +9799,13 @@ Relevé, portes, dimensions et reste à dessiner : `docs/details-orfevres.md`. L
 - Trouvé en route : le volume du beffroi arrêtait le marcheur un mètre devant ses creux (son emprise du plan est plus large que le dessin) ; son solide commence maintenant au nu dessiné.
 - Avant (v5), après (v6) : octets 1 359 120 puis 1 413 260 ; triangles 37 797 puis 46 321 ; appels 19 puis 23 ; textures 20,8 puis 21,5 Mio (87 puis 89 %) ; caméra coupée 6,3 puis 32,3 pour mille (plafond 40). Temps par image non mesuré, iPhone non vérifié.
 
+## T823 : `colonnade`, étape 5, l'horizon au sud et le branchement des boutiques (29 décembre)
+
+- Décisions, clefs, coûts et limites : `docs/details-colonnade.md`, « Étape 5 ». Géométrie dans `commun/colonnade_horizon.py`, boutiques dans `commun/boutiques_colonnade.py`.
+- Premier essai de l'horizon à 4 041 triangles pour 2 500 permis : pignons entre maisons égales, dessus de toits et points de rive presque alignés ôtés, coupole à douze pans, arches à six et quatre pans.
+- Branchement essayé avec une devanture provisoire sur une clef puis sur les sept, vues en jeu rue de l'Amiral et sur la mairie ; ôtée, le paquet rebâti est identique à l'octet.
+- Avant (v6), après (v7) : octets 1 413 260 puis 1 482 540 ; triangles 46 321 puis 48 806 (au pire 41 173 puis 43 658) ; appels 23 puis 24 ; textures 21,5 puis 21,0 Mio. Temps par image non mesuré, iPhone non vérifié.
+
 ## T822 : `arts`, étape 1, volumes, lumière et sol (29 décembre)
 
 - `commun/fleuve.py` (nouveau) et des crochets dans `brouillon.py`, actifs seulement avec `style.fleuve`. Preuve : `colonnade` et `pontneuf` rebâtis avec l'ancien puis le nouveau `brouillon.py`, mêmes octets ; `orfevres` rebâti, identique au dépôt. Aucun lieu en jeu n'a été rebâti (relevés bruts absents).

@@ -821,7 +821,7 @@ OSM, relevé du 27 décembre 2026. **Façades et enseignes non relevées une à 
 
 ## Colonnade (`colonnade`, T823, 29 déc.)
 
-OSM du 29 décembre 2026, départagé par `qui_est_la.py` ; façades non relevées une à une, noms à l'ardoise non essayés en jeu. Hors champ : rue de Rivoli (85 à 91) et quai du Louvre (14 à 30), pour les lieux qui les longent.
+OSM du 29 décembre 2026, départagé par `qui_est_la.py` ; façades non relevées une à une, noms à l'ardoise non essayés en jeu. Clefs : `docs/details-colonnade.md`, étape 5. Hors champ : rue de Rivoli (85 à 91) et quai du Louvre (14 à 30), pour les lieux qui les longent.
 
 | Où | Métier | Réel | Jeu |
 |---|---|---|---|
