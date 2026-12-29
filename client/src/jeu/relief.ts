@@ -3,7 +3,7 @@
 // téléphone la lit sous leur position (une voiture envoie la sienne en vol, dans les champs du looping).
 import { cos, hypot, sin } from '@shared/maths';
 import { AUTOUR, planer, reliefAuto } from '@shared/car';
-import { appui, assiette, DEMI_AUTO, gradientPente, hauteurPente, pasRelief, presPente, razRelief, relief, tangageVol, tenueK, type Assiette, type Gradient, type Relief } from '@shared/pentes';
+import { appui, assiette, DEMI_AUTO, gradientPente, hauteurPente, lacher, pasRelief, presPente, razRelief, relief, tangageVol, tenueK, type Assiette, type Gradient, type Relief } from '@shared/pentes';
 import { thud } from '../audio';
 import { cars, DT, fx, meBody, walker } from './monde';
 import { carOf } from '../tuning';
@@ -66,7 +66,7 @@ export function pasEnVol(c: Auto, i: number): boolean {
 /** Après le pas d'une voiture simulée ici : sa hauteur, la pente qui la retient, l'envol et la retombée ; `gaz` : j'accélère ou je freine. */
 export function suivreRelief(c: Auto, menee: boolean, gaz = false): void {
   const s = c.s, r = reliefDe(c);
-  if (r.z === 0 && !r.air && !(gaz && presPente(s.x, s.y, AUTOUR)) && appui(s.x, s.y, s.h, DEMI_AUTO) === 0) { if (c.pose.r) poser(c, r, 0, 0); return; }
+  if (r.z === 0 && !r.air && !(gaz && presPente(s.x, s.y, AUTOUR)) && appui(s.x, s.y, s.h, DEMI_AUTO) === 0) { lacher(r); if (c.pose.r) poser(c, r, 0, 0); return; }
   if (reliefAuto(s, r, c.px, c.py, menee, DT, gaz)) {
     retombee(s.x, s.y, r.z, r.choc);
     // la caisse plonge sur ses ressorts, puis se relève

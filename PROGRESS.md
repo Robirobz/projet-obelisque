@@ -8746,6 +8746,19 @@ Autres lieux (sonde jetable, sans rien rebâtir) : à pied vers chaque boîte `z
 - Essayé : une violation réelle posée dans `server/intrus.ts` (SQL sur deux lignes, import de `pg`) fait échouer la garde, l'étape `base` et l'essai « le dépôt passe », puis retirée. `garde-base`, `garde-public`, `leaderboard`, `t727` : 72 réussis, 6 sautés (sans Postgres, avant les derniers ajouts de documentation). tsc et construction du serveur : propres.
 - Non vérifié : la règle GitHub une fois les cases cochées (Code Owners, fusion par les agents du propriétaire, Dependabot), Postgres réel, CI. Non lancé : vitest entier, rendu.
 
+## T733 — Grand Prix par la cabine orange (28 déc.)
+
+- Entrée : sixième cabine (`TOUTES_CABINES[COURSE]`, -96 ; 14), hors du rang à la demande du propriétaire ; `CABINES` garde ses cinq (essais du rang inchangés, sauf le compte des solides).
+- Circuit (`shared/gp.ts`) : stade allongé autour de l'île (axe x = -5, R 27, droites de 150 m, une chicane douce par droite), un point par mètre, piste de 10 m, barrières en boîtes jointives ajoutées à `STATICS` le temps du monde. Aucun décor de la place sur la piste (essai).
+- Course : 7 concurrents en voiture ordinaire, `stepCar` + `collideCars`. En simulation seule, les 8 voitures pilotées par la conduite automatique finissent les 3 tours en 60,4 à 69,4 s, meilleurs tours 19,5 à 21,9 s.
+- Client (`jeu/gp.ts`, `decor/gp.ts`) : les concurrents occupent les 7 premières voitures de la circulation ; circulation, voitures partagées et foule sur la piste mises de côté. Premier jet poussé (b29d082f) : le jeu ne démarrait pas (cycle d'import), corrigé par ec165be6 (`brancherGp`).
+- Regard en rendu logiciel (844×390) : entrée, grille, feux, écran de course, retour à Paris, aucune erreur de page. Draw calls au départ 104, 186 646 triangles (au retour à Paris : 50). L'écran des résultats n'a pas été vu (le joueur n'a pas fini).
+- Page : mesurée après fusion de `main` (voir le rapport).
+- Limites : pas de multijoueur ; la course attend le joueur tant qu'il n'a pas fini (bouton retour) ; pas de dégâts en course. Non lancé : vitest entier, `multi`, `regression`, `ab`, `perf`.
+
+**Grille de F1 sur les Champs-Élysées (28 déc., demande du propriétaire).** La droite ouest du stade fait un doigt dans l'axe de l'avenue : bras à y = ±6,5 (virages de 8 m, épingle de 6,5 m de rayon à x = -92), ligne à x = -67, grille derrière elle vers l'obélisque (quinconce : 3 m d'une voiture à la suivante, cases peintes), cinq feux au portique (un par seconde, `DECOMPTE` 6). La cabine n'a pas bougé (le propriétaire le permettait) : elle est déjà à la hauteur du fond de grille ; au-delà de x = -106, l'avenue est le lieu `champs`, chargé à l'approche seulement.
+- Essais : `test/gp.test.ts`, 11 sur 11 ; en simulation seule, les 8 voitures finissent les 3 tours en 91,5 à 101,1 s, meilleurs tours 29,2 à 32,7 s.
+- Regard en rendu logiciel (844 × 390) : grille, feux, départ, vue de dessus, aucune erreur de page ; 111 à 112 draw calls et 264 à 269 k triangles sur la grille (premier jet : 104 et 187 k au départ, autre vue). Page 4 356 570 octets. Temps d'image non mesuré ; pas d'iPhone ni de suite de rendu.
 ## T732 : la maison jaune du 8, rue Godot-de-Mauroy (28 déc.)
 
 - Détail, coût, pièges et reste : `docs/lieux/vignon.md`, T732. Un seul numéro, à la demande du propriétaire ; les neuf autres ne sont pas commencés dans le dépôt.
@@ -8965,6 +8978,54 @@ Paquets corrigés en place, sans rebâtir (B1041) : `louvre` v9, `tuileries` v23
 - **B1065, suite de la revue** : la référence se choisit avant de rebâtir (un paquet refait salissait le dossier et ramenait la référence à `origin/main`, le code jugé lui-même). Depuis une branche fusionnée de plusieurs commits, c'est le premier parent de la fusion qui l'a fait entrer dans la ligne principale, plus le parent de son dernier commit. `b1065-reference.test.mjs` passe de 4 à 7 cas ; les trois nouveaux échouent sur l'ancien code. Limite : une branche entrée par avance rapide n'a pas de fusion, seul son dernier commit compte.
 - Essais, tous en échec sur les anciens paquets remis à la version attendue (six échecs) ou sur `carrousel` privé de ses arceaux : `louvre.test.mjs` (deux), `t580-grilles.test.mjs` (quatre), `b1065-reference.test.mjs`. Aucun essai de rendu lancé ; temps d'image non mesuré ; rien vu sur un iPhone.
 
+## T737b — Grand Prix : largeur, monuments, public, cabine (29 déc.)
+
+(Commandée sous le numéro T737, déjà pris par trois devantures du `havre`, PR #322.) Règles et chiffres : `docs/domaines/jeu.md`, « Grand Prix ».
+
+- **Largeur :** `demi(s)` remplace la demi-largeur fixe ; 11,0 à 15,7 m de piste, huit larges et serrés en alternance, 48 % du tour au-dessus de 12,8 m. Plus proche solide restant : 0,28 m derrière les barrières. Course simulée : 338 à 375 s, meilleurs tours 112 à 124 s, aucune voiture au bord.
+- **Monuments :** le lieu `champs` rejoint les quatre autres ; il contient déjà les deux palais. 512 solides démontables retirés, dont 220 arbres. Les houppiers des jardins, fondus dans un maillage commun, restaient suspendus au-dessus de la piste : `deblai.ts` les retire aussi.
+- **Cabine :** première place, (-497, -94,5), refusée après l'avoir regardée : le lieu compte pelouses et allées du palais comme trottoir, elle était dans un jardin. Place retenue lue sur la feuille du sol : (-529,2, -97), dallage de l'avenue, à 13 m de la barrière, à plus de 5 m du trajet de tout passant.
+- **Défaut trouvé par la sonde :** ENTRER exigeait d'être sur la place (`inWorld`), donc rien ne s'ouvrait à la nouvelle cabine. Condition retirée, essai ajouté.
+- **Lieu de la cabine :** remonté sans arbres à l'aller, avec au retour, sous l'écran titre ; `refaire` (`cycle.ts`) ferme un lieu autour du joueur. Borne : 12 s, puis au retour le joueur est posé sur la place.
+- **Sonde (rendu logiciel, 844 × 390, réseau local) :** aller 3,9 s de jeu, au volant sur la grille ; retour 3,9 s, à pied devant la cabine, `champs` rouvert. Aucune erreur de page. 39 à 76 appels, 88 000 à 152 000 triangles en course ; sans le public, 0 à 4 appels et 11 000 à 22 000 triangles de moins d'une image à l'autre (son maillage : un appel, 12 577 triangles).
+- **Page :** 4 374 273 à 4 379 524 octets.
+- **Essais :** `gp`, `gp-public` (nouveau), `passage`, `zones-moteur`. Retirer `refaire` fait tomber l'essai du lieu remonté.
+- **Pas vérifié :** iPhone, temps d'image, mémoire des cinq lieux, attente du lieu sur un réseau lent, repli de 12 s dans le jeu, tests de rendu.
+
+## T736b — Grand Prix : départ bloqué, entrée directe au volant (29 déc.)
+
+(Commandée sous le numéro T736, déjà pris par les devantures HD, PR #322 : d'où le « b ».)
+
+- **Cause du blocage :** T735 avait retiré la borne de 45 s, et `gardeesPretes` rendait -1 dès qu'un seul des quatre lieux échouait : trois lieux montés, « NOUVEL ESSAI », aucun départ, sans fin. Reproduit : `etoile` en 404 pour toujours. Quel lieu échouait sur le téléphone du propriétaire, et pourquoi, n'est pas connu ; l'échec revenait sans doute vite (refus ou décodage), car un transfert lent montre « CIRCUIT n/4 » presque tout le temps (déduit, pas mesuré).
+- **Remède :** le compte et l'échec sont séparés (`gardeesPretes`, `gardeeRatee`) ; `peutPartir` (`shared/gp.ts`) : les quatre, ou 45 s de jeu et deux au moins. En dessous, « CIRCUIT INDISPONIBLE » ; « Retour à Paris » marche tout du long. Le lieu et la raison de l'échec sont à l'écran. Un nouvel essai demande le fichier sans la réponse gardée par le navigateur (`cache: 'reload'`) ; en course, il n'a plus lieu que toutes les 30 s.
+- **Entrée directe :** `direct` sur la cabine (`shared/passage.ts`), lu une fois par `stepPassage` (`finDirecte`) ; le passage finit avec l'écran titre, au volant au pas suivant.
+- **Sonde (un navigateur, rendu logiciel, 844 × 390) :** `etoile` refusé : départ sans lui, course avec trois lieux ; `etoile` retardé de 9 s : départ dès le quatrième ; « Retour à Paris » touché pendant l'attente : toute la séquence, à pied à Paris. Aucune erreur de page.
+- **Tests :** `gp`, `passage`, `zones-moteur` ; les deux essais ajoutés aux lieux et au passage échouent si l'on remet le -1, ou si l'on retire `reload`, la cadence de course ou le drapeau.
+- **Coût :** page 4 374,3 ko (gzip 2 277,5) ; aucun maillage, texture ni programme ajouté.
+- **Limites :** un lieu manquant laisse son tronçon nu ; s'il arrive en course, il se monte en roulant (temps d'image non mesuré). Non lancés : vitest entier, `regression`, `multi`, `ab`, `perf` ; iPhone.
+
+## T735 — Grand Prix : décor présent, circuit sinueux (29 déc.)
+
+Retour du propriétaire sur T734 : tout est blanc autour, et le parcours est monotone, en ligne droite.
+
+- **Cause du blanc, reproduite :** paquets servis, le décor est là tout le long du tour ; `/zones/` en 404, l'image est celle du propriétaire (23 appels, 51 283 triangles, sol nu). Les quatre lieux ne sont pas dans la page : ce sont des fichiers à côté (`rondpoint-v13`, `elysees-v13`, `georgev-v11`, `etoile-v10`). La course partait sans eux après 45 s. Pourquoi ils manquaient sur son téléphone n'est pas prouvé : copie publiée sans eux, version changée, ou réseau (un échec n'était redemandé qu'au bout de 30 s, et un serveur en ligne d'avant pouvait les refuser).
+- **Remède :** décompte tenu à zéro tant que les quatre ne sont pas montés (`stepCourse(…, pret)`), nouvel essai toutes les 4 s sans limite (`insiste`, `cycle.ts`), message « CIRCUIT n/4 » ou « NOUVEL ESSAI ». Vu en 404 : la course ne part pas, le message alterne.
+- **Piste (`shared/gp.ts`) :** ligne médiane en lacets, chaque sens à 5,6 m d'elle, arcs de rayon choisi. 2 867 m, 40 virages de plus de 12° dans les deux sens, rayon le plus court 15 m (épingle de 222° autour du Rond-Point), plus longue droite 185 m, 53 % du tour en courbe ; l'ancienne, même calcul : 2 539 m, 8 virages, 363 m, 26 %. Meilleurs tours des pilotes simulés : 89,9 à 99,8 s.
+- **Dégagement (`zones/deblai.ts`) :** 227 solides sur 2 559 retirés des paquets lus, dont 116 arbres ; le reste est à 5,52 m de l'axe au moins (muret : 5,25 m). Chaque feuille part avec l'arbre le plus proche ; les rangs taillés coupés montraient leur dedans, une face de l'arbre retiré les referme.
+- **Défaut trouvé en regardant :** avec plusieurs pas de simulation par image, un lieu dégagé se refermait avant la première image de son chantier et se rechargeait sans fin. Le dégagement est choisi avant le chantier ; `zones-moteur.test.mjs` joue trois pas par image et échouait sans cela.
+- **Coût :** rendu logiciel 844 × 390, 42 à 76 appels et 58 263 à 125 151 triangles aux onze poses du tour regardées, 92 et 147 436 pendant le montage. Page : 4 358,5 → 4 366,2 ko au premier commit, puis 1,7 ko pour le feuillage ; 4 373,5 ko (gzip 2 277,1) après fusion de `main` (4 352,5 ko, sans aucun Grand Prix : T734 n'y est pas encore). Un maillage de plus (`gp-ruban`) et une carte de 64 × 2048, aucun programme ajouté, aucune passe plein écran.
+- **Non vérifié :** temps d'image ; `regression`, `multi`, `ab`, `perf`, vitest entier non lancés ; iPhone.
+
+## T734 — Grand Prix sur les Champs-Élysées (28 déc.)
+
+Retour du propriétaire sur T733 : pas le bon lieu (sa carte : les Champs, pas un anneau autour de l'obélisque), pas les bonnes voitures (des monoplaces), pas le bon écran d'attente (arc-en-ciel hors sujet).
+
+- Circuit (`shared/gp.ts`) : Catmull-Rom centripète sur des points de passage, 2,5 km par tour : départ au-dessus du Rond-Point vers l'ouest (chaussée nord), chicanes, tour de l'Arc par la place de l'Étoile, retour par la chaussée sud, épingle à x = -971 côté Rond-Point. L'Étoile est dans le jeu (rien n'est hors jeu). 3 tours ; en simulation seule les 8 voitures finissent en 191 à 208 s, meilleurs tours 63 à 68 s.
+- Lieux : `garderZones` garde rondpoint, elysees, georgev et etoile ; le décompte attend leur ouverture (45 s au plus) ; leurs passants et voitures garées sont masqués. Deux défauts trouvés en regardant : les lieux ne se chargent pas à la finesse minimale (levé pendant la course) et le décor du GP, loin de la place, était pris pour une pièce de la place et plus dessiné (`userData.mobile`).
+- Attente : la carte de la cabine orange est à damier haut et bas, cinq feux qui s'allument, « GRAND PRIX », « TROIS TOURS DES CHAMPS-ÉLYSÉES » ; lueur sous la porte en damier.
+- Essais cassés par T733 (vus seulement en lançant ceux des modules touchés), réparés : couches de `jeu/` (`gp-etat.ts`), `t286-autos`, `voitures-t177`, `t550-portes`, `garde-boucle`, `noel-foule` (un `addEventListener` au chargement), les bouchons de `jeu/passage`, plafond de `t391` relevé à 168 000 (167 539 mesurés).
+- Regard en rendu logiciel (844 × 390, `#boucle`) : carte d'attente, grille, cinq poses le long du tour, retour à Paris ; aucune erreur de page hors le 404 de `/leaderboard` d'un serveur de fichiers. `renderer.info` : 34 à 76 draw calls et 70 à 137 k triangles en course, 89 et 161 k au retour. Page : voir le rapport. Les fichiers de domaine `jeu.md`, `voitures.md`, `performance.md`, `decor.md`, `lumiere.md` n'ont été lus que par sections.
+- Non fait : multijoueur (B1063) ; temps d'image et mémoire des quatre lieux non mesurés ; `multi`, `regression`, `ab`, `perf` et vitest entier non lancés ; pas d'iPhone.
 ## B876 : Saint-Roch, colonne Vendôme, La Foule, Force et Tendresse (28 déc., builder-visual)
 
 Paquets `rohan` v7 et `carrousel` v7. Règles et décision sur les œuvres : `docs/lieux/louvre.md`.
@@ -9072,6 +9133,50 @@ Détail dans `docs/lieux/peletier.md` (« B1080 ») et `docs/lieux/maubeuge3.md`
 - **Essais** : `t1084-bassins` (22 ; 18 échouent sur l'ancien code), `t580-bassins` resserré à 1,2 m partout.
 - **Page** : 4 347 322 à 4 347 660 octets.
 - **Pas vérifié** : iPhone, temps de calcul par pas, plusieurs téléphones, tests de rendu ; le jeu n'a pas été ouvert.
+
+## T756 — Grand Prix : feux rouges puis verts, petite carte (29 déc.)
+
+(Commandée sous le numéro T738, déjà pris par la rue de la Paix.) Règles et décisions : `docs/domaines/jeu.md`, « Grand Prix ».
+
+- **Constat :** le portique de T733 avait bien cinq feux, rouges seulement, larges de 0,7 m : 9 px depuis la dernière case de la grille, à 844 × 390. Au vert, « PARTEZ » s'affichait par-dessus.
+- **Feux :** même maillage, même matériau ; lampes rondes de 1,08 m, bas des boîtiers à 3,4 m (caméra de poursuite à 2,95 m), 340 triangles de plus par le calcul. Vert à 2 : à 1, il est terne sous la lumière du soir. Rampe de cinq pastilles à la place du bandeau jusqu'à 2,5 s après le vert.
+- **Réaction des concurrents :** 0,20 à 0,45 s. Le joueur qui part au signal prend plus de 1,5 m à chacun en une seconde (essai). Course simulée : 338 à 376 s, meilleurs tours 112 à 124 s, aucune voiture au bord (1,57 m de reste).
+- **Carte :** image de 460 × 196 px, montrée sur un quart de la largeur (142 px à 568, 211 à 844). Étirée 2,2 fois d'abord : l'aller et le retour se touchaient ; 2,6 fois et un trait plus fin les séparent.
+- **Mesures :** page 4 379 524 → 4 382 046 octets (+2 522). Sonde en rendu logiciel, voiture arrêtée sur la grille : 71 à 74 appels, 135 000 à 153 000 triangles à 844 × 390 (39 à 76 appels en T737b).
+- **Essais :** quatre des nouveaux échouent quand on retire la réaction, le vert ou le saut des dessins inutiles.
+- **Non mesuré :** temps d'image, iPhone réel, sons. La course n'a pas été conduite dans la sonde : le joueur y reste sur la grille.
+## T759 — Grand Prix : DRS, public, drapeaux, « Quitter » (29 déc.)
+
+Règle, chiffres et choix : `docs/domaines/jeu.md`, « Grand Prix ».
+
+- **Condition** : la commande disait « un adversaire derrière soi » ; retenu le mot du propriétaire et le règlement, « derrière un adversaire » (l'autre est devant, à 1 s au plus au point de détection).
+- **Réglage du gain** : la vitesse de pointe seule ne donnait rien, ces lignes droites sont trop courtes pour l'atteindre ; d'où l'accélération × 1,4 et la traînée réduite. Pointe par zone, voiture seule : 56,1 à 60,3, 47,5 à 51,6, 49,5 à 52,6, 54,7 à 60,6 m/s ; 0,15, 0,15, 0,09 et 0,28 s gagnées.
+- **Course de huit simulée** : personne hors piste (marge 1,57 m), meilleurs tours 111,9 à 124,4 s, trois tours en 338,3 à 375,7 s.
+- **Les essais mordent** : règle de l'écart ôtée, 3 échecs ; adversaire perdu, 1 ; fermeture au frein et au lever de pied, 1 ; gain, 1 ; premier tour, 1.
+- **Public** : 60 à 231 personnes et deux porteurs, 12 577 à 37 559 triangles (+ 24 982), aucun appel de plus. Le damier, d'abord 2,5 m après la ligne, était caché de la grille par le montant du portique : passé 6 m avant.
+- **« Quitter »** : le même bouton sert au festival et au monde de Noël, il y change aussi.
+- **Fusion de `main`** (T751, dix langues) : les textes du Grand Prix passent par `textes.ts` ; traductions non relues par des natifs. `texteAttente` reçoit le traducteur, `shared/` ne traduit pas.
+- **Page** : + 5 469 octets avant la fusion (4 382 046 à 4 387 515). Branche fusionnée : 4 547 575, contre 4 508 118 pour `main` seule (tout le Grand Prix).
+- **Sonde Chrome** (rendu logiciel, 844×390) : 59 à 77 appels, 145 995 à 177 276 triangles sur six vues ; bouton gris au premier tour, puis ARMÉ, APPUYEZ, OUVERT, fermé en bout de zone ; aucune erreur de page.
+- **Pas lancé** : vitest entier, suites de rendu (dont `passage.mjs` et `noel.mjs`, dont les textes ont changé), temps d'image, iPhone.
+
+**Cinq essais rouges sur GitHub (PR #335), verts sur `main` : tous venaient du Grand Prix.**
+- `sim` et `t399` : la cabine de l'avenue Winston-Churchill était dans `STATICS`, les solides de la place, hors de laquelle elle est ; les feuilles mortes s'éparpillent au pied de ces solides, donc hors de la carte. Son solide est maintenant dans son lieu (`lirePaquet`).
+- `lieu` (`champs`, mur invisible, 22 cases) : même solide, et le banc d'essai ne montait pas les cabines que la page dessine. `place()` (`test/lieu/monde.mjs`) les monte ; aucune exception, aucun seuil touché.
+- `noel-foule` : la petite carte créait un canevas dès l'import. Elle se trace à la première course, écran noir.
+- `zoom` : vrai défaut, le tableau d'arrivée ne pouvait pas défiler au doigt (`touch-action`).
+- Attentes changées : `passage.test.ts` recompte les cinq cabines de la place, comme sur `main` ; `gp.test.ts` cherche le solide dans le lieu et non plus dans la place.
+- **Le trajet à pied, jamais essayé avant** : `gp-cabine.test.mjs`, 519 m de la porte des Champs-Élysées à la cabine et retour, vrai moteur des lieux, aucun arrêt.
+- **Sonde Chrome** (rendu logiciel) : la même marche dans le jeu, touche avant tenue, bouton ENTRER affiché devant la porte, un toucher, au volant sur la grille.
+
+**Les drapeaux s'agitent (B1126, même jour).** La tâche s'appelait T757 dans les commits déjà poussés : numéro pris aussi sur `main` par la PR #334, donc T759.
+- **Geste** : épaule ± 0,34 rad, poignet ± 0,5 rad en léger retard, 4,3 rad/s ; tissu intégré en huit pas le long de sa longueur (la formule `DIRECTION` est lue telle quelle par le shader et par l'essai).
+- **Premier essai trop petit** : depuis la dernière case, le vert, 5 m après la ligne, était caché par le montant du portique, et les drapeaux de 1,2 × 0,9 m se perdaient. Passés à 1,6 × 1,2 m, le vert 14 m avant la ligne, le damier 9 m.
+- **Mesuré dans l'essai** : au plus 0,142 m par pas au bout du tissu et 0,123 m au bout de la hampe, arrêt et reprise en plein geste compris ; le tissu ne descend pas sous 2,77 m. 232 spectateurs (un de plus, place libérée).
+- **Les essais mordent** : hampe tournée autour de l'épaule, 2 échecs ; arrêt net, 1 ; drapeaux intervertis, 1.
+- **Page** : 4 550 739 à 4 554 762 octets (+ 4 023), après fusion de `main`.
+- **Sonde Chrome** (rendu logiciel, 844×390) : grille au repos, vert agité, damier agité au troisième tour, de la caméra du jeu ; aucune erreur de page.
+- **Pas lancé** : vitest entier, suites de rendu, temps d'image, iPhone.
 
 ## T741 : le dedans des devantures partagé par métier (29 déc., builder-devanture)
 
@@ -9334,3 +9439,36 @@ Demande du propriétaire : que l'échange à 12 m se voie moins, sans alourdir l
 - **Défauts trouvés en regardant** : store pris pour la menuiserie (elle virait au rouge) ; normales des faces du dehors tournées vers le mur, donc bandeau violet au Pot-au-Feu ; moulure cuite en trait sombre sous LAND&DONKEYS et au-dessus d'EDENNE ; bandeau d'un autre ton que la carte du nom, à cause des couleurs des voisins mêlées par le WebP au ras de la tuile (lire 2,5 texels plus loin).
 - **Automatique** : `lieu.py --metier <métier>` ; une version en ligne dont le paquet change monte seule, en `--pres` aussi (ferme B1106). Essais `t749` (dernier) et `t758` : ce dernier tombe si seul le paquet du métier change, si le paquet du lieu est l'ancien, si une joue manque (les trois cassés exprès).
 - **Nuit** : tous les lieux sont fermés la nuit, aucune boutique n'est dessinée ; pas de photo possible.
+## T760 : écran de chargement, une seule barre et des phrases entières (29 déc.)
+
+- **Phrases** : la bande de douze lignes glissait dans sa fenêtre, d'où deux phrases tranchées pendant 320 ms. Même animation unique, mais fondu : éteinte en 180 ms, changement de ligne pendant 40 ms à opacité 0, allumée en 180 ms. La treizième ligne (copie de la première) n'a plus lieu d'être. Fil principal bloqué 6 s, tout le reste figé : 43 images distinctes (Chrome), les fondus continuent. Les 63 phrases tiennent dans la fenêtre à 568, 667, 390 et 320 px de large (marge la plus faible 0,4 px).
+- **Rue** : `.rue` remplace la barre et les pièces `so1`, `so2`. Une variable `--p` déplace ensemble le bitume et la voiture. Départ et drapeau comptés depuis les bords et les encoches : voiture entière au départ (4 px du bord à 568 x 250, 64 px avec des encoches simulées de 59 px à 844 x 340), arrêtée 1 px avant le drapeau dans les deux cas. Trois voitures d'ambiance retirées ; trottinette et voiture du looping gardées, hors de la chaussée. Joints de pavés sous la rue retirés : ils passaient derrière les phrases.
+- **Coût** : page 4 554 762 → 4 554 370 octets (-392 ; -38 en gzip), rien à télécharger. Temps par image non mesuré.
+- **Vu** (Chrome, rendu logiciel) : 667 x 311, 844 x 390, 932 x 430, 956 x 370, 390 x 844 à 5, 50 et 95 % ; panne, lent, mouvement réduit ; page construite chargée en entier.
+- **Essais** : deux nouveaux, vus rouges avec l'ancien glissement, une barre séparée remise, une voiture d'ambiance remise. **Pas vérifié** : iPhone, WebKit, tests de rendu, vitest entier.
+## B1128 : suites de la relecture du saut hors du verre (29 déc., builder-gameplay)
+
+- **Les six constats sont vrais**, vérifiés sur la base 3fc2f434 avec les scripts de la relecture et les miens.
+- **Fil jusqu'au jeu** : `client/test/b1128.test.ts` conduit par le vrai `step` de `jeu/pas.ts`. Rouge si le troisième argument de `suivreRelief` disparaît, rouge si la garde `presPente` de `relief.ts` disparaît.
+- **0,6 s d'affilée** : `lacher` (`pentes.ts`) remet le compte à zéro, aussi dans la sortie anticipée de `suivreRelief`. Appuis de 10 pas sur 70 en (1207,47 ; 43,22) : jamais de saut en 25 s ; sans le correctif, saut au pas 846.
+- **Plus rare** : `sortSeule` trace dix arcs ; si l'un sort la voiture, le saut attend 2 s au lieu de 0,6. Un refus net aurait enfermé quelques voitures (tracé sans pente ni élan, faux pour 1 à 4 sur 104).
+- **Plus court** : la moto accepte une place dont elle repart en braquant. Pour les voitures, impossible : côté bassins, la place libre la plus proche hors du verre est à 20 à 24,5 m, et 91 sauts du verre sur 112 n'ont aucune commande tenue qui sorte en 2,5 s. Vol à 14 m/s au lieu de 10, donc plus bas en médiane.
+- **Coût** : la recherche avance de 2 m de rayon par pas (`PART`).
+
+| 1 465 conduites au hasard de 15 s, commande changée toutes les 4 s | avant | après |
+|---|---|---|
+| sauts (dont du verre) | 159 (112) | 139 (105) |
+| inutiles : une autre commande sortait en 2,5 s (dont du verre) | 55 (21) | 37 (16) |
+| distance médiane / maximale (m) | 19,6 / 25,1 | 17,0 / 25,1 |
+| dont moto, médiane (m) | 20,0 | 11,1 |
+| sommet médian / maximal (m) | 5,3 / 10,0 | 3,1 / 11,2 |
+| pas le plus cher, saut ou recherche (ms) | 4,82 | 1,82 |
+| plus long pas inexpliqué (m) | 0,150 | 0,150 |
+
+  Commande changée toutes les 1,5 s : 145 sauts dont 61 inutiles avant, 116 dont 39 après ; distance médiane 16,6 puis 19,0 m (les sauts évités étaient les courts) ; pas inexpliqué 0,189 m dans les deux cas.
+- **Essai de coût** (`b1111`) : solides lus au pire pas d'un saut tenu 245 419 puis 114 476 ; recherche vaine 33 013 puis 6 339. Rouge sur l'ancien code pour le premier ; le second a un plafond de 15 000, sous l'ancienne valeur.
+- **Caméra** : `camVite` gardait la vitesse de la dernière conduite ; elle repart de celle de la voiture où l'on monte. Essai par lecture du source de `rendu.ts` seulement, pas vu dans le jeu.
+- **`deloge`** : phrase de `voitures.md` corrigée, comportement inchangé. Départ enfoncé dans la grille fermée des Tuileries : jusqu'à 4,99 m en un pas.
+- **Page** : 4 511 125 à 4 511 727 octets.
+- **Reste** : 37 sauts inutiles (même commande tenue 2 s, ou moto qui aurait glissé du verre) ; sommet maximal un peu plus haut qu'avant.
+- **Pas vérifié** : iPhone, tests de rendu, temps par image, plusieurs téléphones, toute la suite vitest (GitHub).

@@ -20,6 +20,7 @@ import { buildLointain } from '../../src/lointain';
 import { PLIS, riveLoin } from '../../src/decor/rive-loin';
 import { vendomeLoin } from '../../src/decor/vendome-loin';
 import { Decor } from '../../src/decor/contexte';
+import { cabines } from '../../src/decor/cabines';
 import { materiauxPalais, palais } from '../../src/decor/palais';
 import { SH } from '../../src/soleil';
 
@@ -87,7 +88,7 @@ export function nomsPlace() {
   const source = [...fs.readdirSync(path.join(src, 'decor')).filter(f => f.endsWith('.ts')).map(f => path.join('decor', f)), 'lointain.ts'].map(f => fs.readFileSync(path.join(src, f), 'utf8')).join('\n');
   return new Set([...noms, ...[...source.matchAll(/\.name = '([^']+)'/g)].map(m => m[1])]);
 }
-/** Les pièces de la place autour des sorties (lointain et palais), dans la scène du jeu : [nom, géométrie en repère du monde]. */
+/** Les pièces de la place autour des sorties (lointain, palais) et les cabines, dans la scène du jeu : [nom, géométrie en repère du monde]. */
 export function place() {
   if (pieces) return pieces;
   const avant = { document: globalThis.document, location: globalThis.location };
@@ -97,7 +98,8 @@ export function place() {
     buildLointain(scene, SH, 0xc4d4e4, OSM_REF.south.bankY, OSM_REF.south.farBankY); riveLoin(scene); vendomeLoin(scene);
     const d = new Decor(new THREE.Scene(), null);
     d.skyTex = new THREE.CanvasTexture(document.createElement('canvas')); d.sunDir = new THREE.Vector3(-0.6, 0.5, 0.6).normalize();
-    materiauxPalais(d); palais(d);
+    // les cabines aussi : celle du Grand Prix, dessinée par la page, est dans un lieu (T737b)
+    materiauxPalais(d); palais(d); cabines(d);
     pieces = [];
     noms = new Set();
     for (const s of [scene, d.scene]) { s.updateMatrixWorld(true); s.traverse(o => {

@@ -12,6 +12,7 @@ dans nos T20 (coup de pied), T19 (riposte), T16 (détails) et T17 (conduite au j
 Dans le texte des rangées `-main`, les numéros sont ceux de `main` d'avant la fusion.
 
 ## Done (one line per merged task, newest first)
+- 29 Dec: B1111, B1125 (PR #336, reviewed: no regression): no hitch on a bounce, a car always leaves the Louvre glass, no rearing. Left: B1128. Not run: rendering tests, iPhone, several phones.
 - 29 Dec: B1070, B1100, B1101 (PR #330, reviewed: no regression): Louvre view over the closed quay gate, falls into the basins, Magenta corner. Left: B1111, B1125. Not run: rendering tests, iPhone.
 - 29 Dec: T751, the interface in ten languages following the browser (PR #327), then the display and wording fixes of its review (fractions and units in Arabic, menu track names, cut titles, button labels, rules under the buttons). Left: native proofreading, his iPhone, rendering suites not run.
 - 29 Dec: T741, T742: inside of the high definition shop fronts shared by trade (`metier-boulangerie-v1`), worn by the Paulo of `havre` and of `malesherbes` (`docs/lieux/devantures-hd.md`). Reviewed: nothing blocking. Not run: rendering tests, frame time, iPhone, night.
@@ -377,6 +378,14 @@ Details of each finished task in `PLAN-archive.md` (`grep -n '^| T7 ' PLAN-archi
 
 ## Log (newest first; one line per finished task or decision: date, who, what)
 
+- 29 déc., builder-visual : T759 (d'abord T757) à relire, Grand Prix : DRS derrière un adversaire (quatre lignes droites, pas au premier tour), 231 spectateurs, deux porteurs de drapeau, bouton « Quitter » ; `main` fusionnée dans la branche (textes du Grand Prix en dix langues).
+- 29 déc., builder-visual : T756 à relire, Grand Prix : cinq feux rouges puis verts au portique et en haut de l'écran, petite carte translucide du circuit.
+- 29 déc., builder-visual : T737b à relire, Grand Prix : piste élargie par endroits, tour par le Petit et le Grand Palais (3 835 m), 60 spectateurs, cabine sur le trottoir à la ligne de départ.
+- 29 déc., builder-gameplay : T736b (Grand Prix) à relire : attente des lieux bornée à 45 s, entrée directe au volant.
+- 29 déc., builder-visual : T735 à relire, Grand Prix : la course ne part plus sans ses quatre lieux (le monde blanc) et le circuit serpente (2 867 m, 40 virages, épingle au Rond-Point).
+- 28 déc., builder-gameplay : T734 à relire, Grand Prix refait sur les Champs-Élysées (2,5 km, monoplaces, attente à damier) ; essais cassés par T733 réparés.
+- 28 Dec, builder, T733: owner asked for an F1 grid on the Champs-Élysées: the circuit now runs along the avenue axis (hairpin beside the cabin), staggered painted grid, five-light gantry.
+- 28 Dec, builder, T733 (status `review`, branch `claude/nifty-edison-uafgei`): Grand Prix world through a sixth cabin at the bottom of the Champs-Élysées, solo with 7 AI cars; multiplayer left (B1063).
 - 29 Dec, builder, T751 (status `review`, branch `claude/exciting-wright-6yevty`): interface in ten languages following the browser (owner added ar, zh, hi, pt, ru while the task ran); map, world and pseudos unchanged.
 - 28 Dec, builder, T721 (status `review`, branch `claude/zen-ptolemy-s1p9mc`): the owner's words overturn « No teleport » and « never the secret on the map », for the two entrances only.
 - 27 déc. (checker-merger) : `main` fusionné dans la branche de la rue La Fayette et de la rue de Maubeuge. Numéros de la branche déjà pris par `main`, changés : T627→T710, T628→T711, T629→T712, T630→T713, T631→T714, T632→T715 ; B943→B1010, B948→B1011, B952→B1012, B987→B1013, B988→B1014, B990→B1015, B991→B1016, B992→B1017, B993→B1018, B996→B1019, B997→B1020.
@@ -1696,8 +1705,14 @@ les notes ci-dessous disent l'état de chacun avant la réunion.
 | T655 | `maubeuge3` v8, in play, linked to `maubeuge2` and `maubeuge4` (`maubeuge3.md`) | done | builder-visual | T710 |
 | T656 | `maubeuge4` v5, in play, up to the viaduct (`maubeuge4.md`) | done | builder-visual | T710 |
 
+## Backlog fermé le 29 déc. (T759, PR #335)
+
+| B1126 | (T759) les deux drapeaux du Grand Prix s'agitent (un maillage et un appel de dessin de plus, `decor/gp-drapeaux.ts`). iPhone et temps d'image non vérifiés | done |
+
 ## Backlog fermé le 29 déc. (PR #330, relue)
 
 | B1070 | (B1066) quai vu porte fermée : lanternes, statues, passage piéton, fonte verte (`louvre` v11 ; reste 202 triangles, 0 appel). iPhone, nuit, temps d'image non vérifiés | done |
+| B1111 | (B1100) Finding the free place of a bounce: 40 to 65 ms at the Louvre, now under 2 ms, same places over 4,992 flights. Not seen on an iPhone | done |
+| B1125 | (B1100) A car could stay trapped on the Louvre glass or between two basins, and reared 50 degrees on a small bounce: it hops free after 0.6 s of throttle or brake (away in 5 s at most), stays near level, no 28 m jump. Not seen on an iPhone | done |
 | B1101 | (B1081) Magenta corner: same façades, `maubeuge4` open or not (`maubeuge3` v15, `maubeuge4` v12; 36 calls, 49,671 triangles). iPhone, night, frame time not verified | done |
 | B1100 | (B1091) A car landing in a Louvre basin jumped up to 3.6 m in one frame: the bounce now follows a flight checked to arrive, pushes in the air are spread over frames, cars and rides. Not seen on an iPhone | done |
