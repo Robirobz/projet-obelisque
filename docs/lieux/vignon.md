@@ -134,7 +134,7 @@ Mêmes numéros de paquets que T709 (jamais publiés) : `vignon` v8, `madeleine`
 
 ### Passe 2 (28 déc.) : les devantures de Tonegawa et du Beckett
 
-Le propriétaire a refusé la passe 1 : ce qui compte est la police, les couleurs et la forme des vitrines en gros, ni l'immeuble, ni la place exacte, ni les vraies largeurs. Il a approuvé la passe 2 ; la méthode est dans `devantures.md`. Les deux devantures ont leur dessin à elles, `tools/lieux/commun/devantures_mauroy.py` (`FACADES` : clef de `LISTE` → fonction) ; l'immeuble ne change pas, sauf la porte, remise entre les deux boutiques, et le 8 de sa plaque, peint dans la feuille : en pavés superposés il se lisait « E » ou « 3 » de biais.
+Le propriétaire a refusé la passe 1 : ce qui compte est la police, les couleurs et la forme des vitrines en gros, ni l'immeuble, ni la place exacte, ni les vraies largeurs. Il a approuvé la passe 2 ; la méthode est dans `devantures.md`. Les deux devantures ont leur dessin à elles, `tools/lieux/commun/numeros/godot_008.py` (`FACADES` : clef de `LISTE` → fonction ; outils dans `devantures_outils.py`, T747 : paquet identique à l'octet) ; l'immeuble ne change pas, sauf la porte, remise entre les deux boutiques, et le 8 de sa plaque, peint dans la feuille : en pavés superposés il se lisait « E » ou « 3 » de biais.
 
 | | Tonegawa | Le Beckett |
 |---|---|---|

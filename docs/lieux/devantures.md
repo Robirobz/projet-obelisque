@@ -52,7 +52,15 @@ Puis ce qui la rend unique : enseigne qui dépasse sur la rue, poteaux blancs, s
 - Capture l'avant à la caméra du jeu, de face et de biais à 8 m : `npm run check -- --lieu <lieu> --images --vue x,y,cap`. Note les poses.
 
 **Construire**
-- Un seul fichier : `tools/lieux/commun/numeros/<rue>_<numéro>.py`. Modèle : `godot_008.py`. Il porte les lignes, le dessin, les plaques et la vue lointaine de ses boutiques ; il est trouvé tout seul. Les outils de dessin sont dans `devantures_outils.py` : s'il t'en manque un, écris-le dans ton fichier et dis-le.
+- Un seul fichier : `tools/lieux/commun/numeros/<rue>_<numéro>.py`. Modèle : `godot_008.py`. Il porte les lignes, le dessin, les plaques et la vue lointaine de ses boutiques ; il est trouvé tout seul. Les outils de dessin sont dans `devantures_outils.py` : s'il t'en manque un (ou une lettre à la plume), écris-le dans ton fichier et dis-le.
+- Ce qu'il doit donner (sinon la construction s'arrête et le dit) :
+  - en tête, les cinq lignes par boutique ;
+  - `LIEU = 'vignon'` ;
+  - `FACADES = {clef: dessin(F, s0, s1, H)}` et `LOIN = {clef: bandes}`, les mêmes clefs (vides si aucune boutique n'a de dessin à elle) ; une bande est (bas, haut ou `None`, saillie, teinte) ;
+  - `images()` : {nom: plaque}, noms préfixés par le numéro (`godot012-nom`) ; blanc, gris ou teinte unie : `uni(couleur)`, posé par `aplat(F, …, 'godot012-blanc')` (une teinte de sommet sort bien plus sombre) ;
+  - au besoin `LIGNES = {clef: ligne}`, une ligne écrite comme dans `LISTE` de `boutiques_vignon.py`. Clef de `LISTE` : la ligne est reprise à sa place (successeur : autre clef et autre nom dans la ligne ; devanture neutre : nom `''`). Clef nouvelle, la même dans la ligne : boutique ajoutée. Les autres boutiques ne changent ni de lettres, ni de porte, ni de décor ; deux voisines qui se recouvrent sont raccourcies.
+- Deux numéros qui prennent la même clef ou le même nom d'image : la construction s'arrête et nomme les deux fichiers.
+- Rebâtir (environ 25 s, relevé déjà là ; sinon `--releve`) : `python3 tools/lieux/commun/boutiques_vignon.py` (récrit `style.commerces` de la fiche, obligatoire après une ligne ajoutée, renommée ou élargie), puis `python3 tools/lieux/lieu.py vignon`. Voir les plaques seules : `python3 tools/lieux/commun/devantures_outils.py vignon planche.png`.
 - Une fonction de dessin par boutique, pas la devanture générique recolorée.
 - Lettres dessinées par nous, dans le genre de l'original, jamais le logo copié. Noms : `docs/lieux/enseignes.md` (petit indépendant : son vrai nom ; marque : une ou deux lettres d'écart).
 - Budget : pas un triangle de plus que l'ancienne devanture ; au plus 10 ko et 0,4 Mio de textures par boutique (l'essai : 14 triangles de moins, 19 ko et 0,7 Mio pour deux). Rends sur des détails de la devanture qu'on ne voit pas de la chaussée.
@@ -74,5 +82,5 @@ Puis ce qui la rend unique : enseigne qui dépasse sur la rue, poteaux blancs, s
 - **Couleurs** : une teinte de sommet sort bien plus sombre en jeu que la même peinte dans la feuille (blanc : 122 contre 200 sur 255), et la feuille tire un peu au bleu. Peindre blancs et gris dans la feuille (`aplat`). La photo et le jeu n'ont pas la même lumière : comparer le rapport entre deux teintes (bandeau sur panneau : 0,80 des deux côtés), pas les valeurs.
 - **Lettres** : traits écrits dans le code (`PLUME`), plus de 80 texels par mètre, sans étirement. Petits caractères peints dans la feuille : en pavés superposés, un « 8 » se lisait « E ».
 - **Rebâtir un lieu** peut déplacer des bornes (T710) : regarder qu'aucune ne tombe sur une voiture garée ; sinon `sans_potelets` dans la fiche.
-- **Autre lieu que `vignon`** : `boutiques_vignon.py` montre où brancher `numeros/` ; à faire une fois par lieu, avant de lancer les dessinateurs.
+- **Autre lieu que `vignon`** : `boutiques_vignon.py` montre où brancher `numeros/` (`numeros.charger('<lieu>')`, `appliquer`, `images`, `facades`, `loin`) ; à faire une fois par lieu, avant de lancer les dessinateurs. Essai : `t747-numeros.test.mjs`.
 - **Photos** : rues sans vue à 360° possibles ; l'outil le dit. Son numéro est celui de l'adresse : la boutique peut être un peu à côté.
