@@ -128,7 +128,7 @@ Read in full before editing the paths that the table of `CLAUDE.md` sends here. 
 - `contacts.ts` (in `shared/`: free car against AI car, car against a lying body), `jeu/contacts.ts` (the step that applies them)
 - `dommages.ts` (in `shared/`: what breaks on a car, obstacles, damaged driving, bat rules), `battes.ts` (the bat mesh, one instanced draw call while a bat is held, none otherwise), `jeu/batte.ts` (bat swing, target, relay), `jeu/actions/batte.ts` (button and key)
 - `effects.ts` (tyre smoke and wheel dust in one instanced mesh, skid marks as fading ribbons, T244)
-- `shared/car.ts` (the car model), `shared/traffic.ts` (AI cars on the lanes), `shared/demi-tour.ts` (T788: their U-turn on the bridge), `jeu/voiture.ts` (entering and leaving); parked cars and lanes are in `shared/world.ts`.
+- `shared/car.ts` (the car model), `shared/traffic.ts` (AI cars on the lanes), `demi-tour.ts` (`shared/`, T788: their U-turn on the bridge), `jeu/voiture.ts` (entering and leaving); parked cars and lanes are in `shared/world.ts`.
 
 ## Checks
 

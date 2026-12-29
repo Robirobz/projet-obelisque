@@ -15,7 +15,7 @@ beforeAll(() => {
 });
 afterAll(() => vi.unstubAllGlobals());
 async function attendre(niveau: number) {
-  for (let i = 0; i < 180; i++) { t += DT; pasZones(t, 0, -160, 0, -2, true, false, [], niveau); stepClosures([], DT); if (i % 6 === 0) await new Promise(r => setImmediate(r)); }
+  for (let i = 0; i < 180; i++) { t += DT; pasZones(t, 0, -160, 0, -2, true, false, [], niveau); stepClosures([], DT); if (i % 6 === 0) await new Promise(r => setTimeout(r)); }
   return { etat: etatZones().find(z => z.nom === 'bourbon')!.etat, demandes: demandes.filter(u => u.includes('bourbon')).length };
 }
 it('le pont suit le niveau du serveur', async () => {

@@ -1,6 +1,6 @@
 {
  "paquet": {
-  "version": 6,
+  "version": 7,
   "constructeur": "bourbon",
   "releve": {
    "bbox": [
@@ -151,5 +151,5 @@
    ]
   }
  },
- "sha256": "6c47f20a3a6d270fbce6bd9746170b70f02667e108b11c6fea13702eb1f7ee9b"
+ "sha256": "c53c7fbf011d84cf6799a53c0874778e441164d848e0cfae268c1d5607cd5e7b"
 }

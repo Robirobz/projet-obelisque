@@ -302,6 +302,8 @@ class Bourbon(BR.Brouillon):
 
     def immeubles_pierre(self):
         self.monuments(); self.pont(); self.quais(); super().immeubles_pierre()
+        # B1199 : décroché de 1,35 m d'un immeuble du bout ouest, trop court pour recevoir un front : on voyait le ciel au travers
+        a, b, h = (-261.65, -504.7), (-262.9, -505.2), FC.haut_maison(3); self.nu.plan([(*a, 0.0), (*b, 0.0), (*b, h), (*a, h)], PIERRE, (-0.37, 0.93, 0))
 
     def _matieres(self, mailles, textures, mats, copies):
         super()._matieres(mailles, textures, mats, copies); nom = self.nom; BD.effacables(mailles, copies)

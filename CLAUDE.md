@@ -11,7 +11,7 @@ Read this first. With `docs/domaines/`, it records what we are building, why eac
 5. Adding a place: skill `ajouter-un-lieu`. Building it: `zones.md` in full, the needed sections (grep) of `decor.md`, `lumiere.md` and `performance.md`.
 6. **Shop fronts of a street, redone or new: always `builder-devanture-simple`**, one per number (owner, 29 Dec): `docs/lieux/devantures.md`.
 
-| If you touch these paths | Read this file first, in full |
+| If you touch | Read this first, in full |
 |---|---|
 | `client/src/neige.ts`, `client/src/equipement.ts`, `client/src/scene.ts`, `client/src/decor/`, `client/src/facades.ts`, `client/src/lointain.ts`, `client/src/ornements.ts`, `client/src/sculpture.ts`, `client/src/pierre.ts`, `client/src/marks.ts`, `client/src/saison.ts`, `client/src/temporaire.ts`, `client/src/sol-vie.ts`, `client/src/densite.ts`, `shared/world.ts`, `shared/map-data.ts`, `shared/marks-data.ts`, `shared/furniture-data.ts`, `shared/deux-roues.ts`, `tools/map/`, `tools/arbres/` | `docs/domaines/decor.md` |
 | `client/src/soleil.ts`, `client/src/contact.ts`, `client/src/porteurs.ts`, `client/src/decor/ciel.ts`, `client/src/decor/sol.ts`, `client/src/decor/sol-texture.ts`, `client/src/sol-vie.ts`, `client/src/decor/sud.ts`, `client/src/decor/nuit.ts`, `shared/nuit.ts`, `client/src/ornements.ts`, and any light, shadow, reflection, material or colour, anywhere | `docs/domaines/lumiere.md` |

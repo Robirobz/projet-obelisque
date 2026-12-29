@@ -47,3 +47,10 @@ it('trois péniches au ras de l’eau, au nord du quai, leur timonerie plus haut
   const m = p.mailles.filter(q => /mobilier/.test(q.nom)).flatMap(q => suite(q.att.position.a, 3)).map(([x, h, z]) => [x, -z, h]);
   for (const x of [-113, -158, -213]) { const b = m.filter(q => Math.abs(q[0] - x) < 16 && q[2] < -1.8 && q[2] > -3); expect(b.length, `coque ${x}`).toBeGreaterThan(8); const haut = Math.max(...m.filter(q => Math.abs(q[0] - x) < 19 && q[1] > Math.min(...b.map(v => v[1])) + 2.2 && b.some(v => Math.hypot(v[0] - q[0], v[1] - q[1]) < 3)).map(q => q[2])); expect(haut).toBeGreaterThan(1.4); }
 });
+
+it('B1199 : l’immeuble du bout ouest est fermé à son décroché (le ciel se voyait au travers)', () => {
+  const m = p.mailles.find(q => q.nom === 'bourbon-palais'), P = suite(m.att.position.a, 3), T = suite(m.idx.a ?? m.idx, 3);
+  const pres = T.map(t => t.map(i => P[i])).filter(t => t.every(([x, , z]) => x > -263.1 && x < -261.4 && -z > -505.4 && -z < -504.5)), dans = (k, f) => f(...pres.flat().map(q => q[k]));
+  expect(pres.length).toBe(2); expect(dans(1, Math.min)).toBeLessThan(0.05); expect(dans(1, Math.max)).toBeGreaterThan(9);
+  expect(dans(0, Math.min)).toBeLessThan(-262.8); expect(dans(0, Math.max)).toBeGreaterThan(-261.75);
+});

@@ -66,7 +66,7 @@ Dans le code, x = −v (positif vers l'ouest, côté Fabert). Tout est dans `too
 - **Arbres** : le dessus de la nappe basse part partout, la carte du coeur dès deux voisins à moins de 10,5 m, une charpentière dès quatre (`alleger_houppiers`) : 13 380 triangles, puis 10 128, haies de la terrasse et du jardin comprises.
 - **Budget** (`lieu.mjs`, au pire) : 45 306 triangles, 30 appels, 1 749 284 octets, 17,6 Mio de textures. **Il reste 1 694 triangles et 1 appel à l'étape 4** sous les plafonds de T785 (47 000 et 31) : à reprendre dans les reliefs de Fabert (3 418 triangles au nord) ou `murs-dos` (3 649).
 - **Limites** : pierre unie des hôtels, moins fouillée de près que les façades peintes voisines ; ministère et pont Alexandre III toujours « à faire ».
-- **Fente claire** entre deux immeubles, de (−262 ; −450) vers le sud : elle n'est pas d'ici. Vérifié dans la scène : les deux bords sont `bourbon-murs-dos`, et derrière on voit le panorama ; trou vers x −263 à −261, y ≈ −505, visible tant qu'`esplanade` est fermé. À boucher dans `bourbon` (B1199).
+- **Fente claire** entre deux immeubles, de (−262 ; −450) vers le sud : elle n'est pas d'ici. Vérifié dans la scène : les deux bords sont `bourbon-murs-dos`, et derrière on voit le panorama ; trou vers x −263 à −261, y ≈ −505, visible tant qu'`esplanade` est fermé. Bouché dans `bourbon` v7 (B1199, T788).
 - Essai : `client/test/t785-notables.test.mjs` (7, tous rouges sur le paquet v3).
 
 ## Raccord (T788)
@@ -83,5 +83,4 @@ Dans le code, x = −v (positif vers l'ouest, côté Fabert). Tout est dans `too
 ## Backlog
 
 - B1181 : T784 : le brouillon genre `rue` ne rend pas solide un bâtiment compris dans l'aire (contourné dans `tools/lieux/commun/esplanade.py`, `arbres_releve`) : le faire dans `brouillon.py`.
-- B1199 : T785 : `bourbon-murs-dos` a une fente vers (−262 ; −505), vue de (−262 ; −450) quand `esplanade` est fermé : prolonger un des deux pans.
 - B1185 : T785 : d'`esplanade`, le pont Alexandre III ne se lit pas : le dessiner au lointain ou au raccord.

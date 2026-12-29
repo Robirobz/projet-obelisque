@@ -9901,3 +9901,4 @@ Ce qui est dessiné, photos vues et estimes : `docs/details-esplanade.md`, « É
 - Carte : le nom de plus a déplacé l'échelle d'essai et montré un clignotement qui existait déjà sans `bourbon` (Place des Pyramides à 0,114, place Vendôme à 0,148, tout le centre à 0,157 px/m). Corrigé dans `placer`, essai ajouté, aucun essai assoupli.
 - Images : l'écart de clarté du sol entre porte fermée et ouverte vient des ombres de nuages, qui glissent (T436) ; le ciel est identique au pixel.
 - Restent, deuxième brief : traversées et essais. Aucun essai de rendu lancé.
+- **B1199, fente du bout ouest** : un décroché de 1,35 m, entre (−261,65 ; −504,7) et (−262,9 ; −505,2), n'avait pas de front. Premier essai par `style.fonds` : fente fermée mais une pointe claire dépassait du toit, vue sur la planche avant/après. Retenu : un mur nu dans `bourbon.py`. Paquet v7, 1 354 168 octets (+60), 2 triangles. Essai ajouté à `t783-decor`, en échec sur le paquet v6.
