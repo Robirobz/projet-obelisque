@@ -6,18 +6,18 @@ import { groundAt } from '@shared/world';
 import { G } from '@shared/comportements/caracteres/textes';
 import { feuRouge } from '@shared/comportements/caracteres/taxi';
 import { B } from '../squelette';
-import { buste, droite, gauche, recul, tete, type Allure, type Geste, type Posture } from './allure';
+import { buste, droite, gauche, recul, tete, type Allure, type GesteVise, type Posture } from './allure';
 import { sm } from './coutures';
-import { brasVitre, enfonce, TOIT, vitre, volee } from './taxi-regles';
+import { brasVitre, enfonce, TOIT, VITRE, volee } from './taxi-regles';
 
 /** Bassin en retrait quand il s'adosse (m) : du poste à la portière. */
 const ADOS = 0.3;
 const croises = (p: Posture): void => { droite(p, 0.24, 1.24, -0.1, 1, -0.8, 0); gauche(p, 0.285, 1.17, -0.1, 1, -0.8, 0); };
 const hanche = (p: Posture, main: typeof droite): void => main(p, 0.03, 1.0, 0.24, 1.2, 0.5);
-const adosse: Geste = (p, _tg, t) => { recul(p, ADOS); croises(p); buste(p, -0.12, 0, 0.03); tete(p, 0.04, 0.35 * Math.sin(t * 0.45)); };
+const adosse: GesteVise = (p, _tg, t) => { recul(p, ADOS); croises(p); buste(p, -0.12, 0, 0.03); tete(p, 0.04, 0.35 * Math.sin(t * 0.45)); };
 let aDroite = true;
 
-const gestes: Record<number, Geste> = {
+const gestes: Record<number, GesteVise> = {
   [G.REPOS]: p => hanche(p, gauche),
   [G.ADOSSE]: adosse,
   // toujours adossé : la montre sous le nez, tapotée du doigt
@@ -27,14 +27,14 @@ const gestes: Record<number, Geste> = {
   // penché sur le rétroviseur : la casquette, puis la barbe
   [G.RETRO]: (p, tg) => { const k = sm(1.6, 2.1, tg), s = Math.sin(tg * 6); hanche(p, gauche); droite(p, 0.2 + 0.04 * k, 1.72 - 0.24 * k + 0.02 * s * k, 0.13 - 0.07 * k, 0.8, 0, 0.4); buste(p, 0.34); tete(p, -0.12, 0.3 * Math.sin(tg * 2.2), 0.1 * Math.sin(tg * 1.7)); },
   // la main par la vitre, sans quitter le joueur des yeux ; sans voiture, les mains en porte-voix
-  [G.KLAXON]: (p, tg, _t, cap = Math.PI / 2) => {
+  [G.KLAXON]: (p, tg, _t, v) => {
     const e = enfonce(tg);
     if (volee()) { droite(p, 0.24, 1.57, 0.07, 0.8, 0.8); gauche(p, 0.24, 1.57, 0.07, 0.8, 0.8); buste(p, 0.1 * e); tete(p, -0.12 - 0.08 * e); return; }
-    const v = vitre(cap), sens = (aDroite = brasVitre(v.droite, aDroite)) ? 1 : -1, z = v.droite * sens, va = 1 + 0.07 * e;
-    (aDroite ? droite : gauche)(p, v.devant * va + 0.04, 1.18 - 0.06 * e, z * va, 0.5, 0, 0.3); hanche(p, aDroite ? gauche : droite);
+    const sens = (aDroite = brasVitre(v.z, aDroite)) ? 1 : -1, z = v.z * sens, va = 1 + 0.07 * e;
+    (aDroite ? droite : gauche)(p, v.x * va + 0.04, 1.18 - 0.06 * e, z * va, 0.5, 0, 0.3); hanche(p, aDroite ? gauche : droite);
     // le tronc suit la main d'un tiers de tour au plus et recule vers la vitre quand elle est dans son dos
-    const tour = -sens * Math.min(0.6, Math.abs(Math.atan2(z, v.devant)) * 0.35), dos = Math.max(0, -v.devant);
-    recul(p, 0.45 * dos); buste(p, 0.06 * e - 0.2 * dos + 0.25 * Math.max(0, v.devant), tour, 0.35 * sens * Math.max(0, z)); tete(p, 0.05 + 0.1 * e, -tour);
+    const tour = -sens * Math.min(0.6, Math.abs(Math.atan2(z, v.x)) * 0.35), dos = Math.max(0, -v.x);
+    recul(p, 0.45 * dos); buste(p, 0.06 * e - 0.2 * dos + 0.25 * Math.max(0, v.x), tour, 0.35 * sens * Math.max(0, z)); tete(p, 0.05 + 0.1 * e, -tour);
   },
   // le ciel à témoin
   [G.CIEL]: (p, tg) => { const s = 0.05 * Math.sin(tg * 5) * (1 - sm(1.5, 3, tg)); droite(p, 0.2, 1.88 + s, 0.42, 0.7, 1.2, -0.3); gauche(p, 0.2, 1.88 + s, 0.42, 0.7, 1.2, -0.3); buste(p, -0.2); tete(p, -0.5, 0.12 * Math.sin(tg * 3)); },
@@ -84,6 +84,7 @@ function casquette(): THREE.BufferGeometry {
 export const taxi: Allure = {
   habit: { corps: 5, profil: 2, coiffure: 1, haut: [0.022, 0.034, 0.062], bas: [0.05, 0.05, 0.052], motif: 0 },
   gestes,
+  vise: (_c, _p, _s, out) => { out.x = VITRE.x; out.y = VITRE.y; out.z = VITRE.z; return 0; },
   fixes(a) {
     const vert = a.objet(lumineux(0x16a34a)), rouge = a.objet(lumineux(0xdc1f1f)), toit = T(TOIT.x, groundAt(TOIT.x, TOIT.y) + TOIT.z, -TOIT.y, 0);
     return c => { if (!volee()) (feuRouge(c) ? rouge : vert).poser(toit); };

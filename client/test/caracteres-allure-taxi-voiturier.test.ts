@@ -8,7 +8,7 @@ import type { Caractere } from '@shared/comportements/caracteres/etat';
 import { PARKED } from '@shared/world';
 import { APPUI, type Atelier } from '../src/personnages/caracteres/allure';
 import { ALLURES } from '../src/personnages/caracteres/registre';
-import { brasVitre, TOIT } from '../src/personnages/caracteres/taxi-regles';
+import { brasVitre, TOIT, VITRE } from '../src/personnages/caracteres/taxi-regles';
 import { chapeauEnMain } from '../src/personnages/caracteres/voiturier-regles';
 import { B } from '../src/personnages/squelette';
 import { banc, marcheur, type Banc } from './banc-pose';
@@ -17,11 +17,15 @@ import { chargerPaquet } from './banc-tenue';
 const GESTES: Record<number, number[]> = { [TAXI]: [G.REPOS, G.EPOUSSETE, G.ADOSSE, G.MONTRE, G.SOUPIR, G.RETRO, G.KLAXON, G.CIEL, G.TOUR, G.DOIGTS, G.PAUME, G.GARDE_PLACE], [VOITURIER]: [G.REPOS, G.EPOUSSETE, G.RAIDE, G.DROIT, G.TAPIS, G.SIFFLET, G.COURBETTE, G.PORTIERE, G.DEMI, G.DEUX_DOIGTS, G.CHAUSSURES, G.DOIGT_GANT, G.MOUCHOIR, G.CHAPEAU] };
 let bc: Banc;
 beforeAll(async () => { bc = await banc(20); await chargerPaquet(bc, true); for (let i = 0; i < 20; i++) bc.P.habiller(i, ALLURES[i < 10 ? TAXI : VOITURIER].habit); bc.P.commit(0, 0); }, 60000);
-const S = (carac: number, geste: number, tg: number) => ({ carac, geste, gesteT: tg, maintien: APPUI });
+const S = (carac: number, geste: number, tg: number, cap = Math.PI / 2) => {
+  // ce que jeu/allures.ts ajoute à la pose : la vitre vue de son corps
+  const dx = VITRE.x - POSTES[TAXI].x, dy = VITRE.y - POSTES[TAXI].y, c = Math.cos(cap), n = Math.sin(cap);
+  return { carac, geste, gesteT: tg, maintien: APPUI, viseX: dx * c + dy * n, viseY: VITRE.z, viseZ: dx * n - dy * c };
+};
 /** Place d'un os (repère du corps : devant, haut, sa droite) après `s` secondes du geste, au cap `cap`. */
 function os(i: number, geste: number, s: number, b: number, cap = 0): number[] {
   const m = marcheur(bc, i, i, 60); m.s.h = m.s.th = cap;
-  m.pas('', Math.round(s * 60), 0, 4, k => S(i < 10 ? TAXI : VOITURIER, geste, k / 60));
+  m.pas('', Math.round(s * 60), 0, 4, k => S(i < 10 ? TAXI : VOITURIER, geste, k / 60, cap));
   return [...bc.J.subarray(b * 3, b * 3 + 3)];
 }
 

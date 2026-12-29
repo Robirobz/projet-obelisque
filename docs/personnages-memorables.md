@@ -130,9 +130,9 @@ Chaque numéro a deux moitiés : la conduite (`shared/`, prouvée par des essais
 | T856c | Un poste dans une zone : il y paraît, y subit tout, y rentre (B1228) | fait, à relire |
 | T856b | Socle d'allure : objets, bulle, sons ; allure du serveur | fait, à relire. Recette : `docs/domaines/personnages.md`, « Look of a character » |
 | T857a, T859a | Conduite du touriste et des boulistes | fait, à relire |
-| T858a, T860a | Conduite du taxi et du voiturier | fait, à relire ; dessin à faire ; rien vu à l'écran |
-| T857b, T859b | Allure du touriste et des boulistes | après T856b et leur conduite |
-| T858b, T860b | Allure du taxi et du voiturier | après T856b et leur conduite |
+| T858a, T860a | Conduite du taxi et du voiturier | fait, à relire |
+| T857b, T859b | Allure du touriste et des boulistes | fait, à relire ; vu à la caméra du jeu, jour et nuit ; sons jamais écoutés |
+| T858b, T860b | Allure du taxi et du voiturier | fait, à relire ; vu à la caméra du jeu, le taxi de jour et de nuit ; sifflet jamais écouté |
 
 ### Où ils se tiennent (T856a)
 

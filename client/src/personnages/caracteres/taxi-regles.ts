@@ -10,11 +10,6 @@ export const volee = (): boolean => !!AUTO.vide;
 export const VITRE = { x: POSTES[TAXI].x - 0.12, y: AUTO.y + 0.7, z: 1.16 };
 /** Le lumineux : au milieu du toit (m, hauteur au-dessus du sol). */
 export const TOIT = { x: AUTO.x + 0.3, y: AUTO.y, z: 1.5 };
-/** La vitre vue de son corps, de cap `cap` au poste : devant et à sa droite (m). */
-export function vitre(cap: number): { devant: number; droite: number } {
-  const dx = VITRE.x - POSTES[TAXI].x, dy = VITRE.y - POSTES[TAXI].y;
-  return { devant: dx * Math.cos(cap) + dy * Math.sin(cap), droite: dx * Math.sin(cap) - dy * Math.cos(cap) };
-}
 /** Bras qui y va (droit : vrai), sans hésiter quand la vitre est juste dans son dos. */
 export const brasVitre = (cote: number, avant: boolean): boolean => cote > (avant ? -0.12 : 0.12);
 /** Enfoncement de l'avertisseur, 0 à 1, une fois par coup (KLAXON_PAS). */

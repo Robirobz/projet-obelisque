@@ -9853,3 +9853,14 @@ Reproduit : voiture prise, emmenée, abandonnée hors de vue et rentrée, la pla
 - `GOLD` et `TRACES` refaits exprès : tout vient du recul du poste ; poste remis à 169,2 avec table et chaise pleines, les anciennes empreintes reviennent.
 - Appels et triangles mesurés à la caméra du jeu : 89 appels et 131 967 triangles à l'obélisque, sans rien de plus ; 58 à 65 appels et 60 000 à 74 000 triangles devant lui.
 - Pas fait : temps d'image, essais de rendu, vitest entier, iPhone, écoute du bruit de tasse.
+
+## T857b, T859b : l'allure du touriste perdu et des deux boulistes (29 déc.)
+
+- Touriste : bob, short, plan de 94 cm sur 80 (au dos : bleu, bandeau rouge, la tour, donc le quart de tour et l'envers se lisent de loin), valise à roulettes, téléphone un doigt sur l'objectif. Boulistes : béret et carreaux, casquette et bleu ciel ; boules, cochonnet et mètre lus dans `partie`.
+- Outils ajoutés pour tous : `jambes` (accroupi, à genoux), `vise` (un point du monde donné au geste), `coiffes.ts`. `serveur.ts` n'a pas changé.
+- Trouvé par l'essai, invisible sur la planche : accroupi, la main s'arrêtait à 28 à 34 cm du sol au-dessus du cochonnet ; buste plus penché, poignet à 16 à 17 cm. À genoux, l'appui sur une jambe décalait le bassin de 6 cm et levait un genou : le bassin revient au milieu.
+- Coupé à genoux, une main sautait de 10 cm par image : l'ensemble s'efface moins vite quand le bassin est bas (`RELEVE`).
+- Le plan se mettait à plat quand la tête passait droit au-dessus (inclinaison jusqu'à 0,64) : 0,21 au plus maintenant.
+- B1233 regardé : oui, cela se voit. En 13 s de conduite réelle un couple traverse la piste, chasse le cochonnet, et les boulistes se figent et le fixent. C'est drôle, mais cela compte comme un des trois incidents sans que le joueur ait rien fait. Conduite laissée telle quelle.
+- Appels et triangles à 3 m : 64 à 89 appels et 92 000 à 146 000 triangles devant les boulistes ; 99 et 100 appels à 12 m du touriste.
+- Pas fait : temps d'image, essais de rendu, vitest entier, iPhone, écoute des sons (roulettes, boules).
