@@ -9755,6 +9755,15 @@ Relevé, portes, dimensions et reste à dessiner : `docs/details-orfevres.md`. L
 - **Coût**, v3 puis v4 (`lieu.mjs`) : triangles 35 616 puis 49 590 ; appels 18 puis 20 ; octets 1 225 612 puis 1 452 524 ; textures 16,8 puis 20,1 Mio (84 %). Faces cachées : 1 747 triangles ôtés sur 32 491.
 - **Pas mesuré** : temps par image, iPhone, suites de rendu, vitest entier.
 
+### T826, étape 3 : le bord sud (v5, 29 déc. 2026)
+
+- **Fleuve et maisons ensemble** : `style.fleuve.bati` garde les maisons, fronts et commerces du lieu, que `fleuve` remplaçait. La rive gauche est faite de `style.fonds` (façades plates de l'atlas déjà chargé) : les volumes nus à baies de `fleuve.rangees` coûtaient 4 154 triangles et ressemblaient à des casernes.
+- **Aire** : de 18 à 32 boîtes, tournées le long du parapet, 1 m au-delà de sa face : c'est bien le solide qui arrête (`t826-bord-sud` : 161 points, avancée toujours négative ; sans les solides `zone-parapet`, plus de 0,3 m au-delà partout, sauf derrière un arbre). Entre deux boîtes d'angles différents il faut 1 à 1,5 m de recouvrement, sinon une fente de deux fois le rayon du marcheur fait un mur invisible.
+- **Sol** : la feuille pliée laissait vides les deux tiers des texels ; `FeuilleCroisee` à 640 × 1024. Les traits passent de 0,9 à 0,45 m de large. À 1 280 de haut, le paquet prenait 88 000 octets de plus que la v4 pour le sol seul. La maille des pavés compte en parts de feuille : ils font maintenant 0,87 sur 1,19 fois leur taille nominale, un peu allongés d'est en ouest.
+- **Allègements facultatifs** : `pas` (murs, quai bas) et `troncons` (`ponts_loin`) : `notredame-quais` de 2 440 à 1 226 triangles. Sans les clés, rien ne change : `pontneuf` reconstruit donne le même fichier, à l'octet près ; `arts` et `orfevres` non reconstruits.
+- **Coût**, v4 puis v5 (`lieu.mjs`) : triangles 49 590 puis 52 857 ; appels 20 puis 22 ; octets 1 452 524 puis 1 542 952 ; textures 20,1 puis 19,4 Mio.
+- **Pas mesuré** : temps par image, iPhone, suites de rendu, vitest entier.
+
 ## T823 : `colonnade`, étape 1, volumes, lumière et sol (29 décembre)
 
 - Constructeur `commun/colonnade.py` sur `Brouillon` : faces rangées en trois lumières (soleil, ombre, creux) d'après le soleil du lieu et les ombres portées ; façade est entièrement à l'ombre l'après-midi, d'où des gains chauds. Un dessus de pierre à l'ombre prend la normale du mur : sinon il vire au bleu du ciel.
@@ -9814,6 +9823,13 @@ Relevé, portes, dimensions et reste à dessiner : `docs/details-orfevres.md`. L
 - Essayé : lames à fil et joints très marqués, qui donnaient un pont brun-noir ; contrastes divisés et teinte éclaircie. Banc : la teinte venue de la fiche est une liste, `fleuve.py` attend un tuple, d'où des bancs blancs.
 - v4 puis v5, `lieu.mjs` : octets 886 700 puis 1 036 556 ; triangles 38 061 puis 42 162 ; appels 23 puis 26 ; textures 9,9 puis 14,7 Mio. Appels par vue : pont 22 puis 27, bout sud 22 puis 26, parapet du pont 29 puis 31, quai ouest 52 puis 55, quai est 38 puis 41, bout nord 38 puis 42.
 - `t822` : trois essais, qui échouent sur le paquet v4. `t715-murs` : cas « arts > pontneuf » ôté ; il échoue aussi sur v4.
+- Temps par image non mesuré, iPhone non vérifié.
+
+### T822, étape 4 : arbres et vie du quai
+
+- `commun/quai_vie.py` (nouveau), appelé par `fleuve.py` : clés facultatives de `style.fleuve` et `style.gens`. Preuve : `pontneuf` et `orfevres`, les deux autres lieux à `style.fleuve`, rebâtis avec ce code : paquets et empreintes aux mêmes octets.
+- Arbres : le kit de platanes (feuillage, trois niveaux, deux textures) laisse la place au lot `arbre` du hub ; `blocs_mobilier` et `blocs_volumes` à 2 rendent deux appels. `rangees.json` garde les arbres du haut pour la vue lointaine du parent.
+- Essayé : échelle jusqu'à 1,35, troncs trop gros au pied des étals, ramenée à 1,2 ; peupliers à leur place exacte, houppier à hauteur de tête sur le trottoir ; pavé nuancé dans le gris d'origine, invisible du pont, d'où une pierre plus chaude et une mousse plus sombre ; livres larges, lus comme des cartons.
 - Temps par image non mesuré, iPhone non vérifié.
 
 ## T824 : `pontneuf`, étape 1, volumes, lumière et sol (29 décembre)

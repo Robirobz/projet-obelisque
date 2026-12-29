@@ -85,7 +85,46 @@ describe('arts (T822)', () => {
     for (let i = 0; i < P.length; i += 3) { const y = -P[i + 2], e = P[i] - axe(y); expect(Math.abs(e)).toBeGreaterThan(4); expect(P[i + 1]).toBeLessThan(1.2); cotes[e > 0 ? 1 : 0].add(Math.round(y / 5)); }
     for (const c of cotes) expect(c.size).toBeGreaterThanOrEqual(28);
     expect(paquet.mats.find(q => q.nom === 'z-verre').opac).toBeLessThan(0.5);
-    const bancs = k.monde.statics.filter(s => /banc/.test(s.tag) && s.y < -105 && s.y > -250);
+    const bancs = k.monde.statics.filter(s => /banc/.test(s.tag) && s.y < -105 && s.y > -250 && s.x > 1400);
     expect(bancs.length).toBeGreaterThan(3); for (const b of bancs) expect(Math.abs(b.x - axe(b.y))).toBeLessThan(1.5);
+  });
+
+  // --- étape 4 : arbres et vie du quai
+  const arbres = () => { const P = paquet.inst.find(i => i.nom === 'arbres-pres')?.poses ?? [], A = P.a ?? P, R = []; for (let i = 0; i < A.length; i += 5) R.push({ x: A[i], z: A[i + 1], y: -A[i + 2], e: A[i + 4] }); return R; };
+  const mur = x => { const L = [[1098, -162.7], [1228, -147.8], [1262, -144.1], [1266, -139.9], [1288, -136.8], [1324, -131], [1334, -128.3], [1346, -124], [1354, -121.3], [1365, -116.8], [1377, -112.8], [1389, -108.6], [1398, -105.7], [1407, -102.9], [1422.2, -101.4], [1442, -97], [1455, -93.2], [1459, -89.4], [1494, -79.6], [1544, -66.4]], i = L.findIndex(p => p[0] > x), [a, b] = [L[i - 1], L[i]]; return a[1] + (b[1] - a[1]) * (x - a[0]) / (b[0] - a[0]); };
+  const sommets = (re, f) => { const R = []; for (const m of paquet.mailles.filter(q => re.test(q.nom))) { const P = m.att.position.a, C = m.att.color.a; for (let i = 0; i < P.length; i += 3) { const q = [P[i], -P[i + 2], P[i + 1], C[i], C[i + 1], C[i + 2]]; if (f(q)) R.push(q); } } return R; };
+  it('les arbres : la rangée du trottoir sans trou ni doublon, le tronc plein, ceux des quais bas en contrebas', () => {
+    const A = arbres(), haut = A.filter(a => a.z === 0 && a.y - mur(a.x) < 14).sort((a, b) => a.x - b.x), bas = A.filter(a => a.z < -5);
+    expect(haut.length).toBeGreaterThan(50); expect(bas.length).toBeGreaterThan(30);
+    // hors du pont et du carrefour, jamais plus de 21 m sans arbre
+    for (let i = 1; i < haut.length; i++) if (haut[i].x < 1400 || haut[i - 1].x > 1460) expect(haut[i].x - haut[i - 1].x, `trou après ${haut[i - 1].x}`).toBeLessThan(21);
+    for (const a of A) for (const b of A) if (a !== b) expect(Math.hypot(a.x - b.x, a.y - b.y), `${a.x}`).toBeGreaterThan(2.9);
+    for (const a of haut) { expect(pris(a.x, a.y), `tronc ${a.x}`).toBe(false); expect(a.x).toBeGreaterThan(cat.x); }
+    // un houppier du quai bas ne traverse pas le parapet à hauteur de tête
+    for (const a of bas) { expect(a.y).toBeLessThan(mur(a.x)); if (a.e > 0.6) expect(mur(a.x) - a.y + 0.7, `houppier ${a.x}`).toBeGreaterThan(4.4 * a.e); }
+    // le jardin de l'Infante, derrière sa grille
+    expect(A.filter(a => a.x > 1322 && a.x < 1398 && a.y > mur(a.x) + 25).length).toBeGreaterThanOrEqual(5);
+  });
+  it('les bancs du quai regardent le fleuve, un corps tient devant', () => {
+    const b = k.monde.statics.filter(s => s.tag === 'zone-banc' && s.x < 1515 && s.y > mur(s.x)); expect(b.length).toBeGreaterThanOrEqual(8);
+    for (const s of b) { const m = paquet.vie.mobilier.find(q => q[0] === 'banc' && Math.hypot(q[1] - s.x, q[2] - s.y) < 0.05); expect(m, `banc ${s.x}`).toBeTruthy(); expect(Math.sin(m[3])).toBeLessThan(-0.85); expect(pris(s.x + Math.cos(m[3]) * 0.85, s.y + Math.sin(m[3]) * 0.85), `devant ${s.x}`).toBe(true); }
+  });
+  it('les boîtes des bouquinistes : cinq étals verts posés sur le parapet, un client devant', () => {
+    const V = sommets(/^arts-mobilier/, q => q[0] > 1459 && q[0] < 1520 && Math.abs(q[1] - mur(q[0])) < 1.3 && q[2] > 1.1 && q[2] < 2.6 && q[4] > 1.4 * q[3] && q[4] > 1.2 * q[5]);
+    expect(V.length).toBeGreaterThan(200); const x = t => t < 36.35 ? 1459 + t * 0.963 : 1494 + (t - 36.35) * 0.967, autour = (t, r) => V.filter(q => Math.abs(q[0] - x(t)) < r).length;
+    for (const t of [6.1, 16.5, 29.6, 41.7, 52.1]) expect(autour(t, 3.5), `étal ${t}`).toBeGreaterThan(12);
+    for (const t of [11.3, 23, 35.6, 46.9]) expect(autour(t, 0.7), `passage ${t}`).toBe(0);
+    for (const q of V) expect(q[1] - mur(q[0]), 'rien sur le trottoir').toBeLessThan(0.35);
+    expect(k.monde.peuple.liste.filter(p => p.x > 1459 && p.x < 1520 && p.y - mur(p.x) < 1.6 && p.y > mur(p.x)).length).toBeGreaterThanOrEqual(5);
+  });
+  it('le quai bas : un pavé nuancé, et deux péniches à flot le long de la berge', () => {
+    const G = sommets(/^arts-quais/, q => q[0] > 1275 && q[0] < 1525 && Math.abs(q[2] + 5.15) < 0.02 && q[1] < mur(q[0]) + 0.3).map(q => q[3] + q[4] + q[5]), m = G.reduce((a, b) => a + b) / G.length, e = Math.sqrt(G.reduce((a, b) => a + (b - m) ** 2, 0) / G.length);
+    expect(new Set(G.map(v => v.toFixed(3))).size).toBeGreaterThan(80); expect(e / m).toBeGreaterThan(0.1);
+    for (const x of [1322, 1375]) { const C = sommets(/^arts-volumes/, q => Math.abs(q[0] - x) < 14 && q[1] < mur(q[0]) - 7 && q[1] > mur(q[0]) - 22 && q[2] < 0); expect(C.length, `péniche ${x}`).toBeGreaterThan(60); expect(Math.min(...C.map(q => q[2]))).toBeLessThan(-6.4); expect(Math.min(...C.map(q => q[2]))).toBeGreaterThan(-8.5); }
+  });
+  it('des passants accoudés au pont, et du monde à chaque cinquième du quai et du tablier', () => {
+    const P = k.monde.peuple.liste, pont = P.filter(p => p.y < -106 && p.y > -250 && Math.abs(p.x - axe(p.y)) < 6), quai = P.filter(p => p.y > mur(Math.min(p.x, 1540)));
+    expect(pont.filter(p => Math.abs(p.x - axe(p.y)) > 3.9).length).toBeGreaterThanOrEqual(5);
+    for (let i = 0; i < 5; i++) { expect(pont.filter(p => Math.floor((-106 - p.y) / 28.8) === i).length, `pont ${i}`).toBeGreaterThan(2); expect(quai.filter(p => Math.floor((p.x - 1112) / 82) === i).length, `quai ${i}`).toBeGreaterThan(8); }
   });
 });
