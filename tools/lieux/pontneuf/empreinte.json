@@ -1,6 +1,6 @@
 {
  "paquet": {
-  "version": 6,
+  "version": 7,
   "constructeur": "brouillon",
   "releve": {
    "bbox": [
@@ -6758,6 +6758,26 @@
    ],
    "facade_dauphine": {
     "coupe": 1720,
+    "pierre_rez": {
+     "z_refend": [
+      [
+       242,
+       220,
+       182
+      ],
+      0.12,
+      0.05
+     ],
+     "z_enduit": [
+      [
+       232,
+       206,
+       160
+      ],
+      0.12,
+      0.05
+     ]
+    },
     "maisons": {
      "pavillon-nord": {
       "famille": "pav",
@@ -7526,5 +7546,5 @@
    ]
   }
  },
- "sha256": "8966f4593ed8d01a454be8885bd98831c9770e05bca23b742a4765f4c7c2dd0b"
+ "sha256": "439304552cabd06f21114783948b581fcf5caff1f1ccc6d5ace3db6bb00fd06b"
 }

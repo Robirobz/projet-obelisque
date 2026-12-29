@@ -2,7 +2,7 @@
 Vu sur les photos Panoramax du 1er juillet 2025, regardées seulement. Mètres depuis le bord gauche vu de la rue (le sud-est) et depuis le trottoir.
 
 Le Caveau du Palais, deux arcades (`dauphine-27`)
-  police : capitales à empattements, pleins et déliés, brun-noir : « LE CAVEAU DU PALAIS » petit à gauche, « RESTAURANT - CAFE » plus grand vers la droite
+  police : capitales à empattements, pleins et déliés, brun-noir : « LE CAVEAU DU PALAIS » à gauche, « RESTAURANT - CAFE » un peu plus grand à droite (élargis tous deux : écrasés, ils ne se lisaient pas ; le premier, cerné de brun sur les photos, est en lettres pleines : le contour l'empâtait)
   couleurs : store blanc cassé, pierre blonde, menuiseries brun-noir, vitres presque noires ; jardinières grises à fleurs rouges
   forme en gros : deux baies vitrées à petits carreaux entre piles de pierre ; un long store blanc sur toute la largeur ; au-dessus, deux arcades en demi-lune à vitres
   enseigne sur la rue : aucune potence vue ; le nom est sur le store
@@ -24,7 +24,7 @@ from devantures_outils import Panneau
 LIEU = 'pontneuf'
 BOIS, BOIS2, VITRE, PIERRE, JOINT, TOILE, ENCRE = (38, 29, 24), (66, 50, 40), (16, 17, 19), (212, 190, 150), (150, 130, 100), (236, 232, 222), (58, 40, 34)
 CIEL, CADRE_A = (128, 152, 168), (70, 58, 48)
-BLONDE, CLAIR, CERNE = (224, 192, 132), (252, 250, 244), (96, 84, 78)     # pierre des arcs ; lettres claires et leur contour
+BLONDE = (224, 192, 132)     # pierre des arcs
 L_J = 3.2                               # largeur du jour dans la fiche
 H_F, Z_S0, Z_S1 = 2.38, 2.38, 2.94      # haut de la devanture basse, puis le store
 DEBORD = 0.24                           # le store déborde le jour de chaque côté
@@ -56,27 +56,25 @@ PIEDS = {'A': [(0.04, 0), (0.72, 0)], 'D': [(0.12, 0), (0.12, 1)], 'E': [(0.14, 
          'N': [(0.12, 0), (0.12, 1), (0.68, 1)], 'P': [(0.14, 0), (0.14, 1)], 'R': [(0.14, 0), (0.14, 1), (0.64, 0)], 'T': [(0.33, 0)], 'U': [(0.14, 1), (0.66, 1)], 'V': [(0.04, 1), (0.7, 1)]}
 
 
-def serif(p, x0, x1, z, h, texte, c, esp=0.07, graisse=0.095, plus=0.0):
-    """`texte` en capitales à empattements de `x0` à `x1`, pied en `z`, de haut `h`, sur la plaque `p` ; `plus` (m) épaissit les traits (contour)."""
-    L = sum(SERIF[q][0] for q in texte) + esp * (len(texte) - 1); kx = (x1 - x0) / L / h; x = x0; o = plus / 2
+def serif(p, x0, x1, z, h, texte, c, esp=0.07):
+    """`texte` en capitales à empattements de `x0` à `x1`, pied en `z`, de haut `h`, sur la plaque `p`."""
+    L = sum(SERIF[q][0] for q in texte) + esp * (len(texte) - 1); kx = (x1 - x0) / L / h; x = x0
     for q in texte:
         w, traits = SERIF[q]; P = lambda u, v: p.P(x + u * h * kx, z + v * h)
         for pts, gras in traits:
-            e = max(1, round((graisse * (1 if gras else 0.5) * h + plus) * p.k)); p.d.line([P(*a) for a in pts], fill=c, width=e, joint='curve')
+            e = max(1, round(0.095 * (1 if gras else 0.5) * h * p.k)); p.d.line([P(*a) for a in pts], fill=c, width=e, joint='curve')
         for u, v in PIEDS.get(q, ()):
-            a, b = P(u, v); d = (0.11 * h * kx + o) * p.k; haut = 0.05 * h * p.k; m = o * p.k
-            p.d.rectangle([a - d, b - (haut if v == 0 else m), a + d, b + (m if v == 0 else haut)], fill=c)
+            a, b = P(u, v); d = 0.11 * h * kx * p.k; haut = 0.05 * h * p.k
+            p.d.rectangle([a - d, b - (haut if v == 0 else 0), a + d, b + (0 if v == 0 else haut)], fill=c)
         x += (w + esp) * h * kx
 
 
 def store(noms):
-    """Le store blanc sous sa tringle brune ; chaque nom : (début, fin en part de la largeur, haut des lettres, texte, interlettrage, lettres claires cernées)."""
+    """Le store blanc sous sa tringle brune ; chaque nom : (début, fin en part de la largeur, haut des lettres, texte, interlettrage)."""
     p = Panneau(L_S, Z_S1 - Z_S0, 150, TOILE); h = Z_S1 - Z_S0
     p.rect(0, h - 0.06, L_S, h, BOIS2); p.rect(0, 0, L_S, 0.025, (196, 190, 178))
-    for u0, u1, hl, t, esp, claires in noms:
-        x0, x1, z = u0 * L_S, u1 * L_S, (h - 0.06 - hl) / 2
-        if claires: serif(p, x0, x1, z, hl, t, CERNE, esp, 0.07, 0.018); serif(p, x0, x1, z, hl, t, CLAIR, esp, 0.07)
-        else: serif(p, x0, x1, z, hl, t, ENCRE, esp)
+    for u0, u1, hl, t, esp in noms:
+        serif(p, u0 * L_S, u1 * L_S, (h - 0.06 - hl) / 2, hl, t, ENCRE, esp)
     return p.fini()
 
 
@@ -146,8 +144,8 @@ L_UNE = (sum(SERIF[q][0] for q in NOM) + 0.14 * (len(NOM) - 1)) * H_UNE / L_S   
 
 def images():
     r = {'dauphine019-devant2': devanture_double(), 'dauphine019-devant1': devanture_simple(), 'dauphine019-plaque': plaque_19(),
-         'dauphine019-store2': store(((0.07, 0.33, 0.155, 'LE CAVEAU DU PALAIS', 0.12, True), (0.45, 0.74, 0.17, 'RESTAURANT - CAFE', 0.09, False))),
-         'dauphine019-store1': store(((0.5 - L_UNE / 2, 0.5 + L_UNE / 2, H_UNE, NOM, 0.14, False),)),
+         'dauphine019-store2': store(((0.025, 0.465, 0.14, NOM, 0.12), (0.515, 0.975, 0.155, 'RESTAURANT - CAFE', 0.09))),
+         'dauphine019-store1': store(((0.5 - L_UNE / 2, 0.5 + L_UNE / 2, H_UNE, NOM, 0.14),)),
          'dauphine019-arc2': arcade(0.62, 0.74, True), 'dauphine019-arc1': arcade(1.28, 0.9, False)}
     return r
 
