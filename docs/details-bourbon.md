@@ -110,3 +110,4 @@ Fichier : `commun/bourbon_decor.py`. Essai : `client/test/t783-decor.test.mjs`.
 - B1175 : T781 : sur le pont, la file 0 saute à y ≈ −302 (`LANE_END`), au milieu de l'aire de `bourbon` : les voitures y apparaissent et disparaissent ; à traiter avant d'ouvrir le lieu (T783 ou T788).
 - B1177 : T782 : halos et flaques de nuit des lampadaires du pont de la Concorde (`lampesPont`) ne se replient pas avec `pont-loin` : à faire si `bourbon` ouvre la nuit.
 - B1183 : à l'ouverture d'`esplanade`, relancer `caches.py bourbon` puis `lieu.py bourbon`, sinon des trous se voient.
+- B1197 : T783 : statues de `bourbon` à reprendre de près (visages, plis des draperies) ; elles tiennent à la distance de jeu, pas à 4 m.
