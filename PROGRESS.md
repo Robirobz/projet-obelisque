@@ -9764,6 +9764,15 @@ Relevé, portes, dimensions et reste à dessiner : `docs/details-orfevres.md`. L
 - `t715-murs` : cas « arts > colonnade » ôté. Une boîte de l'aire touchait `galerie-mur` de 2 points : reculée à 5 m.
 - Temps par image non mesuré, iPhone non vérifié.
 
+### T822, étape 3 : Institut et passerelle
+
+- `commun/institut.py` (nouveau) emprunte `atlas_rivoli` : il remplace sa hauteur, ses pièces et ses matières, puis les rend, comme la feuille `rue` est déjà peinte. Les faces au soleil et à contre-jour sont deux maillages : `t38-vitres` n'éclaire pas selon la normale. Aucun programme nouveau.
+- `commun/fleuve.py` : cinq clés facultatives (`feuille`, `verre`, `couronne`, `bancs_u`, `bois_banc`). Preuve : `pontneuf` rebâti avec ce code, paquet, `shared/lieux/pontneuf.ts` et empreinte aux mêmes octets. `arts` et `pontneuf` sont les seuls lieux à `style.fleuve`.
+- Essayé : lames à fil et joints très marqués, qui donnaient un pont brun-noir ; contrastes divisés et teinte éclaircie. Banc : la teinte venue de la fiche est une liste, `fleuve.py` attend un tuple, d'où des bancs blancs.
+- v4 puis v5, `lieu.mjs` : octets 886 700 puis 1 036 556 ; triangles 38 061 puis 42 162 ; appels 23 puis 26 ; textures 9,9 puis 14,7 Mio. Appels par vue : pont 22 puis 27, bout sud 22 puis 26, parapet du pont 29 puis 31, quai ouest 52 puis 55, quai est 38 puis 41, bout nord 38 puis 42.
+- `t822` : trois essais, qui échouent sur le paquet v4. `t715-murs` : cas « arts > pontneuf » ôté ; il échoue aussi sur v4.
+- Temps par image non mesuré, iPhone non vérifié.
+
 ## T824 : `pontneuf`, étape 1, volumes, lumière et sol (29 décembre)
 
 - Nouveaux : `commun/pont_pierre.py` (`ponts_pierre`, fait pour resservir à `orfevres`) et `commun/cavalier.py` (`cavaliers`) ; `fleuve.py` gagne `terre.contour`, `sable`, `rez`, `dos` et l'eau `z-seine`.

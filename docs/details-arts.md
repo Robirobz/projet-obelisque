@@ -23,7 +23,7 @@ Repère du jeu (m) : origine l'obélisque, x vers l'est, y vers le nord. Parent 
 - Teintes (photos, supposé) : pierre claire striée de bossages au palais, pavés gris en éventail, bordure de piste cyclable en pierre claire, trottoir clair.
 
 ## Passerelle des Arts
-- Axe OSM : de (1416,8 ; -102,1) à (1436,0 ; -252,5), 151,6 m. Wikipédia (« Pont des Arts ») donne deux jeux de cotes : 155 m sur 11 m dans l'encadré ; 157,50 m sur 10 m dans le paragraphe qui décrit l'ouvrage de 1804 à neuf arches (16,80 m d'ouverture). Le pont actuel (1981 à 1984) : sept arches, alignées sur celles du pont Neuf, toutes sur la portée de l'ancienne arche côté Institut (non chiffrée). À trancher à l'étape des notables.
+- Axe OSM : de (1416,8 ; -102,1) à (1436,0 ; -252,5), 151,6 m. Wikipédia (« Pont des Arts ») donne deux jeux de cotes : 155 m sur 11 m dans l'encadré ; 157,50 m sur 10 m dans le paragraphe qui décrit l'ouvrage de 1804 à neuf arches (16,80 m d'ouverture). Tranché (étape 3) : 155 sur 11 m, le pont actuel (1981 à 1984, sept arches alignées sur celles du pont Neuf) ; en plan, l'emprise OpenStreetMap l'emporte.
 - Tablier de bois (bilinga, refait en 2023), teinte vers `#b9a78e` (supposé). Sept arches d'acier sur piles de maçonnerie (reconstruction de 1984) ; portées et flèche non relevées.
 - Garde-corps d'environ 1,1 m (supposé) : montants et main courante bronze sombre, croisillons en X par travées de 2,5 à 3 m, verre derrière.
 - Lanternes noires à couronne le long des garde-corps (paires vues vers y -107, -99 et -282) ; bancs courts à assise de bois, par paires sur l'axe.
@@ -32,10 +32,10 @@ Repère du jeu (m) : origine l'obélisque, x vers l'est, y vers le nord. Parent 
 
 ## État après l'étape 1 (29 déc. 2026) : volumes, lumière, sol
 - **Dessinés** (`style.fleuve` de la fiche, `commun/fleuve.py`) : Seine, parapets et murs de quai des deux rives, quais bas, escaliers du nord, passerelle (tablier de lames, sept arches, piles, garde-corps, lanternes, bancs), volumes du palais, de l'Institut et sa coupole, de la rive gauche, grille et fossé, Pont Neuf et maisons au loin. Le parapet et le garde-corps sont des solides : on ne va pas sur l'eau (`test/t822.test.mjs`).
-- **Supposé** : toutes les hauteurs et teintes ; l'eau et les rives prolongées à l'ouest jusqu'à x 900 (à couper au raccord avec `galerie`) ; les masses lointaines ; la hauteur de la coupole (43 m) ; les lames posées en long ; les sept travées égales. Le tablier est au niveau du quai, alors que le vrai pont monte par quelques marches ; la rampe de x 1229 à 1274 est simplifiée ; les escaliers du quai bas sont fermés.
+- **Supposé** : toutes les hauteurs et teintes ; l'eau et les rives prolongées à l'ouest jusqu'à x 900 (à couper au raccord avec `galerie`) ; les masses lointaines ; les sept travées égales. Le tablier est au niveau du quai, alors que le vrai pont monte par quelques marches ; la rampe de x 1229 à 1274 est simplifiée ; les escaliers du quai bas sont fermés.
 - **À rouvrir au raccord** : de x 1330 à 1420 l'aire suit `galerie-mur` (droite de (1180 ; -119) à (1420 ; -92)), alors que le vrai quai est dessiné derrière ; élargir quand `galerie` coupera ce mur. Couper aussi (`remplace`) le quai de `galerie` de x 1137 à 1420, son sol et sa Seine jusqu'à x 1700 : son parapet est à 10 ou 20 m de celui-ci. `louvre` descend à y -130 vers x 1050 à 1105.
 - **Appels** : 21 pour le paquet, 5 matières. Par vue, personnages et ville compris (avant, après) : quai est (1200 ; -143 ; 6°) 55, 53 ; quai ouest (1320 ; -120 ; 190°) 66, 67 ; pont (1427 ; -178 ; 97°) 43, 36 ; Institut (1428 ; -190 ; 277°) 32, 26 ; parapet à 4 m 32, 29 ; à 8 m 53, 52. `galerie` n'a que 6 appels libres : il faudra fondre ou masquer des blocs au raccord.
-- **Faible à l'image** : l'eau, vert olive (matière commune T503), se lit comme un pré vue à plat depuis 4 à 8 m du parapet ; pas d'arbres sur les quais bas.
+- **Faible à l'image** : pas d'arbres sur les quais bas. L'eau vert olive de cette étape est remplacée (`z-seine`, T824).
 
 ## État après l'étape 2 (29 déc. 2026) : façades
 - **Dessinées** (`style.facade_seine`, `commun/facade_seine.py`, clé décrite dans `lieux/fiche.md`) : Grande Galerie reprise de `galerie` (mêmes lignes, travée de 9,6 m, mêmes images, donc même pierre au raccord), fenêtres en creux de 0,36 m ; deux pavillons à attique et comble ; aile sud de la cour Carrée en travées de 4,6 m, creux de 0,38 m, pilastres, corniche et balustrade, fronton à l'avant-corps ; grille de l'Infante à pointes dorées sur son mur bahut ; maisons de la rive gauche à travées et combles variés, sans relief (à 80 m ou plus du tablier).
@@ -44,7 +44,16 @@ Repère du jeu (m) : origine l'obélisque, x vers l'est, y vers le nord. Parent 
 - **Coût du paquet** (v3, v4) : 690 044 puis 886 700 octets ; 31 909 puis 38 061 triangles au pire ; 21 puis 23 appels ; textures 5,1 puis 9,9 Mio (l'atlas `rue` ; `galerie` a les siennes, à partager au raccord) ; 5 puis 7 matières.
 - **Supposé** : hauteurs (corniche, 21,4 m à l'aile sud), rythme des travées, dessin du fronton et des pavillons. Wikipédia (« Palais du Louvre ») : la Grande Galerie, 450 m sur 13 m, deux niveaux, 1594 à 1610 ; la façade sud de la cour Carrée est de Claude Perrault.
 - **Faible à l'image** : vermiculures très contrastées et vitres bleu nuit et unies (images de `galerie`, à reprendre pour les deux lieux à la fois) ; fronton petit ; sculpture peinte, pas en relief. Le lieu s'ouvre seul dans la planche : le bloc beige au nord-ouest et le Louvre massif sont `louvre-massifs` de la place, que `galerie` remplace déjà en jeu.
-- Reste : édifices notables (Institut, passerelle), arbres, raccord. Aucun commerce dans l'aire.
+- Aucun commerce dans l'aire.
+
+## État après l'étape 3 (29 déc. 2026) : palais de l'Institut et passerelle
+- **Institut** (`style.institut` : `centre`, `axe` ; `commun/institut.py`) : portique à colonnes, entablement et fronton, attique, tambour percé, coupole à côtes, lanterne ; ailes courbes à balustrade ; pavillons carrés à pilastres, pots et haut comble. Plan OpenStreetMap ; un atlas à lui de 1024 sur 832. Les faces à contre-jour vont dans `arts-institut-dos`. Il remplace les volumes nus et `domes` de l'étape 1.
+- **Hauteurs supposées**, lues sur photo à 1 m près : corniche des pavillons 14,6 m, ailes 11,4 m, sommet du fronton 16,1 m, tambour 16,4 à 26,4 m, coupole 33,8 m, girouette 45,2 m. Sculptures, horloge et drapeau sont peints.
+- **Passerelle** : lames en travers, grises et blondes, en deux files de chaque côté du joint d'axe ; verre derrière les croisillons ; lanternes à couronne ; bancs brun-rouge par paires dans l'axe. Clés facultatives des ponts dans `lieux/fiche.md`.
+- **Marches des bouts : non faites.** Le sol du moteur est plat ; le tablier reste au niveau du quai.
+- **Coût du paquet** (v4, v5) : 886 700 puis 1 036 556 octets ; 38 061 puis 42 162 triangles au pire ; 23 puis 26 appels ; textures 9,9 puis 14,7 Mio ; 7 puis 11 matières.
+- **Faible à l'image** : verre à peine visible ; du bout nord, l'Institut est à 200 m et ses détails se perdent ; combles plats derrière les ailes ; quai bas vu du pont en gris uni ; escaliers sous les ailes absents. Le lieu seul montre au nord des arbres nus et un bloc beige : ce sont ceux des voisins.
+- Reste : arbres, raccord.
 
 ## Sources
 - OpenStreetMap (© les contributeurs, ODbL) : pont `w176396893`, voie `454298362`, quai, escaliers ; données de la Ville de Paris (ODbL) : bordures, murs, arbres.

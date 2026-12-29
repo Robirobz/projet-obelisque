@@ -187,7 +187,7 @@ Restés dans leur lieu (propres à lui, ou mêlés à ses tirages) : église, se
 | `rives` | [{ `murs` [{ `ligne`, `solide`, `garde` }] : mur de quai et parapet (`dos` : sa face côté terre aussi, au-dessus d'une trémie) ; `quai_bas` [{ `mur`, `bord` }] : quai bas entre ces deux lignes }] |
 | `escaliers`, `sols` | [haut, bas, largeur, marches] ; { `poly`, `z`, `teinte`, `pas`, `bordure` } |
 | `masses`, `rangees`, `domes`, `grilles` | volumes nus à comble et baies plates (`rez` : teinte d'un rez-de-chaussée de pierre percé), files de maisons, coupole, grille |
-| `ponts`, `ponts_loin` | { `axe`, `large`, `arcs`, `travees`, `lampes` } : pont métallique praticable à garde-corps solide ; silhouette de pont de pierre |
+| `ponts`, `ponts_loin` | { `axe`, `large`, `arcs`, `travees`, `lampes` } : pont métallique praticable à garde-corps solide ; silhouette de pont de pierre. Facultatif, absent = inchangé : `feuille` (platelage en image, demande `style.institut`), `verre` (vitres du garde-corps, un appel), `couronne` (lanternes à couronne), `bancs_u` (écarts des bancs à l'axe), `bois_banc` (teinte) |
 | `ponts_pierre` | { `axe`, `large`, `debut`, `fin`, `piles`, `pile`, `demi_lune`, `bec`, `naissance`, `clef`, `culee` } : pont de pierre où l'on marche et roule, clés en tête de `commun/pont_pierre.py` ; son tablier est le sol ordinaire du lieu |
 | `cavaliers` | { `centre`, `cap`, `emprise`, `socle`, `enclos` } : statue équestre en volume et son solide ; `enclos` [demi-côtés] quand une grille l'entoure (`commun/cavalier.py`) |
 | `sable` | polygones de sol sablé dans une rue de pierre |
@@ -203,4 +203,6 @@ Restés dans leur lieu (propres à lui, ou mêlés à ses tirages) : église, se
 | `grilles` | [{ `ligne`, `pas`, `haut`, `bahut` }] : barreaux à pointe dorée, solides `zone-grille` |
 | `maisons` | [{ `ligne`, `egout` [bas, haut] }] : maisons de loin, sans creux ni solide utile |
 
-Avec elle : `une_page` (une seule page de textures de sol). L'aire doit frôler le parapet à moins de 1,2 m (`marche-mur-invisible`) ; des boîtes tournées se recouvrent d'au moins 1,5 m.
+`style.institut` { `centre`, `axe` } (`commun/institut.py`, avec `fleuve`) : le palais de l'Institut, `centre` sous la coupole, `axe` le long de la façade ; atlas à lui, deux maillages. Propre à `arts`.
+
+Avec `facade_seine` : `une_page` (une seule page de textures de sol). L'aire doit frôler le parapet à moins de 1,2 m (`marche-mur-invisible`) ; des boîtes tournées se recouvrent d'au moins 1,5 m.
