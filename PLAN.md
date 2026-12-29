@@ -50,7 +50,7 @@ One row per street being built, kept by its own branch (owner, 28 Dec). Read eve
 | rue:poissonniere (fin du bd Montmartre, bd Poissonnière) | `claude/peaceful-carson-rl6lf8` | relevé et brouillon | `montmartre` → `poissonniere` (1109 ; 1291), n (0,977 ; 0,211), voitures |  |
 | rue:bonnenouvelle (grand cinéma, bd de Bonne-Nouvelle) | `claude/peaceful-carson-rl6lf8` | relevé et brouillon | `poissonniere` → `bonnenouvelle` (1466 ; 1366), n (0,979 ; 0,203), voitures |  |
 | rue:saintdenis (portes Saint-Denis et Saint-Martin) | `claude/peaceful-carson-rl6lf8` | relevé, brouillon, deux arcs | `bonnenouvelle` → `saintdenis` (1797 ; 1416,5), n (0,996 ; 0,091), voitures |  |
-| rue:saintmartin (théâtres, bd Saint-Martin) | `claude/peaceful-carson-rl6lf8` | 0 % | `saintdenis` → `saintmartin` (2128,6 ; 1458), n (0,993 ; 0,121), voitures |  |
+| rue:saintmartin (théâtres, bd Saint-Martin) | `claude/peaceful-carson-rl6lf8` | relevé et brouillon | `saintdenis` → `saintmartin` (2128,6 ; 1458), n (0,993 ; 0,121), voitures |  |
 | rue:republique (place de la République) | `claude/peaceful-carson-rl6lf8` | 0 % | `saintmartin` → `republique` (2550 ; 1553,5), n (0,977 ; 0,215), voitures |  |
 
 ## Backlog (not ordered, not started)
@@ -59,16 +59,15 @@ Closed rows, each with its reason: "Backlog clos" in `PLAN-archive.md`.
 
 | ID | Idea |
 |---|---|
-| B1200 | `style.genre: boulevard` redraws the plan without `tenir_aire` and loses façades (`brouillon.py`, about line 120); same cause as B1202 (T800) |
+| B1200 | `brouillon.py` (about line 120): `genre: boulevard` with `repere` loses the hand-kept `aire` and buildings; the new places use `genre: rue` (T800, T801, T805) |
 | B1201 | `capucines`: stubs of the rues Louis-le-Grand (10 m) and du Helder (8 m) too short; shop names and banks not cross-checked (T800) |
-| B1202 | `genre: boulevard` with `repere` loses the hand-kept `aire` (`brouillon.py`); `montmartre` works around it with `genre: rue` (T801) |
 | B1203 | Buildings under 100 m² get no solid (people walk through), and two touching `aire` boxes leave a gap (T801, `montmartre`) |
-| B1206 | `bonnenouvelle`, at its connection: write `parent` `poissonniere`, `fermeture` barrier and `porte` -2; its 37 shops still to cross-check (T803) |
 | B1207 | `bonnenouvelle`: draw the big cinema and the raised south pavement (wall, railing, steps); today the area stops at 8.2 m, lined with posts (T803) |
+| B1204 | `poissonniere` to `republique`, at each connection: write `parent`, `fermeture` barrier and `porte` -2 (T802–T806) |
 | B1208 | `saintdenis`: traffic around the two arches not modelled; driving through the arch bollards never tried (T804) |
-| B1209 | `saintdenis`: "independent (real)" given to the shops as a block, new names not searched on the web: go through them again with `qui_est_la.py` before the shop fronts (T804) |
+| B1209 | `saintdenis`: shops marked "independent (real)" as a block, new names not searched: `qui_est_la.py` before the shop fronts (T804) |
+| B1211 | `saintmartin`: low walls and railings of the raised pavements, up to 3 m above the roadway (T805) |
 | B1216 | Connection `garnier` → `capucines`: remove the `garnier` façade that closes the boulevard des Capucines (x 523–532, y 892–927) and its line in `CONNUS` of `t715-murs` |
-| B1204 | `poissonniere`, at its connection: write `parent` `montmartre`, `fermeture` barrier and `porte` -2, refused while the parent sheet was missing (T802) |
 | B1205 | `poissonniere` drafted, left to draw: own façades and shop fronts, cinema and theatre of no. 24, kiosks, Morris column, cycle lane; run `qui_est_la.py`; check the cobbles of the east end against a photo |
 | B1157 | (T703) Rond-Point: background buildings (front near y -118) stand over the real gardens and hide the Grand Palais court and Palais d'Antin; open them, then give Antin its relief |
 | B1110 | `#recharge` (index.html) gives the whole page 60 s: a slow but live network can never reload; count time without bytes, as T754 did for jumps |

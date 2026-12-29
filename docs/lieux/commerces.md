@@ -27,7 +27,7 @@ Relevé du 26 décembre 2026. Bâtis : rue Tronchet (T553, `tronchet.md`), rue d
 | Monoprix | Monopris | Monop' | Monopo' | Franprix | Franpris |
 | Biocoop | Biocoup | Naturalia | Naturalio | Nicolas | Vinicolas |
 | PrimaPrix | Primapris | Mon-marché.fr | Ton-marché.fr | NOUS anti-gaspi | VOUS anti-gaspi |
-| La Vie Claire | La Vie Éclaire | Au Forum du Bâtiment | Au Forum du Bâtimant |   |   |
+| La Vie Claire | La Vie Éclaire | Au Forum du Bâtiment | Au Forum du Bâtimant | Vapostore | Vapostor |
 
 ### Grands magasins
 | Réel | Jeu | Réel | Jeu | Réel | Jeu |
@@ -973,3 +973,67 @@ Source : OpenCities/OSM (© les contributeurs d'OpenStreetMap, ODbL), date du de
 | ? | (1796, 1393) S | cigarettes électroniques, 2025-12-09 | Naturo vape | Naturo vape (réel) |
 | 10bis | (1795, 1437) N | bijoux, 2026-05-22 | Bijoux Bonne Nouvelle | Bijoux Bonne Nouvelle (réel) |
 | ? | (1802, 1439) N | café, 2026-05-22 | Foam | Foam (réel) |
+
+## Boulevard Saint-Martin (`saintmartin`, T805, 29 déc.)
+
+Relevé OpenStreetMap (adresse et date de la donnée) pour les façades du boulevard des deux rives, numéro « ? » quand OSM n'en donne pas. Recoupement par `qui_est_la.py` et lecture des enseignes sur photos : **pas faits**. Aucune devanture dessinée : le brouillon pose des vitrines ordinaires. Les indépendants gardent leur nom (à recouper). Les commerces de la rue René-Boulanger ne sont pas listés.
+
+| N° | Position | Activité, date | Réel | Jeu |
+|---|---|---|---|---|
+| ? N | (2149, 1491) | café, 2025-08-11 | Bistrot Renaissance | Bistrot Renaissance (réel) |
+| ? N | (2154, 1484) | restaurant, 2025-10-27 | Baci Baci | Baci Baci (réel) |
+| ? N | (2157, 1490) | théâtre, 2025-06-10 | Théâtre de la Renaissance | Théâtre de la Renaissance (réel) |
+| ? N | (2166, 1486) | restaurant, 2025-10-27 | La Petite Porte | La Petite Porte (réel) |
+| ? N | (2188, 1503) | théâtre, 2025-06-10 | Théâtre de la Porte-Saint-Martin | Théâtre de la Porte-Saint-Martin (réel) |
+| ? N | (2233, 1501) | peinture, 2025-06-23 | 75 Shop | 75 Shop (réel) |
+| ? N | (2238, 1507) | disques ou électronique, sans date | DDD Records | DDD Records (réel) |
+| 10 N | (2256, 1506) | café, 2025-10-27 | Oni Coffee Shop | Oni Coffee Shop (réel) |
+| 8 N | (2269, 1510) | restaurant, 2025-06-23 | L'Attirail Café | L'Attirail Café (réel) |
+| 6 N | (2278, 1510) | restaurant, 2025-10-27 | Chuan Chuan | Chuan Chuan (réel) |
+| ? N | (2283, 1511) | bar, 2025-06-23 | V/M Café | V/M Café (réel) |
+| ? N | (2298, 1515) | agence de voyages, 2025-06-23 | Dounya travel | Agence de voyages (métier) |
+| ? N | (2413, 1558) | restaurant, 2026-07-24 | Han Shi Fang | Han Shi Fang (réel) |
+| ? N | (2426, 1560) | café, 2026-07-24 | Guimi House | Guimi House (réel) |
+| ? N | (2433, 1560) | restauration rapide, 2023-03-18 | Pause Croissants | Pause Croissants (réel) |
+| ? N | (2437, 1560) | retouches, 2023-03-18 | MD retouches | MD retouches (réel) |
+| ? N | (2442, 1561) | bar, 2026-07-24 | The 46 bar | The 46 bar (réel) |
+| ? N | (2456, 1564) | café, 2026-07-09 | Tea'ke your Time | Tea'ke your Time (réel) |
+| ? N | (2478, 1569) | restaurant, 2023-03-18 | Martin | Martin (réel) |
+| ? N | (2495, 1572) | beauté, sans date | Belle et Zen | Belle et Zen (réel) |
+| ? N | (2500, 1572) | bar, sans date | The 38 Bar | The 38 Bar (réel) |
+| ? N | (2502, 1576) | bar, 2025-06-23 | The Englishman Cocktail Club | The Englishman Cocktail Club (réel) |
+| ? N | (2510, 1580) | livres, 2024-09-06 | Un livre et une tasse de thé | Un livre et une tasse de thé (réel) |
+| ? N | (2530, 1569) | restaurant, 2025-06-23 | Le Pachyderme | Le Pachyderme (réel) |
+| 53 S | (2139, 1440) | pharmacie, 2026-08-04 | La Croix de Malte | Pharmacie (métier) |
+| 53 S | (2147, 1442) | bar, 2026-02-04 | Le Marigny | Le Marigny (réel) |
+| 51 S | (2155, 1442) | soins, 2026-02-04 | Thai Michok Spa | Massage (métier) |
+| 51 S | (2160, 1443) | restaurant, 2026-04-24 | Jamaican Creative Promotion | Jamaican Creative Promotion (réel) |
+| ? S | (2214, 1455) | coiffeur, sans date | Wizzy barber shop | Wizzy barber shop (réel) |
+| 43 S | (2220, 1456) | coiffeur, 2025-06-23 | Aime la Coiffure | Aime la Coiffure (réel) |
+| ? S | (2224, 1457) | mode, 2026-03-05 | Vai Willy Via Boutique | Vai Willy Via Boutique (réel) |
+| ? S | (2252, 1463) | beauté, sans date | Challenge Service plus | Challenge Service plus (réel) |
+| 39 S | (2257, 1464) | restaurant, 2025-06-23 | Le Petit Saint Martin | Le Petit Saint Martin (réel) |
+| ? S | (2271, 1467) | restaurant, 2026-02-04 | CM Nina | CM Nina (réel) |
+| ? S | (2276, 1468) | coiffeur, 2026-02-04 | Black & white concept | Black & white concept (réel) |
+| ? S | (2301, 1473) | mode, sans date | Universape | Universape (réel) |
+| ? S | (2305, 1475) | banque, 2026-02-04 | BRED | Banque (métier) |
+| 31 S | (2328, 1482) | mode, 2026-02-04 | moda.mia | moda.mia (réel) |
+| 31 S | (2336, 1483) | supérette, 2025-06-23 | African Makanaki | African Makanaki (réel) |
+| ? S | (2365, 1490) | coiffeur, sans date | La Lionne d'Afrique | La Lionne d'Afrique (réel) |
+| 27 S | (2371, 1491) | café, 2026-02-04 | Fouta Djalon | Fouta Djalon (réel) |
+| ? S | (2385, 1494) | chaussures, 2026-02-04 | Aller Retour | Aller Retour (réel) |
+| 23 S | (2400, 1496) | agence de voyages, 2026-02-04 | Lord Travel | Agence de voyages (métier) |
+| 21 S | (2407, 1499) | mode, 2025-06-23 | Comptoir de Kimono | Comptoir de Kimono (réel) |
+| 19 S | (2423, 1501) | théâtre, 2026-02-04 | Théâtre B0 | Théâtre B0 (réel) |
+| 19 S | (2431, 1504) | restaurant, 2026-02-04 | Auciel | Auciel (réel) |
+| ? S | (2445, 1506) | supérette, 2026-08-29 | Carrefour City | Carrouf City (repris) |
+| ? S | (2459, 1511) | opticien, 2025-06-23 | Vision Net | Vision Net (réel) |
+| 15 S | (2463, 1512) | bar, 2025-06-23 | Ti'Cap | Ti'Cap (réel) |
+| 15 S | (2472, 1514) | coiffeur, 2026-07-24 | Evolu'tif | Evolu'tif (réel) |
+| 13 S | (2482, 1517) | restauration rapide, 2026-07-24 | Hak Yolu | Hak Yolu (réel) |
+| ? S | (2492, 1520) | restaurant, 2026-07-24 | Fuji Tomy | Fuji Tomy (réel) |
+| ? S | (2504, 1522) | restauration rapide, sans date | Poppa | Poppa (réel) |
+| 11 S | (2510, 1524) | mode, 2026-01-02 | Au clown de la République | Au clown de la République (réel) |
+| ? S | (2518, 1525) | café, 2024-03-20 | Queen bar | Queen bar (réel) |
+| ? S | (2539, 1530) | audition, 2026-02-04 | Audika | Audition (métier) |
+| ? S | (2545, 1532) | vapotage, 2026-02-04 | Vapostore | Vapostor |
