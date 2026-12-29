@@ -298,6 +298,48 @@ Les autres sont neutres. Trattoria : `table-vichy`, `bougie`, `carafe`. Brasseri
 
 **Défauts** : nappes blanches du fond presque nues ; reflets des miroirs peints, donc fixes ; l'ardoise cache un peu le comptoir ; comptoir et banquette clairs, unis ; chaises aux tubes anguleux de très près ; `table-ronde`, `table-bois`, `bouteilles-1`, `tireuse` vues dans le jeu au seul essai de 11 m ; `verres`, `bougie`, `cadre-3` jamais vues dans le jeu telles que publiées. À l'échange, le dedans change d'un coup ; le dehors garde ses teintes (B1108), à un peu près : le store HD fonce sous un nuage, le simple non.
 
+### Les vêtements (T777)
+Métier prêt, sans adresse (29 déc.) : `metier-vetements-v1.txt`, 50 pièces, 10 372 triangles, 367 360 octets, atlas 704 × 608 de 2,31 Mio (`tools/lieux/commun/metier_vetements.py`). Environ 100 boutiques le porteront : il se décline par les panneaux, les couleurs de la salle et les pièces.
+- **Se lit de loin** par les mannequins habillés, les portants, le linge plié en couleurs, les casiers éclairés, la cabine à rideau, le comptoir, les spots.
+- **Salle** : `VE.salle(A, panneaux=(…), estrades=((s0, s1),), comptoir=(s0, s1), mur=…, meuble=…, sol=…, estrade=…, tapis=(s0, s1, d0, d1, couleur))`, toujours avant les pièces. Pas de `depart` ici : le mur du fond est fait de **panneaux** de 1,66 m choisis par leur nom, de gauche à droite ; `None` laisse un mur nu (place d'une cabine, d'une glace), un `~` au bout retourne le panneau. Au plus `(largeur − 0,12) / 1,656`. **Ne pas répéter un panneau dans une boutique**, même retourné : l'ourson des `couleurs` se reconnaît.
+- **Hauteurs** : `VE.VITRINE` sur l'estrade, `VE.TABLE` sur les tables, `VE.COMPTOIR` ; 2,15 pour une suspension, `VE.HAUT − 0.01` pour les `spots`. Étagère contre un mur de côté : 90° à gauche, −90° à droite. Un angle positif tourne la pièce vers la droite.
+
+| Boutique | Panneaux | Mur, meuble | Pièces |
+|---|---|---|---|
+| Femme chic, luxe | `niches`, `robes` | `mur`, `mur` ou `c-nuit`, `c-noyer` | `mannequin-manteau`, `-jupe`, `-robe`, `portant-robes`, sacs, `escarpins`, `cabine-sable`, `miroir` |
+| Homme, tailleur, chemisier | `chemises`, `costumes` | `c-sauge`, `c-noyer` | `mannequin-costume`, `-maille`, `portant-vestes`, `chemises-*`, `souliers`, `etagere-noyer` (démonstration étroite) |
+| Décontracté | `couleurs`, `robes` | `mur`, `c-laque` | `mannequin-jean`, `portant-couleurs`, `pile-jeans`, `tennis`, `etagere-vive` (démonstration large) |
+| Enfant | `couleurs` | `c-ciel` ou `mur`, `c-laque` | trois `buste-enfant-*`, `portant-enfant`, `cube-*`, `bottines-enfant` |
+| Maille, lingerie | `niches` | `mur`, `chene` | `buste-maille`, `pile-mailles`, `etagere-claire`, `cabine-sable` ; pas de sous-vêtement porté |
+
+| Pièce | Triangles | Largeur × hauteur × profondeur (m) |
+|---|---|---|
+| `mannequin-robe`, `-manteau`, `-jupe` | 548, 656, 673 | 0,69 × 1,77 × 0,54 au plus |
+| `mannequin-costume`, `-maille`, `-jean` | 518, 512, 636 | 0,66 × 1,85 × 0,40 au plus |
+| `buste-maille` | 355 | 0,53 × 1,56 × 0,38 |
+| `buste-enfant-robe`, `-salopette`, `-cire` (sans tête) | 313, 317, 371 | 0,50 × 1,04 × 0,41 au plus |
+| `portant-robes`, `-vestes`, `-couleurs` | 428, 450, 506 | 1,36 × 1,61 ; 1,26 × 1,56 ; 1,52 × 1,51 ; 0,50 de profondeur |
+| `portant-enfant` | 468 | 1,06 × 1,06 × 0,46 |
+| `pile-mailles`, `-vive` ; `-sombre`, `-jeans` | 82 ; 66 | 0,36 × 0,20 × 0,30 environ |
+| `chemises-blanches`, `-bleues` | 56 | 0,31 × 0,18 × 0,40 |
+| `sac-cuir`, `-noir`, `-vif` | 101 | 0,31, 0,25, 0,23 de large |
+| `escarpins` ; `souliers`, `tennis` ; `bottines-enfant` | 64 ; 52 ; 76 | 0,25 × 0,10 × 0,28 environ |
+| `chapeau-paille`, `-feutre` | 156 | 0,38 ; 0,32 de large |
+| `sacs-papier`, `caisse` | 88, 196 | 0,47 × 0,39 ; 0,74 × 0,44 |
+| `table-chene`, `table-blanche` | 48 | 1,30 × 0,76 × 0,70 ; 1,20 × 0,76 × 0,65 |
+| `gradin-chene`, `cube-corail`, `-canard`, `-blanc` | 12, 8, 8, 20 | hauteurs 0,42, 0,30, 0,44, 0,20 |
+| `miroir`, `cabine-sable`, `-verte`, `-corail` | 60, 168 | 0,57 × 1,68 × 0,36 ; 1,04 × 2,34 × 0,55 |
+| `etagere-claire`, `-noyer`, `-vive` | 246, 298, 302 | 1,00 × 2,05 × 0,34 |
+| `pouf-terre`, `-vert` ; `spots` ; `suspension-*` | 104 ; 86 ; 74 | 0,49 × 0,39 ; rail de 1,30 ; 0,34 à 0,40 de large |
+
+**Budget** : une boutique de 11 m tient deux mannequins, quatre bustes, un portant, une table, une cabine et une glace (4 481 triangles dedans, sur 4 500) ; compter un second portant à la place d'un mannequin. Étroite : 2 774.
+
+**À part** : `MATIERES` (9 bandes) et `COULEURS` (2 bandes) prennent 11 des 12 bandes d'un atlas d'adresse. Ôter les tissus que ses pièces ne portent pas ; `VE.peindre(A)` saute les motifs absents. Essai de bâti (sans photo) : 3,88 Mio de textures sur 4.
+
+**Au soleil (B1087)** : mannequins, bustes, chapeaux, sacs de cuir, souliers, poufs et suspensions sont fermés tout autour et peuvent être tournés. Les vêtements des portants, piles, étagères, cabines, tables, cubes et sacs de papier n'ont pas de dos. Jamais essayé au soleil.
+
+**Défauts** : bras et manches à cinq pans, mains en fuseau sans doigts, visibles de très près ; reflet de la glace peint, donc fixe ; estrade `chene` sur sol `chene` : son bord ne se voit pas ; panneaux un peu flous à 3 m de biais ; les rayures d'une bande ne courent que dans un sens (la hauteur est la lumière), donc pas de tissu à fleurs. Vus de loin ou en partie seulement : `portant-robes`, `portant-enfant`, `etagere-vive`, `tennis`, `souliers` ; plusieurs autres dans des boutiques d'essai non gardées.
+
 ## Intérieurs à part
 Un intérieur demandé par le propriétaire pour une adresse précise, différent du standard de son métier. Il n'appartient qu'à cette adresse.
 - **Il ne dépend plus du métier** : tout est dans le paquet de l'adresse (pas de `metier`), comme Théma et Edenne. Tant qu'on ne la rebâtit pas, rien de ce qui change ailleurs ne l'atteint. La rebâtir, en revanche, relance sa recette avec le code du moment, métier compris : l'outil le dit et s'arrête (ci-dessous). Prix : son propre téléchargement et son propre atlas, comptés dans les mêmes bornes.
