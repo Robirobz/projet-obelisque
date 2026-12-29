@@ -3,7 +3,7 @@
 Écrit le 28 déc. d'après les journaux de Saint-Lazare → place de Clichy (24 agents, 179 M de jetons, 8 h 40). Lu par l'orchestrateur avant un brief ; ce n'est pas une règle du jeu.
 
 ## Choisir le modèle
-Le critère : **une commande peut-elle dire que c'est juste ?** Oui : `sonnet`. S'il faut un œil, ou comprendre plusieurs mécanismes à la fois : `builder-visual` (`opus` si son modèle manque ou est à sa limite).
+Le critère : **une commande peut-elle dire que c'est juste ?** Oui : `sonnet`. S'il faut un œil, ou comprendre plusieurs mécanismes à la fois : `builder-visual` (`opus`).
 
 | Tâche | Modèle | Ce qui protège la qualité |
 |---|---|---|
@@ -21,7 +21,7 @@ Le critère : **une commande peut-elle dire que c'est juste ?** Oui : `sonnet`. 
 
 ## Tailler la tâche
 - **Un brief, un livrable.** L'agent T668 a coûté 20 M de jetons (4 à 6 M d'ordinaire) sans tourner en rond : son brief réunissait six livrables (atlas, vue lointaine, collisions, catalogue, images, traversée) sur cinq paquets. En 22 appels il avait déjà 124 k de contexte, relus par les 88 appels suivants ; 20 appels n'étaient que de l'attente (4,1 M). Il a pourtant ouvert la rue, là où T666, arrêté net au plafond, n'avait rien livré.
-- **Effort de `builder-visual` : `medium` d'office** (propriétaire, 29 déc.) ; `effort: "high"` au lancement pour un monument ou des façades vues de près. Chiffres plus bas.
+- **`builder-visual` : `opus`, effort `medium` d'office** (propriétaire, 29 déc.) ; `effort: "high"` au lancement pour un monument ou des façades vues de près. Chiffres plus bas.
 - Effort des raccords, fusions et corrections : voir la compétence `ajouter-un-lieu` (essai en `low` demandé par le propriétaire le 28 déc.).
 - Donc **pas de blocage au nombre d'appels** : 50 est un repère. Un raccord se découpe en trois briefs : géométrie et budgets ; traversées et essais ; voisins rebâtis, catalogue et docs. Seul le premier demande un modèle fort.
 
@@ -41,7 +41,7 @@ Malesherbes, Pépinière, Mathurins, Vignon : environ 704 M de jetons (relecture
 **Le compactage à 200 k n'a pas agi sur les agents.** Mesuré : la session principale se compacte vers 170 à 235 k, mais T715 et T725, lancés après le réglage, ont attendu 367 k. Cause non établie (session ouverte avant le réglage, ou réglage ignoré par les agents). À vérifier au premier long agent d'une session neuve ; d'ici là, seul un brief court protège : à la fin d'un livrable, rendre la suite à un agent neuf.
 
 ## Effort de `builder-visual` : `high` contre `medium` (essai du 29 déc., T739)
-Les n° 1, 3 et 5 de la rue de la Paix, dessinés deux fois : même brouillon, même brief, `opus` (modèle d'office à sa limite), relecture à l'aveugle sur les mêmes vues.
+Les n° 1, 3 et 5 de la rue de la Paix, dessinés deux fois : même brouillon, même brief, `opus` (le modèle d'office d'alors, `fable`, à sa limite), relecture à l'aveugle sur les mêmes vues.
 
 | | `medium` | `high` |
 |---|---|---|
@@ -52,5 +52,5 @@ Les n° 1, 3 et 5 de la rue de la Paix, dessinés deux fois : même brouillon, m
 | Relief, devantures | 6, 6 | 8, 7,5 |
 | Total sur 60 (budget : 9 chacun) | 45 | 43,5 |
 
-`high` coûte environ 40 % de plus au tarif de l'API et donne plus de matière (moulures, cariatides, vitrines), avec un défaut grave (pointillés aux fenêtres) ; `medium` est plus propre et plus exact, mais plus lisse. Le relecteur garde `high`, de peu, après correction. **Un seul essai : une tendance, pas une preuve**, et rien sur le modèle d'office de l'agent, à refaire après le 2 janvier si le propriétaire le veut. Le propriétaire a choisi `medium` d'office le jour même, `high` gardé pour les monuments et les façades vues de près.
+`high` coûte environ 40 % de plus au tarif de l'API et donne plus de matière (moulures, cariatides, vitrines), avec un défaut grave (pointillés aux fenêtres) ; `medium` est plus propre et plus exact, mais plus lisse. Le relecteur garde `high`, de peu, après correction. **Un seul essai : une tendance, pas une preuve**, et aucune comparaison avec `fable`. Le propriétaire a choisi `opus` et `medium` d'office le jour même, `high` gardé pour les monuments et les façades vues de près.
 Passe de correction de la version gardée, à `low` : 13 min, 36 appels d'outils, 35 k jetons écrits ; tous les défauts graves et moyens ôtés, cause des pointillés trouvée.

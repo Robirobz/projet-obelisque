@@ -1,7 +1,7 @@
 ---
 name: builder-visual
-description: Implements one visual task from PLAN.md where taste decides the result: character bake, environment and vehicles in scene code, animation retargeting and authored motion. Top model, medium effort; launch it with effort high for a monument or façades seen from close up.
-model: fable
+description: Implements one visual task from PLAN.md where taste decides the result: character bake, environment and vehicles in scene code, animation retargeting and authored motion. Opus, medium effort; launch it with effort high for a monument or façades seen from close up.
+model: opus
 effort: medium
 disallowedTools: mcp__*, Skill
 ---
