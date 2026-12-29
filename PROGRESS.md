@@ -9847,3 +9847,20 @@ Préalable à T777–T780. Détail d'usage : `docs/lieux/devantures-hd.md`, « U
 - Premier passage au banc : maison trop pâle, plateaux du comptoir délavés, rochers sans contraste. Corrigé : bruns plus profonds, niches moins jaunes, fonds de plateau champagne.
 - Vues de près (démonstrations provisoires, 1,15 m puis 0,75 m de la façade). Refaits : macarons (crème et collerette au lieu d'un disque plat), sucettes (spirale entière), rochers (caissette et feuille froissée), cabosse (deux rangs de plus), couvercle du coffret ; ruban tombé devant le coffret retiré, il semblait flotter.
 - Sonde de T850 : démonstrations sans défaut ; dans le modèle, un coffret entrait dans un socle, écarté de 5 cm.
+
+## B1230 : la sonde des intérieurs partagés, suites de la relecture (29 déc.)
+
+- La sonde est sortie de `banc_metier.py` dans `sonde_metier.py`. Sièges, pièces murales, pièces en l'air : déclarés par chaque module, un oubli de siège est un défaut. Règles et angles morts : `devantures-hd.md`, « Un métier sans adresse ».
+- Cageots : bien posés, ils sont tous à 7 mm de leur tablette ; borne à 15 mm, donc 10 cm trop bas ou 15 cm trop haut sont dits.
+- La règle des pièces murales a trouvé la carte, le cadre et l'horloge du café, et la carte de l'épicerie, à 10 ou 11 cm du mur dans les démonstrations : remis au mur (`PLAT`). Dans `MODELE` ils restent : les y déplacer change l'empreinte des deux paquets (essayé).
+- `--adresse` sur les quatre adresses de métier : rien aux deux Paulo ; `vignon` et `amsterdam` ont de vrais défauts, listés dans la doc et non touchés.
+- Palace : `depart` 2,4 → 2,9, casier de 8,7 à 9,05, entre deux miroirs. Épicerie : jambons de 5,2 à 6,7, carte levée de 11 cm ; « À LA COUPE » se lit de face et à 45°.
+
+## B1231 : poses intérieures de `vignon` et `amsterdam` (29 déc.)
+
+- Rue Vignon : bouteille reculée de 3 cm et décalée de 2, épices avancées de 7 vers la rue et décalées de 3 (0 à 2 mm des couverts avant, 22 à 24 après, échantillonnage grossier) ; table nappée et son couvert avancés de 3 cm, alignés sur la voisine. Rue d'Amsterdam : une miche avancée de 2 cm. Aucun objet retiré, paquets de métier inchangés.
+- Fils de suspension laissés : leur haut est à 3,11 m, le plafond à 2,95. Raccourcis dans la page : 0 pixel changé sur neuf vues, bruit nul ; témoin coupé à 2,70 : 1 234 pixels au moins. Règle de la sonde inchangée.
+- Reste des deux lieux, paquets relus avant / après : mêmes maillages, matières, instances et vie ; les sommets changés sont à moins de 4 m des deux boutiques. Seule la texture `boutiques` diffère : recompression, 23 niveaux au plus chez les voisins à plus de 6,5 m.
+- Photo de loin de Vignon à 34,0 texels/m au lieu de 34,2 : l'ajustement de l'outil à son plafond d'octets.
+- Essais `B1231` de `t750` et `t745` : rouges avec les anciens paquets, verts avec les nouveaux.
+- Non fait : tests de rendu, vitest entier, iPhone.
