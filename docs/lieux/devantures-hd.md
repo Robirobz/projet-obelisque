@@ -299,7 +299,7 @@ Les autres sont neutres. Trattoria : `table-vichy`, `bougie`, `carafe`. Brasseri
 **Défauts** : nappes blanches du fond presque nues ; reflets des miroirs peints, donc fixes ; l'ardoise cache un peu le comptoir ; comptoir et banquette clairs, unis ; chaises aux tubes anguleux de très près ; `table-ronde`, `table-bois`, `bouteilles-1`, `tireuse` vues dans le jeu au seul essai de 11 m ; `verres`, `bougie`, `cadre-3` jamais vues dans le jeu telles que publiées. À l'échange, le dedans change d'un coup ; le dehors garde ses teintes (B1108), à un peu près : le store HD fonce sous un nuage, le simple non.
 
 ### Les vêtements (T777)
-Métier prêt, sans adresse (29 déc.) : `metier-vetements-v1.txt`, 50 pièces, 10 372 triangles, 367 360 octets, atlas 704 × 608 de 2,31 Mio (`tools/lieux/commun/metier_vetements.py`). Environ 100 boutiques le porteront : il se décline par les panneaux, les couleurs de la salle et les pièces.
+Métier prêt, sans adresse (29 déc.) : `metier-vetements-v1.txt`, 50 pièces, 10 384 triangles, 370 396 octets, atlas 704 × 608 de 2,31 Mio (`tools/lieux/commun/metier_vetements.py`). Environ 100 boutiques le porteront : il se décline par les panneaux, les couleurs de la salle et les pièces.
 - **Se lit de loin** par les mannequins habillés, les portants, le linge plié en couleurs, les casiers éclairés, la cabine à rideau, le comptoir, les spots.
 - **Salle** : `VE.salle(A, panneaux=(…), estrades=((s0, s1),), comptoir=(s0, s1), mur=…, meuble=…, sol=…, estrade=…, tapis=(s0, s1, d0, d1, couleur))`, toujours avant les pièces. Pas de `depart` ici : le mur du fond est fait de **panneaux** de 1,66 m choisis par leur nom, de gauche à droite ; `None` laisse un mur nu (place d'une cabine, d'une glace), un `~` au bout retourne le panneau. Au plus `(largeur − 0,12) / 1,656`. **Ne pas répéter un panneau dans une boutique**, même retourné : l'ourson des `couleurs` se reconnaît.
 - **Hauteurs** : `VE.VITRINE` sur l'estrade, `VE.TABLE` sur les tables, `VE.COMPTOIR` ; 2,15 pour une suspension, `VE.HAUT − 0.01` pour les `spots`. Étagère contre un mur de côté : 90° à gauche, −90° à droite. Un angle positif tourne la pièce vers la droite.
@@ -329,7 +329,7 @@ Métier prêt, sans adresse (29 déc.) : `metier-vetements-v1.txt`, 50 pièces, 
 | `table-chene`, `table-blanche` | 48 | 1,30 × 0,76 × 0,70 ; 1,20 × 0,76 × 0,65 |
 | `gradin-chene`, `cube-corail`, `-canard`, `-blanc` | 12, 8, 8, 20 | hauteurs 0,42, 0,30, 0,44, 0,20 |
 | `miroir`, `cabine-sable`, `-verte`, `-corail` | 60, 168 | 0,57 × 1,68 × 0,36 ; 1,04 × 2,34 × 0,55 |
-| `etagere-claire`, `-noyer`, `-vive` | 246, 298, 302 | 1,00 × 2,05 × 0,34 |
+| `etagere-claire`, `-noyer`, `-vive` | 250, 302, 306 | 1,00 × 2,05 × 0,34 |
 | `pouf-terre`, `-vert` ; `spots` ; `suspension-*` | 104 ; 86 ; 74 | 0,49 × 0,39 ; rail de 1,30 ; 0,34 à 0,40 de large |
 
 **Budget** : une boutique de 11 m tient deux mannequins, quatre bustes, un portant, une table, une cabine et une glace (4 481 triangles dedans, sur 4 500) ; compter un second portant à la place d'un mannequin. Étroite : 2 774.
@@ -338,7 +338,7 @@ Métier prêt, sans adresse (29 déc.) : `metier-vetements-v1.txt`, 50 pièces, 
 
 **Au soleil (B1087)** : mannequins, bustes, chapeaux, sacs de cuir, souliers, poufs et suspensions sont fermés tout autour et peuvent être tournés. Les vêtements des portants, piles, étagères, cabines, tables, cubes et sacs de papier n'ont pas de dos. Jamais essayé au soleil.
 
-**Défauts** : bras et manches à cinq pans, mains en fuseau sans doigts, visibles de très près ; reflet de la glace peint, donc fixe ; estrade `chene` sur sol `chene` : son bord ne se voit pas ; panneaux un peu flous à 3 m de biais ; les rayures d'une bande ne courent que dans un sens (la hauteur est la lumière), donc pas de tissu à fleurs. Vus de loin ou en partie seulement : `portant-robes`, `portant-enfant`, `etagere-vive`, `tennis`, `souliers` ; plusieurs autres dans des boutiques d'essai non gardées.
+**Défauts** : bras et manches à cinq pans, mains en fuseau sans doigts, visibles de très près ; reflet de la glace peint, donc fixe ; estrade `chene` sur sol `chene` : son bord ne se voit pas ; panneaux un peu flous à 3 m de biais ; les rayures d'une bande ne courent que dans un sens (la hauteur est la lumière), donc pas de tissu à fleurs. `tennis`, `souliers` : blocs fermés, sans ouverture pour le pied ni semelle d'une autre couleur, visible à moins de 1 m.
 
 ### Le café et le salon de thé (T778)
 Pas encore d'adresse : `metier-cafe-v1.txt`, 38 pièces, 10 341 triangles, 390 428 octets, atlas de 2,19 Mio (`tools/lieux/commun/metier_cafe.py`). Le paquet est près des 400 000 octets : une pièce de plus se paie d'une autre, ou va dans la recette de l'adresse.
@@ -379,7 +379,7 @@ Parfumeries, cosmétiques, savons et soins (pas les pharmacies) : `metier-beaute
 - **Mur peint** : 8,28 m sur 1,5 m de haut par décor, repris du début au-delà ; les murs de côté montrent les mêmes rayons, pris ailleurs. L'image à la fleur est à 3,8 m, la glace ancienne à 3,7, le maquillage à 1,7 : `depart` les place. Meubles bas, corniche et podium de vitrine sont en volume.
 - **Verre** : peint (`verre`), même programme que le reste : bord sombre, fond épais, niveau du parfum, deux reflets. Les étiquettes ne portent que des filets.
 - **Hauteurs** : `BE.V` sur le podium, `BE.T` sur une table, `BE.C` sur le comptoir ; 2,4 pour une suspension, 2,3 pour un lustre, 1,65 à 1,9 pour un cadre ou le miroir mural (posés à 90 ou -90 degrés sur les murs de côté).
-- **Dos** : toutes les pièces de vitrine sont peintes derrière aussi et se tournent de 180 degrés (vu : `maquillage`, `gradin-clair`). `miroir-mural` n'a pas de dos.
+- **Dos** : toutes les pièces de vitrine sont peintes derrière aussi et se tournent de 180 degrés (vu de près : `maquillage`, `gradin-clair`). À l'ombre, une pièce tournée de 180 degrés, de tout métier, sort plus claire et orangée : ne la tourner ainsi que sur une façade au soleil. `miroir-mural` n'a pas de dos.
 - **Intérieur à part** : `MATIERES`, `COULEURS` et `peindre(A)`, comme la boulangerie (essayé hors du jeu : l’atlas et la lumière se font ; aucune photo).
 
 | Pièce | Triangles | Largeur × hauteur × profondeur (m) |
@@ -440,9 +440,9 @@ Parfumeries, cosmétiques, savons et soins (pas les pharmacies) : `metier-beaute
 | `pendule-1`, `pendule-2`, `pendule-3` | 88 | 0,35 × 0,34 × 0,05 | murales ; `-soleil` : voir plus bas |
 | `applique` | 74 | 0,15 × 0,26 × 0,17 | murale ; `-soleil` : voir plus bas |
 
-**Mesures** (`banc_metier.py`) : 48 pièces, 290 388 octets, atlas 704 × 640, 2,43 Mio. Démonstration de 4,6 m : 4 402 triangles dedans, 4 752 en tout ; de 10,6 m : 4 452 et 4 950 ; 3,41 Mio chacune. Il reste donc peu de place dedans : un buste coûte autant que quatre montres, un plateau peint presque rien.
+**Mesures** (`banc_metier.py`) : 48 pièces, 290 372 octets, atlas 704 × 640, 2,43 Mio. Démonstration de 4,6 m : 4 402 triangles dedans, 4 752 en tout ; de 10,6 m : 4 452 et 4 950 ; 3,41 Mio chacune. Il reste donc peu de place dedans : un buste coûte autant que quatre montres, un plateau peint presque rien.
 
-**Défauts** : les bouts du comptoir vitré sont pleins, gris bleu, et non transparents ; les bagues en relief ne se voient qu'à 1 m ; au-delà de 4,14 m, le mur du fond se répète en miroir ; les plateaux peints sont quatre, à alterner ; l'or en relief est plus pâle que l'or peint.
+**Défauts** : les bouts du comptoir vitré sont pleins, gris bleu, et non transparents ; les bagues en relief ne se voient qu'à 1 m ; au-delà de 4,14 m, le mur du fond se répète en miroir ; les plateaux peints sont quatre, à alterner ; l'or en relief est plus pâle que l'or peint. Toutes les pièces ont été vues de près au banc (29 déc.).
 
 ## Intérieurs à part
 Un intérieur demandé par le propriétaire pour une adresse précise, différent du standard de son métier. Il n'appartient qu'à cette adresse.

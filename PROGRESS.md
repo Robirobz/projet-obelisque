@@ -9727,6 +9727,7 @@ Préalable à T777–T780. Détail d'usage : `docs/lieux/devantures-hd.md`, « U
 - Trouvé en photographiant : étoffes ouvertes bâties à l'envers (rideau et vêtements de face invisibles) ; étagère de côté tournée vers le mur ; tissu à fleurs étiré en traînées, car la hauteur d'une bande est la lumière (remplacé par des rayures) ; cravate coupée et robe trouée là où la poitrine dépasse un plan droit ; manches à gigot ; piles ouvertes sur le côté.
 - Budget : la première démonstration large faisait 5 639 triangles dedans ; mannequins allégés (faces cachées, bras à cinq pans), puis moins de pièces : 4 481. Étroite 2 774. Avec le dehors neutre : 4 927 et 3 124 ; 3,29 Mio ; adresse 40 088 et 32 076 octets.
 - Passé : tsc, `docs.mjs`, t736, t737, t741, t758, t776. Non fait : essais de rendu, vitest entier, façade au soleil, photo d'une boutique à part, iPhone.
+
 ## T778 : l'intérieur partagé des cafés et salons de thé (29 déc.)
 
 - `tools/lieux/commun/metier_cafe.py` ; pièces, emploi et défauts : `docs/lieux/devantures-hd.md`, « Le café et le salon de thé ». Repris du restaurant par import, sans le changer : chaise de bois courbé, machine, tireuse, bouteilles.
@@ -9734,14 +9735,24 @@ Préalable à T777–T780. Détail d'usage : `docs/lieux/devantures-hd.md`, « U
 - Banc, trois manches, plus une galerie à 1 m des pièces absentes des démonstrations (script jetable). Corrigé : percolateur en « robot » (cuivre rose, deux cadrans), coins carrés de la pendule, cannelures invisibles du comptoir remplacées par des panneaux à filet de laiton, jour sous le comptoir, lampe devant le titre de la carte, velours trop orange.
 - Les taches sombres des murs vues à travers la glace sont le reflet peint de la vitre (`voiles`, commun) : la lumière cuite du mur, relevée sommet par sommet, y est lisse.
 - Étroite : 4 675 triangles (4 325 dedans) ; large : 4 966 (4 500 dedans). Aucun essai de rendu lancé.
+
 ## T779 : l'intérieur partagé de la beauté (29 déc.)
 `metier_beaute.py`, métier `beaute` version 1, sans adresse : pièces, cotes et mode d'emploi dans `devantures-hd.md`, « La beauté ». Module, `metiers.json`, `metiers.ts` et le paquet ; aucun outil commun touché, paquets de la boulangerie et du restaurant inchangés.
 - **Un atlas, deux décors** : la zone du mur (704 × 256) porte deux murs de 128 rangs, un par décor, peints seulement là où il y a des rayons (0,95 à 2,45 m) : environ 85 texels au mètre, sans atlas plus grand. Le reste du mur est en volume.
 - **Quatre passes au banc** : 1, la boutique claire était blanche sur blanc : meubles en chêne, comptoir velours, lampes et fond des rayons baissés. 2, le mur retourné en miroir au-delà de 8,28 m montrait deux travées jumelles côte à côte : il reprend du début. 3, une boutique d'essai non gardée a montré les pièces absentes des deux autres, dont deux tournées de 180 degrés : dos de laque brûlés par la lumière, passés en bois ; pétales du bouquet repris. 4, les flacons ronds montraient de longs filets blancs à 45 degrés : leur image s'arrête avant ce filet.
 - **Piège** : un triangle seul dans une matière à fil (`laiton`, `noyer`…) n'a pas de sens de fil et fait échouer `solide` ; `disque` ne fait que des quadrilatères.
+
 ## T780 : intérieur partagé des bijoux et des montres (29 déc.)
 
 - `metier_bijoux.py` : 48 pièces, 7 038 triangles en tout, deux styles de salle dans un atlas de 704 × 640 (2,43 Mio). Aucune adresse, donc aucune image à plat à refaire.
 - Premier jet à 5 400 triangles de pièces pour 4,6 m. Gagné sans rien perdre à l'œil : dos des bustes, des bagues et des bracelets, tours des boîtes de montre ; puis démonstrations moins chargées en relief, plateaux peints à la place.
 - Trois passages au banc : 1, bustes nuit sur écran nuit et montres crème sur gradins crème, illisibles ; 2, écran et gradins inversés, murs de côté unis dans la boutique claire, sautoir d'or passé de l'ivoire au bleu nuit ; 3, sol à mailles plus fines, plateau ajouté à droite. Après le troisième, la plinthe noire du comptoir est passée à sa laque : pas rephotographiée.
 - Pièces `-soleil` : à 180°, mêmes points et mêmes normales que l'originale à 0° (écart sous 1e-15) ; pas vues sur une façade au soleil.
+
+## Réunion de T777 à T780 : les pièces jamais vues (29 déc.)
+
+- Quatre branches réunies : lignes du plan et sections de `devantures-hd.md` gardées toutes les quatre.
+- Photographiées de près au banc, avec des démonstrations provisoires : les pièces de T777, T779 et T780 qui ne l'avaient jamais été, et le soubassement du comptoir de bijoux dans les deux styles.
+- Corrigé, bijoux : pampilles de `buste-rubis` et saphirs de `boucles` détachés de leur chaîne. Vêtements : jours entre les plis et aux coins du linge des trois `etagere-*`, dessous manquant des tablettes hautes ; sur `portant-enfant` et `portant-couleurs`, la manche du vêtement de face dans son voisin, et la jupe d'enfant à travers le haut.
+- Paquets recuits en v1 (jamais publiés) : bijoux 290 372 octets, vêtements 370 396. Démonstrations dans les bornes.
+- Vu, non corrigé : `tennis` et `souliers` sans ouverture ; une pièce tournée de 180° sur une façade à l'ombre sort orangée.

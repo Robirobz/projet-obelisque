@@ -301,7 +301,7 @@ def portant(garniture, l=1.3, h=1.55, metal='laiton', graine=1, w=0.2, montre=No
     def f(A):
         R = random.Random(graine); x0 = l / 2
         for g in (-1, 1): membre(A, [(g * x0, -0.23, 0.012), (g * x0, 0.0, 0.05), (g * x0, 0.23, 0.012)], 0.012, metal, 4); membre(A, [(g * x0, 0, 0.05), (g * x0, 0, h)], 0.012, metal, 5)
-        membre(A, [(-x0 - 0.03, 0, h), (x0 + 0.03, 0, h)], 0.012, metal, 5); membre(A, [(-x0, 0, 0.2), (x0, 0, 0.2)], 0.008, metal, 4); n = len(garniture); fin = x0 - (0.3 if montre else 0.07); pas = (x0 - 0.07 + fin) / max(1, n - 1)
+        membre(A, [(-x0 - 0.03, 0, h), (x0 + 0.03, 0, h)], 0.012, metal, 5); membre(A, [(-x0, 0, 0.2), (x0, 0, 0.2)], 0.008, metal, 4); n = len(garniture); fin = x0 - (0.25 + 1.12 * montre[1] if montre else 0.07); pas = (x0 - 0.07 + fin) / max(1, n - 1)
         for i, (m, q, manche, ev) in enumerate(garniture): pendu(A, -x0 + 0.07 + pas * i + R.uniform(-0.16, 0.16) * pas, h, q + R.uniform(-0.02, 0.02), w * R.uniform(0.93, 1.06), m, R, manche, ev, 0.12)
         if montre: pendu_face(A, x0 - 0.16, 0.05, h, *montre)
     return f
@@ -311,7 +311,7 @@ def pendu_face(A, s, d, z, l, w, mat, bas=None):
     def rang(t, ww, e, p): return [(s + ww * w * (2 * j / (n - 1) - 1), d + e * math.sin(math.pi * (j + 0.3) / (n - 0.4)) + p * F[j], z - t) for j in range(n)]
     top = [(x, y, z - 0.07 - 0.07 * (abs(x - s) / w) - (0.05 if abs(x - s) < w * 0.25 else 0)) for x, y, _ in rang(0, 0.95, 0.04, 0)]; etoffe(A, [top, rang(0.22, 0.86, 0.055, 0.006), rang(l * 0.7, 0.8, 0.055, 0.016), rang(l, 0.92, 0.06, 0.022)], mat, ferme=False, haut=mat == 'raye')
     for g in (-1, 1): membre(A, [(s + g * w * 0.86, d + 0.01, z - 0.15), (s + g * w * 1.12, d + 0.02, z - 0.34), (s + g * w * 1.1, d + 0.035, z - 0.15 - l * 0.68)], (0.045, 0.05, 0.036), mat, 5)
-    if bas: etoffe(A, [rang(l * 0.93, 0.7, 0.045, 0.004), rang(l + 0.3, 0.95, 0.05, 0.03)], bas, ferme=False)
+    if bas: etoffe(A, [[(x, y - 0.012, h) for x, y, h in rang(l * 0.93, 0.7, 0.03, 0.004)], rang(l + 0.3, 0.95, 0.05, 0.03)], bas, ferme=False)      # la taille en retrait : elle ne perce pas le haut
     A.pan(s - 0.004, s + 0.004, z - 0.12, z + 0.014, d, 'c-gris')
 
 
@@ -370,14 +370,15 @@ def etagere(bati, rangs, l=1.0, h=2.05, p=0.34):
         for g in (-1, 1): x = g * l / 2; A.bloc(min(x, x - g * 0.025), max(x, x - g * 0.025), 0, p, 0, h, bati, 'fgd', 1.1)
         A.bloc(-l / 2, l / 2, 0, p, h - 0.03, h, bati, 'fbh')
         for i, r in enumerate(rangs):
-            z = 0.1 + e * i; A.plat(-l / 2 + 0.025, l / 2 - 0.025, 0, p, z, bati); A.pan(-l / 2 + 0.025, l / 2 - 0.025, z - 0.028, z, p, bati); A.pan(-l / 2 + 0.03, l / 2 - 0.03, z + e - 0.045, z + e - 0.03, 0.02, 'lumiere', k=2.3); w = (l - 0.07) / len(r)
+            z = 0.1 + e * i; A.plat(-l / 2 + 0.025, l / 2 - 0.025, 0, p, z, bati); A.pan(-l / 2 + 0.025, l / 2 - 0.025, z - 0.028, z, p, bati); z > 1.0 and A.plat(-l / 2 + 0.025, l / 2 - 0.025, 0, p, z - 0.028, bati, False); A.pan(-l / 2 + 0.03, l / 2 - 0.03, z + e - 0.045, z + e - 0.03, 0.02, 'lumiere', k=2.3); w = (l - 0.07) / len(r)
             for j, (m, q) in enumerate(r):
                 if not q: continue
                 x0 = -l / 2 + 0.035 + w * j + w * 0.08 + R.uniform(-0.01, 0.01); x1 = x0 + w * 0.83; c = m if isinstance(m, tuple) else (m,); y = z; k = max(1, round(q / 0.055))
-                for t in range(k):
-                    b = q / k * R.uniform(0.88, 1.12); a0, a1, o = x0 + R.uniform(-0.008, 0.008), x1 + R.uniform(-0.008, 0.008), p - 0.035 + R.uniform(-0.008, 0.008); mt = c[t % len(c)]
-                    A.face([(a0, o - 0.012, y), (a1, o - 0.012, y), (a1, o + 0.006, y + b * 0.55), (a0, o + 0.006, y + b * 0.55)], mt, (0, 1, -0.5), normales=[(0, 0.5, -0.9)] * 2 + [(0, 1, 0.1)] * 2); A.face([(a0, o + 0.006, y + b * 0.55), (a1, o + 0.006, y + b * 0.55), (a1, o - 0.02, y + b), (a0, o - 0.02, y + b)], mt, (0, 0.8, 0.6), normales=[(0, 1, 0.1)] * 2 + [(0, 0.35, 1)] * 2); y += b
-                A.plat(x0, x1, 0.04, p - 0.055, y, c[(k - 1) % len(c)]); [A.joue(x, 0.04, p - 0.045, z, y, c[0], g) for x, g in ((x0, -1), (x1, 1))]
+                B = [q / k * R.uniform(0.88, 1.12) for _ in range(k)]; H = sum(B); g0, g1 = R.uniform(-0.012, 0.012), R.uniform(-0.012, 0.012); X = lambda v: (x0 + g0 * (v - z) / H, x1 + g1 * (v - z) / H); v0 = p - 0.047; bout = 0.0      # chaque pli part du bord du précédent, tous finissent aux joues : aucun jour
+                for t, b in enumerate(B):
+                    o = p - 0.035 + R.uniform(-0.008, 0.008); mt = c[t % len(c)]; (a0, a1), (m0, m1), (h0, h1) = X(y), X(y + b * 0.55), X(y + b); bout = max(bout, o + 0.006)
+                    A.face([(a0, v0, y), (a1, v0, y), (m1, o + 0.006, y + b * 0.55), (m0, o + 0.006, y + b * 0.55)], mt, (0, 1, -0.5), normales=[(0, 0.5, -0.9)] * 2 + [(0, 1, 0.1)] * 2); A.face([(m0, o + 0.006, y + b * 0.55), (m1, o + 0.006, y + b * 0.55), (h1, o - 0.02, y + b), (h0, o - 0.02, y + b)], mt, (0, 0.8, 0.6), normales=[(0, 1, 0.1)] * 2 + [(0, 0.35, 1)] * 2); y += b; v0 = o - 0.02
+                A.plat(*X(y), 0.04, v0, y, c[(k - 1) % len(c)]); [A.face([(X(z)[i_], 0.04, z), (X(z)[i_], bout, z), (X(y)[i_], bout, y), (X(y)[i_], 0.04, y)], c[0], (g, 0, 0)) for i_, g in ((0, -1), (1, 1))]
     return f
 def caisse(A):
     """L'écran de caisse sur son pied, un terminal, un petit vase."""

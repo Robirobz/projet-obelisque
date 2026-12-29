@@ -205,7 +205,7 @@ def perles(A):
 def plastron(A):
     """Un collier large en or, pampilles de rubis et de diamants."""
     P = tour_de_cou(0.206, 0.085, 13); tube(A, P, 0.0055, 'c-or', 4, k=1.2)
-    for i in range(1, 12): c = 1 - abs(i - 6) / 7; q = P[i] + (P[i][0] * 0.04, 0.004, -0.012 - 0.012 * c); pierre(A, q, 0.0055 + 0.004 * c, 'c-rubis' if i % 2 == 0 else 'c-diamant', (P[i][0] * 4, 1, 0.1), 5 if 3 < i < 9 else 4, 'c-or' if i % 2 == 0 else None)
+    for i in range(1, 12): c = 1 - abs(i - 6) / 7; r = 0.0055 + 0.004 * c; q = P[i] + (P[i][0] * 0.04, 0.004, -0.0035 - r); pierre(A, q, r, 'c-rubis' if i % 2 == 0 else 'c-diamant', (P[i][0] * 4, 1, 0.1), 5 if 3 < i < 9 else 4, 'c-or' if i % 2 == 0 else None)
 
 
 def bague(A, C, r, metal, gem, a=0.0, taille=0.0062, haut=0.0):
@@ -269,7 +269,7 @@ def ecrin(mat, gem, metal='c-or'):
 def boucles(A):
     """Une paire de pendants d'oreilles sur une petite plaque de velours debout."""
     A.bloc(-0.045, 0.045, -0.02, 0.008, 0, 0.012, 'dorure', 'fgdh'); A.face([(-0.04, 0.0, 0.012), (0.04, 0.0, 0.012), (0.034, -0.012, 0.125), (-0.034, -0.012, 0.125)], 'velours', (0, 1, 0.1)); A.face([(-0.04, -0.004, 0.012), (0.04, -0.004, 0.012), (0.034, -0.016, 0.125), (-0.034, -0.016, 0.125)], 'velours', (0, -1, 0)); A.face([(-0.034, -0.012, 0.125), (0.034, -0.012, 0.125), (0.034, -0.016, 0.125), (-0.034, -0.016, 0.125)], 'velours', (0, 0, 1))
-    for g in (-1, 1): x = 0.018 * g; pierre(A, (x, -0.004, 0.102), 0.0055, 'c-diamant', n=5); tube(A, [(x, -0.002, 0.096), (x, 0.0, 0.07)], 0.0014, 'c-or', 3, k=1.4); pierre(A, (x, 0.003, 0.056), 0.0092, 'c-saphir', n=6, serti='c-diamant')
+    for g in (-1, 1): x = 0.018 * g; pierre(A, (x, -0.004, 0.102), 0.0055, 'c-diamant', n=5); tube(A, [(x, -0.002, 0.096), (x, 0.002, 0.063)], 0.0014, 'c-or', 3, k=1.4); pierre(A, (x, 0.003, 0.056), 0.0092, 'c-saphir', n=6, serti='c-diamant')
 
 
 def lustre(A):
