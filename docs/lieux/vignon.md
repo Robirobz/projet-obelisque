@@ -156,3 +156,14 @@ Première adresse du métier `restaurant` (`devantures-hd.md`, « Le restaurant 
 - **Dehors** : la façade simple refaite au propre (menuiserie brune, deux glaces, porte à droite, store rouge, nom blanc penché), rien d'inventé sauf deux feuilles sur la porte (« CARTE », « OUVERT MIDI ET SOIR ») et l'ardoise.
 - **Lieu** : `vignon` v13 → v14 : le paquet de T732, maison jaune et devantures du 8 comprises, plus les coupes (`--pres`, sans relevé) ; 1 626 756 octets, 59 181 triangles au pire (v13 : 59 173) ; la façade simple reste entière sans la HD.
 - **Reste** : porte de `tronchet` fermée, la copie simple de cette partie de la rue est inchangée ; une voiture garée cache le bas de la vitrine vue de la chaussée.
+
+## T751 : le 41, rue Godot-de-Mauroy (29 déc., vignon v14)
+
+- Batsha redessiné d'après les photos de juin 2025 (bois bleu nuit, planchette orange à nom noir, store rayé à 17 bandes blanches) ; Chichisan (fermé le 13 nov. 2025) retiré, Majouja à sa place. Dessin : `tools/lieux/commun/numeros/godot_041.py`.
+- **Coût** (v13 → v14) : 59 173 → 59 093 triangles au pire, 27 appels, 1 626 316 → 1 640 492 octets, textures 22,4 → 22,6 Mio sur 24.
+- **À confirmer** : l'allure de Majouja est inventée (aucune photo) ; l'ordre des deux boutiques est déduit de leur position.
+- **Limite** : à 8 m le nom « Batsha » (traits de 2 px environ) se fond avec l'orange et se lit brun très sombre. Rien vu sur un iPhone.
+
+## B1116 : v15, deux v14 réunies (29 déc.)
+
+T750 et T751 avaient publié chacun un `vignon-v14.txt` différent. v15 porte les deux : la coupe de `marmite` et le 41, rue Godot-de-Mauroy. Numéro neuf pour que les téléphones qui gardent l'une des deux v14 redemandent le paquet. Mesuré : 1 640 908 octets (1 224 381 téléchargés), 59 101 triangles au pire, 27 appels, textures 22,6 Mio. La coupe est celle de T750, triangle par triangle (186) ; paquet proche, métiers et annexes inchangés.
