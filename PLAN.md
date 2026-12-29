@@ -23,11 +23,9 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 
 | ID | Task | Status | Owner | Notes |
 |---|---|---|---|---|
-| T800, T801, T802, T803, T804, T805, T806 | **Grands Boulevards, Opéra to République** (owner, 29 Dec): the seven chained places of "Rues en cours" (T800 `capucines` … T806 `republique`), drafts done | doing | | One PR per place once connected. Needs `ZONES_PROTO` 16 and a server redeployed by hand |
-| T846 | `capucines`: shops checked by `qui_est_la.py` | doing | builder | B1222, B1223 |
-| T847 | `montmartre`, drawing 1: volumes, ground | doing | builder-visual | B1224, B1225 |
-| T775 | Records top 3 on a paper taped to the back of the Grand Prix and Christmas cabins (owner, 29 Dec) | review | builder | `decor.md`, `jeu.md`. Real board, repainted when it changes, empty lines left blank. Behind the cabin, REGARDER (two eyes) glides the camera to the sheet, DÉZOOMER back; stick, blow, hug, car or passage end it. No frame-time measurement; marker font and reading move to see on his iPhone. |
-| B1160 | Grand Prix, review of PR #349. Done: « ASPIRATION » sign above the DRS button, with hysteresis; slipstream and DRS in `gp-enligne` (limits unchanged, 250 ms: p99 5.29/6 m, worst step 1.14/1.2 m); wording fixed, value not smoothed. Limits: not seen on an iPhone; no rendering test. | review | builder | `PROGRESS.md` B1160 |
+| T800–T806 | **Grands Boulevards, Opéra to République** (owner, 29 Dec): seven chained places, drafts done; state, order and backlog (B1200–B1218): `docs/lieux/grands-boulevards.md` | doing | | |
+| T846, T847 | `capucines` shops check; `montmartre` drawing 1 | doing | builder | B1222–B1225 |
+| B1160 | Grand Prix, review of PR #349 | review | builder | Merged; not seen on iPhone; detail: `PLAN-archive.md`, `PROGRESS.md` |
 | T740 | `paix`: the other façades | todo | builder-visual | Textures full (`docs/lieux/paix.md`) |
 | B961 | `fayette`: step 3b leftovers (`fayette.md`, last section) | review | builder-visual | Pack v17. Sober ground floors on side-street returns and cut corners, rooms and reflections in the recent building, `emploi` and new `jeux` trades, test `b961-fayette` counting façade tops. Roadway patches: already fixed in v6. +3,511 triangles at worst (47,698 of 60,000), same calls. Not verified: iPhone, frame time, night |
 | B912 | (T594) Basin rims block three faces | todo | | Owner's choice |
@@ -39,7 +37,6 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 | T700, T704, T705 | **Champs-Élysées jusqu'à l'Étoile**, la suite : `docs/lieux/champs-reste.md` | todo | | T700: rendering run, ask the owner |
 | T700–T705 | **Champs-Élysées jusqu'à l'Étoile**, la suite, dans l'ordre : `docs/lieux/champs-reste.md` | todo | | |
 | T72 | **Realistic people, then the square** (owner, 22 Dec: "pedestrians look really bad"; he likes cars, fluidity and gameplay) | doing | orchestrator | Stay on WebGL2. Limits: judged on a recent iPhone; same start, at most 25 MB loaded after play starts; crowd size stays, far detail gives way first; no character customisation; MIT files allowed if needed; reference shots never enter the repo. Now: T295 (daylight), independent look |
-| T776 | Banc d'essai d'un dedans de métier sans adresse | review | builder-gameplay | Fait : `lieu.py --metier` sans adresse, `node test/banc-metier.mjs <métier>` (deux boutiques de `DEMOS`, planche, chiffres), essai `t776-metiers`. Limites : banc sur une façade à l'ombre, démonstrations et outil non essayés sur GitHub (pas de numpy). `devantures-hd.md`, « Un métier sans adresse » |
 | T777 | Intérieur partagé : vêtements | review | builder-interieur | Métier `vetements` prêt, sans adresse (environ 100 boutiques) : 50 pièces, cinq panneaux de mur au choix, mur, sol et meubles au choix ; démonstrations tailleur (4,5 m) et décontracté-enfant (11 m, 4 481 triangles dedans sur 4 500). Vu au banc en huit tours. Reste : façade au soleil et boutique à part jamais photographiées ; rien sur iPhone. `devantures-hd.md`, « Les vêtements ». B1167, B1168 non utilisés |
 | T778 | Intérieur partagé : café, salon de thé | review | builder-interieur | Environ 65 boutiques. `metier_cafe.py` : 38 pièces, trois genres (zinc, coffee shop, salon de thé), mur du fond au choix. Paquet 390 428 octets, atlas 2,19 Mio ; bancs 4 675 et 4 966 triangles. Aucune adresse, rien vu au soleil ni sur iPhone ; aucun essai de rendu. B1169, B1170 non utilisés |
 | T779 | Intérieur partagé : beauté, parfumerie | review | builder-interieur | Métier `beaute`, sans adresse encore : 32 pièces, 246 932 octets, atlas 1,95 Mio, deux décors (`clair`, `ancien`), matières au choix. Banc : 4,5 m 4 407 triangles dedans, 11 m 4 470 (plafond 4 500). Reste : bouchons un peu pixelisés à 3 m, travées reprises au-delà de 8,28 m, `gradin-ancien` lourd (1 712). `devantures-hd.md`, « La beauté ». B1171, B1172 non utilisés |
@@ -57,13 +54,13 @@ One row per street being built, kept by its own branch (owner, 28 Dec). Read eve
 
 | Rue | Branche | Fait | Portes (x ; y) et raccord | Touche aussi |
 |---|---|---|---|---|
-| rue:capucines (bd des Capucines, début du bd des Italiens) | `claude/peaceful-carson-rl6lf8` | dessin 1 fait | `garnier` → `capucines` (507 ; 893), n (0,76 ; 0,65), voitures | `garnier` |
-| rue:montmartre (fin du bd des Italiens, carrefour Drouot, bd Montmartre) | `claude/peaceful-carson-rl6lf8` | relevé et brouillon | `capucines` → `montmartre` (783 ; 1126), n (0,76 ; 0,65), voitures |  |
-| rue:poissonniere (fin du bd Montmartre, bd Poissonnière) | `claude/peaceful-carson-rl6lf8` | relevé et brouillon | `montmartre` → `poissonniere` (1109 ; 1291), n (0,977 ; 0,211), voitures |  |
-| rue:bonnenouvelle (grand cinéma, bd de Bonne-Nouvelle) | `claude/peaceful-carson-rl6lf8` | relevé et brouillon | `poissonniere` → `bonnenouvelle` (1466 ; 1366), n (0,979 ; 0,203), voitures |  |
-| rue:saintdenis (portes Saint-Denis et Saint-Martin) | `claude/peaceful-carson-rl6lf8` | relevé, brouillon, deux arcs | `bonnenouvelle` → `saintdenis` (1797 ; 1416,5), n (0,996 ; 0,091), voitures |  |
-| rue:saintmartin (théâtres, bd Saint-Martin) | `claude/peaceful-carson-rl6lf8` | relevé et brouillon | `saintdenis` → `saintmartin` (2128,6 ; 1458), n (0,993 ; 0,121), voitures |  |
-| rue:republique (place de la République) | `claude/peaceful-carson-rl6lf8` | relevé et brouillon | `saintmartin` → `republique` (2550 ; 1553,5), n (0,977 ; 0,215), voitures |  |
+| rue:capucines | `claude/peaceful-carson-rl6lf8` | dessin 1 fait | `garnier` → `capucines` (507 ; 893), n (0,76 ; 0,65), voitures | `garnier` |
+| rue:montmartre | `claude/peaceful-carson-rl6lf8` | relevé et brouillon | `capucines` → `montmartre` (783 ; 1126), n (0,76 ; 0,65), voitures |  |
+| rue:poissonniere | `claude/peaceful-carson-rl6lf8` | relevé et brouillon | `montmartre` → `poissonniere` (1109 ; 1291), n (0,977 ; 0,211), voitures |  |
+| rue:bonnenouvelle | `claude/peaceful-carson-rl6lf8` | relevé et brouillon | `poissonniere` → `bonnenouvelle` (1466 ; 1366), n (0,979 ; 0,203), voitures |  |
+| rue:saintdenis | `claude/peaceful-carson-rl6lf8` | relevé, brouillon, deux arcs | `bonnenouvelle` → `saintdenis` (1797 ; 1416,5), n (0,996 ; 0,091), voitures |  |
+| rue:saintmartin | `claude/peaceful-carson-rl6lf8` | relevé et brouillon | `saintdenis` → `saintmartin` (2128,6 ; 1458), n (0,993 ; 0,121), voitures |  |
+| rue:republique | `claude/peaceful-carson-rl6lf8` | relevé et brouillon | `saintmartin` → `republique` (2550 ; 1553,5), n (0,977 ; 0,215), voitures |  |
 
 ## Backlog (not ordered, not started)
 
@@ -71,18 +68,6 @@ Closed rows, each with its reason: "Backlog clos" in `PLAN-archive.md`.
 
 | ID | Idea |
 |---|---|
-| B1200 | `brouillon.py` (about line 120): `genre: boulevard` with `repere` loses the hand-kept `aire` and buildings; the new places use `genre: rue` (T800, T801, T805) |
-| B1217 | `capucines`: 13 glazed terraces to redraw with the shop fronts |
-| B1218 | `capucines` → `montmartre`: empty horizon at the east end, to close when connecting |
-| B1203 | Buildings under 100 m² get no solid (people walk through), and two touching `aire` boxes leave a gap (T801, `montmartre`) |
-| B1207 | `bonnenouvelle`: draw the big cinema and the raised south pavement (wall, railing, steps) (T803) |
-| B1204 | `poissonniere` to `republique`, at each connection: write `parent`, `fermeture` barrier and `porte` -2 (T802–T806) |
-| B1212, B1213 | République: monument (15,000 triangles), water mirror, basin; check shops |
-| B1208 | `saintdenis`: traffic around the two arches not modelled; driving through the arch bollards never tried (T804) |
-| B1209 | `saintdenis`: shops marked "independent (real)" as a block, new names not searched: `qui_est_la.py` before the shop fronts (T804) |
-| B1211 | `saintmartin`: low walls and railings of the raised pavements, up to 3 m above the roadway (T805) |
-| B1216 | Connection `garnier` → `capucines`: remove the `garnier` façade that closes the boulevard des Capucines and its line in `CONNUS` of `t715-murs` |
-| B1205 | `poissonniere` drafted, left to draw: own façades and shop fronts, cinema and theatre of no. 24, kiosks, Morris column, cycle lane; cobbles of the east end to check |
 | B1157 | (T703) Rond-Point: background buildings (front near y -118) stand over the real gardens and hide the Grand Palais court and Palais d'Antin; open them, then give Antin its relief |
 | B1110 | `#recharge` (index.html) gives the whole page 60 s: a slow but live network can never reload; count time without bytes, as T754 did for jumps |
 | B1094 | `t715` (sign contrast) reads `LISTE` only, not the `LIGNES` of `numeros/*.py` (T747) |

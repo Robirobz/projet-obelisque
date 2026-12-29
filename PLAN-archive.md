@@ -1806,3 +1806,11 @@ Raison, puis ancien texte.
 | B676 | T325: parked scooters and motorbikes in the rue Royale (placed by the zone's pack; `DEUX_ROUES` and `decor/deux-roues.ts` are square only) |
 | B1028 | `havre`→`amsterdam`: far façades at 7–14 m; `pepiniere-sol` (-154 ; 1162): not seen |
 | T611–T695 (not T650–T656), T700–T705 | **Champs-Élysées jusqu'à l'Étoile** : en jeu, serveur redéployé le 28 déc. La suite, dans l'ordre : `docs/lieux/champs-reste.md` ; à faire : T612, T615 | todo | | |
+
+## Tâches fusionnées dans main, pas encore relues (T775, T776 ; B1160 reste en court dans PLAN.md) (29 déc.)
+
+| Tâche | Sujet | État | Agent | Notes |
+|---|---|---|---|---|
+| T775 | Records top 3 on a paper taped to the back of the Grand Prix and Christmas cabins (owner, 29 Dec) | review | builder | `decor.md`, `jeu.md`. Real board, repainted when it changes, empty lines left blank. Behind the cabin, REGARDER (two eyes) glides the camera to the sheet, DÉZOOMER back; stick, blow, hug, car or passage end it. No frame-time measurement; marker font and reading move to see on his iPhone. |
+| B1160 | Grand Prix, review of PR #349. Done: « ASPIRATION » sign above the DRS button, with hysteresis; slipstream and DRS in `gp-enligne` (limits unchanged, 250 ms: p99 5.29/6 m, worst step 1.14/1.2 m); wording fixed, value not smoothed. Limits: not seen on an iPhone; no rendering test. | review | builder | `PROGRESS.md` B1160 |
+| T776 | Banc d'essai d'un dedans de métier sans adresse | review | builder-gameplay | Fait : `lieu.py --metier` sans adresse, `node test/banc-metier.mjs <métier>` (deux boutiques de `DEMOS`, planche, chiffres), essai `t776-metiers`. Limites : banc sur une façade à l'ombre, démonstrations et outil non essayés sur GitHub (pas de numpy). `devantures-hd.md`, « Un métier sans adresse » |
