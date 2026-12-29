@@ -34,7 +34,7 @@ def images():
     r = Panneau(LR, 0.16, 24, BLANC)
     for k in range(32): r.rect(LR / 32 * k, 0, LR / 32 * (k + 0.55), 0.16, NOIR)
     teinte = lambda c: Panneau(0.1, 0.1, 40, c).fini()                              # quatre texels de côté : la feuille est pleine
-    return {'111-nom': mot(NOM, LN, HN, 46, FOND, GRIS, 0.3, 0.11, 0.55), '111-service': mot(SERVICE, LS, HS, 40, CREME, NOIR, 0.2, 0.15, 0.3),
+    return {'111-nom': mot(NOM, LN, HN, 46, FOND, GRIS, 0.3, 0.11, 0.55), '111-service': mot(SERVICE, LS, HS, 36, CREME, NOIR, 0.2, 0.15, 0.3),
             '111-cartouche': mot(NOM, LC, HC, 36, CREME, FER, 0.15, 0.14, 0.45), '111-raies': r.fini(), '111-fond': teinte(FOND), '111-creme': teinte(CREME)}
 
 
@@ -59,7 +59,7 @@ def facade(F, s0, s1, H):
     F.mur((a + b - LN) / 2, (a + b + LN) / 2, zb0 + 0.11, zb0 + 0.11 + HN, 0.07, '111-nom')
     # les baies sombres, sans rien derrière
     F.pan(a, b, 0.0, zb0, -0.06, VITRE); F.verre(a, b, 0.4, zb0, 0.0, False)
-    for m in (3.4, 7.4): F.pan(X(m), X(m) + 0.1, 0.0, zb0, 0.035, FER)
+    for m in (5.9,): F.pan(X(m), X(m) + 0.1, 0.0, zb0, 0.035, FER)
     # le store rayé du haut, court
     z1 = zb0 - 0.34
     pente(F, a, b, 0.08, zb0 + 0.02, 0.45, z1, '111-raies'); F.mur(a, b, z1 - 0.13, z1, 0.45, '111-raies')
