@@ -52,3 +52,30 @@ describe.skipIf(!present)('les deux devantures du 8, rue du Cloître-Notre-Dame 
     }
   });
 });
+
+// T824, 15 place Dauphine (Restaurant Paul) : les mots dans la largeur, à l’endroit, non étirés et nets.
+describe.skipIf(!present)('la devanture du 15, place Dauphine (T824)', () => {
+  const code = `
+import json, sys
+sys.path[:0] = [sys.argv[1] + '/commun', sys.argv[1] + '/../map']
+from unittest.mock import MagicMock
+import numeros.dauphine_015 as N
+tailles = {n: v[0].shape[1::-1] for n, v in N.images().items()}
+F = MagicMock(); F.R.uv.return_value = (0, 1, 0, 1); F.t = (1, 0); F.jour = (0, 1, 0)
+N.FACADES['dauphine-30'](F, 10.0, 13.1, 3.2)
+print(json.dumps(dict(murs=[(*c.args[:4], c.args[5], tailles[c.args[5]]) for c in F.mur.call_args_list], loin=len(N.LOIN['dauphine-30']))))`;
+
+  it('ses mots sont sur des plaques à l’endroit, non étirées, à 60 texels par mètre au moins et dans la largeur', () => {
+    const r = spawnSync('python3', ['-c', code, outils], { encoding: 'utf8', env: { ...process.env, PYTHONDONTWRITEBYTECODE: '1' } });
+    expect(r.stderr).toBe('');
+    const { murs, loin } = JSON.parse(r.stdout);
+    expect(loin).toBeGreaterThan(0);
+    const noms = murs.filter((m) => /bandeau|lambrequin/.test(m[4]));
+    expect(noms.length).toBe(2);
+    for (const [a, b, z0, z1, , [l, h]] of noms) {
+      // le lambrequin déborde de 4 cm de chaque côté, comme le store
+      expect(a).toBeGreaterThanOrEqual(9.95); expect(b).toBeLessThanOrEqual(13.15); expect(b).toBeGreaterThan(a); expect(z1).toBeGreaterThan(z0);
+      expect(l / (b - a)).toBeGreaterThan(100); expect((l / (b - a)) / (h / (z1 - z0))).toBeCloseTo(1, 0);
+    }
+  });
+});
