@@ -1,4 +1,4 @@
-# Orfèvres : de la sortie du Pont Neuf au parvis (T825, étapes 1 et 2 faites)
+# Orfèvres : de la sortie du Pont Neuf au parvis (T825, étapes 1 à 3 faites)
 
 29 déc. 2026. Lieu `orfevres`, `horsJeu` : ni `parent` (`pontneuf` sans fiche) ni barrière. Repère du jeu en mètres (obélisque, x est, y nord, tourné de 25,8°). « OSM » : OpenStreetMap ; « Ville » : données de la Ville de Paris ; « (s) » : supposé ; le reste mesuré sur ces données.
 
@@ -43,9 +43,20 @@ Pierre #736a5c, pavillon gris #626157, toit de la chapelle #808483, flèche #5c6
 - Le parapet du Marché-Neuf, de x 2265 à la porte, est à `notredame` (v5) : il n'en reste ici qu'une assise de 55 cm et le solide. Trou de l'étape 1 fermé dans le mur de la rive gauche, au bout du pont.
 - Budgets au pire : 40 334 triangles, 24 appels, 990 016 octets, 11,4 Mio de textures (avant : 30 851 triangles, 20 appels, 627 260 octets, 4,2 Mio).
 - Supposé : hauteurs d'étage, nombre de travées, ailes et fond de la cour du Mai, dôme (forme et hauteur), rez-de-chaussée des maisons.
-- Faible : piliers de la grille sans décor, tourelles du pan coupé peu lisibles de la rue, pilastres et frontons peints à plat, étages hauts des ailes de la cour sans relief, sol à l'usure peu marquée (`grain_vrai` seul), Sainte-Chapelle encore en masse grise au-dessus de la cour.
+- Faible : tourelles du pan coupé peu lisibles de la rue, pilastres et frontons peints à plat, étages hauts des ailes de la cour sans relief, sol à l'usure peu marquée (`grain_vrai` seul).
 
-## À dessiner à la main (vu du brouillon ; 1, 2, 3, 5 faits, 4 et 6 en volume)
+## État après l'étape 3 (Sainte-Chapelle et grille, paquet v5)
+- Un maillage et une planche peinte (1024 x 480) : `tools/lieux/commun/sainte_chapelle.py` et `sainte_chapelle_atlas.py`, matériau `ajoure` sans lumière du jeu (ciel, soleil et creux dans la couleur des sommets), un appel.
+- Chapelle : treize pans, baie de 18 m au nu du mur, gâble à jour 80 cm devant, corniche à crochets, balustrade ; douze contreforts à deux glacis avec gargouille et pinacle ; comble de plomb et crête ; deux tourelles à l'ouest ; ange du chevet ; flèche à souche, douze apôtres, deux étages à jour, huit clochetons et leurs arcs, aiguille à crochets, croix à 75,75 m.
+- Grille : piliers sculptés (socle, table, feuilles, denticules, urne à flamme dorée) autour du même solide, volutes dorées au-dessus des vantaux, montants à losanges.
+- **Ce qu'on voit** (rayons depuis les cases praticables) : le corps, du boulevard seulement (y -235 à -188), chevet et flanc nord, jamais sous 18 m ni à moins de 36 m environ. Sous 10,6 m, à l'ouest et au porche : murs nus, sans rose ni portail.
+- **Où voir la flèche** : trottoir est du pont Saint-Michel, bout sud, (2116, -410), cap 101 : de 47 m à la croix, entière dans l'image de jeu (sommet à 23,0° pour un bord haut à 23,8°). Du boulevard, le cadre la coupe.
+- Budgets au pire : @T triangles, @A appels, @O octets, @X Mio de textures (avant : 40 334, 24, 990 016, 11,4).
+- Supposé (s) : largeur et saillie des contreforts, dessin des remplages et des verrières, taille des statues, tout le décor des piliers et des volutes de la grille (aucune cote).
+- Faible : verrières sombres (vues à l'ombre, sans reflet), statues et crochets en découpes plates, flèche fine de loin (165 m), pignons nus des ailes du Palais visibles à côté de la chapelle.
+- Corrigé au passage : les souches des petits côtés du Palais, posées au-delà du bout du mur, flottaient devant la flèche.
+
+## À dessiner à la main (vu du brouillon ; 1 à 5 faits, 6 en volume)
 1. Parapet, mur de quai, eau, berge : `tools/lieux/commun/quais.py` (matières `t111-quai`, `t38-seine`, candélabres, bouquinistes).
 2. Pont Saint-Michel.
 3. Grille dorée et cour du Mai.

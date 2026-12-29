@@ -1,6 +1,6 @@
 {
  "paquet": {
-  "version": 4,
+  "version": 5,
   "constructeur": "brouillon",
   "releve": {
    "bbox": [
@@ -3536,7 +3536,8 @@
        211,
        188
       ],
-      "solide": 1
+      "solide": 1,
+      "sculpte": 1
      },
      {
       "poly": [
@@ -3563,7 +3564,8 @@
        211,
        188
       ],
-      "solide": 1
+      "solide": 1,
+      "sculpte": 1
      }
     ],
     "rangees": [
@@ -4388,7 +4390,18 @@
       "bahut": 0.9,
       "haut": 5.0,
       "pas": 0.5,
-      "or": {}
+      "or": {
+       "rinceaux": [
+        [
+         8.75,
+         1.05,
+         0.75
+        ]
+       ],
+       "pilastres": [
+        7.6
+       ]
+      }
      },
      {
       "ligne": [
@@ -4405,7 +4418,19 @@
       "haut": 7.0,
       "pas": 0.45,
       "or": {
-       "motif": 2.0
+       "motif": 2.0,
+       "rinceaux": [
+        [
+         3.2,
+         3.05,
+         1.35
+        ]
+       ],
+       "pilastres": [
+        0.2,
+        3.2,
+        6.2
+       ]
       }
      },
      {
@@ -4422,7 +4447,18 @@
       "bahut": 0.9,
       "haut": 5.0,
       "pas": 0.5,
-      "or": {}
+      "or": {
+       "rinceaux": [
+        [
+         1.15,
+         1.05,
+         0.75
+        ]
+       ],
+       "pilastres": [
+        2.3
+       ]
+      }
      }
     ],
     "ponts_loin": [
@@ -4495,7 +4531,25 @@
        -329.2,
        0.7
       ]
-     }
+     },
+     "piliers": [
+      {
+       "centre": [
+        2110.95,
+        -204.3
+       ],
+       "cote": 1.2,
+       "haut": 6.2
+      },
+      {
+       "centre": [
+        2111.1,
+        -211.9
+       ],
+       "cote": 1.2,
+       "haut": 6.2
+      }
+     ]
     }
    },
    "dalles_grises": {
@@ -5466,5 +5520,5 @@
    "grain_vrai": 1
   }
  },
- "sha256": "1df1bdbed62be2a497eaa3e622864523361bf0d82785916dbbc8b8067a5a0c14"
+ "sha256": "f7beac435f532d7a33eb093f07e7fc8c1b741dd791ad6dcf756fc084d474ca3a"
 }

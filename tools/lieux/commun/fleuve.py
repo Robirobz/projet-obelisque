@@ -53,7 +53,7 @@ def couper_y(P, y, sous):
 class Fleuve:
     def __init__(self, B, cfg):
         """`B` : le brouillon ; `cfg` : `style.fleuve`."""
-        self.B, self.c = B, cfg; self.l = l = lambda p: B.rl.lieu(*p) if B.rl else tuple(p); self.Q = ReliefRenvoi(B.O, (1, 1, 1), (2.0, 1.75, 1.45), 0.4); self.bords, self.fronts = [], []
+        self.B, self.c = B, cfg; self.l = l = lambda p: B.rl.lieu(*p) if B.rl else tuple(p); self.Q = ReliefRenvoi(B.O, (1, 1, 1), (2.0, 1.75, 1.45), 0.4); self.bords, self.fronts, self.cite = [], [], None
         self.eau, self.verre = (Maille({'position': 3, 'normal': 3, 'uv': 2}) for _ in range(2))
         # la feuille de sol s'arrête sous le parapet de la première rive
         self.ponts = [PP.Pont(g, l) for g in cfg.get('ponts_pierre', [])]; self.SC = SC.Sculpture(self) if any(k in g for g in cfg.get('ponts_pierre', []) for k in ('mascarons', 'bancs', 'candelabres')) or any('modele' in g for g in cfg.get('cavaliers', [])) else None; self.murs_contour = []; self.ferme = 'contour' in cfg['terre']
@@ -184,6 +184,7 @@ class Fleuve:
             if L < 0.05: continue
             u = ((b[0] - a[0]) / L, (b[1] - a[1]) / L); N = (u[1], -u[0], 0)
             if vers and all(v @ np.array(N[:2]) < -0.15 for v in vers): continue
+            if g.get('sculpte'): q = (N[0] * 0.3, N[1] * 0.3); self.cloison((a[0] - q[0], a[1] - q[1]), (b[0] - q[0], b[1] - q[1]), 0.3, 'zone-facade', e); continue      # T825 : le solide seul, `cite.piliers` le dessine
             front = cotes.get(str(i), cotes.get('*'))
             if front is not None:                                              # T824 : ce côté est un mur mitoyen nu (`pignon`), ou une façade que le lieu dessine lui-même
                 if front != 'pignon': self.fronts.append(dict(a=a, b=b, ta=T[i], tb=T[(i + 1) % n], som=som, h=h, ret=ret, de=front, suite=(P[0], i)))
@@ -239,17 +240,37 @@ class Fleuve:
             self.B.ombre_poly([R.p(0, -0.22), R.p(l, -0.22), R.p(l, 0.22), R.p(0, 0.22)], hb)
 
     def dorer(self, R, l, n, z, hb, h, o):
-        """T825, `or` d'une grille : pointes et frise dorées ; `motif` : l'écu couronné, haut de `motif` mètres, au milieu du vantail."""
+        """T825, `or` d'une grille : pointes et frise dorées ; `motif` : l'écu couronné, haut de `motif` mètres, au milieu du vantail ;
+        `rinceaux` [[s, demi-largeur, hauteur]...] : couronnement de volutes ; `pilastres` [s...] : montants à panneaux dorés."""
         or_ = (214, 170, 70); D = lambda k, *P: R.plan([(s, 0.05 * k, y) for s, y in P], or_, (0, k, 0))
         for k in (-1, 1):
             for i in range(n + 1): s = l * i / n; y = z + h - 0.02; D(k, (s - 0.07, y), (s + 0.07, y), (s, y + 0.3))
             for i in range(m := max(1, round(l / 1.1))): s, p = l * (i + 0.5) / m, l / m; y = z + h - 0.62; D(k, (s - p * 0.36, y), (s, y - 0.13), (s + p * 0.36, y), (s, y + 0.13))
+            for s in o.get('pilastres', []):
+                for u, v in ((s - 0.15, s - 0.11), (s + 0.11, s + 0.15)): R.plan([(u, 0.05 * k, z + hb), (v, 0.05 * k, z + hb), (v, 0.05 * k, z + h), (u, 0.05 * k, z + h)], (58, 62, 58), (0, k, 0))
+                for i in range(q := max(2, round((h - hb) / 1.3))): y, e = z + hb + (h - hb) * (i + 0.5) / q, (h - hb) / q * 0.40; D(k, (s, y - e), (s + 0.075, y), (s, y + e), (s - 0.075, y)); D(k, (s - 0.10, y - 0.05), (s + 0.10, y - 0.05), (s + 0.10, y + 0.05), (s - 0.10, y + 0.05))
+            for s, w, haut in o.get('rinceaux', []): self.rinceaux(R, k, s, w, z + h, haut, bool(o.get('motif')))
             if not o.get('motif'): continue
             m, r = l / 2, o['motif'] / 4; y = z + h + r * 1.1; T = [(m + r * math.cos(math.pi * i / 6), y + r * 1.15 * math.sin(math.pi * i / 6)) for i in range(12)]; D(k, *T)
             R.plan([(m + (s - m) * 0.7, 0.07 * k, y + (q - y) * 0.7) for s, q in T], (38, 52, 96), (0, k, 0)); D(k, (m - r * 0.75, y + r * 1.25), (m + r * 0.75, y + r * 1.25), (m + r * 0.85, y + r * 1.6), (m - r * 0.85, y + r * 1.6))
             for i in range(5): s = m + r * 0.36 * (i - 2); D(k, (s - r * 0.17, y + r * 1.6), (s + r * 0.17, y + r * 1.6), (s, y + r * (2.5 if i % 2 == 0 else 2.1)))
             for e in (-1, 1): D(k, (m + e * r * 0.8, y - r * 0.9), (m + e * r * 2.6, z + h), (m + e * r * 1.9, y - r * 0.2), (m + e * r * 1.0, y + r * 0.3))
             for i in range(3): s, q = m + r * 0.3 * (i - 1), y + (r * 0.25 if i != 1 else -r * 0.25); R.plan([(s - 0.09, 0.08 * k, q), (s, 0.08 * k, q - 0.12), (s + 0.09, 0.08 * k, q), (s, 0.08 * k, q + 0.14)], or_, (0, k, 0))
+
+    @staticmethod
+    def rinceaux(R, k, s, w, z, haut, ecu):
+        """Couronnement de fer doré, symétrique autour de `s` : une grande courbe qui retombe vers les piliers, des volutes dessous, des feuilles dessus ; fleuron au milieu sans écu."""
+        def ruban(P, e0, e1):
+            for i, (a, b) in enumerate(zip(P, P[1:])):
+                l = math.dist(a, b); n = ((a[1] - b[1]) / l, (b[0] - a[0]) / l); f, g = (e0 + (e1 - e0) * j / (len(P) - 1) for j in (i, i + 1)); c = teinte((206, 162, 66), 0.80 + 0.34 * abs(n[1]))
+                R.plan([(a[0] - n[0] * f, 0.06 * k, a[1] - n[1] * f), (b[0] - n[0] * g, 0.06 * k, b[1] - n[1] * g), (b[0] + n[0] * g, 0.06 * k, b[1] + n[1] * g), (a[0] + n[0] * f, 0.06 * k, a[1] + n[1] * f)], c, (0, k, 0))
+        x0 = 0.62 if ecu else 0.0
+        for g in (-1, 1):
+            X = lambda x, y: (s + g * (x0 + (w - x0) * x), z + haut * y); C = lambda x: 0.16 + 0.84 * (0.5 + 0.5 * math.cos(math.pi * min(1, x * 1.08))); ruban([X(i / 9, C(i / 9)) for i in range(10)], 0.055, 0.035)
+            for x, r, t in ((0.20, 0.27, 1), (0.53, 0.20, -1), (0.82, 0.12, 1)):      # volutes : une spirale d'un tour un quart
+                r *= haut; o = X(x, 0); o = (o[0], z + max(r + 0.04, haut * C(x) - r - 0.05)); ruban([(o[0] + g * t * r * (1 - 0.8 * i / 11) * math.cos(2.2 + 0.72 * i), o[1] + r * (1 - 0.8 * i / 11) * math.sin(2.2 + 0.72 * i)) for i in range(12)], 0.045, 0.02)
+            for x in (0.12, 0.36, 0.60, 0.84): a = X(x, C(x)); ruban([a, (a[0] + g * 0.05, a[1] + 0.16 * haut), (a[0] + g * 0.17, a[1] + 0.24 * haut)], 0.05, 0.008)
+        if not ecu: ruban([(s, z + haut), (s, z + haut * 1.45)], 0.05, 0.02); [ruban([(s, z + haut * 1.08), (s + g * 0.13, z + haut * 1.25), (s + g * 0.10, z + haut * 1.38)], 0.04, 0.015) for g in (-1, 1)]
 
     # --------------------------------------------------------------- pont à arcs métalliques
     def pont(self, g):
@@ -350,7 +371,7 @@ class Fleuve:
         for g in c.get('domes', []): self.dome(g)
         for g in c.get('grilles', []): self.grille(g)
         for g in c.get('ponts', []): self.pont(g)
-        if 'cite' in c: PC.Cite(self).dessiner(c['cite'])                                 # T825
+        if 'cite' in c: self.cite = PC.Cite(self); self.cite.dessiner(c['cite'])          # T825
         for g in c.get('ponts_loin', []):
             (xa, ya), (xb, yb) = g['axe']; L = math.dist(g['axe'][0], g['axe'][1]); d = ((xb - xa) / L, (yb - ya) / L); axe = lambda t, u: l((xa + d[0] * t - d[1] * -u, ya + d[1] * t + d[0] * -u)); n = g['arches']; w = L / n
             FQ.pont(self.Q, axe, 0.0, L, g['large'], [(w * i + 1.4, w * (i + 1) - 1.4, EAU + 1.2, -1.3) for i in range(n)], 1.4, leger=True, troncons=g.get('troncons', 8)); self.surface([axe(0, -g['large'] / 2), axe(L, -g['large'] / 2), axe(L, g['large'] / 2), axe(0, g['large'] / 2)], 0.02, (150, 144, 130), self.B.V)
@@ -361,11 +382,11 @@ class Fleuve:
     def mailles(self, nom):
         # l'appareil de `t111-quai` part de `aLocal` (T390) : sans cet attribut la pierre n'a aucun joint. Ici, la place dans le repère droit du lieu
         self.Q.attrs['aLocal'] = 3; self.Q.a['aLocal'] = list(self.Q.a['position'])
-        return [dict(nom=nom + '-quais', mat='t111-quai', m=self.Q), dict(nom=nom + '-seine', mat='z-seine', m=self.eau)] + ([dict(nom=nom + '-verre', mat='z-verre', m=self.verre, ordre=3)] if self.verre.n() else []) + (self.SC.mailles(nom) if self.SC else [])
+        return [dict(nom=nom + '-quais', mat='t111-quai', m=self.Q), dict(nom=nom + '-seine', mat='z-seine', m=self.eau)] + ([dict(nom=nom + '-verre', mat='z-verre', m=self.verre, ordre=3)] if self.verre.n() else []) + (self.SC.mailles(nom) if self.SC else []) + (self.cite.SC.mailles(nom) if self.cite else [])
 
-    def mats(self): return [dict(nom='z-seine', base='eau-bassin', tex={}, coul=[round(v, 4) for v in lin(SEINE)], opac=1.0)] + ([dict(nom='z-verre', base='eau-bassin', tex={}, coul=[round(v, 4) for v in lin((176, 196, 192))], opac=0.24)] if self.verre.n() else []) + (self.SC.mats() if self.SC else [])
+    def mats(self): return [dict(nom='z-seine', base='eau-bassin', tex={}, coul=[round(v, 4) for v in lin(SEINE)], opac=1.0)] + ([dict(nom='z-verre', base='eau-bassin', tex={}, coul=[round(v, 4) for v in lin((176, 196, 192))], opac=0.24)] if self.verre.n() else []) + (self.SC.mats() if self.SC else []) + (self.cite.SC.mats() if self.cite else [])
 
-    def textures(self): return self.SC.textures() if self.SC else []
+    def textures(self): return (self.SC.textures() if self.SC else []) + (self.cite.SC.textures() if self.cite else [])
 
     def copies(self): return self.SC.copies() if self.SC else []
 
