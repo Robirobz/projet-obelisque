@@ -44,6 +44,7 @@ Dates et auteurs ci-dessous : de mémoire, non vérifiés.
 - Cinémas : UGC Opéra (34), Pathé (31) boulevard des Italiens.
 
 ## Limites du premier jet
+- **Au raccord** : une façade de `garnier` ferme encore le boulevard entre y 15 et 35 (`garnier-murs`) ; `test/t715-murs` échoue sur `garnier > capucines` tant que `garnier` n'est pas rebâti avec ce pan ôté.
 - Aire tenue à la main (boîtes dans la fiche), amorces de 20 à 35 m des rues latérales : Chaussée-d'Antin, Louis-le-Grand (amorce courte, environ 10 m), Michodière, Helder (8 m), Choiseul, Italiens, Taitbout, Gramont, Laffitte.
 - Façades ordinaires, relief réduit (`style.relief` 1,5) ; aucune devanture, aucun monument dessiné ; terrasses vitrées basses du relevé retirées.
 - Sources : OpenStreetMap (© les contributeurs, ODbL), Ville de Paris (ODbL), IGN BD TOPO (Licence Ouverte 2.0), Panoramax.
