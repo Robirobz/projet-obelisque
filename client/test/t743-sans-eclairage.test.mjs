@@ -1,5 +1,6 @@
 // T743 (docs/lieux/devantures-hd.md) : le dedans d'un métier se dessine sans éclairage, avec un programme lié au chargement et la lumière du jour
-// cuite dans ses sommets ; une salle où entre le soleil garde la matière éclairée. Sur les vrais paquets et les vraies matières du jeu.
+// cuite dans ses sommets ; une salle où entre le soleil garde la matière éclairée.
+// Ici les calculs seuls, sur un ciel, un masque et des matières inventés ; les vrais paquets et les vraies matières : `t743-paquets-reels.test.mjs`.
 import { describe, expect, it, vi } from 'vitest';
 import * as THREE from 'three';
 import { auSoleil, BASE_DEDANS, flouCiel, lumiereDedans, partReflet, reduireCiel, voiler } from '../src/zones/pres-lumiere';
