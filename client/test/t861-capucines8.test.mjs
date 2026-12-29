@@ -18,7 +18,7 @@ for cle, l, H in (('cap8-magasin', 17.6, 4.18), ('cap8-vetements1', 7.4, 3.58), 
     # triangles : un quadrilatère par pièce, six faces au plus pour un bloc
     tri = 2 * sum(len(f.call_args_list) for f in (F.mur, F.pan, F.plat, F.joue, F.verre, F.E._verser)) + 12 * len(F.bloc.call_args_list)
     r[cle] = dict(l=l, H=H, tri=tri, noms=[(*c.args[:4], c.args[5], images[c.args[5]][0].shape[1::-1]) for c in F.mur.call_args_list if len(c.args) == 6
-                  if c.args[5].split('-')[1] in ('lancelot', 'birma', 'lambrequin', 'zaza')])
+                  if c.args[5].split('-')[1] in ('lancelot', 'paris', 'birma', 'lambrequin', 'zaza')])
 print(json.dumps(r))`;
 const lancer = () => {
   const r = spawnSync('python3', ['-c', code, outils], { encoding: 'utf8', env: { ...process.env, PYTHONDONTWRITEBYTECODE: '1' } });
@@ -29,7 +29,7 @@ const lancer = () => {
 describe.skipIf(!present)('les trois devantures du 8, boulevard des Capucines (T861)', () => {
   it('chaque nom tient dans sa boutique, à l’endroit, sans étirement et à 80 texels par mètre au moins', () => {
     const r = lancer();
-    expect(Object.values(r).map((q) => q.noms.length)).toEqual([1, 4, 1]);
+    expect(Object.values(r).map((q) => q.noms.length)).toEqual([2, 4, 1]);
     for (const { l: large, H, noms } of Object.values(r)) {
       for (const [a, b, z0, z1, , [l, h]] of noms) {
         expect(a).toBeGreaterThan(10); expect(b).toBeLessThan(10 + large); expect(b).toBeGreaterThan(a); expect(z0).toBeGreaterThan(1.7); expect(z1).toBeLessThan(H);

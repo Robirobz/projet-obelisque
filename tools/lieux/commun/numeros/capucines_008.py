@@ -83,13 +83,13 @@ def images():
     r = {'capucines008-bois': uni(BOIS), 'capucines008-bois-b': uni(BOIS_B), 'capucines008-blanc': uni(AFFICHE), 'capucines008-noir': uni(NOIR),
          'capucines008-store': uni(GRIS_STORE), 'capucines008-sombre': uni(SOMBRE), 'capucines008-cuivre': uni(CUIVRE), 'capucines008-glace': uni(GLACE),
          'capucines008-marbre': uni(MARBRE), 'capucines008-clair': uni(CLAIR), 'capucines008-pierre': uni(PIERRE), 'capucines008-vitre': uni(VITRE),
-         'capucines008-rouge': uni(ROUGE), 'capucines008-socle': uni(SOCLE)}
-    g = Panneau(5.5, 1.0, 80.5, BANDEAU)
-    baton(g, 2.75, 0.31, 0.65, 'LANCELOT', [ROSE, ROSE, BLANC, BLANC, ROSE, ROSE, ROSE, ROSE], 0.17, 0.22)
-    baton(g, 2.75, 0.05, 0.19, 'PARIS 1875', [BLANC] * 10, 0.16, 0.34)
+         'capucines008-rouge': uni(ROUGE), 'capucines008-socle': uni(SOCLE), 'capucines008-bandeau': uni(BANDEAU)}
+    g = Panneau(4.7, 0.64, 80.5, BANDEAU)                                           # deux petites plaques : 0,1 Mio de textures au plus
+    baton(g, 2.35, 0.04, 0.56, 'LANCELOT', [ROSE, ROSE, BLANC, BLANC, ROSE, ROSE, ROSE, ROSE], 0.17, 0.22)
     r['capucines008-lancelot'] = g.fini()
-    b = Panneau(2.0, 0.8, 40, PIERRE); d = b.d                                       # une baie cintrée de l'entresol
-    d.rounded_rectangle([*b.P(0.14, 0.74), *b.P(1.86, -0.2)], radius=13, fill=(52, 40, 26)); d.rectangle([*b.P(0.98, 0.7), *b.P(1.02, 0.0)], fill=SOCLE)
+    q = Panneau(1.6, 0.22, 80.5, BANDEAU); baton(q, 0.8, 0.02, 0.18, 'PARIS 1875', [BLANC] * 10, 0.16, 0.34); r['capucines008-paris'] = q.fini()
+    b = Panneau(2.0, 0.8, 30, PIERRE); d = b.d                                       # une baie cintrée de l'entresol
+    d.rounded_rectangle([*b.P(0.14, 0.74), *b.P(1.86, -0.2)], radius=10, fill=(52, 40, 26)); d.rectangle([*b.P(0.98, 0.7), *b.P(1.02, 0.0)], fill=SOCLE)
     r['capucines008-baie'] = b.fini()
     v = Panneau(1.5, 0.42, 100, GLACE); capitales(v, 0.75, 0.04, 0.34, 'BIRMA', BLANC, GRAS, 0.1); r['capucines008-birma'] = v.fini()
     s = Panneau(0.8, 0.22, 100, GRIS_STORE); capitales(s, 0.4, 0.045, 0.13, 'BIRMA', BLANC, GRAS, 0.12); r['capucines008-lambrequin'] = s.fini()
@@ -120,9 +120,10 @@ def magasin(F, s0, s1, H):
     for z in (1.42, 1.62): A(3.7, 5.1, z, z + 0.07, 0.175, 'socle')
     fond(F, X(10.4), X(13.2), zh, 'capucines008-sombre'); F.verre(X(10.4), X(13.2), 0.05, zh, 0.0, False)
     for a, b in ((10.4, 10.55), (11.74, 11.86), (13.05, 13.2)): A(a, b, 0.0, zh, 0.14, 'noir')
-    g0, g1 = X(8.55), X(14.05)                                                      # le nom : 5,5 m, sur l'entrée
-    F.mur(g0, g1, zh, zb, 0.19, 'capucines008-lancelot')
-    for a, b in ((X(0.45), g0), (g1, X(17.15))): aplat(F, a, b, zh, zb, 0.19, ('capucines008-lancelot', (0.0, 0.02), (0.02, 0.1)))
+    g0, g1, q0, q1 = X(8.95), X(13.65), X(10.5), X(12.1)                          # le nom : 4,7 m, sur l'entrée, « PARIS 1875 » dessous
+    F.mur(g0, g1, 2.73, 3.37, 0.19, 'capucines008-lancelot'); F.mur(q0, q1, 2.48, 2.70, 0.19, 'capucines008-paris')
+    for u, v, z0, z1 in ((0.45, 8.98, zh, zb), (13.62, 17.15, zh, zb), (8.95, 13.65, 3.34, zb), (8.95, 13.65, 2.69, 2.76),      # le bandeau autour, à cheval sur le bord des plaques
+                         (8.95, 13.65, zh, 2.50), (8.95, 10.53, 2.48, 2.70), (12.07, 13.65, 2.48, 2.70)): A(u, v, z0, z1, 0.193, 'bandeau')
     F.plat(X(0.45), X(17.15), 0.0, 0.19, zh, NOIR, False); F.plat(X(0.45), X(17.15), 0.0, 0.19, zb, PIERRE)
     for i in range(6): a = 0.45 + i * 16.7 / 6; F.mur(X(a), X(a + 16.7 / 6), zb, H - 0.04, 0.05, 'capucines008-baie')
     for a, b in ((0.0, 0.45), (17.15, 17.6)): A(a, b, 0.0, H - 0.04, 0.2, 'pierre')
