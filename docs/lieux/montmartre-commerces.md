@@ -63,6 +63,38 @@ Du plus vu de la chaussée au moins vu (jugé : angle, longueur, proximité d'un
 
 **Terrasses vitrées** (petites emprises retirées par `sans_edicules`, `details-montmartre.md`) : non attribuées, à voir au dessin.
 
+## Clefs, fichiers et plafond par devanture (T873)
+
+Une clef = une devanture de `LISTE` (`tools/lieux/commun/boutiques_montmartre.py`), à reprendre telle quelle dans `FACADES` et `LOIN` du fichier du numéro, avec `LIEU = 'montmartre'`. Les fichiers `italiens_<numéro>.py` sont ceux de `capucines` : ici le nom commence toujours par `montmartre_`. Musée de cire du 10 : pas de clef, édifice notable.
+
+| N° | Fichier de `numeros/` | Clefs |
+|---|---|---|
+| 1 Italiens | `montmartre_italiens_001.py` | `mita1-cafe` |
+| 3 Italiens | `montmartre_italiens_003.py` | `mita3-jeux` |
+| 5 Italiens | `montmartre_italiens_005.py` | `mita5-palissade` |
+| 9 Italiens | `montmartre_italiens_009.py` | `mita9-banque`, `mita9-restaurant` |
+| 11 Italiens | `montmartre_italiens_011.py` | `mita11-cafe`, `mita11-caviste`, `mita11-boulangerie` |
+| 13 Italiens | `montmartre_italiens_013.py` | `mita13-banque` |
+| 2 bd Haussmann | `montmartre_haussmann_002.py` | `mhau2-bazar` |
+| 5 Montmartre | `montmartre_boulevard_005.py` | `mon5-maison` |
+| 8 Montmartre | `montmartre_boulevard_008.py` | `mon8-bar` |
+| 9 Montmartre | `montmartre_boulevard_009.py` | `mon9-wagon`, `mon9-rapide` |
+| 10 Montmartre | `montmartre_boulevard_010.py` | `mon10-vetements` |
+| 11 Montmartre | `montmartre_boulevard_011.py` | `mon11-the` |
+| 12 Montmartre | `montmartre_boulevard_012.py` | `mon12-cafe` |
+| 13 Montmartre | `montmartre_boulevard_013.py` | `mon13-or`, `mon13-boulangerie` |
+| 14 Montmartre | `montmartre_boulevard_014.py` | `mon14-ferme` |
+| 15 Montmartre | `montmartre_boulevard_015.py` | `mon15-rapide`, `mon15-restaurant`, `mon15-banque` |
+| 16 Montmartre | `montmartre_boulevard_016.py` | `mon16-livres` |
+| 17 Montmartre | `montmartre_boulevard_017.py` | `mon17-restaurant`, `mon17-tabac`, `mon17-japonais` |
+| 18 Montmartre | `montmartre_boulevard_018.py` | `mon18-rapide`, `mon18-cafe` |
+| 19 Montmartre | `montmartre_boulevard_019.py` | `mon19-cafe` |
+| 20 Montmartre | `montmartre_boulevard_020.py` | `mon20-rapide1`, `mon20-rapide2` |
+| 21 Montmartre | `montmartre_boulevard_021.py` | `mon21-banque`, `mon21-rapide` |
+| 23 Montmartre | `montmartre_boulevard_023.py` | `mon23-vetements`, `mon23-restaurant` |
+
+**Plafond par devanture** (une clef, tout compris, en plus de l'ordinaire) : 120 triangles, 4 ko téléchargés, 0,07 Mio de textures. Pour les 36 : au plus 4 320 triangles, 144 ko et 2,5 Mio. Il reste alors pour les édifices notables, les arbres et le raccord environ 20 600 triangles, 445 ko, 2,4 Mio et 17 appels.
+
 ## À confirmer
 
 - **Fermé ou écarté** : le restaurant romain du 9 It. (fermé le 31 déc. 2019, OpenStreetMap ou Sirene) : ne pas le dessiner ; deux bureaux partagés et un gérant de fonds sans devanture ; locaux vacants d'OpenStreetMap aux 12, 14 et 17 Mont.
