@@ -9734,3 +9734,13 @@ Relevé, portes, dimensions et reste à dessiner : `docs/details-orfevres.md`. L
 - Avant, après (`lieu.mjs`) : octets 846 380 puis 884 476 ; triangles 17 817 puis 20 110 ; appels 16 puis 19 ; textures 16,8 puis 16,9 Mio (488 rangs de façades vides ôtés). Temps par image non mesuré, iPhone non vérifié.
 
 - `t715-murs` : l'aire agrandie touche une maison d'`arts` v2 (44 points). `arts` rebâti ici l'ôte (essayé, 3/3 sans le cas, paquet non gardé : autre agent) ; cas connu en attendant.
+
+## T822 : `arts`, étape 1, volumes, lumière et sol (29 décembre)
+
+- `commun/fleuve.py` (nouveau) et des crochets dans `brouillon.py`, actifs seulement avec `style.fleuve`. Preuve : `colonnade` et `pontneuf` rebâtis avec l'ancien puis le nouveau `brouillon.py`, mêmes octets ; `orfevres` rebâti, identique au dépôt. Aucun lieu en jeu n'a été rebâti (relevés bruts absents).
+- Rebâtis aujourd'hui, les paquets de `colonnade` et `pontneuf` diffèrent du dépôt : `chez_voisin` lit l'aire des voisins. Pour `colonnade`, c'est la nouvelle aire d'`arts` (avec l'ancienne fiche d'`arts`, octets du dépôt) ; pour `pontneuf`, l'écart existe déjà sans `arts`. Paquets non gardés : autres agents.
+- La pierre `t111-quai` ne trace ses joints que si le maillage porte `aLocal` : `arts` le porte (admis dans `test/lieu/regles.mjs`), pas les quais des lieux en jeu (B1221).
+- 53 000 triangles au premier essai : grilles, lames et murs lointains allégés, mobilier en copies.
+- Avant (v2), après (v3), `lieu.mjs` : octets 976 340 puis 690 044 ; téléchargés 724 480 puis 511 746 ; triangles 19 717 puis 31 909 ; appels 24 puis 21 ; textures 17,5 puis 5,1 Mio. Marge sous le plafond de l'étape (32 000 triangles) : 91.
+- `t715-murs` : cas « arts > colonnade » ôté. Une boîte de l'aire touchait `galerie-mur` de 2 points : reculée à 5 m.
+- Temps par image non mesuré, iPhone non vérifié.

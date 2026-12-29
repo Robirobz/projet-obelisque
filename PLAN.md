@@ -24,7 +24,7 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 | ID | Task | Status | Owner | Notes |
 |---|---|---|---|---|
 | T821 | Louvre to Notre-Dame (owner, 29 Dec: "mapper depuis le Louvre jusqu'à l'église Notre-Dame de Paris"): five chained places, by car along the quay, on foot from the cour Carrée. One PR per place, west to east | doing | orchestrator | Rows `rue:` below. Notre-Dame is 2,490 m from the obelisk (limit 3,500); `ZONES_PROTO` 16 needed, so closed online until the server is redeployed by hand ; raccord : `galerie-mur` à couper (arts rétrécie), porte et `carrefour` de `colonnade` à poser |
-| T822 | `arts`: survey and draft (quai François-Mitterrand, pont des Arts) | doing | builder | relevé fait, brouillon hors jeu ; étape 1 (volumes, lumière, sol) en cours ; reste volumes, façades, notables, raccord |
+| T822 | `arts`: quai François-Mitterrand, pont des Arts | review | builder | étape 1 faite, hors jeu ; état, limites, reste : `details-arts.md` |
 | T823 | `colonnade`: survey and draft (Colonnade, place du Louvre) | review | builder | hors jeu ; étape 1 faite (volumes, fossé, sol), hauteurs supposées ; reste colonnes, façades, notables, fond sud, raccord |
 | T824 | `pontneuf`: survey and draft (quai du Louvre, Pont Neuf, Vert-Galant, place Dauphine) | doing | builder | relevé fait, brouillon hors jeu ; reste volumes, façades, notables, raccord  Square du Vert-Galant : option B (owner, 29 Dec), vu du parapet, non praticable |
 | T825 | `orfevres`: survey and draft (quai des Orfèvres, Palais, Sainte-Chapelle) | doing | builder | relevé fait, brouillon hors jeu ; reste volumes, façades, notables, raccord |
@@ -322,3 +322,4 @@ Owner, 23 Dec: everything about multiplayer and the server deployment is for lat
 | B1155 | (T702) `Brouillon` rebuilds the plan with Concorde's two hôtels and drops the kerb-based roadway: check the other rotated boulevard places (augustin, elysees, georgev, haussmann, malesherbes, vignon), not verified | todo |
 | B1156 | (T702) `georgev` seen from the Étoile (`repli-*`): add lamps and car silhouettes (`silhouettes`) | todo |
 | B1159 | (T702) Étoile: low arcaded building with a flat brown roof panel seen from (-2035; -34) heading 341°, left of the hôtel | todo |
+| B1221 | (T822) quais de `galerie`, `quai` sans joints (`aLocal`) | todo |

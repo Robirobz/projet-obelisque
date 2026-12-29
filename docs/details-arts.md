@@ -30,13 +30,13 @@ Repère du jeu (m) : origine l'obélisque, x vers l'est, y vers le nord. Parent 
 - Emmarchement de pierre à chaque bout : quelques marches côté Conti (38 marches descendent aussi au quai bas, vers y -255) ; au nord, escaliers vers le quai bas vers x 1360 à 1377 (27 et 29 marches).
 - Eau : niveau du jeu, -6,5 m (`SEINE_EST`), supposé ; tablier supposé au niveau du quai.
 
-## Ce que le brouillon pose, et ce qui reste à la main
-- Posé : aire (quai et tablier, 9 à 10 m praticables sur le pont), potelets en tête de pont, sol, arbres, mobilier, immeubles du relevé. Voitures permises.
-- **Pas dessinés** : eau, parapet et mur de quai, quai bas (à reprendre de `tools/lieux/commun/quais.py` : `parapet`, `quai_bas`, `eau`, `bouquiniste`, `candelabre` ; raccorder `facade_quais.niveau`), tablier, arches, piles, garde-corps, lanternes et bancs du pont (`facade_quais.passerelle` dessine l'autre passerelle, Senghor), façades du palais, grille et fossé, rive gauche (Institut, Monnaie), Pont Neuf et Vert-Galant au loin.
-- Recouvrement : `galerie` dessine déjà, sans détail, quai et parapet de x 1137 à 1420, sol jusqu'à x 1700, façades du palais jusqu'à (1420 ; -92), Seine jusqu'à x 1640 ; son parapet est à 10 ou 20 m de celui-ci à l'est (y -121 à x 1420) : à couper (`remplace`) au raccordement. `louvre` dessine la copie lointaine `loin-galerie` et son aire descend à y -130 vers x 1050 à 1105.
-- Aire du brouillon réduite là où un voisin dresse un mur (`t715-murs`) : elle commence 3 m derrière la porte ouest, et de x 1330 à 1420 elle suit au sud `galerie-mur` (façade simplifiée, droite de (1180 ; -119) à (1420 ; -92), qui barre le vrai quai). Passage restant d'une dizaine de mètres, **à élargir au raccord**, quand `galerie` coupera ce mur.
-- `galerie` est à 59 675 triangles sur 60 000 : l'alléger avant de raccorder (T827).
-- Aucun commerce dans l'aire (ceux du relevé sont sur la rive gauche ou dans le musée).
+## État après l'étape 1 (29 déc. 2026) : volumes, lumière, sol
+- **Dessinés** (`style.fleuve` de la fiche, `commun/fleuve.py`) : Seine, parapets et murs de quai des deux rives, quais bas, escaliers du nord, passerelle (tablier de lames, sept arches, piles, garde-corps, lanternes, bancs), volumes du palais, de l'Institut et sa coupole, de la rive gauche, grille et fossé, Pont Neuf et maisons au loin. Le parapet et le garde-corps sont des solides : on ne va pas sur l'eau (`test/t822.test.mjs`).
+- **Supposé** : toutes les hauteurs et teintes ; l'eau et les rives prolongées à l'ouest jusqu'à x 900 (à couper au raccord avec `galerie`) ; les masses lointaines ; la hauteur de la coupole (43 m) ; les lames posées en long ; les sept travées égales. Le tablier est au niveau du quai, alors que le vrai pont monte par quelques marches ; la rampe de x 1229 à 1274 est simplifiée ; les escaliers du quai bas sont fermés.
+- **À rouvrir au raccord** : de x 1330 à 1420 l'aire suit `galerie-mur` (droite de (1180 ; -119) à (1420 ; -92)), alors que le vrai quai est dessiné derrière ; élargir quand `galerie` coupera ce mur. Couper aussi (`remplace`) le quai de `galerie` de x 1137 à 1420, son sol et sa Seine jusqu'à x 1700 : son parapet est à 10 ou 20 m de celui-ci. `louvre` descend à y -130 vers x 1050 à 1105.
+- **Appels** : 21 pour le paquet, 5 matières. Par vue, personnages et ville compris (avant, après) : quai est (1200 ; -143 ; 6°) 55, 53 ; quai ouest (1320 ; -120 ; 190°) 66, 67 ; pont (1427 ; -178 ; 97°) 43, 36 ; Institut (1428 ; -190 ; 277°) 32, 26 ; parapet à 4 m 32, 29 ; à 8 m 53, 52. `galerie` n'a que 6 appels libres : il faudra fondre ou masquer des blocs au raccord.
+- **Faible à l'image** : l'eau, vert olive (matière commune T503), se lit comme un pré vue à plat depuis 4 à 8 m du parapet ; baies en rectangles sombres et plats ; une rangée de potelets devant le palais ; pas d'arbres sur les quais bas.
+- Reste : façades, édifices notables, arbres, raccord. Aucun commerce dans l'aire.
 
 ## Sources
 - OpenStreetMap (© les contributeurs, ODbL) : pont `w176396893`, voie `454298362`, quai, escaliers ; données de la Ville de Paris (ODbL) : bordures, murs, arbres.
