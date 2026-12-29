@@ -1,6 +1,6 @@
 {
  "paquet": {
-  "version": 6,
+  "version": 7,
   "constructeur": "notredame",
   "releve": {
    "bbox": [
@@ -1438,5 +1438,5 @@
    ]
   }
  },
- "sha256": "c99f7f4aaff5b41c1a2a2f500b0d4882e6b361f03a742ccbacd520a061cae534"
+ "sha256": "46899451e197eff6a5b8cde94ae7ff19c4254d359fadb2f2013a99dacddec64d"
 }

@@ -9774,6 +9774,15 @@ Relevé, portes, dimensions et reste à dessiner : `docs/details-orfevres.md`. L
 - **Essais** : `t826-facades` (creux des 35 arcades au rayon, 16 devantures et leur store avec un témoin sans, table de `commerces.md`, branchement) ; les deux premiers échouent sur le paquet v5.
 - **Pas mesuré** : temps par image, iPhone, suites de rendu, vitest entier.
 
+### T826, assemblage des devantures closes (v7, 29 déc. 2026)
+
+- **Assemblées** : `numeros/arcole_023.py` (Galerie Notre Dame, Aux Tours de Notre-Dame) et `numeros/cloitre_008.py` (La Rosace, Au Jongleur de Notre Dame), reconnues par le témoin avant l'assemblage. Témoin du relevé : sans ces deux fichiers, le lieu rebâti est identique à v6, à l'octet près.
+- **Coût**, v6 puis v7 (`lieu.mjs`, au pire) : triangles 54 382 puis 54 316 ; appels 23 puis 25 ; octets 1 577 704 puis 1 640 296 ; textures 19,4 puis 21,1 Mio.
+- **Feuille des boutiques** : `ranger` part du plus haut et empilait mal cinq bandeaux longs ; `Boutiques.serrer` range la feuille couchée, 1024 × 256 au lieu de 1024 × 336 (21,5 Mio avant), aucun texel changé. Seulement pour ce lieu.
+- **Jour de biais** : au 23, rue d'Arcole, on voyait la rue à travers la façade entre une glace et son poteau en saillie. Un fond sombre par boutique (`vraie`, quatre quadrilatères), dessin des numéros inchangé ; essai au rayon dans `t826-facades`, rouge sur le paquet sans fond.
+- **Surcoût de la première planche** : B1332 (le numéro B1310 annoncé est pris par T890, sur une autre branche).
+- **Pas mesuré** : temps par image, iPhone, suites de rendu, vitest entier.
+
 ## T823 : `colonnade`, étape 1, volumes, lumière et sol (29 décembre)
 
 - Constructeur `commun/colonnade.py` sur `Brouillon` : faces rangées en trois lumières (soleil, ombre, creux) d'après le soleil du lieu et les ombres portées ; façade est entièrement à l'ombre l'après-midi, d'où des gains chauds. Un dessus de pierre à l'ombre prend la normale du mur : sinon il vire au bleu du ciel.
