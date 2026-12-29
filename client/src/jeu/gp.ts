@@ -16,6 +16,7 @@ import { deblayer } from '../zones/deblai';
 import { decorGp, RUBAN, type DecorGp } from '../decor/gp';
 import type { PaquetZone } from '../zones/paquet';
 import { carteGp, type CarteGp } from './gp-carte';
+import { aPlusieurs, brancherSalon, entrerSalon, nomPilote, pasSalon, session } from './gp-salon';
 import { bloc, ordinal, t as texte } from './langue';
 import { fmtTime } from '@shared/lap';
 import { ai, body, cars, DT, el, fleet, fleetColors, fleetModels, meBody, scene, walker } from './monde';
@@ -34,8 +35,8 @@ const TEINTES = [0x1466c8, 0xf2f2f2, 0x15171b, 0xf07818, 0x1e9e5a, 0xf2c21a, 0x8
 /** Le couloir de la piste, dégagé dans chaque lieu avant qu'il se monte : sous les murets, et à moins d'1 m d'eux. */
 const degager = (p: PaquetZone): void => deblayer(p, distanceCouloir, 0, 1);
 /** `prets` : combien des lieux de la course sont là ; `attente` : depuis quand on les attend (s de jeu, toute la visite) ; `vert` : le
- *  décompte peut courir ; `souci` : le dernier échec d'un lieu, montré à l'écran. */
-let course: Course | null = null, prets = 0, attente = 0, vert = false, souci = '';
+ *  décompte peut courir ; `courue` : le numéro de la course à plusieurs montrée (0 : seul) ; `souci` : le dernier échec d'un lieu, montré à l'écran. */
+let course: Course | null = null, courue = 0, prets = 0, attente = 0, vert = false, souci = '';
 
 // Ce que le monde emprunte et rend : les places des voitures partagées et l'état de la circulation
 let autosAvant: { x: number; y: number; h: number }[] = [], circuAvant: { x: number; y: number; h: number; v: number; gone: number }[] = [];
@@ -47,12 +48,14 @@ const VOLET_T = 0.15, gaz = new Float32Array(PILOTES_IA + 1), frein = new Float3
 let drs = nouveauDrs();
 const place = (k: number): number => k === 0 ? F1_SLOT : cars.length + k - 1;
 function sansDrs(): void { drs = nouveauDrs(); reglerF1(F1_CAR); volets.fill(0); for (let k = 0; k <= PILOTES_IA; k++) fleet.volet(place(k), 0); }
+/** T764 : le volet d'une voiture conduite ailleurs s'ouvre là-bas ; sans gaz, il reste fermé ici. */
+const ici = (k: number): boolean => session.ou !== 'course' || session.mienne(k);
 function pasDrs(c: Course): void {
   const moi = readCarInput(); gaz[0] = moi.throttle; frein[0] = moi.brake;
-  for (let k = 1; k <= PILOTES_IA; k++) { gaz[k] = entrees[k - 1].throttle; frein[k] = entrees[k - 1].brake; }
+  for (let k = 1; k <= PILOTES_IA; k++) { gaz[k] = ici(k) ? entrees[k - 1].throttle : 0; frein[k] = entrees[k - 1].brake; }
   stepDrs(drs, c, gaz, frein, DT); reglerF1(reglageDrs(drs, 0));
   for (let k = 0; k <= PILOTES_IA; k++) {
-    const but = drs.etat[k] === OUVERT ? 1 : 0; if (volets[k] === but) continue;
+    const but = (ici(k) ? drs.etat[k] === OUVERT : session.volets[k]) ? 1 : 0; if (volets[k] === but) continue;
     volets[k] = but ? Math.min(1, volets[k] + DT / VOLET_T) : Math.max(0, volets[k] - DT / VOLET_T); fleet.volet(place(k), volets[k]);
   }
 }
@@ -76,7 +79,7 @@ export function entrerGp(): void {
   decor.montrer(true); body.classList.add('gp');
 }
 export function sortirGp(): void {
-  if (!enGp()) return; fixerGp(false); course = null; sansDrs();
+  if (!enGp()) return; fixerGp(false); course = null; sansDrs(); session.sortir();
   for (const b of BARRIERES) { const i = STATICS.indexOf(b); if (i >= 0) STATICS.splice(i, 1); }
   // T737b : le lieu de la cabine se remonte avec ses arbres pendant l'écran noir du retour ; jeu/passage.ts le relâche ensuite
   desinscrire(COULOIR.nom); garderZones([HOTE]); poserRuban(0);
@@ -87,9 +90,9 @@ export function sortirGp(): void {
 }
 function poser(s: CarState, x: number, y: number, h: number): void { s.x = x; s.y = y; s.h = h; s.vx = s.vy = s.vf = s.slip = s.steer = s.hit = 0; }
 
-/** La grille et le décompte. */
+/** La grille et le décompte ; à plusieurs, les places que le serveur a données (T764). */
 function partir(): void {
-  course = nouvelleCourse(); vert = false; insisterGardees(true); neuve(F1_SLOT); sansDrs(); hud.classList.remove('fini'); dernier = '';
+  course = session.ou === 'course' ? session.course() : nouvelleCourse(); courue = session.etat?.n ?? 0; vert = false; insisterGardees(true); neuve(F1_SLOT); sansDrs(); hud.classList.remove('fini'); dernier = '';
   course.grille.forEach((rang, k) => {
     const g = grille(rang);
     if (k === 0) { const c = cars[F1_SLOT]; poser(c.s, g.x, g.y, g.h); c.px = g.x; c.py = g.y; c.ph = g.h; }
@@ -99,11 +102,21 @@ function partir(): void {
   auVolant(F1_SLOT);
 }
 
+const reglage = (k: number) => reglageDrs(drs, k), voletOuvert = (k: number): boolean => drs.etat[k] === OUVERT;
+/** La course seule : les sept concurrents conduits ici. */
+function pasSeul(c: Course): void {
+  if (c.ph !== 'feux') for (let k = 1; k <= PILOTES_IA; k++) { const f1 = reglage(k); stepCar(autos[k], piloter(c, autos, k, f1, DT, entrees[k - 1]), f1, DT); }
+  // mêmes chocs de carrosserie pour tous ; ni dégâts ni explosion en course
+  for (let a = 0; a < autos.length; a++) for (let b = a + 1; b < autos.length; b++) collideCars(autos[a], autos[b], F1_CAR);
+  stepCourse(c, autos, DT, vert);
+}
+
 /** Un pas, après les voitures : attend la fin du passage (`libre`), puis fait courir. */
 export function stepGp(): void {
   if (!enGp()) return;
   // on ne part qu'une fois la séquence de la cabine finie
-  if (!course) { if (!body.classList.contains('passage')) partir(); return; }
+  if (!course) { if (!body.classList.contains('passage')) { partir(); if (aPlusieurs()) entrerSalon(); } return; }
+  pasSalon(hud); if (session.ou === 'course' && courue !== session.etat!.n) partir();
   if (mode !== 'car' || driving !== F1_SLOT) auVolant(F1_SLOT);
   const c = course, moi = cars[F1_SLOT].s;
   autos.length = 0; autos.push(moi); for (let k = 0; k < PILOTES_IA; k++) autos.push(ai[k].st);
@@ -114,11 +127,12 @@ export function stepGp(): void {
       // un lieu manquant ne se redemande plus que de loin en loin une fois en course
       if (vert) insisterGardees(false);
     }
+    // T764 : dans la salle d'attente, ma voiture est sur la grille, les lieux se chargent, rien d'autre ne court
+    if (session.ou === 'salon') return;
   }
-  for (let k = 1; k <= PILOTES_IA; k++) { const s = autos[k]; if (c.ph !== 'feux') { const f1 = reglageDrs(drs, k); stepCar(s, piloter(c, autos, k, f1, DT, entrees[k - 1]), f1, DT); } ai[k - 1].v = hypot(s.vx, s.vy); }
-  // mêmes chocs de carrosserie pour tous ; ni dégâts ni explosion en course
-  for (let a = 0; a < autos.length; a++) for (let b = a + 1; b < autos.length; b++) collideCars(autos[a], autos[b], F1_CAR);
-  stepCourse(c, autos, DT, vert); pasDrs(c);
+  if (session.ou === 'course') session.pas(c, autos, entrees, reglage, voletOuvert, vert, DT); else pasSeul(c);
+  for (let k = 1; k <= PILOTES_IA; k++) ai[k - 1].v = hypot(autos[k].vx, autos[k].vy);
+  pasDrs(c);
   if (feuxVerts(c)) decor.allumer(FEUX, true); else decor.allumer(feuxAllumes(c));
   decor.agiter(DT, agiteVert(c), agiteDamier(c)); carte!.suivre(autos);
   afficher(c);
@@ -126,10 +140,10 @@ export function stepGp(): void {
 
 // --- Affichage : feux (la rampe de l'écran répète celle du portique, T756), tour, place, meilleur tour, résultats ---
 let dernier = '';
-const RIEN = ['', ''] as const;
+const RIEN = ['', ''] as const, AUTRES = ['', texte('gpAutres')] as const;
 function afficher(c: Course): void {
-  const moi = c.pilotes[0], ordre = classement(c), pos = ordre.indexOf(0) + 1;
-  const [titre, sous] = vert ? RIEN : texteAttente(prets, attente, souci, texte), feu = titre ? titre : moi.fini !== Infinity && c.ph !== 'fini' ? ordinal(pos) : '';
+  const moi = c.pilotes[0], ordre = c.enLigne && session.etat?.cl ? session.etat.cl.map(p => session.rangLocal(p)) : classement(c), pos = ordre.indexOf(0) + 1;
+  const [titre, sous] = vert ? session.ou === 'course' && session.temps() === null ? AUTRES : RIEN : texteAttente(prets, attente, souci, texte), feu = titre ? titre : moi.fini !== Infinity && c.ph !== 'fini' ? ordinal(pos) : '';
   const n = Math.min(TOURS, moi.tour + 1), chrono = moi.fini !== Infinity ? moi.fini : Math.max(0, c.t), rouges = feuxAllumes(c), verts = feuxVerts(c);
   const cle = `${feu}|${n}|${pos}|${c.ph}|${Math.floor(chrono * 10)}|${rouges}|${sous}|${verts}`;
   if (cle === dernier) return;
@@ -143,7 +157,7 @@ function afficher(c: Course): void {
   if (c.ph === 'fini' && !hud.classList.contains('fini')) {
     hud.classList.add('fini');
     liste.replaceChildren(...ordre.map(k => { const li = document.createElement('li'), p = c.pilotes[k];
-      li.textContent = `${k === 0 ? texte('gpVous') : texte('gpPilote', { k })} — ${p.fini !== Infinity ? fmtTime(p.fini) : texte('gpAuTour', { n: Math.min(TOURS, p.tour + 1) })}`; if (k === 0) li.className = 'moi'; return li; }));
+      li.textContent = `${nomPilote(k)} — ${p.fini !== Infinity ? fmtTime(p.fini) : texte('gpAuTour', { n: Math.min(TOURS, p.tour + 1) })}`; if (k === 0) li.className = 'moi'; return li; }));
   }
 }
 
@@ -155,10 +169,12 @@ export function brancherGp(rentrer: () => void): void {
   const quitter = (): void => {
     if (!enGp() || !course) return;
     const cab = TOUTES_CABINES[COURSE], p = devantPorte(cab, ARRET);
-    leaveCarTo(p.x, p.y, cab.h + Math.PI); meBody.down = meBody.stag = 0; walker.vx = walker.vy = 0; course = null; sansDrs();
+    leaveCarTo(p.x, p.y, cab.h + Math.PI); meBody.down = meBody.stag = 0; walker.vx = walker.vy = 0; course = null; sansDrs(); session.sortir(); pasSalon(hud);
     body.classList.remove('gp'); hud.classList.remove('fini', 'depart'); rentrer();
   };
-  el('gpEncore').onclick = () => { if (enGp() && course) partir(); };
+  // ENCORE : à plusieurs, on se retrouve dans la salle d'attente
+  el('gpEncore').onclick = () => { if (!enGp() || !course) return; if (aPlusieurs()) entrerSalon(); else session.sortir(); partir(); };
+  brancherSalon(hud, quitter, t => session.trame(t, courue && session.ou === 'course' ? course : null, autos));
   el('gpQuitter').onclick = quitter; el('gpRentrer').onclick = quitter;
   ajouterUsageMonter({ pret: () => false, prend: () => enGp() && course !== null, libelle: () => texte('monter'), aria: () => texte('monterAria'), icone: 'monter' });
 }

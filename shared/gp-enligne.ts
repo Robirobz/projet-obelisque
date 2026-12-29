@@ -8,7 +8,7 @@
 // avec ce qui était montré se résorbe en douceur. Au-delà de SILENCE_S, la voiture est conduite ici par le pilote automatique, partant
 // d'où elle est : elle ne se fige pas, et c'est aussi ce qui rend invisible le passage des concurrents d'un téléphone à un autre.
 import { collideCars, F1_CAR, stepCar, type CarConfig, type CarInput, type CarState } from './car';
-import { DEPART_S, LONGUEUR, nouvelleCourse, piloter, projeter, TOURS, type Course, type Projection } from './gp';
+import { DEPART_S, LONGUEUR, nouvelleCourse, piloter, projeter, stepCourse, TOURS, type Course, type Projection } from './gp';
 import { code, Horloge, litTrame, rangDe, SIEGES, type EtatCourse, type Vue } from './gp-salon';
 import * as det from './maths';
 
@@ -66,11 +66,11 @@ export class SessionGp {
   constructor(private envoie: (o: object) => void, private ici: () => number) {}
   private dit(a: string, o: object = {}): void { if (!this.coupe) this.envoie({ t: 'gp', a, ...o }); }
 
-  entrer(): void { this.ou = 'salon'; this.etat = null; this.salon = []; this.sondes = 0; this.version++; this.dit('entre'); }
+  entrer(): void { this.ou = 'salon'; this.seul = false; this.etat = null; this.salon = []; this.sondes = 0; this.version++; this.dit('entre'); }
   sortir(): void { if (this.ou !== 'dehors') this.dit('sort'); this.ou = 'dehors'; this.etat = null; this.salon = []; this.version++; }
   lancer(): void { this.dit('lance'); }
   /** Mes lieux du circuit sont là. */
-  pret(): void { if (!this.pretDit) { this.pretDit = true; this.dit('pret'); } }
+  private pret(): void { if (!this.pretDit) { this.pretDit = true; this.dit('pret'); } }
   /** La liaison tombe, puis revient (nouveau `welcome`). */
   coupee(): void { this.coupe = true; this.version++; }
   reliee(): void {
@@ -86,7 +86,7 @@ export class SessionGp {
     if (m.e === 'salon') { if (this.ou === 'salon') this.salon = m.l as [number, string][]; }
     else if (m.e === 'course') {
       const e = m as unknown as EtatCourse;
-      if (this.ou === 'course' && this.etat!.n !== e.n) return;
+      if (this.seul || (this.ou === 'course' && this.etat!.n !== e.n)) return;
       if (this.ou === 'salon') { this.pretDit = false; this.finDite = -9; this.dernierChoc.fill(-9); this.recus.length = 0; }
       this.ou = 'course'; this.etat = e;
     } else if (m.e === 'perdue' && this.etat && m.n === this.etat.n) {
@@ -109,7 +109,8 @@ export class SessionGp {
     const e = this.etat!, n = e.l.filter(p => p[0] >= 0).length, rangs: number[] = [], profils: number[] = [];
     for (let k = 0; k < SIEGES; k++) { const s = this.placeDe(k); rangs.push(rangDe(s, n)); profils.push(Math.max(1, s)); }
     const c = nouvelleCourse(rangs, profils); c.enLigne = true; this.passes = 0; this.seul = false; this.volets.fill(0);
-    for (let k = 1; k < SIEGES; k++) { const d = this.d[k]; d.v = vide(); d.a = d.ex = d.ey = d.eh = 0; d.libre = d.hors = false; d.v.couru = c.pilotes[k].couru; }
+    // au premier pas, chacune « change de mains » : son état part de sa case
+    for (let k = 1; k < SIEGES; k++) { const d = this.d[k]; d.v = vide(); d.libre = d.hors = false; c.pilotes[k].distant = this.mienne(k); }
     return c;
   }
 
@@ -125,8 +126,17 @@ export class SessionGp {
     if (this.ou === 'salon' && !this.salon.length && this.sondes > 1) this.dit('entre', { r: 1 });
   }
 
+  /** Un pas de la course, ma voiture (autos[0]) déjà déplacée : les autres, les chocs, la progression, l'envoi. `pret` : mes lieux
+   *  sont là ; `reglage` et `volet` : le DRS du pilote local k. */
+  pas(c: Course, autos: CarState[], entrees: CarInput[], reglage: (k: number) => CarConfig, volet: (k: number) => boolean, pret: boolean, dt: number): void {
+    if (pret) this.pret();
+    const part = pret && this.caler(c, dt);
+    this.avancer(c, autos, entrees, reglage, dt); this.chocs(c, autos);
+    stepCourse(c, autos, dt, part); this.progresser(c, autos); this.envoyer(c, autos, volet, dt);
+  }
+
   /** Avant `stepCourse` : le chrono suit l'heure du serveur, sans à-coup sauf après un vrai arrêt du jeu. Faux : le décompte attend. */
-  caler(c: Course, dt: number): boolean {
+  private caler(c: Course, dt: number): boolean {
     const t = this.temps(); if (t === null) return false;
     const e = t - dt - c.t;
     if (c.ph === 'feux' || Math.abs(e) > 0.25) c.t = t - dt; else c.t += Math.max(-0.002, Math.min(0.002, e));
@@ -159,7 +169,7 @@ export class SessionGp {
   hors(k: number): boolean { return this.d[k].hors; }
 
   /** Un pas des sept autres : les miennes et les silencieuses au pilote automatique, les distantes prolongées. */
-  avancer(c: Course, autos: CarState[], entrees: CarInput[], reglage: (k: number) => CarConfig, dt: number): void {
+  private avancer(c: Course, autos: CarState[], entrees: CarInput[], reglage: (k: number) => CarConfig, dt: number): void {
     const e = this.etat!; this.t = c.ph === 'feux' ? this.temps() ?? c.t : c.t;
     for (let k = 1; k < SIEGES; k++) {
       const p = c.pilotes[k], a = autos[k], d = this.d[k], place = e.l[this.placeDe(k)], humain = place[0] >= 0, mienne = this.mienne(k);
@@ -186,7 +196,7 @@ export class SessionGp {
   private sortirPiste(a: CarState, d: Distante): void { d.hors = true; a.x = DEHORS; a.y = DEHORS; a.vx = a.vy = a.vf = a.steer = a.hit = 0; }
 
   /** Après les déplacements : la progression des distantes (`stepCourse` ne compte que les miennes). */
-  progresser(c: Course, autos: readonly CarState[]): void {
+  private progresser(c: Course, autos: readonly CarState[]): void {
     for (let k = 1; k < SIEGES; k++) {
       const p = c.pilotes[k], d = this.d[k]; if (!p.distant || d.hors) continue;
       const base = d.libre || d.v.t <= 0 ? p.couru : d.v.couru + det.hypot(d.v.vx, d.v.vy) * this.age(d);
@@ -198,13 +208,13 @@ export class SessionGp {
   }
 
   /** Les chocs : entre mes voitures comme en solo ; avec une distante, chacun subit sa moitié chez lui, et je dis à l'autre ce qu'il reçoit. */
-  chocs(c: Course, autos: CarState[]): void {
+  private chocs(c: Course, autos: CarState[]): void {
     for (const r of this.recus) {
       const k = this.rangLocal(r.s), j = this.rangLocal(r.d); if (!this.mienne(k) || c.ph === 'feux' || c.t - this.dernierChoc[k * SIEGES + j] < CHOC_S) continue;
       this.dernierChoc[k * SIEGES + j] = c.t;
       const a = autos[k]; a.vx += r.x; a.vy += r.y; a.hit = Math.max(a.hit, det.hypot(r.x, r.y));
     }
-    this.recus.length = 0;
+    this.recus.length = 0; if (c.ph === 'feux') return;
     for (let a = 0; a < SIEGES; a++) for (let b = a + 1; b < SIEGES; b++) {
       const ma = this.mienne(a), mb = this.mienne(b);
       if (!ma && !mb) continue;
@@ -226,7 +236,7 @@ export class SessionGp {
     return { t: Math.max(0, c.t), x: a.x, y: a.y, h: a.h, vx: a.vx, vy: a.vy, w, steer: a.steer, couru: c.pilotes[k].couru, volet };
   }
   /** En fin de pas : mes voitures partent, 15 fois par seconde ; mes arrivées aussi, jusqu'à ce que le serveur les ait. */
-  envoyer(c: Course, autos: readonly CarState[], volet: (k: number) => boolean, dt: number): void {
+  private envoyer(c: Course, autos: readonly CarState[], volet: (k: number) => boolean, dt: number): void {
     const e = this.etat!, t = this.temps(), envoi = ++this.passes % ENVOI === 0;
     if (t !== null && t > -1 && envoi && !this.coupe && !this.seul) {
       const v: number[][] = [];
