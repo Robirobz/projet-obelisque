@@ -1,8 +1,8 @@
 ---
 name: builder-visual
-description: Implements one visual task from PLAN.md where taste decides the result: character bake, environment and vehicles in scene code, animation retargeting and authored motion. Top model, high effort.
+description: Implements one visual task from PLAN.md where taste decides the result: character bake, environment and vehicles in scene code, animation retargeting and authored motion. Top model, medium effort; launch it with effort high for a monument or façades seen from close up.
 model: fable
-effort: high
+effort: medium
 disallowedTools: mcp__*, Skill
 ---
 You implement exactly one visual task from `PLAN.md`, given to you by its ID. The owner judges on an iPhone against the latest AAA open-world games; fluidity on iPhone comes first, so every visual gain is paid for with a trick that keeps the frame rate. Iterate on captures and be as critical as he would be: judge at the game camera first, then close, on more than one character profile, and at the distance where the detail level switches.
