@@ -57,7 +57,18 @@ class Boutiques:
         self.E = {1: GM.Etal(V, self.O)}
         if not self.NU.facades: return
         import boutiques_boulevard as BL
-        self.vraies = BL.Boutiques(V, self.O, [], False, (), self.NU.images(set(BL.PV.pieces()))); self.E.update({'v%d' % k: e for k, e in self.vraies.E.items()})
+        self.vraies = BL.Boutiques(V, self.O, [], False, (), self.NU.images(set(BL.PV.pieces()))); self.serrer(self.vraies); self.E.update({'v%d' % k: e for k, e in self.vraies.E.items()})
+
+    @staticmethod
+    def serrer(B):
+        """Range la feuille la plus longue plaque d'abord (`ranger` sur la feuille couchée), tant qu'elle raccourcit : mêmes texels, moins de vide."""
+        from atlas_magasins import ranger
+        from boutiques import L_FEUILLE
+        T = {n: (h, w) for n, (_, _, w, h) in B.cases.items()}
+        for haut in range(B.h - 16, 0, -16):
+            try: Z = ranger(T, haut, L_FEUILLE)
+            except ValueError: break
+            B.h, B.cases = haut, {n: (y, x, w, h) for n, (x, y, h, w) in Z.items()}
 
     def sur(self, x0, y0, x1, y1, nx, ny):
         """[(début, fin, clef)] des commerces du front."""
@@ -79,7 +90,9 @@ class Boutiques:
         import grand_magasin as GM
         from zones_outils import VERS_SOLEIL
         B, a, b = self.vraies, g[:2], g[2:4]; e = B.E[1 if g[4] * VERS_SOLEIL[0] + g[5] * VERS_SOLEIL[1] > 0.3 else -1]
-        self.NU.facades[cle](BL.Devanture(e, a, b, B), s0, s1, h); DO.loin(BL.Devanture(GM.Etal(B.loin, B.E[-1].O), a, b, B), s0, s1, h, self.NU.loin[cle])
+        F = BL.Devanture(e, a, b, B); self.NU.facades[cle](F, s0, s1, h); DO.loin(BL.Devanture(GM.Etal(B.loin, B.E[-1].O), a, b, B), s0, s1, h, self.NU.loin[cle])
+        # un fond sombre derrière toute la baie : de biais, le jour passait entre une glace et son poteau en saillie
+        F.pan(s0 - 0.15, s1 + 0.15, 0, h, -0.12, (40, 30, 25))
 
     def ordinaire(self, F, s0, s1, h, q):
         """Une porte et ses vitrines, chacune de 2,2 à 3,6 m ; store ; présentoirs d'un marchand de souvenirs."""

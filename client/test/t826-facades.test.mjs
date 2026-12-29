@@ -1,7 +1,7 @@
 // T826, étape 4 : l'Hôtel-Dieu a de vraies arcades creuses sur le parvis, chaque commerce du relevé a sa devanture et son store à sa place,
 // et une vraie devanture prend la place d'une ordinaire par sa clef.
 import { spawnSync } from 'node:child_process';
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { charger } from './lieu/index.mjs';
@@ -45,6 +45,10 @@ const hd = style.volumes.find(v => v.parvis), SUD = [0, -1];
 const AILES = [[2297, 2329.5, -287], [2332, 2343.5, -287], [2346, 2368.5, -284.4], [2371, 2382.5, -287], [2385, 2417, -286.4]];
 const BOUTIQUES = style.commerces.map(([[a, b], l, cle]) => ({ x: ox + b, y: oy - a, l, cle, n: ox + b < 2440 ? [-1, 0] : [0, -1] }));
 
+/** Les clefs des vraies devantures : celles que dessinent les numéros du lieu. */
+const NUMEROS = 'tools/lieux/commun/numeros', VRAIES = readdirSync(path.join(racine, NUMEROS)).filter(f => f.endsWith('.py')).map(f => lire(`${NUMEROS}/${f}`))
+  .filter(t => t.includes("\nLIEU = 'notredame'")).flatMap(t => [...t.match(/\nFACADES = \{(.*)\}/)[1].matchAll(/'([^']+)':/g)].map(m => m[1]));
+
 /** Un module Python du lieu, sans numpy ni Pillow : ce qu'imprime `code`, ou rien là où python3 manque. */
 function python(code) {
   if (spawnSync('python3', ['-V']).status !== 0) return null;
@@ -62,15 +66,26 @@ describe('façades du parvis et des rues (T826, étape 4)', () => {
     for (let s = -l / 2 + 0.6; s < l / 2 - 0.5; s += 0.4) S.push(rayon([x + t[0] * s + n[0] * (mur + 0.6), y + t[1] * s + n[1] * (mur + 0.6), 3.9], [0, 0, -1], 2.2)?.c);
     return { vitrines: baies(P), store: S };
   };
-  it('chaque commerce a une vitrine en retrait et un store sur toute sa largeur, de sa teinte ; un mur sans commerce n\'en a pas', () => {
+  it('chaque commerce ordinaire a une vitrine en retrait et un store sur toute sa largeur, de sa teinte ; un mur sans commerce n\'en a pas', () => {
     expect(BOUTIQUES).toHaveLength(16);
     const teintes = python("print(json.dumps({q[3]: q[8]['store'] for q in B.LISTE}))");
-    for (const b of BOUTIQUES) {
+    for (const b of BOUTIQUES.filter(b => !VRAIES.includes(b.cle))) {
       const { vitrines, store } = face(b); expect(vitrines, b.cle).toBeGreaterThan(0); expect(store.every(Boolean), b.cle).toBe(true);
       if (teintes) for (const c of store) expect(c[teintes[b.cle].indexOf(Math.max(...teintes[b.cle]))], b.cle).toBeGreaterThan(0.9 * Math.max(...c));
     }
     // témoin : la grande porte, entre la crêperie et La Rosace
     expect(face({ x: 2515.5, y: -286.4, l: 4, n: SUD }).store.filter(Boolean)).toHaveLength(0);
+  });
+  it('vraies devantures : de face comme de biais, le regard s\'arrête à moins de 0,4 m derrière le devant, sans jour entre une glace et son poteau', () => {
+    expect(VRAIES.length).toBeGreaterThan(3); expect(BOUTIQUES.map(b => b.cle)).toEqual(expect.arrayContaining(VRAIES));
+    const L = [...TRI, ...paquet.mailles.filter(m => m.nom === 'notredame-boutiques-ombre').flatMap(m => Array.from({ length: m.idx.length / 3 }, (_, k) => ({ s: [0, 1, 2].map(e => sommet(m.att.position.a, m.idx[k * 3 + e] * 3)) })))];
+    for (const { x, y, l, cle, n } of BOUTIQUES.filter(b => VRAIES.includes(b.cle))) {
+      const t = [-n[1], n[0]], pres = L.filter(q => q.s.some(v => Math.hypot(v[0] - x, v[1] - y) < 40)), jours = [];
+      const vers = (s, k) => { const o = [x + t[0] * (s - k * 4) + n[0] * 4, y + t[1] * (s - k * 4) + n[1] * 4, 1.9], q = rayon(o, [t[0] * k - n[0], t[1] * k - n[1], 0], 12, pres); return q ? q.t : 12; };
+      const devant = Math.min(...Array.from({ length: Math.floor(l / 0.1) }, (_, i) => vers(-l / 2 + 0.05 + i * 0.1, 0)));
+      for (const k of [-1.2, 0, 1.2]) for (let s = -l / 2 + 0.2; s < l / 2 - 0.2; s += 0.03) if (vers(s, k) - devant > 0.4) jours.push([k, +s.toFixed(2), +(vers(s, k) - devant).toFixed(2)]);
+      expect(jours, cle).toEqual([]);
+    }
   });
   it('les clefs de la fiche sont celles de la liste, chacune à moins de 6 m de sa ligne du relevé et du même métier', () => {
     const L = python("print(json.dumps([[q[3], q[5]] for q in B.LISTE]))"); if (!L) return;
