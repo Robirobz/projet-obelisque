@@ -9051,7 +9051,7 @@ Détail dans `docs/lieux/maubeuge3.md` (« B1082 »).
 - **Autre saut trouvé** : tombé au milieu d'un objet haut (vers 5,2 m), le corps en était jeté d'un pas, jusqu'à 1,16 m (voiture) et 0,64 m (vélo). `etale` borne la poussée à 0,15 m par pas de plus que la vitesse : voitures en vol, engins toujours.
 - **Mesures** (déplacement d'un pas moins la vitesse, au Louvre) : 3 360 vols de voitures et moto, au pire 1,16 m avant, 0,18 m après, 3 rebonds de suite avant, 1 après ; environ 2 700 vols d'engins, 0,64 m avant, 0,20 m après.
 - **Essayé et retiré** : étaler aussi la poussée du sol quand les rebonds sont épuisés. Dans un coin de bassin, l'avant et l'arrière se repoussaient sans fin et la voiture restait coincée. Reste donc la limite écrite dans `voitures.md`.
-- **Coût** : trouver la place libre prend 43 ms en médiane (39 avant) sur la machine d'essai, au pas de la retombée seulement (B1110). Page : 4 353 439 à 4 354 325 octets.
+- **Coût** : trouver la place libre prend 43 ms en médiane (39 avant) sur la machine d'essai, au pas de la retombée seulement (B1111). Page : 4 353 439 à 4 354 325 octets.
 - **Essai** : `b1100-retombees.test.mjs` (3), tous rouges sur l'ancien code.
 - **Pas vérifié** : iPhone, tests de rendu, plusieurs téléphones ; le nez des engins dans la haie des Tuileries n'est pas changé.
 ## B1070 / T580 : entrée du pont du Carrousel vue du Louvre, porte fermée (29 déc., builder-visual)

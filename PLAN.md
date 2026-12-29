@@ -322,6 +322,6 @@ Owner, 23 Dec: everything about multiplayer and the server deployment is for lat
 | B921 | (T714) Maubeuge y 2540–2950: no recent street photo (none at 2540–2650, 2020 after); redo shop fronts when some exist | todo |
 | B1078 | (T710) `havre` v21 and `haussmann` v21: rebuilding them with unchanged tools gives another pack (neighbour views and some posts older than the tools; `haussmann` also has `opera` v14 to pick up): rebuild both with `--tours`, bump, compare | todo |
 | B1100 | (B1091) A car landing in a Louvre basin jumped up to 3.6 m in one frame: the bounce now follows a flight checked to arrive, pushes in the air are spread over frames, cars and rides. Not seen on an iPhone | review |
-| B1110 | (B1100) Finding the free place of a bounce (`rebondir`) takes 40 to 65 ms in one step at the Louvre on the test machine, already so before: a hitch on landing in a basin. Keep only the solids within 40 m first | todo |
+| B1111 | (B1100) Finding the free place of a bounce (`rebondir`) takes 40 to 65 ms in one step at the Louvre on the test machine, already so before: a hitch on landing in a basin. Keep only the solids within 40 m first | todo |
 | B1101 | (B1081) Magenta: façade strip above the corner roof from (1321.7; 2487.7) heading 40–60 when `maubeuge4` is open; blank gable and sliver of sky when it is not | in progress |
 | B925 | T650: a place added after a server redeploy at `ZONES_PROTO` 12 opens on a server that lacks it: redeploy after all six, or raise the level | todo |
