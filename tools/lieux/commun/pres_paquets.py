@@ -2,6 +2,7 @@
 
   python3 tools/lieux/lieu.py <nom> --pres         # les deux, sur le paquet déjà construit, en quelques secondes
   python3 tools/lieux/lieu.py <nom> --pres --refaire-a-part <cle>   # T749 : sur demande du propriétaire, rebâtit aussi cet intérieur à part
+  (B1109 : ajouter --accepter-les-changements si le code qui le dessine a changé depuis son paquet)
 
 `paquet.pres` dit où est chaque devanture (contrat du moteur) et jusqu'à quelle hauteur elle remplace la simple (`haut`) ; sa recette est
 dans `tools/lieux/<nom>/pres.py` (`RECETTES`). `paquet.pres_coupe` nomme les maillages qui cèdent : `entiers`, triangle par triangle,
@@ -58,7 +59,7 @@ def paquet(nom, p, recettes, metiers):
     print('%s : %d triangles, %d octets, %.2f Mio de textures ; %s' % (p['cle'], tri, len(b64), gpu / 1048576, A.compte))
     if tri > TRIANGLES or len(b64) > min(OCTETS, p.get('octetsMax', OCTETS)) or gpu > TEXTURES: raise SystemExit('%s : AU-DESSUS DES BORNES (%d triangles, %d octets)' % (p['cle'], TRIANGLES, OCTETS))
     fiches.ecrire(os.path.join(fiches.SORTIE, '%s-pres-%s-v%d.txt' % (nom, p['cle'], p['version'])), b64)
-    if 'aPart' in p: p['aPart']['sha256'] = hashlib.sha256(b64).hexdigest(); fiches.noter_a_part(nom, p['cle'], p['aPart']['sha256'])
+    if 'aPart' in p: p['aPart']['sha256'] = hashlib.sha256(b64).hexdigest(); fiches.noter_a_part(nom, p['cle'], p['aPart']['sha256']); fiches.noter_verrou(nom, p)
 
 
 def tailler(A, faces, repere, plans):
@@ -124,8 +125,8 @@ def charger(nom):
     s = importlib.util.spec_from_file_location('pres_' + nom, os.path.join(ICI, '..', nom, 'pres.py')); m = importlib.util.module_from_spec(s); s.loader.exec_module(m); return m
 
 
-def construire(nom, paquets=True, refaire=()):
-    fiche = fiches.fiches()[nom]; gardees = fiches.verifier_a_part(nom, fiche, refaire)
+def construire(nom, paquets=True, refaire=(), accepter=False):
+    fiche = fiches.fiches()[nom]; gardees = fiches.verifier_a_part(nom, fiche, refaire, accepter)
     for p in fiche['paquet']['pres']:
         if p['cle'] in gardees: print('%s : intérieur à part (%s, %s), gardé tel quel' % (p['cle'], p['aPart']['demande'], p['aPart']['date']))
     if paquets:
@@ -135,4 +136,4 @@ def construire(nom, paquets=True, refaire=()):
     couper(nom, fiche); fiches.empreinte(nom, fiche)
 
 
-if __name__ == '__main__': construire(sys.argv[1], '--coupe' not in sys.argv, [a.split('=', 1)[1] for a in sys.argv if a.startswith('--refaire-a-part=')])
+if __name__ == '__main__': construire(sys.argv[1], '--coupe' not in sys.argv, [a.split('=', 1)[1] for a in sys.argv if a.startswith('--refaire-a-part=')], '--accepter-les-changements' in sys.argv)

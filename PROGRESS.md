@@ -9187,3 +9187,10 @@ Détail dans `docs/lieux/maubeuge3.md` (« B1082 »).
 - **Piège** : le GPS d'une photo à 360° se trompe de 2 à 3 m. Recaler les objets lus sur la bordure du plan de voirie avant de les poser ; `p_feux` ne refuse pas la chaussée, un feu y était tombé.
 - **Piège** : deux lieux qui se montrent l'un l'autre (`maubeuge3`, `maubeuge4`) ne se bâtissent pas à une version neuve : copier l'ancien paquet sous le nouveau numéro, puis rebâtir en alternance jusqu'à ce que rien ne change.
 - **Essai** : `b1082.test.mjs` (4), rouges sur le paquet v13.
+
+## B1109, B1111 — verrou des intérieurs à part (29 déc.)
+
+Fermés (relecture de T749). Ni l'un ni l'autre ne pouvait arriver sur une boutique du dépôt : aucune n'est à part.
+- **B1109** : `--refaire-a-part` relançait la recette avec le métier du moment, sans un mot. L’outil note désormais dans `tools/lieux/<lieu>/a-part-<cle>.json` l'empreinte de tout ce que la recette importe (`fiches.sources`) ; si l'une a changé, rien n'est écrit et les fichiers sont nommés, sauf `--accepter-les-changements`. Une copie figée du métier a été écartée : il faudrait aussi figer l'atelier et les marchandises, et faire pointer la recette sur la copie.
+- **B1111** : le verrou porte aussi l'entrée de `paquet.pres` (tous les champs sauf `aPart`) ; `--pres`, la construction et `--catalogue` refusent un champ changé.
+- Essais (`t749`, 22 verts) : sans le refus des sources, 2 échouent ; sans celui des champs, 8. Limites : `docs/lieux/devantures-hd.md`, « Intérieurs à part ». Aucun paquet du dépôt ne change. Aucun essai de rendu.
