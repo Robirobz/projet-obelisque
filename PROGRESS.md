@@ -9864,3 +9864,11 @@ Préalable à T777–T780. Détail d'usage : `docs/lieux/devantures-hd.md`, « U
 - Photo de loin de Vignon à 34,0 texels/m au lieu de 34,2 : l'ajustement de l'outil à son plafond d'octets.
 - Essais `B1231` de `t750` et `t745` : rouges avec les anciens paquets, verts avec les nouveaux.
 - Non fait : tests de rendu, vitest entier, iPhone.
+
+## T890 : `opera` v16, la vue de la rue La Fayette suit `fayette` v17 (29 déc.)
+
+- Reconstruction simple : vue de 6 986 à 8 794 triangles, mais `t854` tombe à 194 points de témoin sur 200 : des demi-panneaux manquaient. `paires` : 9 300 triangles. Avec `ecarter` (copie du coin de la rue Halévy) : 8 302.
+- Le mur en trop existait déjà en v15 : 544 triangles de la vue dans l'emprise de cet immeuble. Trouvé en rendant la même pose avec et sans le maillage : 13 % de l'image changeait.
+- Vu à la caméra du jeu, `fayette` refusé par le serveur (porte fermée) : cinq poses avant / après, sans trou de ciel ni mur en travers.
+- L'essai du coin est rouge avec le paquet v15, vert avec le v16.
+- Voisins non rebâtis. Non fait : tests de rendu, vitest entier, temps d'image, nuit, iPhone.
