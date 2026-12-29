@@ -1,7 +1,7 @@
 {
  "paquet": {
-  "version": 1,
-  "constructeur": "brouillon",
+  "version": 2,
+  "constructeur": "bourbon",
   "releve": {
    "bbox": [
     2.3142,
@@ -56,5 +56,5 @@
    ]
   }
  },
- "sha256": "d136aa9e1192cc6111e9990d60d150129fe6fe471bca8ab177b475fe9667a7fd"
+ "sha256": "a33c487ad1f10b3f87decae1e7de66a9333e76b253b396965969df988fc3d229"
 }

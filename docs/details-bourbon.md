@@ -43,3 +43,4 @@ Pierre du pont et des colonnes `#d8d2c2`, pierre salie en pied `#9a907c`, mur de
 - Réserve pour ce raccord : 4 000 triangles, 6 appels, 62 Ko. Au 29 déc. : 1 117 304 octets (53 %), 21 749 triangles au pire, 20 appels, textures 16,5 Mio (69 % ; feuille de sol réduite à 640 × 1024).
 - Commerces : aucun sur les fronts de l'aire. Le bar flottant Rosa Bonheur (−266 ; −395), indépendant, se verra du quai.
 - Droits : Albert Ier (Armand Martial, † 1960, protégé jusqu'à fin 2030), monument Briand (Landowski † 1961, Bouchard † 1960), « La sphère des droits de l'homme » (Walter De Maria † 2013), « Promesse de Bonheur » (M. Papa Rostkowska † 2008) : à évoquer par une silhouette générique ou à omettre (au propriétaire).
+- Bords du cadre (T783) : façades de bout de rue sur la rive gauche seulement (y < −338, `tools/lieux/commun/bourbon.py`) ; au nord elles barraient les rues de `quai` et de `champs` (T715).

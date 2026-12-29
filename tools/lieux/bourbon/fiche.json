@@ -2,8 +2,8 @@
   "//": "T781 : brouillon de relevé (pont de la Concorde, palais Bourbon, quai d'Orsay ; docs/details-bourbon.md). Fermé (`horsJeu`) tant que T783 n'a pas dessiné ; `remplace` : les pièces du lointain de T782 ; porte ouest vers `esplanade` prévue vers (-262 ; -450), à garder dégagée. `aire`, `voile`, `coiffes`, `ecran` sont réécrits à chaque construction, sauf ceux que nomme `style.main`.",
   "rang": 37,
   "paquet": {
-    "version": 1,
-    "constructeur": "brouillon",
+    "version": 2,
+    "constructeur": "bourbon",
     "releve": {
       "bbox": [
         2.3142,
