@@ -39,9 +39,10 @@ class Numeros:
         self.NU.facades[cle](BL.Devanture(B.E[1 if soleil else -1], a, b, B), s0, s1, h); DO.loin(BL.Devanture(GM.Etal(B.loin, B.E[-1].O), a, b, B), s0, s1, h, self.NU.loin[cle]); return True
 
     def rendre(self, nom):
-        """(mailles, textures, matières), vides tant qu'aucun numéro n'est dessiné."""
+        """(mailles, textures, matières), vides tant qu'aucun numéro n'est dessiné. Le relief est déjà dans les volumes du lieu (`B.V`) : `rendre` ne le redonne pas (B1306)."""
         if not self.BO: return [], [], []
-        M, T, m = self.BO.rendre(nom, False); return [q for q in M if q['m'].tri()], T, m
+        M, T, m = self.BO.rendre(nom, True); M = [q for q in M if q['m'].tri()]; nus = () if any(q['mat'] == 'z-vitrine' for q in M) else ('vitrine', 'z-vitrine')
+        return M, [q for q in T if q['nom'] not in nus], [q for q in m if q['nom'] not in nus]      # sans glace posée, ni sa feuille ni sa matière
 
 
 if __name__ == '__main__':

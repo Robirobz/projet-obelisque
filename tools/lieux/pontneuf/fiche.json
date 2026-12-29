@@ -2,7 +2,7 @@
   "//": "T824, étape 1 (volumes, lumière, sol ; docs/details-pontneuf.md). Hors jeu : ni `parent` ni porte réelle (`porte` -1, `grille`) avant le raccord avec `arts`. Porte ouest provisoire (1500 ; -63), normale (0,968 ; 0,25) vers `pontneuf`. Porte est vers `orfevres` : (1850 ; -271), normale (0,886 ; -0,463), voitures ; le catalogue n'a que la porte d'entrée, elle s'écrira dans la fiche d'`orfevres`. `repere` à cap 90 : simple décalage de (1500 ; -63), pour tenir l'aire à la main (`style.aire`).",
   "rang": 62,
   "paquet": {
-    "version": 6,
+    "version": 7,
     "constructeur": "brouillon",
     "releve": {
       "bbox": [
@@ -6760,6 +6760,26 @@
       ],
       "facade_dauphine": {
         "coupe": 1720,
+        "pierre_rez": {
+          "z_refend": [
+            [
+              242,
+              220,
+              182
+            ],
+            0.12,
+            0.05
+          ],
+          "z_enduit": [
+            [
+              232,
+              206,
+              160
+            ],
+            0.12,
+            0.05
+          ]
+        },
         "maisons": {
           "pavillon-nord": {
             "famille": "pav",
