@@ -8865,3 +8865,12 @@ Les gens qui bougent sont compris. **Limite** : si le paquet arrive tard (résea
 **Coût** : 33 à 34 appels, 59 505 triangles au pire inchangés, 2 024 040 à 2 026 900 octets, +1 appel aux quatre vues regardées (59 à 64 appels). Temps d'image non mesuré.
 
 **Essais** : deux de plus dans `t580-grilles`, en échec sur v21. `t287` (témoin des haies basses) comptait les arceaux dans le feuillage : il les ôte maintenant aussi ; `tuileries.test` connaît la feuille `fer`.
+
+## T747 (29 déc.) : un fichier par numéro pour les devantures
+
+- Déplacement sans redessin : `devantures_mauroy.py` devient `commun/devantures_outils.py` (outils) et `commun/numeros/godot_008.py` (le 8) ; `commun/numeros/__init__.py` trouve les fichiers d'un lieu dans l'ordre des noms et applique leurs `LIGNES` à `LISTE` après le tour des ambiances.
+- Preuve : `lieu.py vignon` avant et après, les quatre fichiers `vignon*` sont identiques entre eux et au dépôt (`vignon-v13.txt` sha256 d1e57e67…2a6) ; environ 22 s par construction.
+- Essai à la main, deux fichiers jetés (une ligne renommée, une ajoutée) : la construction passe, les autres clefs gardent boutique, enseigne et place à l'identique ; clef ou nom d'image en double et fichier incomplet arrêtent la construction avec leur message.
+- `construire` refuse une fiche dont `style.commerces` ne suit plus la liste : relancer `boutiques_vignon.py`.
+- Limite : `t715` (contraste des enseignes) lit la source de `LISTE`, pas les lignes des numéros.
+- Essai : `t747-numeros.test.mjs` (Python seul). Non lancés : vitest entier, tout test de rendu.
