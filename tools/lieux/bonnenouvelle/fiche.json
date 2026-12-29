@@ -2,7 +2,7 @@
   "//": "T803 : brouillon, fin du bd Poissonnière et bd de Bonne-Nouvelle (docs/details-bonnenouvelle.md). Fermé (`horsJeu`), enfant de `poissonniere` pas encore raccordé, `saintdenis` viendra après. Repère du lieu : origine à la porte, y le long du boulevard (cap 8,67°), x à droite (sud). Au sud-est, le trottoir surélevé n'est pas dans l'aire (x > 8,2 après y 296). Au raccord, écrire : `catalogue.parent` \"poissonniere\", `fermeture` \"barriere\", `porte` -2 (refusés tant que l'aire du parent dépasse sa porte).",
   "rang": 41,
   "paquet": {
-    "version": 1,
+    "version": 2,
     "constructeur": "brouillon",
     "releve": {
       "bbox": [
@@ -1892,6 +1892,12 @@
         [
           1804.1,
           1434.4
+        ]
+      ],
+      "ouverts": [
+        [
+          0,
+          345
         ]
       ]
     }

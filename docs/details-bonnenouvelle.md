@@ -32,3 +32,4 @@ Fiche : `tools/lieux/bonnenouvelle/`. Fermé (`horsJeu`), pas raccordé. Porte d
 - Immeubles ordinaires : ni Grand Rex, ni théâtre, ni rotonde, ni kiosques propres, ni escalier de Bonne-Nouvelle, ni commerces nommés (37 relevés dans `commerces.md`).
 - `aire` et `bornes` tenues à la main dans la fiche : les potelets des bords d'aire sans façade sont posés pour la règle des arrêts, pas relevés.
 - Au raccord : `catalogue.parent` "poissonniere", `fermeture` "barriere", `porte` -2, et retirer `horsJeu`. `poissonniere` est en v2 (`style.ouverts` : la maison en travers de la porte suivante ôtée).
+- Version 2 (`style.ouverts`) : plus de maison en travers au-delà de la porte suivante (elle barrait la rue de `saintdenis`) ; lieu montré seul, on y voit le vide derrière les potelets jusqu'au raccord.

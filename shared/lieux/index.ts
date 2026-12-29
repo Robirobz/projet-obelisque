@@ -2,8 +2,8 @@
 import type { ZoneCat } from '../zones';
 import { lieu as amsterdam } from './amsterdam';
 import { lieu as augustin } from './augustin';
-import { lieu as capucines } from './capucines';
 import { lieu as bonnenouvelle } from './bonnenouvelle';
+import { lieu as capucines } from './capucines';
 import { lieu as carree } from './carree';
 import { lieu as carrousel } from './carrousel';
 import { lieu as champs } from './champs';
@@ -82,9 +82,9 @@ export const LIEUX: ZoneCat[] = [
 ].sort((a, b) => a.rang - b.rang).map(l => l.zone);
 
 export const HORS_JEU: ZoneCat[] = [
+  bonnenouvelle,
   capucines,
   montmartre,
-  bonnenouvelle,
   paix,
   poissonniere,
   saintdenis,
