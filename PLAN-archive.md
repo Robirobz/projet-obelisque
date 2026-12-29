@@ -12,6 +12,7 @@ dans nos T20 (coup de pied), T19 (riposte), T16 (détails) et T17 (conduite au j
 Dans le texte des rangées `-main`, les numéros sont ceux de `main` d'avant la fusion.
 
 ## Done (one line per merged task, newest first)
+- 29 Dec: boulevard de Magenta opened and planted (B1082), bodies wedged beside basins walk out (B1091) (PR #323, reviewed: nothing blocking). Left: B1100, B1101. Not run: rendering tests, frame time, iPhone, night.
 - 29 Dec: basins (B1084), Notre-Dame-de-Lorette (B1080), Magenta crossing (B1081) (PR #321, reviewed: nothing blocking). Left: B1082, B1091. Not run: rendering tests, frame time, iPhone, night.
 - 29 Dec: T736, T737 (PR #322): high definition shop fronts when the player is close and slow, three shops of `havre` (`docs/lieux/devantures-hd.md`); owner's yes knowing the software frame time (×1.77 facing Paulo, ×1.11 for the three at 10 m). New agent `builder-devanture`. Not run: goldfish review, `regression`, `multi`, `perf`, iPhone.
 - 29 Dec: Louvre and Maubeuge follow-ups (PR #320, reviewed: nothing blocking): sphinx of the waterside terrace (`galerie` v8), Vendôme column seen from the Tuileries (B1072), nobody stays in a basin (B818; scooter case and long jumps: B1084), façades, « BUS » and plaques of the rue de Maubeuge (B960, B1012, B950). Left, low: seven touching pairs across gates share a design, road tint changes near the `maubeuge2`/`maubeuge3` gate, sphinx pier missing from far views. Not run: rendering tests, frame time, iPhone, night.
@@ -1656,3 +1657,10 @@ les notes ci-dessous disent l'état de chacun avant la réunion.
 | B1080 | Notre-Dame-de-Lorette rebuilt from photos and LiDAR, one drawing for `peletier` v15 and `maubeuge1` v13 (`peletier.md`) | done | builder-visual | T710. Seen whole only from the end of rue Laffitte. Not run: frame time (+9,900 triangles at worst). |
 | B1081 | Boulevard de Magenta crossing, `maubeuge3` v13 (`maubeuge4` v10 follows): islands, paint, signals from photos (`maubeuge3.md`) | done | builder-visual | T710. North bank furniture left. |
 | B1084 | Basins (review of PR #320): a body outside is never carried in, whatever it rides; no exit longer than 1.21 m in one step, all six zones (`jeu.md`) | done | builder-gameplay | `t1084-bassins`. Not run: rendering tests. A body wedged between rim and hedge can freeze there: B1091. Not seen on an iPhone |
+
+## Backlog fermé le 29 déc. (PR #323)
+
+| ID | Tâche | État | Notes | Source |
+|---|---|---|---|---|
+| B1091 | (B1084) A body outside a basin can always leave: wedged between rim and hedge it slides along them, a hollow between basin boxes counts as water, a ride that bounced for ever stays down after 3 bounces. On foot, all rides, after a fall, a jump, leaving a car; six zones (`b1091-bassins`). Limits: passes 0.2 m from the water at the tightest, a ride's nose may enter the hedge there. Not verified: iPhone, rendering tests, `multi` | done |
+| B1082 | (B1081) `maubeuge3` v14: boulevard de Magenta open and planted from the City survey, four rows, about 110 m each way; north-bank signals, posts, blank panel, bollards, bike stands. 36 calls (same), 46,001 → 49,368 triangles. `maubeuge4` v11 follows. Left: generic fronts beyond the frame; posts placed within 1.5 m. Not checked: night, frame time, iPhone | done |
