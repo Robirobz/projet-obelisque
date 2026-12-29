@@ -23,7 +23,7 @@ export const essais = ({ it, expect, lancer, tenir }) => {
       expect(noms.map((n) => n[0].slice('italiens015-'.length))).toEqual(attendus[cle]);
       for (const [, a, b, z0, z1, d, u, [h, l]] of noms) {
         expect(u).toEqual([0, 1]);
-        tenir([a, b, z0, z1], [l, h], { densite: 79.9, ecart: 0.03, entre: [0, w] });
+        tenir([a, b, z0, z1], [l, h], { densite: 80, ecart: 0.03, entre: [0, w] });
       }
       // le nom doré au bandeau passe devant la pierre et le bandeau, les lignes blanches devant le retombant
       for (const [n, , , , , d] of noms) expect(d).toBeGreaterThan(n === 'italiens015-nom' ? 0.04 : 1.2);

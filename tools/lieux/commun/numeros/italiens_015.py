@@ -57,18 +57,18 @@ def capitales(p, x0, x1, z, cap, mot, c, e=0.2, esp=0.14):
         x += (w + e + esp) * kx * cap
 
 
-def texte(l, h, fond, c, cap, mot, px, e=0.2):
+def texte(l, h, fond, c, cap, mot, px, e=0.2, esp=0.14):
     """Une plaque `l` × `h` du fond donné, le mot centré."""
-    p = Panneau(l, h, px, fond); capitales(p, 0.06, l - 0.06, (h - cap) / 2 - 0.01, cap, mot, c, e)
+    p = Panneau(l, h, px, fond); capitales(p, 0.06, l - 0.06, (h - cap) / 2 - 0.01, cap, mot, c, e, esp)
     return p.fini()
 
 
 def salle():
     """La salle vue de la rue : bois sombre, halos irréguliers et ronds, rangées de petits points orange et rouges (la guirlande)."""
-    p = Panneau(8.0, 2.0, 16, FOND); k = p.k; r = random.Random(1502)
+    p = Panneau(8.0, 2.0, 12, FOND); k = p.k; r = random.Random(1502)
     for x, l, c in ((0.3, 0.5, (58, 38, 24)), (1.9, 0.28, (64, 42, 26)), (3.0, 0.9, (46, 32, 24)), (4.9, 0.34, (66, 44, 28)), (6.2, 0.7, (52, 36, 26)), (7.4, 0.3, (64, 42, 26))):
         p.rect(x, 0.0, x + l, 1.75, c)
-    halo = Panneau(8.0, 2.0, 16, (0, 0, 0))
+    halo = Panneau(8.0, 2.0, 12, (0, 0, 0))
     for x, z, rr, c in ((0.9, 1.0, 0.16, (190, 120, 52)), (2.45, 1.25, 0.1, (220, 150, 70)), (3.3, 0.8, 0.2, (140, 84, 40)), (4.2, 1.35, 0.09, (240, 186, 96)), (5.55, 0.95, 0.15, (170, 96, 44)),
                        (6.9, 1.3, 0.11, (228, 160, 76)), (7.7, 0.85, 0.13, (160, 100, 48))):
         halo.d.ellipse([*halo.P(x - rr, z + rr), *halo.P(x + rr, z - rr)], fill=c)
@@ -95,10 +95,11 @@ def rayures():
 def images():
     r = {'italiens015-' + n: uni(c) for n, c in (('ardoise', ARDOISE), ('toile', TOILE), ('bleu', BLEU), ('bois', BOIS), ('clair', BOISCLAIR), ('fond', FOND), ('pierre', PIERRE),
                                                   ('laiton', LAITON), ('lueur', LUEUR), ('rotin', ROTIN), ('canne', CANNE))}
-    r['italiens015-nom'] = texte(2.6, 0.38, ARDOISE, OR, 0.35, 'LE GRAMONT', 80, 0.23)
-    r['italiens015-petit'] = texte(1.6, 0.26, BLEU, BLANC, 0.22, 'LE GRAMONT', 80)
-    r['italiens015-bar'] = texte(2.15, 0.29, BLEU, BLANC, 0.21, 'BAR À COCKTAILS', 80, 0.19)
-    r['italiens015-resto'] = texte(1.6, 0.26, BLEU, BLANC, 0.22, 'RESTAURANT', 80, 0.19)
+    # largeurs mesurées sur les photos (13, 14 et 18 m) ; traits épais mais un jour reste dans chaque lettre
+    r['italiens015-nom'] = texte(2.25, 0.34, ARDOISE, OR, 0.3, 'LE GRAMONT', 80.5, 0.23)
+    r['italiens015-petit'] = texte(1.55, 0.27, BLEU, BLANC, 0.22, 'LE GRAMONT', 84, 0.2)
+    r['italiens015-bar'] = texte(1.75, 0.27, BLEU, BLANC, 0.2, 'BAR À COCKTAILS', 86, 0.17, 0.12)
+    r['italiens015-resto'] = texte(2.2, 0.34, BLEU, BLANC, 0.27, 'RESTAURANT', 80.5, 0.21)
     r['italiens015-salle'] = salle(); r['italiens015-raye'] = rayures()
     return r
 
@@ -150,6 +151,11 @@ def chaise(F, s, d=0.3):
         a(F, s + g, s + g + 0.06, 0.0, 0.47, d, 'rotin')
 
 
+def table(F, s, d):
+    """Guéridon de terrasse : plateau et pied."""
+    a(F, s - 0.2, s + 0.2, 0.7, 0.75, d, 'canne'); a(F, s - 0.03, s + 0.03, 0.0, 0.7, d - 0.002, 'laiton')
+
+
 def front(F, s0, s1, H):
     """Front du boulevard : long store, trois travées de bois à vitres sombres, chaises."""
     L = s1 - s0; X = lambda f: s0 + f * L
@@ -162,14 +168,18 @@ def front(F, s0, s1, H):
     a(F, s0, s1, 1.95, 2.02, 0.03, 'bois')
     for f, d in ((0.07, 0.3), (0.135, 0.42), (0.47, 0.3), (0.535, 0.4), (0.83, 0.32)):
         chaise(F, X(f), d)
-    bandeau(F, s0, s1, H, (X(0.09), X(0.27), X(0.73), X(0.91)))
-    mot(F, X(0.5), 3.37, 2.6, 0.38, 0.05, 'nom')
+    for f, d in ((0.24, 0.5), (0.68, 0.46)):
+        table(F, X(f), d)
+    bandeau(F, s0, s1, H, (X(0.09), X(0.22), X(0.73), X(0.91)))
+    mot(F, X(0.42), 3.37, 2.25, 0.34, 0.05, 'nom')
     toile(F, s0 + 0.02, s1 - 0.02, D1)
-    mot(F, X(0.23), (ZL + ZB) / 2, 1.6, 0.26, D1 + 0.01, 'petit')
-    mot(F, X(0.66), (ZL + ZB) / 2, 2.15, 0.29, D1 + 0.01, 'bar')
-    x, z, w, e = s1 - 0.46, (ZL + ZB) / 2 - 0.11, 0.11, 0.035                      # « 15 », la plaque du numéro : un trait par rectangle
-    a(F, x, x + e, z, z + 0.22, D1 + 0.01, 'toile'); x += 0.11
-    for g, b, h, haut in ((0, 0.185, w, e), (0, 0.11, e, 0.11), (0, 0.093, w, e), (w - e, 0, e, 0.11), (0, 0, w, e)):
+    mot(F, X(0.36), (ZL + ZB) / 2, 1.55, 0.27, D1 + 0.01, 'petit')
+    mot(F, s1 - 1.55, (ZL + ZB) / 2, 1.75, 0.27, D1 + 0.01, 'bar')
+    x, z, w, e = s1 - 0.43, (ZL + ZB) / 2 - 0.1, 0.1, 0.035                       # « 15 », la plaque du numéro : un trait par rectangle
+    for g0, g1, z0, z1 in ((-0.06, 0.29, 0.235, 0.26), (-0.06, 0.29, -0.06, -0.035), (-0.06, -0.035, -0.035, 0.235), (0.265, 0.29, -0.035, 0.235)):   # son cartouche
+        a(F, x + g0, x + g1, z + z0, z + z1, D1 + 0.01, 'toile')
+    a(F, x, x + e, z, z + 0.2, D1 + 0.01, 'toile'); x += 0.1
+    for g, b, h, haut in ((0, 0.165, w, e), (0, 0.1, e, 0.1), (0, 0.083, w, e), (w - e, 0, e, 0.1), (0, 0, w, e)):
         a(F, x + g, x + g + h, z + b, z + b + haut, D1 + 0.01, 'toile')
 
 
@@ -192,15 +202,15 @@ def coin(F, s0, s1, H):
     a(F, pa + 0.2, pb - 0.2, 1.3, 1.45, -0.5, 'lueur')
     for f, d in ((0.25, 0.3), (0.3, 0.42), (0.47, 0.3)):
         chaise(F, X(f), d)
-    bandeau(F, s0, s1, H, (s0 + 0.5, X(0.34), X(0.83), s1 - 0.25))
-    mot(F, X(0.6), 3.37, 2.6, 0.38, 0.05, 'nom')
+    bandeau(F, s0, s1, H, (s0 + 0.5, X(0.34), X(0.56), X(0.91)))
+    mot(F, X(0.73), 3.37, 2.25, 0.34, 0.05, 'nom')                                   # vers l'angle droit
     # le pan rayé : toile bleue en haut, laizes blanches et bleues sur la pente, plus profond que le reste
     toile(F, s0 + 0.02, r, D1 + 0.25, 'raye', (0.0, 1.0), (0.0, 1.0))
     a(F, s0 + 0.02, r, ZM, ZM + 0.13, 0.12, 'bleu')
     toile(F, r + 0.02, s1 - 0.02, D1)
-    mot(F, r + 1.25, (ZL + ZB) / 2, 1.6, 0.26, D1 + 0.01, 'resto')
-    mot(F, X(0.6), (ZL + ZB) / 2, 1.6, 0.26, D1 + 0.01, 'petit')
-    mot(F, s1 - 1.4, (ZL + ZB) / 2, 2.15, 0.29, D1 + 0.01, 'bar')
+    mot(F, s0 + 4.0, (ZL + ZB) / 2, 2.2, 0.34, D1 + 0.01, 'resto')                  # passé le tronc (s0 + 2 à 2,6 m)
+    mot(F, s0 + 6.35, (ZL + ZB) / 2, 1.55, 0.27, D1 + 0.01, 'petit')
+    mot(F, s1 - 1.25, (ZL + ZB) / 2, 1.75, 0.27, D1 + 0.01, 'bar')
 
 
 FACADES = {'ita15-cafe': coin, 'ita15-cafe-b': front}
