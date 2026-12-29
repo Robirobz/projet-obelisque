@@ -11,14 +11,16 @@ import brouillon as B
 import chez_voisin as CV
 import plan_lieu as PLN
 import sol_lieu as SL
+import vue_lointaine as VL
+import voisin as VO
 import zones_outils as ZO
 from colonnade_arcs import CALDAGUES, MEMORIAL, Arcs
 from colonnade_eglise import Eglise
-from colonnade_palais import BAL, CORN, CORPS, FOND, GAUCHE, Palais
+from colonnade_palais import BAL, BOUT, CORN, CORPS, FOND, GAUCHE, PASSE, Palais
 from colonnade_place import Place
 from repere import oreilles
 from sol_jardin import GRAIN_SABLE, sol_perce
-from zones_outils import Maille
+from zones_outils import Maille, trancher
 
 PONT = (5.1, 14.5)                                                                 # rives du pont
 # bord du fossé du côté du sol : au nord puis au sud du pont, de la façade à l'angle de la rue
@@ -155,7 +157,10 @@ class Colonnade(Palais, Arcs, Eglise, Place, B.Brouillon):
         for m in self.murs_sol:
             if m in self.miens: continue
             for a, b, c, d, haut in B.MA.fonds_coupes(m, getattr(self.FA, 'retraits', ())): self.FA.fonds(sol, uv, a, b, c, d, *m[4:], haut=haut)
-        return sol
+        # avant la porte, le sol est celui de la cour ; il ne reste que celui des deux flancs du palais
+        cour, place = trancher(sol, 'x', BOUT); sud, reste = trancher(cour, 'y', -78.1)
+        for m in (sud, trancher(reste, 'y', 96.3)[1]): VO.joindre(place, m)
+        return place
 
     def rives(self):
         """Bordure de granit affleurante entre le sable, les pelouses et les dalles : dessinée, la feuille du sol (20 cm par point) la noierait."""
@@ -186,6 +191,13 @@ def troncs_nus(lieux, mailles, copies):
         if c['modele'] in ('tronc', 'platane') and B: p = np.asarray(c['poses'], float).reshape(-1, 5); nu = np.array([bool(CV.dans(B, np.array([[q[0], -q[2]]]))[0]) and np.hypot(P[:, 0] - q[0], P[:, 2] - q[2]).min() > 1.5 for q in p]); print('troncs nus ôtés :', c['modele'], int(nu.sum()), 'sur', len(p)); c['poses'] = p[~nu].reshape(-1).tolist()
 
 
+def cour_au_loin(cat, mailles, textures, mats):
+    """T823 : la cour au bout de la voûte, tant que `carree` n'est pas là."""
+    x, y, nx, ny = (cat[k] for k in ('x', 'y', 'nx', 'ny')); a = math.degrees(math.atan2(ny, nx)); P = lambda d, l: (x + nx * d - ny * l, y + ny * d + nx * l)
+    vues = [(*P(d, l), 180 + a + s, 8) for d, l, s in ((2.5, 0, 0), (2.5, 1.3, 0), (2.5, -1.3, 0), (3, 0, 25), (3, 0, -25), (15, 0, 0), (45, 6, 7), (45, -6, -7), (90, 0, 0))]
+    VL.poser(mailles, textures, mats, 'carree', 'repli', vues, murs=VL.porche(x, y, nx, ny, PASSE + 0.02, 7.02) + VL.porche(*P(14, 0), nx, ny, PASSE + 0.02, 7.02), sans=('carree-jet', 'carree-eau', 'carree-ouest-fond'), zone=(1325, -60, 1466, 140), sol=(1325, 1500), k=6, k_sol=6)
+
+
 def construire(nom, fiche):
     f = os.path.join(B.DONNEES, nom + '.json')
     if not os.path.exists(f): raise SystemExit('relevé absent : python3 tools/lieux/lieu.py %s --releve' % nom)
@@ -196,4 +208,5 @@ def construire(nom, fiche):
     vide = fiche['paquet']['style'].get('atlas_vide')
     if fiche['paquet']['style'].get('horizon_sud'): import colonnade_horizon as CH; CH.poser(lieu, mailles, reste[0])
     if vide: import atlas_serre as AS; textures = AS.serrer(mailles, textures, vide, 86)
+    cour_au_loin(fiche['catalogue'], mailles, textures, reste[0])
     return (sim, vie, mailles, textures, *reste)

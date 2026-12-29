@@ -16,7 +16,7 @@ T = Toile
 PIECES = {
     **CP.PIECES, **CG.PIECES, 'mur': (8.0, 6.4, 30), 'garde': (6.8, 1.9, 24), 'soutien': (8.0, 6.5, 24), 'fosse': (8.0, 8.0, 15),
     'toit': (4.0, 4.0, 22), 'mur-e': (8.0, 6.4, 22), 'ogive': (5.0, 9.0, 20), 'mur-m': (8.0, 6.4, 22), 'baie-m': (4.4, 6.0, 20),
-    'vue': (4.6, 7.0, 18), 'arche': (5.0, 5.2, 16)}
+    'arche': (5.0, 5.2, 16)}
 
 
 def ranger():
@@ -85,11 +85,6 @@ def peindre(nom):
         for e, q, m in ((0.3, tuple(int(v * 0.68) for v in EGLISE), None), (0.2, tuple(min(255, int(v * 1.05)) for v in EGLISE), None), (0.0, (58, 56, 60), T.VERRE)): t.poly([(c - 1.2 - e, 1.8), (c + 1.2 + e, 1.8), (c + 1.2 + e, 5.6), (c + 0.85 + e, 6.9), (c, 8.0 + e), (c - 0.85 - e, 6.9), (c - 1.2 - e, 5.6)], q, m)
         q = tuple(min(255, int(v * 0.95)) for v in EGLISE); t.R(c - 0.09, 1.8, c + 0.09, 5.9, q, T.PIERRE); t.trait(c, 5.8, c - 0.75, 6.9, q, 3, T.PIERRE); t.trait(c, 5.8, c + 0.75, 6.9, q, 3, T.PIERRE); o.update(force=1.4, coulures=0.1)
     elif nom == 'baie-m': t.appareil(0, 0, l, h, MAIRIE, 0.5, (0.9, 1.6), 0.025, 0.92); cadre(t, l / 2, 1.0, 1.7, 4.0, MAIRIE, 0.24, True); croisee(t, l / 2, 1.0, 1.7, 4.0, True); o.update(coulures=0.08)
-    elif nom == 'vue':
-        # la cour au bout du passage, en attendant le raccord : sol clair, front ouest au soleil, ciel
-        t.R(0, 0, l, 1.7, (214, 200, 170), T.MAT); t.R(0, 1.7, l, 3.6, (226, 208, 172), T.MAT); t.R(0, 3.6, l, h, (150, 178, 206), T.MAT); t.R(1.7, 3.6, 2.9, 4.3, (120, 126, 136), T.MAT)
-        for i in range(9): t.R(0.15 + i * 0.52, 1.95, 0.3 + i * 0.52, 2.5, (120, 104, 82)); t.R(0.15 + i * 0.52, 2.8, 0.3 + i * 0.52, 3.25, (120, 104, 82))
-        o.update(force=0.3, coulures=0.0)
     elif nom == 'arche':
         c = tuple(int(v * 0.9) for v in PIERRE); t.appareil(0, 0, l, h, c, 0.5, (0.8, 1.4), 0.04, 0.86); m = l / 2
         for e, q in ((0.5, tuple(min(255, int(v * 1.05)) for v in c)), (0.0, (52, 43, 33))): t.R(m - 1.7 - e, 0, m + 1.7 + e, 2.6, q, T.MAT if e == 0 else None); t.demi(m, 2.6, 1.7 + e, q, T.MAT if e == 0 else None)
@@ -111,8 +106,8 @@ def textures():
 
 
 # au soleil ; à l'ombre, avec le renvoi chaud de la place ; dessous, galeries et fossé, qui n'ont que le ciel
-COULEURS = {'': [1.16, 1.1, 1.02], '-dos': [2.85, 2.42, 1.93], '-creux': [2.15, 1.76, 1.34]}
+COULEURS = {'': [1.16, 1.1, 1.02], '-dos': [2.85, 2.42, 1.93], '-creux': [2.15, 1.76, 1.34], '-fond': [2.15, 1.76, 1.34]}
 
 
 def mats():
-    t = {'map': 'colonnade', 'roughnessMap': 'colonnade-m', 'metalnessMap': 'colonnade-m'}; return [dict(nom='z-colonnade' + k, base='t38-vitres', tex=t, coul=c) for k, c in COULEURS.items()]
+    t = {'map': 'colonnade', 'roughnessMap': 'colonnade-m', 'metalnessMap': 'colonnade-m'}; return [dict(nom='z-colonnade' + k, base='t38-vitres', tex=t, coul=c, **({'plein': 1} if k == '-fond' else {})) for k, c in COULEURS.items()]

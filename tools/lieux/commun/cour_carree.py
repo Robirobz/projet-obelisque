@@ -11,6 +11,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 
 import atlas_carree as A
+import colonnade_palais
 import raccord as RA
 import sol_rue as SR
 import vue_lointaine as VL
@@ -32,6 +33,8 @@ AVANT = [13.15, 35.05, 56.85]
 PILASTRES = [21.85, 26.6, 43.55, 48.35]
 PAV, PP = 9.75, 2.0                                                                  # pavillon : demi-largeur, avancée
 PASSE, DEDANS = 2.3, 7.4                                                             # demi-largeur des passages, profondeur derrière le mur
+PORTE_E = 5.46                                                                      # T823 : profondeur de la porte de `colonnade`, au-delà de laquelle voûte, sol et murs sont à elle
+SEUIL_E = 0.1                                                                       # les dalles de la place sont surélevées d'autant : le bout du passage y monte, sans tranche claire au joint
 GRIS, DORE, FER = (150, 146, 138), (196, 156, 76), (40, 42, 42)
 
 
@@ -423,9 +426,18 @@ def dalles_passage(m, cat):
         e.a['position'] = np.stack([x, z, p[:, 2] * c - p[:, 0] * s - cat['y']], 1).reshape(-1).tolist(); VO.joindre(m, e)
 
 
+def colonnade_au_loin(rl, mailles, textures, mats):
+    """T823 : la porte de `colonnade` au bout du passage de l'est : sa barrière, et sa vue le temps qu'elle arrive (voûte, pont du fossé, église)."""
+    e = VO.fiches.fiches()['colonnade']['catalogue']; x, y, nx, ny = (e[k] for k in ('x', 'y', 'nx', 'ny')); B = ReliefRenvoi(None, (1, 1, 1), RENVOI, 0.4); u, v = rl.lieu(x, y); RA.barriere(Repere(B, u + 0.6, v, -math.pi / 2), -2.2, 2.2, 0.0); rl.maille(B)
+    mailles.append(dict(nom='porte-colonnade', mat='vcFlat', m=B, plans=1)); a = math.degrees(math.atan2(ny, nx)); P = lambda d, l: (x + nx * d - ny * l, y + ny * d + nx * l)
+    vues = [(*P(d, l), a + s, 6) for d, l, s in ((-1.5, 0, 0), (-1.5, 1.3, 0), (-1.5, -1.3, 0), (-4, 0, 25), (-4, 0, -25), (-18, 0, 0), (-45, 6, -7), (-45, -6, 7), (-90, 0, 0))]
+    VL.poser(mailles, textures, mats, 'colonnade', 'loin-colonnade', vues, murs=VL.porche(x, y, nx, ny, colonnade_palais.PASSE + 0.02, 7.02), sans=('colonnade-masses-fond', 'colonnade-grille', 'colonnade-peinture', 'colonnade-murs', 'colonnade-boutiques', 'du-voisin'), zone=(1464, -90, 1700, 190), sol=(1460, 1600), k=4, k_sol=6)
+
+
 def passage(f, G, vue):
-    """Passage voûté sous un pavillon : caissons, puis murs au-delà du vestibule, grille dorée fermée et la vue derrière. À l'ouest (vue None) il traverse tout."""
-    vestibule(f, G); r, zs, fin = 2.42, 5.3, -DEDANS if vue else -20.6; p0 = SEUIL; n = max(3, round((p0 - fin) / 2.6)); L = [p0 + (FOND - p0) * i / 2 for i in range(3)]; L += [FOND + (fin - FOND) * i / (n - 2) for i in range(1, n - 1)]
+    """Passage voûté sous un pavillon : caissons, puis murs au-delà du vestibule, grille dorée fermée et la vue derrière. À l'ouest (vue None) il traverse tout ;
+    à l'est (vue '', T823) il s'arrête à la porte de `colonnade`, sur l'arc plus étroit et plus bas de sa voûte."""
+    vestibule(f, G); r, zs, fin = 2.42, 5.3, -DEDANS if vue else -20.6 if vue is None else -PORTE_E; p0 = SEUIL; n = max(3, round((p0 - fin) / 2.6)); L = [p0 + (FOND - p0) * i / 2 for i in range(3)]; L += [FOND + (fin - FOND) * i / (n - 2) for i in range(1, n - 1)]
     for i, (a, b) in enumerate(zip(L, L[1:])):
         for d in (-1, 1) if a <= FOND else ():
             f.cote(d * r, b, a, 0, 0.9, -d, 'plinthe', '-dos', (0, 0.6, 0.5, 1)); f.cote(d * r, b, a, 0.9, zs, -d, 'pierre', '-dos' if i < 2 else '-creux', (0, 0.65, 0, 1)); f.bloc(*sorted((d * r, d * (r - 0.13))), b - 0.0, b + 0.55, 0, zs, 'pierre', 'sgd') if vue is None and i % 2 else None
@@ -435,7 +447,14 @@ def passage(f, G, vue):
     V = [(r * math.cos(math.pi * k / 6), zs + (CHAP - 0.35 - zs) * math.sin(math.pi * k / 6)) for k in range(7)]
     for d in (-1, 1): f.rect(*sorted((d * r, d * 2.6)), 0, CHAP, p0, 'pierre', (-4, 0, 4, CHAP), '-dos')
     for a, b in zip(V, V[1:]): f.plan([b, a, (a[0], CHAP), (b[0], CHAP)], p0, 'pierre', (-2, CHAP - 4, 2, CHAP), '-dos')      # le mur d'où part la voûte
-    if not vue:
+    if vue == '':
+        # l'ébrasement : du berceau d'ici à celui de la Colonnade, un seul plan de pierre, sans jour entre les deux
+        k = colonnade_palais; J = [(k.PASSE * math.cos(math.pi * i / 10), k.NAIS + k.PASSE * math.sin(math.pi * i / 10)) for i in range(11)]
+        for d in (-1, 1): f.rect(*sorted((d * k.PASSE, d * 2.6)), 0, k.NAIS, fin, 'pierre', (-4, 0, 4, 8), '-creux')
+        f.rect(-2.6, -k.PASSE, k.NAIS, CHAP, fin, 'pierre', (-4, 0, 4, 8), '-creux'); f.rect(k.PASSE, 2.6, k.NAIS, CHAP, fin, 'pierre', (-4, 0, 4, 8), '-creux')
+        for a, b in zip(J, J[1:]): f.plan([b, a, (a[0], CHAP), (b[0], CHAP)], fin, 'pierre', (-4, 0, 4, 8), '-creux')
+        return
+    if vue is None:
         # T505 : la caméra ouvre les murs du passage ; derrière eux, un mur de pierre qui ne s'ouvre jamais (`-fond`, matériau `plein`), 55 cm plus loin comme aux façades des rues, et des refends qui ferment le palais
         w, L = r + 0.55, [FOND + 0.02 + (fin - 2.9 - FOND) * i / 5 for i in range(6)]
         for d in (-1, 1):
@@ -582,7 +601,7 @@ def gerbes(EA, F, zw):
 def construire(nom, fiche):
     st = fiche['paquet']['style']; rl = RepereLieu(*st['repere']); F = ReliefRenvoi(None, (1, 1, 1), RENVOI, 0.4); F.rv = RENVOI; solides = []
     def solide(x, y, hw, hh, tag, z, ca=None, sa=None): s = {'x': round(x, 2), 'y': round(y, 2), 'hw': round(hw, 2), 'hh': round(hh, 2), 'tag': tag, 'z': z}; solides.append({**s, 'ca': round(ca, 4), 'sa': round(sa, 4)} if ca is not None else s)
-    fr = [front('ouest', (1, 0), True, False, F, None), front('est', (-1, 0), False, True, F, 'vue-e'), front('nord', (0, -1), False, False, F, 'vue-n'), front('sud', (0, 1), False, False, F, 'vue-s')]
+    fr = [front('ouest', (1, 0), True, False, F, None), front('est', (-1, 0), False, True, F, ''), front('nord', (0, -1), False, False, F, 'vue-n'), front('sud', (0, 1), False, False, F, 'vue-s')]
     ouest, sud, k = (-MUR - 5.6, 28.4), (-MUR, BAL), 90
     for f in fr[1:3]: ombrer_plan(f.L, (ouest[0], -k, ouest[1]), (ouest[0], k, ouest[1]))
     ombrer_plan(fr[1].L, (-k, sud[0], sud[1]), (k, sud[0], sud[1])); mailles, mats = [], A.mats()
@@ -602,8 +621,8 @@ def construire(nom, fiche):
     for f in fr:
         def massif(d, a, b, q0, q1): x, y, _ = f.monde(d * (a + b) / 2, (q0 + q1) / 2, 0); hw, hh = (q1 - q0) / 2, (b - a) / 2; solide(x, y, *((hw, hh) if f.nv[0] else (hh, hw)), 'zone-pavillon', 26)
         for d in (-1, 1):                                                            # piles de la façade, colonnes, murs du vestibule (à l'ouest, jusqu'à la porte)
-            for q in ((2.3, 4.52, SEUIL, PP + 0.6), (7.62, 9.85, SEUIL, PP + 0.6), (7.9, 9.85, FOND, SEUIL), (2.42, 9.85, -20.6 if f.nom == 'ouest' else -DEDANS, FOND), *((2.62, 3.42, p - 0.4, p + 0.4) for p in COLONNES), (2.85, 3.19, LAMPE - 0.17, LAMPE + 0.17)): massif(d, *q)
-    Fe = peindre(st.get('clarte', 1.15), st['sol'], bancs); sol = Maille({'position': 3, 'normal': 3, 'uv': 2}); a = MUR + 0.8; sol_perce(sol, Fe.uv, [-a, a], [(-a, a)], [E]); q = lambda x0, y0, x1, y1: sol.face([(x, y, 0) for x, y in ((x0, y0), (x1, y0), (x1, y1), (x0, y1))], (0, 0, 1), uv=[Fe.uv(x, y) for x, y in ((x0, y0), (x1, y0), (x1, y1), (x0, y1))]); c, v = MUR - FOND, 7.95; h = a - 0.06; w = c - 0.06; q(-c, -v, -h, v); q(h, -v, c, v); q(-v, h, v, c); q(-v, -c, v, -h); q(-83, -2.6, -w, 2.6); q(w, -2.6, a + 13, 2.6); q(-2.6, w, 2.6, a + 13); q(-2.6, -a - 13, 2.6, -w)      # 6 cm de recouvrement : bord à bord, le fond perçait en pointillé
+            for q in ((2.3, 4.52, SEUIL, PP + 0.6), (7.62, 9.85, SEUIL, PP + 0.6), (7.9, 9.85, FOND, SEUIL), (2.42, 9.85, {'ouest': -20.6, 'est': -PORTE_E}.get(f.nom, -DEDANS), FOND), *((2.62, 3.42, p - 0.4, p + 0.4) for p in COLONNES), (2.85, 3.19, LAMPE - 0.17, LAMPE + 0.17)): massif(d, *q)
+    Fe = peindre(st.get('clarte', 1.15), st['sol'], bancs); sol = Maille({'position': 3, 'normal': 3, 'uv': 2}); a = MUR + 0.8; sol_perce(sol, Fe.uv, [-a, a], [(-a, a)], [E]); q = lambda x0, y0, x1, y1, z=0: sol.face([(x, y, z * (x == x1)) for x, y in ((x0, y0), (x1, y0), (x1, y1), (x0, y1))], (0, 0, 1), uv=[Fe.uv(x, y) for x, y in ((x0, y0), (x1, y0), (x1, y1), (x0, y1))]); c, v = MUR - FOND, 7.95; h = a - 0.06; w = c - 0.06; q(-c, -v, -h, v); q(h, -v, c, v); q(-v, h, v, c); q(-v, -c, v, -h); q(-83, -2.6, -w, 2.6); q(w, -v, MUR + PORTE_E, v, SEUIL_E); q(-2.6, w, 2.6, a + 13); q(-2.6, -a - 13, 2.6, -w)      # 6 cm de recouvrement : bord à bord, le fond perçait en pointillé
     textures = A.textures() + cartes(Fe); mats += [dict(nom='z-sol', base='sol', tex={'map': 'sol', 'groundC': 'sol-c', 'matMask': 'sol-m'}, sel=st.get('sel', 1)), dict(nom='z-eau', base='eau-bassin', tex={}, coul=[round(v, 4) for v in lin((104, 116, 96))], opac=0.5)]
     cat = fiche['catalogue']; B = ReliefRenvoi(None, (1, 1, 1), RENVOI, 0.4); px, py = rl.lieu(cat['x'], cat['y']); RA.barriere(Repere(B, px - 3.45, py, -math.pi / 2), -2.3, 2.3, 0.0)
     mailles += [dict(nom=nom + '-sol', mat='z-sol', m=sol, ombre=1), dict(nom=nom + '-volumes', mat='vcFlat', m=F), dict(nom=nom + '-eau', mat='z-eau', m=EA.eau), dict(nom=nom + '-jet', mat='nappe-eau', m=EA.jet, ordre=1), dict(nom='porte', mat='vcFlat', m=B)]
@@ -620,6 +639,7 @@ def construire(nom, fiche):
     # la pyramide d'un bloc (verre, châssis, charpente, bassins), à sa finesse : sans ses losanges, elle changeait de dessin à la bascule
     VL.poser(mailles, textures, mats, 'louvre', 'repli', vues, k=1, murs=ecrans, sans=('louvre-mur', 'louvre-pierre', 'louvre-horloge', 'louvre-jets', 'louvre-haies'), zone=(960, -160, 1311, 180), entiers=PYRAMIDE)
     VL.poser(mailles, textures, mats, 'louvre', 'repli', vues, k=1, murs=ecrans, sans=('louvre',), au_dela={'repli-ajoure': 'z-repli-ajoure', 'repli-arc-dos': 'z-repli-arc-dos'}, entiers=('repli-arc-dos',))      # les ailes et l'arc, au-delà de la pyramide
+    colonnade_au_loin(rl, mailles, textures, mats)
     for b, w in zip(cat['aire'], aire()): assert max(abs(i - j) for i, j in zip(b, rl.boite(w))) < 0.02, ('aire de la fiche', rl.boite(w))
     tr = [[round(v, 2) for v in rl.jeu(*q)] for q in ((-AIRE, -AIRE), (AIRE, -AIRE), (AIRE, AIRE), (-AIRE, AIRE))]
     vie = {'gens': [], 'garees': [], 'mobilier': [[g, *(round(v, 2) for v in rl.jeu(x, y)), round(h + rl.a, 2)] for g, x, y, h in mobilier], 'pelouses': []}
