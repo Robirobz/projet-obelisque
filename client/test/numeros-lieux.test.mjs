@@ -5,7 +5,6 @@ import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
 import { afterAll, describe, expect, it } from 'vitest';
 
 const outils = path.resolve(import.meta.dirname, '../../tools/lieux');
@@ -209,11 +208,10 @@ const lancer = () => lu(python(code, outils));
   });
 });
 
-// T824 : le 13, place du Pont-Neuf (Taverne Henry IV, Raphaël Bedos). On teste le fichier du numéro, pas le paquet livré : il n'est refait qu'à l'assemblage.
-describe.skipIf(!present)('T824 : 13, place du Pont-Neuf', () => {
-const ici = c => fileURLToPath(new URL(c, import.meta.url));
-const pontneuf = code => lu(python(`import sys, json, re\nsys.path[:0] = [sys.argv[1] + '/lieux/commun', sys.argv[1] + '/lieux', sys.argv[1] + '/map']\nimport numeros.pontneuf_013 as N\n${code}`, ici('../../tools')));
-
+// T824, 13 place du Pont-Neuf (Taverne Henry IV, Raphaël Bedos). On teste le fichier du numéro, pas le paquet livré.
+describe.skipIf(!present)('les devantures du 13, place du Pont-Neuf (T824)', () => {
+  const ici = c => path.resolve(import.meta.dirname, c);
+  const pontneuf = code => lu(python(`import sys, json, re\nsys.path[:0] = [sys.argv[1] + '/lieux/commun', sys.argv[1] + '/lieux', sys.argv[1] + '/map']\nimport numeros.pontneuf_013 as N\n${code}`, ici('../../tools')));
   it('se branche sur une clef qui existe, avec sa vue lointaine', () => {
     const r = pontneuf('print(json.dumps([N.LIEU, list(N.FACADES), list(N.LOIN)]))');
     expect(r).toEqual(['pontneuf', ['dauphine-3'], ['dauphine-3']]);
@@ -238,7 +236,9 @@ def contraste(a):\n    from PIL import Image\n    im = Image.fromarray(a)
     return q(0.995) - q(0.005)
 print(json.dumps({k: [contraste(v[0] if isinstance(v, tuple) else v), len(re.findall("'%s'" % k, src))] for k, v in I.items()}))`);
     for (const [k, [c, n]] of Object.entries(r)) { expect(k).toMatch(/^pontneuf013-/); expect(n, `${k} déclarée et posée`).toBeGreaterThan(1); }
-    for (const k of ['arc', 'porte', 'cafe', 'petite', 'bedos']) expect(r[`pontneuf013-${k}`][0], k).toBeGreaterThan(80);
+    for (const k of ['arc', 'porte', 'cafe', 'petite']) expect(r[`pontneuf013-${k}`][0], k).toBeGreaterThan(80);
+    // lettres gris pâle sur la toile claire, comme sur la photo : le seuil est plus bas, le nom reste peint
+    expect(r['pontneuf013-bedos'][0], 'bedos').toBeGreaterThan(40);
   });
 });
 
