@@ -15,8 +15,8 @@ More ground behind an exit of the square: an entry in `ZONES` (its fiche `tools/
 - **Materials are the square's, textures the pack's:** a mesh names a square material, or a `mats` entry derived from one (`base, tex, coul, opac, uni`), so that **a zone links no new program**. The mesh carries exactly the attributes (same component counts) of the square's geometry with that material. The base is the original material, never its photo-pack variant (`hdBase`). A material the square draws only as instances may only be named by a pack model. A new base gets a `name` in the hub first. Thin bars: `grille-fer`, not `ajoure` (B886).
 - Meshes are named `zone-<nom>-<name>`. Hub meshes and materials a zone names must keep their names (`decor.md`; `zones.test.mjs` reads them).
 - Trees: the square's (`inst` with `arbre`, or `arbre-loin`: picture only) or a pack model; no solid of their own. Hub trees inside a shown area are left out. `inst` poses are x, y, z, turn, scale in the render frame; `niveaux` `[[model, metres], …]` switch with 2 m of margin, `['', m]` and a mesh's `portee` shrink to nothing over the last fifth.
-- **One zone at a time off the square** (two in a chain, below), one more only beside one that holds something movable (car, pedestrian, player); the player always gets in; **nothing teleports or vanishes in view** (`enVue`, `VUE_M` 150 m, whatever the camera's direction).
-- Life cycle (`cycle.ts`): loads within 60 m of the gate (140 m in the open Louvre chain, T499), or under 6 s away within 260 m (car: 9 s of road; one gate at a time, the one ahead; a shut barrier brakes a car, no damage: T550); frees after 20 s beyond 150 m (`FERME_D`), never with the player or something movable inside; **a load ends open or failed, then asked again** (T441: 20 s of game time stalled; rarer after 3). No zone loads at minimum sharpness (teleport aside), in a passage, another world or the bench. A shared car left in a zone goes home after 60 s, unseen only.
+- **One zone at a time off the square** (two in a chain, below), one more only beside one that holds something movable (car, pedestrian, player); the player always gets in; **nothing teleports or vanishes in view** (`enVue`, `VUE_M` 150 m, any camera direction).
+- Life cycle (`cycle.ts`): loads within 60 m of the gate (140 m in the open Louvre chain, T499), or under 6 s away within 260 m (car: 9 s of road; one gate at a time, the one ahead; a shut barrier brakes a car, no damage: T550); frees after 20 s beyond 150 m (`FERME_D`), never with the player or something movable inside; **a load ends open or failed, then asked again** (T441: 20 s of game time stalled; rarer after 3; T755: none page hidden). No zone loads at minimum sharpness (teleport aside), in a passage, another world or the bench. A shared car left in a zone goes home after 60 s, unseen only.
 - **Cars behind a `pietons` zone (T494):** parked cars or another car door required; in the overlap cars belong to the car zone.
 - **Server:** `PROTO` stays 1; online a zone needs `welcome.z` (`ZONES_PROTO`) at least its `proto`. It is redeployed **by hand** (`livraison.md`): until then a new place stays closed online. The relay keeps no zone state.
 - **AI lanes are global** (rue Royale lanes turn at the Saint-Honoré crossing, T194). Changing them or `AI_CARS` breaks old page/server pairs and damage ranks: read `moteur.md`, "Limits", first. Square traffic and pedestrians are never paused; local crowds sleep more than 160 m out.
@@ -43,7 +43,7 @@ A `parent` zone opens from inside it; `liens` adds gates. Two loaded and drawn a
 | Triangles of the zone, each copy at its level | 60,000; whole view 350,000 |
 | Textures in graphics memory | 24 MB |
 | New shader programs | 0 |
-| Build slice | under 30 ms (not held for a large texture in software, B442) |
+| Build slice | under 30 ms (large software textures excepted, B442) |
 | After closing | no solid, mesh or area left |
 
 The five Champs lieux (owner, 27 Dec): 69,000 triangles, 46 calls, 2,400,000 bytes; views unchanged.
@@ -106,7 +106,7 @@ A place is a file, not code (`docs/lieux/`: `fiche.md`, `controle.md`). **Notabl
 2. Build (with `rustc`, else slow: `moteur.md`, "Build speed"): `python3 tools/lieux/lieu.py <nom>` writes the pack `client/public/zones/<nom>-v<n>.txt`, the generated `shared/lieux/<nom>.ts` and the report. After a fiche change outside the pack: `python3 tools/lieux/lieu.py --catalogue` (no survey). Bump `paquet.version` at each pack change.
 3. Never edit `shared/zones.ts` or `shared/lieux/` by hand: the first only gathers the generated entries (`ZONES`, `ROYALE_MURS`).
 4. Control from the first pack, before any detail pass: `node test/lieu.mjs <nom>` (from `client/`; no name: every zone). Accepted defects: `client/test/lieu/exceptions.mjs`.
-5. `lieux.test.mjs` (in `--fast`) fails if catalogue or pack does not follow its fiche; `lieu.test.mjs` is the control in vitest.
+5. `lieux.test.mjs` (in `--fast`) fails if catalogue or pack strays from its fiche; `lieu.test.mjs` is the control in vitest.
 6. Look (§7): `node test/lieu.mjs <nom> --court` (5 views), `--vue x,y,cap`, `--images`: 12. `npm run check -- --lieu <nom>` is the loop.
 7. History: `docs/lieux/<nom>.md`.
 

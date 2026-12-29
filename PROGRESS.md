@@ -9158,3 +9158,11 @@ Fusion de main (PR #326, T752 et T753) : la carte « Recharger le jeu ? » et se
 - **À l'écran**, mêmes vues, lieux montés seuls : appels inchangés (40 à 43 au repos, 57 à 66 ouvert), environ 400 triangles de plus (mesuré avant la fusion de `main` et avant de tenir les rues de côté, qui en ôte 325 au pire du lieu).
 - **Touffe d'arbre détachée (B1112)** : multiplier par `ech` le débord `e` de `Houppiers._houppier`, une ligne, 0 triangle, 0 appel ; mais 19 paquets portent ce modèle (1 720 arbres, dont 336 sous l'échelle 0,6) et seraient à rebâtir. Effet calculé sur cet arbre : 35 cm de moins, le trou de ciel passe d'environ 1,1° à 0,3°. Pas essayé.
 - **Pas vérifié** : vitest entier (GitHub), suites de rendu, nuit, temps d'image, iPhone.
+## T755 (29 déc.) : suites de la revue de T754
+
+- Une coupure (`fetch` ou transfert en échec) finissait le saut au premier coup : `chargerZonesDe` redemande le paquet après 1, 2 puis 4 s tant que la patience dure (15 s sans progrès, 90 s en tout) ; jamais hors ligne, ni pour 403/404/410, paquet absent ou illisible, ni erreur 5xx. Un nouvel essai qui n'a rien reçu ne compte pas comme progrès.
+- App quittée en route : `recuperer` remettait `absente` à faux, donc une deuxième erreur page cachée comptait. Plus rien n'est demandé tant que la page est cachée.
+- 404 avec la version publiée égale à la nôtre : « introuvable pour le moment, réessaie plus tard » (dix langues), sans carte ; la carte garde la version nouvelle et la version inconnue. Ouverte page à jour, elle ne répète plus le motif.
+- ANNULER pendant `version.txt` ou pendant la liste des caches : plus rien n'est effacé.
+- Paquet du cache long à décoder : `enMain` (texte en main) fait dire « le téléphone a mis trop de temps ».
+- Essais : `teleport-zones`, `teleport-panne`, `recharger` ; 11 tombent sur l'ancien code. Non vérifié : iPhone, réseau faible réel, aucune suite de rendu.

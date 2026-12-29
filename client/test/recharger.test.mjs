@@ -12,7 +12,7 @@ const rep = (t, status = 200) => Promise.resolve({ ok: status === 200, status, t
 // un site : la page et version.txt
 const site = ({ version = () => rep(NEUVE + '\n'), jeu = () => rep(JEU) } = {}) => adresse => adresse.startsWith('version.txt') ? version() : jeu();
 
-function ouvrir({ id = ANCIENNE, url = ICI, reponse = site(), enLigne = true } = {}) {
+function ouvrir({ id = ANCIENNE, url = ICI, reponse = site(), enLigne = true, cles = x => Promise.resolve(x) } = {}) {
   const e = { demandes: [], partis: [], vides: [], ecoute: {}, horloge: 0, minuteries: [], reponse };
   const classes = new Set();
   e.carte = { classList: { add: c => classes.add(c), remove: c => classes.delete(c), contains: c => classes.has(c) } };
@@ -27,7 +27,7 @@ function ouvrir({ id = ANCIENNE, url = ICI, reponse = site(), enLigne = true } =
     (adresse, o) => { e.demandes.push({ adresse, cache: o.cache }); const r = e.reponse(adresse);
       return o.signal ? Promise.race([r, new Promise((_, non) => o.signal.addEventListener('abort', () => non(new Error('abort'))))]) : r; },
     (n, f) => { e.ecoute[n] = f; }, { onLine: enLigne },
-    { keys: () => Promise.resolve(['obelisque-tex-v3', 'obelisque-zones-royale-v1', 'autre-site']), delete: n => { e.vides.push(n); return Promise.resolve(true); } },
+    { keys: () => cles(['obelisque-tex-v3', 'obelisque-zones-royale-v1', 'autre-site']), delete: n => { e.vides.push(n); return Promise.resolve(true); } },
     f => { e.minuteries.push(f); return e.minuteries.length; }, () => {});
   e.appui = ({ x = 800, y = 30, apres = 100, tenu = 60, glisse = 0, doigt = 1 } = {}) => {
     e.horloge += apres;
@@ -201,5 +201,24 @@ describe('T752 : le coin ne commande rien dans le jeu', () => {
     appui(600, 30);
     expect(look.tapes).toBe(1);
     vi.unstubAllGlobals();
+  });
+});
+
+describe('T755 : ANNULER et la carte à jour', () => {
+  it('ANNULER pendant l\'attente de version.txt : rien n\'est effacé ni rechargé', async () => {
+    let donner; const version = () => new Promise(r => { donner = r; });
+    const e = ouvrir({ reponse: site({ version }) }); e.taper(20); await attendre();
+    await e.bouton('fraisOui'); const repondre = donner;
+    await e.bouton('fraisNon'); repondre({ ok: true, status: 200, text: () => Promise.resolve(NEUVE) }); await attendre();
+    expect([e.vides, e.partis]).toEqual([[], []]);
+  });
+  it('ANNULER pendant que les caches sont listés : de même', async () => {
+    let lister; const e = await carte({ cles: x => new Promise(r => { lister = () => r(x); }) });
+    await e.bouton('fraisOui'); await e.bouton('fraisNon'); lister(); await attendre();
+    expect([e.vides, e.partis]).toEqual([[], []]);
+  });
+  it('ouverte par le jeu alors que la page est à jour : le motif qui demande de recharger n\'est pas répété', async () => {
+    const e = ouvrir({ id: NEUVE }); e.ecoute['obelisque-recharger']({ detail: 'Lieu introuvable, recharge le jeu.' }); await attendre();
+    expect(e.etat.textContent).toBe('Tu as déjà la dernière version.');
   });
 });

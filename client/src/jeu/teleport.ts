@@ -21,7 +21,7 @@ import { apaiser } from './temoins';
 import { acts } from './coups';
 import { annulerPieces } from './pas';
 import { allerZones, lacherCible } from './zones';
-import { aRecharger, autreVersion, messagePanne, type Panne } from './teleport-panne';
+import { aRecharger, selonVersion, messagePanne, type Panne } from './teleport-panne';
 import { noterSaut } from './rapport';
 import { K_ME } from './coups';
 import { aLaFermeture, fermerCarte, lacherDoigts, marquer, planSous, touche } from './carte';
@@ -50,16 +50,16 @@ function dire(t: string): void {
   mot.textContent = t; mot.classList.add('on'); clearTimeout(motFin); motFin = window.setTimeout(() => mot.classList.remove('on'), LIRE_MS);
 }
 const direPasMaintenant = (motif: string): void => dire(t('pasMaintenant', { motif }));
-/** La version publiée n'est pas celle de la page ? Demandée sans cache, 3 s au plus ; dans le doute, non. */
-async function perimee(): Promise<boolean> {
+/** La version publiée, demandée sans cache, 3 s au plus ; '' dans le doute. */
+async function versionPubliee(): Promise<string> {
   const coupe = new AbortController(), fin = setTimeout(() => coupe.abort(), 3000);
   try {
     const r = await fetch('version.txt?t=' + Date.now(), { cache: 'no-store', signal: coupe.signal });
-    return r.ok && autreVersion((await r.text()).trim(), typeof __BUILD__ === 'string' ? __BUILD__ : '?');
-  } catch { return false; } finally { clearTimeout(fin); }
+    return r.ok ? (await r.text()).trim() : '';
+  } catch { return ''; } finally { clearTimeout(fin); }
 }
 async function direPanne(p: Panne, lieu: string): Promise<void> {
-  if (p.quoi === 'absent' && await perimee()) p = { ...p, quoi: 'ancienne' };
+  if (p.quoi === 'absent') p = selonVersion(p, await versionPubliee(), typeof __BUILD__ === 'string' ? __BUILD__ : '?');
   noterSaut(`téléportation ratée vers ${lieu} : ${p.quoi}, ${p.technique}`);
   dire(messagePanne(p));
   // T754 : le remède est de recharger : la carte de T752 s'ouvre (#recharge, index.html), rien ne se recharge sans RECHARGER
