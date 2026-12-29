@@ -26,7 +26,7 @@ import { assembler, distancePres, menageNeuf, menager, noterEchec, noterPage, pe
 import { auSoleil, BASE_DEDANS, CIEL_BAS, figerDedans, lumiereDedans, oeilDe, type Lumiere } from './pres-lumiere';
 import { LUM } from '../personnages/lum';
 import { hdBase } from '../hd';
-import { rives } from '../decor/sud';
+import { rives } from './rives';
 import { VITRE_LEVEE, VITRE_REFLET, vitreSansPalais } from '../decor/vitrages';
 
 /** Un paquet nomme ses matériaux ; ce sont ceux de la place, retrouvés par leur nom sur un maillage simple déjà dans la scène
