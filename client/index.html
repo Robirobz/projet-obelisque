@@ -616,6 +616,25 @@ body.car #tag{top:calc(8px + var(--st))}
 #plan{left:calc(56px + var(--sl))}
 #plan.on{z-index:5}
 body.passage #plan,body.ailleurs #plan{display:none}
+#gp{display:none;position:fixed;inset:0;pointer-events:none;z-index:4;font-weight:800;color:#fff;text-shadow:0 1px 4px #000a}
+body.gp #gp{display:block}body.passage #gp{display:none}body.gp #enter,body.gp #exit,body.gp #lap{display:none!important}
+#gpHaut{position:absolute;top:calc(env(safe-area-inset-top) + 8px);left:50%;transform:translateX(-50%);display:flex;gap:14px;white-space:nowrap;background:#0009;border-radius:999px;padding:6px 14px;font-size:clamp(12px,2.6vw,17px);font-variant-numeric:tabular-nums}
+#gpFeux{position:absolute;top:22%;left:0;right:0;text-align:center;font-size:clamp(44px,12vw,96px);letter-spacing:.08em}
+#gpNote{position:absolute;bottom:22%;left:22%;right:22%;text-align:center;font-size:clamp(12px,2.4vw,16px);font-weight:600}
+#gp button{pointer-events:auto;border:1px solid #fff6;border-radius:999px;background:#000a;color:#fff;font:inherit;padding:8px 16px}
+#gpQuitter{position:absolute;top:calc(env(safe-area-inset-top) + 44px);left:50%;transform:translateX(-50%);font-size:12px!important;font-weight:600!important}
+/* T756 : la rampe des cinq feux prend la place du bandeau jusqu'au départ ; la petite carte du circuit, en haut à droite */
+#gpRampe{display:none;position:absolute;top:calc(var(--st) + 6px);left:50%;transform:translateX(-50%);gap:8px;padding:6px 10px;border-radius:12px;background:#0b0c0fd9}
+#gpRampe i{width:32px;height:32px;border-radius:50%;background:#33110f}
+#gpRampe:is(.f1,.f2,.f3,.f4,.f5) i:first-child,#gpRampe:is(.f2,.f3,.f4,.f5) i:nth-child(2),#gpRampe:is(.f3,.f4,.f5) i:nth-child(3),#gpRampe:is(.f4,.f5) i:nth-child(4),#gpRampe.f5 i:nth-child(5){background:#ff1f1f;box-shadow:0 0 10px #ff2a2a}
+#gpRampe.vert i{background:#2dff5a;box-shadow:0 0 10px #2dff5a}
+#gp.depart #gpRampe{display:flex}#gp.depart #gpHaut{display:none}#gp.depart #gpQuitter{top:calc(var(--st) + 58px)}
+#gpCarte{position:absolute;top:calc(var(--st) + 6px);right:calc(var(--sr) + 8px);width:clamp(140px,25vw,230px);border-radius:12px;background:#0b0c0f59}
+#gp.fini #gpCarte{display:none}
+#gpFin{display:none;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);pointer-events:auto;background:#000c;border-radius:16px;padding:12px 22px;text-align:center;max-height:80vh;overflow:auto;touch-action:pan-y}
+#gp.fini #gpFin{display:block}#gp.fini #gpQuitter{display:none}
+#gpListe{margin:8px 0;padding-left:22px;text-align:left;font-size:clamp(11px,2.4vw,15px);line-height:1.35}#gpListe .moi{color:#ffd34d}
+#gpFin button{margin:0 4px}#gpEncore{text-transform:uppercase}
 #carte{position:fixed;inset:0;z-index:4;display:none;overflow:hidden;background:#a59fa3;touch-action:none}
 #carte.on{display:block;animation:carte .18s}
 @keyframes carte{from{opacity:0}}
@@ -739,6 +758,12 @@ body.foot.fly #punch,body.foot.fly #take,body.foot.fly #hug,body.foot.fly #kick,
 #passage b{font-size:clamp(26px,6.5vw,54px);letter-spacing:.16em;font-weight:800;opacity:0;transform:scale(.96);transition:opacity .9s .5s,transform 2.6s .5s;background:linear-gradient(90deg,#ff4d4d,#ffb23d,#ffe94d,#5ee36a,#4da3ff,#b46bff);-webkit-background-clip:text;background-clip:text;color:transparent}
 #passage.givre b{background:linear-gradient(180deg,#fff 15%,#cfeaff 55%,#7cc4ff);-webkit-background-clip:text;background-clip:text}
 #passage span{font-size:clamp(12px,2.6vw,18px);letter-spacing:.42em;opacity:0;transition:opacity .9s 1.3s}
+/* T734 : la carte du Grand Prix, drapeau à damier en haut et en bas, cinq feux de départ qui s'allument un à un */
+#passage.gp{background:conic-gradient(#f4f4f0 25%,#15161a 0 50%,#f4f4f0 0 75%,#15161a 0) top left/44px 44px repeat-x,conic-gradient(#f4f4f0 25%,#15161a 0 50%,#f4f4f0 0 75%,#15161a 0) bottom left/44px 44px repeat-x,#000}
+#passage.gp::before{content:'';width:220px;height:44px;margin-bottom:6px;background:radial-gradient(circle,#ff1f1f 0 13px,#5a0d0d 14px 16px,transparent 17px) 0 0/44px 44px repeat-x;clip-path:inset(0 100% 0 0)}
+#passage.gp.on::before{animation:gpfeux 1.5s steps(5,end) .5s forwards}
+@keyframes gpfeux{to{clip-path:inset(0 0 0 0)}}
+#passage.gp b{background:none;color:#fff;font-style:italic;text-shadow:0 3px 0 #d5121c}
 #passage.on b{opacity:1;transform:scale(1)}#passage.on span{opacity:.85}
 body.passage .pedal,body.passage #emote{display:none!important}
 body.trott .pedal:not(#enter){display:none!important}body.trott #enter{font-size:8.6px;letter-spacing:0}
@@ -767,6 +792,7 @@ body.trott .pedal:not(#enter){display:none!important}body.trott #enter{font-size
 <div id="fade"></div>
 <div id="tele" role="dialog" aria-labelledby="teleNom"><div><b id="teleNom"></b><span data-t="teleQuestion">S'y téléporter ?</span><button id="teleNon" data-t="annuler">ANNULER</button><button id="teleOui" data-t="aller">ALLER</button></div></div>
 <div id="tele-mot" role="status"></div><div id="saut" aria-hidden="true"><span data-t="chargementLieu">Chargement du lieu…</span></div>
+<div id="gp"><div id="gpHaut"><span id="gpTour"></span><span id="gpPlace"></span><span id="gpTemps"></span></div><div id="gpRampe" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><canvas id="gpCarte" aria-hidden="true"></canvas><div id="gpFeux"></div><div id="gpNote"></div><button id="gpQuitter" data-t="quitter">QUITTER</button><div id="gpFin"><span data-t="arrivee">ARRIVÉE</span><ol id="gpListe"></ol><button id="gpEncore" data-t="recommencer">Recommencer</button><button id="gpRentrer" data-t="quitter">QUITTER</button></div></div>
 <div id="passage" aria-hidden="true"><b></b><span></span></div>
 <div id="murmure" aria-live="polite"></div>
 

@@ -2,6 +2,7 @@
 import './voiture';
 import './trottinette';
 import './frein';
+import './drs';
 import './passage';
 import './mosaique';
 import './noel';
