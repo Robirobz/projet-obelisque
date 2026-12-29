@@ -23,7 +23,7 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 
 | ID | Task | Status | Owner | Notes |
 |---|---|---|---|---|
-| T767 | HD shop fronts: cut their extra frame time (×1.36 full screen, ×1.13 at 10 m) without any visible loss (owner, 29 Dec: "je préfère assumer ce coût plutôt que de perdre en qualité visible") | doing | builder-devanture | `devantures-hd.md` |
+| T767 | HD shop fronts: cut their extra frame time without any visible loss (owner, 29 Dec: "je préfère assumer ce coût plutôt que de perdre en qualité visible"). Stage A (diagnosis) done: Paulo's ×1.36 is the software renderer's draw order, ×1.00 once hidden pixels are skipped. Kept for stage B: frozen light in Edenne and Théma's room, same mesh (×0.79 full screen, ×0.73 at x2); not drawing what the frontage hides (×0.90, ×0.96 at x2, same image). Waiting for the choice | doing | builder-devanture | `devantures-hd.md` |
 | T766 | CI: a PR runs only the tests its change can break, build alongside (owner, 29 Dec) | review | builder | `tests.md`. Under 2 min: 8 of 40 past PRs; full run ≈ 4 min. |
 | T740 | `paix`: the other façades | todo | builder-visual | Textures full (`docs/lieux/paix.md`) |
 | B961 | `fayette`: step 3b leftovers (`fayette.md`) | todo | | T651 |

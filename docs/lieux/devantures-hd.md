@@ -107,6 +107,51 @@ L'atlas du métier porte déjà lampes et ombres ; la matière éclairée du jeu
 - `ab.mjs` ne sait pas aller devant une devanture : la mesure demande une sonde à part (hors dépôt).
 - **Pas vérifié** : iPhone, nuit, temps d'image de Land&Donkeys et de Paulo `malesherbes`.
 
+## Où part le temps, et ce qui se gagne sans rien montrer (T767, étape A, 29 déc.)
+Diagnostic seul, rien de livré : prototypes jetables dans la page, `havre`, rendu logiciel, 844 × 390 à x1, sans les paquets photo ni personnes, nuages arrêtés, modes alternés dans la même page, médiane des rapports. Deux mesures à chaque fois :
+
+- **logiciel** : l'image telle quelle, où tout ce qui est peint puis recouvert se paie ;
+- **tuiles** : une première image remplit la profondeur, seule la seconde est chronométrée, donc chaque pixel opaque visible n'est peint qu'une fois, comme sur une puce de téléphone qui écarte les pixels cachés. C'est une imitation : sommets et processeur y pèsent plus que sur une vraie puce. Aucun iPhone mesuré.
+
+| Surcoût d'une devanture allumée sur la même vue éteinte | plein cadre, 3 m | 10 m | 45° |
+|---|---|---|---|
+| Paulo, logiciel | ×1,36 à ×1,39 | ×1,14 à ×1,16 | ×1,35 à ×1,37 |
+| **Paulo, tuiles** | **×0,98 à ×1,00** | **×1,13 à ×1,14** | **×1,12 à ×1,13** |
+| Edenne, logiciel | ×1,29 à ×1,32 | ×1,23 à ×1,24 | ×1,22 à ×1,25 |
+| **Edenne, tuiles** | **×1,19 à ×1,21** | **×1,22 à ×1,23** | **×1,19 à ×1,22** |
+
+**Les 36 % de Paulo en plein cadre viennent de l'ordre de dessin du rendu logiciel** (Three.js trie par matière avant la distance : la rue derrière est peinte avant la vitrine). Ils disparaissent dès que les pixels cachés ne sont pas peints. Ce qui reste vrai partout : la salle encore éclairée d'Edenne et Théma, le dehors éclairé vu à 10 m, et ce que la façade cache mais qu'on dessine quand même (45 appels sur 49 et 110 000 triangles sur 117 000, Paulo plein cadre).
+
+| Part de l'image, devanture allumée (tuiles) | Paulo plein | Paulo 10 m | Edenne plein | Edenne 10 m |
+|---|---|---|---|---|
+| Salle | 16 % | 3 % | 21 % (son éclairage seul) | 4 % (idem) |
+| Dehors HD | 11 % (dont éclairage 6 %) | 14 % (dont éclairage 7 %) | voir la ligne suivante | |
+| Salle et dehors, un seul maillage | | | 41 % (dont éclairage 28 %) | 25 % (dont éclairage 15 %) |
+| Glace | 13 % | 2 % | 11 % | 3 % |
+| Objets dont aucun pixel ne reste | 33 % | 16 % | 29 % | 10 % |
+| Sommets et processeur (ciseau d'un pixel) | 31 % | 25 % | 27 % | 24 % |
+
+Les parts se recouvrent (un objet caché est aussi des sommets) : elles ne s'additionnent pas. Couches peintes par pixel, tout compris : plein cadre 3,1 (Paulo) et 3,3 (Edenne) allumée, 3,3 et 4,1 éteinte ; 1,9 et 2,0 la devanture dessinée d'abord.
+
+| Piste (rapport sur l'image d'aujourd'hui) | plein, tuiles | 10 m, tuiles | plein, logiciel | écart d'image | téléphone ? |
+|---|---|---|---|---|---|
+| **1. Salle d'Edenne et Théma figée, dans le même maillage** | **×0,78 à ×0,80** | **×0,96 à ×0,97** | ×0,87 à ×0,90 | moyenne 0,30 au plus ; max 5, sauf 13 sur 0,011 % des pixels (Théma, vue rasante) | oui : moins de calcul par pixel visible |
+| **2. Ne plus dessiner ce qui est hors champ ou derrière la façade, par objet entier** | ×0,89 à ×0,91 | ×0,96 | ×0,95 à ×0,96 | **0** sur 6 vues, deux boutiques | oui, moins d'appels et de sommets ; le poids exact n'y est pas mesurable d'ici |
+| 2 bis. La même, maillages de rue découpés en cases | ×0,79 à ×0,84 | ×0,87 à ×0,91 | ×0,87 à ×0,91 | 0, sauf 6 pixels à 45° chez Paulo (rectangle de façade trop large) | oui, mais indices renvoyés à la carte quand la vue tourne |
+| 3. Devanture dessinée d'abord | ×0,99 à ×1,00 | ×0,99 à ×1,00 | **×0,55 à ×0,69** | 0, sauf 1 et 10 pixels à égalité de profondeur | **non** : gain du rendu logiciel |
+| 4. Dehors figé, matières mates seulement | ≈ ×0,98 | ≈ ×0,97 | ≈ ×0,99 | 17 à 19, et 0,9 % des pixels au-delà de 8 de biais | oui, **mais se voit** : le reflet rasant suit l'œil |
+| 5. Tout figé, laiton et laque compris | ×0,74 | ×0,86 | ×0,84 | 81 ; 2,4 % des pixels au-delà de 8 | oui, **mais se voit** |
+| 6. Glace | rien | rien | rien | | elle couvre 86 % du plein cadre et change 99,6 % de ces pixels : son prix est celui de l'image |
+| 7. Dos et dessous des devantures | pas mesuré | | | | presque rien à prendre : 952 à 5 434 triangles par devanture regardent la rue ; 34 et 56 le sol chez Paulo et Théma |
+
+- **Piste 1, comment** : une branche au début de la matière `vitres` rend `atlas × gain + voile` et s'arrête là ; gain et drapeau tiennent dans `aFen` (nul dans toute zone, servi la nuit seulement), calculés à l'arrivée par `lumiereDedans`. **Aucun appel ni maillage de plus** ; aucun programme de plus si la branche entre dans la matière commune (le prototype, lui, en liait). Seuils retenus : sommet à plus de 0,3 m derrière la façade, rugosité d'au moins 0,5, aucun métal ; un triangle ne se fige que si aucun de ses sommets ne sert à un triangle resté éclairé, sinon le raccord se voit (écart de 35 à 75). La branche coûte 0 à 2 % là où rien n'est figé : à remesurer sur les façades ordinaires. Réservée, comme T743, aux salles que le soleil n'atteint pas.
+- **Avec la piste 1**, Edenne plein cadre passe sous la vue éteinte (×0,78 contre ×0,84) ; à 10 m il reste ×1,16 à ×1,18 sur l'éteinte.
+- **Pistes 1 et 2 bis ensemble** : ×0,63 plein cadre et ×0,83 à ×0,86 à 10 m chez Edenne (tuiles), écart d'image de la piste 1 seule. Pistes 1 et 2 : ×0,70 et ×0,93.
+- **À x2** (trois fois plus de temps par image, les pixels y pèsent davantage ; Edenne, tuiles, un seul passage de 3 tours) : piste 1 ×0,73 plein cadre, ×0,96 à 10 m, ×0,90 à 45°, écart max 5 (13 en vue rasante) ; piste 2 ×0,96, ×0,97, ×0,98 ; piste 2 bis ×0,91, ×0,93, ×0,94 ; pistes 1 et 2 ×0,68, ×0,92, ×0,90. La piste 1 y gagne plein cadre, **la piste 2 y perd plus de la moitié de son gain** : c'était surtout le poids des sommets en logiciel.
+- **La piste 2 allège la vue éteinte autant que la vue allumée** : elle baisse l'image entière, pas le surcoût de la HD. Le rectangle opaque de la façade doit être prouvé par rue (les 6 pixels) ; `zones/ecran.ts` porte déjà ce genre de règle pour les places.
+- **Paquets** : aucune piste retenue ne demande d'en rebâtir un.
+- **Pas vérifié** : iPhone, nuit, paquets photo et personnes chargés, Théma en plein cadre, coût du test de visibilité par image, trafic d'indices de la piste 2 bis.
+
 ## Décisions du propriétaire (29 déc.)
 - **En ligne** : les trois boutiques du pilote sont publiées telles quelles, malgré le coût mesuré ci-dessus (« Oui pour la mise en ligne de ces trois boutiques »).
 - **La qualité ne paie pas la fluidité** : « Attention à l'allégement de l'intérieur car on perdrait probablement en qualité et rendu visuel ». Un allégement n'entre que si l'image reste la même, photos avant et après à l'appui.
