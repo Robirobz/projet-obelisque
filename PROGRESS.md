@@ -9944,6 +9944,14 @@ Reproduit : voiture prise, emmenée, abandonnée hors de vue et rentrée, la pla
 - Essais adaptés à une table de quatorze : `caracteres*` et `caractere-taxi-place` se réduisent aux six de la place quand ils suivent un rang.
 - Non fait : aucun essai de rendu (dessin de l'assise non vu), rien d'essayé sur iPhone.
 
+## T856e : la conduite des cinq personnages, après la relecture à yeux neufs (29 déc.)
+
+- **Touriste** : `c.n` retient à la question s'il avait le monument dans le dos (corps détourné de plus de 1,3 rad) ou devant lui. Devant : question, nez dans le plan, puis « OH ! » 2 s après au plus tôt, la phrase elle-même attendant 8 s. Essai : au bout depuis les 8 départs et les 4 côtés, à ses 5 places (poste et 4).
+- **Serveur** : mémoire retombée et joueur au loin, il repasse en veille. Les quatre autres n'ont pas le défaut (leur conduite finit d'elle-même).
+- **Répliques** (`etat.ts`) : même phrase de nouveau après 60 s ; `repondre` n'attend que la bulle (👋, klaxon, voiture cognée ou détruite, concert du taxi). La ligne du câlin garde les 8 s.
+- **Boules** : un promeneur pousse toujours, sans incident (B1233).
+- **Essais** : chacun rougit quand on retire ce qu'il protège (`noteEmote`, écouteur du klaxon, les deux `!c.pres` du serveur, la remise en veille, les 60 s, `repondre`, la branche « devant » du touriste, le promeneur coupable). Essais réécrits : intervalles de 8 s (serveur, taxi), serveur vexé après deux minutes, touriste abordé du côté de la tour, passant des boules. `GOLD` et `TRACES` inchangés.
+- **Poids des cinq** (mesuré par la relecture, pas refait ici) : page de 4 638 398 à 4 711 154 octets, +72 756 (+1,6 %).
 ## T866a, T869a, T870a, T872a : conduite du cycliste, de l'agent, de l'influenceur et de la dame aux pigeons, 29 décembre
 
 - `shared/comportements/caracteres/{cycliste,agent,influenceur,pigeons}.ts`, leurs lignes `APRES`, cycliste et influenceur itinérants, `tous` (les promeneurs) passé aux conduites. Détail des scènes : `docs/domaines/comportements.md`, « Caractères ».
@@ -9954,3 +9962,7 @@ Reproduit : voiture prise, emmenée, abandonnée hors de vue et rentrée, la pla
 ## T865a, T867a, T868a, T871a : conduite des quatre personnages d'ailleurs, 29 décembre
 
 `gardienne.ts`, `banc.ts`, `bouquiniste.ts`, `chaisiere.ts` et leurs lignes `APRES`. Hors des quatre fichiers, une ligne dans `client/src/jeu/siege.ts` : la place d'un personnage assis n'est plus offerte au joueur. Essais `caractere-{gardienne,dame,bouquiniste,chaisiere}.test.ts` (banc commun `essai-caractere.ts`), sur les vrais paquets ; chaque protection principale a été retirée pour voir l'essai rougir. Écarts : la gardienne s'assied sur son seau au troisième passage sur le mouillé ; « troisième passage » de la dame : troisième arrivée à moins de 8 m ; bouquiniste : une fin seulement après 1 s d'arrêt, jamais deux fois la même caisse de suite ; chaisière : sur 23 chaises essayées, une (x 249,4) la fait passer un moment devant. Non fait : aucun essai de rendu, rien vu à l'écran, l'allure reste à faire.
+
+## T856e, suite : essais rouges en CI (mondes réduits)
+
+Depuis le socle des huit (T865), les essais qui montent la boucle avec un monde réduit tombaient : pas de `vie` (lu par `caracteres-pas.ts`), puis, plus de six postes rendant les places mobiles, `stepPlaces` indexait des rangs de promeneurs absents. Les deux lectures sont gardées ; en jeu rien ne change (`vie` et les 42 promeneurs existent toujours). `GOLD` et `TRACES` inchangés.
