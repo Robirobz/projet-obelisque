@@ -8985,6 +8985,7 @@ Règles et chiffres : `docs/lieux/louvre.md`, « Rebâtir `louvre` ».
 - **Code partagé** : `havre` (constructeur `croisee`) bâti avec l'ancien et le nouveau code sort identique à l'octet. Mais le paquet commité de `havre` v21, comme celui de `haussmann` v21, ne se refait pas à l'identique, même avec l'ancien code : B1078.
 - **Essai** : `t710-maubeuge.test.mjs`, 12 cas ; 11 échouaient sur les anciens paquets.
 - **Pas vérifié** : iPhone, temps d'image, nuit, rendu (`regression`, `ab`, `perf`, `multi`).
+
 ## T580 / sphinx, B1072, B818 : `galerie` v8, colonne vue du jardin, sortie des bassins (29 déc., builder-visual)
 
 - **Sphinx de Sébastopol** : un seul en place, (795,9 ; -160,3), vers l'est. `galerie` v7 à v8 : 57 928 à 59 675 triangles au pire (60 000), 38 appels sur 40, 1 561 884 à 1 611 584 octets. `louvre`, `carrousel`, `quai` et `tuileries` pas rebâtis. Le reste, avec les limites : `docs/lieux/louvre.md`.
@@ -8995,3 +8996,26 @@ Règles et chiffres : `docs/lieux/louvre.md`, « Rebâtir `louvre` ».
 - **Page** : 4 345 223 à 4 347 321 octets.
 - **Pas vérifié** : iPhone, temps d'image, plusieurs téléphones, tests de rendu.
 - **Vu dans le jeu** (sonde courte) : posée en (246 ; 4), la joueuse court vers le nord et s'arrête en (246 ; 33,3), derrière la margelle. Elle court à la surface de l'eau : ni éclaboussure, ni enfoncement.
+
+## B1080, B1081 / T710 : Notre-Dame-de-Lorette, carrefour de Magenta (29 déc., builder-visual)
+
+Détail dans `docs/lieux/peletier.md` (« B1080 ») et `docs/lieux/maubeuge3.md` (« B1081 »).
+
+- **Église** : `commun/lorette.py`, volumes à couleurs de sommet, aucun appel ni image de plus. L'ombre propre de l'église s'ajoute à celle du lieu (`_Ombre`) ; un mur rasé par le soleil reçoit une part du rebond, sinon il sort plus gris que son voisin à l'ombre. Teintes moyennes égales dans les deux paquets (essai).
+- **Carrefour** : l'orthophoto redressée dans le repère du lieu a montré que la colonne d'affichage occupait la place du panneau.
+- **Piège** : une vue prise d'un endroit interdit montre des trous (la construction ôte les faces invisibles de l'aire) ; pour savoir d'où un édifice se voit, lancer des rayons depuis l'aire sur les triangles du paquet, puis regarder.
+- **Piège** : `lieu.py` sans relevé s'arrête (code 1) en laissant l'ancien paquet : une comparaison d'octets après coup dit « identique » pour rien. Lire le code de sortie.
+- **Voisins**, rebâtis par l'outil de 9d1ad773 et par le nouveau sur le même relevé : `fayette` v16 et `maubeuge2` v12 identiques au dépôt ; `havre` et `haussmann` identiques d'un outil à l'autre (différents du dépôt, B1078) ; `maubeuge4` montre `maubeuge3`, donc v10.
+- **Trouvé par les essais, corrigé** : un feu posé sur la ligne droite des voitures, une corbeille à 0,68 m d'un mât.
+- **Essais** : `b1080.test.mjs` (5), rouges sur les anciens paquets ; `t653-etape2.test.mjs` suit les vraies mesures de la tour (rouge aussi).
+
+## B1084 : bassins, ni entrée par la rive ni sortie d'un bond (29 déc., builder-gameplay)
+
+- **Cause** (piste du relecteur confirmée) : `e < COINCE` lançait `sortirBassin` pour un corps serré entre la margelle et la haie, donc dehors ; la place libre la plus proche était de l'autre côté de l'eau. Le cas relevé finissait en (549,1 ; 29,1) après 4 s.
+- **Règle** : `collideStatics(s, ax, ay)` reçoit la place d'avant le pas. Dans l'eau avant : sortie à pied, tenue jusqu'au dégagement (`eau`, sans quoi un corps restait coincé entre deux boîtes : 23 points aux Tuileries, 52 à `carrousel`). Dehors avant : poussée ordinaire ; si elle mène dans l'eau ou à plus de 1 m, il reste à sa place.
+- **Bonds** : à pied, de 11,71 m (`louvre`), 10,63 (`carree`), 4,63 (`rondpoint`), 1,89 (`tuileries`) à 1,09 m ; il reste 3,45 m à `champs` en (-429 ; -138), dans l'eau recouverte par le palais, où personne ne va. Trouvé en route : un engin qui frottait la pointe d'une margelle du Louvre (1209 ; 4) était jeté à 23,3 m par le coin de sa caisse ; `pousserCoin` l'en empêche.
+- **Engins posés dans l'eau** : sur 60 points des Tuileries, 50 vélos et 49 motos y restaient (coins poussés en sens contraires) ; plus aucun, dans les six lieux.
+- **Sondage** (six lieux, à pied et huit engins, 8 caps, 2,5 s, manche tenu) : 13 entrées sur 3 848 à la trottinette aux Tuileries avant, 0 après ; 0 ailleurs avant et après.
+- **Essais** : `t1084-bassins` (22 ; 18 échouent sur l'ancien code), `t580-bassins` resserré à 1,2 m partout.
+- **Page** : 4 347 322 à 4 347 660 octets.
+- **Pas vérifié** : iPhone, temps de calcul par pas, plusieurs téléphones, tests de rendu ; le jeu n'a pas été ouvert.

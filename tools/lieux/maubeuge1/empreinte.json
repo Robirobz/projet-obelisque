@@ -1,6 +1,6 @@
 {
  "paquet": {
-  "version": 12,
+  "version": 13,
   "constructeur": "croisee",
   "releve": {
    "bbox": [
@@ -91,7 +91,6 @@
    "volumes": [
     {
      "genre": "eglise_loin",
-     "chevet": true,
      "dans": [
       [
        -123,
@@ -99,9 +98,9 @@
       ]
      ],
      "axe": [
-      649.5,
-      1637.5,
-      99.5
+      651.17,
+      1637.56,
+      102.4
      ]
     }
    ],
@@ -1983,5 +1982,5 @@
    ]
   }
  },
- "sha256": "9971e2e05e39359a8f496846c96b52223101b5d001c1d708f40cf8e715a6c68d"
+ "sha256": "699f5a50efa38309f397989d6400c3d0020dac0586b3ad96244024003ab2861c"
 }
