@@ -9424,3 +9424,10 @@ Fermés (relecture de T749). Ni l'un ni l'autre ne pouvait arriver sur une bouti
 ## B1116 : `vignon` v15, deux v14 réunies (29 déc.)
 
 Deux demandes de fusion portaient chacune un `vignon-v14.txt` différent : coupe du Roi du Pot-au-Feu (T750) et 41, rue Godot-de-Mauroy (T751). Réunies sous un numéro neuf, v15 : un téléphone qui garde l'une des deux v14 en cache redemande le paquet. Construction entière (`--releve`) et `--pres` posé sur la v14 du 41 : même fichier, à l'octet près. Paquets `vignon-pres-marmite-v1`, `metier-*` et annexes inchangés. Mesures : `docs/lieux/vignon.md`, « B1116 ».
+
+## T761 — carte « Retour à Paris » (29 déc., branche `claude/epic-carson-ct45j9-t761`)
+
+- Cause : `jeu/passage.ts` écrivait au retour le titre et la classe du monde quitté (`TITRES[but === 'jour' ? monde : but]`, classes selon la cabine) : damier et feux du Grand Prix au retour. Le festival et Noël faisaient pareil avec leur nom (choix T64a, remplacé).
+- Fait : titre et classes suivent la destination ; `TITRES.jour` = « RETOUR À PARIS » (`retourParis`, dix langues) et « PLACE DE LA CONCORDE » ; classe `retour`, SVG en ligne dans `#passage`. `jeu/gp.ts` non touché : ses deux boutons passent déjà par `rentrer`.
+- Vérifié : `t761.test.ts` (4 verts ; 3 rouges avec l'ancien `passage.ts`), tsc, essais voisins (gp, passage, langue, noel-foule, t263, t258, carte, icones), `docs.mjs`. Page : 4 554 762 → 4 556 642 octets, gzip 2 337 553 → 2 338 313. Carte regardée en page statique Chromium.
+- Non fait : essais de rendu (`passage.mjs`, `noel.mjs`, `regression`, `multi`), jeu lancé, iPhone.
