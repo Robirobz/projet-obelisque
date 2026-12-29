@@ -67,7 +67,7 @@ interface Active {
   /** T706 : hors de l'axe de la rue (`axe`), sa vue lointaine n'est pas dessinée. */ desaxe: boolean;
   annexes: Annexe[]; /** T600 : temps de jeu (s) depuis que le paquet du lieu attend ses annexes, -1 sinon. */ attente: number; coupes: { g: THREE.BufferGeometry; d: Decoupe }[];
   /** Octets du paquet reçus par cet essai (T531 : temps annoncé derrière l'écran de chargement). */ recu: number;
-  cat: ZoneCat; cycle: Cycle; essai: number; /** T441 : temps de jeu (s) depuis le dernier progrès du chargement, et depuis son début ; la page est passée en arrière-plan pendant cet essai. */ arret: number; duree: number; absente: boolean; coupe: AbortController | null; paquet: PaquetZone | null; etatPaquet: Entree['paquet']; raison: string;
+  cat: ZoneCat; cycle: Cycle; essai: number; /** T441 : temps de jeu (s) depuis le dernier progrès du chargement, et depuis son début ; la page est passée en arrière-plan pendant cet essai. */ arret: number; duree: number; absente: boolean; /** T755 : le texte du paquet est en main (cache ou réseau) : ce qui reste est au téléphone. */ enMain: boolean; coupe: AbortController | null; paquet: PaquetZone | null; etatPaquet: Entree['paquet']; raison: string;
   /** Textures et matériaux du paquet, par leur nom (T736 : une devanture proche peut s'en servir). */ tex: Map<string, THREE.Texture>; mats: Map<string, THREE.Material | null>;
   retenue: number; mailles: THREE.Mesh[]; textures: THREE.Texture[]; materiaux: THREE.Material[]; bitmaps: Map<string, ImageBitmap>; geometries: THREE.BufferGeometry[]; copies: Copies | null; /** T283 : pièces de la place voilées au fond de la zone, et si elles le sont. */ voiles: THREE.Object3D[][]; voile: boolean[]; garees: Garee[]; assis: Assis[]; sieges: Siege[]; peuple: Peuple | null; montree: boolean; /** T381, chaîne de zones : solides et aire inscrits. */ inscrite: boolean; chantier: Generator<true | void, void, void> | null; fini: boolean; t0: number; tRecu: number; mes: MesuresZone | null;
 }
@@ -87,7 +87,7 @@ const annexesDe = (cat: ZoneCat): Annexe[] => (cat.annexes ?? []).flatMap(x => {
   const k = ZONES.indexOf(cat), j = ZONES.findIndex(z => z.nom === x.voisin), i = PORTES.findIndex(p => ((p.a === k && p.b === j) || (p.a === j && p.b === k)) && (p.nom ?? '') === (x.porte ?? ''));
   return j < 0 || i < 0 ? [] : [{ cle: cleAnnexe(x), paq: paquetAnnexe(cat.nom, x), voisin: j, porte: i, portee: x.portee ?? ANNEXE.PORTEE, etat: 'attente' as const, coupe: null, pres: false, vue: false, coupee: false, parti: false }];
 });
-const zones: Active[] = ZONES.map(cat => ({ desaxe: false, annexes: annexesDe(cat), attente: -1, coupes: [], cat, cycle: cycleNeuf(), essai: 0, arret: 0, duree: 0, recu: 0, absente: false, coupe: null, paquet: null, etatPaquet: 'attente', raison: '', retenue: -1, mailles: [], geometries: [], copies: null, voiles: (cat.voile ?? []).map(() => []), voile: (cat.voile ?? []).map(() => false), garees: [], assis: [], sieges: [], peuple: null, montree: false, inscrite: false, textures: [], materiaux: [], bitmaps: new Map(), chantier: null, fini: false, tex: new Map(), mats: new Map(), t0: 0, tRecu: 0, mes: null }));
+const zones: Active[] = ZONES.map(cat => ({ desaxe: false, annexes: annexesDe(cat), attente: -1, coupes: [], cat, cycle: cycleNeuf(), essai: 0, arret: 0, duree: 0, recu: 0, absente: false, enMain: false, coupe: null, paquet: null, etatPaquet: 'attente', raison: '', retenue: -1, mailles: [], geometries: [], copies: null, voiles: (cat.voile ?? []).map(() => []), voile: (cat.voile ?? []).map(() => false), garees: [], assis: [], sieges: [], peuple: null, montree: false, inscrite: false, textures: [], materiaux: [], bitmaps: new Map(), chantier: null, fini: false, tex: new Map(), mats: new Map(), t0: 0, tRecu: 0, mes: null }));
 export function brancherZones(h: Hote): void {
   hote = h;
   document.addEventListener?.('visibilitychange', () => { if (document.hidden) for (const a of zones) a.absente = true; });
@@ -195,6 +195,7 @@ async function recuperer(a: Active, essai: number): Promise<void> {
   const coupe = a.coupe = v?.coupe ?? new AbortController(), r = await (v?.recu ?? telecharger(cat, url, coupe, progres));
   if (perime() || !r) return;
   const { texte, duCache } = r;
+  a.enMain = true;
   const images = new Map<string, ImageBitmap>();
   try {
     if (texte.length > cat.octetsMax) throw new Error('paquet au-dessus du budget');
@@ -219,6 +220,7 @@ async function recuperer(a: Active, essai: number): Promise<void> {
   }
   if (!duCache && !v) await ranger(cat, url, texte);
 }
+const pageCachee = () => typeof document !== 'undefined' && !!document.hidden;
 /** Un chargement qui ne finira pas : échec, ou simple reprise si la page est passée en arrière-plan pendant l'essai (le téléphone coupe
  *  alors ses transferts). */
 function rater(a: Active, raison: string): void { a.etatPaquet = a.absente ? 'coupe' : 'echec'; a.raison = raison; }
@@ -712,7 +714,8 @@ export function pasZones(t: number, x: number, y: number, vx: number, vy: number
     const auCarrefour = k !== ici && groupe(k);
     // T196 : voulue mais retenue par une garde (jamais par une autre zone en cours) : signe à la porte, SIGNE_S s au plus
     if (retenue(cycle, cat, E)) { if (a.retenue < 0) a.retenue = t; } else a.retenue = -1;
-    E.peutCharger = permis && (vise < 0 || E.vise) && (enChaine(k) ? !E.hors && libre(k, mobiles) : !prise || prise === a) && (vise >= 0 || (auCarrefour ? k === prochaine : k === voulue) || cycle.etat !== 'repos'); E.paquet = a.etatPaquet; E.chantierFini = a.fini; E.occupee = mobiles[k] === 1;
+    // T755 : page cachée, rien n'est redemandé ; ça reprend au retour
+    E.peutCharger = permis && (cycle.etat !== 'repos' || !pageCachee()) && (vise < 0 || E.vise) && (enChaine(k) ? !E.hors && libre(k, mobiles) : !prise || prise === a) && (vise >= 0 || (auCarrefour ? k === prochaine : k === voulue) || cycle.etat !== 'repos'); E.paquet = a.etatPaquet; E.chantierFini = a.fini; E.occupee = mobiles[k] === 1;
     // T192 : la zone ouverte cède sa place à celle vers laquelle je me dirige (jamais avec quelque chose de mobile dedans). T280 : à
     // deux zones, celle qui s'est vidée se ferme dès que sa porte est la plus lointaine et à plus de VUE_M (rien ne part en vue).
     E.ceder = E.presse = false;
@@ -735,7 +738,7 @@ export function pasZones(t: number, x: number, y: number, vx: number, vy: number
     }
     const o = avancer(cycle, cat, E);
     if (E.ceder && enChaine(k) && (o === 'abandonner' || o === 'liberer')) { cedee = k; cedeeA = t; }
-    if (o === 'charger') { prise ??= a; a.etatPaquet = 'attente'; a.raison = ''; a.arret = a.duree = a.recu = 0; a.absente = false; const essai = ++a.essai; recuperer(a, essai).catch(err => { if (a.essai === essai) rater(a, String((err as Error)?.message ?? err)); }); }
+    if (o === 'charger') { prise ??= a; a.etatPaquet = 'attente'; a.raison = ''; a.arret = a.duree = a.recu = 0; a.absente = a.enMain = false; const essai = ++a.essai; recuperer(a, essai).catch(err => { if (a.essai === essai) rater(a, String((err as Error)?.message ?? err)); }); }
     else if (o === 'abandonner') { if (cycle.etat !== 'echec') a.raison = 'abandonné'; liberer(a); }
     else if (o === 'ouvrir') { if (!enChaine(k)) { montrer(a, true); ouvrirZone(a.paquet!.sim, cat.porte); a.inscrite = true; } if (a.mes) a.mes.total = performance.now() - a.t0; }
     else if (o === 'liberer') liberer(a);
@@ -929,7 +932,7 @@ export function gareesOuvertes(): Garee[] | undefined {
   return jointesG;
 }
 /** État lisible de chaque zone (rapport iPhone, crochets de test). */
-export const etatZones = () => zones.map(a => ({ nom: a.cat.nom, etat: a.cycle.etat, echecs: a.cycle.echecs, raison: a.raison, mesures: a.mes, mailles: a.mailles.length, vue: a.montree, recu: a.recu, debut: a.t0, annexes: a.annexes.map(x => ({ cle: x.cle, etat: x.etat, vue: x.vue, coupee: x.coupee })),
+export const etatZones = () => zones.map(a => ({ nom: a.cat.nom, etat: a.cycle.etat, echecs: a.cycle.echecs, raison: a.raison, mesures: a.mes, mailles: a.mailles.length, vue: a.montree, recu: a.recu, enMain: a.enMain, debut: a.t0, annexes: a.annexes.map(x => ({ cle: x.cle, etat: x.etat, vue: x.vue, coupee: x.coupee })),
   pres: DEVANTURES.filter(p => p.a === a).map(p => ({ cle: p.cat.cle, etat: p.etat, montree: p.montree, d: p.d, raison: p.raison, appels: p.mailles.length, textures: p.textures.length })) }));
 let jointes: ZoneSim['aire'] = [], jointesDe: ZoneSim['aire'] | null = null, jointesCle = '';
 /** T381 : à une porte ouverte entre deux zones, l'aire de la voisine (T582 : de chacune du carrefour) n'est pas un mur pour la caméra. */

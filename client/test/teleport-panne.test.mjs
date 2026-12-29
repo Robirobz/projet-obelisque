@@ -1,6 +1,6 @@
 // T753 : la raison d'un échec de téléportation, et la charge à la finesse minimale (moteur des zones réel, sans rendu).
 import { describe, expect, it } from 'vitest';
-import { aRecharger, autreVersion, messagePanne, panneZone } from '../src/jeu/teleport-panne';
+import { aRecharger, messagePanne, panneZone, selonVersion } from '../src/jeu/teleport-panne';
 
 const z = (etat, raison = '') => ({ nom: 'clichy', etat, raison });
 describe('la raison dite', () => {
@@ -28,8 +28,19 @@ describe('la raison dite', () => {
   it('la carte de rechargement : seulement quand recharger est le remède', () => {
     expect(['absent', 'ancienne', 'refus', 'reseau', 'lent', 'interrompu'].filter(quoi => aRecharger({ quoi, technique: '' }))).toEqual(['absent', 'ancienne']);
   });
-  it('« nouvelle version » seulement si on le sait', () => {
-    expect(autreVersion('abc1234', 'def5678')).toBe(true);
-    for (const [a, b] of [['abc1234', 'abc1234'], ['', 'abc1234'], ['<html>', 'abc1234'], ['abc1234', '?']]) expect(autreVersion(a, b)).toBe(false);
+  it('404 : recharger n\'est proposé que si la version publiée peut y remédier', () => {
+    const p = { quoi: 'absent', technique: '' }, meme = selonVersion(p, 'abc1234', 'abc1234');
+    expect([meme.quoi, aRecharger(meme)]).toEqual(['manquant', false]);
+    expect(messagePanne(meme)).toMatch(/réessaie plus tard/); expect(messagePanne(meme)).not.toMatch(/recharge/);
+    expect(selonVersion(p, 'abc1234', 'def5678').quoi).toBe('ancienne');
+    for (const [a, b] of [['', 'abc1234'], ['<html>', 'abc1234'], ['abc1234', '?']]) expect(selonVersion(p, a, b).quoi).toBe('absent');
+    expect(selonVersion({ quoi: 'refus', technique: '' }, 'abc1234', 'def5678').quoi).toBe('refus');
+  });
+  it('paquet en main et pas décodé à temps : le téléphone, pas le réseau', () => {
+    for (const e of [z('charge'), z('echec', 'rien reçu ni décodé depuis 20 s, essai de 21 s')]) expect(panneZone({ ...e, recu: 0, enMain: true }, true).quoi).toBe('appareil');
+    expect(panneZone({ ...z('echec', 'paquet de zone : en-tête'), enMain: true }, false).quoi).toBe('autre');
+  });
+  it('les coupures de Safari et de Firefox sont du réseau', () => {
+    for (const r of ['The network connection was lost.', 'Error in input stream']) expect(panneZone(z('echec', r), false).quoi).toBe('reseau');
   });
 });
