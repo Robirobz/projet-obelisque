@@ -27,7 +27,6 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 |---|---|---|---|---|
 | T580 | **PRIORITY (owner, 27 Dec): Louvre follow-ups**, in order: the B rows below, then `louvre.md` | doing | builder-visual | Owner's go 28 Dec; merge once ready (owner) |
 | T732 | Godot no. 8 (`vignon.md`, v13): look approved; left: iPhone | review | builder-visual | - |
-| T746 | Shop front method (`devantures.md`): T746 `qui_est_la.py`, T747 `numeros/`, T748 `planche_aveugle.py`. No number drawn without the owner's go | doing | builder-gameplay | - |
 | T731 | Rue d'Amsterdam open again (`havre.md`) | review | builder-visual | - |
 | T730 | Clichy ground (`clichy.md`) | review | builder-visual | - |
 | T651 | `fayette` v11, in play, linked to `opera` v9 and `peletier` (`fayette.md`) | review | builder-visual | T710 |
@@ -76,6 +75,7 @@ Closed rows, each with its reason: "Backlog clos" in `PLAN-archive.md`.
 
 | ID | Idea |
 |---|---|
+| B1094 | `t715` (sign contrast) reads `LISTE` only, not the `LIGNES` of `numeros/*.py` (T747) |
 | B1037 | Clichy: refuge signs, beacons, lights; small round west refuge (`details-clichy.md`) |
 | B1038 | Clichy: planted bed of the west esplanade |
 | B544 | Left of B365/B364 (T246): a relayed player's climb gets no kept speed, no hands along an oblique edge, no reach, no sloped top; needs the message and the server (see B248) |

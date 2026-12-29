@@ -6,7 +6,7 @@ Méthode gardée de l'essai T732 (8, rue Godot-de-Mauroy, 28 déc. 2026) : passe
 
 1. **Dessiner.** Un agent `builder-devanture-simple` (Sonnet, effort moyen : propriétaire, 29 déc.) par numéro, trois ou quatre à la fois : chacun n'écrit que le fichier de son numéro. Brief : « Tâche T…, backlog B…, B…. <Numéro, rue, code postal>, lieu `<lieu>`. Base et branche à pousser : <branche>. » Rien d'autre.
 2. **Reconnaître, noms cachés.** Un agent `temoin-devantures` par planche. Son brief ne donne que le chemin de `manche_a.jpg` ; ni rue, ni noms, ni rapport du dessinateur. Corriger avec `planche_aveugle.py --corrige "A=3 B=aucun" --cle <réponses>/corrige.json`, puis lui envoyer `<réponses>/manche_b.jpg` pour la police.
-3. **Reprendre.** Une boutique non reconnue, ou une police jugée fausse, retourne au dessinateur avec les mots du témoin. Ratée deux fois : `builder-visual` la reprend.
+3. **Reprendre.** Retourne au dessinateur, avec les mots du témoin : une boutique non reconnue, ou un nom principal jugé « faux » (genre de lettres, graisse, place ou couleur). « Proche » passe, et les petites lignes floues à cette distance aussi. Une seule reprise pour la police ; toujours pas reconnue après une reprise : `builder-visual` la reprend.
 4. **Assembler.** Quand les numéros du lot sont reconnus, un seul agent rebâtit le lieu une fois, mesure les budgets, met à jour fiche, version, `docs/lieux/<lieu>.md` et PLAN.
 5. **Montrer** au propriétaire la planche photo | avant | après, et la liste « à confirmer ».
 
@@ -18,7 +18,7 @@ Proposition du 29 déc., demandée par le propriétaire (« ce qui est le plus p
 |---|---|---|
 | OpenStreetMap | ouvert à la date de sa dernière modification ; nom et métier | absent ne veut pas dire fermé : 19 des 61 devantures de l'essai n'y sont pas |
 | Sirene (État, tenu à jour chaque jour) | une fermeture ou une ouverture, avec sa date | « actif » seul : bureaux et sociétés dormantes ; absent sous son enseigne : un commerce sur trois |
-| Photo Panoramax | présent le jour de la photo ; seule source de l'allure | rien après ce jour |
+| Photo Panoramax | enseigne en place le jour de la photo ; seule source de l'allure | ouvert ce jour-là : une enseigne survit à son commerce ; rien après ce jour |
 | Terrasses de la Ville | confirme un nom à une adresse | ouvert aujourd'hui : le fichier garde d'anciens noms |
 
 `python3 tools/lieux/qui_est_la.py "<adresse>" --vu "Nom@AAAA-MM-JJ, …"` (les noms lus sur les photos, avec leur date) applique cette règle et donne la décision et sa raison :
@@ -37,7 +37,7 @@ Ce que l'outil fait et que les six cas ne disaient pas (T746, rue Godot-de-Mauro
 - Successeur (cas 2 et 4) : à enseigne, activité à devanture, au numéro demandé, ouvert au plus tôt 90 jours avant la fermeture ; ouvert avant elle, « à confirmer ».
 - Exception du cas 2 : le nom de la société active compte comme enseigne (Le Beckett au n° 8). Ce nom n'est jamais affiché.
 - Cas 3 : un commerce d'OpenStreetMap n'est remplacé que s'il est le seul non lu et la photo le seul nouveau ; sinon « à confirmer ».
-- Cas 4 : une fermeture compte même si la photo est postérieure (Rania : fermé en avril 2024, photo de juin 2025) ; la raison le dit. C'est contraire au titre de la section : à trancher.
+- Cas 4 : une fermeture compte même si la photo est postérieure (Rania : fermé en avril 2024, photo de juin 2025). Tranché le 29 déc. : la photo prouve que l'enseigne est restée, pas que le commerce est ouvert. Devanture neutre, à mettre dans « à confirmer ».
 - Cas 6 : toujours « à confirmer », la disparition étant déduite (Popotes → Fenouil).
 
 Un commerce à dessiner que nulle photo ne montre : devanture sobre de son métier, jamais l'allure de l'ancien. Un disparu ne laisse rien : ni nom, ni couleurs, ni forme.
@@ -87,7 +87,7 @@ Puis ce qui la rend unique : enseigne qui dépasse sur la rue, poteaux blancs, s
 ## Pourquoi : ce que l'essai a appris
 
 - **Une seule source ne suffit pas.** Le propriétaire avait d'abord dit : OpenStreetMap en « référence absolue niveau "last update" », et « si une devanture Panoramax n'existe plus, on ne la dessine pas ». Sirene, ajouté le 29 déc., le confirme pour Tonegawa (fermé en octobre 2025, vu sur la photo de juin) mais montre aussi Chichisan fermé en novembre 2025, qu'OpenStreetMap garde depuis juillet 2025.
-- **Les noms cachés** : celui qui dessine reconnaît toujours sa boutique. Seul un œil neuf, qui n'a pas lu les noms, dit si la police, les couleurs et la forme suffisent.
+- **Les noms cachés** : celui qui dessine reconnaît toujours sa boutique. Seul un œil neuf, qui n'a pas lu les noms, dit si la police, les couleurs et la forme suffisent. Essai du 29 déc. au n° 8 : deux témoins neufs, deux planches mélangées autrement, 2 sur 2 chaque fois parmi sept photos, « sûr ». Le témoin juge plus durement que le propriétaire, qui avait approuvé ces deux devantures : lettres du Beckett trop grasses et trop à gauche. D'où la reprise unique.
 - **Dix numéros par un seul agent** : budget de triangles dépassé et étages mal dessinés. Un numéro se juge et se corrige vite (33 min pour la passe 2).
 - **Passe 1 refusée** : l'effort était allé à l'enduit, aux persiennes, à la corniche et à la place exacte, derrière des vitrines et des lettres génériques.
 - **Couleurs** : une teinte de sommet sort bien plus sombre en jeu que la même peinte dans la feuille (blanc : 122 contre 200 sur 255), et la feuille tire un peu au bleu. Peindre blancs et gris dans la feuille (`aplat`). La photo et le jeu n'ont pas la même lumière : comparer le rapport entre deux teintes (bandeau sur panneau : 0,80 des deux côtés), pas les valeurs.
