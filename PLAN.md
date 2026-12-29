@@ -56,7 +56,7 @@ One row per street being built, kept by its own branch (owner, 28 Dec). Read eve
 | Rue | Branche | Fait | Portes (x ; y) et raccord | Touche aussi |
 |---|---|---|---|---|
 | rue:esplanade | `claude/eloquent-hopper-iaxbkq` | 50 % (T785, étape 2 faite) | (−262 ; −450) depuis `bourbon`, puis (−196 ; −975) vers `invalides` ; de Fabert à Constantine | vue de `champs` (pont Alexandre III) |
-| rue:bourbon | `claude/eloquent-hopper-iaxbkq` | 75 % (T783, étape 3 sur 4 faite) | porte sud de la place, rang 1 (0 ; −170), puis (−262 ; −450) vers `esplanade` ; y −170 à −480 | `rive-loin`, `sud`, `notables-loin`, `lointain` |
+| rue:bourbon | `claude/eloquent-hopper-iaxbkq` | ouvert, `review` (T783, T788) | porte sud de la place, rang 1 (0 ; −170), puis (−262 ; −450) vers `esplanade` ; y −170 à −480 | `rive-loin`, `sud`, `notables-loin`, `lointain` |
 | rue:invalides | `claude/eloquent-hopper-iaxbkq` | 35 % (T787, étape 1 faite) | (−196 ; −975), jusqu'au dôme | `dome-loin` |
 | rue:capucines | `claude/peaceful-carson-rl6lf8` | dessin 1 fait | `garnier` → `capucines` (507 ; 893), n (0,76 ; 0,65), voitures | `garnier` |
 | rue:montmartre | `claude/peaceful-carson-rl6lf8` | relevé et brouillon | `capucines` → `montmartre` (783 ; 1126), n (0,76 ; 0,65), voitures |  |
@@ -222,7 +222,7 @@ Closed rows, each with its reason: "Backlog clos" in `PLAN-archive.md`.
 | B790 | (T432) Inside the concert audience, (72, −72) at 90° and 135°: 368,000 to 408,000 triangles, some 175,000 of them people. Idea: far shapes for `ornements` |
 | B748 | `haussmann` : 39 appels sur 40, textures 23,9 Mio sur 24 : réunir des feuilles de peinture avant tout ajout | todo |
 | B714 | Église, terrasses à massifs et semis de statues encore hors de la bibliothèque des lieux (T363) | todo |
-| B1175, B1177, B1181, B1185 | Pont, halos de nuit, brouillon `rue`, pont Alexandre III : `docs/details-bourbon.md` et `docs/details-esplanade.md`, « Backlog » |
+| B1177, B1181, B1185, B1240, B1241 | Halos de nuit, brouillon `rue`, pont Alexandre III : `docs/details-bourbon.md` et `docs/details-esplanade.md`, « Backlog » |
 | B717 | T363 : brouillon `rue` autour d'une place à monument : façades et voitures manquent derrière | todo |
 | B722 | T371: re-bake the 300-triangle crowd bodies: their switch shows (h4) | todo |
 | B816 | (T444) `hd.mjs` décrit encore l'ancien départ ; finesse au minimum, les photos lient 19 programmes en jeu | todo |

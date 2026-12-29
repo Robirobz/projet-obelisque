@@ -1,5 +1,5 @@
 {
-  "//": "T781, T783 : dessiné en quatre étapes (pont de la Concorde, palais Bourbon, quai d'Orsay ; docs/details-bourbon.md). Fermé (`horsJeu`) jusqu'au raccord T788 ; `remplace` : les pièces du lointain de T782 ; porte ouest vers `esplanade` prévue vers (-262 ; -450), à garder dégagée. `aire`, `voile`, `coiffes`, `ecran` sont réécrits à chaque construction, sauf ceux que nomme `style.main`.",
+  "//": "T781, T783 : dessiné en quatre étapes (pont de la Concorde, palais Bourbon, quai d'Orsay ; docs/details-bourbon.md). Ouvert par T788 (niveau 16 : serveur à redéployer) ; `remplace` : les pièces du lointain de T782 ; porte ouest vers `esplanade` prévue vers (-262 ; -450), à garder dégagée. `aire`, `voile`, `coiffes`, `ecran` sont réécrits à chaque construction, sauf ceux que nomme `style.main`.",
   "rang": 44,
   "paquet": {
     "version": 6,
@@ -157,7 +157,7 @@
     "octetsMax": 2097152,
     "fermeture": "lisses",
     "porte": 1,
-    "proto": 2,
+    "proto": 16,
     "x": 0,
     "y": -170.3,
     "nx": 0,
@@ -290,6 +290,5 @@
       ]
     },
     "pietons": true
-  },
-  "horsJeu": "T783 : dessiné ; ouvert au raccord T788"
+  }
 }

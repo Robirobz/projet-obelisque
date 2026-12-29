@@ -9871,3 +9871,11 @@ Ce qui est dessiné, photos vues et estimes : `docs/details-esplanade.md`, « Fa
 - Corrigé, bijoux : pampilles de `buste-rubis` et saphirs de `boucles` détachés de leur chaîne. Vêtements : jours entre les plis et aux coins du linge des trois `etagere-*`, dessous manquant des tablettes hautes ; sur `portant-enfant` et `portant-couleurs`, la manche du vêtement de face dans son voisin, et la jupe d'enfant à travers le haut.
 - Paquets recuits en v1 (jamais publiés) : bijoux 290 372 octets, vêtements 370 396. Démonstrations dans les bornes.
 - Vu, non corrigé : `tennis` et `souliers` sans ouverture ; une pièce tournée de 180° sur une façade à l'ombre sort orangée.
+
+## T788, raccord 1 (1 sur 3) : la place et `bourbon` (29 déc.)
+
+- `bourbon` ouvert (niveau 16), `esplanade` et `invalides` toujours fermés. Détail, mesures et limites : `docs/details-bourbon.md`, « Raccord 1 ».
+- Demi-tour des voitures IA sur le pont : `shared/demi-tour.ts`, règle dans `docs/domaines/voitures.md`. Écarté : toucher `LANES` ou `AI_CARS` (casse les paires page/serveur), cacher le saut derrière un obstacle (rien d'assez haut sur le pont).
+- Carte : le nom de plus a déplacé l'échelle d'essai et montré un clignotement qui existait déjà sans `bourbon` (Place des Pyramides à 0,114, place Vendôme à 0,148, tout le centre à 0,157 px/m). Corrigé dans `placer`, essai ajouté, aucun essai assoupli.
+- Images : l'écart de clarté du sol entre porte fermée et ouverte vient des ombres de nuages, qui glissent (T436) ; le ciel est identique au pixel.
+- Restent, deuxième brief : traversées et essais. Aucun essai de rendu lancé.

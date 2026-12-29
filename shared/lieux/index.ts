@@ -50,6 +50,7 @@ import { lieu as vignon } from './vignon';
 export const LIEUX: ZoneCat[] = [
   amsterdam,
   augustin,
+  bourbon,
   carree,
   carrousel,
   champs,
@@ -87,7 +88,6 @@ export const LIEUX: ZoneCat[] = [
 
 export const HORS_JEU: ZoneCat[] = [
   bonnenouvelle,
-  bourbon,
   capucines,
   esplanade,
   invalides,

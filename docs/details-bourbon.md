@@ -105,9 +105,20 @@ Fichier : `commun/bourbon_decor.py`. Essai : `client/test/t783-decor.test.mjs`.
 - **Mesuré** (`lieu.mjs`), avant puis après : 1 276 804 puis 1 354 108 octets ; 29 550 puis 35 638 triangles au pire ; 24 puis 26 appels ; textures 19,3 Mio, inchangées. Aucun programme de shader nouveau.
 - **Limites** : statues lourdes de près, visages sans traits, draperies raides ; angles du fronton toujours peu remplis (marge de triangles gardée pour le raccord) ; fente claire entre deux immeubles au-delà de la porte, vue de (−262 ; −450) vers l'ouest, déjà là avant, côté `esplanade` ; peu de passants entre le pont et le quai (8 sur 150 dans ce cinquième).
 
+## Raccord 1 avec la place (T788, 29 déc.)
+
+- **Ouvert** : `horsJeu` retiré, `proto` 16 (`ZONES_PROTO` 16) ; porte nord (0 ; −170,3), à pied. `esplanade` et `invalides` restent fermés ; leur `proto` 2 est à relever à leur ouverture.
+- **Vieux serveur** (niveau 15) : barrière en place, rien n'est demandé. À redéployer à la main.
+- **Circulation** : demi-tour au milieu du pont, porte ouverte (B1175 close, `docs/domaines/voitures.md`).
+- **Vues** (sans passants proches ni photos) : au plus 114 appels et 281 570 triangles, au retour vers la porte. Paquet inchangé (v6) : la marge pour `esplanade` est de 24 362 triangles et 14 appels.
+- **`--raccord` refuse la place comme parent** (« parent inconnu ») : raccord vérifié à l'image seulement.
+- **Limite, bout ouest** (−262 ; −450) : aucune barrière dessinée, une haie basse et un immeuble ferment la vue (B1241).
+- **Limite, à l'ouverture** : le palais du lointain (`palaisRive`), 62 m de large et 33 m plus près, paraît 1,5 fois plus grand que le vrai (42 m), et plus pâle ; il change donc d'un coup (B1240).
+
 ## Backlog
 
-- B1175 : T781 : sur le pont, la file 0 saute à y ≈ −302 (`LANE_END`), au milieu de l'aire de `bourbon` : les voitures y apparaissent et disparaissent ; à traiter avant d'ouvrir le lieu (T783 ou T788).
+- B1240 : T788 : mettre `palaisRive` à la place, à la taille et à la teinte du vrai palais ; change la vue porte fermée, donc accord du propriétaire.
+- B1241 : T788 : barrière `porte-esplanade` au bout ouest, dans le paquet de `bourbon` (relevé à refaire), au raccord d'`esplanade`.
 - B1177 : T782 : halos et flaques de nuit des lampadaires du pont de la Concorde (`lampesPont`) ne se replient pas avec `pont-loin` : à faire si `bourbon` ouvre la nuit.
 - B1183 : à l'ouverture d'`esplanade`, relancer `caches.py bourbon` puis `lieu.py bourbon`, sinon des trous se voient.
 - B1197 : T783 : statues de `bourbon` à reprendre de près (visages, plis des draperies) ; elles tiennent à la distance de jeu, pas à 4 m.
