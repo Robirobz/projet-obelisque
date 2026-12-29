@@ -1,6 +1,6 @@
 # La Colonnade et la place du Louvre (`colonnade`, T823)
 
-Relevé du 29 décembre 2026. Hors jeu (`horsJeu`), étapes 1 et 2 dessinées (paquet v4 : la façade de la Colonnade). `[O]` mesuré sur OpenStreetMap, `[P]` vu sur photo, `[S]` supposé, non vérifié.
+Relevé du 29 décembre 2026. Hors jeu (`horsJeu`), étapes 1 à 4 dessinées (paquet v6 : palais, église et mairie, arbres, grille et mobilier). `[O]` mesuré sur OpenStreetMap, `[P]` vu sur photo, `[S]` supposé, non vérifié.
 
 ## Repère et ouvertures
 
@@ -76,9 +76,24 @@ Wikipédia, « Église Saint-Germain-l'Auxerrois de Paris » (dates, architectes
 - Peints : portails, statues sous dais, réseaux des vitraux et des roses, pilastres, frise, ajours des balustrades (le ciel y est peint).
 - Ombres : corniches et contreforts portent un liseré d'ombre sur le mur au couchant, calculé sur le soleil du jeu ; l'ombre du porche sur le bas-côté est un pan oblique.
 - Jusqu'à la v4 les murs du beffroi mis à l'ombre se dessinaient à l'envers, donc pas du tout : on voyait au travers. `Masses.face` juge le dessous d'une face sur sa vraie normale ; `test/t823-eglise.test.mjs` tire des rayons depuis la place, ses quatre essais échouent sur la v4.
-- Limites : dos non bâtis (invisibles de la place) ; flancs de la nef et de la mairie peints, leurs vitres très bleues en vue rasante ; arcs-boutants absents ; décor sculpté simplifié [S] ; feuillage devant la rose de l'église ; pas de niveau de détail.
+- Limites : dos non bâtis (invisibles de la place) ; flancs de la nef et de la mairie peints ; arcs-boutants absents ; décor sculpté simplifié [S] ; pas de niveau de détail.
 - Budget v5 : 1 359 120 octets (65 %), 37 797 triangles, 19 appels, textures 20,8 Mio (87 %).
+
+## Étape 4 : les arbres et la vie de la place
+
+- Fichier : `commun/colonnade_place.py` (classe `Place`). Aucun fichier partagé avec un autre lieu n'est modifié.
+- **Marronniers taillés** : les 21 arbres du relevé de la Ville [O], troncs à moins de 0,5 m de leur point. Quatre blocs droits de 5,9 m de large, feuilles de 3,15 à 8,6 m [P], et un arbre seul au nord, taillé à 7,6 m [S]. Peau opaque bosselée de 20 cm, franges aux bords bas et haut, dessous creusé où entre la charpente. La rose de l'église et celle de la mairie se voient par-dessus depuis l'esplanade.
+- Leurs feuilles sont sous celles des platanes dans `feuilles`, portée de 512 × 256 à 512 × 480 : même maillage, aucun appel de plus. Le tronc proche de `troncs.py` (256 triangles) est remplacé dans ce paquet par un fût de 90 (`fut`).
+- **Grille** : muret 0,42 m, barreaux peints sur la matière `grille-fer`, lisses, poteaux et pointes en volume, 2,3 m [P]. Le relevé la donne un peu en biais ; elle est droite (u 37,95), comme les façades dessinées. Portes fermées devant les deux portails ; ouverte au pied du beffroi [O], où l'aire va maintenant jusqu'au mur ; les deux passages sont fermés par une grille.
+- **Bord de l'esplanade** : six bornes à boule du relevé [O], une chaîne dans l'axe, deux dés de pierre bas [P] ; on passe de chaque côté. Cinq bancs du relevé [O], tournés vers l'allée.
+- **Mâts noirs** : trois, à projecteurs et deux lanternes ; un du relevé [O], deux placés en croisant des photos, à 2 m près [P]. Ils remplacent les onze candélabres que le constructeur posait d'office, absents du relevé.
+- **Autocars** : trois de 12,6 m contre le trottoir ouest, le nez au sud, 2,8 m entre eux, dix mètres libres devant le premier. Sans marque, plaque ni image. Décor, on n'y monte pas.
+- **Vitres peintes** : rugosité 26 puis 78, métal 235 puis 96 (`RUGUEUX_VERRE`, `METAL_VERRE`) : elles ne sont plus un miroir du ciel en vue rasante. Vaut aussi pour les vitres de la Colonnade.
+- Piège : l'aire est la réunion de boîtes rétrécies chacune du rayon du corps ; deux boîtes qui se recouvrent de moins d'un mètre laissent un mur invisible à la couture.
+- Essais : `client/test/t823-place.test.mjs`, six, tous en échec sur la v5.
+- Limites : dessous des feuillages étiré quand on lève les yeux de près ; autocars sans intérieur ni reflet ; barrières basses des pelouses absentes ; passants des vingt premiers mètres rares (le pont est étroit).
+- Budget v6 : 1 413 260 octets (67 %), 46 321 triangles instances comprises, 23 appels, textures 21,5 Mio (89 %). Reste de l'étape pour les boutiques et le raccord : 13 679 triangles, 17 appels, 683 892 octets.
 
 ## Reste à dessiner
 
-Grille vraie, arcs-boutants, arbres taillés, bornes et chaînes, autocars, boutiques, quai et Seine au sud (l'horizon y est vide), raccord.
+Arcs-boutants, barrières basses des pelouses, boutiques, quai et Seine au sud (l'horizon y est vide), raccord.

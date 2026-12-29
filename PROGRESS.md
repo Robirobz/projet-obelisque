@@ -9755,6 +9755,15 @@ Relevé, portes, dimensions et reste à dessiner : `docs/details-orfevres.md`. L
 - **Coût**, v3 puis v4 (`lieu.mjs`) : triangles 35 616 puis 49 590 ; appels 18 puis 20 ; octets 1 225 612 puis 1 452 524 ; textures 16,8 puis 20,1 Mio (84 %). Faces cachées : 1 747 triangles ôtés sur 32 491.
 - **Pas mesuré** : temps par image, iPhone, suites de rendu, vitest entier.
 
+### T826, étape 3 : le bord sud (v5, 29 déc. 2026)
+
+- **Fleuve et maisons ensemble** : `style.fleuve.bati` garde les maisons, fronts et commerces du lieu, que `fleuve` remplaçait. La rive gauche est faite de `style.fonds` (façades plates de l'atlas déjà chargé) : les volumes nus à baies de `fleuve.rangees` coûtaient 4 154 triangles et ressemblaient à des casernes.
+- **Aire** : de 18 à 32 boîtes, tournées le long du parapet, 1 m au-delà de sa face : c'est bien le solide qui arrête (`t826-bord-sud` : 161 points, avancée toujours négative ; sans les solides `zone-parapet`, plus de 0,3 m au-delà partout, sauf derrière un arbre). Entre deux boîtes d'angles différents il faut 1 à 1,5 m de recouvrement, sinon une fente de deux fois le rayon du marcheur fait un mur invisible.
+- **Sol** : la feuille pliée laissait vides les deux tiers des texels ; `FeuilleCroisee` à 640 × 1024. Les traits passent de 0,9 à 0,45 m de large. À 1 280 de haut, le paquet prenait 88 000 octets de plus que la v4 pour le sol seul. La maille des pavés compte en parts de feuille : ils font maintenant 0,87 sur 1,19 fois leur taille nominale, un peu allongés d'est en ouest.
+- **Allègements facultatifs** : `pas` (murs, quai bas) et `troncons` (`ponts_loin`) : `notredame-quais` de 2 440 à 1 226 triangles. Sans les clés, rien ne change : `pontneuf` reconstruit donne le même fichier, à l'octet près ; `arts` et `orfevres` non reconstruits.
+- **Coût**, v4 puis v5 (`lieu.mjs`) : triangles 49 590 puis 52 857 ; appels 20 puis 22 ; octets 1 452 524 puis 1 542 952 ; textures 20,1 puis 19,4 Mio.
+- **Pas mesuré** : temps par image, iPhone, suites de rendu, vitest entier.
+
 ## T823 : `colonnade`, étape 1, volumes, lumière et sol (29 décembre)
 
 - Constructeur `commun/colonnade.py` sur `Brouillon` : faces rangées en trois lumières (soleil, ombre, creux) d'après le soleil du lieu et les ombres portées ; façade est entièrement à l'ombre l'après-midi, d'où des gains chauds. Un dessus de pierre à l'ombre prend la normale du mur : sinon il vire au bleu du ciel.
@@ -9783,6 +9792,13 @@ Relevé, portes, dimensions et reste à dessiner : `docs/details-orfevres.md`. L
 - Une façade éclairée de face reste plate malgré 0,5 à 0,95 m de saillie : un liseré d'ombre au nord de chaque contrefort et sous chaque corniche (deux triangles chacun) rend le relief lisible de loin.
 - Avant (v4), après (v5) : octets 1 128 820 puis 1 359 120 ; triangles 27 822 puis 37 797 ; appels 19 et 19 ; textures 19,7 puis 20,8 Mio (82 puis 87 %). Temps par image non mesuré, iPhone non vérifié.
 
+## T823 : `colonnade`, étape 4, les arbres et la vie de la place (29 décembre)
+
+- Décisions, mesures et limites : `docs/details-colonnade.md`, « Étape 4 ». Géométrie dans `commun/colonnade_place.py`.
+- Premier essai à 51 105 triangles pour 46 797 permis : tronc proche allégé (256 puis 90), franges hautes à une face, et 75 potelets que la clôture d'office rangeait devant la grille (aire à 95 cm du nu, `mure` vaut 80 cm : portée à u 37,3).
+- Trouvé en route : le volume du beffroi arrêtait le marcheur un mètre devant ses creux (son emprise du plan est plus large que le dessin) ; son solide commence maintenant au nu dessiné.
+- Avant (v5), après (v6) : octets 1 359 120 puis 1 413 260 ; triangles 37 797 puis 46 321 ; appels 19 puis 23 ; textures 20,8 puis 21,5 Mio (87 puis 89 %) ; caméra coupée 6,3 puis 32,3 pour mille (plafond 40). Temps par image non mesuré, iPhone non vérifié.
+
 ## T822 : `arts`, étape 1, volumes, lumière et sol (29 décembre)
 
 - `commun/fleuve.py` (nouveau) et des crochets dans `brouillon.py`, actifs seulement avec `style.fleuve`. Preuve : `colonnade` et `pontneuf` rebâtis avec l'ancien puis le nouveau `brouillon.py`, mêmes octets ; `orfevres` rebâti, identique au dépôt. Aucun lieu en jeu n'a été rebâti (relevés bruts absents).
@@ -9800,6 +9816,13 @@ Relevé, portes, dimensions et reste à dessiner : `docs/details-orfevres.md`. L
 - Essayé : lames à fil et joints très marqués, qui donnaient un pont brun-noir ; contrastes divisés et teinte éclaircie. Banc : la teinte venue de la fiche est une liste, `fleuve.py` attend un tuple, d'où des bancs blancs.
 - v4 puis v5, `lieu.mjs` : octets 886 700 puis 1 036 556 ; triangles 38 061 puis 42 162 ; appels 23 puis 26 ; textures 9,9 puis 14,7 Mio. Appels par vue : pont 22 puis 27, bout sud 22 puis 26, parapet du pont 29 puis 31, quai ouest 52 puis 55, quai est 38 puis 41, bout nord 38 puis 42.
 - `t822` : trois essais, qui échouent sur le paquet v4. `t715-murs` : cas « arts > pontneuf » ôté ; il échoue aussi sur v4.
+- Temps par image non mesuré, iPhone non vérifié.
+
+### T822, étape 4 : arbres et vie du quai
+
+- `commun/quai_vie.py` (nouveau), appelé par `fleuve.py` : clés facultatives de `style.fleuve` et `style.gens`. Preuve : `pontneuf` et `orfevres`, les deux autres lieux à `style.fleuve`, rebâtis avec ce code : paquets et empreintes aux mêmes octets.
+- Arbres : le kit de platanes (feuillage, trois niveaux, deux textures) laisse la place au lot `arbre` du hub ; `blocs_mobilier` et `blocs_volumes` à 2 rendent deux appels. `rangees.json` garde les arbres du haut pour la vue lointaine du parent.
+- Essayé : échelle jusqu'à 1,35, troncs trop gros au pied des étals, ramenée à 1,2 ; peupliers à leur place exacte, houppier à hauteur de tête sur le trottoir ; pavé nuancé dans le gris d'origine, invisible du pont, d'où une pierre plus chaude et une mousse plus sombre ; livres larges, lus comme des cartons.
 - Temps par image non mesuré, iPhone non vérifié.
 
 ## T824 : `pontneuf`, étape 1, volumes, lumière et sol (29 décembre)
@@ -9825,6 +9848,19 @@ Relevé, portes, dimensions et reste à dessiner : `docs/details-orfevres.md`. L
 - `t824-facades` : sans retrait, sans `grain_vrai`, avec deux voisines pareilles et une clef en double, 5 essais sur 6 tombent.
 - Branchement essayé avec deux devantures d'un autre lieu, puis ôtées : 1 024 108 octets, 11,8 Mio, 23 appels, 41 122 triangles au bilan du constructeur (38 215 sans elles).
 - Temps par image non mesuré, iPhone non vérifié.
+
+## T824 : `pontneuf`, étape 3, le pont et la statue de près (29 décembre)
+
+- Nouveaux : `commun/pont_atlas.py` (planche de 1024 x 416 : huit têtes, deux profils de console, deux bas-reliefs, la grille) et `commun/pont_sculpture.py` (consoles, bancs, candélabres, statue). `fleuve.py`, `pont_pierre.py` et `brouillon.py` les appellent ; clés facultatives dans `docs/lieux/fiche.md`.
+- Sans ces clés rien ne bouge : la fiche v4 rebâtie avec le nouveau code rend le v4 à l'octet près. Après fusion, `arts`, `notredame` et `colonnade` rebâtis rendent leur paquet à l'octet près. `orfevres` rebâti diffère de son paquet déposé (628 844 octets contre 627 260), et pareillement avec la branche sans ce travail : écart antérieur, paquet laissé tel quel.
+- Avant (v4), après (v5), `lieu.mjs` : triangles 39 986 puis 45 981 ; appels 20 puis 24 ; octets 946 924 puis 1 094 000 ; textures 10,1 puis 12,3 Mio.
+- Six vues fixes, avant puis après : 33 à 80 appels puis 36 à 87 ; 66 010 à 150 914 triangles puis 70 683 à 155 483 (la foule compte).
+- Premier jet à 48 427 triangles : sous-face de corniche ôtée (jamais vue), banc à une seule face, candélabre lointain à trois pans.
+- Banc : un solide sur chacun des six pans, sinon `marche-genou` tombe. Bancs, dés et candélabres sont solides.
+- Grille : effacée au loin par les niveaux de l'image ; barreaux élargis et fond à 0,12 d'opacité.
+- Bande flottante : quand le parapet s'ouvre devant la caméra, tout ce qui est sous 8 mm reste ; le dessus de la corniche rejoint le pavé.
+- `t824-pont` : six essais, qui tombent tous les six sur le paquet v4.
+- Temps par image non mesuré, iPhone non vérifié, aucune suite de rendu lancée.
 
 ## T825 : `orfevres`, étape 1, volumes, lumière et sol (29 décembre)
 

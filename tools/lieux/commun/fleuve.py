@@ -130,11 +130,11 @@ class Fleuve:
         for a, b in zip(P, P[1:] + P[:1]) if bordure else (): n = (b[1] - a[1], a[0] - b[0]) if aire_s(P) > 0 else (a[1] - b[1], b[0] - a[0]); M.plan([(*a, z - bordure), (*b, z - bordure), (*b, z), (*a, z)], (150, 146, 136), (*n, 0))
 
     # --------------------------------------------------------------- quais
-    def parapet(self, L, pied, solide=True, garde=True, M=None, pont=False, dos=False, corniche=0.0):
-        """Mur de quai le long de `L`, le fleuve à sa droite : parapet de 42 cm, tablette et cordon en saillie, mur jusqu'à `pied` ; `pont` : sous le cordon, la seule bande d'ombre de la corniche ; `corniche` (T824) : sa saillie au-delà du nu ; son dessus passe sous le parapet, au ras du pavé : ouvert devant la caméra (decor/devant.ts), il ne laisse pas de bande flottante."""
+    def parapet(self, L, pied, solide=True, garde=True, M=None, pont=False, dos=False, corniche=0.0, pas=11.0):
+        """Mur de quai le long de `L`, le fleuve à sa droite : parapet de 42 cm, tablette et cordon en saillie, mur jusqu'à `pied` ; `pas` : longueur d'un tronçon près de l'aire ; `pont` : sous le cordon, la seule bande d'ombre de la corniche ; `corniche` (T824) : sa saillie au-delà du nu ; son dessus passe sous le parapet, au ras du pavé : ouvert devant la caméra (decor/devant.ts), il ne laisse pas de bande flottante."""
         M = M or self.Q; D = {d: decale(L, d) for d in (-0.05, 0.0, 0.35, 0.42, 0.47, 0.5, *([0.42 + corniche, 0.32 + corniche] if corniche else []))}
         for i, (a, b) in enumerate(zip(L, L[1:])):
-            l = math.dist(a, b); s = ((b[1] - a[1]) / l, -(b[0] - a[0]) / l, 0); I = (-s[0], -s[1], 0); pres = self.pres_aire(a, b, 6.0); n = max(1, math.ceil(l / (11.0 if pres and not corniche else 40.0))); P = lambda d, t: melange(D[d][i], D[d][i + 1], t)
+            l = math.dist(a, b); s = ((b[1] - a[1]) / l, -(b[0] - a[0]) / l, 0); I = (-s[0], -s[1], 0); pres = self.pres_aire(a, b, 6.0); n = max(1, math.ceil(l / (pas if pres and not corniche else 40.0))); P = lambda d, t: melange(D[d][i], D[d][i + 1], t)
             for k in range(n):
                 u, v = k / n, (k + 1) / n; m = P(0.0, (u + v) / 2); g = 0.98 + 0.04 * hasard(*m); f = lambda d, z0, z1, c, w: M.plan([(*P(d, u), z0), (*P(d, v), z0), (*P(d, v), z1), (*P(d, u), z1)], teinte(c, g), w); h = lambda d, e, z, c: M.plan([(*P(d, u), z), (*P(d, v), z), (*P(e, v), z), (*P(e, u), z)], teinte(c, g), (0, 0, 1))
                 if garde and pres: f(0.0, 0.0, 0.14, teinte(PIERRE, 0.72), I); f(0.0, 0.14, 1.0, PIERRE, I); f(-0.05, 1.0, HAUT, PALE, I)
@@ -154,14 +154,15 @@ class Fleuve:
         if garde:
             for i, k in ((0, -1), (-1, 1)): a, b = L[i], L[i + k * -1 if i == -1 else 1]; t = ((L[1][0] - L[0][0]) * -1, (L[1][1] - L[0][1]) * -1) if i == 0 else (L[-1][0] - L[-2][0], L[-1][1] - L[-2][1]); M.plan([(*D[-0.05][i], 0), (*D[0.47][i], 0), (*D[0.47][i], HAUT), (*D[-0.05][i], HAUT)], PALE, (*t, 0))
 
-    def quai_bas(self, mur, bord, z=QUAI):
-        """Berge pavée du pied du mur à sa bordure, par taches de 14 m ; `mur` et `bord` en mètres du jeu, d'ouest en est."""
-        fm, fb = ([[p[0] for p in L], [p[1] for p in L]] for L in (mur, bord)); X0, X1 = max(mur[0][0], bord[0][0]), min(mur[-1][0], bord[-1][0]); X = sorted({X0, X1, *[p[0] for p in mur + bord if X0 < p[0] < X1], *np.arange(X0 + 14, X1 - 7, 14.0).tolist()})
+    def quai_bas(self, mur, bord, z=QUAI, pas=14.0, nuance=None):
+        """Berge pavée du pied du mur à sa bordure, par taches de `pas` m ; `mur` et `bord` en mètres du jeu, d'ouest en est.
+        `nuance` [x0, x1] : là, le pavé est celui de `quai_vie.py`."""
+        fm, fb = ([[p[0] for p in L], [p[1] for p in L]] for L in (mur, bord)); X0, X1 = max(mur[0][0], bord[0][0]), min(mur[-1][0], bord[-1][0]); X = sorted({X0, X1, *[p[0] for p in mur + bord if X0 < p[0] < X1], *(nuance or []), *np.arange(X0 + pas, X1 - pas / 2, pas).tolist()})
         m, b = lambda x: float(np.interp(x, *fm)), lambda x: float(np.interp(x, *fb)); s = 1 if b((X0 + X1) / 2) > m((X0 + X1) / 2) else -1; l, M = self.l, self.Q; N = (*np.subtract(l((0, s)), l((0, 0))), 0)
         for u, v in zip(X, X[1:]):
             if v - u < 0.05: continue
             e = [b(u) - 0.7 * s, b(v) - 0.7 * s]; q = lambda x, y, z_: (*l((x, y)), z_)
-            for i in range(2):
+            for i in range(0 if nuance and nuance[0] <= (u + v) / 2 <= nuance[1] else 2):
                 y = lambda x, w, k: m(x) + (w - m(x)) * k / 2; g = 0.93 + 0.14 * hasard(u, i); M.plan([q(u, y(u, e[0], i), z), q(v, y(v, e[1], i), z), q(v, y(v, e[1], i + 1), z), q(u, y(u, e[0], i + 1), z)], teinte(PAVE_BAS, g), (0, 0, 1))
             M.plan([q(u, e[0], z), q(v, e[1], z), q(v, b(v), z), q(u, b(u), z)], PALE, (0, 0, 1)); w = EAU + 0.45
             for z0, z1, c in ((w, z, PIERRE), (EAU - 0.4, w, MOUILLE)): M.plan([q(u, b(u), z0), q(v, b(v), z0), q(v, b(v), z1), q(u, b(u), z1)], c, N)
@@ -321,8 +322,8 @@ class Fleuve:
     def batir(self):
         c, l = self.c, self.l
         for r in c['rives']:
-            for m in r['murs']: self.parapet([l(p) for p in m['ligne']], m.get('pied', QUAI - 0.05), m.get('solide', True), m.get('garde', True), dos=m.get('dos', False))
-            for b in r.get('quai_bas', []): self.quai_bas(b['mur'], b['bord'])
+            for m in r['murs']: self.parapet([l(p) for p in m['ligne']], m.get('pied', QUAI - 0.05), m.get('solide', True), m.get('garde', True), dos=m.get('dos', False), pas=m.get('pas', 11.0))
+            for b in r.get('quai_bas', []): self.quai_bas(b['mur'], b['bord'], pas=b.get('pas', 14.0), nuance=b.get('nuance'))
         for L, m in self.murs_contour: self.parapet(L, m.get('pied', QUAI - 0.05), m.get('solide', True), m.get('garde', True))
         for p in self.ponts: p.dessiner(self); self.SC and p.lunes and self.SC.demi_lunes(p)
         if self.SC: self.SC.corniche(self.ponts)
@@ -338,8 +339,10 @@ class Fleuve:
         if 'cite' in c: PC.Cite(self).dessiner(c['cite'])                                 # T825
         for g in c.get('ponts_loin', []):
             (xa, ya), (xb, yb) = g['axe']; L = math.dist(g['axe'][0], g['axe'][1]); d = ((xb - xa) / L, (yb - ya) / L); axe = lambda t, u: l((xa + d[0] * t - d[1] * -u, ya + d[1] * t + d[0] * -u)); n = g['arches']; w = L / n
-            FQ.pont(self.Q, axe, 0.0, L, g['large'], [(w * i + 1.4, w * (i + 1) - 1.4, EAU + 1.2, -1.3) for i in range(n)], 1.4, leger=True); self.surface([axe(0, -g['large'] / 2), axe(L, -g['large'] / 2), axe(L, g['large'] / 2), axe(0, g['large'] / 2)], 0.02, (150, 144, 130), self.B.V)
+            FQ.pont(self.Q, axe, 0.0, L, g['large'], [(w * i + 1.4, w * (i + 1) - 1.4, EAU + 1.2, -1.3) for i in range(n)], 1.4, leger=True, troncons=g.get('troncons', 8)); self.surface([axe(0, -g['large'] / 2), axe(L, -g['large'] / 2), axe(L, g['large'] / 2), axe(0, g['large'] / 2)], 0.02, (150, 144, 130), self.B.V)
         for x0, x1, n0, n1, s0, s1 in c['eau']: self.eau.face([(*l(p), EAU) for p in ((x0, n0), (x1, n1), (x1, s1), (x0, s0))], (0, 0, 1), uv=[(p[0] / HOULE, p[1] / HOULE) for p in map(l, ((x0, n0), (x1, n1), (x1, s1), (x0, s0)))])
+        import quai_vie                                                            # T822 : arbres, pavé nuancé, péniches, bouquinistes, bancs, haies
+        self.vie = quai_vie.Vie(self); self.vie.batir()
 
     def mailles(self, nom):
         # l'appareil de `t111-quai` part de `aLocal` (T390) : sans cet attribut la pierre n'a aucun joint. Ici, la place dans le repère droit du lieu
