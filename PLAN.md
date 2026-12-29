@@ -42,6 +42,7 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 | T843 | Intérieur partagé : épicerie, primeur, bio | doing | builder-interieur | Métier `epicerie`, environ 25 boutiques, sans adresse encore, comme T777 à T780 : deux ambiances, mêmes bornes (propriétaire, 29 déc.). |
 | T844 | Intérieur partagé : pharmacie | doing | builder-interieur | Métier `pharmacie`, environ 15 boutiques, sans adresse encore, comme T777 à T780 : deux ambiances, mêmes bornes (propriétaire, 29 déc.). |
 | T845 | Intérieur partagé : chocolatier | doing | builder-interieur | Métier `chocolatier`, environ 15 boutiques, sans adresse encore, comme T777 à T780 : deux ambiances, mêmes bornes (propriétaire, 29 déc.). |
+| T850 | Corriger les quatre intérieurs partagés après la relecture à froid | doing | builder-interieur | Chaises du café tournées dos à leur table (`dresser`), objets qui se traversent, cabine inaccessible ; et un contrôle au banc des collisions et des chaises |
 
 ## Rues en cours
 
