@@ -199,6 +199,9 @@ Relevé du 26 décembre 2026. Bâtis : rue Tronchet (T553, `tronchet.md`), rue d
 | Pizza di Loretta | Pizza di Loretto | Café di Roma | Café di Rome | Hubsy | Hubsi |
 | Latte Cisternino | Latte Cisternina | Yapoké | Yapokou | Açai & You | Açai & Youpi ✓ |
 | Puffy Cookies | Puffin Cookies |   |   |   |   |
+| Popeyes | Popeyas | Free | Frie | Celio | Celia |
+| Intersport | Interspot | Habitat | Habitot | Bouygues (Telecom) | Bouygles |
+| Crowne Plaza | Crown Plaza | Vapostore | Vaposture |  |  |
 
 ### Bouche
 | Réel | Jeu | Réel | Jeu | Réel | Jeu |
@@ -901,3 +904,33 @@ Source : OpenCities/OSM (© les contributeurs d'OpenStreetMap, ODbL), date du de
 | ? | (1434, 1382) N | restauration rapide, 2026-11-08 | Bollynan Grands Boulevards | Bollynan Grands Boulevards (réel) |
 | ? | (1451, 1341) S | café, 2025-08-01 | Starbucks | Starbocks |
 | ? | (1463, 1344) S | supérette, 2025-08-09 | Utile Paris Poissonnière | Utila Paris Poissonnière |
+
+## Place de la République (`republique`, T806, 29 déc.)
+
+Source : OpenCities/OSM (© les contributeurs d'OpenStreetMap, ODbL), date du dernier passage. Commerces à façade sur la place et ses amorces ; **aucun recoupé** par `qui_est_la.py` ni par photo, devantures à voir avant de dessiner ; le premier jet n'écrit aucune enseigne. N° « ? » : adresse non donnée.
+
+| N° | Position | Activité, date | Réel | Jeu |
+|---|---|---|---|---|
+| 1 | (2877, 1593) | opticien, 2026-11-13 | Optic 2000 | Optic 3000 |
+| 5 | (2804, 1477) | pharmacie, 2025-10-25 | Pharmacie de la place de la République | Pharmacie |
+| 7 | (2788, 1483) | téléphonie, 2025-10-25 | SFR | SFE |
+| 9 | (2780, 1485) | habillement, 2025-10-25 | Etam | Étame |
+| 9 | (2763, 1491) | café, 2025-10-25 | Café République | Café République (réel) |
+| 10 | (2800, 1612) | sport, 2026-11-13 | Intersport | Interspot |
+| 10 | (2845, 1601) | hôtel, sans date | Crowne Plaza | Crown Plaza |
+| 11 | (2750, 1495) | habillement, 2025-10-25 | Celio | Celia |
+| 11 | (2754, 1493) | salon de thé, 2023-11-01 | Xing Fu Tang | Xing Fou Tang |
+| 15 | (2662, 1518) | banque, 2025-08-11 | BNP Paribas | Banque |
+| 17 | (2634, 1524) | restaurant, 2026-02-04 | Bouillon de Paris | Bouillon de Paris (réel) |
+| 18 | (2640, 1591) | café de l'esplanade, 2026-01-02 | Fluctuat nec mergitur | Fluctuat nec mergitur (réel) |
+| 19 | (2620, 1531) | restauration rapide, 2026-02-04 | McDonald's | McDonard's |
+| ? | (2582, 1582) | téléphonie, 2025-08-16 | Bouygues Telecom | Bouygles |
+| ? | (2589, 1603) | téléphonie, sans date | Free | Frie |
+| ? | (2607, 1535) | restauration rapide, 2026-04-10 | KFC | KFD |
+| ? | (2644, 1517) | restauration rapide, 2026-05-15 | Popeyes | Popeyas |
+| ? | (2709, 1504) | restauration rapide, 2025-10-25 | Five Guys | Five Gars |
+| ? | (2783, 1616) | meubles, 2026-11-13 | Habitat | Habitot |
+| ? | (2864, 1491) | café, 2026-11-13 | Starbucks | Starbocks |
+| ? | (2565, 1577) | café, 2026-01-02 | République of Coffee | République of Coffee (réel) |
+| ? | (2871, 1504) | restaurant, 2026-11-13 | Piccola Mia | Piccola Mia (réel) |
+| ? | (2747, 1504) | kiosque, 2023-11-01 | Le kiosque de Paris | Le kiosque de Paris (réel) |
