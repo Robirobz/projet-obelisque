@@ -7,7 +7,7 @@
   },
   "rang": 15,
   "paquet": {
-    "version": 14,
+    "version": 15,
     "constructeur": "partage",
     "releve_de": "haussmann",
     "releve": {
@@ -375,6 +375,9 @@
         ],
         "sans": [
           "z-vitrine"
+        ],
+        "rendre": [
+          "loin-fayette-volumes"
         ]
       },
       "voisin": [
