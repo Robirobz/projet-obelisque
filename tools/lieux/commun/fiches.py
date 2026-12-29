@@ -1,7 +1,7 @@
 """Fiches des lieux (T362, docs/lieux/fiche.md) : lecture, catalogue généré (shared/lieux/) et empreinte des paquets.
 
 LIEUX_RACINE (variable d'environnement) : un autre arbre de travail que le dépôt, pour essayer un lieu sans le mettre dans le jeu."""
-import base64, glob, hashlib, json, os, re, subprocess, time, zlib
+import ast, base64, glob, hashlib, json, os, re, subprocess, time, zlib
 
 DEPOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))
 RACINE = os.path.abspath(os.environ.get('LIEUX_RACINE') or DEPOT)
@@ -105,17 +105,62 @@ def verifier_pres(tous):
             if p.get('metier', next(iter(connus))) not in connus: raise SystemExit('%s : métier inconnu : %s (tools/lieux/commun/metiers.json)' % (nom, p['metier']))
 
 
-def verifier_a_part(nom, fiche, refaire=()):
-    """T749 : les intérieurs à part (`aPart`) sont figés. Refuse tout si le paquet de l'un manque ou n'est plus celui de sa marque ; rend les clés
-    à ne pas rebâtir. `refaire` : les boutiques que l'ordre `--refaire-a-part` nomme."""
+def chemin_verrou(nom, cle): return os.path.join(LIEUX, nom, 'a-part-%s.json' % cle)
+
+
+def verrou(nom, p):
+    """B1109, B1111 : ce avec quoi le paquet d'un intérieur à part a été bâti (`fiche` : son entrée ; `sources` : empreintes du code qui le
+    dessine), ou None tant qu'il n'a pas été bâti."""
+    f = chemin_verrou(nom, p['cle'])
+    return json.load(open(f, encoding='utf-8')) if p['aPart'].get('sha256') and os.path.exists(f) else None
+
+
+def sources(nom):
+    """B1109 : {fichier : empreinte} du code qui dessine les devantures d'un lieu : ce que sa recette importe, de proche en proche, dans
+    `tools/lieux/commun` et `tools/map`. La recette elle-même n'y est pas : c'est elle que l'on change sur demande."""
+    recette = os.path.join(DEPOT, 'tools', 'lieux', nom, 'pres.py'); dossiers = [os.path.join(DEPOT, 'tools', 'lieux', 'commun'), os.path.join(DEPOT, 'tools', 'map')]
+    vus, reste = {}, [recette]
+    while reste:
+        for n in ast.walk(ast.parse(open(reste.pop(), 'rb').read())):
+            for m in [a.name for a in n.names] if isinstance(n, ast.Import) else [n.module] if isinstance(n, ast.ImportFrom) and n.module else []:
+                for d in dossiers:
+                    f = os.path.join(d, m.split('.')[0] + '.py'); r = os.path.relpath(f, DEPOT).replace(os.sep, '/')
+                    if r not in vus and os.path.exists(f): vus[r] = hashlib.sha256(open(f, 'rb').read()).hexdigest(); reste.append(f)
+    return dict(sorted(vus.items()))
+
+
+def verifier_place(nom, p):
+    """B1111 : tant que son paquet n'est pas rebâti, l'entrée d'un intérieur à part ne change en rien : le jeu la place et coupe le lieu d'après elle."""
+    v = verrou(nom, p)
+    if not v: return
+    avant, ici = v['fiche'], {k: x for k, x in p.items() if k != 'aPart'}
+    bouge = ['%s : %s à la construction, %s dans la fiche' % (k, *(json.dumps(d[k], ensure_ascii=False) if k in d else 'absent' for d in (avant, ici))) for k in sorted({*avant, *ici}) if avant.get(k) != ici.get(k)]
+    if bouge: raise SystemExit('%s : intérieur à part %s : son paquet n\'a pas été bâti pour cette fiche (%s) : remettre ces valeurs, ou, à la demande du propriétaire, `--pres --refaire-a-part %s` (monter d\'abord `version` s\'il est en ligne)' % (nom, p['cle'], ' ; '.join(bouge), p['cle']))
+
+
+def verifier_a_part(nom, fiche, refaire=(), accepter=False):
+    """T749 : les intérieurs à part (`aPart`) sont figés. Refuse tout si le paquet de l'un manque, n'est plus celui de sa marque ou si sa fiche a
+    changé ; rend les clés à ne pas rebâtir. `refaire` : les boutiques que l'ordre `--refaire-a-part` nomme ; l'ordre s'arrête si le code qui les
+    dessine a changé depuis leur paquet, sauf `accepter` (`--accepter-les-changements`)."""
     verifier_pres({nom: fiche}); l = [p for p in fiche['paquet'].get('pres', []) if 'aPart' in p]; inconnues = sorted(set(refaire) - {p['cle'] for p in l})
     if inconnues: raise SystemExit('%s : --refaire-a-part %s : aucune boutique à part de ce nom' % (nom, ', '.join(inconnues)))
     gardees = [p for p in l if p['cle'] not in refaire]
+    for p in l:
+        if p['cle'] not in refaire or accepter or not p['aPart'].get('sha256'): continue
+        v = verrou(nom, p); g = os.path.relpath(chemin_verrou(nom, p['cle']), RACINE)
+        if not v: raise SystemExit('%s : intérieur à part %s : %s manque, on ne sait pas avec quoi son paquet a été bâti : le reprendre dans Git, ou ajouter `--accepter-les-changements`' % (nom, p['cle'], g))
+        ici = sources(nom); bouge = sorted(f for f in {*v['sources'], *ici} if v['sources'].get(f) != ici.get(f))
+        if bouge: raise SystemExit('%s : intérieur à part %s : rien n\'est écrit ; ont changé depuis son paquet : %s. Le rebâtir les ferait entrer dans son dedans. Les regarder (`git log -p -- <fichier>`), puis, si le propriétaire les veut ici, ajouter `--accepter-les-changements`' % (nom, p['cle'], ', '.join(bouge)))
     for p in gardees:
-        f = os.path.join(SORTIE, '%s-pres-%s-v%d.txt' % (nom, p['cle'], p['version'])); sha = p['aPart'].get('sha256')
+        verifier_place(nom, p); f = os.path.join(SORTIE, '%s-pres-%s-v%d.txt' % (nom, p['cle'], p['version'])); sha = p['aPart'].get('sha256')
         if not os.path.exists(f): raise SystemExit('%s : intérieur à part %s : %s manque : le reprendre dans Git, ou, à la demande du propriétaire, `--pres --refaire-a-part %s`' % (nom, p['cle'], os.path.basename(f), p['cle']))
         if hashlib.sha256(open(f, 'rb').read()).hexdigest() != sha: raise SystemExit('%s : intérieur à part %s : %s n\'est pas le paquet de sa marque : le reprendre dans Git, ou, à la demande du propriétaire, `--pres --refaire-a-part %s`' % (nom, p['cle'], os.path.basename(f), p['cle']))
+        if not verrou(nom, p): raise SystemExit('%s : intérieur à part %s : %s manque : le reprendre dans Git' % (nom, p['cle'], os.path.relpath(chemin_verrou(nom, p['cle']), RACINE)))
     return [p['cle'] for p in gardees]
+
+
+def noter_verrou(nom, p):
+    ecrire(chemin_verrou(nom, p['cle']), json.dumps({'fiche': {k: v for k, v in p.items() if k != 'aPart'}, 'sources': sources(nom)}, ensure_ascii=False, indent=1) + '\n')
 
 
 def noter_a_part(nom, cle, sha):
@@ -180,6 +225,10 @@ def generer():
     os.makedirs(CATALOGUE, exist_ok=True)
     tous = fiches()
     verifier_chaine(tous); verifier_pres(tous)
+    # B1111 : le catalogue ne publie pas une place que le paquet d'un intérieur à part n'a pas
+    for nom, f in tous.items():
+        for p in f['paquet'].get('pres', []):
+            if 'aPart' in p: verifier_place(nom, p)
     for nom, f in tous.items():
         zone = {'nom': nom, 'version': f['paquet']['version'], **f['catalogue']}
         zone.update(engins(nom, f))

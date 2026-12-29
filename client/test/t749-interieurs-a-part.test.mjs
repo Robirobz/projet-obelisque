@@ -6,6 +6,7 @@ import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { isDeepStrictEqual } from 'node:util';
 import { deflateSync } from 'node:zlib';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 
@@ -26,6 +27,9 @@ function fautes(racine) {
       if ('metier' in p) l.push(`${p.cle} : métier`);
       if (!p.aPart.demande || !p.aPart.date) l.push(`${p.cle} : demande`);
       if (!fs.existsSync(q)) l.push(`${p.cle} : absent`); else if (sha(q) !== p.aPart.sha256) l.push(`${p.cle} : empreinte`);
+      // B1111 : son entrée est celle avec laquelle son paquet a été bâti
+      const v = path.join(dos, nom, `a-part-${p.cle}.json`), { aPart, metier, ...ici } = p;
+      if (!fs.existsSync(v)) l.push(`${p.cle} : verrou`); else if (!isDeepStrictEqual(lire(v).fiche, ici)) l.push(`${p.cle} : fiche`);
     }
   }
   return l;
@@ -39,13 +43,14 @@ it('les fiches publiées : chaque intérieur à part n\'a pas de métier, son pa
 function arbre(nom, f = () => {}) {
   const r = path.join(tmp, nom), paquet = path.join(r, 'client/public/zones/essai-pres-t-v1.txt'); ecrire(paquet, 'paquet de la boutique');
   const p = { cle: 't', version: 1, x: 0, y: 0, nx: 1, ny: 0, demi: 4, haut: 3, aPart: { demande: 'une autre vitrine', date: '2026-12-29', sha256: sha(paquet) } };
-  const fiche = { rang: 1, paquet: { version: 1, pres: [p] } }; f(p, paquet);
+  const { aPart, ...place } = p, verrou = path.join(r, 'tools/lieux/essai/a-part-t.json'); ecrire(verrou, { fiche: place, sources: {} });
+  const fiche = { rang: 1, paquet: { version: 1, pres: [p] } }; f(p, paquet, verrou);
   ecrire(path.join(r, 'tools/lieux/essai/fiche.json'), fiche); ecrire(path.join(r, 'tools/lieux/commun/metiers.json'), { boulangerie: { version: 1 } });
   return r;
 }
 const py = (racine, code) => spawnSync('python3', ['-c', `import sys; sys.path.insert(0, sys.argv[1]); import fiches as F\n${code}`, path.join(DEPOT, 'tools/lieux/commun')],
   { encoding: 'utf8', env: { ...process.env, LIEUX_RACINE: racine, PYTHONDONTWRITEBYTECODE: '1' } });
-const verifier = (r, refaire = '()') => py(r, `print(F.verifier_a_part('essai', F.fiche('essai'), ${refaire}))`);
+const verifier = (r, refaire = '()') => py(r, `print(F.verifier_a_part('essai', F.fiche('essai'), ${refaire}, True))`);
 
 describe('la règle, sur une fiche d\'essai', () => {
   const CAS = [
@@ -53,6 +58,9 @@ describe('la règle, sur une fiche d\'essai', () => {
     ['demande', p => { delete p.aPart.demande; }, /demande du propriétaire/],
     ['absent', (p, f) => fs.rmSync(f), /t : essai-pres-t-v1\.txt manque/],
     ['empreinte', (p, f) => fs.appendFileSync(f, 'x'), /n'est pas le paquet de sa marque/],
+    ['verrou', (p, f, v) => fs.rmSync(v), /a-part-t\.json manque/],
+    // B1111 : déplacée, élargie, rehaussée, tournée, ou un champ de plus : le paquet, lui, est resté celui d'avant
+    ['fiche', p => { p.x = 12; }, /\(x : 0 à la construction, 12 dans la fiche\).*--refaire-a-part t/],
   ];
   it('en règle : la boutique est gardée ; nommée, elle ne l\'est plus', () => {
     const r = arbre('bon'); expect(fautes(r)).toEqual([]);
@@ -62,6 +70,10 @@ describe('la règle, sur une fiche d\'essai', () => {
   it.each(CAS)('%s : l\'essai le voit, et l\'outil refuse', (nom, casser, message) => {
     const r = arbre(nom, casser); expect(fautes(r)).toEqual([`t : ${nom}`]);
     const q = verifier(r); expect(q.status).toBe(1); expect(q.stderr).toMatch(message);
+  });
+  it.each(['y', 'demi', 'haut', 'nx', 'version', 'octetsMax'])('fiche : `%s` changé, l\'outil refuse, et le catalogue aussi', champ => {
+    const r = arbre(`champ-${champ}`, p => { p[champ] = champ === 'nx' ? -1 : (p[champ] ?? 0) + 2; });
+    for (const q of [verifier(r), py(r, "F.verifier_place('essai', F.fiche('essai')['paquet']['pres'][0])")]) { expect(q.status).toBe(1); expect(q.stderr).toContain(`(${champ} : `); }
   });
   it('l\'empreinte s\'écrit dans la marque de la boutique nommée, et nulle part ailleurs', () => {
     const r = arbre('noter'), f = path.join(r, 'tools/lieux/essai/fiche.json');
@@ -137,9 +149,30 @@ describe.skipIf(!outils)('l\'outil entier, sur une copie du dépôt et des bouti
   }
   const mie = C => C.changer(BO, /'c-mie': \((\d+)/, (_, n) => `'c-mie': (${255 - n}`);
 
+  it('B1109, B1111 : rebâtir une boutique à part après un changement du métier, ou la déplacer, ne passe pas sans le dire', () => {
+    const C = copie('b1109'), f = C.paquet('une', 2); C.changer(PRES, 'A_PART = False', 'A_PART = True'); C.marquer('une', p => { delete p.metier; p.version = 2; });
+    let q = C.outil('--pres', '--refaire-a-part', 'une'); expect(q.status, q.stderr).toBe(0); const avant = fs.readFileSync(f);
+    // l'ordre seul, rien n'ayant changé : il passe, au même octet
+    q = C.outil('--pres', '--refaire-a-part', 'une'); expect(q.status, q.stderr).toBe(0); expect(fs.readFileSync(f).equals(avant)).toBe(true);
+    // B1111 : déplacée ou élargie, ni la coupe du lieu ni le catalogue ne la suivent sans que son paquet soit rebâti
+    const fiche = fs.readFileSync(C.fiche, 'utf8'); let tout = C.tout();
+    for (const champ of ['x', 'demi']) {
+      C.entrees(p => { if (p.cle === 'une') p[champ] += 0.5; });
+      for (const a of [['--pres'], ['--catalogue']]) { q = C.outil(...a); expect(q.status).toBe(1); expect(q.stderr).toContain(`intérieur à part une : son paquet n'a pas été bâti pour cette fiche (${champ} : `); }
+      expect(C.tout()).toEqual(tout); fs.writeFileSync(C.fiche, fiche);
+    }
+    // B1109 : une teinte du métier change ; son dehors aussi est à reprendre
+    mie(C); C.metiers(m => { m.version = V + 1; }); C.entrees(p => { if (p.metier) p.version = 2; });
+    tout = C.tout(); q = C.outil('--pres', '--refaire-a-part', 'une'); expect(q.status).toBe(1);
+    expect(q.stderr).toContain(`ont changé depuis son paquet : ${BO}.`); expect(q.stderr).toContain('--accepter-les-changements'); expect(C.tout()).toEqual(tout); expect(fs.readFileSync(f).equals(avant)).toBe(true);
+    q = C.outil('--pres', '--refaire-a-part', 'une', '--accepter-les-changements'); expect(q.status, q.stderr).toBe(0); expect(fs.readFileSync(f).equals(avant)).toBe(false); expect(fautes(C.r)).toEqual([]);
+    // le verrou est à jour : l'ordre seul repasse
+    q = C.outil('--pres', '--refaire-a-part', 'une'); expect(q.status, q.stderr).toBe(0);
+  }, 180_000);
+
   it('métier en nouvelle version et recette retouchée : la marquée reste à l\'octet près, jusqu\'à l\'ordre nommé ; altérée ou effacée, tout s\'arrête', () => {
     const C = copie('fige'), f = C.paquet('temoin'), avant = fs.readFileSync(f);
-    C.marquer('temoin', p => { p.aPart.sha256 = sha(f); }); C.changer(PRES, 'TEINTE = (60, 90, 70)', 'TEINTE = (120, 40, 30)'); mie(C); C.metiers(m => { m.version = V + 1; });
+    C.marquer('temoin'); const marquee = C.outil('--pres', '--refaire-a-part', 'temoin'); expect(marquee.status, marquee.stderr).toBe(0); expect(fs.readFileSync(f).equals(avant)).toBe(true); C.changer(PRES, 'TEINTE = (60, 90, 70)', 'TEINTE = (120, 40, 30)'); mie(C); C.metiers(m => { m.version = V + 1; });
     // T749 (relecture) : les adresses restées à leur version : rien n'est écrit, chacune est nommée
     let tout = C.tout(), q = C.outil('--pres'); expect(q.status).toBe(1); expect(q.stderr).toMatch(/havre : une \(v1, .*havre : deux \(v1, /); expect(C.tout()).toEqual(tout);
     C.entrees(p => { if (p.metier) p.version = 2; });
@@ -148,7 +181,9 @@ describe.skipIf(!outils)('l\'outil entier, sur une copie du dépôt et des bouti
     // toujours coupée du lieu, toujours au catalogue, sans la marque
     expect(q.stdout).toMatch(/cèdent \{'temoin': \{'havre-/); const cat = fs.readFileSync(path.join(C.r, 'shared/lieux/havre.ts'), 'utf8'); expect(cat).toContain('temoin'); expect(cat).not.toContain('aPart');
     expect(Object.keys(lire(path.join(C.r, 'tools/lieux/havre/empreinte.json')).pres)).toContain('havre-pres-temoin-v1.txt');
-    q = C.outil('--pres', '--refaire-a-part', 'temoin'); expect(q.status, q.stderr).toBe(0); expect(fs.readFileSync(f).equals(avant)).toBe(false); expect(q.stdout).not.toContain('à refaire');
+    // le métier a changé et la recette de la rue l'importe : l'ordre nommé seul ne suffit plus (B1109)
+    q = C.outil('--pres', '--refaire-a-part', 'temoin'); expect(q.status).toBe(1); expect(fs.readFileSync(f).equals(avant)).toBe(true);
+    q = C.outil('--pres', '--refaire-a-part', 'temoin', '--accepter-les-changements'); expect(q.status, q.stderr).toBe(0); expect(fs.readFileSync(f).equals(avant)).toBe(false); expect(q.stdout).not.toContain('à refaire');
     expect(C.entree('temoin').aPart.sha256).toBe(sha(f)); expect(fautes(C.r)).toEqual([]);
     fs.appendFileSync(f, 'A'); tout = C.tout(); C.changer(PRES, 'TEINTE = (120, 40, 30)', 'TEINTE = (20, 40, 130)');
     q = C.outil('--pres'); expect(q.status).toBe(1); expect(q.stderr).toContain('pas le paquet de sa marque'); expect(C.tout()).toEqual(tout);
