@@ -11,7 +11,7 @@ You build the inside of shops seen through their window, one task from `PLAN.md`
 2. List what makes the trade readable at a glance from 8 m, then at 3 m: five to eight signs (a café: zinc counter, coffee machine, bottles, stools, chalk board). Start from photos of real shops of the street when `docs/details-<place>.md` has them.
 3. Build **pieces at real size**, never a whole room: each address places and counts them along its own width. Room, floor and back wall stay at the address, painted with the trade's atlas.
 4. `git fetch origin`, then bake: a standard inside with `python3 tools/lieux/lieu.py --metier <trade>` (every shop of the trade), a special one with `python3 tools/lieux/lieu.py <place> --pres --refaire-a-part <key>`. Then photograph, criticise, correct. Two or three rounds are normal; look at each photo before the next change.
-5. Check: `npm run check -- --lieu <place>` and `npx vitest run t736 t737 t741 t758` in `client/`, `node test/docs.mjs`. Whole vitest: GitHub only.
+5. Check: `npm run check -- --lieu <place>` and `npx vitest run t736 t737 t741 t758 commerces` in `client/` (`commerces`: the simple fronts, which the new photo changes), `node test/docs.mjs`. Whole vitest: GitHub only.
 6. Write in `devantures-hd.md` (table of pieces with triangles and sizes, how to use them, flaws left), your row in `PLAN.md` (`review`, 600 characters at most), the detail in `PROGRESS.md`. Commit in French; push only if the brief says so.
 7. Reply in at most 12 lines: commit, figures measured, checks run and NOT run, absolute paths of the sheets (`<session scratchpad>/planches/<task>/`), doubts, decision needed.
 

@@ -9439,6 +9439,9 @@ Demande du propriétaire : que l'échange à 12 m se voie moins, sans alourdir l
 - **Défauts trouvés en regardant** : store pris pour la menuiserie (elle virait au rouge) ; normales des faces du dehors tournées vers le mur, donc bandeau violet au Pot-au-Feu ; moulure cuite en trait sombre sous LAND&DONKEYS et au-dessus d'EDENNE ; bandeau d'un autre ton que la carte du nom, à cause des couleurs des voisins mêlées par le WebP au ras de la tuile (lire 2,5 texels plus loin).
 - **Automatique** : `lieu.py --metier <métier>` ; une version en ligne dont le paquet change monte seule, en `--pres` aussi (ferme B1106). Essais `t749` (dernier) et `t758` : ce dernier tombe si seul le paquet du métier change, si le paquet du lieu est l'ancien, si une joue manque (les trois cassés exprès).
 - **Nuit** : tous les lieux sont fermés la nuit, aucune boutique n'est dessinée ; pas de photo possible.
+
+Au passage sur `main` (29 déc.), l'essai t553 prenait pour un nom un morceau de la photo du dedans de Paulo (rue du Havre, 61 cm derrière la glace, large comme un bandeau) et le disait caché par le mobilier. `noms` ne garde que ce qui est sur la façade ou devant : un rectangle écarté sur 204 dans les cinq lieux, et un écran posé devant un vrai nom fait toujours tomber l'essai. Les agents de l'intérieur et de la devanture HD lancent désormais aussi les essais `commerces`.
+
 ## T743 (29 déc.) : intérieur des devantures proches sans éclairage
 
 - `zones/pres-lumiere.ts` (nouveau) : gain du ciel par sommet, reflet figé du laiton, voile du ciel par boutique. `zones.ts` (`dedansPlat`) remplace la matière du seul maillage du dedans ; le ciel en petit (`CIEL_BAS`) est rempli par `decor/ciel.ts`. Paquets inchangés. Tableau des écarts et limites : `docs/lieux/devantures-hd.md`, « Intérieur sans éclairage ».
