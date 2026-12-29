@@ -107,3 +107,7 @@ Redans de (844 ; 1829) et (728 ; 1645) en pan coupé ; poteaux à 0,95 m ; rang�
 ## Mobilier remis (B1050, 28 déc., paquet v11)
 
 Un réverbère et une corbeille revenus (22 et 10, comme avant T710), la corbeille à 5,2 m de sa place. Restent ôtées : deux bornes sans passage de 0,95 m. Causes et règle : `maubeuge.md`, « Restes ».
+
+## T710, suites : « BUS », maisons distinctes (B950, B960, 29 déc., paquet v12)
+
+« BUS » peint six fois dans le couloir. `voisines_distinctes` "fronts" : 13 couples de maisons voisines du même dessin avant, aucun après, sans appel de plus. Pas vérifié : iPhone, temps d'image.

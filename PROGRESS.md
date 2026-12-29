@@ -8938,3 +8938,24 @@ Règles et chiffres : `docs/lieux/louvre.md`, « Rebâtir `louvre` ».
 - **Mesurer un retrait** : comparer deux chargements du jeu ne prouve rien (le témoin, même paquet deux fois, change jusqu'à 46 317 pixels). Il faut la même image, dessinée avec puis sans les triangles dans la même page.
 - **Code partagé** (`palais_louvre.py`, `vue_lointaine.py`, `caches.py`) : `carrousel`, `carree`, `galerie`, `rohan`, `rivoli` et `havre` bâtis avec l'ancien et le nouveau code sortent identiques à l'octet ; `caches.txt` de `havre` aussi.
 - **Pas vérifié** : iPhone, temps d'image, nuit, tests de rendu.
+
+## T710, suites / B1012, B960, B950 : plaques, « BUS », maisons distinctes, vitres de la gare (29 déc., builder-visual)
+
+- **B1012** : plaque lisse du n° 45 posée (`commun/plaque_mur.py`, pièce `plaques`), comme au n° 75 (`maubeuge3`) et au 586 G (`peletier`). Notables de `maubeuge2` regardés à la caméra du jeu : immeubles courants, raisons réécrites dans `notables.json`.
+- **B960** : `voisines_distinctes` "fronts" dans `fayette`, `peletier`, `maubeuge1`, `maubeuge3`, `maubeuge4` ; `variantes` dans `maubeuge4`. Couples de voisines du même dessin avant : 4, 7, 13, environ 7 ; `maubeuge4` n'avait pas de variantes. Après : aucun dans les six lieux.
+- **B950** : liste relue ligne par ligne ; clos ôtés, reste classé par ce qui se voit (`docs/lieux/maubeuge.md`). Corrigés : « BUS » (`profil.mot_bus`, six mots dans `maubeuge1`, deux dans `maubeuge2`, six dans `maubeuge3`) et les vitres bleu nuit de la gare (`gare_nord.py`, première teinte trop proche de la pierre à l'ombre, refroidie et foncée après capture).
+- **Paquets, avant → après** (octets ; téléchargés ; triangles au pire ; appels et textures inchangés) : `fayette` v16 1 547 296 → 1 547 272 ; 1 150 367 → 1 150 346 ; 44 189 → 44 187. `peletier` v14 1 493 568 → 1 494 136 ; 1 114 641 → 1 115 064 ; 41 177 → 41 205. `maubeuge1` v12 1 740 924 → 1 741 060 ; 1 300 418 → 1 300 414 ; 45 582 → 45 756. `maubeuge2` v12 1 512 424 → 1 519 820 ; 1 130 193 → 1 135 291 ; 38 691 → 39 135. `maubeuge3` v12 1 627 940 → 1 635 068 ; 1 214 511 → 1 220 401 ; 44 914 → 45 379. `maubeuge4` v9 1 669 812 → 1 677 612 ; 1 246 445 → 1 252 303 ; 48 741 → 49 637.
+- **`opera` v14** : montre `fayette` de loin ; seule `loin-fayette-volumes` change. Rebâtis en chaîne (`--tours`), les sept paquets sont stables en un tour.
+- **Code partagé** : `havre` (constructeur `croisee`) bâti avec l'ancien et le nouveau code sort identique à l'octet. Mais le paquet commité de `havre` v21, comme celui de `haussmann` v21, ne se refait pas à l'identique, même avec l'ancien code : B1078.
+- **Essai** : `t710-maubeuge.test.mjs`, 12 cas ; 11 échouaient sur les anciens paquets.
+- **Pas vérifié** : iPhone, temps d'image, nuit, rendu (`regression`, `ab`, `perf`, `multi`).
+## T580 / sphinx, B1072, B818 : `galerie` v8, colonne vue du jardin, sortie des bassins (29 déc., builder-visual)
+
+- **Sphinx de Sébastopol** : un seul en place, (795,9 ; -160,3), vers l'est. `galerie` v7 à v8 : 57 928 à 59 675 triangles au pire (60 000), 38 appels sur 40, 1 561 884 à 1 611 584 octets. `louvre`, `carrousel`, `quai` et `tuileries` pas rebâtis. Le reste, avec les limites : `docs/lieux/louvre.md`.
+- **B1072** : la colonne est dans `lointain-ville` (`castiglione`, `decor/vendome-loin.ts`), pas dans le paquet du jardin. Vues (404 ; 150) et (409 ; 150) : 38 et 40 appels, 128 637 et 129 107 triangles. Piège : la rue ouverte montrait le pignon nu de `rivoli-loin` devant le ciel, d'où les façades sur rue. Les anciens îlots tirent toujours leurs hasards, sinon toute la ville lointaine change.
+- **B818** : après la poussée ordinaire, qui est encore dans l'eau marche vers le bord libre le plus proche. Au plus 164 pas (2,7 s) aux Tuileries, 102 à `carrousel`, 22 à `rondpoint`. Au bord du grand bassin, 1,53 µs par pas ; en en sortant, 0,77 ms (médianes, Node, sur la machine de travail). Au `rondpoint` et au `louvre`, de grandes boîtes rendent au bord d'un coup (4,7 m et 11,2 m) : c'est la poussée d'avant, inchangée.
+- **Engins** : `trottinette.ts` sondait les places avec `collideStatics` ; il prend `pousserHors`, la poussée seule. `t930-bassins` fait de même pour son essai « pleins », qui parle des boîtes et non de la sortie. Un engin retombé au milieu du grand bassin y restait : il rebondit dehors, recherche portée de 30 à 36 m (`rebondir`).
+- **Essais neufs** : `t580-sphinge`, `t580-castiglione`, `t580-bassins` (7 échecs sur 9 sans la sortie à pied).
+- **Page** : 4 345 223 à 4 347 321 octets.
+- **Pas vérifié** : iPhone, temps d'image, plusieurs téléphones, tests de rendu.
+- **Vu dans le jeu** (sonde courte) : posée en (246 ; 4), la joueuse court vers le nord et s'arrête en (246 ; 33,3), derrière la margelle. Elle court à la surface de l'eau : ni éclaboussure, ni enfoncement.

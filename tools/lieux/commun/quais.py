@@ -154,6 +154,16 @@ class Quais:
         x, y = J(X, Y)
         for e, z0, z1, c in ((0.36, 0.0, 0.42, PIERRE), (0.2, 0.42, 0.62, PALE), (0.0, 0.62, 3.0, PIERRE), (0.16, 3.0, 3.18, PALE), (0.3, 3.18, 3.42, PALE)): M.bloc(x - 1.45 - e, y - 1.2 - e, x + 1.45 + e, y + 1.2 + e, z + z0, z + z1, c)
 
+    def pile_sphinge(self, P, F):
+        """Pile d'angle de la terrasse, au débouché de l'avenue du Général-Lemonnier, et la sphinge de Sébastopol dessus (T580) ; rend l'œuvre et sa bascule."""
+        X0, X1, Y0, Y1 = 794.8, 797.0, -161.1, -159.5; C = [(X0, -159.8), (X0, Y0), (X1, Y0), (X1, Y1), (X0, Y1)]
+        for a, b in zip(C, C[1:]): f = RU.Pan(J(*a), J(*b)); P.lame(f, 0, f.L, 0, 0, 5.3, 0, 'mur', (0.02, 0, 0.02 + f.L / 8, 1)); P.lame(f, -0.08, f.L + 0.08, 0, 0.08, 0.66, 0.08, 'mur', (0, 0, 0.3, 0.15))
+        x, y = J((X0 + X1) / 2, (Y0 + Y1) / 2); l, L = (Y1 - Y0) / 2, (X1 - X0) / 2
+        clair = (228, 219, 199)
+        for e, z0, z1 in ((0.08, 0.62, 0.66), (0.08, 5.3, 5.42), (0.15, 5.42, 5.6), (-0.12, 5.6, 5.86), (-0.06, 5.86, 5.94)): F.bloc(x - l - e, y - L - e, x + l + e, y + L + e, z0, z1, clair)
+        F.bloc(x - 0.45, y - 0.94, x + 0.45, y + 0.94, 5.94, 6.03, clair); self.solide((X0 + X1) / 2, (Y0 + Y1) / 2, L + 0.08, l + 0.08, 'zone-socle', 7.6)
+        return ('sphinge', lambda n: lambda t: self.statue(t, 'sphinge', 0.0, 0.0, 6.02, math.pi / 2, n, (0.88, 0.84, 0.75)), (x, y), 28)
+
     # --------------------------------------------------------------- sculptures
     def statue(self, m, nom, x, y, z, rot, niveau, teinte=(0.62, 0.57, 0.48), ech=1.0, plat=1.0):
         """Verse une sculpture dans un maillage de couleurs, tournée et posée (repère du lieu)."""
@@ -381,7 +391,7 @@ class Quais:
         def carpeaux(n): return lambda t: (self.statue(t, 'flore', 0.05, 0.0, 17.75, 0, n), [self.statue(t, s, 0.9, y, 26.0, r, n, ech=1.0) for s, y, r in (('science', -3.4, -math.pi / 2), ('agriculture', 3.4, math.pi / 2))], self.statue(t, 'france', 0.7, 0.0, 26.75, 0, n))
         ab_, in_ = J(1050.6, -176.6), J(1088.8, -173.0)
         def petitot(n): o = J(1070.0, -172.0); return lambda t: (self.statue(t, 'abondance', ab_[0] - o[0], ab_[1] - o[1], 3.42, math.pi, n), self.statue(t, 'industrie', in_[0] - o[0], in_[1] - o[1], 3.42, math.pi, n), self.statue(t, 'genie', Z[0] - o[0], Z[1] - o[1], 10.5, math.pi / 2, n, bronze))
-        self.oeuvres = [('flore', carpeaux, (A[0], A[1]), 95), ('petitot', petitot, J(1070.0, -172.0), 70)]; self.socle(Q, 1050.6, -176.6); self.socle(Q, 1088.8, -173.0); [self.solide(X, Y, 1.7, 1.85, 'zone-socle', 7.0) for X, Y in ((1050.6, -176.6), (1088.8, -173.0))]
+        self.oeuvres = [('flore', carpeaux, (A[0], A[1]), 95), ('petitot', petitot, J(1070.0, -172.0), 70), self.pile_sphinge(P, F)]; self.socle(Q, 1050.6, -176.6); self.socle(Q, 1088.8, -173.0); [self.solide(X, Y, 1.7, 1.85, 'zone-socle', 7.0) for X, Y in ((1050.6, -176.6), (1088.8, -173.0))]
         for s, X, Y in (('seine', 1064.0, -302.0), ('ville-de-paris', 1100.0, -298.0)): self.socle(Q, X, Y); x, y = J(X, Y); self.statue(M, s, x, y, 3.42, 0.0, 1)
         for X in (926.2, 935.3): Y = float(interp([(923.8, -147.0), (937.7, -145.4)], X)) - 1.5; x, y = J(X, Y); F.bloc(x - 1.2, y - 0.62, x + 1.2, y + 0.62, SLAB_H, 1.1, PIERRE); F.bloc(x - 1.28, y - 0.7, x + 1.28, y + 0.7, 1.1, 1.24, PALE); self.statue(M, 'lion', x, y, 1.24, 0, 0, vert); self.solide(X, Y, 0.75, 1.3, 'zone-socle', 3.0)
         RI.souder(F, M)
@@ -392,6 +402,7 @@ class Quais:
         self.solide(839.55, -162.6, 5.85, 0.95, 'zone-facade', 17.0)                # avant-corps de Flore
         B_ = [v for u, r_ in PASSAGES for v in (u - r_, u + r_)]
         for u, v in zip(B_[1::2], B_[2::2]): a, b_ = LOUVRE.jeu(u, BOUT + 1.95), LOUVRE.jeu(v, BOUT + 1.95); m_ = ((a[0] + b_[0]) / 2, (a[1] + b_[1]) / 2); self.solide(*m_, math.dist(a, b_) / 2, 3.0, 'zone-facade', 9.0, math.atan2(b_[1] - a[1], b_[0] - a[0]))
+        self.solide(*LOUVRE.jeu(-121.5, BOUT + 0.9), 0.45, 1.9, 'zone-facade', 9.0, LOUVRE.a)                # jambage est du dernier passage, dont le nu vient du Louvre (T580)
         # fossé de l'aile de Flore : muret et grille basse, sur la matière mélangée de la grille du jardin (B886, B1039) : coupée, elle partait en tirets
         C = [(852.5, -162.3), (859.8, -163.2), (914.3, -157.4), (914.7, -146.8)]; u0 = 0.0
         for a, b in zip(C, C[1:]): R = Repere(F, *J(*a), math.atan2(J(*b)[1] - J(*a)[1], J(*b)[0] - J(*a)[0])); l = math.dist(a, b); R.bloc(0, -0.2, l, 0.2, 0, 0.5, PIERRE, 'sn'); R.bloc(0, -0.24, l, 0.24, 0.5, 0.6, PALE, 'hsn'); p, q = J(*a), J(*b); self.fer.cloture(p, q, 0.6, 1.7, ((q[1] - p[1]) / l, (p[0] - q[0]) / l), u0, True); u0 += l; self.cloison(a, b, 0.22, 'zone-grille', 1.7)

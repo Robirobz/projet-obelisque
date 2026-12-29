@@ -4,7 +4,7 @@ import path from 'node:path';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { deBase64, decompresser, lirePaquet } from '../src/zones/paquet';
 import { DEFAULT_CAR, makeCar, stepCar } from '@shared/car';
-import { collideStatics, DEFAULT_WALKER, makeWalker, stepWalker } from '@shared/walker';
+import { collideStatics, DEFAULT_WALKER, makeWalker, pousserHors, stepWalker } from '@shared/walker';
 import { G_VELO, GENRES } from '@shared/montures';
 import { M_ROULE, makeMonture, pasTrott } from '@shared/trottinette';
 import { hauteurPente, PENTES } from '@shared/pentes';
@@ -59,7 +59,7 @@ describe('bassins du Louvre (B930)', () => {
       for (let x = Math.min(...xs); x < Math.max(...xs); x += 0.2) for (let y = Math.min(...ys); y < Math.max(...ys); y += 0.2) {
         if (dedans(P, x, y) < 0.05) continue;
         const w = makeWalker(x, y);
-        collideStatics(w);
+        pousserHors(w);
         n++;
         // un engin qui retombe ne s'y croit posé que si les poussées le laissent à moins de 25 cm (trottinette.ts, RENTRE)
         if (Math.hypot(w.x - x, w.y - y) <= 0.25 && dedans(P, w.x, w.y) > -0.2) restes++;

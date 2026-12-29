@@ -121,3 +121,10 @@ Redan de (950 ; 2057) corrigé ; poteaux à 0,95 m ; six voitures à 0,10 m sur 
 ## Mobilier remis (B1050, 28 déc., paquet v11)
 
 Une corbeille revenue à sa place (9, comme avant T710) ; un arceau de plus (16), d'où `style.arceaux` à 13 : au plafond de 12, un arceau gagné en tête de liste faisait tomber le dernier groupe de quatre. Restent ôtées : trois bornes. Causes et règle : `maubeuge.md`, « Restes ».
+
+## T710, suites : plaque, notables regardés, « BUS » (B1012, B950, 29 déc., paquet v12)
+
+- **N° 45, Publi Provence** : plaque de laiton de 50 × 36 cm entre 1,42 et 1,78 m, interphone dessous, à droite de la porte ; lisse, le nom ne s'écrit pas (pièce `plaques`, `fiche.md`). Vue à la caméra du jeu depuis la chaussée, à 6 et 9 m.
+- **Notables regardés en jeu** (quatre vues) : la bibliothèque Valeyre, le conservatoire et l'hôtel (devanture « Hôtel de Paris ») sont des immeubles courants ; la Cité Napoléon ne se voit pas de la rue. Aucun ne demande de modèle (`notables.json`).
+- **« BUS »** peint deux fois dans le couloir (`profil.mot_bus`), dans le sens où l'on y roule.
+- `voisines_distinctes` y était déjà. Pas vérifié : iPhone, temps d'image.

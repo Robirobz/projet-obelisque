@@ -111,3 +111,7 @@ Redan du carrefour (766 ; 1498) en pan coupé ; poteaux à 0,95 m ; rangées gar
 ## Mobilier remis (B1050, 28 déc., paquet v13)
 
 Un réverbère et une corbeille revenus (21 et 7, comme avant T710). Restent ôtées : une borne sans passage de 0,95 m et la voiture à 0,90 m sur le trottoir. Causes et règle : `maubeuge.md`, « Restes ».
+
+## T710, suites : plaque et maisons distinctes (B950, B960, 29 déc., paquet v14)
+
+Au « 586 G » (736,9 ; 1581,4), plaque blanche lisse de l'administration à côté de la porte. `voisines_distinctes` "fronts" : 7 couples de maisons voisines du même dessin avant, aucun après. Notre-Dame-de-Lorette ne se voit pas de (685 ; 1424), cap 99,5. Pas vérifié : iPhone, temps d'image.
