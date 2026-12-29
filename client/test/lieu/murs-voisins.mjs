@@ -1,6 +1,7 @@
 // T715 : les murs d'un lieu restés debout dans la rue d'un autre. Un voisin ferme ses rues de côté, dessine ses fonds et sa vue lointaine là où
 // personne n'allait ; quand un lieu s'ouvre à cet endroit, ce dessin barre la rue et on passe au travers. Rien ici ne dépend d'un lieu.
 import fs from 'node:fs';
+import { GARDE } from '../../src/zones/annexes';
 import { boiteAire, cleAnnexe, nomPaquet, paquetAnnexe } from '@shared/zones';
 import { deBase64, decompresser, lirePaquet } from '../../src/zones/paquet';
 
@@ -18,7 +19,7 @@ export async function mursDe(cat) {
     if (m.modele || !NOMS.test(m.nom)) return;
     const P = m.att.position.a, I = m.idx, coupes = m.coupes ?? []; let k = 0;
     for (const [cle, n] of [['', I.length / 3 - coupes.reduce((s, c) => s + c[1], 0)], ...coupes]) {
-      const parti = voisin ?? (cat.annexes ?? []).find(a => cle === cleAnnexe(a) || cle.startsWith(cleAnnexe(a) + '/'))?.voisin ?? '';
+      const parti = voisin ?? (cat.annexes ?? []).find(a => cle === cleAnnexe(a) || cle.startsWith(cleAnnexe(a) + '/'))?.voisin ?? (cle.endsWith(GARDE) ? cle.slice(0, -GARDE.length) : '');
       for (const fin = k + n; k < fin; k++) { const s = coupeHaute([0, 1, 2].map(j => { const i = 3 * I[3 * k + j]; return [P[i], -P[i + 2], P[i + 1]]; })); if (s) T.push({ nom: m.nom, voisin: parti, s }); }
     }
   };

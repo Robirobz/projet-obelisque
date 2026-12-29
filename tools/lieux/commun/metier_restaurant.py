@@ -266,6 +266,8 @@ def appliques(depart, l, sauf=()):
 
 
 # la boutique modèle, 8,4 m : toutes les pièces y sont, c'est là que leur lumière est cuite
+SIEGES = {'chaise': (0, 1)}  # la sonde : de quel côté on s'y assoit, à 0° ; None : sans dossier
+MURALES = ('applique', 'cadre-1', 'cadre-2', 'cadre-3')  # la sonde : le dos au mur
 MODELE = [
     *dresser(1.15, -0.6, 'table-vichy', 'couvert-1', 'couvert-2', (('carafe', 0.0, -0.12), ('pain', 0.0, 0.17))), *dresser(3.0, -0.6, 'table-nappe', 'couvert-3', 'couvert-4', (('bouteille', 0.0, -0.13), ('epices', 0.02, 0.06), ('bougie', -0.02, 0.2))),
     *dresser(4.85, -0.6, 'table-bois', 'couvert-2', 'couvert-3', (('bougie', 0.0, 0.05),)), ('table-ronde', 7.4, -0.6, SOL), ('epices', 7.4, -0.6, T), *dresser(1.5, -2.05, 'table-nappe', 'couvert-4', 'couvert-1', chaises=(0, 0)), *dresser(3.3, -2.05, 'table-vichy', chaises=(0, 0)),
@@ -328,12 +330,12 @@ def modele():
 # T776 : les boutiques de démonstration du banc (banc_metier.py) ; `modele()` ne les lit pas, le paquet n'en dépend pas
 DEMOS = {
     'etroite': dict(largeur=4.5, porte=(3.2, 4.3), salle=dict(banquettes=((0.15, 2.9),)), pieces=[
-        *dresser(0.9, -0.6, 'table-vichy', 'couvert-1', 'couvert-2', (('carafe', 0.0, -0.12),)), *dresser(2.35, -0.6, 'table-bois', 'couvert-3', None, (('bougie', 0.0, 0.05),)),
-        *dresser(1.6, -2.05, 'table-nappe', 'couvert-4', 'couvert-1', chaises=(0, 0)), ('suspension', 0.9, -0.75, 1.95), ('suspension', 2.35, -0.75, 1.95),
+        *dresser(0.92, -0.6, 'table-vichy', 'couvert-1', 'couvert-2', (('carafe', 0.0, -0.2),)), *dresser(2.4, -0.6, 'table-bois', None, 'couvert-3', (('bougie', -0.09, 0.05),), chaises=(0, 1)),
+        *dresser(1.6, -1.98, 'table-nappe', 'couvert-4', 'couvert-1', chaises=(0, 0)), ('suspension', 0.92, -0.75, 1.95), ('suspension', 2.4, -0.75, 1.95),
         *appliques(0.0, 3.0), ('cadre-1', 0.07, -1.2, 1.75, 90), ('cadre-3', 4.43, -1.0, 1.75, -90)]),
     'large': dict(largeur=11.0, porte=(0.45, 1.75), salle=dict(banquettes=((2.0, 5.2),), comptoir=(6.8, 10.6)),
         lampes=[*LAMPES, (9.3, -0.75, 2.0, 0.85), (10.2, -1.95, 2.3, 0.75), (9.6, -2.75, 1.95, 0.5)], pieces=[
-        *dresser(3.0, -0.6, 'table-nappe', 'couvert-1', None, (('bouteille', 0.0, -0.13),), chaises=(1, 0)), ('table-ronde', 5.9, -0.6, SOL), ('epices', 5.9, -0.6, T),
+        *dresser(3.0, -0.6, 'table-nappe', 'couvert-1', None, (('bouteille', 0.08, -0.17),), chaises=(1, 0)), ('table-ronde', 5.9, -0.6, SOL), ('epices', 5.9, -0.6, T),
         *[('suspension', s, -0.75, 1.95) for s in (3.0, 5.9, 9.4)], *appliques(0.0, 4.0), ('cadre-1', 10.93, -1.0, 1.75, -90), ('chevalet', 8.3, -1.35, SOL),
         ('machine-cafe', 9.9, -1.95, C), ('bouteilles-1', 7.4, -1.95, C), ('verres', 8.0, -1.82, C), ('tireuse', 8.7, -1.9, C)]),
 }
