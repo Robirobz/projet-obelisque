@@ -15,9 +15,9 @@ import { caracteres } from './caracteres';
 import { camera, peds, people, scene, shown, SLOT_PED } from './monde';
 
 const PORTEE_SON = 14;
-const bulle = buildBulle(scene), qui = Object.keys(ALLURES).map(Number).filter(n => ALLURES[n].objets), majs: ReturnType<NonNullable<(typeof ALLURES)[number]['objets']>>[] = [];
-const objets = buildObjets(scene, qui.map(n => a => { majs.push(ALLURES[n].objets!(a)); })), os = lecteur((i, b, o, r) => people.os(i, b, o, r));
-const pres = new Uint8Array(qui.length), dernier = new Int16Array(caracteres.c.length), tete = new THREE.Vector3(), M = new THREE.Matrix4(), repos = new THREE.Vector3();
+const bulle = buildBulle(scene), qui = Object.keys(ALLURES).map(Number).filter(n => ALLURES[n].objets), majs: ReturnType<NonNullable<(typeof ALLURES)[number]['objets']>>[] = [], fixes: ReturnType<NonNullable<(typeof ALLURES)[number]['fixes']>>[] = [];
+const objets = buildObjets(scene, qui.map(n => a => { majs.push(ALLURES[n].objets!(a)); fixes.push(ALLURES[n].fixes?.(a) ?? (() => {})); })), os = lecteur((i, b, o, r) => people.os(i, b, o, r));
+const pres = new Uint8Array(qui.length), enPlace = new Uint8Array(qui.length), dernier = new Int16Array(caracteres.c.length), tete = new THREE.Vector3(), M = new THREE.Matrix4(), repos = new THREE.Vector3();
 
 /** Ajoute à la pose du promeneur i le geste du personnage qu'il joue. */
 export function poseCaractere(i: number, q: Pose): void {
@@ -29,6 +29,8 @@ export function renderAllures(dt: number): void {
   for (const r of RANGS) { let h = null; if (la) for (const c of caracteres.c) if (c.rang === r) h = ALLURES[c.qui]?.habit ?? null; people.habiller(SLOT_PED + r, h); }
   for (let k = 0; k < qui.length; k++) {
     const c = caracteres.c[qui[k]], slot = SLOT_PED + c.rang, lot = objets.lots[k]; lot.vider();
+    enPlace[k] = la && aPortee(hypot(c.poste.x - camera.position.x, c.poste.y + camera.position.z), enPlace[k] === 1) ? 1 : 0;
+    if (enPlace[k]) fixes[k](c);
     const p = la && c.rang >= 0 && shown(c.rang) ? peds[c.rang] : null, corps = p ? people.habille(slot) : -1;
     pres[k] = p && corps >= 0 && aPortee(hypot(p.st.x - camera.position.x, p.st.y + camera.position.z), pres[k] === 1) ? 1 : 0;
     if (!pres[k] || !os.lire(slot)) continue;

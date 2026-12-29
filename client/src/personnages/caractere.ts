@@ -76,7 +76,7 @@ export const caractere: FabriqueCouche = k => {
           const [th, ca, ft] = JAMBES[j], l = (P[ca].distanceTo(P[th]) + P[ft].distanceTo(P[ca])) * 0.995, f = cib[j].copy(P[ft]), x = f.x - P[th].x + m, z = f.z - P[th].z;
           bas = Math.max(bas, P[th].y - f.y - Math.sqrt(Math.max(1e-4, l * l - x * x - z * z)));
         }
-        for (let b = 1; b < P.length; b++) { P[b].x -= m; P[b].y -= bas; }
+        for (let b = 0; b < P.length; b++) { P[b].x -= m; P[b].y -= bas; }
         for (let j = 0; j < 2; j++) chevilleVers(R, P, Q, JAMBES[j], cib[j]);
       } },
     ],

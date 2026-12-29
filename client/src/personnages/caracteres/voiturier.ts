@@ -14,7 +14,8 @@ const jointes = (p: Posture): void => { droite(p, 0.24, 0.99, -0.03, 0.7); gauch
 const droit: Geste = (p, _tg, t) => { jointes(p); buste(p, -0.05); tete(p, -0.1, 0.22 * Math.sin(t * 0.4)); };
 
 const gestes: Record<number, Geste> = {
-  [G.REPOS]: p => { dansLeDos(p); buste(p, -0.03); },
+  // le bras droit tenu le long du manteau, même en marchant : lâché puis repris, il sauterait
+  [G.REPOS]: p => { dansLeDos(p); droite(p, 0.06, 0.9, 0.27, 0.2); buste(p, -0.03); },
   [G.DROIT]: droit,
   // plié en deux, les deux mains sur un bord qu'il est seul à voir : il tire, il lisse
   [G.TAPIS]: (p, tg) => { const k = sm(0, 0.5, tg) * (1 - sm(2.4, 2.9, tg)), s = Math.sin(tg * 6); recul(p, 0.2 * k); droite(p, 0.3 + 0.2 * k, 1 - 0.58 * k, 0.2 + 0.07 * s, 0.3, 0, 0.3); gauche(p, 0.3 + 0.2 * k, 1 - 0.58 * k, 0.2 - 0.07 * s, 0.3, 0, 0.3); buste(p, 1.15 * k); tete(p, 0.1 * k); },
@@ -22,16 +23,16 @@ const gestes: Record<number, Geste> = {
   [G.SIFFLET]: (p, tg) => { droite(p, 0.235, 1.53, 0.02, 0.75, 0, 0.3); gauche(p, 0.26, 1.84, 0.3 + 0.09 * Math.sin(tg * 9), 0.5); buste(p, -0.08); tete(p, -0.08); },
   [G.COURBETTE]: (p, tg) => { const k = sm(0, 0.5, tg) * (1 - sm(1.15, 1.6, tg)); dansLeDos(p); droite(p, 0.24 + 0.06 * k, 1.0 + 0.04 * k, -0.08 + 0.3 * (1 - k), 0.7); recul(p, 0.17 * k); buste(p, 0.95 * k); tete(p, 0.2 * k); },
   // la portière à sa droite, l'autre main montre le chemin
-  [G.PORTIERE]: (p, tg) => { const k = sm(0.3, 0.8, tg); droite(p, 0.34, 1.08, 0.3, 0.4); gauche(p, 0.2 + 0.12 * k, 1.05, 0.2 + 0.4 * k, 0.2, -1.3 * k); recul(p, 0.05 * k); buste(p, 0.24 * k, 0, -0.06 * k); tete(p, -0.08, 0.35 * k); },
+  [G.PORTIERE]: (p, tg) => { const k = sm(0.3, 0.8, tg); droite(p, 0.34, 1.08, 0.3, 0.4); gauche(p, 0.2 + 0.12 * k, 1.05, 0.2 + 0.4 * k, 0.2, 1.3 * k); recul(p, 0.05 * k); buste(p, 0.24 * k, 0, -0.06 * k); tete(p, -0.08, 0.35 * k); },
   [G.DEMI]: (p, tg) => { const k = sm(0, 0.35, tg) * (1 - sm(0.9, 1.4, tg)); jointes(p); recul(p, 0.06 * k); buste(p, 0.38 * k - 0.05 * (1 - k)); tete(p, 0.12 * k - 0.1 * (1 - k)); },
   // les deux doigts au bout du bras tendu, sur le guidon ; le nez pincé, le visage ailleurs
   [G.DEUX_DOIGTS]: (p, tg) => { const k = sm(0.1, 0.7, tg); recul(p, 0.1 * k); droite(p, 0.45 + 0.24 * k, 1.12, 0.14, 0.2, 0, 0.35); gauche(p, 0.24, 1.52, 0.1 * k, 0.8, 0, 0.3); buste(p, 0.2 * k, 0.3 * k); tete(p, -0.22 * k, 0.5 * k, -0.1 * k); },
   // il découvre les souliers, remonte jusqu'aux yeux
-  [G.CHAUSSURES]: (p, tg) => { const k = sm(0, 0.35, tg) * (1 - 0.7 * sm(1, 1.4, tg)); dansLeDos(p); droite(p, 0.12, 1.0, 0.26, 0.9); buste(p, 0.32 * k); tete(p, 0.5 * k, 0, 0.14); },
+  [G.CHAUSSURES]: (p, tg) => { const k = sm(0, 0.35, tg) * (1 - 0.7 * sm(1, 1.4, tg)); dansLeDos(p); droite(p, 0.12, 1.0, 0.26, 0.9); buste(p, 0.32 * k); tete(p, 0.32 * k, 0, 0.14); },
   // un doigt sur la tôle, puis sous les yeux
   [G.DOIGT_GANT]: (p, tg) => { const k = sm(0.9, 1.35, tg), g = sm(0.25, 0.9, tg); dansLeDos(p); droite(p, 0.5 - 0.23 * k, 0.94 + 0.49 * k, 0.24 * (1 - g) * (1 - k) + 0.03, 0.3 + 0.4 * k, -0.6 * k, -0.2 * (1 - k)); buste(p, 0.42 * (1 - k) - 0.04 * k, 0.12 * (1 - k)); tete(p, 0.12 + 0.1 * k, 0, 0.16 * k); },
   // le mouchoir au bout de la main gauche essuie l'index droit
-  [G.MOUCHOIR]: (p, tg) => { const s = Math.sin(tg * 13) * sm(0.4, 0.6, tg); droite(p, 0.27, 1.27, 0.03, 0.7, -0.4, 0); gauche(p, 0.3, 1.3 + 0.035 * s, 0.02, 0.8, 0, 0.4); buste(p, 0.04); tete(p, 0.3, 0, 0.1); },
+  [G.MOUCHOIR]: (p, tg) => { const s = Math.sin(tg * 13) * sm(0.4, 0.6, tg); droite(p, 0.27, 1.27, 0.03, 0.7, -0.4, 0); gauche(p, 0.3, 1.3 + 0.035 * s, 0.02, 0.8, 0, 0.4); buste(p, 0.04); tete(p, 0.14, 0, 0.1); },
   // le chapeau sur le cœur, comme à un enterrement
   [G.CHAPEAU]: (p, tg) => { const k = chapeauEnMain(G.CHAPEAU, tg), b = sm(0.9, 1.5, tg) * (1 - sm(2.9, 3.3, tg)); dansLeDos(p); droite(p, 0.17 + 0.08 * k, 1.68 - 0.44 * k, 0.17 - 0.2 * k, 0.8, 0, 0.3 * k); buste(p, 0.14 * b); tete(p, 0.5 * b); },
   // tiré à quatre épingles : les revers, puis le menton
@@ -71,7 +72,10 @@ export const voiturier: Allure = {
     const tache = a.objet(colored([[new THREE.SphereGeometry(0.017, 7, 5), 0x1d1a17]]));
     const mou = new THREE.PlaneGeometry(0.17, 0.2, 5, 5), pos = mou.getAttribute('position'); for (let i = 0; i < pos.count; i++) { const y = 0.1 - pos.getY(i); pos.setXYZ(i, pos.getX(i) * (0.25 + 3.6 * y), -y, 0.02 * Math.sin(pos.getX(i) * 60) * (0.3 + 4 * y)); } mou.computeVertexNormals();
     const linge = a.objet(colored([[mou, 0xffffff]]));
-    a.vetement({ large: 17, haut: 8, os: OS_PAN, coudre: pan(17, 8, 0.4, 0.045), couleur: (_i, j) => j === 7 ? 0x3d0c15 : DRAP });
+    const devant = pan(17, 8, 0.4, 0.045);
+    a.vetement({ large: 17, haut: 8, os: OS_PAN, coudre: devant, couleur: (_i, j) => j === 7 ? 0x3d0c15 : DRAP });
+    // le galon de la fermeture, tout le long du pan
+    a.vetement({ large: 2, haut: 8, os: OS_PAN, couleur: () => OR, coudre: (m, i, j, o, w) => { devant(m, 8, j, o, w); o.x += 0.006; o.z = (i - 0.5) * 0.022; } });
     for (const cote of [true, false]) {
       a.vetement({ large: 9, haut: 10, os: cote ? [B.upperarm_r, B.lowerarm_r] : [B.upperarm_l, B.lowerarm_l], coudre: manche(9, 10, cote), couleur: (_i, j) => j >= 8 ? OR : DRAP });
       // l'épaulette, à plat sur l'épaule

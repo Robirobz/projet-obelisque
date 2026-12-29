@@ -12,18 +12,18 @@ import { brasVitre, enfonce, TOIT, vitre, volee } from './taxi-regles';
 
 /** Bassin en retrait quand il s'adosse (m) : du poste à la portière. */
 const ADOS = 0.3;
-const croises = (p: Posture): void => { droite(p, 0.155, 1.21, -0.17, 0.6, 0, 0.3); gauche(p, 0.19, 1.14, -0.15, 0.6, 0, 0.2); };
+const croises = (p: Posture): void => { droite(p, 0.24, 1.24, -0.1, 1, -0.8, 0); gauche(p, 0.285, 1.17, -0.1, 1, -0.8, 0); };
 const hanche = (p: Posture, main: typeof droite): void => main(p, 0.03, 1.0, 0.24, 1.2, 0.5);
-const adosse: Geste = (p, _tg, t) => { recul(p, ADOS); croises(p); buste(p, -0.15, 0, 0.03); tete(p, 0.05, 0.35 * Math.sin(t * 0.45)); };
+const adosse: Geste = (p, _tg, t) => { recul(p, ADOS); croises(p); buste(p, -0.12, 0, 0.03); tete(p, 0.04, 0.35 * Math.sin(t * 0.45)); };
 let aDroite = true;
 
 const gestes: Record<number, Geste> = {
   [G.REPOS]: p => hanche(p, gauche),
   [G.ADOSSE]: adosse,
   // toujours adossé : la montre sous le nez, tapotée du doigt
-  [G.MONTRE]: (p, tg) => { recul(p, ADOS); gauche(p, 0.27, 1.27, -0.05, 0.9, 0.6); droite(p, 0.31, 1.32 + 0.03 * Math.max(0, Math.sin(tg * 9)), 0.0, 0.7, 0, 0.5); buste(p, -0.08); tete(p, 0.42, 0.12); },
+  [G.MONTRE]: (p, tg) => { recul(p, ADOS); gauche(p, 0.27, 1.27, -0.05, 0.9, 0.6); droite(p, 0.31, 1.32 + 0.03 * Math.max(0, Math.sin(tg * 9)), 0.0, 0.7, 0, 0.5); buste(p, -0.08); tete(p, 0.26, 0.12); },
   // il gonfle, puis tout retombe
-  [G.SOUPIR]: (p, tg) => { const k = sm(0.6, 1, tg); recul(p, ADOS * (1 - k)); gauche(p, 0.12 + 0.1 * k, 1.05 - 0.12 * k, 0.34, 0.6, -1.2 * k); droite(p, 0.12 + 0.1 * k, 1.05 - 0.12 * k, 0.34, 0.6, -1.2 * k); buste(p, -0.24 + 0.46 * k); tete(p, -0.35 + 0.7 * k, 0, 0.12 * k); },
+  [G.SOUPIR]: (p, tg) => { const k = sm(0.6, 1, tg); recul(p, ADOS * (1 - k)); gauche(p, 0.12 + 0.1 * k, 1.05 - 0.12 * k, 0.34, 0.6, 1.2 * k); droite(p, 0.12 + 0.1 * k, 1.05 - 0.12 * k, 0.34, 0.6, 1.2 * k); buste(p, -0.24 + 0.46 * k); tete(p, -0.35 + 0.5 * k, 0, 0.12 * k); },
   // penché sur le rétroviseur : la casquette, puis la barbe
   [G.RETRO]: (p, tg) => { const k = sm(1.6, 2.1, tg), s = Math.sin(tg * 6); hanche(p, gauche); droite(p, 0.2 + 0.04 * k, 1.72 - 0.24 * k + 0.02 * s * k, 0.13 - 0.07 * k, 0.8, 0, 0.4); buste(p, 0.34); tete(p, -0.12, 0.3 * Math.sin(tg * 2.2), 0.1 * Math.sin(tg * 1.7)); },
   // la main par la vitre, sans quitter le joueur des yeux ; sans voiture, les mains en porte-voix
@@ -37,21 +37,21 @@ const gestes: Record<number, Geste> = {
     recul(p, 0.45 * dos); buste(p, 0.06 * e - 0.2 * dos + 0.25 * Math.max(0, v.devant), tour, 0.35 * sens * Math.max(0, z)); tete(p, 0.05 + 0.1 * e, -tour);
   },
   // le ciel à témoin
-  [G.CIEL]: (p, tg) => { const s = 0.05 * Math.sin(tg * 5) * (1 - sm(1.5, 3, tg)); droite(p, 0.2, 1.88 + s, 0.42, 0.7, -1.2, -0.3); gauche(p, 0.2, 1.88 + s, 0.42, 0.7, -1.2, -0.3); buste(p, -0.2); tete(p, -0.5, 0.12 * Math.sin(tg * 3)); },
+  [G.CIEL]: (p, tg) => { const s = 0.05 * Math.sin(tg * 5) * (1 - sm(1.5, 3, tg)); droite(p, 0.2, 1.88 + s, 0.42, 0.7, 1.2, -0.3); gauche(p, 0.2, 1.88 + s, 0.42, 0.7, 1.2, -0.3); buste(p, -0.2); tete(p, -0.5, 0.12 * Math.sin(tg * 3)); },
   // le tour du propriétaire : courbé vers la tôle, à sa gauche, le doigt accusateur
-  [G.TOUR]: (p, _tg, t) => { const s = Math.sin(t * 4.2); gauche(p, 0.36, 1.12 + 0.05 * s, 0.34, 0.5); hanche(p, droite); buste(p, 0.34, 0.3); tete(p, 0.12, 0.5 + 0.12 * s); },
+  [G.TOUR]: (p, _tg, t) => { const s = Math.sin(t * 4.2); gauche(p, 0.3, 1.16 + 0.07 * s, 0.46, 0.5, -0.4, -0.2); hanche(p, droite); buste(p, 0.3, 0.35); tete(p, 0.12, 0.5 + 0.12 * s); },
   // l'index droit fait tomber les doigts de la main gauche un à un
-  [G.DOIGTS]: (p, tg) => { const n = Math.min(4, Math.floor(tg / 0.5)), k = (tg / 0.5) % 1, l = Math.sin(k * Math.PI); gauche(p, 0.3, 1.24, 0.06, 0.6, -1.3); droite(p, 0.36, 1.27 + 0.1 * l, 0.03 - 0.02 * n, 0.8, 0, 0.6); buste(p, 0.06); tete(p, 0.3 - 0.12 * l, 0.1, 0.08); },
+  [G.DOIGTS]: (p, tg) => { const n = Math.min(4, Math.floor(tg / 0.5)), k = (tg / 0.5) % 1, l = Math.sin(k * Math.PI); gauche(p, 0.3, 1.24, 0.06, 0.6, 1.3); droite(p, 0.36, 1.27 + 0.1 * l, 0.03 - 0.02 * n, 0.8, 0, 0.6); buste(p, 0.06); tete(p, 0.2 - 0.12 * l, 0.1, 0.08); },
   // il écrit dans sa paume, puis la montre
   [G.PAUME]: (p, tg) => {
     const k = sm(2.7, 3.2, tg), s = Math.sin(tg * 14) * (1 - k);
-    gauche(p, 0.29 + 0.22 * k, 1.23 + 0.2 * k, 0.05 + 0.08 * k, 0.5, -1.3 * (1 - k), -1.1 * k);
+    gauche(p, 0.29 + 0.22 * k, 1.23 + 0.2 * k, 0.05 + 0.08 * k, 0.5, 1.3, -0.5 * k);
     if (k < 0.5) droite(p, 0.33 + 0.012 * s, 1.31 + 0.012 * Math.sin(tg * 9), -0.03 + 0.02 * s, 0.7, 0, 0.55); else hanche(p, droite);
-    buste(p, 0.1 - 0.12 * k); tete(p, 0.38 - 0.42 * k, 0.12 * (1 - k), 0.1 * k);
+    buste(p, 0.1 - 0.12 * k); tete(p, 0.26 - 0.3 * k, 0.12 * (1 - k), 0.1 * k);
   },
   // debout dans la place vide : il la garde
   [G.GARDE_PLACE]: (p, _tg, t) => { croises(p); buste(p, -0.08); tete(p, -0.12, 0.4 * Math.sin(t * 0.6)); },
-  [G.EPOUSSETE]: (p, tg) => { const s = Math.sin(tg * 11); hanche(p, gauche); droite(p, 0.25, 1.12 + 0.07 * s, -0.03, 0.6, 0, 0.4); buste(p, 0.12); tete(p, 0.35); },
+  [G.EPOUSSETE]: (p, tg) => { const s = Math.sin(tg * 11); hanche(p, gauche); droite(p, 0.25, 1.12 + 0.07 * s, -0.03, 0.6, 0, 0.4); buste(p, 0.12); tete(p, 0.2); },
 };
 
 /** Lettres en bâtons : centre, longueur, largeur et angle, dans une case de 1 × 1. */
@@ -75,26 +75,29 @@ function lumineux(couleur: number): THREE.BufferGeometry {
 }
 /** Casquette plate, dans le repère du corps au repos (tête du modèle h4 : milieu à 2,5 cm devant l'axe, sommet à 1,84 m). */
 function casquette(): THREE.BufferGeometry {
-  const calotte = new THREE.SphereGeometry(1, 16, 6, 0, Math.PI * 2, 0, Math.PI / 2); calotte.scale(0.146, 0.1, 0.122); calotte.rotateZ(-0.12); calotte.translate(0.032, 1.755, 0);
+  const calotte = new THREE.SphereGeometry(1, 16, 6, 0, Math.PI * 2, 0, Math.PI / 2); calotte.scale(0.15, 0.072, 0.122); calotte.rotateZ(-0.16); calotte.translate(0.036, 1.757, 0);
   const tour = new THREE.CylinderGeometry(1, 1, 1, 16, 1, true); tour.scale(0.137, 0.05, 0.114); tour.rotateZ(-0.12); tour.translate(0.028, 1.74, 0);
-  const visiere = new THREE.CylinderGeometry(1, 1, 0.012, 14); visiere.scale(0.1, 1, 0.095); visiere.rotateZ(-0.3); visiere.translate(0.142, 1.722, 0);
-  return colored([[calotte, 0x5d5f58], [tour, 0x4c4e48], [visiere, 0x3a3c38]]);
+  const visiere = new THREE.CylinderGeometry(1, 1, 0.012, 14); visiere.scale(0.09, 1, 0.09); visiere.rotateZ(-0.22); visiere.translate(0.16, 1.732, 0);
+  return colored([[calotte, 0x5d5f58], [tour, 0x4c4e48], [visiere, 0x23251f]]);
 }
 
 export const taxi: Allure = {
   habit: { corps: 5, profil: 2, coiffure: 1, haut: [0.022, 0.034, 0.062], bas: [0.05, 0.05, 0.052], motif: 0 },
   gestes,
+  fixes(a) {
+    const vert = a.objet(lumineux(0x16a34a)), rouge = a.objet(lumineux(0xdc1f1f)), toit = T(TOIT.x, groundAt(TOIT.x, TOIT.y) + TOIT.z, -TOIT.y, 0);
+    return c => { if (!volee()) (feuRouge(c) ? rouge : vert).poser(toit); };
+  },
   objets(a) {
-    const vert = a.objet(lumineux(0x16a34a)), rouge = a.objet(lumineux(0xdc1f1f)), cas = a.objet(casquette()), crayon = a.objet(colored([[cyl(0.006, 0.006, 0.13, 6), 0xf0b51c], [cyl(0.001, 0.006, 0.02, 6, 0, -0.075), 0x222222]]));
+    const cas = a.objet(casquette()), crayon = a.objet(colored([[cyl(0.006, 0.006, 0.13, 6), 0xf0b51c], [cyl(0.001, 0.006, 0.02, 6, 0, -0.075), 0x222222]]));
     // l'écharpe : un tour de cou, et un bout qui pend
     a.vetement({ large: 13, haut: 3, os: [B.spine_03, B.neck_01], couleur: (_i, j) => j === 1 ? 0xb3261e : 0x8e1c17, coudre: (m, i, j, o, w) => {
       const an = (i / 12) * Math.PI * 2, y = m.R[B.neck_01].y + 0.045 - 0.05 * j, s = m.tranche(m.R[B.neck_01].y + 0.045), e = [0.012, 0.04, 0.028][j];
       o.set((Math.min(s.avant, 0.1) + s.arriere) / 2 + ((Math.min(s.avant, 0.1) - s.arriere) / 2 + e) * Math.cos(an), y - 0.03 * Math.cos(an), -(Math.min(s.cote, 0.085) + e) * Math.sin(an)); w[0] = j / 2; w[1] = 1 - j / 2;
     } });
-    const toit = T(TOIT.x, groundAt(TOIT.x, TOIT.y) + TOIT.z, -TOIT.y, 0), main = new THREE.Vector3(), dir = new THREE.Vector3(), Y = new THREE.Vector3(0, 1, 0), rot = new THREE.Quaternion(), un = new THREE.Vector3(1, 1, 1), M = new THREE.Matrix4();
+    const main = new THREE.Vector3(), dir = new THREE.Vector3(), Y = new THREE.Vector3(0, 1, 0), rot = new THREE.Quaternion(), un = new THREE.Vector3(1, 1, 1), M = new THREE.Matrix4();
     return (c, k) => {
       cas.poser(k.os(B.head));
-      if (!volee()) (feuRouge(c) ? rouge : vert).poser(toit);
       if (c.geste === G.PAUME && c.tg > 0.25 && c.tg < 3.1) { k.main(true, main, dir); main.addScaledVector(dir, 0.05); rot.setFromUnitVectors(Y, dir.multiplyScalar(-1).addScaledVector(Y, 0.9).normalize()); crayon.poser(M.compose(main, rot, un)); }
     };
   },

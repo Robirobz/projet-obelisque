@@ -21,7 +21,7 @@ export const pan = (cols: number, rangs: number, ourlet: number, ampleur: number
 export const manche = (cols: number, rangs: number, droit: boolean) => (m: Mesures, i: number, j: number, out: THREE.Vector3, w: number[]): void => {
   const E = m.R[droit ? B.upperarm_r : B.upperarm_l], C = m.R[droit ? B.lowerarm_r : B.lowerarm_l], P = m.R[droit ? B.hand_r : B.hand_l];
   // les deux derniers rangs, serrés : le revers
-  const u = j < rangs - 2 ? (j / (rangs - 3)) * 1.77 - 0.02 : 1.77 + 0.075 * (j - rangs + 2), bas = u > 1, a = (i / (cols - 1)) * Math.PI * 2, r = 0.074 - 0.014 * u + 0.012 * Math.max(0, 1 - Math.abs(u - 1) * 3);
+  const u = j < rangs - 2 ? (j / (rangs - 3)) * 1.77 - 0.02 : 1.77 + 0.075 * (j - rangs + 2), bas = u > 1, a = (i / (cols - 1)) * Math.PI * 2, r = 0.074 - 0.014 * u + 0.02 * Math.max(0, 1 - Math.abs(u - 1) * 3);
   X.subVectors(P, E).normalize(); Z.set(1, 0, 0).addScaledVector(X, -X.x).normalize(); W.crossVectors(X, Z);
   if (bas) out.lerpVectors(C, P, u - 1); else out.lerpVectors(E, C, u);
   out.addScaledVector(Z, r * Math.cos(a)).addScaledVector(W, r * Math.sin(a)); w[1] = sm(0.85, 1.15, u); w[0] = 1 - w[1];

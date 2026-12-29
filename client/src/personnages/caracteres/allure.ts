@@ -57,6 +57,7 @@ export interface Allure {
   /** Les gestes qu'il fait, par numéro (`G`, textes.ts) ; un geste absent laisse la posture de repos. */ gestes: Readonly<Record<number, Geste>>;
   /** Appelé une fois au chargement : crée ses objets, rend ce qui les pose à chaque image où on le voit. */
   objets?(a: Atelier): (c: Caractere, k: Corps, p: Ped, dt: number) => void;
+  /** Ce qui reste en place sans lui (le lumineux sur son toit) : posé même quand il est hors du champ ou de l'autre côté du mur. */ fixes?(a: Atelier): (c: Caractere) => void;
   /** Son bruit : appelé quand le geste commence, avec le volume (0 à 1, distance comprise). */ son?(geste: number, volume: number): void;
 }
 /** Jambe d'appui (Pose.maintien) de tous les personnages à l'arrêt : la même quel que soit le promeneur, sinon le bassin recule d'une
