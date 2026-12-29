@@ -5,6 +5,7 @@ import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import { EPREUVE_GP } from '@shared/records';
 import { verifier } from '@shared/trace/verif';
 import { F1_CAR, makeCar, stepCar } from '@shared/car';
+import { nouveauDrs, ouvrirDrs, OUVERT, reglageDrs, stepDrs } from '@shared/drs';
 import { BARRIERES, classement, COULOIR, grille, LONGUEUR, pose, TOURS } from '@shared/gp';
 import { piloter } from '@shared/gp-pilote';
 import { SessionGp } from '@shared/gp-enligne';
@@ -38,18 +39,22 @@ function monde({ rtt = 80, gigue = 30 } = {}) {
   w.relie = q => { q.lien = {}; const p = q.p = { id: ++id, name: q.nom, ready: true, vu: w.t, actif: 0, cd: {}, q, lien: q.lien }; if (q.s.coupe) q.s.reliee(); return p; };
   w.coupe = q => { q.lien.coupe = true; const p = q.p; w.gp.quitte(p, w.t); q.s.coupee(); };
   w.ajoute = (nom, o = {}) => {
-    const q = { nom, dec: (w.tel.length + 1) * 12345, c: null, autos: Array.from({ length: SIEGES }, () => makeCar(0, 0, 0)), entrees: Array.from({ length: 7 }, () => ({ steer: 0, throttle: 0, brake: 0, handbrake: false })), moi: { steer: 0, throttle: 0, brake: 0, handbrake: false }, pretA: 0, recus: 0, envoyes: 0, trames: 0, gele: false, ...o };
+    const q = { nom, dec: (w.tel.length + 1) * 12345, c: null, autos: Array.from({ length: SIEGES }, () => makeCar(0, 0, 0)), entrees: Array.from({ length: 7 }, () => ({ steer: 0, throttle: 0, brake: 0, handbrake: false })), moi: { steer: 0, throttle: 0, brake: 0, handbrake: false }, pretA: 0, recus: 0, envoyes: 0, trames: 0, gele: false, drs: nouveauDrs(), gaz: new Float32Array(SIEGES), frein: new Float32Array(SIEGES), aspiMax: 0, ouverts: 0, ...o };
     q.s = new SessionGp(m => { const p = q.p, t = JSON.stringify(m); q.envoyes += t.length + 8; poste(q.lien, 'haut', () => { p.vu = w.t; w.gp.message(p, JSON.parse(t), w.t); }); }, () => w.t + q.dec);
     w.tel.push(q); w.relie(q); return q;
   };
   const pasTel = q => {
     const s = q.s; if (q.gele) return; s.sonder();
     if (s.ou !== 'course') { q.c = null; return; }
-    if (!q.c) { q.c = s.course(); q.c.grille.forEach((r, k) => { const g = grille(r); Object.assign(q.autos[k], makeCar(g.x, g.y, g.h)); }); }
-    const c = q.c;
+    if (!q.c) { q.drs = nouveauDrs(); q.c = s.course(); q.c.grille.forEach((r, k) => { const g = grille(r); Object.assign(q.autos[k], makeCar(g.x, g.y, g.h)); }); }
+    const c = q.c, reglage = k => reglageDrs(q.drs, k), ouvert = k => q.drs.etat[k] === OUVERT;
     if (c.ph === 'feux') { const g = grille(c.grille[0]); Object.assign(q.autos[0], makeCar(g.x, g.y, g.h)); }
-    else if (q.conduit) q.conduit(q); else stepCar(q.autos[0], piloter(c, q.autos, 0, F1_CAR, DT, q.moi), F1_CAR, DT);
-    s.pas(c, q.autos, q.entrees, () => F1_CAR, () => false, w.t >= q.pretA, DT);
+    else if (q.conduit) q.conduit(q); else { const f = reglage(0); stepCar(q.autos[0], piloter(c, q.autos, 0, f, DT, q.moi), f, DT); }
+    s.pas(c, q.autos, q.entrees, reglage, ouvert, w.t >= q.pretA, DT);
+    // aspiration et DRS comme en jeu (jeu/gp.ts, `pasDrs`) ; mon volet s'ouvre dès qu'il est prêt
+    for (let k = 0; k < SIEGES; k++) { const e = k ? q.entrees[k - 1] : q.moi, ici = !k || s.mienne(k); q.gaz[k] = ici ? e.throttle : 0; q.frein[k] = e.brake; }
+    stepDrs(q.drs, c, q.autos, q.gaz, q.frein, DT); ouvrirDrs(q.drs, 0, q.gaz[0], q.frein[0]);
+    q.aspiMax = Math.max(q.aspiMax, q.drs.aspi[0]); if (q.drs.etat[0] === OUVERT) q.ouverts++;
   };
   /** Avance de `ms` ; `chaque` est appelé après chaque pas. */
   w.avance = (ms, chaque) => {
@@ -100,6 +105,7 @@ describe('T764 : une course à plusieurs', () => {
       const m = pourcentile(e, 0.5), h = pourcentile(e, 0.99), s = Math.max(...sauts);
       console.log(`${nom} : écart médian ${m.toFixed(2)} m, 99e centile ${h.toFixed(2)} m, pas le plus irrégulier ${s.toFixed(2)} m`);
       expect(m).toBeLessThan(med); expect(h).toBeLessThan(haut); expect(s).toBeLessThan(pasMax);
+      expect(Math.max(...w.tel.map(q => q.aspiMax))).toBeGreaterThan(0.5);
     });
   it('celui qui conduit les concurrents s\'en va : un autre les prend sans saut ni arrêt, chez tous', () => {
     const w = enCourse(3, 8), [a, b, c] = w.tel; expect(b.s.etat.ia).toBe(0); w.coupe(a);
@@ -139,6 +145,7 @@ describe('T764 : une course à plusieurs', () => {
     w.avance(60_000); const s = (w.t - t0) / 1000; console.log(`débit par pilote : ${w.tel.map(q => `reçoit ${(q.recus / s).toFixed(0)}, envoie ${(q.envoyes / s).toFixed(0)} o/s`).join(' ; ')}`);
     expect(a.trames / s).toBeGreaterThan(13); expect(a.recus / s).toBeLessThan(3000);
     c.s.sortir(); w.avance(400_000, () => a.c.ph !== 'fini' || b.c.ph !== 'fini');
+    expect(Math.max(a.ouverts, b.ouverts)).toBeGreaterThan(60);
     expect(a.c.ph).toBe('fini'); const cl = a.s.etat.cl; expect(b.s.etat.cl).toEqual(cl); expect(cl.at(-1)).toBe(2); expect([...cl].sort()).toEqual([0, 1, 2, 3, 4, 5, 6, 7]);
     // les deux humains sont arrivés, et chacun lit le temps que l'autre a fait
     expect(a.c.pilotes[a.s.rangLocal(1)].fini).toBeCloseTo(b.c.pilotes[0].fini, 2); expect(b.s.etat.l[1][3]).toBeGreaterThan(150); expect(a.c.pilotes[0].couru).toBeGreaterThan(TOURS * LONGUEUR);
@@ -161,7 +168,7 @@ describe('B1144 : un tour honnête en ligne passe la relecture', () => {
       if (q.c.ph === 'course' && (++pas === 60 || pas === 3000)) q.gele = w.t + 2500;
       return vu.length < TOURS;
     });
-    expect(vu.length).toBe(TOURS);
+    expect(vu.length).toBe(TOURS); expect(q.ouverts).toBeGreaterThan(60); expect(q.aspiMax).toBeGreaterThan(0.5);
     for (const n of vu) expect(verifier(EPREUVE_GP, n.t, n.tr)).toBe(null);
   }, 90_000);
 });

@@ -23,6 +23,7 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 
 | ID | Task | Status | Owner | Notes |
 |---|---|---|---|---|
+| B1160 | Grand Prix, review of PR #349. Done: « ASPIRATION » sign above the DRS button, with hysteresis; slipstream and DRS in `gp-enligne` (limits unchanged, 250 ms: p99 5.29/6 m, worst step 1.14/1.2 m); wording fixed, value not smoothed. Limits: not seen on an iPhone; no rendering test. | review | builder | `PROGRESS.md` B1160 |
 | T758 | Simple front = photo of its HD front, always (owner, 29 Dec), made by `lieu.py <place> --pres`; shared inside: `lieu.py --metier <trade>`. All six done, no pack heavier (`devantures-hd.md`). Not run: rendering tests, iPhone | review | builder-devanture | T737 |
 | T768 | Longest tests split, shared benches, no check removed (owner, 29 Dec) | review | builder | `tests.md`. Listed durations 5,604 to 5,163 s, longest file 214 to 98 s: predicted from local ratios, so rewrite `durees-essais.json` with `lots.mjs <run>` after a green run. Left above 60 s: `t311`, `sosies`, `t499-chaine`, `file-joueur`, `b1100-retombees`, `t504-boucle` and eight at 63 to 71 s. Eight lots would save about 24 s on a full run, not done (account limit not checked) |
 | T740 | `paix`: the other façades | todo | builder-visual | Textures full (`docs/lieux/paix.md`) |
