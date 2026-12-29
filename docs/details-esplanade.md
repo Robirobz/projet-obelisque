@@ -91,7 +91,7 @@ Dans le code, x = −v (positif vers l'ouest, côté Fabert). Tout est dans `too
 - **Portée** : décor des vitrines, verre et relief (versé dans `fin-fabert`) jusqu'à 80 m ; au-delà, des bandes de teinte ferment le trou, 1 m derrière la façade. Une façade de `numeros/` ne creuse donc pas plus de 0,95 m.
 - **Feuille** : 512 texels de large (1024 ailleurs) ; plaque de 500 texels au plus, le constructeur s'arrête sinon. Elle fait 256 de haut, presque vide ; chaque 256 de plus coûte 0,67 Mio.
 - **Dessiner un numéro** : un fichier `numeros/fabert_036.py` avec `LIEU = 'esplanade'`, `FACADES = {'nusa': …}`, `LOIN`, `images()` ; puis `python3 tools/lieux/commun/boutiques_esplanade.py` et `python3 tools/lieux/lieu.py esplanade`. Clef du 40 bis : `sandwicherie`. Le kiosque n'est pas un numéro.
-- **Budget** (`lieu.mjs`, au pire) : 53 262 triangles sur 54 400, 32 appels sur 33, 1 860 948 octets sur 1 900 000, 18,6 Mio de textures sur 20. Reste pour les deux numéros : 1 138 triangles, 1 appel, 39 052 octets, 1,4 Mio.
+- **Budget** (`lieu.mjs`, au pire) : 53 262 triangles sur 54 400, 32 appels sur 33, 1 860 936 octets sur 1 900 000, 18,6 Mio de textures sur 20. Reste pour les deux numéros : 1 138 triangles, 1 appel, 39 064 octets, 1,4 Mio.
 - Essai : `client/test/t785-devantures.test.mjs` (7, tous rouges sur le paquet v5).
 
 ## Raccord (T788)
