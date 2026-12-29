@@ -9709,3 +9709,6 @@ toutes rouges. `check -- --lieu` : filtre gardé, les bassins protègent le lieu
 - Mesure sur 100 graines, réseau lent, main → T702 : courses au-delà d'une limite 24 → 16 ; médiane des 99es centiles 5,20 → 5,10 m (max 6,92 → 7,62) ; pas le plus irrégulier médian 0,81 → 0,75 m (max 3,17 → 1,92). Réseau courant : 10 → 12 courses sur 100.
 - L'essai juge désormais la course médiane de neuf avec les mêmes limites, et la pire avec un plafond nouveau, plus large qu'une course isolée (1 / 3 / 1 m ; 3 / 10 / 4 m). Sans prolongement des états ou sans lissage, les deux cas échouent. Aucun code du jeu changé.
 - Pilotes, 24 grilles, piste de main → T702 (simulation) : passages dans les larges 5,13 → 4,88, en tout 34,3 → 35,1, chocs > 3 m/s 4,96 → 3,67, > 8 m/s 0,88 → 0,58, coups de barrière 5,96 → 3,54, marge d'asphalte 0,68 → 0,67 m (s = 787), personne coincé.
+
+## T784 : lieu `pontneuf`, relevé et brouillon (29 déc. 2026)
+Brouillon `horsJeu` (`tools/lieux/pontneuf/`), sans parent : relevé et dimensions dans `docs/details-pontneuf.md`, commerces dans `docs/lieux/commerces.md`. Aire posée à la main (`style.repere`), voitures permises. Ni eau, ni pont, ni statue dessinés ; porte est non posée dans la fiche. Aucun essai de rendu.

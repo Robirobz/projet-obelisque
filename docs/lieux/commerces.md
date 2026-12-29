@@ -739,3 +739,39 @@ OSM, relevé du 27 décembre 2026. **Façades et enseignes non relevées une à 
 | E | restauration rapide | Dunkin' | Dindin' |
 | E | tabac | La Havane | La Havane (réel) |
 | E | pharmacie | Pharmacie Européenne | Pharmacie |
+
+## pontneuf (T784) : relevé des commerces, aucun dessiné
+
+OpenStreetMap par OpenCities, 29 décembre 2026 ; sondage `qui_est_la.py` (15 et 19 place Dauphine, 13 place du Pont-Neuf, 26 et 30 quai du Louvre : OSM confirmé, le 13 n'est connu que par la Ville). **Façades et enseignes non lues une à une ; les autres numéros ne sont pas recoupés.** Noms du jeu essayés aux sons, sans recherche de doublon. Les commerces de la rive gauche (hors de portée) sont laissés de côté.
+
+| Où (x, y) | Métier | Réel | Jeu |
+|---|---|---|---|
+| (1569, -29) | café | Café des Arts | Café des Arts (réel) |
+| (1588, -27) | souvenirs | Cadeaux - Souvenirs | Souvenirs (métier) |
+| (1591, -23) | tabac | Tabac | Tabac (métier) |
+| (1595, -27) | soins de beauté | Pont neuf beauté | Pont neuf beauté (réel) |
+| (1602, -21) | souvenirs | Souvenirs de Paris | Souvenirs de Paris (réel) |
+| (1611, -24) | restauration rapide | Resto Louvre | Resto Louvre (réel) |
+| (1617, -20) | restauration rapide | La Pyramide | La Pyramide (réel) |
+| (1623, -21) | sacs | Oskar | Oskar (réel) |
+| (1629, -18) | cadeaux | Foroh | Foroh (réel) |
+| (1650, -16) | restaurant | Crêperie Parisienne | Crêperie Parisienne (réel) |
+| (1699, -41) | restaurant | Bonne Table sur Seine | Bonne Table sur Seine (réel) |
+| (1760, -214) | bijoux | Jeanne Danjou & Rousselet | Jeanne Danjou & Rousselet (réel) |
+| (1763, -187) | antiquités | Raphaël Bedos | Raphaël Bedos (réel) |
+| (1763, -195) | bar | Taverne Henry IV | Taverne Henry IV (réel) |
+| (1767, -217) | bar | Fluctuat | Fluctuat (réel) |
+| (1772, -221) | restaurant | Ha Noi 1988 | Ha Noi 1988 (réel) |
+| (1774, -191) | papeterie | Papeteries Gaubert | Papeteries Gaubert (réel) |
+| (1779, -184) | chaussures | Paire & fils | Paire & fils (réel) |
+| (1781, -196) | restaurant | Ma Salle à Manger | Ma Salle à Manger (réel) |
+| (1785, -212) | pâtisserie | Philippe Conticini | Pâtisserie (métier) |
+| (1798, -226) | art | Galerie des Orfèvres | Galerie des Orfèvres (réel) |
+| (1804, -191) | restaurant | La Rose de France | La Rose de France (réel) |
+| (1814, -228) | restaurant | Le Caveau du Palais | Le Caveau du Palais (réel) |
+| (1816, -189) | restaurant | Le Dauphin | Le Dauphin (réel) |
+| (1817, -173) | art | Design Festa Gallery | Design Festa Gallery (réel) |
+| (1828, -235) | restaurant | Le Bar Du Caveau | Le Bar Du Caveau (réel) |
+| (1829, -186) | vin | Napa | Napa (réel) |
+| (1832, -170) | café | Fu de Cha | Fu de Cha (réel) |
+| (1840, -249) | restaurant | Restaurant Paul | Restaurant Paul (réel) |
