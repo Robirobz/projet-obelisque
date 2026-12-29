@@ -68,6 +68,7 @@ ESSENCES = {'Prunus': ((0.8, 0.34, 1.2), 0.95, 0.95), 'Aesculus': ((0.7, 0.86, 0
 
 DONNEES = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'map', 'data')
 GARE = (0x1d2126, 0x8f959a, 0xd9dbda, 0x1f3350, 0x6b1f22, 0x4a4f54)                 # teintes des voitures garées
+SABLE_PLACE = (206, 186, 146)                                                          # T824 : le sable tassé d'une place, moins clair que le gravier d'un jardin
 STYLES = ('rue', 'boulevard', 'jardin')
 OMBRE_X, OMBRE_Y = SH[0] * SH[2], SH[1] * SH[2]                                  # ombre au sol d'un mètre de hauteur
 VOILE = [{'recul': 120, 'noms': ['t163-peinture', 't244-traces', 'ombres-mobilier', 'bordure', 'eau-bassin', 't111-quai', 't38-seine']},
@@ -512,6 +513,7 @@ class Brouillon:
 
     def arbres(self):
         d, p = self.d, self.p; pts, g = [], {}
+        if 'arbres' in self.st.get('fleuve', {}): self.troncs = self.FL.vie.troncs; return      # T822 : posés par quai_vie.py
         if 'arbres_releve' in self.st: return self.arbres_releve(*self.st['arbres_releve'])
         lignes = [(a[0] + (b[0] - a[0]) * i / n, a[1] + (b[1] - a[1]) * i / n) for al in d.get('alignements', []) for a, b in zip(PLN.points(al), PLN.points(al)[1:]) for n in [max(1, round(math.dist(a, b) / 6.5))] for i in range(n + 1)]
         for x, y in [tuple(a['p']) for a in d.get('arbres', []) if 'p' in a] + [tuple(a['p']) for a in d.get('ville', {}).get('arbres', [])] + lignes:
@@ -608,8 +610,9 @@ class Brouillon:
         Fe.rgb += (np.asarray(self.st.get('herbe', HERBE), float)[None, None, :] * raies[..., None] - Fe.rgb) * q[..., None]; Fe.masque[herbe] = (0, 0, 255, 0)
         if not rue_:
             pl = np.clip(q + gris(L(p.bati | p.eau), 1.0), 0, 1); Fe.peindre(np.clip(gris(pl, 2.2) * 2.2, 0, 1) * (1 - pl) * sable, (158, 146, 120), 0.45)
+        sables = np.zeros(Fe.x.shape, bool)
         for q in self.st['fleuve'].get('sable', []) if self.FL else ():           # T824 : terre-plein sablé dans une rue de pierre
-            m = L(p.masque([[self.FL.l(v) for v in q]])) & ~ch; Fe.rgb[m] = GRAVIER; Fe.masque[m] = (0, 0, GRAIN_SABLE, 0)
+            m = L(p.masque([[self.FL.l(v) for v in q]])) & ~ch; sables |= m; Fe.rgb[m] = SABLE_PLACE; Fe.masque[m] = (0, 0, GRAIN_SABLE, 0)
         fl = Fe.part(p.fleurs)
         Fe.peindre(fl, (88, 112, 62)); Fe.masque[fl > 0.5] = (0, 0, 255, 0)
         Fe.rgb[L(p.eau)] = (40, 58, 50)
@@ -632,6 +635,7 @@ class Brouillon:
             za, zb, ray = k[g]; Fe.trainee(dr, Fe.px(x + OMBRE_X * za, y + OMBRE_Y * za), Fe.px(x + OMBRE_X * zb, y + OMBRE_Y * zb), ray)
         r3 = np.random.RandomState(31); nap = lambda m: np.asarray(Image.fromarray((r3.rand(max(2, int(Fe.LY / m)), max(2, int(Fe.LX / m))) * 255).astype(np.uint8)).resize((Fe.W, Fe.H), Image.BICUBIC), float) / 255
         fond, creux, net = self.st.get('ombrage', (0.86 if not rue_ else 0.62, 0.6, 8)); taches = fond - creux * np.clip((0.62 * nap(1.5) + 0.38 * nap(5.0) - 0.53) * net, 0, 1)
+        taches = np.where(sables, np.clip(taches + 0.2, 0.42, 0.82), taches)      # T824 : sous un quinconce, l'ombre se referme
         if self.st.get('couvert'):
             # T384 : couvert presque continu : ombre dense et chaude, percée de taches de soleil de 0,6 à 2 m (un cinquième du sol)
             t = 0.55 * nap(1.1) + 0.45 * nap(2.7); trou = np.clip((t - np.quantile(t, 0.68)) * 9, 0, 1); taches = 0.74 - 0.68 * trou
@@ -801,6 +805,7 @@ class Brouillon:
             for x, y in [q for q in (PLN.points(b)[0] for b in self.d.get('bancs', [])) if x0 < q[0] < x1 and y0 < q[1] < y1 and ici(*q)][::pas]:
                 w = self.voie(x, y); self.banc_simple(x, y, math.atan2(w[0][1], w[0][0]) if w else 0.0)
         for x, y, rot, *_ in [] if 'mats' in self.st else self.le_long(26.0, 0.9):
+            if self.FL and self.FL.eclaire(x, y): continue                        # T824 : ce pont a ses candélabres
             q = au_large(x, y, rot, 0.25, 0.18, lambda a, b: p.ici(a, b, 1), GLISSE_LOIN, 'réverbère') if ici(x, y) else (x, y) if self.ok(x, y, 0.25) and p.ici(x, y, 1) else None      # hors de l'aire, un décor : il reste où il est
             if q: x, y = q; poser(x, y, rot, 0.3, 'reverbere', True, ici(x, y)); self.ombre(x, y, 0.08, 0.08, 5.2, 0.6)
         # terrasses de café avant le reste : contre un front, là où le trottoir garde 1,8 m de passage
@@ -1117,6 +1122,7 @@ class Brouillon:
         if self.FL: self.FL.batir()
         if 'facade_seine' in self.st: import facade_seine; self.FS = facade_seine.Seine(self, self.st['facade_seine'])      # T822 : palais, grille et maisons d'un bord de Seine
         if 'facade_dauphine' in self.st: import facade_dauphine; self.FD = facade_dauphine.Maisons(self, self.st['facade_dauphine'])      # T824 : maisons d'une place, sur les côtés de volumes laissés nus
+        if 'facade_cite' in self.st: import facade_cite; self.FI = facade_cite.Facades(self, self.st['facade_cite'])      # T825 : palais, casernes et maisons de l'île de la Cité
         if 'institut' in self.st: import institut; self.IN = institut.Institut(self, self.st['institut'])      # T822 : le palais qui ferme le pont des Arts
         if 'profil' in self.st:                                                    # T651 : files, piste et couloir à la place des tirets de l'axe
             self.profil = PR.Profil(self.p, self.st['profil'], self.passages); self.traits = [t for t in self.traits if t[3] or not self.profil.dans(*t[0])]
@@ -1150,6 +1156,7 @@ class Brouillon:
             if c['nom'] == 'platanes': c['poses'] = c['poses'] + VS.troncs_proches(self.st['voisin'])
         if 'parent' in self.fiche['catalogue']:
             q = self.poses.get('platane', []); j = self.rl
+            if 'arbres' in self.st.get('fleuve', {}): r = self.poses.get('arbre', []); q = [v for k in range(0, len(r), 5) if r[k + 1] == 0 for v in r[k:k + 5]]      # T822 : ceux du haut du quai
             if j: q = j.poses(q)
             RA.noter(nom, [(*j.jeu(*r[:2]), *j.jeu(*r[2:4]), r[4] * j.c - r[5] * j.s, r[4] * j.s + r[5] * j.c, *r[6:]) for r in self.rangees] if j else self.rangees, [(q[k], -q[k + 2], q[k + 3], q[k + 4]) for k in range(0, len(q), 5)])
         if self.rl:
@@ -1195,7 +1202,7 @@ class Brouillon:
                 q = self.st['pas_sol']; v = np.frombuffer(bytes(t['data']), np.uint8).reshape(-1, 2).copy(); v[:, 0] = np.minimum(255, v[:, 0].astype(int) // q * q + q // 2); t['data'] = v.tobytes()
         aire = [[round((a + c) / 2, 3), round((b + e) / 2, 3), round((c - a) / 2, 3), round((e - b) / 2, 3), *t] for a, b, c, e, *t in self.aire]
         trottoirs = [[[round(x, 2), round(y, 2)] for x, y in PLN.ponter(a, b)] for a, b in self.dalle]
-        vie = {'gens': [], 'garees': self.garees(), 'mobilier': self.mobilier, 'pelouses': [[[round(x, 1), round(y, 1)] for x, y in q] for q in self.vertes],
+        vie = {'gens': [[*g[:2], round(math.radians(g[2]), 2)] for g in self.st.get('gens', [])], 'garees': self.garees(), 'mobilier': self.mobilier, 'pelouses': [[[round(x, 1), round(y, 1)] for x, y in q] for q in self.vertes],
                'velos': [[round(x, 2), round(y, 2), round(h, 2)] for x, y, h in self.velos]}
         if self.rl:
             j = self.rl.jeu; aire = [self.rl.boite(b) for b in aire]; trottoirs = [[[round(v, 2) for v in j(*q)] for q in t] for t in trottoirs]; self.solides = [self.rl.solide(s) for s in self.solides]
@@ -1269,8 +1276,9 @@ class Brouillon:
             if reste.tri(): mailles.append(dict(nom='%s-%s%d' % (nom, base, nb), mat=mat, m=reste, **k))
         if 'facade_seine' in self.st: a, b, c = self.FS.rendre(nom); mailles += a; textures += b; mats += c      # T822
         if 'facade_dauphine' in self.st: a, b, c = self.FD.rendre(nom); mailles += a; textures += b; mats += c      # T824
+        if 'facade_cite' in self.st: a, b, c = self.FI.rendre(nom); mailles += a; textures += b; mats += c      # T825
         if 'institut' in self.st: a, b, c = self.IN.rendre(nom); mailles += a; textures += b; mats += c      # T822
-        if self.FL: mailles += self.FL.mailles(nom); mats += self.FL.mats()
+        if self.FL: mailles += self.FL.mailles(nom); mats += self.FL.mats(); textures += self.FL.textures(); copies += self.FL.copies()
         if self.FL and not self.FL.c.get('bati'): pass
         elif self.jeu == 'pierre': mailles += self.FA.mailles(nom, (self.p.y0 + self.st.get('rangees_jusqu', self.p.y1)) / 2) if self.fronts and self.st.get('blocs') != 1 else self.FA.mailles(nom); textures += self.FA.textures(); mats += self.FA.mats()
         else:

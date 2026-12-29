@@ -19,7 +19,7 @@
    ],
    "tache": "T826",
    "cout": "2 k triangles",
-   "piece": "tools/lieux/commun/facade_cite.py"
+   "piece": "tools/lieux/commun/facade_parvis.py"
   },
   {
    "osm": "w201611261",
@@ -117,7 +117,7 @@
    ],
    "tache": "T826",
    "cout": "3 k triangles",
-   "piece": "tools/lieux/commun/facade_cite.py"
+   "piece": "tools/lieux/commun/facade_parvis.py"
   },
   {
    "osm": "n13611512808",

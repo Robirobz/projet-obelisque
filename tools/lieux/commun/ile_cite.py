@@ -1,11 +1,11 @@
 """T826 : les masses qui bordent le parvis de `notredame` (Hôtel-Dieu, préfecture, presbytère), genre `masse` de `style.volumes`.
 
 Le mur suit le contour du relevé, arête par arête, donc le solide du joueur ; `parties` donne à chaque corps son égout et son faîte
-(OpenCities, ou photos si la fiche de détails le dit), `niveaux` ses rangs de fenêtres. Leur dessin est dans facade_cite.py : baies creusées là où
+(OpenCities, ou photos si la fiche de détails le dit), `niveaux` ses rangs de fenêtres. Leur dessin est dans facade_parvis.py : baies creusées là où
 l'on passe, à plat ailleurs. La pierre va dans le maillage de la cathédrale (même tuile, même appel), l'ardoise dans les couleurs de sommet du lieu."""
 import math
 
-from facade_cite import Mur
+from facade_parvis import Mur
 from repere import bandes, dedans
 
 ARDOISE = (92, 96, 104)
