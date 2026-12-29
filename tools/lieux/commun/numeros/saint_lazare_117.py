@@ -5,8 +5,8 @@ Vu, regardé seulement, sur Panoramax : 15 octobre 2025 (de près, le soir), 13 
 KFD (`crousti`, `docs/details-havre.md`)
   police : romaines à empattements très grasses, capitales blanches, un peu à gauche du milieu ; le même mot en petit sur les trois stores
   couleurs : bandeau noir brillant, stores rouge vif profond, lettres blanches, montants noirs
-  forme en gros : long bandeau noir en saillie, trois stores rouges (le plus profond à droite), vitres sombres
-  enseigne sur la rue : aucune potence ; deux petites plaques noires au même mot devant les fenêtres du premier
+  forme en gros : long bandeau noir en saillie, trois stores rouges séparés et inclinés (le plus profond à droite, le nom sur deux), vitres sombres
+  enseigne sur la rue : aucune potence ; deux caissons noirs au même mot devant les fenêtres du premier
   signes distinctifs : les trois capotes rouges
 
 Beykoz (`beykoz`)
@@ -17,13 +17,12 @@ Beykoz (`beykoz`)
   signes distinctifs : les rayures du lambrequin, le panneau noir des plats à gauche de l'entrée"""
 from PIL import Image, ImageDraw
 
-import boutiques as BO
 from devantures_outils import Panneau, aplat, uni
 from enseignes_rue import ecrire, large
 
 LIEU = 'havre'
 NOIR, ROUGE, CADRE = (24, 23, 23), (176, 34, 26), (30, 28, 28)
-CAISSON, VERMILLON, VERT, VERT_F, BLANC = (50, 51, 47), (226, 36, 28), (30, 112, 62), (22, 82, 46), (244, 244, 236)
+CAISSON, VERMILLON, VERT, VERT_F, BLANC = (50, 51, 47), (226, 68, 34), (30, 112, 62), (22, 82, 46), (244, 244, 236)
 
 
 def lettre(d, q, x, y, h, g, t, c, f):
@@ -65,31 +64,31 @@ def mot(texte, l, h, px, fond, c, g, t):
 
 def petit():
     """La seconde ligne du caisson, en bâton blanc."""
-    texte = 'DONER FAIT MAISON'; p = Panneau(1.9, 0.19, 48, CAISSON); e, esp = 0.15, 0.22
-    hk = min(0.13 * p.k, (p.im.width - 8) / (large(texte, esp, e) + e))
+    texte = 'DONER FAIT MAISON'; p = Panneau(1.5, 0.17, 54, NOIR); e, esp = 0.15, 0.22
+    hk = min(0.12 * p.k, (p.im.width - 8) / (large(texte, esp, e) + e))
     ecrire(p.d, (p.im.width - (large(texte, esp, e)) * hk) / 2, p.im.height / 2 + hk / 2, hk, texte, BLANC, e, esp)
     return p.fini()
 
 
-def rayures(n=26):
-    p = Panneau(4.8, 0.3, 20, BLANC)
-    for k in range(n): p.rect(4.8 * k / n, 0, 4.8 * (k + 0.55) / n, 0.3, VERT)
+def rayures(n=9):
+    """Un tiers du lambrequin, posé trois fois de suite : la feuille des boutiques compte ses rangs."""
+    p = Panneau(1.6, 0.3, 20, BLANC)
+    for k in range(n): p.rect(1.6 * k / n, 0, 1.6 * (k + 0.55) / n, 0.3, VERT)
     return p.fini()
 
 
 def broche():
-    """La plaque du dessus : un disque clair, notre broche à viande."""
-    p = Panneau(0.6, 0.6, 32, CAISSON); d = p.d
-    d.ellipse([*p.P(0.03, 0.57), *p.P(0.57, 0.03)], fill=(232, 224, 204))
-    d.polygon([p.P(*q) for q in ((0.2, 0.45), (0.4, 0.45), (0.34, 0.14), (0.26, 0.14))], fill=(150, 74, 30))
-    for z in (0.37, 0.29, 0.21): d.line([p.P(0.22, z), p.P(0.38, z + 0.02)], fill=(206, 128, 58), width=round(0.025 * p.k))
-    p.rect(0.29, 0.09, 0.31, 0.51, (60, 56, 50))
+    """La plaque ronde du dessus : disque clair cerclé de sombre, et le gros cône de viande sur sa broche."""
+    p = Panneau(0.6, 0.6, 28, CAISSON); d = p.d
+    d.ellipse([*p.P(0.01, 0.59), *p.P(0.59, 0.01)], fill=(120, 34, 26)); d.ellipse([*p.P(0.06, 0.54), *p.P(0.54, 0.06)], fill=(240, 232, 212))
+    d.polygon([p.P(*q) for q in ((0.15, 0.47), (0.45, 0.47), (0.36, 0.13), (0.24, 0.13))], fill=(160, 78, 30))
+    for z in (0.39, 0.30, 0.21): d.line([p.P(0.19, z), p.P(0.41, z + 0.02)], fill=(222, 140, 64), width=round(0.035 * p.k))
     return p.fini()
 
 
 def images():
     return {'117-kfd': mot('KFD', 1.5, 0.52, 36, NOIR, BLANC, 0.25, 0.14), '117-kfd-store': mot('KFD', 1.0, 0.3, 44, ROUGE, BLANC, 0.25, 0.14),
-            '117-beykoz': mot('BEYKOZ', 4.2, 0.86, 31, CAISSON, VERMILLON, 0.19, 0.085), '117-doner': petit(), '117-rayures': rayures(), '117-broche': broche(),
+            '117-beykoz': mot('BEYKOZ', 4.2, 0.86, 27, CAISSON, VERMILLON, 0.19, 0.085), '117-doner': petit(), '117-rayures': rayures(), '117-broche': broche(),
             '117-noir': uni(NOIR), '117-rouge': uni(ROUGE), '117-caisson': uni(CAISSON), '117-vert': uni(VERT)}
 
 
@@ -106,10 +105,13 @@ def capote(F, a, b, d0, z0, d1, z1, h, toile, joue):
     F.E.couverts.append([F.q(*v, 0)[:2] for v in ((a, 0), (a, d1), (b, d1), (b, 0))])
 
 
-def salle(F, clef, a, b, zs, zh):
-    """La salle de série derrière la glace : la même que la devanture ordinaire."""
-    q = BO.BOUTIQUES[clef]; fond, sol, mur, P = BO.garnir(q); prof = BO.PROF[q['rang']]
-    F.boite(a, b, zs, zh, prof, fond, sol, mur); F.etaler(a, b, zs, prof, P, q['rang'], 0); F.verre(a, b, zs, zh, 0.0, False)
+def salle(F, a, b, zs, zh, mur, haut, pieces):
+    """La pièce sombre derrière la glace, sans rampe allumée : un fond uni, une bande de couleur en haut, des pièces déjà dans le lieu."""
+    p = 0.62; q = F.q; F.mur(a, b, zs, zh, -p, '117-noir'); F.mur(a, b, zh - 0.5, zh - 0.22, -p + 0.01, haut)
+    F.plat(a, b, -p, 0.06, zs, mur); F.plat(a, b, -p, 0.06, zh, mur, False)
+    for s, g in ((a, 1), (b, -1)): F.E.rel([q(s, -p, zs), q(s, 0.06, zs), q(s, 0.06, zh), q(s, -p, zh)], (F.t[0] * g, F.t[1] * g, 0), mur)
+    for m, nom in pieces: F.carte(nom, a + (b - a) * m, -0.3, zs)
+    F.verre(a, b, zs, zh, 0.0, False)
 
 
 def poulet(F, s0, s1, H):
@@ -118,12 +120,14 @@ def poulet(F, s0, s1, H):
     zt = H - 0.04; zb = zt - 0.84; zs, zh = 0.3, 2.5
     aplat(F, s0, s1, zb, zt, 0.3, '117-noir'); F.mur(X(2.5), X(2.5) + 1.75, zb + 0.11, zb + 0.72, 0.31, '117-kfd')
     F.plat(s0, s1, 0.0, 0.3, zt, NOIR); F.plat(s0, s1, 0.0, 0.3, zb, (70, 66, 64), False)
-    for m in (1.3, 5.2): F.mur(X(m), X(m) + 1.0, zt + 0.68, zt + 1.04, 0.2, '117-kfd', (0.04, 0.96), (0.0, 1.0))
-    for a, b, d1, z1, h in ((0.05, 2.0, 0.75, 2.45, 0.34), (2.05, 4.3, 0.45, 2.62, 0.26), (4.35, 7.95, 1.05, 2.4, 0.42)):
-        a, b = X(a), X(b); m = (a + b) / 2; lw = h * 3.33
+    for m in (1.3, 5.2):                                                              # les caissons noirs contre la pierre
+        aplat(F, X(m), X(m) + 1.3, zt + 0.62, zt + 1.12, 0.2, '117-noir'); F.mur(X(m) + 0.22, X(m) + 1.08, zt + 0.72, zt + 1.02, 0.21, '117-kfd', (0.0, 1.0), (0.0, 1.0))
+    for a, b, d1, dz, h, nomme in ((0.05, 1.65, 0.6, 0.32, 0.26, False), (2.15, 4.1, 0.7, 0.34, 0.28, True), (4.6, 7.95, 1.15, 0.52, 0.34, True)):
+        a, b = X(a), X(b); m = (a + b) / 2; lw = h * 3.33; z1 = zb - dz
         capote(F, a, b, 0.06, zb, d1, z1, h, '117-rouge', (128, 26, 20))
-        aplat(F, a, m - lw / 2, z1 - h, z1, d1, '117-rouge'); F.mur(m - lw / 2, m + lw / 2, z1 - h, z1, d1, '117-kfd-store'); aplat(F, m + lw / 2, b, z1 - h, z1, d1, '117-rouge')
-    salle(F, 'crousti', X(0.2), X(7.8), zs, zh)
+        if nomme: aplat(F, a, m - lw / 2, z1 - h, z1, d1, '117-rouge'); F.mur(m - lw / 2, m + lw / 2, z1 - h, z1, d1, '117-kfd-store'); aplat(F, m + lw / 2, b, z1 - h, z1, d1, '117-rouge')
+        else: aplat(F, a, b, z1 - h, z1, d1, '117-rouge')
+    salle(F, X(0.2), X(7.8), zs, zh, (58, 22, 20), '117-rouge', ((0.17, 'table2'), (0.45, 'table2'), (0.83, 'table2')))
     F.pan(s0, s1, 0.0, zs, 0.06, CADRE); F.pan(s0, s1, zh, zb, 0.03, CADRE)
     for m, l in ((0.0, 0.24), (2.0, 0.12), (4.2, 0.14), (5.5, 0.1), (6.9, 0.1), (7.76, 0.24)): F.pan(X(m), X(m + l), zs, zh, 0.07, CADRE)
     F.pan(X(5.6), X(6.9), 0.0, zs, 0.075, CADRE); F.pan(X(6.22), X(6.29), zs, 2.3, 0.075, CADRE)
@@ -139,23 +143,24 @@ def flanc(F, s, g, d0, d1, z0, z1, nom):
 def doner(F, s0, s1, H):
     """Caisson anthracite en saillie au nom rouge, plaque à la broche dessus, store vert à lambrequin rayé, entrée ouverte et panneau des plats."""
     L = s1 - s0; X = lambda m: s0 + m * L / 5.2
-    zt = H + 0.02; zb = zt - 1.25; D = 0.85; a, b = X(0.1), X(5.1); zs, zh = 0.3, 2.4; z1, h, d1 = 2.34, 0.34, 1.25
+    zt = H + 0.02; zb = zt - 1.25; D = 1.5; a, b = X(0.1), X(5.1); zs, zh = 0.3, 2.4; z1, h, d1 = zb - 0.3, 0.34, 2.1
     aplat(F, a, b, zb, zt, D, '117-caisson')
-    F.mur(X(0.5), X(4.7), zb + 0.3, zb + 1.16, D + 0.01, '117-beykoz'); F.mur(X(2.8), X(4.7), zb + 0.06, zb + 0.25, D + 0.01, '117-doner')
+    F.mur(X(0.85), X(4.35), zb + 0.36, zb + 1.07, D + 0.01, '117-beykoz')
+    aplat(F, X(2.8), X(4.4), zb + 0.09, zb + 0.29, D + 0.01, '117-noir'); F.mur(X(2.85), X(4.35), zb + 0.105, zb + 0.275, D + 0.02, '117-doner')
     for s, g in ((a, -1), (b, 1)):
         F.E.rel([F.q(s, 0.0, zb), F.q(s, D, zb), F.q(s, D, zt), F.q(s, 0.0, zt)], (F.t[0] * g, F.t[1] * g, 0), CAISSON)
-        flanc(F, s + 0.01 * g, g, 0.04, D - 0.04, zb + 0.5, zb + 0.92, '117-beykoz')
+        flanc(F, s + 0.01 * g, g, 0.04, D - 0.04, zb + 0.5, zb + 0.8, '117-beykoz')
     F.plat(a, b, 0.0, D, zt, CAISSON); F.plat(a, b, 0.0, D, zb, CAISSON, False)
-    F.mur(X(3.0), X(3.0) + 0.6, zt, zt + 0.6, D - 0.1, '117-broche')
+    F.mur(X(3.9), X(3.9) + 0.6, zt, zt + 0.6, D - 0.1, '117-broche')
     capote(F, a, b, 0.06, zb, d1, z1, h, '117-vert', VERT_F)
-    F.mur(a, b, z1 - h, z1, d1, '117-rayures')
-    salle(F, 'beykoz', X(0.7), X(4.95), zs, zh)
+    for k in range(3): F.mur(a + (b - a) * k / 3, a + (b - a) * (k + 1) / 3, z1 - h, z1, d1, '117-rayures')
+    salle(F, X(0.7), X(4.95), zs, zh, (30, 30, 30), '117-caisson', ((0.3, 'comptoir'), (0.78, 'table1')))
     F.pan(s0, s1, 0.0, zs, 0.06, CADRE); F.pan(s0, s1, zh, zb, 0.03, CADRE)
     for m, l in ((0.0, 0.7), (2.2, 0.1), (3.6, 0.1), (4.9, 0.3)): F.pan(X(m), X(m + l), zs, zh, 0.07, CADRE)
     aplat(F, X(0.2), X(0.55), 0.35, 1.85, 0.08, '117-noir'); aplat(F, X(0.24), X(0.51), 1.65, 1.77, 0.085, '117-rouge')
     for s, g in ((s0, -1), (s1, 1)): F.joue(s, -0.03, 0.1, 0.0, zb, CADRE, g)
 
 
-LIGNES = {'crousti': dict(place=[[-61.6, 131.69], 8]), 'beykoz': dict(place=[[-70.8, 131.45], 5.2], metier='grill', rang='T')}
+LIGNES = {'crousti': dict(place=[[-64.3, 131.69], 5.8]), 'beykoz': dict(place=[[-71.0, 131.45], 5], metier='grill', rang='T')}
 FACADES = {'crousti': poulet, 'beykoz': doner}
 LOIN = {'crousti': (), 'beykoz': ()}
