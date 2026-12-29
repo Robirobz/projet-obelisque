@@ -13,7 +13,7 @@ from zones_outils import ReliefRenvoi
 # axe du lieu en mètres du jeu : origine et direction (vers le Dôme)
 O, D = (-200.0, -965.0), (0.36488, -0.93106)
 PIERRE, PALE, SALE, OMBRE, VITRE = (204, 192, 166), (217, 207, 184), (172, 160, 138), (112, 104, 92), (52, 58, 66)
-ARDOISE, PLOMB, OR, BRONZE, BOIS = (78, 84, 100), (92, 98, 108), (202, 164, 74), (74, 92, 76), (86, 64, 46)
+ARDOISE, PLOMB, OR, BRONZE, BOIS, IF = (78, 84, 100), (92, 98, 108), (202, 164, 74), (74, 92, 76), (86, 64, 46), (44, 62, 40)
 # aile nord : nu de la façade, demi-longueur, fond, égout ; porche : demi-largeur
 NORD, DEMI, FOND, EGOUT, PORCHE = 150.0, 97.5, 170.0, 16.0, 6.6
 # cour d'honneur : demi-largeur, nu sud
@@ -158,6 +158,9 @@ class Invalides(B.Brouillon):
         r, zc = 10.5, 22.0; arc = [(r * math.cos(math.pi * i / 14), zc + r * 0.62 * math.sin(math.pi * i / 14)) for i in range(15)]
         for (a, za), (b, zb) in zip(arc, arc[1:]):
             self.Q.plan([(0, y - 0.1, zc), (a, y - 0.1, za), (b, y - 0.1, zb)], PIERRE, (0, -1, 0)); self.Q.plan([(a, y - 0.1, za), (a, y + 4, za), (b, y + 4, zb), (b, y - 0.1, zb)], PLOMB, (0, 0, 1))
+        # les ifs taillés en cône devant la façade (photo de la fiche du musée)
+        for x in [s * (18.0 + 10.0 * i) for s in (-1, 1) for i in range(7)]:
+            self.Q.prisme(x, 143.0, 1.2, 0.08, 0.0, 3.4, 8, IF); self.solide(x, 143.0, 0.9, 0.9, 'zone-if', 3.0)
         # le relief équestre du tympan, en simple silhouette
         for p in ([(-2.4, 16.2), (2.0, 16.2), (2.0, 18.0), (-2.4, 18.0)], [(1.2, 18.0), (2.6, 19.8), (3.2, 19.2), (2.2, 17.6)], [(-0.6, 18.0), (0.6, 18.0), (0.4, 20.2), (-0.4, 20.2)]):
             self.Q.plan([(x, y - 0.16, z) for x, z in p], SALE, (0, -1, 0))
@@ -207,7 +210,7 @@ class Invalides(B.Brouillon):
         """Le Dôme : socle carré de 28 m, tambour à deux niveaux et huit contreforts à colonnes, coupole de plomb à douze côtes dorées,
         lanterne et flèche à 101 m (fiche du musée de l'Armée ; OpenStreetMap s'arrête à 86 m)."""
         Q = self.Q; cy = DOME
-        self.masse(-27.0, 345.0, 27.0, 413.0, 28.0)
+        self.masse(-27.2, 345.0, 27.2, 413.0, 28.0)
         for x0, n in ((-27.0, -1), (27.0, 1)):
             self.travees((x0, 348.0), (0, 1), (n, 0), 62.0, [(3.0, 9.5, 1.3), (15.0, 22.0, 1.3)], 8.8)
         self.travees((-27.0, 413.0), (1, 0), (0, 1), 54.0, [(3.0, 9.5, 1.3), (15.0, 22.0, 1.3)], 9.0, ((13, 41),))
@@ -218,6 +221,7 @@ class Invalides(B.Brouillon):
             Q.prisme(x, 416.4, 0.65, 0.55, 1.0, 12.6, 8, PALE); Q.prisme(x, 416.4, 0.55, 0.45, 15.0, 25.0, 8, PALE)
         for z0, z1 in ((0.0, 1.0), (12.6, 15.0), (25.0, 27.0)): Q.bloc(-12.6, 415.5, 12.6, 417.2, z0, z1, PALE, 'hsnoe')
         self.fronton(-12.6, 12.6, 417.2, 28.0, 33.5, 1)
+        self.solide(0, 415.2, 12.8, 2.1, 'zone-portique', 8.0)
         for x in (-7.0, 7.0): Q.prisme(x, 418.6, 0.5, 0.3, 1.0, 4.2, 6, PALE); Q.prisme(x, 418.6, 0.8, 0.8, 0, 1.0, 6, SALE); self.solide(x, 418.6, 0.8, 0.8, 'zone-socle', 4.0)
         for x in (-18.0, 18.0):
             for y in (357.0, 401.0): self.coupole(x, y, [(5.5, 28), (5.5, 30), (4.8, 33), (2.8, 35.5), (0.3, 36.5)], 12, PLOMB)
@@ -256,6 +260,9 @@ class Invalides(B.Brouillon):
     def arbres_releve(self, x0, x1, y0, y1):
         gardes = []
         for a in sorted(self.d['ville']['arbres'], key=lambda a: (round(a['p'][1]), a['p'][0])):
+            x, y = a['p']
+            # pas de grands arbres devant la façade nord (photo de la fiche du musée) : seulement les ifs
+            if abs(x) < 101 and 24 < y < NORD: continue
             if all(math.dist(a['p'], b['p']) >= 8.0 for b in gardes): gardes.append(a)
         self.d = {**self.d, 'ville': {**self.d['ville'], 'arbres': gardes}}
         super().arbres_releve(x0, x1, y0, y1)
