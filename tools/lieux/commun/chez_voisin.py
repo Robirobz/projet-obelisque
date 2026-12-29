@@ -25,7 +25,7 @@ def oter(lieux, mailles, solides, aire):
     u = np.linspace(0, 1, 17); W = np.array([(a, b, 1 - a - b) for a in u for b in u if a + b <= 1 + 1e-9])
     for e in mailles:
         m = e['m']
-        if e.get('modele') or not m.idx: continue
+        if e.get('modele') or not m.idx or e['nom'] in ['fermee-' + n for n in lieux]: continue      # la barrière qui ferme leur porte est à nous
         P = np.asarray(m.a['position'], float).reshape(-1, 3); T = np.asarray(m.idx).reshape(-1, 3); Q = P[T]
         sol = np.stack([Q[:, :, 0], -Q[:, :, 2]], 2)
         chez = dans(B, np.einsum('pk,tkc->tpc', W, sol).reshape(-1, 2)).reshape(len(T), len(W)).any(1)
