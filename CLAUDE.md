@@ -9,6 +9,7 @@ Read this first. With `docs/domaines/`, it records what we are building, why eac
 > 3. A rule you do not find here is in the domain file: look there (`grep -rn <word> docs/domaines/`) before assuming none.
 > 4. A new decision, limit, file or check is written in its domain file, in the same commit as the code. This file changes only for a rule that applies to everyone.
 5. Adding a place: skill `ajouter-un-lieu`. Building it: `zones.md` in full, the needed sections (grep) of `decor.md`, `lumiere.md` and `performance.md`.
+6. **Shop fronts of a street, redone or new: always `builder-devanture-simple`**, one per number (owner, 29 Dec): `docs/lieux/devantures.md`.
 
 | If you touch these paths | Read this file first, in full |
 |---|---|
@@ -107,7 +108,7 @@ See each domain file's "Files".
 - `client/src/`: the game (`jeu/` loop, actions, interface; `personnages/`; `decor/`; one file per other subject). `client/test/`: tests.
 - `server/`: HTTP static, `ws` relay and checks. `tools/`: offline generators (`humans/`, `anim/`, `tex/`, `map/`, `blob.py`).
 - `docs/domaines/`: rules, map and checks by domain. `docs/design.md` (technical overview), `docs/details-concorde.md` (the square), `docs/details-royale-tuileries.md`, `docs/lieux/` (zones).
-- `PLAN.md` (open tasks, backlog), `PLAN-archive.md` (finished tasks, one-line Done list, log, closed backlog, ID map of the 18 Dec merge of `main`), `PROGRESS.md` (technical log), `.claude/agents/` (nine agents; HD shops: `builder-devanture`, `builder-interieur`), `deploy/`, `README.md`, `CONTRIBUTING.md` (what a contributor or their agent runs before a PR).
+- `PLAN.md` (open tasks, backlog), `PLAN-archive.md` (finished tasks, one-line Done list, log, closed backlog, ID map of 18 Dec), `PROGRESS.md` (technical log), `.claude/agents/` (nine agents; HD shops: `builder-devanture`, `builder-interieur`), `deploy/`, `README.md`, `CONTRIBUTING.md` (before a PR).
 
 ## 6. Commands
 
@@ -184,8 +185,4 @@ Rules for the orchestrator:
 
 Exception: a change of a few lines to a document, or a one-line answer to the owner, does not need a subagent.
 
-Starting a new session: read `CLAUDE.md`, read `PLAN.md`, check "Waiting on the owner", then take the first `todo` task in "Next" and delegate it.
-
-## 10. Open items
-
-See `PLAN.md`: "Waiting on the owner" and "Next".
+New session: read `CLAUDE.md`, `PLAN.md`, check "Waiting on the owner", then take the first `todo` task in "Next" and delegate it.

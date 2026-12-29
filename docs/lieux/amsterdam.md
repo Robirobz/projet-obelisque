@@ -73,3 +73,6 @@ Rebâti après `clichy` v12 et `havre` v21 : seules changent la vue lointaine de
 
 ## T745 (29 déc. 2026) : paquet v14
 Land&Donkeys (s 374,4 à 382,4, côté pair) en haute définition : `amsterdam-pres-singes-v1`, sur le métier `boulangerie`. La devanture simple reste dans le paquet et s'efface derrière elle (coupe : 190 triangles, 8 de plus au lieu). 1 618 448 octets. Recette et défauts : `devantures-hd.md`.
+
+## T758 (29 déc. 2026) : paquet v15
+La devanture simple de Land&Donkeys est la photo de sa HD, faite par `lieu.py amsterdam --pres` : 1 616 708 octets, 22 triangles de moins ; la feuille `facade` a cédé des rangées que rien ne lit. Règle et écarts : `devantures-hd.md`.
