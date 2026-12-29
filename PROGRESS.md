@@ -9764,6 +9764,16 @@ Relevé, portes, dimensions et reste à dessiner : `docs/details-orfevres.md`. L
 - **Coût**, v4 puis v5 (`lieu.mjs`) : triangles 49 590 puis 52 857 ; appels 20 puis 22 ; octets 1 452 524 puis 1 542 952 ; textures 20,1 puis 19,4 Mio.
 - **Pas mesuré** : temps par image, iPhone, suites de rendu, vitest entier.
 
+### T826, étape 4 : les façades autour de la cathédrale (v6, 29 déc. 2026)
+
+- **Hôtel-Dieu, préfecture, presbytère** (`commun/facade_parvis.py`, appelé par `ile_cite.py`) : baies creusées, ombre découpée dans le creux, piles, archivoltes, bossages, mezzanine, corniches, entrée à sept arcades. OpenCities donnait des égouts trop bas ; cotes reprises sur photos.
+- **Commerces** (`commun/boutiques_notredame.py`) : la liste tient la place, le métier, la teinte et la clef ; `Numeros` de `commun/numeros.py` y est branché. Essayé avec une devanture provisoire à `rosace` : le relief sortait deux fois (`rendre(nom, False)`), d'où un scintillement et 3 340 triangles de trop ; `rendre(nom, True)`. Sans numéro, paquet identique (sha1).
+- **Triangles rendus** : appuis de la mezzanine, jours minces au soleil et chaînes allégés, 388 ; `perces` 1 (étages au-dessus du premier à plat), 1 075.
+- **Aire** : la tour est de l'Hôtel-Dieu, dessinée autrement qu'en v5, laissait un coin d'arrêt à plus de 1,2 m d'un dessin (2368,9 ; -288,4). Deux boîtes d'aire ne se joignent que si elles se recouvrent d'environ un mètre (chacune est rognée du corps du marcheur) : 0,2 m ne suffisait pas.
+- **Coût**, v5 puis v6 (`lieu.mjs`) : triangles 52 857 puis 54 382 (2 618 sous 57 000) ; appels 22 puis 23 ; octets 1 542 952 puis 1 577 704 ; textures 19,4 Mio, inchangées.
+- **Essais** : `t826-facades` (creux des 35 arcades au rayon, 16 devantures et leur store avec un témoin sans, table de `commerces.md`, branchement) ; les deux premiers échouent sur le paquet v5.
+- **Pas mesuré** : temps par image, iPhone, suites de rendu, vitest entier.
+
 ## T823 : `colonnade`, étape 1, volumes, lumière et sol (29 décembre)
 
 - Constructeur `commun/colonnade.py` sur `Brouillon` : faces rangées en trois lumières (soleil, ombre, creux) d'après le soleil du lieu et les ombres portées ; façade est entièrement à l'ombre l'après-midi, d'où des gains chauds. Un dessus de pierre à l'ombre prend la normale du mur : sinon il vire au bleu du ciel.
