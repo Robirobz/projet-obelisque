@@ -71,7 +71,7 @@ class Pont:
                 z -= g['bossages']
         if 'corniche' in g:
             s, h = g['corniche']; a, b, n = self.debut[k], self.fin[k], round((self.fin[k] - self.debut[k]) / 0.9); R(a, b, FACE + s, BAS - h, BAS + 0.05, PALE); Q.plan([P(k, a, FACE, BAS - h), P(k, b, FACE, BAS - h), P(k, b, FACE + s, BAS - h), P(k, a, FACE + s, BAS - h)], SOMBRE, (0, 0, -1)); Q.plan([P(k, a, FACE + s, BAS + 0.05), P(k, b, FACE + s, BAS + 0.05), P(k, b, 0, BAS + 0.05), P(k, a, 0, BAS + 0.05)], PALE, (0, 0, 1))
-            for i in range(n): t = a + (b - a) * (i + 0.5) / n; R(t - 0.2, t + 0.2, FACE + s * 0.7, BAS - h - 0.28, BAS - h, ton(PALE, 0.96))
+            for i in range(n): t = a + (b - a) * (i + 0.5) / n; R(t - 0.2, t + 0.2, FACE + s * 0.7, BAS - h - 0.28, BAS - h, ton(PALE, 0.96)) if all(abs(t - (p + q) / 2) > (q - p) / 4 for p, q in J) else None
         for m in M if 'medaillons' in g else []:
             r = g['medaillons']; y = zc - 0.95; u = FACE + 0.1; C = lambda f, i: (m + r * f * math.cos(math.pi * i / 7), y + r * f * math.sin(math.pi * i / 7)); F = lambda c, d, *L: Q.plan([P(k, t, u + d, z) for t, z in L], c, n3); o = 1 if k else -1; N = lambda *L: F(PALE, 0.08, *[(m + o * r * a, y + r * b) for a, b in L])
             F(ton(SOMBRE, 0.95), 0.0, *[C(0.8, i) for i in range(14)]); [F(ton(PALE, 1.04 if i % 2 else 0.86), 0.1, C(0.74, i), C(1.0, i), C(1.0, i + 1), C(0.74, i + 1)) for i in range(14)]

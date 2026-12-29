@@ -9887,3 +9887,14 @@ Relevé, portes, dimensions et reste à dessiner : `docs/details-orfevres.md`. L
 - Corrigé, bijoux : pampilles de `buste-rubis` et saphirs de `boucles` détachés de leur chaîne. Vêtements : jours entre les plis et aux coins du linge des trois `etagere-*`, dessous manquant des tablettes hautes ; sur `portant-enfant` et `portant-couleurs`, la manche du vêtement de face dans son voisin, et la jupe d'enfant à travers le haut.
 - Paquets recuits en v1 (jamais publiés) : bijoux 290 372 octets, vêtements 370 396. Démonstrations dans les bornes.
 - Vu, non corrigé : `tennis` et `souliers` sans ouverture ; une pièce tournée de 180° sur une façade à l'ombre sort orangée.
+
+## T825 : `orfevres`, étape 2, façades (29 décembre)
+
+- Nouveau : `commun/facade_cite.py`, bâti sur `facade_dauphine.py` (dont `raccorder` est sorti, sans autre changement) et sur `boutiques_dauphine.Numeros`. Clés facultatives ajoutées à `fleuve.py` et `pont_pierre.py` (`docs/lieux/fiche.md`) ; `cite.tourelles` ôtée, plus personne ne s'en servait.
+- Avant (v3), après (v4), `lieu.mjs` : triangles 30 851 puis 40 334 ; appels 20 puis 24 ; octets 627 260 puis 990 016 ; textures 4,2 puis 11,4 Mio.
+- Rebâtis avec le nouveau code, `pontneuf`, `arts`, `notredame` et `colonnade` rendent leur paquet à l'octet près.
+- Un `lieu.py` sans relevé s'arrête sans rien écrire : un `git status` propre ne prouve alors rien. Copier le relevé d'abord, lire le code de retour.
+- `notredame` v5 a étendu son aire jusqu'à x 2265 : `chez_voisin` ôtait tout le tronçon de parapet qui y entrait (45 cases de mur invisible). Joints ajoutés à x 2265,2 et 2270, assise de 55 cm (`socle`) sous le seuil de 0,6 m, solide gardé.
+- `t825-facades` : sur le lieu rebâti sans façades, or ni médaillons, 4 essais sur 6 tombent ; avec deux voisines pareilles et une clef en double, les deux autres familles tombent (voisines, clefs).
+- Hauteurs d'étage : `rangs` est étiré du pied à 0,7 m sous l'égout ; un essai qui lit les hauteurs nominales se trompe d'étage.
+- Temps par image non mesuré, iPhone non vérifié.
