@@ -2,13 +2,13 @@
 // horloge) : le tracé, les barrières (boîtes solides posées dans STATICS le temps du monde), la grille, les feux, le compte des
 // tours, le classement et la conduite des concurrents. Les voitures roulent avec `stepCar`, comme toutes les autres.
 import * as det from './maths';
-import type { CarConfig, CarInput, CarState } from './car';
+import type { CarState } from './car';
 import type { BoxShape } from './world';
 import { boiteAire, type ZoneSim } from './zones';
 
-/** T737b : la demi-largeur de la piste change le long du tour (`demi`), entre ETROIT et LARGE ; l'axe des barrières est à BORD m du bord
+/** T737b : la demi-largeur de la piste change le long du tour (`demi`), entre ETROIT et LARGE (atteinte à trois endroits, T762) ; l'axe des barrières est à BORD m du bord
  *  de chaque côté, BARRIERE_EP est leur demi-épaisseur (m). */
-export const ETROIT = 5.5, LARGE = 8, BORD = 0.5, BARRIERE_EP = 0.25;
+export const ETROIT = 5.5, LARGE = 13, BORD = 0.5, BARRIERE_EP = 0.25;
 export const TOURS = 3, PILOTES = 8;
 /** Les lieux que court le circuit : chargés et gardés ouverts le temps de la course. */
 export const LIEUX = ['champs', 'rondpoint', 'elysees', 'georgev', 'etoile'];
@@ -38,7 +38,7 @@ const AXE = -1.5, DOS = BORD + BARRIERE_EP + 0.3;
 type Sommet = readonly [x: number, y: number, rayon: number, demi: number];
 /** Là où l'aller et le retour serpentent ensemble : les sommets de la ligne à mi-chemin des deux, du Rond-Point vers l'Étoile. */
 const SERPENT: readonly Sommet[] = [
-  [-985, AXE, 60, 5.5], [-1082, AXE, 200, 8], [-1155, AXE, 45, 5.5], [-1195, 14, 50, 5.5], [-1262, -15, 60, 6.5], [-1332, 13.5, 60, 5.5], [-1392, -14.5, 45, 6], [-1432, -14.5, 26, 5.5], [-1462, AXE, 26, 6.5],
+  [-1155, AXE, 45, 5.5], [-1195, 14, 50, 5.5], [-1262, -15, 60, 6.5], [-1332, 13.5, 60, 5.5], [-1392, -14.5, 45, 6], [-1432, -14.5, 26, 5.5], [-1462, AXE, 26, 6.5],
 ];
 /** Les mêmes sommets pour un des deux sens (1 : l'aller) ; le rayon change d'autant. */
 const longe = (sens: number): Sommet[] => SERPENT.map(([x, y, r, w], i): Sommet => {
@@ -50,17 +50,23 @@ const NORD = (w: number) => AXE + w + DOS, SUD = (w: number) => AXE - w - DOS;
 /** Sommets du tracé, dans le sens de la course (contraire des aiguilles). */
 const SOMMETS: readonly Sommet[] = [
   // la ligne de départ devant le Petit Palais, la grande courbe qui rejoint les Champs-Élysées, les jardins, le Rond-Point par le nord
-  [-508, -112, 120, 7.5], [-509.5, -56, 90, 7], [-509.5, 7, 46, 6], [-642, 21.5, 70, 6], [-712, 13.6, 70, 7], [-794, 24.5, 70, 6.5], [-857, 7.6, 40, 5.5], [-896, 16.5, 50, 5.5], [-930, 9, 40, 5.5],
+  [-508, -112, 120, 7.5], [-509.5, -56, 90, 7], [-509.5, 7, 46, 6], [-642, 23.8, 70, 6], [-712, 28.5, 70, 6.5], [-794, 23.5, 70, 6], [-857, 7.6, 40, 5.5], [-896, 16.5, 50, 5.5], [-930, 9, 40, 5.5],
+  // premier large : le bas des Champs-Élysées, tout droit, avant le serpent
+  [-948, 9, 60, 5.7], [-982, 10.8, 200, 13], [-1103, 10.8, 200, 13], [-1138, 5.6, 60, 5.5],
   ...longe(1),
   // la ligne droite, puis le trottoir nord : droite-gauche, chicane, longue courbe
-  [-1540, NORD(8), 200, 8], [-1608, NORD(5.5), 32, 5.5], [-1644, 20, 32, 5.5], [-1690, 20, 30, 5.5], [-1718, 6, 30, 6], [-1775, 7, 70, 7.5], [-1835, 19, 60, 6], [-1895, NORD(6.5), 60, 6.5],
+  [-1540, NORD(8), 200, 8], [-1608, NORD(5.5), 32, 5.5], [-1644, 20, 32, 5.5], [-1690, 20, 30, 5.5], [-1718, 9, 30, 5.5], [-1775, 9.8, 70, 6.5], [-1835, 19, 60, 6], [-1895, NORD(6.5), 60, 6.5],
   // l'Étoile : on s'ouvre vers le nord, longue courbe, chicane derrière l'Arc, seconde courbe qui se referme
   [-2036, NORD(7.5), 50, 7.5], [-2082, 62, 45, 7], [-2150, 70, 45, 7], [-2199, 22, 23, 5.5], [-2176, -4.5, 17, 5.5], [-2197, -32, 25, 5.5], [-2159, -73, 40, 7], [-2085, -69, 45, 7.5], [-2036, SUD(7), 50, 7],
   // le retour par le trottoir sud : longue courbe, chicane, ligne droite
-  [-1880, SUD(6.5), 60, 6.5], [-1815, -21, 70, 7], [-1680, -21, 32, 6], [-1655, SUD(5.5), 30, 5.5], [-1630, SUD(5.5), 30, 5.5], [-1604, -20, 30, 5.5], [-1568, -20, 32, 6], [-1536, SUD(7.5), 34, 7.5],
+  // deuxième large : le haut des Champs-Élysées, avant la chicane
+  [-1972, -15, 60, 7], [-1930, -9.8, 60, 6.5], [-1890, -10.6, 60, 6], [-1862, -12, 100, 13], [-1732, -12, 100, 13], [-1680, -20.2, 32, 6], [-1655, SUD(5.5), 30, 5.5], [-1630, SUD(5.5), 30, 5.5], [-1604, -20, 30, 5.5], [-1568, -20, 32, 6], [-1536, SUD(7.5), 34, 7.5],
   ...longe(-1).reverse(),
+  [-1098, -13, 60, 6], [-1024, -10.1, 60, 5.5], [-975, -10, 60, 5.5],
   // le Rond-Point par le sud, les jardins, l'avenue Winston-Churchill le long du Grand Palais, l'épingle devant le pont, la grille
-  [-930, -12, 40, 5.5], [-896, -20, 50, 5.5], [-868, -12.3, 40, 5.5], [-794, 8, 70, 6.5], [-712, -2, 70, 6.5], [-642, 4, 90, 7], [-583, -9, 34, 6], [-530, -168, 19, 6.5], [-494, -167, 17, 7],
+  [-930, -12, 40, 5.5], [-896, -20, 50, 5.5], [-868, -12.3, 40, 5.5], [-836, -4, 40, 5.5],
+  // troisième large : les jardins, avant le virage de l'avenue Winston-Churchill
+  [-790, 2.6, 60, 13], [-634, 2.6, 60, 13], [-583, -9, 34, 6], [-530, -168, 19, 6.5], [-494, -167, 17, 7],
 ];
 
 export interface Point { x: number; y: number }
@@ -131,24 +137,26 @@ export function demi(s: number): number {
 /** De l'axe de la piste au dehors de ses barrières (m), à l'abscisse s. */
 export const bordure = (s: number): number => demi(s) + BORD + BARRIERE_EP;
 
+const A: Pose = { x: 0, y: 0, h: 0 }, B: Pose = { x: 0, y: 0, h: 0 };
 /** Courbure signée (1/m, positive à gauche) autour de l'abscisse s, prise sur 12 m. */
 export function courbure(s: number): number {
   const a = pose(s - 6, 0, A).h, b = pose(s + 6, 0, B).h;
   return det.atan2(det.sin(b - a), det.cos(b - a)) / 12;
 }
 
-// Le point de piste le plus proche, par case de 2 m, à moins de PROCHE m de l'axe
-const CASE = 2, PROCHE = 14, GX = -2240, GY = -200, GL = 890, GH = 160;
+// Le point de piste dont le bord est le plus proche (là où un sens est deux fois plus large que l'autre, ce n'est pas celui dont
+// l'axe l'est), par case de 2 m, à moins de PROCHE m de l'axe : la plus grande demi-largeur, les murets, 3 m et une case
+const CASE = 2, PROCHE = 20, GX = -2240, GY = -200, GL = 890, GH = 160;
 let cases: Int16Array | null = null;
 /** Distance (m) au dehors des barrières, négative dans le couloir ; Infinity au-delà de 3 m. Sert à le dégager (client/src/zones/deblai.ts). */
 export function distanceCouloir(x: number, y: number): number {
   if (!cases) {
-    cases = new Int16Array(GL * GH).fill(-1); const d2 = new Float32Array(GL * GH).fill(Infinity), n = PROCHE / CASE;
+    cases = new Int16Array(GL * GH).fill(-1); const pres = new Float32Array(GL * GH).fill(Infinity), n = PROCHE / CASE;
     PISTE.forEach((p, k) => {
       const ci = Math.floor((p.x - GX) / CASE), cj = Math.floor((p.y - GY) / CASE);
       for (let j = Math.max(0, cj - n); j <= Math.min(GH - 1, cj + n); j++) for (let i = Math.max(0, ci - n); i <= Math.min(GL - 1, ci + n); i++) {
-        const d = (GX + (i + 0.5) * CASE - p.x) ** 2 + (GY + (j + 0.5) * CASE - p.y) ** 2, c = j * GL + i;
-        if (d < d2[c]) { d2[c] = d; cases![c] = k; }
+        const d = det.hypot(GX + (i + 0.5) * CASE - p.x, GY + (j + 0.5) * CASE - p.y) - LARGES[k], c = j * GL + i;
+        if (d < pres[c]) { pres[c] = d; cases![c] = k; }
       }
     });
   }
@@ -209,25 +217,27 @@ export interface Pilote {
   tour: number; debut: number; meilleur: number; fini: number;
   /** Adresse (0,85 à 1), écart visé quand la piste est libre, temps passé arrêté et fin d'une marche arrière. */
   adresse: number; ligne: number; bloque: number; recul: number;
+  /** Temps de réaction au vert (s). `distant` (T764) : un autre téléphone fait autorité sur lui, sa progression vient du réseau. */
+  reaction: number; distant: boolean;
 }
 export type Phase = 'feux' | 'course' | 'fini';
-export interface Course { ph: Phase; /** secondes depuis le vert (négatif : les feux) */ t: number; pilotes: Pilote[]; /** rang de grille de chaque pilote */ grille: number[] }
+export interface Course { ph: Phase; /** secondes depuis le vert (négatif : les feux) */ t: number; pilotes: Pilote[]; /** rang de grille de chaque pilote */ grille: number[]; /** T764 : c'est le serveur qui la clôt */ enLigne?: boolean }
 
-// Adresse et trajectoire des sept concurrents (le pilote 0 est le joueur, qui part en queue de grille)
-const ADRESSE = [1, 0.99, 0.97, 0.95, 0.93, 0.91, 0.89, 0.87], LIGNE = [0, 1.6, -0.8, 0.6, -1.8, 1, -1.4, 0.2];
-/** Ce qu'un concurrent laisse entre lui et le bord : sa ligne la plus écartée, et ce que la courbe le tire au plus vers l'intérieur (m). */
-const GARDE = 1.6, CORDE = 2.9;
+// Adresse et préférence de ligne des sept concurrents (le pilote 0 est le joueur, qui part en queue de grille). Les plus adroits
+// partent loin de la pole : ils ont à doubler (T763)
+const ADRESSE = [1, 0.89, 0.93, 0.87, 0.97, 0.91, 0.99, 0.95], LIGNE = [0, 1.6, -0.8, 0.6, -1.8, 1, -1.4, 0.2];
 /** Temps de réaction de chaque concurrent après le vert (s, T756) : le joueur, qui voit le vert venir, peut partir avant eux. */
 export const REACTION = [0, 0.24, 0.32, 0.28, 0.4, 0.34, 0.2, 0.45];
 const RANGS = [7, 0, 1, 2, 3, 4, 5, 6];
 
-export function nouvelleCourse(): Course {
-  const pilotes = RANGS.map((rang, k): Pilote => {
+/** `rangs` : la place de chacun sur la grille ; `profils` : l'adresse de chacun, qui suit sa place d'un téléphone à l'autre (T764). */
+export function nouvelleCourse(rangs: readonly number[] = RANGS, profils?: readonly number[]): Course {
+  const pilotes = rangs.map((rang, k): Pilote => {
     const g = grille(rang), s = projeter(g.x, g.y).s;
-    const couru = s - DEPART_S - (s > DEPART_S ? LONGUEUR : 0);
-    return { s, couru, tour: 0, debut: 0, meilleur: Infinity, fini: Infinity, adresse: ADRESSE[k], ligne: LIGNE[k], bloque: 0, recul: 0 };
+    const couru = s - DEPART_S - (s > DEPART_S ? LONGUEUR : 0), q = profils ? profils[k] : k;
+    return { s, couru, tour: 0, debut: 0, meilleur: Infinity, fini: Infinity, adresse: ADRESSE[q], ligne: LIGNE[q], bloque: 0, recul: 0, reaction: REACTION[q], distant: false };
   });
-  return { ph: 'feux', t: -DECOMPTE, pilotes, grille: RANGS.slice() };
+  return { ph: 'feux', t: -DECOMPTE, pilotes, grille: rangs.slice() };
 }
 
 const PR: Projection = { s: 0, ecart: 0 };
@@ -238,6 +248,7 @@ export function stepCourse(c: Course, autos: CarState[], dt: number, pret = true
   c.t += dt;
   if (c.ph === 'feux') { if (c.t < 0) return; c.ph = 'course'; }
   c.pilotes.forEach((p, k) => {
+    if (p.distant) return;
     const a = autos[k], n = projeter(a.x, a.y, p.s, PR);
     let d = n.s - p.s; if (d > LONGUEUR / 2) d -= LONGUEUR; else if (d < -LONGUEUR / 2) d += LONGUEUR;
     p.s = n.s; p.couru += d;
@@ -247,7 +258,7 @@ export function stepCourse(c: Course, autos: CarState[], dt: number, pret = true
     }
   });
   const moi = c.pilotes[0];
-  if (c.ph === 'course' && moi.fini !== Infinity && (c.pilotes.every(p => p.fini !== Infinity) || c.t - moi.fini >= ATTENTE_FIN)) c.ph = 'fini';
+  if (c.ph === 'course' && !c.enLigne && moi.fini !== Infinity && (c.pilotes.every(p => p.fini !== Infinity) || c.t - moi.fini >= ATTENTE_FIN)) c.ph = 'fini';
 }
 
 /** Nombre de feux rouges allumés au portique : 0 puis un de plus par seconde jusqu'à cinq, jusqu'au vert. */
@@ -267,49 +278,3 @@ export function classement(c: Course): number[] {
   return p.map((_, k) => k).sort((a, b) => p[a].fini !== p[b].fini ? p[a].fini - p[b].fini : p[b].couru - p[a].couru);
 }
 export const place = (c: Course, k = 0) => classement(c).indexOf(k) + 1;
-
-/** Le tracé juste devant : vitesse à ne pas dépasser (m/s) pour le virage le plus serré des `loin` prochains mètres. */
-function vitesseSure(s: number, loin: number, lat: number): number {
-  let v = Infinity;
-  for (let d = 0; d < loin; d += 5) {
-    const a = pose(s + d, 0, A).h, b = pose(s + d + 8, 0, B).h, tourne = Math.abs(det.atan2(det.sin(b - a), det.cos(b - a)));
-    if (tourne < 0.02) continue;
-    // ce qu'on peut encore perdre en freinant d'ici là (15 m/s² : en deçà des freins)
-    const w = lat * 8 / tourne; v = Math.min(v, Math.sqrt(w + 2 * 15 * Math.max(0, d - 4)));
-  }
-  return v;
-}
-const A: Pose = { x: 0, y: 0, h: 0 }, B: Pose = { x: 0, y: 0, h: 0 }, VISE: Pose = { x: 0, y: 0, h: 0 }, PA: Projection = { s: 0, ecart: 0 }, PB: Projection = { s: 0, ecart: 0 };
-
-/** La conduite du concurrent k (k ≥ 1) : suivre sa ligne, lever le pied avant les virages, déboîter pour doubler, reculer s'il est coincé. */
-export function piloter(c: Course, autos: CarState[], k: number, cfg: CarConfig, dt: number, out: CarInput): CarInput {
-  const p = c.pilotes[k], a = autos[k], n = projeter(a.x, a.y, p.s, PA);
-  out.handbrake = false; out.steer = 0; out.throttle = 0; out.brake = 0;
-  if (c.ph === 'feux' || c.t < REACTION[k]) return out;
-  const v = a.vx * det.cos(a.h) + a.vy * det.sin(a.h);
-  if (p.recul > 0) {
-    p.recul -= dt; out.brake = 1; out.steer = n.ecart > 0 ? 0.6 : -0.6; return out;
-  }
-  p.bloque = v < 1 && c.t > 1 ? p.bloque + dt : 0;
-  if (p.bloque > 1.2) { p.bloque = 0; p.recul = 1; }
-  // sa ligne, tirée vers la corde de la courbe où il entre
-  const k0 = courbure(n.s + 8), large = demi(n.s + 8), corde = large - CORDE;
-  let ecart = p.ligne * large / 6.4 + Math.max(-corde, Math.min(corde, k0 * 80));
-  // une voiture juste devant, à peu près sur la même ligne : on passe de l'autre côté
-  for (let j = 0; j < autos.length; j++) {
-    if (j === k) continue;
-    const o = projeter(autos[j].x, autos[j].y, c.pilotes[j].s, PB);
-    let d = o.s - n.s; if (d > LONGUEUR / 2) d -= LONGUEUR; else if (d < -LONGUEUR / 2) d += LONGUEUR;
-    if (d > 0 && d < 6 + Math.max(0, v) * 0.45 && Math.abs(o.ecart - ecart) < 2.3) ecart = o.ecart > 0 ? o.ecart - 2.6 : o.ecart + 2.6;
-  }
-  ecart = Math.max(GARDE - large, Math.min(large - GARDE, ecart));
-  const vise = pose(n.s + 5 + Math.max(0, v) * 0.35, ecart, VISE);
-  const cap = det.atan2(vise.y - a.y, vise.x - a.x) - a.h, angle = det.atan2(det.sin(cap), det.cos(cap));
-  // l'angle de roues qui mène au point visé, rapporté à ce que le volant permet à cette vitesse
-  const l = Math.max(3, det.hypot(vise.x - a.x, vise.y - a.y)), roues = det.atan2(2 * cfg.wheelbase * det.sin(angle), l);
-  out.steer = Math.max(-1, Math.min(1, roues * (1 + Math.abs(v) / cfg.steerFalloff) / cfg.steerMax));
-  // après l'arrivée, on fait son tour d'honneur au pas
-  const sure = p.fini !== Infinity ? 9 : Math.min(cfg.maxSpeed * (0.62 + 0.3 * p.adresse), vitesseSure(n.s, 130, 15 * p.adresse * p.adresse));
-  if (v < sure) out.throttle = Math.min(1, p.adresse + 0.02); else if (v > sure + 1.5) out.brake = Math.min(1, (v - sure) / 6);
-  return out;
-}

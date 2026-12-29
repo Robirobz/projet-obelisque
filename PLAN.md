@@ -23,15 +23,20 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 
 | ID | Task | Status | Owner | Notes |
 |---|---|---|---|---|
-| T766 | CI: a PR runs only the tests its change can break, build alongside (owner, 29 Dec) | review | builder | `tests.md`. Under 2 min: 8 of 40 past PRs; full run ≈ 4 min. |
+| T761 | Grand Prix: leaving it shows « back to Paris », not the chequered card (owner, 29 Dec) | review | builder-gameplay | `jeu.md`. Not seen in game or iPhone |
+| T762 | Grand Prix: 3 stretches twice as wide (owner, 29 Dec) | review | builder-visual | 26 m over 120, 131, 159 m. Left: frame time, iPhone |
+| T763 | Grand Prix: AI racers about 10 s a lap faster (owner, 29 Dec) | review | builder-gameplay | `jeu.md`. Best laps 98.6 to 111.3 s simulated. Not seen in game. Follow-up B1138 |
+| T764 | Grand Prix online: waiting room, 2 to 8 (owner, 29 Dec) | review | builder | Remains: redeploy server, two iPhones, `multi` |
+| B1144 | (T764, T765 review) Dead room, leaving during a cut, rate limits, honest online laps refused, forged traces, idle host | review | builder | Fixed, red-without-fix tests; `reseau.md`. Remains: redeploy server; browser suite and `multi` not run; a trace at 57-60 m/s still passes |
+| T765 | Grand Prix: absolute record of the best lap (owner, 29 Dec) | review | builder-gameplay | `reseau.md`. Remains: redeploy the server. Unseen on iPhone |
 | T740 | `paix`: the other façades | todo | builder-visual | Textures full (`docs/lieux/paix.md`) |
-| B961 | `fayette`: step 3b leftovers (`fayette.md`) | doing | builder-visual | T651. Owner's go, 29 Dec |
+| B961 | `fayette`: step 3b leftovers (`fayette.md`, last section) | review | builder-visual | Pack v17. Sober ground floors on side-street returns and cut corners, rooms and reflections in the recent building, `emploi` and new `jeux` trades, test `b961-fayette` counting façade tops. Roadway patches: already fixed in v6. +3,511 triangles at worst (47,698 of 60,000), same calls. Not verified: iPhone, frame time, night |
 | B912 | (T594) Basin rims block three faces | todo | | Owner's choice |
 | B1005 | Place Vendôme, what is left: `docs/lieux/vendome.md` | todo | | Owner decides |
 | T457 | **Heavy bakes off the main thread** (ground, wall, clouds, hair), same pixels | todo | builder | After T444 |
-| T701 | Rond-Point: curtain-trimmed trees, sandy ground, floating hedge, theatre window frames (`champs-reste.md`) | doing | builder-visual | Owner's go, 29 Dec |
+| T701 | Rond-Point: curtain-trimmed trees, sandy ground, floating hedge, theatre window frames (`champs-reste.md`) | review | builder-visual | Package v14: the 4 avenue rows are curtains, sand below, hedge rooted, theatre wing in two storeys from a photo. 2,081,332 bytes, 57,229 triangles, 42 calls. Remains: `champs` and `elysees` still show the old Rond-Point far view (rebuild). Limits: rotunda frames estimated; frame time and iPhone not measured |
 | T702 | Étoile, two steps: ring, then façades (`champs-reste.md`) | doing | builder-visual | Owner's go, 29 Dec. **Step 1 done, step 2 to do** (nine bays, relief dormers, bare gable seen from (-2240; -3.5)). Step 1: kerb at 82.8–83.7 m from the Arc (was 89–91), 233 surveyed trees (141), 14 lamps and 24 car silhouettes in the view from `georgev`, Grand Prix barriers moved. Limits: ring cars absent from that view; planes 15–40 % too tall; frame time and iPhone not verified (`docs/lieux/etoile.md`) |
-| T703 | Grand Palais: west façade, now a bare wall (`champs-reste.md`) | doing | builder-visual | Owner's go, 29 Dec |
+| T703 | Grand Palais: west façade (`champs-reste.md`) | review | builder-visual | `champs` v13: real composition in relief at the north-west corner (the only part seen, from the `rondpoint` gardens), flat for the court and Palais d'Antin. +25,076 bytes, worst triangles unchanged (60,308), 40 calls (cap). Remains: `rondpoint` `repli-volumes`, leave out `champs-palais-ouest` (4,940 bytes free). Not verified: iPhone, frame time, night |
 | T700, T704, T705 | **Champs-Élysées jusqu'à l'Étoile**, la suite : `docs/lieux/champs-reste.md` | todo | | T700: rendering run, ask the owner |
 | T72 | **Realistic people, then the square** (owner, 22 Dec: "pedestrians look really bad"; he likes cars, fluidity and gameplay) | doing | orchestrator | Stay on WebGL2. Limits: judged on a recent iPhone; same start, at most 25 MB loaded after play starts; crowd size stays, far detail gives way first; no character customisation; MIT files allowed if needed; reference shots never enter the repo. Now: T295 (daylight), independent look |
 
@@ -48,6 +53,7 @@ Closed rows, each with its reason: "Backlog clos" in `PLAN-archive.md`.
 
 | ID | Idea |
 |---|---|
+| B1157 | (T703) Rond-Point: background buildings (front near y -118) stand over the real gardens and hide the Grand Palais court and Palais d'Antin; open them, then give Antin its relief |
 | B1110 | `#recharge` (index.html) gives the whole page 60 s: a slow but live network can never reload; count time without bytes, as T754 did for jumps |
 | B1094 | `t715` (sign contrast) reads `LISTE` only, not the `LIGNES` of `numeros/*.py` (T747) |
 | B1037 | Clichy: refuge signs, beacons, lights; small round west refuge (`details-clichy.md`) |
@@ -214,6 +220,7 @@ Closed rows, each with its reason: "Backlog clos" in `PLAN-archive.md`.
 | B906 | (T573) `champs`: Petit Palais porch, (-481 ; -140) heading 225: the raised camera sees sky through missing faces of the pack | todo |
 | B1062 | (T581) `havre`: mansards with round windows south of it; free 1,500 triangles first | todo |
 | B870 | (T490) notables marked B870 (`notables.json`): Olympic cauldron, Mort de Laïs, caryatids, pediments | todo |
+| B1151 | (B961) `rdc_sobre` "retours" in `peletier` and `maubeuge1` to `4`: their side-street returns still paint arcades and shops | todo |
 
 ## For later: multiplayer and server deployment
 
@@ -296,8 +303,9 @@ Owner, 23 Dec: everything about multiplayer and the server deployment is for lat
 | B1078 | (T710) `havre` v21 and `haussmann` v21: rebuilding them with unchanged tools gives another pack (neighbour views and some posts older than the tools; `haussmann` also has `opera` v14 to pick up): rebuild both with `--tours`, bump, compare | todo |
 | B1112 | (B1101) Loose leaf tufts, small trees: shared model, 19 packs | todo |
 | B1113 | (B1101) Façade piece drawn twice, 8 cm apart, `maubeuge3` (-58; 417) | todo |
+| B1138 | (T763) AI racers pass 0 to 2 times a race in the three wide stretches: too few | doing |
+| B1140 | (T764) Online: racers also stand, with their name, by the cabin | doing |
 | B1085 | (T738) Ouvrir `paix` : raccord avec `vendome` (`docs/lieux/paix.md`), bras Capucines/Casanova et hôtels d'angle | todo |
-| B1063 | (T733) Grand Prix online | todo |
 | B1064 | (T733) browser test of it | todo |
 | B1155 | (T702) `Brouillon` rebuilds the plan with Concorde's two hôtels and drops the kerb-based roadway: check the other rotated boulevard places (augustin, elysees, georgev, haussmann, malesherbes, vignon), not verified | todo |
 | B1156 | (T702) `georgev` seen from the Étoile (`repli-*`): add lamps and car silhouettes (`silhouettes`) | todo |

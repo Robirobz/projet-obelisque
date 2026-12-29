@@ -1,5 +1,5 @@
 // Le public du Grand Prix (T737b, T759) : deux cent trente-deux personnes derrière les barrières, des deux côtés, serrées à la
-// ligne de départ, par groupes de six ailleurs, surtout le long des lignes droites. Ni squelette, ni texture, ni animation : les corps
+// ligne de départ, par groupes de six ailleurs, surtout le long des lignes droites et des trois endroits larges (T762). Ni squelette, ni texture, ni animation : les corps
 // simplifiés de la foule du concert (personnages/foule.ts), leurs bras posés une fois au chargement, fondus dans un seul maillage à
 // couleurs de sommets. Un appel de dessin, rien à recalculer pendant la course ; aucune autre foule du jeu ne change. Les deux porteurs
 // de drapeau, qui bougent, ont leur propre maillage (gp-drapeaux.ts).
@@ -18,8 +18,8 @@ export const GROUPES: readonly Groupe[] = [
   // la ligne de départ, des deux côtés : ce que la grille regarde en attendant les feux
   { de: DEPART_S - 12, a: DEPART_S + 36, cote: 1, n: 21, pres: true }, { de: DEPART_S + 1, a: DEPART_S + 40, cote: -1, n: 19, pres: true },
   // puis dans l'ordre du tour, à droite et à gauche : le Rond-Point, les lignes droites, l'Étoile et le pied de l'Arc, le retour, l'épingle
-  ...[165, 303, 508, 565, 652, 705, 875, 1108, 1180, 1246, 1500, 1668, 1905, 2400, 2445, 2720, 3074, 3120, 3280, 3712, 3768].map(s => six(s, -1)),
-  ...[165, 560, 1190, 1400, 1820, 2050, 2300, 2445, 3225, 3300, 3600].map(s => six(s, 1)),
+  ...[165, 303, 508, 605, 652, 700, 875, 1108, 1180, 1246, 1500, 1668, 1905, 2340, 2400, 2720, 3074, 3120, 3450, 3712, 3768].map(s => six(s, -1)),
+  ...[165, 535, 1190, 1435, 1820, 2050, 2300, 2445, 3225, 3450, 3600].map(s => six(s, 1)),
 ];
 /** Un porteur de drapeau, debout sur sa marche derrière la barrière : tourné vers la piste, un peu vers les voitures qui arrivent. */
 export interface Porteur { x: number; y: number; h: number; corps: number; damier: boolean; /** cap de la piste, et de quel côté il se tient (1 : à gauche) */ cap: number; cote: number }

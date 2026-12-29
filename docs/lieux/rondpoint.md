@@ -90,3 +90,13 @@ Façades, théâtre et enseignes sans photo ; luminaires des bassins non dessin�
 - **Mesures** (`node test/lieu.mjs`) : dans `PROGRESS.md`, « T689 ». Il reste moins de 3 ko sous `octetsMax`. Essai : `client/test/t689-bouches.test.mjs`.
 
 Paquet v12 (fusion du 27 déc.) : rebâti avec les outils communs, qui savent maintenant écrire « à » et « û » en bas de casse. Seule la feuille des devantures change. 2 094 668 octets : 2,4 ko sous `octetsMax`.
+
+## T701, arbres en rideaux, haie du bord nord, baies du théâtre (29 déc.), paquet v14
+
+- **Arbres** : `style.arbres_tailles` ne taille que les rangs de l'avenue (`Brouillon.en_rang`, `commun/rondpoint_allees.py`) ; le reste du jardin garde ses houppiers, un arbre tous les 17 m au moins (clef `allees`). Aucun arbre sur le seuil de `champs` : le plan s'arrête à 6 m du bord, le tronc y serait sans solide.
+- **Sable** sous les rangs et entre deux rangs voisins (grain `GRAIN_SABLE`, teinte en produit pour garder les ombres cuites) ; la pelouse et sa bordure suivent le nouveau contour.
+- **Haie** : elle touchait déjà le sol, mais sur un bac du même gris que les dalles, et son bout coupé était creux. Elle sort maintenant de terre : cœur sombre, feuilles jusqu'au sol côté joueur, liseré de terre. Le solide n'a pas changé. Un trait noir restait au sol là où la caméra l'efface ; il est parti en ôtant le fond du cœur et en remontant ses faces intérieures à 6 cm (les deux ensemble : cause exacte non isolée).
+- **Théâtre** : aile à deux niveaux de fenêtres droites, d'après photo ; rotonde et entrée gardent leurs baies cintrées, encadrées par estimation.
+- **Coût** : 2 092 212 → 2 081 332 octets, 56 063 → 57 229 triangles, 42 appels et 21,2 Mio de textures inchangés. Temps d'image non mesuré.
+- **Limites** : les murs d'arbres du lointain restent en boules ; `champs` et `elysees` gardent l'ancienne image du Rond-Point jusqu'à leur prochaine construction.
+- Essai : `client/test/t701-allees.test.mjs`.
