@@ -115,6 +115,8 @@ def meubler(B, quais, grilles):
     for x in np.arange(-30.0, 31.0, 5.0):                                       # bornes de pierre à la bordure devant le perron, un corps et un fauteuil passent entre deux
         b = bordure(B, float(x), -376.0, (0, 1))
         if b and libre(B, float(x), -376.0 + b - 0.45, 0.25): piece('borne', float(x), -376.0 + b - 0.45, 0.0, 0.3)
+    # T788 : la porte est à pied. Sans elles, une voiture butait à 1,7 m plus loin sur le bord de la place, sans rien de dessiné ; un corps passe entre deux, pas une voiture
+    for x in (-5.1, -3.4, -1.7, 1.7, 3.4, 5.1): piece('borne', x, -170.8, 0.0, 0.3)
     for s in (-9.0, -14.0, -19.0):                                                    # bacs plantés de part et d'autre de la porte ouest, sur les trottoirs, le long du passage
         for c in (-1, 1):
             q = next(((OUEST[0] + SORTIE[0] * s + SORTIE[1] * c * w, OUEST[1] + SORTIE[1] * s - SORTIE[0] * c * w) for w in np.arange(LIBRE + 0.8, 22.0, 0.4)

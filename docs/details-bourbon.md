@@ -112,7 +112,9 @@ Fichier : `commun/bourbon_decor.py`. Essai : `client/test/t783-decor.test.mjs`.
 - **Circulation** : demi-tour au milieu du pont, porte ouverte (B1175 close, `docs/domaines/voitures.md`).
 - **Vues** (sans passants proches ni photos) : au plus 114 appels et 281 570 triangles, au retour vers la porte. Marge restante pour `esplanade` (paquet v7) : 24 360 triangles et 14 appels.
 - **Fente du bout ouest bouchée** (B1199, paquet v7, 2 triangles et 60 octets de plus) : un décroché de 1,35 m d'un immeuble, à (−262 ; −505), trop court pour recevoir un front, laissait voir le ciel. Un mur nu de trois étages le ferme (`bourbon.py`). Écarté : `style.fonds`, dont le toit dépassait en pointe.
-- **Avancement de T788** : premier brief sur trois fini (géométrie, budgets, voitures, porte). Reste au deuxième : les traversées à pied dans les deux sens et leurs essais. `esplanade` et `invalides` restent fermés ; leur `proto` 2 est à monter à l'ouverture.
+- **Traversées** (2e brief, `client/test/t788-traversee.test.mjs`) : aller et retour à pied simulé (trottoirs, deux bouts du quai) sans accroc ; promeneurs du lieu hors des solides ; flanc d'une voiture en demi-tour : on bute, 5 cm de recouvrement au plus ; rechargement au milieu du pont : la place attend le lieu.
+- **Porte à pied** (paquet v8, +1 136 octets) : une voiture butait sur le bord de la place, sans rien de dessiné. Six bornes (y = −170,8), un corps passe entre deux. Voiture lancée à fond : vrai choc dessus, comme aux Tuileries. Deux-roues de ville : entrent, par règle. Lieu : 35 764 triangles, 27 appels (contrôle `--lieu`) ; les « Vues » ci-dessus sont celles du v7.
+- Reste : `esplanade` et `invalides` fermés. Non vérifié : rendu, deux joueurs, iPhone.
 - **`--raccord` refuse la place comme parent** (« parent inconnu ») : raccord vérifié à l'image seulement.
 - **Limite, bout ouest** (−262 ; −450) : aucune barrière dessinée, une haie basse et un immeuble ferment la vue (B1241).
 - **Raccord à l'ouverture (B1240, fait)** : porte fermée, le lointain a le palais, le quai en biais et les platanes à leur vraie place et au même ton ; restent un saut de détail et, à l'est, des immeubles plus bruns. Le sol « plus sombre » est l'ombre des nuages, qui dérive : à la même heure, il est identique.
@@ -123,3 +125,5 @@ Fichier : `commun/bourbon_decor.py`. Essai : `client/test/t783-decor.test.mjs`.
 - B1177 : T782 : halos et flaques de nuit des lampadaires du pont de la Concorde (`lampesPont`) ne se replient pas avec `pont-loin` : à faire si `bourbon` ouvre la nuit.
 - B1183 : à l'ouverture d'`esplanade`, relancer `caches.py bourbon` puis `lieu.py bourbon`, sinon des trous se voient.
 - B1197 : T783 : statues de `bourbon` à reprendre de près (visages, plis des draperies) ; elles tiennent à la distance de jeu, pas à 4 m.
+- B1246 : T788 : à la porte, les barrières de la place (`ouv-separateur`, |x| de 6,5 à 19) ferment les deux trottoirs du pont : on n'y passe que par les 13 m du milieu.
+- B1247 : T788 : la moto de course passe entre deux bornes (aussi fine qu'un corps) et tape le bord invisible de la place 1,1 m plus loin.
