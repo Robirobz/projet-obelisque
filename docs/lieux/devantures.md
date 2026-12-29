@@ -126,3 +126,4 @@ Essais : `t769-numeros-havre.test.mjs` (ces lieux), `t747-numeros.test.mjs` (`vi
 - **Photos** : rues sans vue à 360° possibles ; l'outil le dit. Son numéro est celui de l'adresse : la boutique peut être un peu à côté.
 - **Premier numéro dessiné par Sonnet** (41, T751) : reconnu du premier coup parmi les leurres, une retouche.
 - Le premier jet avait les proportions fausses (nom à 90 % de sa planchette au lieu de 73 %, 8 bandes blanches de store au lieu de 17) : compter les rayures et mesurer nom contre panneau avant de dessiner.
+- **`t553` ne voit que le paquet construit** (T776) : sur le paquet du dépôt il reste vert sans juger le nouveau dessin. Le lancer sur le paquet du lieu reconstruit avec le fichier du numéro, avant de rendre ; il s'arrête à la première clé fautive, donc relancer après chaque correction.
