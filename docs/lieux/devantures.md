@@ -2,7 +2,7 @@
 
 Méthode gardée de l'essai T732 (8, rue Godot-de-Mauroy, 28 déc. 2026) : la passe 1 a été refusée par le propriétaire, la passe 2 approuvée (« ça va exactement dans le bon sens »). Rien d'autre n'est lancé : il décide quand et quels numéros.
 
-**Emploi (orchestrateur).** Un agent `builder-visual` par numéro, l'un après l'autre dans une même rue (mêmes fichiers, même paquet). Remplir les `<…>`, coller le prompt, ne rien ajouter sur l'immeuble. Montrer la planche au propriétaire avant le numéro suivant. Repère : 33 min pour la passe 2.
+**Emploi (orchestrateur).** Un agent `builder-visual` par numéro, l'un après l'autre dans une même rue (mêmes fichiers, même paquet). Remplir les `<…>`, coller le prompt, ne rien ajouter sur l'immeuble ni sur l'intérieur (propriétaire, 29 déc. : « juste les devantures », l'intérieur est le rôle d'un autre agent). Montrer la planche au propriétaire avant le numéro suivant. Repère : 33 min pour la passe 2.
 
 ## Le prompt
 
@@ -16,6 +16,10 @@ CE QUI COMPTE, dans cet ordre (mots du propriétaire) :
 3. La forme de la vitrine en gros : panneau, poteaux, pleins et vides, entrée, rideau baissé ou non.
 Puis ce qui la rend unique : enseigne qui dépasse sur la rue, poteaux blancs, store, affiche.
 
+INTERDIT : L'INTÉRIEUR DU MAGASIN. Tu t'arrêtes à la vitre. Ni meubles, ni produits, ni comptoir, ni éclairage, ni fond de boutique : c'est le rôle d'un autre agent.
+N'ajoute, ne change et ne retire rien derrière la vitre, même si la photo le montre, même pour rendre des triangles. À toi : panneau, lettres, montants, vitre, porte, rideau, store, enseigne, et ce qui est collé sur la vitre ou accroché dehors (carte, affiche).
+Si ton dessin remplace la devanture générique, garde l'intérieur déjà en place ; si c'est impossible, laisse un fond sombre uni et dis-le dans ton rapport.
+
 CE QUI NE COMPTE PAS (« on se fout de l'immeuble, d'être plus précis sur les lieux, les vraies largeurs ») :
 étages, toit, porte de l'immeuble, position au mètre, largeur exacte, petits détails. Garde l'emplacement et la largeur qu'a déjà la boutique ; si la vraie manque, prends la place la plus proche. N'y passe pas de temps.
 
@@ -28,7 +32,7 @@ AVANT DE CODER
 CONSTRUIRE
 - Une fonction de dessin par boutique, pas la devanture générique recolorée. Modèle : `tools/lieux/commun/devantures_mauroy.py` (`FACADES`) et le tableau « Passe 2 » de `docs/lieux/vignon.md`.
 - Lettres dessinées par nous, dans le genre de l'original, jamais le logo copié. Petit indépendant : son vrai nom ; marque : une ou deux lettres d'écart.
-- Budgets du lieu inchangés : ce que tu ajoutes, rends-le sur des détails qu'on ne voit pas de la chaussée.
+- Budgets du lieu inchangés : ce que tu ajoutes, rends-le sur des détails de la devanture qu'on ne voit pas de la chaussée, jamais sur l'intérieur.
 
 JUGER, PUIS REPRENDRE
 - Capture l'APRÈS aux mêmes poses. Planche : photo | avant | après, de face et de biais, dans `<scratchpad>/planches/<T…>/`.
