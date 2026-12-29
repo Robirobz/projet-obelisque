@@ -8967,6 +8967,14 @@ Règles et chiffres : `docs/lieux/louvre.md`, « Rebâtir `louvre` ».
 - **Lieu** `paix`, enfant de `vendome`, `horsJeu` : brouillon sans façades dessinées. Dans la fiche : `sol` [1024, 1024] (textures de 78 % à 68 % du budget), `garees: true` et `garees_plus` (sinon le jeu range les voitures seul et laisse un cinquième vide), aire d'une seule boîte (les bras des rues de côté arrêtaient le marcheur sans rien de dessiné, B1085).
 - **Mesuré** : 780 888 octets, 10 997 triangles, 11 appels, textures 16,4 Mo ; à l'écran aux trois vues 50 à 57 appels, 87 600 à 89 400 triangles (rendu logiciel). `check --lieu paix` vert. Une capture par vue.
 - **Pas vérifié** : vitest entier, suites de rendu, temps d'image, iPhone ; noms de commerces non cherchés sur le web.
+
+## T739 : `paix`, façades des n° 1, 3 et 5 (29 déc., builder-visual)
+
+- **Dessin** : une feuille par lieu (1024 × 1280, masque 128 × 160, fers 256 × 512), le relief en géométrie. Détail et limites dans `docs/lieux/paix.md`.
+- **Mesuré** : 780 888 → 1 006 220 octets, 10 997 → 19 722 triangles, 11 → 13 appels, textures 16,4 → 23,8 Mio. À l'écran, mêmes vues : +2 appels et +8 700 triangles partout (52 à 55 appels, 95 000 à 103 000 triangles aux trois vues fixes et devant la porte du n° 5).
+- **Pièges** : le mur n'est pas exactement à x = −12,4, il est de biais (0,8 m sur 71 m) ; ôter une maison de la liste changeait le dessin de la suivante (il dépend du rang), d'où `propres` ; la règle `marche-mur-invisible` ne compte que ce qui dépasse 0,15 m : un vantail creusé de 0,45 m derrière un bord d'aire à 0,9 m du mur la fait échouer.
+- **À corriger avec le raccord** : `t715-murs` refuse `vendome > paix` et `rivoli > paix` (le mur du fond de `vendome` à la porte du lieu, 93 points), déjà avant T739.
+- **Pas vérifié** : vitest entier, suites de rendu, temps d'image, iPhone.
 ## B1080, B1081 / T710 : Notre-Dame-de-Lorette, carrefour de Magenta (29 déc., builder-visual)
 
 Détail dans `docs/lieux/peletier.md` (« B1080 ») et `docs/lieux/maubeuge3.md` (« B1081 »).
