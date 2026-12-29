@@ -1,7 +1,7 @@
 """Fiches des lieux (T362, docs/lieux/fiche.md) : lecture, catalogue généré (shared/lieux/) et empreinte des paquets.
 
 LIEUX_RACINE (variable d'environnement) : un autre arbre de travail que le dépôt, pour essayer un lieu sans le mettre dans le jeu."""
-import base64, glob, hashlib, json, os, re, time, zlib
+import base64, glob, hashlib, json, os, re, subprocess, time, zlib
 
 DEPOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))
 RACINE = os.path.abspath(os.environ.get('LIEUX_RACINE') or DEPOT)
@@ -64,6 +64,32 @@ def metiers():
 
 
 def nom_metier(m, version): return 'metier-%s-v%d.txt' % (m, version)
+
+
+def en_ligne(f):
+    """T749 : le paquet `f` tel que les téléphones ont pu le garder : celui d'`origin/main`, d'où le jeu est publié ; None s'il n'y est pas.
+    Sans Git ni `origin/main` pour le dire, celui qui est là compte comme publié."""
+    git = lambda *a: subprocess.run(['git', '-C', RACINE, *a], capture_output=True)
+    haut = git('rev-parse', '--show-toplevel').stdout.decode().strip()
+    if haut and os.path.realpath(haut) == os.path.realpath(RACINE) and not git('rev-parse', '--verify', '--quiet', 'origin/main^{commit}').returncode:
+        q = git('show', 'origin/main:client/public/zones/' + f); return None if q.returncode else q.stdout
+    f = os.path.join(SORTIE, f); return open(f, 'rb').read() if os.path.exists(f) else None
+
+
+def adresses_du_metier(nom):
+    """(lieu, entrée) de chaque devanture qui se sert du métier ; un intérieur à part n'en est pas."""
+    return [(n, p) for n, l in fiches().items() for p in l['paquet'].get('pres', []) if p.get('metier') == nom and 'aPart' not in p]
+
+
+def verifier_versions(nom):
+    """T749 : une adresse déjà bâtie pour une autre version du métier change de paquet, donc de version : sinon les téléphones gardent l'ancien sous le même nom."""
+    v, vieilles = metiers()[nom]['version'], []
+    for n, p in adresses_du_metier(nom):
+        f = os.path.join(SORTIE, '%s-pres-%s-v%d.txt' % (n, p['cle'], p['version']))
+        if not os.path.exists(f): continue
+        d = zlib.decompress(base64.b64decode(open(f, 'rb').read())[4:]); m = json.loads(d[8:8 + int.from_bytes(d[4:8], 'little')]).get('metier')
+        if m and (m['nom'], m['version']) != (nom, v): vieilles.append('%s : %s (v%d, faite pour %s v%d)' % (n, p['cle'], p['version'], m['nom'], m['version']))
+    if vieilles: raise SystemExit('métier %s v%d : rien n\'est écrit ; monter d\'abord `version` de ces adresses dans leur fiche, et effacer leur ancien paquet : %s' % (nom, v, ' ; '.join(vieilles)))
 
 
 def verifier_pres(tous):

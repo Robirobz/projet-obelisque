@@ -31,7 +31,7 @@ describe('T737 : devantures proches du havre', () => {
   it('deux maillages, trois quand le dedans est au métier (T741), sur les programmes de la place, et une vitre d\'une seule face tournée vers la rue', () => {
     for (const p of cat.pres) {
       const q = pres[p.cle], murs = q.mailles.slice(0, -1), voile = q.mailles.at(-1), mat = m => [...q.mats, ...metier.mats].find(x => x.nom === m.mat);
-      expect([murs.length, ...murs.map(m => mat(m).base), mat(voile).base, mat(voile).recto]).toEqual([...(p.cle === 'paulino' ? [2, 't38-vitres'] : [1]), 't38-vitres', 'nappe-eau', 1]);
+      expect([murs.length, ...murs.map(m => mat(m).base), mat(voile).base, mat(voile).recto]).toEqual([...(p.metier ? [2, 't38-vitres'] : [1]), 't38-vitres', 'nappe-eau', 1]);
       for (let i = 0; i < voile.idx.length; i += 3) {
         const [a, b, c] = local(voile, i, p), n = (b[2] - a[2]) * (c[0] - a[0]) - (b[0] - a[0]) * (c[2] - a[2]), sol = (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]);
         expect(Math.max(Math.abs(n), Math.abs(sol)), `${p.cle} ${i}`).toBeGreaterThan(1e-5);

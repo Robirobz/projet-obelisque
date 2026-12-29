@@ -199,7 +199,8 @@ describe('T741 : les paquets publiés', () => {
   beforeAll(async () => { adresses = (await vi.importActual('../../shared/lieux')).LIEUX.flatMap(z => (z.pres ?? []).map(p => [z.nom, p])); });
   it('chaque adresse tient ses plafonds avec son métier, dans la version et l\'empreinte pour lesquelles elle a été faite', async () => {
     const brut = async f => { const b = await decompresser(deBase64(texte(f))), v = new DataView(b.buffer, b.byteOffset); return JSON.parse(new TextDecoder().decode(b.subarray(8, 8 + v.getUint32(4, true)))); };
-    expect(adresses.filter(([, p]) => p.metier).map(([, p]) => p.cle)).toContain('paulino');
+    // n'importe laquelle peut devenir un intérieur à part (T749) : aucune n'est nommée ici
+    expect(adresses.length).toBeGreaterThan(2);
     for (const [lieu, p] of adresses) {
       const q = await lire(paquetPres(lieu, p)), m = p.metier ? await lire(paquetMetier(p.metier)) : undefined; expect(refusPres(q, m), p.cle).toBe(''); expect(q.metier?.nom, p.cle).toBe(p.metier);
       const decodees = [...q.tex, ...m?.tex ?? []].filter(x => !x.c).map(x => 4 * x.l * x.h);

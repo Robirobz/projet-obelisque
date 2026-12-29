@@ -40,8 +40,9 @@ def metier(nom):
     """T741 : le paquet d'un métier : son atlas, et ses pièces dans leur repère, éclairées dans sa boutique modèle. Rend ce qu'une adresse en compte."""
     fiche = fiches.metiers()[nom]; A = importlib.import_module('metier_' + nom).modele(); P = A.palettes[-1]; tex, mat = P.textures(); mailles = [maille(n, mat['nom'], q, modele=True) for n, q in A.pieces().items()]
     b64, _ = Z.paquet('metier-' + nom, fiche['version'], *RIEN, mailles, tex, [mat]); f = os.path.join(fiches.SORTIE, fiches.nom_metier(nom, fiche['version'])); sha = hashlib.sha256(b64).hexdigest()
-    usage = [n for n, l in fiches.fiches().items() for p in l['paquet'].get('pres', []) if p.get('metier') == nom and 'aPart' not in p]
-    if os.path.exists(f) and fiche.get('sha256') != sha and len(usage) > 1: raise SystemExit('métier %s : son paquet change, et %d devantures s\'en servent : monter `version` dans metiers.json, puis refaire %s' % (nom, len(usage), sorted(set(usage))))
+    usage, publie, ici = [n for n, _ in fiches.adresses_du_metier(nom)], fiches.en_ligne(os.path.basename(f)), open(f, 'rb').read() if os.path.exists(f) else None
+    if publie not in (None, b64) or (ici not in (None, b64) and len(usage) > 1):      # pas encore en ligne et une seule adresse : il se refait librement
+        raise SystemExit('métier %s v%d : son paquet change, et %s : monter `version` dans metiers.json et celle de ses adresses (%s)' % (nom, fiche['version'], 'il est déjà en ligne' if publie not in (None, b64) else '%d devantures s\'en servent' % len(usage), ', '.join(sorted(set(usage)))))
     if len(b64) > OCTETS: raise SystemExit('métier %s : %d octets sur %d' % (nom, len(b64), OCTETS))
     print('métier %s : %d pièces, %d triangles, %d octets, %.2f Mio de textures' % (nom, len(mailles), triangles(mailles), len(b64), P.octets() / 1048576)); fiches.ecrire(f, b64)
     tous = {**fiches.metiers(), nom: {'version': fiche['version'], 'sha256': sha}}; fiches.ecrire(fiches.METIERS, json.dumps(tous, ensure_ascii=False, indent=1) + '\n'); return {'version': fiche['version'], 'sha': sha[:12], 'mat': mat['nom'], 'gpu': P.octets(), 'tri': {m['nom']: triangles([m]) for m in mailles}}
@@ -127,7 +128,10 @@ def construire(nom, paquets=True, refaire=()):
     fiche = fiches.fiches()[nom]; gardees = fiches.verifier_a_part(nom, fiche, refaire)
     for p in fiche['paquet']['pres']:
         if p['cle'] in gardees: print('%s : intérieur à part (%s, %s), gardé tel quel' % (p['cle'], p['aPart']['demande'], p['aPart']['date']))
-    if paquets: recettes, l = charger(nom), [p for p in fiche['paquet']['pres'] if p['cle'] not in gardees]; m = {n: metier(n) for n in sorted({p['metier'] for p in l if p.get('metier')})}; [paquet(nom, p, recettes, m) for p in l]
+    if paquets:
+        recettes, l = charger(nom), [p for p in fiche['paquet']['pres'] if p['cle'] not in gardees]; noms = sorted({p['metier'] for p in l if p.get('metier')})
+        for n in noms: fiches.verifier_versions(n)                                # avant d'écrire quoi que ce soit
+        m = {n: metier(n) for n in noms}; [paquet(nom, p, recettes, m) for p in l]
     couper(nom, fiche); fiches.empreinte(nom, fiche)
 
 

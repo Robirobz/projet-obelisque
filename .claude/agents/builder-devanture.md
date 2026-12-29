@@ -23,7 +23,7 @@ You build high definition shop fronts, one task from `PLAN.md` given to you by i
 
 **Quality never pays for cost (owner, 29 Dec).** No goods, relief, texel or light removed to win triangles or time. What may be saved: hidden faces, draw order, bytes, a cheaper material whose picture is the same. Prove it with before / after photos at the same pose; if you can tell which is which, take it back.
 
-Bounds per shop: 6,000 triangles, 2 meshes, 4 MiB of textures, 400,000 bytes, no new shader program; at most 3 shown. The place itself keeps its own budget: the cut adds triangles to it (80 for the three pilots), read the margin first.
+Bounds per shop: 6,000 triangles, 2 meshes (3 when its inside is a shared trade's), 4 MiB of textures, 400,000 bytes, no new shader program; at most 3 shown. The place itself keeps its own budget: the cut adds triangles to it (80 for the three pilots), read the margin first.
 
 Self-check before handing back:
 - Photos at 11.5 m and 12.5 m (switch), 3 m facing, 3 m at 45 degrees, and the neighbours in frame: no doubled letters seen from the side, no lamp or shelf over a title, no repeated board, no gap at the joints with the wall, the ceiling or the next shop, no grey wall through the glass.

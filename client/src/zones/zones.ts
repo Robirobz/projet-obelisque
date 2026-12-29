@@ -489,12 +489,18 @@ function rendrePres(p: Devanture): void {
 }
 /** `fin` : l'échec est le sien, pour de bon ou non (`noterEchec`) ; sans lui, c'est celui de son métier. */
 const raterPres = (p: Devanture, raison: string, fin?: boolean) => { if (fin !== undefined) noterEchec(p, fin); rendrePres(p); p.etat = 'echec'; p.raison = raison; };
+/** Pourquoi le paquet d'une adresse ne va pas avec le métier que la page connaît, ou ''. */
+function refusAdresse(q: PaquetZone, metier?: string): string {
+  if (q.metier?.nom !== metier) return 'métier inattendu';
+  const v = metier ? paquetMetier(metier).version : 0; return q.metier && q.metier.version !== v ? `faite pour ${metier} v${q.metier.version}, pas v${v}` : '';
+}
 function chargerPres(p: Devanture): void {
   // sans le bout à retirer, les deux devantures se dessineraient l'une sur l'autre
   if (!p.a.coupes.some(c => c.d.bouts.some(b => b[0] === coupePres(p.cat.cle)))) { raterPres(p, 'le paquet du lieu n\'a pas sa coupe', true); return; }
   const coupe = p.coupe = new AbortController(); let fin = false; p.etat = 'charge'; p.duree = 0; p.arrivee = p.absente = false; p.raison = '';
+  // T749 : faite pour une autre version de son métier, une copie gardée est effacée, et le réseau redemandé une fois (`chargerPetit`)
   // T741 : son paquet et celui de son métier ensemble ; tant que l'un des deux manque, la devanture simple reste entière
-  const sien = chargerPetit(paquetPres(p.a.cat.nom, p.cat), coupe, q => (q.metier?.nom !== p.cat.metier ? 'métier inattendu' : refusPres(q)), (r, f) => { p.raison = r; return fin = f; });
+  const sien = chargerPetit(paquetPres(p.a.cat.nom, p.cat), coupe, q => refusAdresse(q, p.cat.metier) || refusPres(q), (r, f) => { p.raison = r; return fin = f; });
   const commun = p.metier ? demanderMetier(p.metier, p) : '';
   void sien.then(async r => {
     if (coupe.signal.aborted) { fermer(r); return; }

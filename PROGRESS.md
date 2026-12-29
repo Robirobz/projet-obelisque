@@ -9043,6 +9043,15 @@ Non lancés : `regression`, `multi`, `ab`, `perf`, vitest entier.
 - Vérifié sur une copie, après fusion de T742 : `havre --pres` et `malesherbes --pres` refont paquets proches, métier et paquets des lieux à l'octet près. Aucun paquet suivi par Git ne change.
 - Essai `t749-interieurs-a-part.test.mjs` (9) : sur GitHub, les fiches publiées et la règle sur une fiche d'essai ; les deux essais de l'outil entier sont sautés sans numpy ni pillow. Huit protections ôtées une à une : au moins un essai tombe à chaque fois.
 - Limites : ôter la marque elle-même n'est pas gardé (cela se voit au diff) ; aucun essai de rendu ; une boutique à part n'a jamais été vue dans le jeu.
+
+**Corrections de la relecture (T749, même jour).**
+- **Les essais acceptent une boutique marquée** : `t737`, `t741`, `t742` ne supposent plus que Paulo est au métier (sans marque dans sa fiche, il doit l'être) ; `t749` bâtit trois boutiques d'essai (`client/test/devantures-essai.py`) au lieu du vrai Paulo. Avant : 4 fichiers et 4 essais rouges sur l'exemple du propriétaire. Les étapes disent d'effacer l'ancien paquet.
+- **Version des adresses** : `fiches.verifier_versions` refuse, avant d'écrire, toute adresse dont le paquet est fait pour une autre version du métier et qui n'a pas changé de version, dans tous les lieux. Sur le téléphone, `refusAdresse` (`zones.ts`) refuse la copie gardée avant le montage : effacée, une demande au réseau ; refusée encore, plus aucune.
+- **Métier en ligne** : `fiches.en_ligne` lit le paquet sur `origin/main`, d'où le jeu est publié ; un paquet qui y est ne change plus sous son nom, même pour une seule adresse. Pas encore en ligne et une seule adresse : libre. Limite : un `origin/main` local périmé ; faire `git fetch` d'abord.
+- **`PRES.PEINE` 10 → 20 s** : simulation de `seconde()` avec le vrai minimum (0,75) : creux de 11 s au plus de 26 à 49 images par seconde, constantes ou à ± 5 % (départ un cran au-dessus, photos en place). Vers 24, ou si alléger relève la cadence de 5 %, un creux peut dépasser 20 s.
+- **« à refaire » après une marque** : `tournee.etat` ne compte plus l'empreinte que la construction note elle-même dans la fiche.
+- Chaque correction ôtée une à une (moteur, 10 s, versions, métier en ligne, empreinte) : au moins un essai tombe à chaque fois.
+- Limite : une adresse en ligne dont la recette change sans nouvelle version est toujours réécrite sous le même nom, sans un mot.
 ## T742 : Paulo du boulevard Malesherbes en haute définition (29 déc., builder-devanture)
 
 Mode d'emploi et chiffres : `docs/lieux/devantures-hd.md`, « Une seconde boulangerie ».
