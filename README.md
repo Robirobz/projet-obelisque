@@ -85,7 +85,7 @@ Les textes suivent la langue du navigateur : français, anglais, espagnol, allem
 
 ## Contribuer
 
-Les pull requests sont bienvenues, écrites à la main ou avec un agent. [`CONTRIBUTING.md`](CONTRIBUTING.md) donne le chemin : par où commencer, comment prendre une tâche, quoi lancer avant d'ouvrir une PR. Essayer le jeu sur ton téléphone et raconter ce qui cloche dans une issue aide déjà beaucoup.
+Les pull requests sont bienvenues, écrites à la main ou avec un agent. [`CONTRIBUTING.md`](CONTRIBUTING.md) donne le chemin : par où commencer, comment prendre une tâche, quoi lancer avant d'ouvrir une PR.
 
 ## Lancer le jeu chez soi
 

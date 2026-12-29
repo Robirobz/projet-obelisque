@@ -10,7 +10,7 @@ Merci de t'intéresser au projet. Cette page suffit pour une première pull requ
 4. **Lis les règles de ce que tu touches** : `CLAUDE.md` §3 (règles strictes) et §7 (vérifications), puis, en entier, chaque fichier de `docs/domaines/` que le tableau en tête de `CLAUDE.md` indique pour tes chemins. Les règles propres à chaque partie du jeu ne sont que là.
 5. **Vérifie** ce que tu as changé, puis ouvre la PR vers `main` (« Avant d'ouvrir une pull request »).
 
-Une nouvelle décision, un nouveau fichier ou un nouveau test s'écrit dans le fichier de son domaine, dans le même commit que le code. Code commenté, commits, documentation et textes du jeu sont en français ; une issue ou une PR en anglais est bienvenue aussi.
+Une nouvelle décision, un nouveau fichier ou un nouveau test s'écrit dans le fichier de son domaine, dans le même commit que le code. Code commenté, commits, documentation et textes du jeu sont en français ; une PR décrite en anglais est bienvenue aussi.
 
 ## Comment le projet marche
 
@@ -21,25 +21,25 @@ Une nouvelle décision, un nouveau fichier ou un nouveau test s'écrit dans le f
 
 ## Par quoi commencer
 
-- **Essayer le jeu sur ton téléphone** et ouvrir une issue : modèle, navigateur, ce que tu faisais, ce qui cloche. C'est ce qui manque le plus : beaucoup de nouveautés, et tout le multijoueur, n'ont jamais été vus sur de vrais téléphones.
+- **Corriger ce que tu vois sur ton téléphone** : dans la PR, dis le modèle, le navigateur, ce que tu faisais et ce qui clochait. Ces essais manquent beaucoup : beaucoup de nouveautés, et tout le multijoueur, n'ont jamais été vus sur de vrais téléphones.
 - **Relire une langue que tu parles** : tous les textes du jeu sont dans `client/src/jeu/textes.ts`, une entrée par texte et dix langues (`docs/domaines/jeu.md`, « Languages »).
 - **Corriger un défaut limité** du « Backlog » de `PLAN.md`, dans un seul domaine.
 - **Corriger la documentation** quand elle ne dit plus la vérité.
 
-Pour une idée plus grosse (nouveau geste, nouveau véhicule, nouveau lieu), ouvre d'abord une issue : la réponse évite de travailler pour rien.
+Pour une idée plus grosse (nouveau geste, nouveau véhicule, nouveau lieu), ouvre d'abord une PR en brouillon qui la décrit en quelques lignes : la réponse évite de travailler pour rien. Les issues GitHub sont désactivées sur ce dépôt, tout passe donc par les PR.
 
 ## Prendre une tâche
 
 Plusieurs branches avancent en même temps. Pour ne pas faire deux fois le même travail :
 
 1. Regarde dans `PLAN.md` et dans les PR ouvertes que personne n'y est (une ligne `doing` est prise).
-2. Dis dans une issue, ou dans une PR en brouillon, ce que tu prends.
-3. **N'invente pas de numéro** `T…` ou `B…` : des branches parallèles ont déjà pris le même. Demande-le dans ton issue ou ta PR ; en attendant, travaille sans.
+2. Ouvre tôt une PR en brouillon qui dit ce que tu prends.
+3. **N'invente pas de numéro** `T…` ou `B…` : des branches parallèles ont déjà pris le même. Demande-le dans ta PR ; en attendant, travaille sans.
 4. Une fois le numéro donné, ajoute ou modifie ta seule ligne de `PLAN.md` : `doing` et ton pseudo, puis `review` quand la PR est prête. La personne qui fusionne archive la ligne.
 
 ## Ajouter un lieu
 
-Un lieu (rue, place, jardin) est un paquet généré par `tools/lieux/` et chargé quand on s'en approche. La marche à suivre complète, de la faisabilité à la fusion, est dans `.claude/skills/ajouter-un-lieu/SKILL.md` : un agent la suit, une personne peut la lire. Les règles et budgets sont dans `docs/domaines/zones.md`. Avant de commencer, lis « Rues en cours » dans `PLAN.md` et ouvre une issue : deux lieux voisins partagent une porte. Une PR par lieu.
+Un lieu (rue, place, jardin) est un paquet généré par `tools/lieux/` et chargé quand on s'en approche. La marche à suivre complète, de la faisabilité à la fusion, est dans `.claude/skills/ajouter-un-lieu/SKILL.md` : un agent la suit, une personne peut la lire. Les règles et budgets sont dans `docs/domaines/zones.md`. Avant de commencer, lis « Rues en cours » dans `PLAN.md` et ouvre une PR en brouillon : deux lieux voisins partagent une porte. Une PR par lieu.
 
 ## Créer un monde parallèle
 
