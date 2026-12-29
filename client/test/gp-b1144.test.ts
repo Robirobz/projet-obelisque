@@ -2,7 +2,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import { BARRIERES, COULOIR, DEPART_S, grille, LONGUEUR, nouvelleCourse, pose, stepCourse, TOURS } from '@shared/gp';
 import { collideCars, F1_CAR, makeCar, stepCar } from '@shared/car';
-import { nouveauDrs, ouvrirDrs, reglageDrs, stepDrs } from '@shared/drs';
+import { INDISPONIBLE, nouveauDrs, OUVERT, ouvrirDrs, reglageDrs, stepDrs, ZONES_DRS } from '@shared/drs';
 import { piloter } from '@shared/gp-pilote';
 import { STATICS } from '@shared/world';
 import { desinscrire, inscrire } from '@shared/zones';
@@ -10,7 +10,7 @@ import { trajectoire } from '@shared/gp-pilote';
 import { EPREUVE_GP } from '@shared/records';
 import { debut, finir, makeTrace, noter } from '@shared/trace/trace';
 import { LATERAL, verifier } from '@shared/trace/verif';
-import { courseGp } from './courses';
+import { courseGp, toursGp } from './courses';
 
 const vu = vi.hoisted(() => ({ notes: [] as { t: number; tr: string | null }[] }));
 vi.mock('../src/jeu/monde', () => ({ el: () => ({ textContent: '', replaceChildren() {}, append() {} }) }));
@@ -43,8 +43,8 @@ describe('B1144 : ce que la monoplace ne peut pas faire', () => {
   it('65 m/s de bout en bout (58,8 s), au milieu ou à la corde : refusé', () => {
     for (const ec of [undefined, corde]) { const [t, tr] = forge(65, ec); expect(t).toBeLessThan(60); expect(['virage', 'vitesse']).toContain(verifier(EPREUVE_GP, t, tr)); }
   });
-  it('au-dessus de sa pointe sans volet tout le tour, sans virage trop serré pour elle : refusé par les mètres en trop', () => {
-    const [t, tr] = forge(61); expect(verifier(EPREUVE_GP, t, tr)).not.toBe(null);
+  it('au-delà de ce que l’aspiration et le volet permettent, à la corde : refusé par les mètres en trop', () => {
+    const [t, tr] = forge(64.5, corde); expect(verifier(EPREUVE_GP, t, tr)).toBe('vitesse');
   });
   it('un virage pris trop vite, à une allure par ailleurs honnête : refusé', () => {
     // le plus serré du tracé, traversé à 90 % de la pointe de relecture ; partout ailleurs 50 m/s
@@ -88,4 +88,18 @@ describe('B1144 : les tours honnêtes passent', () => {
     } finally { desinscrire(COULOIR.nom); for (const b of BARRIERES) STATICS.splice(STATICS.indexOf(b), 1); }
     expect(juges).toBe(8 * TOURS);
   }, 90_000);
+});
+
+describe('B1141 : les tours honnêtes dans l’aspiration passent', () => {
+  // le pire qu’un tour honnête permette : une voiture devant tout le tour, le volet ouvert dans ses seules zones, passé le premier tour
+  const d = nouveauDrs(); d.aspi[0] = 1;
+  const aspire = (tour: number, s: number) => { d.etat[0] = tour > 0 && ZONES_DRS.some(z => s >= z.de && s < z.a) ? OUVERT : INDISPONIBLE; return reglageDrs(d, 0); };
+  it('à la limite des pneus, aspiré de bout en bout : les trois tours sont pris', () => {
+    const tours = toursGp(0, 6, aspire);
+    expect(tours.length).toBe(TOURS);
+    for (const q of tours) expect(verifier(EPREUVE_GP, q.s, q.tr)).toBe(null);
+  }, 60_000);
+  it('forgé à allure constante le long de la corde : aucune allure plus vive ne passe', () => {
+    for (let v = 65; v < 72; v += 0.5) { const [t, tr] = forge(v, corde); expect(verifier(EPREUVE_GP, t, tr), `${v} m/s, ${t} s`).not.toBe(null); }
+  }, 60_000);
 });

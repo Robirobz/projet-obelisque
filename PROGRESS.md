@@ -9576,3 +9576,12 @@ Propriétaire : « réduire le temps à moins de 2 minutes, si c'est possible »
 
 - **Non reproduit, d'après le code et un essai :** tant que je cours, `syncNet` (`jeu/reseau.ts`) vide la liste des autres joueurs (garde posée en T733) : ni silhouette, ni nom, ni point sur le plan. `etatAbsent` ne sert qu'à ceux restés à Paris. La limite écrite dans `jeu.md` était fausse ; aucun changement au jeu.
 - **Essai `gp-absents.test.ts`** (jeu chargé sans navigateur, trois joueurs donnés à la place du réseau) : en course aucun visuel ni nom ; de retour à Paris ils reviennent ; liaison coupée, plus personne. Rouge sans la garde. Deux vrais téléphones : non essayé.
+
+## B1141 (29 déc.) : la relecture du serveur et l'aspiration
+
+- **Le refus existait :** pilote à la limite des pneus (`courseGp`, audace 6), aspiré tout le tour, volet ouvert dans ses seules zones : 64,2 s, 226 m au-delà de 57,1 m/s pour 171 admis, refusé `vitesse`. Deux pilotes roue dans roue : 24 m au plus ; des allures de concurrent, moins encore.
+- **Borne (`shared/trace/verif.ts`) :** `EXCES_M` = tout un tour à 60,5 m/s, lignes du DRS (zones et 150 m) à 66,5, et 60 m de chocs, tirés de `ASPI` et `F1_DRS` : 378 m. Le plafond (1,15 × 61,6 = 70,8 m/s sur 4 s) et le plancher (56 s) ne changent pas, ni le nom de l'épreuve.
+- **Forgé le plus rapide le long de la corde :** 62,9 s avant, 59,2 s après. Relever plutôt le seuil de 57,1 à 61,7 m/s donnait 58,1 s : écarté.
+- **Autre choix possible (propriétaire) :** pointe d'aspiration à +4 % au lieu de +8 % (reprise et traînée inchangées) : forgé 61,4 s, mais passages dans les larges 6,2 → 3,8 par course (24 grilles) et au total 36 → 30.
+- **Essais :** `gp-b1144.test.ts` (B1141) : tour aspiré à la limite accepté, rouge sur l'ancienne borne (`vitesse`) ; forgé sous 59 s le long de la corde refusé.
+- **Déploiement :** le serveur doit être redéployé. **Non fait :** vitest entier, essais navigateur.
