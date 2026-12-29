@@ -45,8 +45,8 @@ Choix par défaut de l'orchestrateur, non décisions du propriétaire : ne pas d
 - **Sourcé** : arcades et logis au-dessus, brique, pierre et ardoise, pavillons d'angle conservés (W) ; teintes et rythme des pavillons d'après Panoramax. **Supposé** : hauteurs d'étage, modèle donné à chaque maison, volets, emplacement et largeur de chaque devanture.
 - **Devantures** : 58, toutes ordinaires, une clef chacune (`dauphine-n`, `orfevres-n`, `quai-n`, des rangs et non des numéros de rue). `python3 tools/lieux/commun/boutiques_dauphine.py` les donne avec leur position ; une facade de `numeros/` au même nom prend la place (essayé avec deux). Compter alors 3 appels et 1,7 Mio de plus dès la première : accorder ce budget avant.
 - **Pavés** : `style.grain_vrai` ; pierres de 10 cm au lieu de 37.
-- **Budget (v4)** : 40 100 triangles au pire, 20 appels, 10,1 Mio de textures, 947 388 octets.
-- **Devant la statue** : 80 appels et 152 000 triangles viennent surtout de la foule proche, non du paquet (20 appels, 40 100 triangles au plus) : sans personne à quelques mètres, 34 à 40 appels ; déduit des vues, non isolé.
+- **Budget (v4)** : 39 986 triangles au pire, 20 appels, 10,1 Mio de textures, 946 924 octets.
+- **Devant la statue** : 80 appels et 152 000 triangles viennent surtout de la foule proche, non du paquet (20 appels, 39 986 triangles au plus) : sans personne à quelques mètres, 34 à 40 appels ; déduit des vues, non isolé.
 - **Faible à l'image** : étages hauts peints à plat ; portes toutes du même brun ; objets des vitrines grossiers ; ni cheminées ni descentes d'eau ; pignons de cour nus.
 
 ## Sources

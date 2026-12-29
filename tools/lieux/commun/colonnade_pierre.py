@@ -19,8 +19,8 @@ NOIR, BOIS, FER, CIEL = np.array([50, 48, 45.0]), np.array([122, 112, 94.0]), np
 
 
 class Champ(AC.Champ):
-    def __init__(self, nom, graine, teinte=AC.PIERRE):
-        l, h, k = PIECES[nom]; self.l, self.h = round(l * k) * SUR, round(h * k) * SUR; self.r = np.random.RandomState(graine); self.mx, self.mz = self.l / l, self.h / h; self.L, self.HT = l, h
+    def __init__(self, nom, graine, teinte=AC.PIERRE, taille=None):
+        l, h, k = taille or PIECES[nom]; self.l, self.h = round(l * k) * SUR, round(h * k) * SUR; self.r = np.random.RandomState(graine); self.mx, self.mz = self.l / l, self.h / h; self.L, self.HT = l, h
         self.X, self.Y = np.meshgrid(np.arange(self.l) + 0.5, self.h - np.arange(self.h) - 0.5); self.z = np.zeros((self.h, self.l)); self.x, self.y = self.X / self.mx, self.Y / self.mz
         self.t = np.ones((self.h, self.l, 1)) * np.asarray(teinte, float); self.v = np.zeros((self.h, self.l), bool); self.q = np.ones((self.h, self.l))
 
