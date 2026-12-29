@@ -1,0 +1,14 @@
+{
+ "//": "Tenu à la main (docs/lieux/notables.md)",
+ "liste": [
+  {"osm": "w55178129", "nom": "Église Notre-Dame-de-Bonne-Nouvelle", "x": 1711, "y": 1330, "rang": 1, "etat": "", "traits": [], "sources": []},
+  {"osm": "n690982176", "nom": "Le Grand Rex", "x": 1507, "y": 1353, "rang": 2, "etat": "", "traits": [], "sources": []},
+  {"osm": "n4537624075", "nom": "Lycée Edgard Poe", "x": 1515, "y": 1406, "rang": 2, "etat": "", "traits": [], "sources": []},
+  {"osm": "n7527003433", "nom": "Jamel Comedy Club", "x": 1551, "y": 1406, "rang": 2, "etat": "", "traits": [], "sources": []},
+  {"osm": "n12731365910", "nom": "boutique, 12 Rue du Faubourg Poissonnière", "x": 1481, "y": 1473, "rang": 2, "etat": "", "traits": [], "sources": []},
+  {"osm": "r549743", "nom": "Hôtel Rivié", "x": 1447, "y": 1284, "rang": 2, "etat": "", "traits": [], "sources": []},
+  {"osm": "r549744", "nom": "af83", "x": 1556, "y": 1226, "rang": 2, "etat": "", "traits": [], "sources": []},
+  {"osm": "n1209893702", "nom": "Musée du chocolat", "x": 1666, "y": 1437, "rang": 2, "etat": "", "traits": [], "sources": []},
+  {"osm": "w63195400", "nom": "Théâtre du Gymnase Marie Bell", "x": 1564, "y": 1409, "rang": 3, "etat": "", "traits": [], "sources": []}
+ ]
+}

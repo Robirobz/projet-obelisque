@@ -1,6 +1,6 @@
 {
  "paquet": {
-  "version": 1,
+  "version": 2,
   "constructeur": "brouillon",
   "releve": {
    "bbox": [
@@ -156,6 +156,12 @@
     ]
    ],
    "terrasses": 3,
+   "ouverts": [
+    [
+     0,
+     377
+    ]
+   ],
    "mobilier_copies": [
     "reverbere",
     "potelet",
@@ -165,5 +171,5 @@
    ]
   }
  },
- "sha256": "4cc85b1a0e311ceb6481009b1e7b5e1d7da589d9a42819cc8933c3935822e1fe"
+ "sha256": "242f4150237b0b161a6de4c7b9f1f9a229127bd719652a49bd9943c466a4544a"
 }

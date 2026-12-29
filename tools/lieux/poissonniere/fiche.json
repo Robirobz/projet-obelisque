@@ -2,7 +2,7 @@
   "//": "T802 : brouillon, fin du bd Montmartre, carrefour de la rue Montmartre et bd Poissonnière (docs/details-poissonniere.md). Fermé (`horsJeu`), parent `montmartre` pas encore relevé, `bonnenouvelle` viendra après. Repère du lieu : origine à la porte, y le long du boulevard (cap 12,18°), x à droite (sud-est). `repere` fixe la rue droite. Au raccord, écrire : `catalogue.parent` \"montmartre\", `fermeture` \"barriere\", `porte` -2 (refusés tant que la fiche parente n'existe pas).",
   "rang": 37,
   "paquet": {
-    "version": 1,
+    "version": 2,
     "constructeur": "brouillon",
     "releve": {
       "bbox": [
@@ -158,6 +158,12 @@
         ]
       ],
       "terrasses": 3,
+      "ouverts": [
+        [
+          0,
+          377
+        ]
+      ],
       "mobilier_copies": [
         "reverbere",
         "potelet",
