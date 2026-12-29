@@ -9943,3 +9943,12 @@ Reproduit : voiture prise, emmenée, abandonnée hors de vue et rentrée, la pla
 - Piste cyclable : un potelet du décor est posé dessus (-23,63 ; -22,57), la ligne de roulage passe à y = -21,9. La piste croise des voies de voitures vers x = -30 : le cycliste n'a pas été essayé dans la circulation.
 - Essais adaptés à une table de quatorze : `caracteres*` et `caractere-taxi-place` se réduisent aux six de la place quand ils suivent un rang.
 - Non fait : aucun essai de rendu (dessin de l'assise non vu), rien d'essayé sur iPhone.
+
+## T856e : la conduite des cinq personnages, après la relecture à yeux neufs (29 déc.)
+
+- **Touriste** : `c.n` retient à la question s'il avait le monument dans le dos (corps détourné de plus de 1,3 rad) ou devant lui. Devant : question, nez dans le plan, puis « OH ! » 2 s après au plus tôt, la phrase elle-même attendant 8 s. Essai : au bout depuis les 8 départs et les 4 côtés, à ses 5 places (poste et 4).
+- **Serveur** : mémoire retombée et joueur au loin, il repasse en veille. Les quatre autres n'ont pas le défaut (leur conduite finit d'elle-même).
+- **Répliques** (`etat.ts`) : même phrase de nouveau après 60 s ; `repondre` n'attend que la bulle (👋, klaxon, voiture cognée ou détruite, concert du taxi). La ligne du câlin garde les 8 s.
+- **Boules** : un promeneur pousse toujours, sans incident (B1233).
+- **Essais** : chacun rougit quand on retire ce qu'il protège (`noteEmote`, écouteur du klaxon, les deux `!c.pres` du serveur, la remise en veille, les 60 s, `repondre`, la branche « devant » du touriste, le promeneur coupable). Essais réécrits : intervalles de 8 s (serveur, taxi), serveur vexé après deux minutes, touriste abordé du côté de la tour, passant des boules. `GOLD` et `TRACES` inchangés.
+- **Poids des cinq** (mesuré par la relecture, pas refait ici) : page de 4 638 398 à 4 711 154 octets, +72 756 (+1,6 %).

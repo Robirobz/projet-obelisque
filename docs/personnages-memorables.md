@@ -52,7 +52,7 @@ Les phrases sont des propositions. Les emplacements restent à vérifier dans le
 
 - **Obsession** : la tour Eiffel, qui est **juste derrière lui**. **Objet** : un plan déplié trop grand. **Silhouette** : bob, valise à roulettes.
 - **Quand on ne fait rien** : il s'arrête net, tourne le plan d'un quart, puis encore, repart, revient.
-- **Le jeu** : « Excusez-moi… la tour Eiffel ? » Il vous suit du regard : en passant derrière lui, vous le faites se retourner vers la tour. C'est au joueur de trouver.
+- **Le jeu** : « Excusez-moi… la tour Eiffel ? » Il vous suit du regard : en passant derrière lui, vous le faites se retourner vers la tour. C'est au joueur de trouver. S'il l'a déjà devant lui en posant sa question (on l'aborde du côté de la tour), il la pose le nez dans son plan, puis le baisse et la voit : « OH ! », la photo. Il l'avait sous les yeux depuis le début.
 - **Geste signature** : il la voit, les bras en l'air : « OH ! » Photo, avec le doigt devant l'objectif.
 - **Chute** : la prochaine fois, il est ailleurs (Tuileries, rue Royale, place Vendôme) et cherche… l'obélisque. Toujours ce qu'il a dans le dos.
 
@@ -91,6 +91,7 @@ Les phrases sont des propositions. Les emplacements restent à vérifier dans le
 - **Câlin** : il désarme toujours. Le serveur : « On se connaît ? » Le taxi : « Bon. Montez. » (et il ne démarre pas). Le voiturier : raide comme un piquet.
 - **Provoqués**, ils râlent, ils ne se battent pas : conduite à part, comme le vendeur de crêpes.
 - **Mémoire** : par joueur et par personnage, un compteur de 0 à 3 et sa date. Il s'efface avec la partie.
+- **Répliques** : 8 s entre deux phrases d'un même personnage, un seul parleur à la fois. La même phrase ne revient pas avant 60 s (beaucoup n'en ont qu'une par situation). Une phrase qui répond à un geste du joueur (👋, klaxon, coup sur la voiture) n'attend que la fin de la bulle en cours.
 - **Un son chacun**, par la synthèse qui existe : cuillère sur plateau, roulettes, klaxon, boules qui claquent, sifflet.
 
 ### Choix pris par défaut
@@ -252,7 +253,7 @@ Trouvé en route :
 - **B1230** : la bulle d'un personnage peut couvrir en partie l'émoticône du joueur quand il est juste derrière lui (vu avec « J'arrive. »).
 - **B1231** : sans le paquet des personnes, le serveur porte un haut gris uni au lieu du gilet noir à manches blanches.
 - **B1232** : le cochonnet et les boules ne sont poussés ni par les pigeons ni par les joueurs des autres téléphones.
-- **B1233** : les passants traversent l'allée des boulistes (0 à 4 incidents en 10 min sans le joueur, 5 graines) : à l'œil, décider s'ils doivent la contourner.
+- **B1233** (fait, 29 décembre) : les passants traversent l'allée des boulistes (0 à 4 incidents en 10 min sans le joueur, 5 graines) : à l'œil, décider s'ils doivent la contourner. Fait (T856e, 29 décembre) : un passant n'est plus une gêne, seul le joueur (et les voitures) en sont une.
 - **B1234** (fait, 29 décembre) : le taxi, à 1,5 m de sa voiture, ne la retient plus tant qu'il se tient debout hors de sa carrosserie ; prise, elle revient comme les autres et il garde sa note. Reproduit avant de corriger (`caractere-taxi-place.test.ts`).
 - **B1238** : file des crêpes, défaut ancien vu à T856d : la tête et le second peuvent se croiser (le second debout entre la tête et le comptoir, à sa propre place) et se bloquer pour de bon ; vu avec le joueur tenu 2,8 m en retrait, 3 graines sur 80 (8, 20, 75) servent 15 crêpes ou moins en 10 min.
 
