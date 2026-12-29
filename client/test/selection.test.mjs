@@ -1,6 +1,7 @@
 // T766 : le choix des essais d'une PR n'en oublie pas, et le contrôle exigé par la règle de main échoue dès qu'un travail n'est pas vert.
 import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
+import path from 'node:path';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { choisir, graphe, lire, selection } from './selection.mjs';
 
@@ -55,6 +56,21 @@ describe('choix des essais d\'un changement', () => {
     }
     expect(choisir([], G).tout).toBe(true);
   });
+  it('un essai qui lance un sous-processus, lui-même ou par un banc, tourne à chaque changement', () => {
+    const d = {
+      'client/test/g.test.mjs': "import { execFileSync } from 'node:child_process'; execFileSync('grep', ['-r', 'x', 'src']);",
+      'client/test/h.test.ts': "import './lanceur';", 'client/test/lanceur.ts': "const { spawn } = await import('child_process' as string);",
+      'client/test/i.test.ts': "import '../src/jeu';", 'client/src/jeu.ts': '', 'docs/autre.md': '',
+    };
+    const g = graphe(Object.keys(d).sort(), f => d[f]);
+    const choix = f => choisir([{ etat: 'M', fichier: f }], g).essais.map(e => path.basename(e)).join(' ');
+    expect(choix('client/src/jeu.ts')).toBe('g.test.mjs h.test.ts i.test.ts');
+    expect(choix('docs/autre.md')).toBe('g.test.mjs h.test.ts');
+  });
+  it('les essais sont ceux de vitest, où qu\'ils soient sous client/', () => {
+    const d = { 'client/src/zz.test.ts': '', 'client/test/zz.spec.mjs': '', 'client/zz.test.tsx': '', 'client/test/zz.ts': '', 'tools/zz.test.ts': '' };
+    expect([...graphe(Object.keys(d), f => d[f]).keys()]).toEqual(['client/src/zz.test.ts', 'client/test/zz.spec.mjs', 'client/zz.test.tsx']);
+  });
   it('les chaînes du jeu ne sont pas des lectures', () => expect(G.get('client/test/a.test.ts').fichiers.has('client/test/e.test.ts')).toBe(false));
   it('une chaîne calculée devient un motif', () => {
     expect(lire('x.mjs', "f(`../zones/${n}.txt`); g('../src/' + f + '.ts');").chaines).toEqual(['../zones/*.txt', '../src/*.ts']);
@@ -85,6 +101,11 @@ describe('sur le dépôt réel', () => {
     expect(lit('maths.test.ts', 'shared/gp.ts')).toBe(true);
     // un motif à accolades de import.meta.glob
     expect(lit('sons-coups.test.ts', 'client/src/jeu/plaquage.ts')).toBe(true);
+  });
+  it('une recherche lancée dans un dossier (`grep -r src`) n\'échappe pas au choix', () => {
+    for (const f of ['client/src/cars.ts', 'client/src/decor/cabines.ts', 'client/src/temporaire.ts', 'client/src/effects.ts', 'client/src/decor/peinture.ts']) {
+      expect([f, choisir([{ etat: 'M', fichier: f }], g).essais.includes('client/test/zones-moteur.test.mjs')]).toEqual([f, true]);
+    }
   });
   it('sans base lisible, tout', () => {
     const r = selection('pas-une-base');
