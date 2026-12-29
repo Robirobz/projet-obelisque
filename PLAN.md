@@ -28,7 +28,7 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 | T824 | `pontneuf`: quai du Louvre, Pont Neuf, Vert-Galant, place Dauphine | review | builder | étapes 1 et 2 (façades, pavés) faites, hors jeu ; square non praticable (option B, owner, 29 Dec) ; 58 devantures ordinaires à remplacer ; état, reste : `details-pontneuf.md` |
 | T822 | `arts`: quai François-Mitterrand, pont des Arts | review | builder | étapes 1 à 4 (arbres, vie) faites, hors jeu ; reste : raccord ; état : `details-arts.md` |
 | T825 | `orfevres`: quai des Orfèvres, Palais, Sainte-Chapelle | review | builder | étape 1 (volumes, lumière, sol) faite, hors jeu ; reste façades, notables, raccord |
-| T826 | `notredame`: survey and draft (parvis et cathédrale) | review | builder | volumes, sol et cathédrale sculptée faits, v4, `horsJeu` ; reste façades voisines, arbres, boutiques, quai sud, raccord |
+| T826 | `notredame`: survey and draft (parvis et cathédrale) | review | builder | étapes 1 à 3 (sol, cathédrale, bord sud) faites, v5, `horsJeu` ; reste façades des masses, arbres, boutiques, raccord |
 | T856–T860 | **Cinq piétons mémorables** (propriétaire, 29 déc. : « Lance les cinq ») ; état, ordre, réserve B1228–B1239 : `docs/personnages-memorables.md` | doing | | |
 | T800–T806 | **Grands Boulevards, Opéra to République** (owner, 29 Dec): seven chained places, drafts done; state, order and backlog (B1200–B1218): `docs/lieux/grands-boulevards.md` | doing | | |
 | T846, T847 | `capucines` shops check; `montmartre` drawing 1 | doing | builder | B1222–B1225 |

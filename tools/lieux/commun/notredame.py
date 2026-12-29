@@ -10,8 +10,9 @@ import cathedrale as CT
 import cathedrale_sculpture as CS
 import facades as FC
 import ile_cite as IC
-from repere import dedans
-from zones_outils import Maille, ReliefRenvoi
+from croisee import FeuilleCroisee
+from repere import Repere, dedans
+from zones_outils import SLAB_H, Maille, ReliefRenvoi
 
 # teintes finales, posées après la `clarte` du brouillon : dalles du parvis (gris clair et beige sur les photos de 2025), pavés de l'ancienne rue et traits sombres des maisons disparues (supposés)
 PARVIS, RUE, BORD = (224, 214, 190), (212, 194, 160), (182, 167, 140)
@@ -20,6 +21,9 @@ DALLES, ANCIENNE = (2297, -399, 2440, -288), (2318, -333.6, 2436.5, -326.6)
 
 
 class NotreDame(B.Brouillon):
+    # la feuille n'est plus pliée en deux : son repli laissait vides les deux tiers des texels
+    FEUILLE = FeuilleCroisee
+
     def volume_nu(self, v):
         if v['genre'] == 'cathedrale':
             x, y, rot = v['pose']; self.PI = ReliefRenvoi(self.O, (1, 1, 1), FC.RENVOI, 0.4)
@@ -31,6 +35,18 @@ class NotreDame(B.Brouillon):
             for c, h in m.batir(self.contours(v)): self.ombre_poly(c, h)
             self.murs_sol += m.murs; self.pleins += m.murs
         else: super().volume_nu(v)
+
+    def meubler_rue(self):
+        super().meubler_rue()
+        if 'point_zero' in self.st: self.point_zero(*self.rl.lieu(*self.st['point_zero']))
+
+    def point_zero(self, x, y):
+        """Point zéro des routes de France : une pierre ronde en quatre quartiers, un médaillon de bronze et sa rose à huit pointes, au ras des dalles."""
+        R = Repere(self.V, x, y, -self.rl.a); rond = lambda r, z, n=12: [(r * math.cos(2 * math.pi * i / n), r * math.sin(2 * math.pi * i / n), z) for i in range(n)]
+        R.plan(rond(0.72, SLAB_H + 0.012), (150, 142, 126), (0, 0, 1)); R.plan(rond(0.62, SLAB_H + 0.02), (206, 197, 178), (0, 0, 1)); R.plan(rond(0.26, SLAB_H + 0.028, 8), (112, 88, 50), (0, 0, 1))
+        for i in range(8):
+            a, l = math.pi * i / 4, 0.24 if i % 2 else 0.4; c, s = math.cos(a), math.sin(a)
+            R.plan([(0.02 * c, 0.02 * s, SLAB_H + 0.036), (0.1 * c + 0.06 * s, 0.1 * s - 0.06 * c, SLAB_H + 0.036), (l * c, l * s, SLAB_H + 0.036), (0.1 * c - 0.06 * s, 0.1 * s + 0.06 * c, SLAB_H + 0.036)], (176, 142, 84), (0, 0, 1))
 
     def contours(self, v): return [self.p.immeubles[i][0] for i in sorted(self.p.exclus) if any(dedans(self.p.immeubles[i][0], *d) for d in v['dans'])]
 
@@ -56,19 +72,19 @@ class NotreDame(B.Brouillon):
         super().peindre_sol(); Fe, p = self.Fe, self.p; X, Y = self.rl.jeu(Fe.x, Fe.y); L = lambda m: Fe.lire(p, m); boite = lambda q, e=0.0: (X > q[0] - e) & (X < q[2] + e) & (Y > q[1] - e) & (Y < q[3] + e)
         dal = boite(DALLES) & ~L(p.chaussee) & ~L(p.elargir(p.herbe, 0.25)) & ~L(p.bati); r = np.random.RandomState(826)
         flou = lambda m, k: np.asarray(Image.fromarray((np.clip(m, 0, 1) * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(k)), float) / 255
-        # la feuille est quatre fois plus fine d'ouest en est que du sud au nord : les nappes sont tirées en mètres
+        # un texel n'est pas carré (0,29 m du sud au nord, 0,40 d'ouest en est) : les nappes sont tirées en mètres
         nappe = lambda m: np.asarray(Image.fromarray((r.rand(max(2, int(Fe.LY / m)), max(2, int(Fe.LX / m))) * 255).astype(np.uint8)).resize((Fe.W, Fe.H), Image.BICUBIC), float) / 255 - 0.5
         k = 1 + 0.10 * nappe(11.0) + 0.10 * nappe(3.0) + 0.07 * nappe(1.2)
         for _ in range(170):                                                      # reprises : quelques dalles d'une autre coupe, plus claires ou plus grises
             x, y = r.uniform(DALLES[0], DALLES[2]), r.uniform(DALLES[1], DALLES[3]); k[(np.abs(X - x) < r.choice([0.6, 1.2, 2.4])) & (np.abs(Y - y) < r.choice([0.6, 1.2]))] *= r.uniform(0.9, 1.06)
         T = np.empty(Fe.rgb.shape); T[:] = PARVIS; rue = boite(ANCIENNE); trait = np.zeros(rue.shape)
-        # parcelles de 5 à 9 m sur 9 à 12 m de fond, de part et d'autre : leurs murs en bandes de dalles sombres, plus larges d'ouest en est où la feuille est grossière
+        # parcelles de 5 à 9 m sur 9 à 12 m de fond, de part et d'autre : leurs murs en bandes de dalles sombres
         for cote in (0, 1):
             x, y0, s = ANCIENNE[0], (ANCIENNE[1], ANCIENNE[3])[cote], (-1, 1)[cote]
             while x < ANCIENNE[2] - 6:
                 l, f = r.uniform(5, 9), r.uniform(9, 12); e = (Y - y0) * s
-                trait = np.maximum(trait, ((np.abs(X - x) < 0.2) & (e > 0) & (e < f)) | ((np.abs(e - f) < 0.45) & (X > x) & (X < x + l))); x += l
-            trait = np.maximum(trait, (np.abs((Y - y0) * s - 0.3) < 0.45) & (X > ANCIENNE[0]) & (X < ANCIENNE[2]))
+                trait = np.maximum(trait, ((np.abs(X - x) < 0.2) & (e > 0) & (e < f)) | ((np.abs(e - f) < 0.22) & (X > x) & (X < x + l))); x += l
+            trait = np.maximum(trait, (np.abs((Y - y0) * s - 0.3) < 0.25) & (X > ANCIENNE[0]) & (X < ANCIENNE[2]))
         T[rue] = RUE; T += (np.array(BORD) - T) * 0.7 * trait[..., None]
         # le passage : traces plus sombres du fil des visiteurs, de la porte aux portails
         fil = np.clip(1 - np.abs(Y + 345 - (X - 2300) * 0.11) / 7, 0, 1) * (0.5 + nappe(4.0)); k = k * (1 - 0.07 * np.clip(fil, 0, 1))

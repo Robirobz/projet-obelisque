@@ -138,7 +138,7 @@ class Vie:
         if 'arbres' in c: self.planter(c['arbres'])
         for r in c['rives']:
             for q in r.get('quai_bas', []):
-                if 'nuance' in q: self.pave(q, FQ.BAS_QUAI, q.get('pas', 4.0)); self.bittes(q, FQ.BAS_QUAI)
+                if 'nuance' in q: self.pave(q, FQ.BAS_QUAI, q.get('pas_nuance', 4.0)); self.bittes(q, FQ.BAS_QUAI)
         for g in c.get('peniches', []): self.peniche(g)
         for g in c.get('bouquinistes', []): self.bouquinistes(g)
         self.bancs(c.get('bancs', []))

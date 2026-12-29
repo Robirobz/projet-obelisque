@@ -178,7 +178,7 @@ Restés dans leur lieu (propres à lui, ou mêlés à ses tirages) : église, se
 
 ## Fleuve (T822) : quais, eau et ponts d'un brouillon
 
-`style.fleuve` (`commun/fleuve.py`, `arts` et `pontneuf`), en mètres du jeu ; sans la clé, `brouillon.py` ne change rien. Il remplace les maisons, fronts et commerces du brouillon. Aucun programme nouveau : eau `z-seine` (T824), pierre `t111-quai` avec ses joints (`aLocal`), le reste versé dans les blocs du brouillon.
+`style.fleuve` (`commun/fleuve.py` ; `arts`, `pontneuf`, `orfevres`, `notredame`), en mètres du jeu ; sans la clé, `brouillon.py` ne change rien. Il remplace les maisons, fronts et commerces du brouillon, sauf avec `bati` : true (T826). Aucun programme nouveau : eau `z-seine` (T824), pierre `t111-quai` avec ses joints (`aLocal`), le reste versé dans les blocs du brouillon.
 
 | Clé | Contenu |
 |---|---|
@@ -189,11 +189,12 @@ Restés dans leur lieu (propres à lui, ou mêlés à ses tirages) : église, se
 | `masses`, `rangees`, `domes`, `grilles` | volumes nus à comble et baies plates (`rez` : teinte d'un rez-de-chaussée de pierre percé ; `toit` : teinte du comble, l'ardoise bleutée sans elle ; `cotes`, au besoin : { rang du côté ou `*` : `pignon` (mur nu), `loin` (peint), ou { `m`, `n`, `rez`, `etages`, `larg`, `toit` }, une maison de `facade_dauphine` }), files de maisons, coupole, grille |
 | `ponts`, `ponts_loin` | { `axe`, `large`, `arcs`, `travees`, `lampes` } : pont métallique praticable à garde-corps solide ; silhouette de pont de pierre. Facultatif, absent = inchangé : `feuille` (platelage en image, demande `style.institut`), `verre` (vitres du garde-corps, un appel), `couronne` (lanternes à couronne), `bancs_u` (écarts des bancs à l'axe), `bois_banc` (teinte) |
 | `ponts_pierre` | { `axe`, `large`, `debut`, `fin`, `piles`, `pile`, `demi_lune`, `bec`, `naissance`, `clef`, `culee` } : pont de pierre où l'on marche et roule, clés en tête de `commun/pont_pierre.py` ; son tablier est le sol ordinaire du lieu |
-| `cavaliers` | { `centre`, `cap`, `emprise`, `socle`, `enclos` } : statue équestre en volume et son solide ; `enclos` [demi-côtés] quand une grille l'entoure (`commun/cavalier.py`) |
+| `cavaliers` | { `centre`, `cap`, `emprise`, `socle`, `enclos` } : statue équestre en volume et son solide ; `enclos` [demi-côtés] quand une grille l'entoure (`commun/cavalier.py`) ; `bronze` : teinte ; `suite` : roi couronné au sceptre et deux hommes à pied |
+| longueurs (T826) | facultatives, pour alléger : `pas` d'un mur (11 m) et d'un `quai_bas` (14 m), `troncons` du parapet d'un `ponts_loin` (8) |
 | `cite` | { `chapelle` { `pose` }, `tourelles` [{ `centre`, `rayon`, `pied`, `haut`, `toit`, `teinte` }], `perrons` [{ `haut`, `bas`, `z`, `n` }], `notredame` { `pose` } } : Sainte-Chapelle à ses cotes, tourelle en encorbellement, perron, silhouette lointaine de Notre-Dame (`commun/palais_cite.py`, T825) |
 | `sable` | polygones de sol sablé dans une rue de pierre |
 | `arbres` (T822, `commun/quai_vie.py`, comme les clés suivantes) | { `x` [de, à], `echelles` [mini, maxi], `plus` [[x, y, hauteur]] } : les arbres du relevé de la Ville à moins de 14 m derrière un parapet et sur les quais bas marqués `arbres`, en vrais arbres de la place (`arbre`, un seul lot, 11,5 m à l'échelle 1) au lieu du kit de platanes ; un tronc tombé sur la chaussée du plan recule de 2,4 m au plus ; un grand arbre du quai bas avance vers l'eau de 2,5 m au plus, ou rapetisse, pour que son houppier ne traverse pas le parapet |
-| `quai_bas` : `arbres`, `nuance` [x0, x1], `pas` | pavé par carreaux de `pas` mètres (4 d'office) teintés sommet par sommet : mousse au pied du mur, passage clair, ombre des arbres ; bittes d'amarrage tous les 17 m |
+| `quai_bas` : `arbres`, `nuance` [x0, x1], `pas_nuance` | pavé par carreaux de `pas_nuance` mètres (4 d'office) teintés sommet par sommet : mousse au pied du mur, passage clair, ombre des arbres ; bittes d'amarrage tous les 17 m |
 | `peniches` | [{ `x`, `l`, `large`, `coque`, `roof`, `terrasse`, `rive` [i, k] }] : bord à quai, passerelle posée |
 | `bouquinistes` | [{ `ligne` [a, b] : le parapet, fleuve à droite, `etals` : abscisses en m, `ouvertes` : rangs ouverts }] : quatre boîtes de 2 m par étal, sans nom |
 | `bancs`, `haies`, `buissons` | [x, y, cap du regard en degrés] : siège, devant gardé libre ; lignes ; [x, y, rayon] |
