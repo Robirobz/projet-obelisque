@@ -35,7 +35,11 @@ Teintes : pierre nettoyée (214, 201, 176) (supposé ; médiane mesurée sur la 
 ## Arrivée, voitures, limites du brouillon
 - Porte ouest : bout est du quai du Marché-Neuf, milieu de chaussée (2270 ; -360,4), normale (0,999 ; -0,034), celle d'`orfevres` ; l'aire commence 3 m avant. Lieu `pietons` : **les voitures s'arrêtent à cette porte**, avant la rue de la Cité (le parent `orfevres` porte la chaussée).
 - Cadre x 2240 à 2640, y -402 à -230 : Seine et rive gauche au lointain (le style n'a ni quai ni pont).
-- Cathédrale en masses nues (`commun/notredame.py`, genre `masses` de la fiche) : tours, vaisseau, combles, chevet à pans, flèche, rose et portails en aplats sombres. Ni sculpture, ni arcs-boutants, ni roses du transept. Charlemagne, Hôtel-Dieu et préfecture : pas dessinés d'après photo.
+- **Étape 1 (volumes, lumière, sol), dessinée** : `commun/cathedrale.py` (genre `cathedrale` : tours, portails en ébrasement, balustrades, rose, nef, transept, arcs-boutants simples, chevet à pans, toits, flèche), `commun/ile_cite.py` (genre `masse` : Hôtel-Dieu, préfecture, presbytère), sol dans `commun/notredame.py`.
+- Niveaux de la façade ouest, mesurés sur une photo de 2025, à ±0,5 m : portails 16,5 ; galerie des rois 16,5-20,6 ; balustrade 22,6 ; rose, centre 27,5, diamètre 9,5 ; cordon 35,3-36,2 ; arcature 36,2-44,7 ; baies des tours jusqu'à 63,6 ; parapet 68,8.
+- Égout et faîte des masses (OpenCities, OSM) : Hôtel-Dieu 12 et 15, ailes 9 et 12, entrée 6 et 9 ; préfecture, pavillons 30 et 40, ailes 25 et 30, centre 15 et 20 ; presbytère 9,5 et 12,5.
+- (supposé) : roses du transept, égout des tribunes (19,5), fenêtres des masses, toutes les teintes, tracé droit et large de 7 m de l'ancienne rue Neuve-Notre-Dame (pavés), parcelles des maisons disparues (traits sombres).
+- Reste : portails, roses, galerie des rois, statues, fenêtres des masses, arbres, boutiques, Charlemagne, point zéro. **Bord sud** (y -397) : simple rangée de potelets, sans parapet, quai ni eau ; il attend l'outil commun des quais (`arts`). Les maisons de la rue du Cloître restent génériques. Au sol, les traits d'est en ouest sont flous (un point de la feuille y fait 0,5 m).
 
 ## Sources
 Panoramax (instance OpenStreetMap France, photos de 2025) : 0ca5d80e, 174b5861, 9f84e93c, 8cf17a79, 35db8e7c, 7e4a7e2c, dcab37ce, bc3059b1, aef7fa2b. © les contributeurs d'OpenStreetMap (ODbL), Ville de Paris (ODbL), OpenCities.
