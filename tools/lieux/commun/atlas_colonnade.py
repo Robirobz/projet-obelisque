@@ -1,21 +1,22 @@
-"""Atlas de `colonnade` (T823) : la pierre des grands volumes, et depuis l'étape 2 l'ordre et les reliefs de la Colonnade (`colonnade_pierre.py`), une feuille de 1024 × 1024. Même pierre que la Cour Carrée (`atlas_carree.PIERRE`,
+"""Atlas de `colonnade` (T823) : la pierre des grands volumes, et depuis l'étape 2 l'ordre et les reliefs de la Colonnade (`colonnade_pierre.py`), depuis l'étape 3 ceux de l'église, du beffroi et de la mairie (`colonnade_gothique.py`), une feuille de 1024 × 1224. Même pierre que la Cour Carrée (`atlas_carree.PIERRE`,
 ses gains de lumière), celle de l'église plus grise, celle de la mairie plus crème ; teintes à l'œil sur photo [S]. Chaque morceau de `PIECES` (largeur et
 hauteur vraies en mètres, pixels par mètre) est peint par `zones_outils.Toile`, puis usé : grandes taches, coulures, pied sombre."""
 import numpy as np
 from PIL import Image
 
 import atlas_carree as AC
+import colonnade_gothique as CG
 import colonnade_pierre as CP
 from zones_outils import Toile, webp
 
-L, H, BORD = 1024, 1024, 3
+L, H, BORD = 1024, 1224, 3
 PIERRE, EGLISE, MAIRIE = tuple(int(v) for v in AC.PIERRE), (206, 192, 164), (232, 214, 176)
 CREUX, SOMBRE, VERRE = tuple(int(v) for v in AC.CREUX), (58, 48, 38), (62, 60, 56)
 T = Toile
 PIECES = {
-    **CP.PIECES, 'mur': (8.0, 6.4, 30), 'garde': (6.8, 1.9, 24), 'soutien': (8.0, 6.5, 24), 'fosse': (8.0, 8.0, 15),
-    'toit': (4.0, 4.0, 22), 'mur-e': (8.0, 6.4, 22), 'ogive': (5.0, 9.0, 20), 'rose': (6.4, 6.4, 20), 'porche': (4.4, 7.4, 22), 'mur-m': (8.0, 6.4, 22), 'baie-m': (4.4, 6.0, 20), 'arcade-m': (4.4, 7.4, 20),
-    'abat-son': (4.0, 8.0, 20), 'vue': (4.6, 7.0, 18), 'arche': (5.0, 5.2, 16)}
+    **CP.PIECES, **CG.PIECES, 'mur': (8.0, 6.4, 30), 'garde': (6.8, 1.9, 24), 'soutien': (8.0, 6.5, 24), 'fosse': (8.0, 8.0, 15),
+    'toit': (4.0, 4.0, 22), 'mur-e': (8.0, 6.4, 22), 'ogive': (5.0, 9.0, 20), 'mur-m': (8.0, 6.4, 22), 'baie-m': (4.4, 6.0, 20),
+    'vue': (4.6, 7.0, 18), 'arche': (5.0, 5.2, 16)}
 
 
 def ranger():
@@ -62,6 +63,7 @@ def user(a, graine, force=1.0, coulures=0.05, pied=0.0, roule=False):
 
 def peindre(nom):
     if nom in CP.PEINTRES: return CP.PEINTRES[nom]()
+    if nom in CG.PEINTRES: return CG.PEINTRES[nom]()
     l, h, _ = PIECES[nom]; _, _, w, k = ZONES[nom]; g = sum(ord(c) for c in nom); t = Toile(l, h, w, k, PIERRE, g); o = dict(graine=g, force=0.8)
     if nom in ('mur', 'mur-e', 'mur-m'):
         t.appareil(0, 0, l, h, {'mur': PIERRE, 'mur-e': EGLISE, 'mur-m': MAIRIE}[nom], 0.533, (0.9, 1.7), 0.03, 0.9); o.update(roule=True, force=1.2 if nom == 'mur-e' else 0.7 if nom == 'mur-m' else 0.35, coulures=0.05 if nom != 'mur' else 0.02)
@@ -82,22 +84,7 @@ def peindre(nom):
         t.appareil(0, 0, l, h, EGLISE, 0.5, (0.8, 1.5), 0.03, 0.9); c = l / 2
         for e, q, m in ((0.3, tuple(int(v * 0.68) for v in EGLISE), None), (0.2, tuple(min(255, int(v * 1.05)) for v in EGLISE), None), (0.0, (58, 56, 60), T.VERRE)): t.poly([(c - 1.2 - e, 1.8), (c + 1.2 + e, 1.8), (c + 1.2 + e, 5.6), (c + 0.85 + e, 6.9), (c, 8.0 + e), (c - 0.85 - e, 6.9), (c - 1.2 - e, 5.6)], q, m)
         q = tuple(min(255, int(v * 0.95)) for v in EGLISE); t.R(c - 0.09, 1.8, c + 0.09, 5.9, q, T.PIERRE); t.trait(c, 5.8, c - 0.75, 6.9, q, 3, T.PIERRE); t.trait(c, 5.8, c + 0.75, 6.9, q, 3, T.PIERRE); o.update(force=1.4, coulures=0.1)
-    elif nom == 'rose':
-        t.appareil(0, 0, l, h, EGLISE, 0.5, (0.8, 1.5), 0.03, 0.9); c = l / 2
-        def rond(x, z, r, q, m=None): t.demi(x, z, r, q, m, 0, 360)
-        rond(c, c, 2.9, tuple(int(v * 0.68) for v in EGLISE)); rond(c, c, 2.8, tuple(min(255, int(v * 1.05)) for v in EGLISE)); rond(c, c, 2.4, (58, 56, 60), T.VERRE); q = tuple(int(v * 0.97) for v in EGLISE)
-        for i in range(12): a = i * np.pi / 6; t.trait(c, c, c + 2.4 * np.cos(a), c + 2.4 * np.sin(a), q, 2, T.PIERRE)
-        rond(c, c, 0.75, q, T.PIERRE); rond(c, c, 0.5, (58, 56, 60), T.VERRE); o.update(force=1.4)
-    elif nom in ('porche', 'arcade-m'):
-        c = EGLISE if nom == 'porche' else MAIRIE; t.appareil(0, 0, l, h, c, 0.5, (0.8, 1.5), 0.03, 0.9); m = l / 2
-        for e, q in ((0.34, tuple(int(v * 0.66) for v in c)), (0.26, tuple(min(255, int(v * 1.05)) for v in c)), (0.0, (74, 62, 48))): t.poly([(m - 1.6 - e, 0), (m + 1.6 + e, 0), (m + 1.6 + e, 3.7), (m + 1.1 + e, 4.9), (m, 5.7 + e), (m - 1.1 - e, 4.9), (m - 1.6 - e, 3.7)], q, T.MAT if e == 0 else None)
-        t.R(m - 0.85, 0, m + 0.85, 3.1, (96, 66, 44), T.PEINT); t.R(0, h - 0.35, l, h, tuple(min(255, int(v * 1.04)) for v in c)); t.trait(0, h - 0.36, l, h - 0.36, tuple(int(v * 0.6) for v in c), 1); o.update(pied=0.2, coulures=0.08)
     elif nom == 'baie-m': t.appareil(0, 0, l, h, MAIRIE, 0.5, (0.9, 1.6), 0.025, 0.92); cadre(t, l / 2, 1.0, 1.7, 4.0, MAIRIE, 0.24, True); croisee(t, l / 2, 1.0, 1.7, 4.0, True); o.update(coulures=0.08)
-    elif nom == 'abat-son':
-        c = (222, 206, 174); t.appareil(0, 0, l, h, c, 0.5, (0.8, 1.4), 0.03, 0.9); m = l / 2
-        for e, q in ((0.24, tuple(int(v * 0.66) for v in c)), (0.0, (60, 52, 44))): t.poly([(m - 0.95 - e, 0.7), (m + 0.95 + e, 0.7), (m + 0.95 + e, 5.6), (m, 7.1 + e), (m - 0.95 - e, 5.6)], q, T.MAT if e == 0 else None)
-        for i in range(8): t.trait(m - 0.9, 1.1 + i * 0.6, m + 0.9, 1.1 + i * 0.6, (122, 114, 100), 2)
-        t.R(m - 0.08, 0.7, m + 0.08, 6.0, c)
     elif nom == 'vue':
         # la cour au bout du passage, en attendant le raccord : sol clair, front ouest au soleil, ciel
         t.R(0, 0, l, 1.7, (214, 200, 170), T.MAT); t.R(0, 1.7, l, 3.6, (226, 208, 172), T.MAT); t.R(0, 3.6, l, h, (150, 178, 206), T.MAT); t.R(1.7, 3.6, 2.9, 4.3, (120, 126, 136), T.MAT)
