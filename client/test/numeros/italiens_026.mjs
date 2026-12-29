@@ -11,14 +11,21 @@ for cle, w in (('ita26-restaurant', 4.3), ('ita26-cafe', 10.0)):
     N.facades[cle](F, 0.0, w, 4.6)
     tri = 2 * (F.mur.call_count + F.plat.call_count + F.verre.call_count + F.E.rel.call_count + F.E._verser.call_count) + 10 * F.bloc.call_count
     noms = [(n, a, b, z0, z1, list(im[n][0].shape[:2])) for n, a, b, z0, z1 in poses if n.endswith('-nom')]
-    out.append([cle, w, tri, noms])
+    fonds = sorted({c.args[5] for c in F.mur.call_args_list + F.plat.call_args_list if len(c.args) > 5 and isinstance(c.args[5], str)})
+    out.append([cle, w, tri, noms, fonds])
 print(json.dumps(out))
 `;
 
 export const essais = ({ it, expect, lancer, tenir }) => {
   it('le nom entier au café, aucun sur la suite du restaurant, triangles sous le plafond', () => {
     const attendus = { 'ita26-restaurant': ['italiens026-nom'], 'ita26-cafe': [] };
-    for (const [cle, w, tri, noms] of lancer()) {
+    for (const [cle, w, tri, noms, fonds] of lancer()) {
+      if (cle === 'ita26-restaurant') {
+        // les globes et le bandeau à lettres floues remplacent les lampes jaunes en rectangles
+        expect(fonds).toEqual(expect.arrayContaining(['italiens026-globe', 'italiens026-cartouche', 'italiens026-vif']));
+        expect(fonds).not.toContain('italiens026-lueur');
+        const [, , , z0, z1] = noms[0]; expect(z1 - z0).toBeGreaterThanOrEqual(0.4);
+      }
       expect(tri).toBeLessThanOrEqual(200);
       expect(noms.map((n) => n[0])).toEqual(attendus[cle]);
       for (const [, a, b, z0, z1, [h, l]] of noms) tenir([a, b, z0, z1], [l, h], { densite: 80, ecart: 0.02, entre: [0, w] });

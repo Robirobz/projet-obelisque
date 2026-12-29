@@ -4,11 +4,12 @@ Vu sur les photos Panoramax du 29 oct. 2026, regardées seulement (22 à 25 m). 
 Mètres depuis le bord gauche vu de la rue (l'ouest) et depuis le trottoir.
 
 Café vietnamien (`ita26-restaurant`)
-  police : capitales bâton grasses, lumineuses, jaune crème, sur un caisson brun sombre pendu sous le store, au-dessus de l'entrée
-  couleurs : store gris taupe à liseré rouge, front rouge sombre, trumeau ocre, pierre claire, intérieur sombre et lampes chaudes
-  forme en gros : long store incliné ; à gauche une glace éclairée, l'entrée sombre sous le nom, un trumeau avec la carte, une glace sombre
+  police : capitales bâton grasses, lumineuses, crème presque blanche à halo orangé, sur un fond rouge sombre pendu sous le store, au-dessus de l'entrée
+  couleurs : store gris taupe à liseré rouge, front rouge sombre, retombant rouge-orangé vif, pan beige chaud, panneaux clairs, globes orange
+  forme en gros : long store incliné ; à gauche des panneaux clairs, l'entrée sombre sous le nom, un pan beige à cadres, une glace sombre
   enseigne sur la rue : aucune
-  signes distinctifs : le nom lumineux, le cartouche gris sur la pierre au-dessus du store (illisible : sans texte)
+  signes distinctifs : le nom lumineux, les globes orange sous le store, les grandes lettres grises sur la pierre (illisibles : dessinées floues)
+  nom d'origine : « Cà Phê » (OSM) ; la dernière lettre ne se lit pas sur les photos, à confirmer. « PHO » est le nom proche du jeu
 
 Restaurant italien, l'angle (`ita26-cafe`), suite du 28
   police : aucune (le grand nom est au 28, il n'est pas répété)
@@ -16,7 +17,8 @@ Restaurant italien, l'angle (`ita26-cafe`), suite du 28
   forme en gros : à l'angle une porte à petits bois, puis le même store long et profond jusqu'au 28
   enseigne sur la rue : aucune
   signes distinctifs : le bord rouge du store
-Vitrines : fonds sombres à lueurs, sans salle. La façade sur la rue des Italiens n'est pas à ce dessin."""
+Vitrines : fonds sombres sans salle. La façade sur la rue des Italiens n'est pas à ce dessin."""
+from PIL import ImageFilter
 from devantures_outils import Panneau, aplat, uni
 from enseignes_rue import ecrire, large
 
@@ -24,7 +26,8 @@ LIEU = 'capucines'
 
 NOM = 'HANOÏ CÀ PHO'
 GRIS, ROUGE, FRONT, OCRE, PIERRE, BRUN = (150, 144, 136), (182, 46, 30), (112, 32, 26), (176, 146, 104), (200, 188, 166), (58, 32, 22)
-CREME, ORANGE, BOIS, SOMBRE, LUEUR, LETTRE = (238, 224, 190), (204, 70, 40), (192, 160, 112), (34, 26, 22), (232, 156, 66), (255, 226, 140)
+CREME, ORANGE, BOIS, SOMBRE, LUEUR, LETTRE = (238, 224, 190), (204, 70, 40), (192, 160, 112), (34, 26, 22), (232, 156, 66), (255, 247, 226)
+VIF, CLAIR, BEIGE, GLOBE, COEUR = (232, 74, 28), (252, 230, 204), (190, 154, 108), (255, 140, 30), (255, 214, 130)
 
 # les deux lignes sont élargies jusqu'aux murs : l'angle de chaque côté de la rue des Italiens (LISTE leur donnait 3,6 et 9,2 m)
 LIGNES = {'ita26-restaurant': ('N', 237.45, 4.3, 'ita26-restaurant', '', 'tables', 'T', 'rouge', dict(c=(112, 32, 26), pieces=('table1',), fond='f-feuilles')),
@@ -33,13 +36,26 @@ LIGNES = {'ita26-restaurant': ('N', 237.45, 4.3, 'ita26-restaurant', '', 'tables
 
 def images():
     r = {'italiens026-' + n: uni(c) for n, c in (('gris', GRIS), ('rouge', ROUGE), ('front', FRONT), ('ocre', OCRE), ('pierre', PIERRE), ('brun', BRUN), ('creme', CREME),
-                                                  ('orange', ORANGE), ('bois', BOIS), ('sombre', SOMBRE), ('lueur', LUEUR), ('cartouche', (92, 90, 88)), ('violet', (150, 78, 172)))}
-    # le caisson lumineux : capitales bâton sur 2,1 m (1,35 fois la croisée de l’étage sur la photo)
-    l, z = 2.1, 0.34; p = Panneau(l, z, 100, BRUN); h = 0.22; e, esp = 0.17, 0.3; w = large(NOM, esp, e) * h
+                                                  ('orange', ORANGE), ('bois', BOIS), ('sombre', SOMBRE), ('lueur', LUEUR), ('violet', (150, 78, 172)),
+                                                  ('vif', VIF), ('clair', CLAIR), ('beige', BEIGE), ('globe', GLOBE), ('coeur', COEUR))}
+    # le caisson lumineux : capitales bâton grasses presque blanches sur 2,3 m, fond rouge sombre éclairé et halo orangé autour des lettres
+    l, z = 2.3, 0.42; p = Panneau(l, z, 100, (128, 52, 24)); h = 0.27; e, esp = 0.22, 0.26; w = large(NOM, esp, e) * h
     im = Panneau(w + 0.2, 0.44, 100, (0, 0, 0)); ecrire(im.d, *im.P(0.1, 0.08), h * im.k, NOM, (255, 255, 255), e, esp, 'baton')
-    g = im.im.convert('L'); g = g.resize((round(min(w + 0.2, l - 0.1) * p.k), round(g.height * p.k / im.k)))
-    p.im.paste(LETTRE, ((p.im.width - g.width) // 2, round(p.im.height / 2 - g.height / 2 - 0.04 * p.k)), g)
+    g = im.im.convert('L'); g = g.resize((round(min(w + 0.2, l - 0.04) * p.k), round(g.height * p.k / im.k)))
+    xy = ((p.im.width - g.width) // 2, round(p.im.height / 2 - g.height / 2 - 0.02 * p.k))
+    halo = g.filter(ImageFilter.GaussianBlur(0.035 * p.k)).point(lambda v: min(255, v * 2))
+    p.im.paste((244, 150, 60), xy, halo); p.im.paste(LETTRE, xy, g)
     r['italiens026-nom'] = p.fini()
+    # le bandeau de pierre au-dessus du store : un rond et de grandes lettres grises floues, qui ne disent rien
+    p = Panneau(1.9, 0.38, 100, (178, 170, 156)); k = p.k; gris = (82, 80, 80)
+    p.d.ellipse([0.06 * k, 0.07 * k, 0.3 * k, 0.31 * k], outline=gris, width=round(0.05 * k))
+    x = 0.4
+    for i, lg in enumerate((0.16, 0.12, 0.17, 0.1, 0.15, 0.13, 0.16, 0.11)):
+        p.d.rectangle([x * k, 0.08 * k, (x + 0.045) * k, 0.3 * k], fill=gris)
+        for y in ((0.08, 0.17), (0.17, 0.26), (0.08, 0.26))[i % 3]: p.d.rectangle([x * k, y * k, (x + lg) * k, (y + 0.04) * k], fill=gris)
+        x += lg + 0.04
+    p.im = p.im.filter(ImageFilter.GaussianBlur(0.018 * k))
+    r['italiens026-cartouche'] = p.fini()
     return r
 
 
@@ -61,28 +77,48 @@ def store(F, s0, s1, toile, bord, zl):
         F.E.rel([F.q(s, 0.1, ZM + 0.02), F.q(s, D1, ZB), F.q(s, D1, zl), F.q(s, 0.1, zl + 0.3)], (F.t[0] * g, F.t[1] * g, 0), ROUGE if bord == 'rouge' else ORANGE, 1.2)
 
 
+def globe(F, s, z, d=0.16):
+    """Globe allumé : trois aplats en rond, le cœur plus clair devant."""
+    for l, h, e in ((0.14, 0.3, 0.0), (0.23, 0.23, 0.002), (0.3, 0.14, 0.004)):
+        a(F, s - l / 2, s + l / 2, z - h / 2, z + h / 2, d + e, 'globe')
+    a(F, s - 0.06, s + 0.06, z - 0.06, z + 0.06, d + 0.008, 'coeur')
+
+
 def cafe(F, s0, s1, H):
-    """Glace éclairée, entrée sombre sous le nom, trumeau ocre, glace sombre ; le store gris et le cartouche sur la pierre."""
+    """Panneaux clairs à gauche, entrée sombre sous le nom lumineux, pan beige à cadres, glace sombre ; globes orange, store gris à retombant vif."""
     L = s1 - s0; X = lambda f: s0 + f * L
     a(F, s0, s1, 0.0, ZM, -0.12, 'sombre')
     a(F, s0, s1, ZM, H, 0.03, 'pierre')
-    # glaces : la salle n'est pas à ce dessin, quelques lampes inégales
-    for f, z, l in ((0.04, 1.55, 0.5), (0.1, 1.05, 0.28), (0.36, 1.7, 0.2), (0.82, 1.62, 0.26), (0.92, 1.8, 0.18)):
-        a(F, X(f), X(f) + l, z, z + 0.16, -0.11, 'lueur')
     a(F, X(0.47), X(0.53), 1.55, 1.75, -0.11, 'violet')
-    F.verre(s0 + 0.1, X(0.22), 0.5, 2.5, 0.0, False); F.verre(X(0.8), s1 - 0.1, 0.5, 2.5, 0.0, False)
-    # front rouge sombre : montants, soubassement, traverse ; le trumeau ocre et sa carte
-    for s0_, s1_ in ((s0, s0 + 0.14), (X(0.22), X(0.27)), (X(0.61), X(0.66)), (s1 - 0.14, s1)):
+    F.verre(X(0.86), s1 - 0.1, 0.5, 2.5, 0.0, False)
+    # front rouge sombre : montants, soubassement, traverse
+    for s0_, s1_ in ((s0, s0 + 0.1), (X(0.25), X(0.29)), (X(0.6), X(0.64)), (s1 - 0.14, s1)):
         a(F, s0_, s1_, 0.0, 2.5, 0.08, 'front')
-    for f, g in ((0.0, 0.22), (0.8, 1.0)): a(F, X(f), X(g), 0.0, 0.5, 0.06, 'front')
-    a(F, X(0.66), X(0.8), 0.0, 2.5, 0.07, 'ocre')
-    a(F, X(0.695), X(0.765), 1.0, 1.55, 0.09, 'brun')
+    a(F, X(0.86), s1, 0.0, 0.5, 0.06, 'front')
     a(F, s0, s1, 2.45, 2.7, 0.06, 'front')
-    # le cartouche gris sur la pierre, sans texte
-    a(F, X(0.2), X(0.7), ZM + 0.18, ZM + 0.52, 0.07, 'cartouche')
+    # à gauche, les panneaux clairs éclairés (deux vantaux, deux caissons bas) et le trumeau sous le premier globe
+    for f, g in ((0.03, 0.095), (0.11, 0.175)):
+        a(F, X(f), X(g), 1.0, 2.3, 0.085, 'clair')
+    for f, g in ((0.03, 0.11), (0.15, 0.24)):
+        a(F, X(f), X(g), 0.12, 0.72, 0.085, 'clair')
+    a(F, X(0.18), X(0.25), 0.8, 2.45, 0.07, 'brun')
+    # à droite de la porte, le pan de mur beige chaud et ses cadres
+    a(F, X(0.64), X(0.86), 0.0, 2.45, 0.07, 'beige')
+    for f, g, z0, z1 in ((0.69, 0.76, 0.85, 1.45), (0.79, 0.835, 1.25, 1.65)):
+        a(F, X(f), X(g), z0, z1, 0.085, 'brun')
+        a(F, X(f) + 0.05, X(g) - 0.05, z0 + 0.06, z1 - 0.06, 0.09, 'clair')
+    # le bandeau à grandes lettres grises, floues
+    c = X(0.5); F.mur(c - 0.95, c + 0.95, ZM + 0.14, ZM + 0.52, 0.07, 'italiens026-cartouche')
     store(F, s0 + 0.03, s1 - 0.03, 'gris', 'rouge', 2.45)
-    # le nom lumineux, pendu en avant de l'entrée, sous le bord du store
-    c = X(0.45); F.mur(c - 1.05, c + 1.05, 2.04, 2.38, 0.75, 'italiens026-nom')
+    # retombant rouge-orangé vif, au bord irrégulier
+    for i, (z, l) in enumerate(((2.42, 0.13), (2.47, 0.19), (2.4, 0.11), (2.45, 0.2), (2.41, 0.14), (2.48, 0.11), (2.43, 0.12))):
+        u = s0 + 0.03 + (L - 0.06) * i / 7
+        a(F, u, u + (L - 0.06) / 7, z, ZB - 0.04 - 0.05 * (i % 2), D1 + 0.012, 'vif')
+    # les globes sous le store : un à gauche, deux à droite
+    for f, z in ((0.185, 2.04), (0.82, 1.96), (0.928, 1.9)):
+        globe(F, X(f), z, 0.45)
+    # le nom lumineux, pendu en avant de l'entrée, sous le bord du store, un peu à droite
+    F.mur(c - 1.15, c + 1.15, 2.02, 2.44, 0.75, 'italiens026-nom')
 
 
 def angle(F, s0, s1, H):
