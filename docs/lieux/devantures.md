@@ -94,6 +94,7 @@ Puis ce qui la rend unique : enseigne qui dépasse sur la rue, poteaux blancs, s
 
 **Juger, puis reprendre**
 - Capture l'après aux mêmes poses. Compare tes cinq lignes une à une, en partant de la police ; une ligne ne va pas : corrige et recommence. Mesure les couleurs dans l'image du jeu, pas dans le code.
+- Reproches revenus chez les premiers témoins de la gare (T776), à vérifier avant la planche : store trop sombre et trop plat (teinte mesurée en jeu, vraie pente) ; noir ou blanc grisés ; secondes lignes hachées (nettes, ou absentes) ; planche avec une photo qui ne montre ni le nom ni la devanture entière.
 - Prépare la planche noms cachés : `tools/lieux/planche_aveugle.py`, avec au moins quatre leurres (photos d'autres boutiques de la rue, si possible du même métier ou des mêmes couleurs). La clé et `manche_b.jpg` vont dans un dossier à part, loin de `manche_a.jpg` (la commande et le JSON : en tête du script) ; rends les deux chemins. Ne juge pas toi-même : tu connais la réponse.
 - Deux pièges de cette planche : un seul masque par panneau (mot à mot, la disposition des blocs désigne la paire), et des leurres du même genre que la boutique (façade sombre contre façade sombre, rideau contre rideau).
 
