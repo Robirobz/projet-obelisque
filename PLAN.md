@@ -39,8 +39,6 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 | B1011 | Shop names of the Maubeuge places: search homonyms, replace the common ones | review | builder | T710. `fayette` v4: names searched, 12 changed; 135 of sud and `peletier` unsearched (B962). INPI not reachable. |
 | B949 | Glazed office façade, plain ground floors | review | builder-visual | T651 |
 | B961 | `fayette`: step 3b leftovers (`fayette.md`) | todo | | T651 |
-| B1012 | `maubeuge2`: notables and plaques never seen in the game, plaque of no. 45 missing (rest done, T654) | review | v12: smooth brass plaque at no. 45 (no name written), notables looked at in the game (ordinary buildings; Cité Napoléon out of sight). iPhone not checked | T654 |
-| B950 | Maubeuge places, small leftovers (B950 to B953, B956, B962): `docs/lieux/maubeuge.md`, « Restes » | review | List checked against the packs, settled lines removed. Fixed: « BUS » in the shared lane, plaques at no. 75 and 586 G, night-blue windows of the station. Left, listed there: Notre-Dame-de-Lorette, centre of the Magenta crossing, delivery crosses (no source), `fayette`/`opera` ground at a closed door. iPhone not checked | T710 |
 | B1080 | Notre-Dame-de-Lorette rebuilt from photos and LiDAR, one drawing for `peletier` v15 and `maubeuge1` v13 (`peletier.md`) | review | builder-visual | T710. Seen whole only from the end of rue Laffitte. Not run: frame time (+9,900 triangles at worst). |
 | B1081 | Boulevard de Magenta crossing, `maubeuge3` v13 (`maubeuge4` v10 follows): islands, paint, signals from photos (`maubeuge3.md`) | review | builder-visual | T710. North bank furniture left. |
 | T616, T617 | `amsterdam.md` | doing | | |
