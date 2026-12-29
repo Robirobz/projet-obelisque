@@ -7,7 +7,9 @@ import gare as GA
 import plan_lieu as PLN
 from repere import Repere
 
-PAS_BARRIERE = 5.5                 # m
+PAS_BARRIERE = 5.8                 # m
+# coin d'un pavillon bas du quai qui déborde dans le quai praticable de `bourbon` (T715) : à recouper au raccord (T788)
+PAVILLON_DU_QUAI = [-252.5, -460.1]
 ECART_ARBRES = 6.9                 # m : les quinconces sont à 5 m, leurs diagonales à 7 m restent
 
 
@@ -34,4 +36,6 @@ class Esplanade(B.Brouillon):
 def construire(nom, fiche):
     f = os.path.join(B.DONNEES, nom + '.json')
     if not os.path.exists(f): raise SystemExit('relevé absent : python3 tools/lieux/lieu.py %s --releve' % nom)
-    return Esplanade(nom, fiche, json.load(open(f, encoding='utf-8'))).rendre()
+    d = json.load(open(f, encoding='utf-8'))
+    d['batiments'] = [b for b in d['batiments'] if PAVILLON_DU_QUAI not in b['s']]
+    return Esplanade(nom, fiche, d).rendre()

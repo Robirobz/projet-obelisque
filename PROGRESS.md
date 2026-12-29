@@ -9740,3 +9740,11 @@ Cotes et reste à faire : `docs/details-bourbon.md`, « Dessiné à l'étape 1 �
 - **Mesuré** (`lieu.mjs`), avant puis après : 1 117 304 puis 902 916 octets ; 21 749 puis 12 273 triangles au pire ; 20 puis 19 appels ; textures 16,5 puis 16,1 Mio. Image entière, sept vues : appels 50, 39, 91, 28, 38, 44, 44 puis 50, 42, 82, 32, 42, 42, 42 ; triangles 67, 56, 186, 48, 53, 64, 64 k puis 63, 49, 182, 46, 50, 59, 59 k.
 - **Essais** : `t783-volumes.test.mjs` (5), dont 3 rougissent sur le paquet v2 ; un essai de plus dans `t782.test.ts`.
 - **Non vérifié** : iPhone, temps d'image, nuit et Noël avec le lieu ouvert, voitures du trafic sur le pont ouvert. Aucune suite de rendu, vitest entier non lancé.
+
+## T784 : relevé et brouillon de `esplanade` (29 déc.)
+
+- `tools/lieux/esplanade/` (fiche, candidats, notables), `tools/lieux/commun/esplanade.py` (barrières à 5,8 m, arbres à 6,9 m, bâtiments dans l'aire rendus solides, un pavillon du quai retiré), `client/public/zones/esplanade-v1.txt`, `shared/lieux/esplanade.ts` ; `docs/details-esplanade.md`, section dans `docs/lieux/commerces.md` (et « Relay | Relai » dans la table des marques). Fermé par `horsJeu`.
+- Mesures (`npm run check -- --lieu esplanade`) : 1 521 348 octets, 44 763 triangles, 25 appels, 17,6 Mio de textures ; porte : 124 825 m² atteints.
+- `catalogue.remplace` masque aussi `zone-bourbon-bourbon-murs-dos` (T715) : effet à l'écran non vérifié, à remplacer par une coupe au raccord (T788).
+- Photos : huit regardées (licences dans le relevé) ; rue de Constantine aucune (Commons en 429).
+- Non vérifié : rien vu en jeu ni sur iPhone ; aucun essai de rendu ni vitest entier.

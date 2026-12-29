@@ -25,15 +25,16 @@ Pelouse au soleil `#627d1c` (plus sombre, 2011 : `#3f5e10`) ; pierre de l'aérog
 
 ## Ce que le brouillon fait (et ne fait pas)
 
-- Bâti OSM en volumes, barrières espacées de 5,5 m, arbres Ville un tous les 6,9 m au plus (budget). Aire découpée autour de l'aérogare et des ailes ouest : ces zones ne sont pas praticables.
+- Bâti OSM en volumes, barrières espacées de 5,8 m, arbres Ville un tous les 6,9 m au plus (budget). Aire découpée autour de l'aérogare et des ailes ouest : ces zones ne sont pas praticables.
 - Non dessiné : façades, pont, statues, mobilier fin, pelouses texturées (T785).
 
 ## Raccord (T788)
 
-- Porte vers `bourbon` : (−272,2 ; −454,4), normale (−0,894 ; −0,447). Sortie vers `invalides` (−205 ; −965) : dégagée, non ouverte.
-- Il faudra rebâtir `bourbon` avec la porte de l'enfant. En attendant, `remplace` masque `zone-bourbon-bourbon-murs-dos` en entier (effet non vérifié) : n'ôter plutôt que le pan x ≈ −299,7 (y −520 à −338).
-- `ZONES_PROTO` à 16 et serveur à redéployer à la main. Porte à 3046 m pour une borne à 3500 m.
-- `--raccord bourbon` (avant `bourbon` v2) : POSSIBLE ; marges du parent 38 251 tri / 4 000, 20 appels / 6, 979 848 octets / 62 000 ; enfant à garder 2 400 tri et 5 appels ; atlas différent à 31,5 % (`atlas_ici`).
+- Porte vers `bourbon` (bout du quai de `bourbon` v3) : (−264,7 ; −451,3), normale (−0,885 ; −0,466). Sortie vers `invalides` (−205 ; −965) : dégagée, non ouverte.
+- Il faudra rebâtir `bourbon` avec la porte de l'enfant. Son pan `murs-dos` à x = −299,7 (y −520 à −338) traverse le passage : `remplace` masque tout `zone-bourbon-bourbon-murs-dos` (effet à l'écran non vérifié) ; n'ôter plutôt que ce pan.
+- Le pavillon bas du quai (coin −252,5 ; −460,1) est retiré du brouillon : il débordait dans le quai de `bourbon` (T715). À recouper et remettre.
+- `ZONES_PROTO` à 16 et serveur à redéployer à la main. Porte à 3049 m pour une borne à 3500 m.
+- `--raccord bourbon` (v3) : POSSIBLE ; marges du parent 47 727 tri / 4 000, 21 appels / 6, 1 194 236 octets / 62 000 ; enfant à garder 2 400 tri et 5 appels ; atlas identique.
 
 ## Commerces, œuvres
 
