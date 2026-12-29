@@ -28,6 +28,8 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 | T733 | Grand Prix on the Champs-Élysées (owner, 28–29 Dec; with T734, T735, T736b, T737b, T756) | review | builder | `jeu.md`. Left: online (B1063), render tests (B1064), frame time, which place fails on his phone |
 | T759 | Grand Prix: DRS button, 232 spectators, two waving flags, « Quitter » (owner, 29 Dec) | review | builder-gameplay | `jeu.md`. DRS within 1 s behind a rival, four zones, not on lap 1. Green flag waves 8 s from the green light, chequered from the leader's last 250 m on; at rest otherwise. Not seen on an iPhone; frame time, `passage.mjs`, `noel.mjs` not run |
 | T743 | HD fronts: unlit inside, same picture. Both Paulo and Land&Donkeys; sun-facing restaurant, Théma and Edenne stay lit. No program or call more; mean difference ≤ 1.7/255 at 4 poses. Owner sees no difference (Land&Donkeys sheet, 29 Dec). Frame time ×0.86 (one shop full screen), ×0.96 (10 m). Left: fresh-eyes review, iPhone | review | builder-devanture | T737 |
+| T760 | Loading screen: phrases never cut, the street of the drawing is the bar (owner, 29 Dec) | review | builder-visual | `performance.md`. Not seen on iPhone or WebKit |
+| T743 | HD fronts: unlit inside, same picture | todo | builder-devanture | T737 |
 | T740 | `paix`: the other façades | todo | builder-visual | Textures full (`docs/lieux/paix.md`) |
 | T751 | Godot no. 41, Sonnet front agent (`devantures.md`); then assemble | doing | builder-devanture-simple | T746 |
 | T757 | README, CONTRIBUTING, `design.md` brought up to date for players and contributors | review | builder | Not checked: live page, server |
