@@ -205,9 +205,9 @@
     ],
     "epreuve": [
      100000,
-     787,
-     1
+     787
     ],
+    "partout": true,
     "pas": 2.0,
     "tenus": [
      [

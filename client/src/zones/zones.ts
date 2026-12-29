@@ -21,7 +21,7 @@ import { approche, avancer, chemin, cycleNeuf, distancePorte, REGLES, retenue, t
 import { hypot } from '@shared/maths';
 import { COTES, type PorteBarree } from '@shared/portes';
 import { deBase64, decompresser, lirePaquet, solPlat, type MailleZone, type MatZone, type PaquetZone, type TexZone } from './paquet';
-import { boutsCaches, decouper, garder, joindreAnnexe, type Decoupe } from './annexes';
+import { boutsCaches, decouper, GARDE, garder, joindreAnnexe, type Decoupe } from './annexes';
 import { assembler, distancePres, menageNeuf, menager, noterEchec, noterPage, pese, peseMetier, refusMetier, refusPres, reglerPres, type Partage, type Proche } from './pres';
 import { auSoleil, BASE_DEDANS, CIEL_BAS, figerDedans, lumiereDedans, oeilDe, type Lumiere } from './pres-lumiere';
 import { LUM } from '../personnages/lum';
@@ -450,7 +450,7 @@ function reglerAnnexes(a: Active): void {
 }
 /** Retire du dessin les bouts que les annexes ou les devantures proches (T736) remplacent ; `cle` : les seuls maillages qui portent ce bout-là. */
 function recouper(a: Active, cle?: string): void {
-  const cachees = boutsCaches(a.annexes); for (const p of DEVANTURES) if (p.a === a && p.montree) cachees.add(coupePres(p.cat.cle));
+  const cachees = boutsCaches(a.annexes, zones.filter(z => z.montree).map(z => z.cat.nom)); for (const p of DEVANTURES) if (p.a === a && p.montree) cachees.add(coupePres(p.cat.cle));
   for (const { g, d } of a.coupes) if (cle === undefined || d.bouts.some(b => b[0] === cle)) { const i = g.index!; g.setDrawRange(0, garder(d, i.array as Uint16Array, cachees)); i.needsUpdate = true; }
 }
 /** T736 : les devantures en haute définition de tous les lieux (docs/lieux/devantures-hd.md) : règle dans pres.ts, chacune chargée et rendue à part. */
@@ -757,6 +757,8 @@ function montrer(a: Active, on: boolean): void {
   a.montree = on && a.paquet !== null; PLUS.get(a.cat.nom)?.montrer(a.montree);
   if (CHAINE) accorder();
   for (const z of zones) if (z.montree) reglerAnnexes(z);
+  // T854 : les bouts qu'un lieu rend à un voisin sans annexe entre eux (la vue de la rue La Fayette, place Diaghilev), dans la même image
+  for (const z of zones) if (z !== a && z.montree) { recouper(z, a.cat.nom + GARDE); if (a.montree) recouper(a, z.cat.nom + GARDE); }
   releverFixes();
   const vues = zones.filter(z => z.montree);
   masque = !vues.length ? AUCUNE : vues.length === 1 ? vues[0].paquet!.sim.aire : vues.flatMap(z => z.paquet!.sim.aire); masquer();
