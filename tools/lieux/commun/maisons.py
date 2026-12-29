@@ -137,7 +137,8 @@ class Maisons(FC.Facades):
             if creux: mur(deb, u, 0.0, H); mur(u, v, 0.0, z0); mur(u, v, z1, H); deb = v
             if oui: q = (6 + graine % 2) * L_VITRINE; baie(u, v, z0, z1, q + 0.02, q + L_VITRINE - 0.02, Z_VITRINE, Z_VITRINE + H_VITRINE - 0.02); continue
             q = (b * 5 + graine) % 17 * L_CROISEE; baie(u, v, z0, z1, q + 0.02, q + L_CROISEE - 0.02, Z_CROISEE + 0.01, Z_CROISEE + 1.99)
-            P.plan([p(u - 0.1, 0.12, z0 - 0.14), p(v + 0.1, 0.12, z0 - 0.14), p(v + 0.1, 0.12, z0), p(u - 0.1, 0.12, z0)], pc, N); P.plan([p(u - 0.1, 0, z0), p(v + 0.1, 0, z0), p(v + 0.1, 0.12, z0), p(u - 0.1, 0.12, z0)], pc, (0, 0, 1))
+            P.plan([p(u - 0.1, 0.12, z0 - 0.14), p(v + 0.1, 0.12, z0 - 0.14), p(v + 0.1, 0.12, z0), p(u - 0.1, 0.12, z0)], pc, N)
+            if not self.cadres: P.plan([p(u - 0.1, 0, z0), p(v + 0.1, 0, z0), p(v + 0.1, 0.12, z0), p(u - 0.1, 0.12, z0)], pc, (0, 0, 1))
         if creux: mur(deb, sb, 0.0, H)
 
     def plate(self, x0, y0, x1, y1, nx, ny, h, ton, graine, coupes):
@@ -256,10 +257,13 @@ class Maisons(FC.Facades):
             # --- rez-de-chaussée : refends, devantures ou arcades, entablement
             haut = rdc - 0.72
             if genre != 'm': bande(haut, rdc, 3.56, A.RDC); boite(P, sa, sb, rdc - 0.2, rdc, 0.12, pc, 'bj')
+            socles = []                                                            # T785 (`cadres_rdc`) : un soubassement continu sous les croisées, coupé aux portes
             def pile(a, b):
                 if b - a < 0.02: return
                 for za in np.arange(0, haut, 1.3): zb = min(haut, za + 1.3); pan(a, b, za, zb, a % 11, a % 11 + b - a, Z_REFEND + 0.01, Z_REFEND + (zb - za) - 0.01)
-                boite(P, a, b, 0, 0.5, 0.06, tuple(int(v * 0.88) for v in pi), 'h')
+                if not self.cadres: boite(P, a, b, 0, 0.5, 0.06, tuple(int(v * 0.88) for v in pi), 'h')
+                elif socles and a - socles[-1][1] < 1.17: socles[-1][1] = b
+                else: socles.append([a, b])
             creux_p = 0.42 if self.cadres else 0.24
             def cadre(u, v, zb, zt):
                 """T785 (`style.cadres_rdc`) : l'encadrement de pierre d'une croisée, d'un dessin par maison : bandeau et larmier, clef, ou crossettes."""
@@ -267,7 +271,7 @@ class Maisons(FC.Facades):
                 k = (im + graine) % 3; e_ = 0.3 if k == 2 else 0.17; z = zt + 0.2; Q = lambda a, b, c, d: P.plan([p(a, 0.07, c), p(b, 0.07, c), p(b, 0.07, d), p(a, 0.07, d)], pc, N, 1.06)
                 Q(u - 0.17, u, zb, zt); Q(v, v + 0.17, zb, zt); Q(u - e_, v + e_, zt, z)
                 if k == 0: boite(P, u - 0.27, v + 0.27, z, z + 0.12, 0.2, pc, 'b')
-                if k == 1: boite(P, u + 0.46, v - 0.46, zt - 0.05, z + 0.12, 0.15, pc, 'bj')
+                if k == 1: boite(P, u + 0.46, v - 0.46, zt - 0.05, z + 0.12, 0.15, pc, 'b')
             def bureau(deb, sc, dl):
                 """T651 (`rdc_sobre`) : baie de bureaux : glace sombre sur allège, cadre de métal gris, ni bandeau ni enseigne."""
                 u, v = sc - dl, sc + dl; zb, zt = 0.75, haut - 0.45; pile(deb, u)
@@ -342,8 +346,9 @@ class Maisons(FC.Facades):
                 b += k
             pile(deb, sb)
             if prises:
-                P, F, M.soleil, M.ombre = tenu; hauts.append((sa, sb, haut)); e = sa
+                P, F, M.soleil, M.ombre = tenu; hauts.append((sa, sb, haut)); e = sa; socles.clear()
                 for u, v in [(max(sa, u), min(sb, v)) for u, v, _ in prises] + [(sb, sb)]: entre(e, u, bois); e = v
+            for a, b in socles: boite(P, a, b, 0, 0.5, 0.06, tuple(int(v * 0.88) for v in pi), 'h')
             # --- étages percés, jusqu'au deuxième
             lu = lambda k, dz: A.RDC + lus[k] * A.ETAGE + dz; filants = [k for k in range(ne) if lus[k] in FR.BALCON[d]][:1 if var == 1 else None]
             for k in range(bas):
@@ -377,7 +382,7 @@ class Maisons(FC.Facades):
                 cv = ((238, 236, 230), (138, 146, 156))[(im + graine) // 4 % 2]
                 for k in range(ne):
                     kz = (Z[k + 1] - Z[k]) / A.ETAGE; a_, e_ = fen[lus[k]]
-                    for j in range(n):
+                    for j in range(n) if k < 3 or not self.cadres else ():
                         for s in (-1, 1): sc = sa + (j + 0.5) * w + s * demi; F.plan([p(sc, 0.05, Z[k] + a_ * kz), p(sc + s * 0.38 * ech, 0.05, Z[k] + a_ * kz), p(sc + s * 0.38 * ech, 0.05, Z[k] + e_ * kz), p(sc, 0.05, Z[k] + e_ * kz)], cv, N, 0.97 if s < 0 else 0.88)
             # --- corniche à modillons, comble, lucarnes, pignons, souches
             zc = Z[-1]; bande(zc, h - 0.36, FR.Z_CORNICHE, FR.Z_CORNICHE + 0.62); large = 0.85 if genre == 't' else 0.62

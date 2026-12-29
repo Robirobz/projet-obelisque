@@ -1,6 +1,6 @@
 """Ancienne gare des Invalides (T785, étape 2) : la longue orangerie de pierre de 1900, sur le relief à couleurs de sommet (`facade_trame.Front` :
 ni texture, ni matière, ni appel de plus). Onze arcades entre deux portails coiffés d'un grand cintre, une baie aux bouts, l'horloge au milieu
-de la balustrade. Proportions lues sur trois photos (docs/details-esplanade.md) ; cotes en hauteur recalées sur le garde-corps à 10,8 m."""
+de la balustrade. Ses deux voisins, à l'estime : le pavillon bas du quai et le ministère. Proportions lues sur trois photos (docs/details-esplanade.md) ; cotes en hauteur recalées sur le garde-corps à 10,8 m."""
 import math
 
 import facade_trame as FT
@@ -122,7 +122,7 @@ class Mur(FT.Front):
         B = sorted([(s, RAYON, ALLEGE, NAISSANCE) for s in baies] + [(s, 1.62, 0.12, 5.05) for s in portails]); bornes = [0.0] + [(a[0] + b[0]) / 2 for a, b in zip(B, B[1:])] + [self.L]
         for (s, r, zb, zt), u, v in zip(B, bornes, bornes[1:]):
             self.plat = 0.42 if s in portails else 1.0; self.mur(0, ARCHITRAVE, [], PIERRE, s0=u, s1=v) if leger > 1 else self.mur(0, ARCHITRAVE, [(s - r, s + r, zb, zt, True)], PIERRE, s0=u, s1=v); ecart = 4.0 if s in portails else r + 0.36
-            if leger < 2: self.refends([(s, ecart, 99.0 if s in portails else zt)], u, v, SOCLE, ARCHITRAVE, 0.64)
+            if leger < 2: self.refends([(s, ecart, 99.0 if s in portails else zt)], u, v, SOCLE, ARCHITRAVE, 0.91)
             self.plat = 1.0
             for a, b in ((u, s - ecart), (s + ecart, v)): self.saillie(a, b, 0, SOCLE, 0.1, CREUX, 'h')
         for s in baies: self.arcade(s, leger) if leger < 2 else self.aveugle(s)
@@ -131,9 +131,41 @@ class Mur(FT.Front):
         for a, b in zip(L[::2], L[1::2]): self.corniche(a, b, leger); self.balustrade(a, b, leger > 1)
 
 
+def pavillon(F, a, b, h):
+    """T785 : un côté du pavillon bas du quai : soubassement, hautes croisées encadrées entre des pilastres, corniche, garde-corps à dés. Aucune photo : à l'estime."""
+    M = Mur(F, a, b); n = max(1, round(M.L / 3.8)); w = M.L / n; r, zb, zt, tete = 0.74, 0.85, 3.55, h - 0.75
+    for i in range(n):
+        s = (i + 0.5) * w; u, v = s - r, s + r; bas = 0.0 if i == n // 2 else zb; M.mur(0, tete, [(u, v, bas, zt, False)], PIERRE, s0=i * w, s1=(i + 1) * w); M.creux(u, v, bas, zt, 0.36, PIERRE, VERRE, appui=False)
+        for sa, sb, za, zc in ((s - 0.05, s + 0.05, bas, zt), (u, v, 2.62, 2.74)): M.rect(sa, sb, za, zc, -0.32, BOIS)
+        for sa, sb in ((u - 0.17, u), (v, v + 0.17)): M.rect(sa, sb, bas, zt, 0.06, PALE)
+        M.saillie(u - 0.28, v + 0.28, zt, zt + 0.26, 0.14, PALE)
+        for sa, sb in ((i * w, u - 0.17), (v + 0.17, (i + 1) * w)): M.saillie(sa, sb, 0, 0.6, 0.1, CREUX, 'h')
+    for i in range(n + 1): s = min(M.L - 0.26, max(0.26, i * w)); M.saillie(s - 0.26, s + 0.26, 0.6, tete, 0.11, PALE, 'gd'); M.rect(s - 0.3, s + 0.3, h, h + 0.85, 0.24, PALE)
+    M.saillie(0, M.L, tete, h - 0.3, 0.14, FRISE, 'b'); M.saillie(0, M.L, h - 0.3, h, 0.42, PALE); M.rect(0, M.L, h, h + 0.8, 0.2, PIERRE); M.saillie(0, M.L, h + 0.72, h + 0.85, 0.28, PALE, 'b'); return True
+
+
+def ministere(F, a, b, h, loin):
+    """T785 : un côté du ministère : rez-de-chaussée à refends, bandeau, étage à croisées. Au-delà de l'abscisse `loin`, le long du trottoir où l'on
+    marche, le rez-de-chaussée est percé ; avant, tout est à plat. Aucune photo : à l'estime."""
+    M = Mur(F, a, b); n = max(1, round(M.L / 4.1)); w = M.L / n; R = M.rect; k = next((i for i in range(n) if i * w >= loin), n)
+    R(0, M.L, 5.2, h - 0.5, 0, PIERRE); R(0, k * w, 0, 5.2, 0, PIERRE)
+    for i in range(n):
+        s = (i + 0.5) * w; u, v = s - 0.72, s + 0.72; zb, zt = 1.15, 3.95
+        if i < k:
+            R(u - 0.18, v + 0.18, zb - 0.12, zt + 0.25, 0.03, PALE); R(u, v, zb, zt, 0.05, VERRE)
+            if k < n: R(s - 0.05, s + 0.05, zb, zt, 0.07, BOIS)
+        else:
+            M.mur(0, 5.2, [(u, v, zb, zt, False)], PIERRE, s0=i * w, s1=(i + 1) * w); M.creux(u, v, zb, zt, 0.36, PIERRE, VERRE, appui=False); R(s - 0.05, s + 0.05, zb, zt, -0.32, BOIS); R(u, v, 3.1, 3.2, -0.32, BOIS)
+            R(u - 0.18, u, zb, zt, 0.06, PALE); R(v, v + 0.18, zb, zt, 0.06, PALE); M.saillie(u - 0.3, v + 0.3, zt, zt + 0.28, 0.16, PALE, 'b'); R(u - 0.24, v + 0.24, zb - 0.16, zb, 0.12, PALE); M.refends([(s, 0.92, 9.0)], i * w, (i + 1) * w, 0.9, 5.2, 1.08)
+        u, v = s - 0.64, s + 0.64; R(u - 0.18, v + 0.18, 6.1, 9.2, 0.04, PALE); R(u, v, 6.25, 8.95, 0.06, VERRE)
+        if k < n: R(s - 0.05, s + 0.05, 6.25, 8.95, 0.08, BOIS)
+        if i >= k: R(u, v, 8.15, 8.25, 0.08, BOIS)
+    M.saillie(0, M.L, 0, 0.9, 0.1, CREUX, 'h'); M.saillie(0, M.L, 5.2, 5.5, 0.14, PALE); M.saillie(0, M.L, h - 0.5, h, 0.4, PALE)
+
+
 def aerogare(F, x0, x1, y0, y1):
     """Les quatre côtés ; l'ouest (x1) regarde l'esplanade. L'est, sur une rue où l'on n'entre pas, n'a que le dessin de ses arcades ; les bouts, vus de loin, une menuiserie simple."""
-    O = Mur(F, (x1, y0), (x1, y1)); m = O.L / 2; O.pan([4.35, *[m + 4.97 * k for k in range(-5, 6)], O.L - 4.35], (12.9, 12.9 + 69.9)); O.horloge(m)
+    O = Mur(F, (x1, y0), (x1, y1)); m = O.L / 2; O.pan([4.35, *[m + 4.97 * k for k in range(-5, 6)], O.L - 4.35], (12.9, 12.9 + 69.9)); O.horloge(m - 0.2)
     for a, b in (((x0, y0), (x1, y0)), ((x1, y1), (x0, y1))): M = Mur(F, a, b); w = M.L / 4; M.pan([w * (k + 0.5) for k in range(4)], leger=1)
     E = Mur(F, (x0, y1), (x0, y0)); w = E.L / 17; E.pan([w * (k + 0.5) for k in range(17)], leger=2)
     F.plan([(x0, y0, PIED), (x1, y0, PIED), (x1, y1, PIED), (x0, y1, PIED)], ZINC, (0, 0, 1))
