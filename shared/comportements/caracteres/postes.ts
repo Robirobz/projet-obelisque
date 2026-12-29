@@ -38,8 +38,21 @@ export const COCHONNET = { x: 96.5, y: 38 };
 
 /** Ce promeneur joue-t-il un personnage ? Il n'a ni but, ni file, ni ami, ni téléphone, ni riposte : sa conduite est à part. */
 export const epingle = (i: number): boolean => RANGS.indexOf(i) >= 0;
+/** Qui joue au départ : les six premiers de la table qui se tiennent sur la place, deux inséparables ensemble ou pas du tout. Aucune zone n'est
+ *  encore ouverte : un poste avec `lieu` attend. */
+export function auDepart(postes: readonly Poste[]): number[] {
+  const l: number[] = [];
+  postes.forEach((q, i) => {
+    if (q.lieu !== undefined || l.includes(i)) return;
+    if (q.avec === undefined) { if (l.length < RANGS.length) l.push(i); } else if (l.length + 1 < RANGS.length && postes[q.avec].lieu === undefined) l.push(i, q.avec);
+  });
+  return l;
+}
+/** Où sont rangés les corps absents : loin de tout, hors de toute grille. */
+export const AILLEURS = 4000;
 /** Pose ce promeneur à ce poste, seul et immobile : caracteres/pas.ts le conduit. */
 export function poser(p: Ped, q: Poste): void {
+  if (p.absent) p.absent = false;
   p.zone = q.zone; p.lead = p.grp = -1; p.slot = 0; p.speed = 1.3; p.wait = Infinity; p.amp = 0;
   p.st.x = p.tx = q.x; p.st.y = p.ty = q.y; p.st.h = q.h; p.st.vx = p.st.vy = 0;
 }

@@ -10,7 +10,7 @@ import { PARKED } from '@shared/world';
 import { honk } from '../audio';
 import { enNoel } from '../decor/noel';
 import { caracteres, degats, entree as e } from './caracteres';
-import { AI_N, allCarStates, cars, DT, meBody, pedGo, peds, pedVus, walker } from './monde';
+import { AI_N, allCarStates, cars, DT, meBody, pedGo, peds, pedVus, walker, world } from './monde';
 import { enTrott } from './trottinette';
 import { driving, mode } from './voiture';
 
@@ -30,11 +30,12 @@ export function pasCaracteres(): void {
     e.vehicule = auVolant ? (driving === F1_SLOT ? V_COURSE : driving === MOTO_SLOT ? V_MOTO : V_VOITURE) : enTrott() ? V_TROTT : V_PIED;
     e.voiture = auVolant ? driving : -1; e.chocs = auVolant ? degats.de(driving) : 0;
     e.taxiChocs = degats.de(cars.length + AI_N + TAXI_GAREE); e.taxiLa = !PARKED[TAXI_GAREE].vide;
-    stepCaracteres(caracteres, peds, pedVus, pedGo, e, DT);
+    stepCaracteres(caracteres, peds, pedVus, pedGo, e, DT, undefined, world.props);
     klaxonTaxi();
     // le cochonnet et les boules, sous les pieds et les roues (T859a) ; un coup en cours (meBody.lg) porte plus loin
     moi.x = walker.x; moi.y = walker.y; moi.h = walker.h; moi.vx = walker.vx; moi.vy = walker.vy; moi.frappe = lunging(meBody);
     stepBoules(caracteres, peds, pedVus, auVolant ? null : moi, allCarStates, DT);
   }
-  e.emote = -1; e.klaxon = 0;
+  // de retour du monde de Noël, l'image a sauté aussi
+  e.coupe = enNoel(); e.emote = -1; e.klaxon = 0;
 }

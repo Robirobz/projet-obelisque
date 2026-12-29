@@ -127,6 +127,7 @@ Chaque numéro a deux moitiés : la conduite (`shared/`, prouvée par des essais
 | Tâche | Livrable | État |
 |---|---|---|
 | T856a | Socle de conduite : six places partagées entre les personnages, postes, mémoire, gestes et phrases numérotés ; conduite du serveur | fait, à relire |
+| T856c | Un poste dans une zone : il y paraît, y subit tout, y rentre (B1228) | fait, à relire |
 | T856b | Socle d'allure : objets, bulle, sons ; allure du serveur | après T856a |
 | T857a, T859a | Conduite du touriste et des boulistes | fait, à relire |
 | T858a, T860a | Conduite du taxi et du voiturier | fait, à relire ; dessin à faire ; rien vu à l'écran |
@@ -217,6 +218,21 @@ Quatorze personnes en tout, mais **six au plus tenues à la fois** : les plus pr
 - **Geste signature** : l'index qui compte les pigeons un à un et s'arrête sur vous.
 - **Chute** : elle jette ses miettes à vos pieds. Tout le vol vous suit pendant 30 secondes. « Bon courage. »
 
+### Postes vérifiés dans les zones (T856c)
+
+À recopier tels quels dans `POSTES` : libres du décor, des pelouses et des bords, essayés par `client/test/caracteres-zones.test.ts` sur les vrais paquets.
+
+| Personnage | `lieu` | Poste (x ; y) | Cap `h` | Où |
+|---|---|---|---|---|
+| Gardienne | `royale` | (13,3 ; 230,4) | π | trottoir est, dos à la première porte cochère |
+| Dame du banc | `champs` | (-115 ; -14,9) | π/2 | debout devant le banc, qui est un solide : assise, c'est à sa conduite et à son allure |
+| Chaisière | `tuileries` | (233 ; 37,2) | -1,26 | derrière les chaises, tournée vers le bassin rond |
+| Bouquiniste | `galerie` | (925 ; -181,2) | 1,70 | dos au parapet ; le quai devant la Grande Galerie n'est pas du lieu `quai` |
+| Boulistes | `tuileries` | (164 ; 16) et (165,3 ; 16,3) | π/2 | sable, cochonnet en (164,5 ; 24), 2 m libres de chaque côté |
+| Serveur, proposé | `royale` | (-11,3 ; 220,8) | 0 | devant le restaurant de l'ouest, entre ses deux haies |
+
+Boulistes et serveur ne sont pas déplacés : leur conduite cite encore la place (cochonnet, table), et changer un des six premiers postes refait les empreintes.
+
 ### Ordre et état des huit
 
 | Tâches | Livrable | État |
@@ -230,7 +246,7 @@ Gestes sans paroles, pour tous : épaules levées et paumes ouvertes avec « pff
 
 Trouvé en route :
 
-- **B1228** : un poste dans une zone (terrasse de la rue Royale, chaises des Tuileries, quai) : garder les six places éveillées quand la foule de la place dort (`fouleDort`), et un chemin de retour pour qui y est projeté.
+- **B1228** : fait (T856c), un poste dans une zone. Règles : `docs/domaines/comportements.md`, « Caractères ».
 - **B1229** : deux essais dépendent du rang du promeneur choisi, déjà avant T856a : `camion-sortie` (« sans danser », rang 15 : 66 s) et `t413` (« qui cale passe la main » : 3 coups pour six départs sur huit).
 - **B1232** : le cochonnet et les boules ne sont poussés ni par les pigeons ni par les joueurs des autres téléphones.
 - **B1233** : les passants traversent l'allée des boulistes (0 à 4 incidents en 10 min sans le joueur, 5 graines) : à l'œil, décider s'ils doivent la contourner.
