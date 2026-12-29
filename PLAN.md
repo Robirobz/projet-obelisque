@@ -24,6 +24,7 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 | ID | Task | Status | Owner | Notes |
 |---|---|---|---|---|
 | T758 | Simple front = photo of its HD front, always (owner, 29 Dec), made by `lieu.py <place> --pres`; shared inside: `lieu.py --metier <trade>`. All six done, no pack heavier (`devantures-hd.md`). Not run: rendering tests, iPhone | review | builder-devanture | T737 |
+| T768 | Longest tests split, shared benches, no check removed (owner, 29 Dec) | review | builder | `tests.md`. Listed durations 5,604 to 5,163 s, longest file 214 to 98 s: predicted from local ratios, so rewrite `durees-essais.json` with `lots.mjs <run>` after a green run. Left above 60 s: `t311`, `sosies`, `t499-chaine`, `file-joueur`, `b1100-retombees`, `t504-boucle` and eight at 63 to 71 s. Eight lots would save about 24 s on a full run, not done (account limit not checked) |
 | T740 | `paix`: the other façades | todo | builder-visual | Textures full (`docs/lieux/paix.md`) |
 | B961 | `fayette`: step 3b leftovers (`fayette.md`) | todo | | T651 |
 | B912 | (T594) Basin rims block three faces | todo | | Owner's choice |
@@ -296,5 +297,6 @@ Owner, 23 Dec: everything about multiplayer and the server deployment is for lat
 | B1138 | (T763) AI racers pass 0 to 2 times a race in the three wide stretches: too few | review | Slipstream (new rule, player too) and AI driving. 24 grids, simulated: wide 0.9 → 6.2 passes a race, all 19 → 36, contacts 6.5 → 3.5. `jeu.md`. Not seen in game |
 | B1140 | (T764) Online: racers also stand, with their name, by the cabin | review | Not reproduced: a racer draws no other player (`syncNet`, since T733); the `jeu.md` limit was wrong. No game change; `gp-absents.test.ts` pins it. Not tried between two phones |
 | B1141 | (B1138) The server's trace check must not refuse honest Grand Prix laps driven in the slipstream | review | It did (64.2 s lap, 226 m for 171 allowed): bound now derived from `ASPI` and DRS, 378 m. Fastest forged lap 62.9 → 59.2 s. Server to redeploy. `reseau.md` |
+| B1145 | (T768) `collide` in `shared/car.ts` tests every solid of `STATICS` for each car at each step (53 of 142 s in `t550-portes`, 68 of 110 s in `gp`): look only at the nearby cells (`fixesPres`), same order, fetched again after a push. Game code: prove an identical path first |
 | B1085 | (T738) Ouvrir `paix` : raccord avec `vendome` (`docs/lieux/paix.md`), bras Capucines/Casanova et hôtels d'angle | todo |
 | B1064 | (T733) browser test of it | todo |
