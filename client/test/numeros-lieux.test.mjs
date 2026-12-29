@@ -173,6 +173,10 @@ import json, sys
 sys.path[:0] = [sys.argv[1] + '/commun', sys.argv[1] + '/../map']
 from unittest.mock import MagicMock
 import numeros.dauphine_019 as N
+chasses, serif = [], N.serif
+def note(p, x0, x1, z, h, texte, c, esp=0.07, *a):
+    chasses.append([texte, (x1 - x0) / h / (sum(N.SERIF[q][0] for q in texte) + esp * (len(texte) - 1))]); serif(p, x0, x1, z, h, texte, c, esp, *a)
+N.serif = note
 images, r = N.images(), {}
 for cle, store in (('dauphine-27', 'dauphine019-store2'), ('dauphine-28', 'dauphine019-store1')):
     F = MagicMock(); F.R.uv.return_value = (0, 1, 0, 1); F.jour = (0, 1); F.q.side_effect = lambda s, d, z: (s, d, z)
@@ -183,9 +187,15 @@ for cle, store in (('dauphine-27', 'dauphine019-store2'), ('dauphine-28', 'dauph
     lunes = [(c.args[1], c.kwargs['uv']) for c in F.E._verser.call_args_list]
     r[cle] = dict(n=len(m), s=(a, b), z=(z0, z1), px=(l / (b - a), h / (z1 - z0)), uv=m[0].args[6:], lunes=lunes,
                   tri=2 * (F.mur.call_count + F.plat.call_count + F.joue.call_count + F.E._verser.call_count), loin=cle in N.LOIN)
-print(json.dumps(r))`;
-const lancer = () => lu(python(code, outils));
+print(json.dumps(dict(r=r, chasses=chasses)))`;
+let sortie;
+const tout = () => (sortie ??= lu(python(code, outils))), lancer = () => tout().r;
 
+  it('aucun nom n’est écrasé : chaque ligne garde au moins 80 % de sa chasse normale', () => {
+    const { chasses } = tout();
+    expect(new Set(chasses.map(q => q[0]))).toEqual(new Set(['LE CAVEAU DU PALAIS', 'RESTAURANT - CAFE']));
+    for (const [texte, k] of chasses) { expect(k, texte).toBeGreaterThan(0.8); expect(k, texte).toBeLessThan(1.05); }
+  });
   it('chaque store porte son nom à l’endroit, sans étirement, à 80 texels par mètre au moins', () => {
     for (const { n, s, z, px, uv, loin } of Object.values(lancer())) {
       expect(loin).toBe(true);
@@ -236,9 +246,7 @@ def contraste(a):\n    from PIL import Image\n    im = Image.fromarray(a)
     return q(0.995) - q(0.005)
 print(json.dumps({k: [contraste(v[0] if isinstance(v, tuple) else v), len(re.findall("'%s'" % k, src))] for k, v in I.items()}))`);
     for (const [k, [c, n]] of Object.entries(r)) { expect(k).toMatch(/^pontneuf013-/); expect(n, `${k} déclarée et posée`).toBeGreaterThan(1); }
-    for (const k of ['arc', 'porte', 'cafe', 'petite']) expect(r[`pontneuf013-${k}`][0], k).toBeGreaterThan(80);
-    // lettres gris pâle sur la toile claire, comme sur la photo : le seuil est plus bas, le nom reste peint
-    expect(r['pontneuf013-bedos'][0], 'bedos').toBeGreaterThan(40);
+    for (const k of ['arc', 'porte', 'cafe', 'petite', 'bedos']) expect(r[`pontneuf013-${k}`][0], k).toBeGreaterThan(80);
   });
 });
 
@@ -347,5 +355,31 @@ const lancer = () => lu(python(code, outils));
     const { p, uv } = tours.joues[0];
     expect(p[0][0]).toBeGreaterThan(10.5); expect(p[0][0]).toBeLessThan(tours.noms[0][0]);
     for (let i = 0; i < 4; i++) expect(uv[i][0] > 0.5).toBe(p[i][1] > 0.5);
+  });
+});
+
+// T825 : le 3, boulevard du Palais (`numeros/palais_003.py`) : noms sur la boutique, non étirés et nets ; chaque boutique a sa forme au loin.
+describe.skipIf(!present)('les deux devantures du 3, boulevard du Palais (T825)', () => {
+const code = `
+import json, sys
+sys.path[:0] = [sys.argv[1] + '/commun', sys.argv[1] + '/../map']
+from unittest.mock import MagicMock
+import numeros.palais_003 as N
+N.aplat = MagicMock()
+images, r = N.images(), {}
+for cle, l, nom in (('palais-6', 4.8, 'palais003-guerite'), ('palais-7', 3.2, 'palais003-nom')):
+    F = MagicMock(); F.t, F.n = (1.0, 0.0), (0.0, -1.0); F.q = lambda s, d, z: (s, d, z); F.R.uv.side_effect = lambda n, u0, u1, v0, v1: (u0, u1, v0, v1)
+    N.FACADES[cle](F, 10.0, 10.0 + l, 3.45)
+    r[cle] = dict(l=l, noms=[c.args[:4] for c in F.mur.call_args_list if c.args[5] == nom], px=images[nom][0].shape[1::-1], loin=cle in N.LOIN)
+print(json.dumps(r))`;
+
+  it('chaque nom est sur sa boutique, sans étirement, à 80 texels par mètre au moins', () => {
+    for (const { l, noms, px: [w, h], loin } of Object.values(lu(python(code, outils)))) {
+      expect(loin).toBe(true); expect(noms.length).toBe(1);
+      const [a, b, z0, z1] = noms[0];
+      // La guérite du café dépasse du tronçon de 0,72 m au plus.
+      expect(a).toBeGreaterThanOrEqual(10 - 0.7); expect(b).toBeLessThanOrEqual(10 + l + 0.75); expect(z0).toBeGreaterThan(1.9);
+      expect(w / (b - a)).toBeGreaterThan(80); expect((w / (b - a)) / (h / (z1 - z0))).toBeCloseTo(1, 1);
+    }
   });
 });

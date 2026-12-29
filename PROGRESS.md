@@ -10125,3 +10125,12 @@ Relevé, portes, dimensions et reste à dessiner : `docs/details-orfevres.md`. L
 - Sud, vers `pontneuf` : aucune porte au catalogue ; la rangée de bornes arrête marcheur et sprinteur, dessinée à moins de 1,2 m.
 - Échecs provoqués puis défaits : solide dans la voûte, aire élargie, bornes du sud ôtées et aire allongée, maille `colonnade-mobilier1` ôtée, carrefour vidé, `carree` sans `pietons`, garde du niveau neutralisée, aire du lieu allongée au catalogue.
 - Aucun défaut de géométrie trouvé. Aucun test de rendu lancé, rien vérifié sur iPhone.
+## T824 : `pontneuf`, assemblage des vraies devantures (29 décembre)
+
+- Paquet v7 : quatre clefs dessinées sur 58 (13, place du Pont-Neuf ; 15 et 19, place Dauphine). 50 949 triangles au pire (50 771 en v6), 28 appels (27), 15,5 Mio de textures (12,3), 1 232 308 octets (1 170 296).
+- **Relief versé deux fois** (B1306, B1308, B1326 : le même défaut) : `boutiques_dauphine.py` demandait `rendre(nom, False)`, qui donne un maillage `<lieu>-boutiques-relief`, alors que ce relief est déjà écrit dans les volumes du lieu (`B.V`). Mesuré sur le paquet fautif : 3 844 triangles dans ce maillage, dont 3 751 retrouvés à l'identique (au cm) dans les volumes. Corrigé (`True`), maillage disparu. Essai dans `t824-facades.test.mjs`, rouge sur le paquet fautif. `orfevres` passe par le même fichier : il suffit de le rebâtir.
+- **Feuille des glaces** : retirée du paquet quand aucun numéro ne pose de glace (`z-vitrine`).
+- **Lettres** : Bedos foncé, seuil de contraste revenu à 80 ; le nom du store de gauche du 19 élargi et en lettres pleines (contour essayé en deux épaisseurs : empâté dans les deux cas). Essai « aucun nom n'est écrasé » : chasse entre 0,8 et 1,05, elle était d'environ 0,44.
+- **Pierre** : `facade_dauphine.pierre_rez` repeint les cases `z_refend` et `z_enduit` pour ce lieu seul, puis rend les teintes d'origine, que `orfevres` partage. Premier ton trop jaune au soleil sur le pavillon, adouci.
+- Vues avant et après : `lieu.mjs --vue`, six poses ; appels 41 à 48 contre 40 à 47 ; triangles 76 092 à 95 129 contre 75 914 à 94 951. Sur la dernière prise, le pavillon est sous l'ombre d'un nuage du jeu (vérifié : d'une prise à l'autre, seule la feuille des devantures a changé dans le paquet).
+- Non fait : tests de rendu, temps d'image, vitest entier, iPhone.

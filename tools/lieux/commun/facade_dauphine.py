@@ -73,11 +73,11 @@ def garde():
     c = Champ('garde', 951, LAIT * 0.86); fer = K(38, 39, 42); c.verre(c.x > -1, LB / 2, 0.9, 0.09, VERRE * 0.9, LAIT * 0.86); r = np.hypot((c.x % 0.32) - 0.16, c.y - 0.42); m = (np.abs(r - 0.12) < 0.014) | ((c.x % 0.16) < 0.02) | (np.abs(c.y - 0.1) < 0.02) | (np.abs(c.y - 0.72) < 0.014); c.met(m, 3, fer); c.v &= ~m; c.pan(0, c.HT - 0.06, LB, c.HT, 6, fer); return c.fin(ao=(3,))
 
 
-def rez(nom, teinte, h, refend):
+def rez(nom, teinte, h, refend, usure=0.2, coulures=0.16):
     """Mur de rez-de-chaussée : pierre à refends ou enduit, soubassement sombre, éclaboussures."""
     c = Champ(nom, 960 + len(nom), teinte)
     if refend: c.mur(h, 1.3, 1.2, 0.16); c.t[(c.y / h) % 1 < 0.07] *= 0.66
-    c.pan(0, 0, 3, 0.55, 5, PIERRE * 0.74); c.pan(0, c.HT - 0.34, 3, c.HT - 0.1, 8, CLAIR); c.pan(0, c.HT - 0.1, 3, c.HT, 5, CLAIR); c.usure(0.2); c.t *= (0.78 + 0.22 * np.clip(c.y / 1.3, 0, 1))[..., None]; c.coulures(c.HT - 0.34, 8, 0.16); return c.fin()
+    c.pan(0, 0, 3, 0.55, 5, PIERRE * 0.74); c.pan(0, c.HT - 0.34, 3, c.HT - 0.1, 8, CLAIR); c.pan(0, c.HT - 0.1, 3, c.HT, 5, CLAIR); c.usure(usure); c.t *= (0.78 + 0.22 * np.clip(c.y / 1.3, 0, 1))[..., None]; c.coulures(c.HT - 0.34, 8, coulures); return c.fin()
 
 
 def arche(nom, genre):
@@ -139,6 +139,7 @@ def justice():
     c.moulures(((3.4, 4.0, 9), (15.2, 15.9, 8), (16.6, 17.4, 16))); c.cadre(1.9, 18.0, 3.3, 19.3, 0.2, 5, CLAIR); c.croisee(1.9, 18.0, 3.3, 19.3, 2, 2); c.usure(0.12); c.coulures(15.2, 8, 0.15); return c.fin()
 
 
+GRAINS_REZ = dict(z_refend=(0.42, True), z_enduit=(0.5, False))                   # hauteur d'assise, refends
 LOIN = ('r_quai1', 'r_quai4', 'r_quai2', 'r_quai3', 'r_quai6')
 VITRINES = dict(vin=((104, 34, 36), (230, 190, 130)), vert=((38, 66, 54), (226, 206, 160)), nuit=((38, 46, 62), (232, 214, 180)), creme=((196, 178, 142), (222, 190, 140)))
 PIECES = {**{'t_' + f: (LP, HP, 46) for f in FAMILLES}, **{'a_' + f: (LB, 1.15, 46) for f in FAMILLES}, 'b_petits': (LB, HB, 64), 'b_grands': (LB, HB, 56), 'b_gris': (LB, HB, 56), 'b_store': (LB, HB, 56), 'b_volets': (LB, HB, 46), 'garde': (LB, 0.95, 60),
@@ -146,7 +147,7 @@ PIECES = {**{'t_' + f: (LP, HP, 46) for f in FAMILLES}, **{'a_' + f: (LB, 1.15, 
           'tableau': (0.42, 2.4, 40), 'persienne': (0.62, HB, 46), 'toile_vin': (2, 1.2, 28), 'toile_blanche': (2, 1.2, 28), 'justice': (5.2, 20, 13), 'lucarne': (1.7, 2.3, 40), 'souche': (2.2, 3.0, 30), 'ardoise': (5, 4, 26), 'nu': (3.6, 3.6, 20), 'porte': (4.0, 6.0, 14), **{n: RG.MORCEAUX[n] for n in LOIN}}
 AR.FAB.update(**{'t_' + f: (lambda f=f: trumeau(f)) for f in FAMILLES}, **{'a_' + f: (lambda f=f: allege(f)) for f in FAMILLES}, **{'v_' + k: (lambda k=k, i=i: vitrine('v_' + k, 985 + i, K(*VITRINES[k][0]), K(*VITRINES[k][1]), i % 3)) for i, k in enumerate(VITRINES)},
               b_petits=lambda: baie('b_petits', 941, 4, 6, LAIT * 0.95), b_grands=lambda: baie('b_grands', 942, 2, 3, LAIT, rideau=0.32), b_gris=lambda: baie('b_gris', 943, 2, 4, K(96, 104, 108)), b_store=lambda: baie('b_store', 944, 2, 3, LAIT * 0.96, store=1.35), b_volets=lambda: baie('b_volets', 945, 2, 2, K(228, 226, 216), volets=True),
-              garde=garde, z_refend=lambda: rez('z_refend', FAMILLES['pav'], 0.42, True), z_enduit=lambda: rez('z_enduit', K(222, 214, 196), 0.5, False), h_bois=lambda: arche('h_bois', 'bois'), h_baie=lambda: arche('h_baie', 'baie'), h_nuit=lambda: arche('h_nuit', 'nuit'),
+              garde=garde, z_refend=lambda: rez('z_refend', FAMILLES['pav'], *GRAINS_REZ['z_refend']), z_enduit=lambda: rez('z_enduit', K(222, 214, 196), *GRAINS_REZ['z_enduit']), h_bois=lambda: arche('h_bois', 'bois'), h_baie=lambda: arche('h_baie', 'baie'), h_nuit=lambda: arche('h_nuit', 'nuit'),
               garage=garage, corniche=lambda: corniche('corniche', CLAIR), l_pierre=lucarne_pierre, tableau=tableau, persienne=persienne, toile_vin=lambda: toile('toile_vin', K(150, 44, 46), K(172, 58, 56)), toile_blanche=lambda: toile('toile_blanche', K(238, 234, 224), K(226, 220, 206)), justice=justice)
 
 
@@ -266,4 +267,6 @@ class Maisons:
                 for j in range(n): k = (i * 5 + j * 3 + (j * j) // 4) % len(case); a = (0, 0, 1, 1) if (i + j) % 2 else (1, 0, 0, 1); P.pan(F, w * j, PIED, w * (j + 1), q['som'] - 0.55, 0.0, case[k], a)
             else: m = {**self.c['maisons'][de['m']], **de}; m['g'] = i + 3; m.setdefault('larg', [m.get('baie', 1.25)] * m.get('n', 3)); P.maison(F, q, m, self.NU.vides)
         S = lambda k, P: [dict(nom=nom + '-maisons%d' % k, mat='z-rue', m=P.soleil), dict(nom=nom + '-maisons%d-dos' % k, mat='z-rue-dos', m=RI.souder(P.dos, P.ombre))]
-        M, T, m = self.NU.rendre(nom); return S(1, L[0]) + S(2, L[1]) + M, AR.textures() + T, RU.mats()[:2] + m
+        propres = {n: (lambda n=n, q=q: rez(n, K(*q[0]), *GRAINS_REZ[n], *q[1:])) for n, q in self.c.get('pierre_rez', {}).items()}; communs = {n: AR.FAB[n] for n in propres}
+        AR.FAB.update(propres); feuilles = AR.textures(); AR.FAB.update(communs)      # la pierre de ce lieu seul : `facade_cite` peint avec les mêmes morceaux
+        M, T, m = self.NU.rendre(nom); return S(1, L[0]) + S(2, L[1]) + M, feuilles + T, RU.mats()[:2] + m

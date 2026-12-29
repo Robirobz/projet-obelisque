@@ -59,6 +59,17 @@ describe('façades de pontneuf (T824)', () => {
     expect(readFileSync(path.join(racine, 'client/src/decor/sol.ts'), 'utf8')).toContain('sh.uniforms.uEchSol = { value: 1 }');
     for (const z of ZONES) expect(JSON.stringify((await charger(z.nom)).paquet.mats), z.nom).not.toContain('uEchSol');
   });
+  it('le relief des vraies devantures n\'est versé qu\'une fois : aucun triangle des volumes n\'est redessiné par un autre maillage (B1306)', () => {
+    expect(paquet.mailles.map(m => m.nom)).toContain('pontneuf-boutiques-ombre');
+    const vus = new Map(); let doubles = 0;
+    for (const m of paquet.mailles.filter(q => !q.modele && q.mat === 'vcFlat')) {
+      const p = m.att.position.a, ici = new Set();
+      for (let k = 0; k < m.idx.length; k += 3) ici.add([0, 1, 2].map(e => [0, 1, 2].map(c => Math.round(p[m.idx[k + e] * 3 + c] * 100)).join()).sort().join(' '));
+      for (const t of ici) { if (vus.has(t)) doubles++; else vus.set(t, m.nom); }
+    }
+    expect(vus.size).toBeGreaterThan(1000);
+    expect(doubles).toBeLessThan(20);
+  });
   it('une clef par devanture ordinaire, et une vraie prend sa place sans toucher aux autres', () => {
     if (spawnSync('python3', ['-V']).status !== 0) return;
     const code = `import json, sys\nsys.path.insert(0, 'tools/lieux/commun')\nimport boutiques_dauphine as BD\nM = json.load(open('tools/lieux/pontneuf/fiche.json'))['paquet']['style']['fleuve']['masses']
