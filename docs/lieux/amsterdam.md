@@ -70,3 +70,6 @@
 
 ## T730 (28 déc. 2026) : paquet v13
 Rebâti après `clichy` v12 et `havre` v21 : seules changent la vue lointaine de la place (`loin-clichy-sol`, 293 → 316 triangles) et celle du retour (`repli-sol`, 145 → 161), avec leurs textures. 1 618 272 octets.
+
+## T745 (29 déc. 2026) : paquet v14
+Land&Donkeys (s 374,4 à 382,4, côté pair) en haute définition : `amsterdam-pres-singes-v1`, sur le métier `boulangerie`. La devanture simple reste dans le paquet et s'efface derrière elle (coupe : 190 triangles, 8 de plus au lieu). 1 618 448 octets. Recette et défauts : `devantures-hd.md`.

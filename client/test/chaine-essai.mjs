@@ -1,6 +1,6 @@
 // T381 : une chaîne de zones d'essai (place → royale → essai-a → essai-b → essai-c), jamais au catalogue du jeu, aux cotes du relevé T380 : `essai-b`
 // a un bras oblique de 440 m et sa seconde porte, oblique, à 112 m de la première ; on y va jusqu'à 1 200 m de l'obélisque. Sert à zones-chaine.test.mjs et à la sonde du jeu.
-import { deflateSync } from 'node:zlib';
+import { deflateSync, inflateSync } from 'node:zlib';
 
 const COMMUN = { version: 1, octetsMax: 2097152, fermeture: 'barriere', porte: -2 };
 export const ESSAI_A = { nom: 'essai-a', ...COMMUN, parent: 'royale', proto: 3, x: 0, y: 662, nx: 0, ny: 1, aire: [[0, 809.25, 14.2, 150.75]], sansPlace: 40, repli: ['loin'], remplace: [] };
@@ -54,3 +54,18 @@ export function paquetEssai(cat, enfants = [], mat = 'vcFlatP', images = 0, { pi
   const brut = Buffer.concat([tete, j, ...tableaux]), n = Buffer.alloc(4); n.writeUInt32LE(brut.length);
   return Buffer.concat([n, deflateSync(brut)]).toString('base64');
 }
+/** Un paquet d'essai dont le JSON est retouché. */
+export const retoucher = (b64, f) => {
+  const b = inflateSync(Buffer.from(b64, 'base64').subarray(4)), lj = b.readUInt32LE(4), doc = JSON.parse(b.subarray(8, 8 + lj)); f(doc);
+  let j = Buffer.from(JSON.stringify(doc)); while (j.length % 4) j = Buffer.concat([j, Buffer.from(' ')]);
+  const tete = Buffer.from(b.subarray(0, 8)), n = Buffer.alloc(4); tete.writeUInt32LE(j.length, 4); const brut = Buffer.concat([tete, j, b.subarray(8 + lj)]); n.writeUInt32LE(brut.length);
+  return Buffer.concat([n, deflateSync(brut)]).toString('base64');
+};
+const POSES = [['pain', 2, -1, 0.5, 0], ['panier', 5, -1, 0.5, 30], ['pain', 6, -2, 0.5, 0]];
+/** T741 : le paquet d'un métier d'essai, et celui d'une adresse qui s'en sert (ou non). */
+export const metierEssai = (nom, f = () => {}) => retoucher(paquetEssai({ nom: `metier-${nom}`, version: 1, aire: [] }, [], 'vcFlatP', 2, { pieces: [['pain', 0, 0], ['panier', 0, 0]] }), d => {
+  for (const m of d.mailles) { m.modele = true; m.mat = `four-${nom}`; } d.mats = [{ nom: `four-${nom}`, base: 'vcFlatP', tex: { map: 'image0', alphaMap: 'image1' } }]; f(d);
+});
+export const adresseEssai = (p, f = () => {}) => retoucher(paquetEssai({ nom: `essai-t-pres-${p.cle}`, version: 1, aire: [] }, [], 'vcFlatP', 0, { pieces: [['mur', p.x, p.y], ['vitre', p.x, p.y], ...p.metier ? [['salle', p.x, p.y]] : []], feuilles: 2 }), d => {
+  if (p.metier) { d.mailles[2].mat = `four-${p.metier}`; d.metier = { nom: p.metier, version: 1 }; d.pieces = POSES; } f(d);
+});

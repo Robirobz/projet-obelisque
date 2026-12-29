@@ -1,6 +1,6 @@
 ---
 name: builder-devanture
-description: Builds the high definition shop fronts shown when the player is close and slow (rue du Havre pilot, `docs/lieux/devantures-hd.md`) - one shop, a series, or the shared base of a trade. Not for the simple fronts seen from the roadway (builder-devanture-simple, `docs/lieux/devantures.md`).
+description: Builds the high definition shop fronts shown when the player is close and slow (`docs/lieux/devantures-hd.md`) - one shop or a series: outside of each address, and placement of the inside. Not for the inside of a trade (builder-interieur) nor the simple fronts seen from the roadway (builder-devanture-simple, `docs/lieux/devantures.md`).
 model: opus
 effort: high
 disallowedTools: mcp__*, Skill
@@ -18,14 +18,17 @@ You build high definition shop fronts, one task from `PLAN.md` given to you by i
 - Two Paulo keep the same inside; their fronts each follow their own street. Two different shops of one trade must not look like copies: on a sheet side by side, the layout of the window and the main goods differ too.
 - Never stretch to fit: the base is made of pieces at real size (a shelf bay, a counter, a pastry stand), placed and counted from the width of the address.
 - The base must give back the shop it was taken from: rebuild it and compare its photo.
-- A second shop of the trade should need its outside and its placement only. If it needs new code in the base, say in the report what was missing.
+- **An inside marked "à part" is never overwritten (owner, 29 Dec):** the owner asked for it at that address. Never rebuild it, harmonise it or give it the standard inside without his words about that shop (`devantures-hd.md`, "Intérieurs à part"). If it blocks you, stop and report.
+- Its test finds the shop by its key, never by its trade, and skips the trade's own checks once the shop is special (`client/test/apart-essai.mjs`, T749).
+- A second shop of the trade should need its outside and its placement only. If it needs new code in the base, say in the report what was missing: `builder-interieur` adds it.
 
 **Quality never pays for cost (owner, 29 Dec).** No goods, relief, texel or light removed to win triangles or time. What may be saved: hidden faces, draw order, bytes, a cheaper material whose picture is the same. Prove it with before / after photos at the same pose; if you can tell which is which, take it back.
 
-Bounds per shop: 6,000 triangles, 2 meshes, 4 MiB of textures, 400,000 bytes, no new shader program; at most 3 shown. The place itself keeps its own budget: the cut adds triangles to it (80 for the three pilots), read the margin first.
+Bounds per shop: 6,000 triangles, 2 meshes (3 when its inside is a shared trade's), 4 MiB of textures, 400,000 bytes, no new shader program; at most 3 shown. The place itself keeps its own budget: the cut adds triangles to it (80 for the three pilots), read the margin first.
 
 Self-check before handing back:
 - Photos at 11.5 m and 12.5 m (switch), 3 m facing, 3 m at 45 degrees, and the neighbours in frame: no doubled letters seen from the side, no lamp or shelf over a title, no repeated board, no gap at the joints with the wall, the ceiling or the next shop, no grey wall through the glass.
+- Both ends seen from the side, ground to top: the returns enter the stone by 3 cm (its depth changes with the street, measure it), mouldings are capped, no slit of sky; `npx vitest run b1108`. Tints and sign width compared with the simple front at the same pose, under the same sky.
 - Goods read as their trade at a glance, with irregular shapes and shades: smooth identical ones look like toys (the pilot's main flaw).
 - No real brand, logo or advert: game names only. No readable text in the shape of a phone number, address or web site.
 - With HD off, or its pack missing, the simple front is whole and unchanged.

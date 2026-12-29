@@ -25,11 +25,10 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 
 | ID | Task | Status | Owner | Notes |
 |---|---|---|---|---|
-| T751 | Interface en 10 langues selon le navigateur (`jeu.md`, « Languages »). Reste : relecture par des natifs, iPhone, rendu non lancé | review | builder | |
+| T743 | HD fronts: unlit inside, same picture | todo | builder-devanture | T737 |
 | T740 | `paix`: the other façades | todo | builder-visual | Textures full (`docs/lieux/paix.md`) |
-| T741 | HD shop fronts: inside shared by trade, downloaded once (owner, 29 Dec; `devantures-hd.md`) | todo | builder-devanture | T736 |
-| T742 | HD bakery base: Paulo of `malesherbes`, then another bakery; outside per address | todo | builder-devanture | T741 |
-| T743 | HD shop fronts: unlit inside at identical picture, then frame time | todo | builder-devanture | T737 |
+| T751 | Godot no. 41, Sonnet front agent (`devantures.md`); then assemble | doing | builder-devanture-simple | T746 |
+| T751 | Interface en 10 langues (`jeu.md`, « Languages »). Reste : relecture par des natifs, iPhone | review | builder | |
 | T580 | Louvre follow-ups (owner, 27 Dec) | review | builder-visual | PR #319, #320 reviewed; B1070 last. What is left for a player: B1120, B1121, B1122, the rest in `louvre.md`. iPhone, frame time not verified. B876: evocations kept unless the owner says otherwise |
 | T731 | Rue d'Amsterdam open again (`havre.md`) | review | builder-visual | - |
 | T730 | Clichy ground (`clichy.md`) | review | builder-visual | - |

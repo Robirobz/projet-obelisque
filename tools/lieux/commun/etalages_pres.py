@@ -19,6 +19,14 @@ def mot(d, x, y, h, texte, c, e=0.14, esp=0.26, genre='baton'):
     """`texte` centré en `x`, pied en `y`."""
     P = [(m, ER.large(m, esp, e) * h) for m in texte.split()]; b = 0.45 * h + esp * h; x -= (sum(l for _, l in P) + b * (len(P) - 1)) / 2
     for m, l in P: ER.ecrire(d, x, y, h, m, c, e, esp, genre); x += l + b
+def teinte(R, c, f=0.09): q = 1 + R.uniform(-f, f); return tuple(min(255, x * q) for x in c)
+def fond_etageres(p, x0, x1, etages, c, poser, ep=0.035, creux=(70, 58, 48)):
+    """Des étagères peintes : `poser(x0, x1, y, h, i)` garnit chaque rayon."""
+    p.boite(x0, x1, etages[0] - 0.05, etages[-1], 0.0, creux, 0.8)
+    for i, (y, y1) in enumerate(zip(etages, etages[1:])): p.boite(x0, x1, y - ep, y, 0.3, c); poser(x0, x1, y, y1 - y - ep, i)
+    for x in (x0, x1 - ep): p.boite(x, x + ep, etages[0] - 0.05, etages[-1], 0.3, c)
+
+
 def horaires(A, fond=(246, 243, 234), encre=(52, 46, 44)):
     def f(d, l, h):
         d.rectangle([l * 0.05, h * 0.03, l * 0.95, h * 0.97], outline=encre, width=max(2, l // 60)); mot(d, l / 2, h * 0.19, h * 0.085, 'HORAIRES', encre, 0.17)
@@ -90,7 +98,7 @@ def piece(A, prof, haut, sol, mur, plafond, linteau, tuiles=1, lattes=0.0, dalle
     L = A.L; s0, s1 = 0.06, L - 0.06; n = max(1, round((prof - 0.06) / lattes)) if lattes else 1
     for k in range(n): a, b = -prof + (prof - 0.06) * k / n, -prof + (prof - 0.06) * (k + 1) / n; A.part = 'sol%d' % k; A.plat(s0, s1, a, b, SOL, sol, True, 1.3)
     A.part = 'piece'; A.plat(s0, s1, -prof, -0.07, haut, plafond, False, 1.1); [A.joue(x, -prof, -0.07, SOL, haut, mur, g, 1.0) for x, g in ((s0, 1), (s1, -1))]; A.pan(s0, s1, linteau, haut, -0.08, plafond, 1.5, dos=True)
-    w = (s1 - s0) / tuiles
+    w = (s1 - s0) / max(1, tuiles)
     for k in range(tuiles): A.face([(s0 + w * k, -prof, SOL), (s0 + w * (k + 1), -prof, SOL), (s0 + w * (k + 1), -prof, haut), (s0 + w * k, -prof, haut)], ('fond', (0, 0, 1, 1) if k % 2 == 0 else (1, 0, 0, 1)), (0, 1, 0))
     for s, d, l, p in dalles: A.plat(s - l / 2, s + l / 2, d - p / 2, d + p / 2, haut - 0.012, 'lumiere', False, k=2.6)
 

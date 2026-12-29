@@ -12,6 +12,7 @@ dans nos T20 (coup de pied), T19 (riposte), T16 (détails) et T17 (conduite au j
 Dans le texte des rangées `-main`, les numéros sont ceux de `main` d'avant la fusion.
 
 ## Done (one line per merged task, newest first)
+- 29 Dec: T741, T742: inside of the high definition shop fronts shared by trade (`metier-boulangerie-v1`), worn by the Paulo of `havre` and of `malesherbes` (`docs/lieux/devantures-hd.md`). Reviewed: nothing blocking. Not run: rendering tests, frame time, iPhone, night.
 - 29 Dec: boulevard de Magenta opened and planted (B1082), bodies wedged beside basins walk out (B1091) (PR #323, reviewed: nothing blocking). Left: B1100, B1101. Not run: rendering tests, frame time, iPhone, night.
 - 29 Dec: T755, follow-ups of T754's review: a connection cut during a jump is retried within the same patience, an app left mid-jump resumes on return, no « recharge le jeu » when the version is already the latest, ANNULER deletes nothing, a pack slow to decode no longer blames the network. Known limit (B1112): a passing 502/503 is not retried. Not run: rendering tests, browser, iPhone, real weak network.
 - 29 Dec: T754, follow-ups of T752/T753's review: a slow but live network gets through a jump (15 s without progress, 90 s at most, KB shown), the forced reload no longer hangs on `version.txt`, truer reasons, reload card opened when reloading is the remedy; new texts in the ten languages (T751). Not run: rendering tests, iPhone, real slow network.
@@ -506,6 +507,12 @@ The owner asked (17 Dec) for one long autonomous night session to finish every t
 - T26 « camion » view stays ≈ +8 % frame time after the fixes: accepted. The truck itself costs ~0; the extra is 4–5 far-detail people gathered in that one view (same crowd size; the island view got 6 % cheaper). The perf guard still thins the crowd if needed.
 
 ## Tâches terminées
+| T741 | HD fronts: inside shared by trade, downloaded once (`docs/lieux/devantures-hd.md`) | done | builder-devanture | reviewed |
+| T742 | HD bakery base: second Paulo, `malesherbes` | done | builder-devanture | reviewed |
+| T744 | HD fronts: download asked again after a cut, struggling phone, running player (`docs/lieux/devantures-hd.md`). Left: iPhone | done | builder-gameplay | T741 |
+| T749 | Special shop insides never overwritten (owner, 29 Dec; `docs/lieux/devantures-hd.md`): lock in the tool, two reviews, B1109 and B1115 closed. Left: iPhone | done | builder-gameplay | T741 |
+| T745 | HD bakery 3: Land&Donkeys (`amsterdam` v14), reviewed, gaps at both ends closed (B1108). B1102 open. Left: iPhone | done | builder-devanture | T742 |
+| T750 | HD restaurant trade (`metier-restaurant-v1`), worn by Le Roi du Pot-au-Feu (`vignon` v14), reviewed, outside brought to the simple front's tints and sign width (B1108). Left: iPhone, look approved by the owner | done | builder-interieur | T741 |
 | T738 | `paix`: rue de la Paix, survey and closed draft (`docs/details-paix.md`) | done | builder | PR #324 |
 | T739 | `paix` v3: façades of n° 1, 3 and 5 (`docs/lieux/paix.md`) | done | builder-visual | PR #324 |
 | T732 | Godot no. 8 (`vignon.md`, v13): look approved by the owner (28 Dec); still open: his iPhone | done | builder-visual | merged in PR #322 (29 Dec) |

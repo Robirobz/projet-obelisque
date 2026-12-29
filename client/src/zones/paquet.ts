@@ -32,10 +32,13 @@ export function entrelacer(p: Uint8Array, c: number): Uint8Array {
   for (let k = 0; k < c; k++) for (let i = 0, j = k, o = k * n; i < n; i++, j += c) r[j] = p[o + i];
   return r;
 }
-export interface PaquetZone { inst: InstZone[]; nom: string; version: number; source: string; sim: ZoneSim; vie: VieZone; tex: TexZone[]; mats: MatZone[]; mailles: MailleZone[]; octets: number;
+/** T741 : une pièce du métier posée dans une devanture : son nom, le long de la façade depuis la gauche, vers la rue, hauteur (m), angle vers la gauche (degrés). */
+export type PosePiece = [string, number, number, number, number];
+export interface PaquetZone { /** T741 : devanture proche dont le dedans est au métier. */ metier?: { nom: string; version: number }; pieces?: PosePiece[]; inst: InstZone[]; nom: string; version: number; source: string; sim: ZoneSim; vie: VieZone; tex: TexZone[]; mats: MatZone[]; mailles: MailleZone[]; octets: number;
   /** Mémoire graphique des textures, mipmaps compris (octets, calculée). */ gpu: number }
 
 interface Doc {
+  metier?: { nom: string; version: number }; pieces?: PosePiece[];
   v: number; nom: string; version: number; source: string; vie: VieZone;
   sim: { aire: number[][]; solides: { x: number; y: number; hw: number; hh: number; tag: string; z: number; ca?: number; sa?: number }[]; trottoirs: [number, number][][] };
   tex: { nom: string; l: number; h: number; c: number; o: [number, number]; rep: number; plans?: number; aniso: number; srgb: number; type: string }[]; mats: MatZone[];
@@ -95,7 +98,7 @@ export function lirePaquet(brut: Uint8Array, cat: Pick<ZoneCat, 'nom' | 'version
   sim.pietons = cat.pietons;
   sim.dessus = (cat.coiffes ?? []).flatMap(c => doc.sim.solides.filter(s => s.tag === c.sur).map((s): SolidShape => ({ kind: 'box', x: s.x, y: s.y, hw: c.demi, hh: c.demi, tag: 'zone-dessus', z: c.z })));
   for (const m of cat.murs ?? []) sim.solides.push({ kind: 'box', ...m, tag: 'zone-mur', z: 20 });
-  return { inst, nom: doc.nom, version: doc.version, source: doc.source, sim, vie: doc.vie, tex, mats: doc.mats, mailles, octets, gpu };
+  return { ...doc.metier && { metier: doc.metier, pieces: doc.pieces ?? [] }, inst, nom: doc.nom, version: doc.version, source: doc.source, sim, vie: doc.vie, tex, mats: doc.mats, mailles, octets, gpu };
 }
 
 /** T425 : les faces d'une feuille de sol sans ses écrans dressés (les « fonds » de T284, 6,5 m derrière les façades). Ils bouchaient le vide
