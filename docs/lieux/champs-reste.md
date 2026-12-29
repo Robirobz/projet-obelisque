@@ -9,7 +9,7 @@ En jeu depuis la PR #286 (27 déc. 2026). Écarts aux photos : `docs/details-eto
 1. **T700, mesurer** : temps d'image de `champs` vers l'ouest (environ 30 % de triangles de plus qu'avant), du Rond-Point et de l'avenue. Suite de rendu : demander l'accord du propriétaire. Regarder aussi la nuit.
 2. ~~**T701, Rond-Point** : arbres taillés en rideau (`style.arbres_tailles`, comme l'avenue) et sol sablé dessous ; haie du bord nord qui semble flotter de près ; encadrements des baies du théâtre.~~ (paquet v14 ; `champs` et `elysees` montrent encore l'ancien Rond-Point dans leur lointain : à rebâtir)
 3. **T702, Étoile** : grands arbres et rang du bord de l'anneau (chaussée du plan trop large de 5 à 8 m) ; hôtels à neuf travées, lucarnes en relief ; pignon gris nu vu de (-2240 ; -3,5) ; voitures et candélabres visibles à plus de 60 m de la porte.
-4. **T703, Grand Palais** : façade du côté ouest, aujourd'hui un mur nu.
+4. ~~**T703, Grand Palais** : façade du côté ouest, aujourd'hui un mur nu.~~ (`champs` v13 ; reste l'image `repli-volumes` de `rondpoint`, à refaire en écartant `champs-palais-ouest` : `champs.md`, « T703 »)
 5. **T704, avenue haute** : immeuble Art déco (baies larges, portail d'angle), stores de la brasserie, blocs bruns vus de (-1662 ; -33,5), enseigne perdue à la porte x -1465, teinte de l'Arc à l'ouverture (B988).
 6. **T705, finitions** : rebâtir `elysees` (son image du Rond-Point date de la v10), garde-corps et joints de dalles, allée nord du Rond-Point (3,2 m), points ouverts ci-dessous.
 

@@ -233,7 +233,7 @@ class Brouillon:
 
     def immeubles_pierre(self):
         FA, p, rue_ = self.FA, self.p, self.genre == 'rue'; ici_ = (lambda x, y: any(PLN.dans_boite(a, x, y) for a in self.st['aire'])) if 'aire' in self.st else (lambda x, y: p.lire(p.jouable, x, y))
-        FA.variantes, FA.sobre, FA.recente = self.st.get('variantes', False), self.st.get('rdc_sobre', False), self.st.get('recente'); self.recents = {k for k, (c, _) in enumerate(p.immeubles) if any(dedans(c, *q) for q in self.st.get('recents', []))}      # T651 : hauts variés, rez-de-chaussée sans boutique inventée, immeubles récents
+        FA.variantes, FA.sobre, FA.recente = self.st.get('variantes', False), self.st.get('rdc_sobre', False), self.st.get('recente'); FA.rez_plat = FA.poser_rez_plat if FA.sobre == 'retours' else None; self.recents = {k for k, (c, _) in enumerate(p.immeubles) if any(dedans(c, *q) for q in self.st.get('recents', []))}      # T651 : hauts variés, rez-de-chaussée sans boutique inventée, immeubles récents
         axe = (self.s['nx'], self.s['ny']); G = []; plein = lambda x, y, cle='relief_plein': any(a <= x <= c and b <= y <= e for a, b, c, e in self.st.get(cle, []))
         self.cotes, self.fonds_e, self.fonds_p = set(), {}, {}
         for r in self.couper_rangs(plein) if 'relief_plein' in self.st else self.couper_rangs(lambda x, y: plein(x, y, 'relief_rdc')) if 'relief_rdc' in self.st else self.couper_rangs(lambda x, y: plein(x, y, 'relief_cote')) if 'relief_cote' in self.st else self.rangs:      # T557 : `relief_rdc`, la rangée est coupée aux immeubles à commerces, eux seuls ont un rez-de-chaussée en volume

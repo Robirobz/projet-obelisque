@@ -19,8 +19,9 @@ export const SECTEURS = Math.round(LONGUEUR / 25);
 const PAS = LONGUEUR / SECTEURS;
 export interface ZoneDrs { /** secteur dont l'entrée est le point de détection */ detection: number; /** abscisses où le volet peut être ouvert (m) */ de: number; a: number }
 const zone = (detection: number, de: number, a: number): ZoneDrs => ({ detection: Math.round(detection / PAS), de, a });
-/** Les quatre plus longues lignes droites, dans l'ordre du tour ; la détection est 70 m environ avant chacune. */
-export const ZONES_DRS: ZoneDrs[] = [zone(480, 550, 750), zone(1030, 1099, 1224), zone(2285, 2355, 2471), zone(2970, 3040, 3245)];
+/** Quatre lignes droites, dans l'ordre du tour : les trois endroits deux fois plus larges (T762), et la fin des Champs-Élysées avant le
+ *  second bouquet de virages ; la détection est 70 m environ avant chacune. */
+export const ZONES_DRS: ZoneDrs[] = [zone(486, 556, 745), zone(1031, 1102, 1223), zone(2170, 2240, 2415), zone(3330, 3401, 3536)];
 
 /** Volet indisponible ; armé (adversaire détecté, la ligne droite est devant) ; prêt à s'ouvrir ; ouvert. */
 export const INDISPONIBLE = 0, ARME = 1, PRET = 2, OUVERT = 3;
