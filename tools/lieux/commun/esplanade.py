@@ -6,7 +6,9 @@ import numpy as np
 from PIL import Image, ImageFilter
 
 import bourbon as BB
+import bourbon_decor as DC
 import brouillon as B
+import esplanade_decor as DE
 import facade_aerogare as FA
 import notables_esplanade as NE
 import facades as FC
@@ -26,7 +28,7 @@ PORTEE = 80                        # m : au-delà, ni les encadrements des rez-d
 COUPE_SUD = 215.0                  # m : les édifices, coupés entre l'ambassade d'Autriche et le centre canadien : au nord on ne dessine plus la rue de Constantine dans son dos
 COUPE_RUE, COUPE_GARE = 265.0, 46.0   # m : les reliefs fins d'une rue, ou de l'aérogare, en deux bouts ; d'un seul tenant, la boîte (droite dans le repère du jeu) atteindrait l'autre rue
 PROCHE = 10.5                      # m : les voisins qui ferment un houppier
-ECART_ARBRES = 6.9                 # m : les quinconces sont à 5 m, leurs diagonales à 7 m restent
+ECART_ARBRES = 6.9                 # m : entre deux arbres hors des quinconces ; les tilleuls des mails y sont tous (`esplanade_decor.py`)
 # un point de chaque bâtiment dessiné ici : (point, dessin). Les hauteurs sans égout relevé sont des estimes
 EDIFICES = [((-98.0, 80.0), 'aerogare'), ((-85.0, 100.0), None), ((-140.0, 20.0), 'pavillon'), ((-145.0, 100.0), 'ministere'), ((90.0, 68.0), 'terrasse'), ((90.0, 99.0), 'commissariat'),
             ((-24.0, -27.0), None), ((24.0, -22.5), None), ((-9.5, 515.5), 'poste'), ((9.5, 515.5), 'poste'),
@@ -133,14 +135,16 @@ class Esplanade(B.Brouillon):
         for z, faces in ((0.22, 's'), (0.92, 'hs')): R.bloc(0, -0.03, L, 0.03, z, z + 0.07, FONTE, faces)
         R.solide(L / 2, 0, L / 2, 0.1, 'zone-borne', 1.0)
 
-    def meubler_rue(self): pass                                                  # le mobilier de rue relevé vient à l'étape 4
+    points = staticmethod(lambda a: PLN.points(a)[0])
+
+    def meubler_rue(self): DE.meubler(self); self.joueurs = DE.petanque(self)
 
     def arbres_releve(self, x0, x1, y0, y1):
-        gardes = []
-        for a in sorted(self.d['ville']['arbres'], key=lambda a: (round(a['p'][1]), a['p'][0])):
+        gardes, tous = [], self.d['ville']['arbres']; mail = sorted((a for a in tous if DE.du_mail(a)), key=lambda a: (a['p'][1], a['p'][0]))
+        for a in sorted((a for a in tous if not DE.du_mail(a)), key=lambda a: (round(a['p'][1]), a['p'][0])):
             if all(math.dist(a['p'], b['p']) >= ECART_ARBRES for b in gardes) and not self.p.lire(self.p.elargir(self.trou, 2.0), *a['p']): gardes.append(a)
         self.d = {**self.d, 'ville': {**self.d['ville'], 'arbres': gardes}}
-        super().arbres_releve(x0, x1, y0, y1); self.alleger_houppiers()
+        super().arbres_releve(x0, x1, y0, y1); self.alleger_houppiers(); DE.mails(self, mail)
         NE.feuillages(self.H, [((113.7, 62.2), (113.7, 75.6), (1, 0), 1.7), ((113.7, 75.6), (67.0, 74.9), (0, 1), 1.7), ((70.95, 61.6), (113.7, 62.2), (0, -1), 1.7), ((66.95, 74.9), (66.95, 47.8), (-1, 0), 1.7),
                                ((70.7, 107.1), (70.7, 91.7), (-1, 0), 1.8), ((136.0, 196.0), (136.0, 184.8), (-1, 0), 3.4)])
         self.vertes = [c for c, _ in self.p.contours(self.p.herbe, 0.5, 25.0)]
@@ -276,7 +280,8 @@ class Esplanade(B.Brouillon):
         tour = flou(L(p.masque(self.pelouses)), 1.1); Fe.ombre = np.maximum(Fe.ombre, np.round(np.clip(tour * ~herbe * 0.55, 0, 0.3) * 24) / 24); self.profil = Bordures(self.pelouses)
 
     def _matieres(self, mailles, textures, mats, copies):
-        super()._matieres(mailles, textures, mats, copies); BB.BR.VS.joindre(self.nu, self.Q)
+        super()._matieres(mailles, textures, mats, copies); BB.BR.VS.joindre(self.nu, self.Q); DC.effacables(mailles, copies)
+        mailles += [dict(nom=k, mat='bois-arbre', m=m, modele=True) for k, m in DE.bois()]; copies.append(dict(nom='tilleuls', modele='tilleul', mat='bois-arbre', niveaux=DE.NIVEAUX, poses=self.poses['tilleul']))
         for bout, q in zip(('', '-sud'), trancher(self.nu, 'y', COUPE_SUD)): mailles.append(dict(nom=self.nom + '-edifices' + bout, mat='vcFlatP', m=q))
         BB.BR.VS.joindre(self.fin, self.fin_min); rues = trancher(self.fin, 'x', 0.0)
         fins = [(k + bout, q) for k, m, v in (('gare', self.fin_gare, COUPE_GARE), ('constantine', rues[0], COUPE_RUE), ('fabert', rues[1], COUPE_RUE)) for bout, q in zip('12', trancher(m, 'y', v))]
@@ -292,7 +297,8 @@ def construire(nom, fiche):
     # largeurs entre bordures lues sur le relevé : le nombre de files les donnait trop étroites
     for r in d['chaussees']:
         if r.get('name') in LARGEURS: r['width'] = LARGEURS[r['name']]
-    sim, vie, mailles, *reste = Esplanade(nom, fiche, d).rendre(); return (sim, vie, B.CA.retirer(nom, mailles), *reste)
+    E = Esplanade(nom, fiche, d); sim, vie, mailles, *reste = E.rendre(); vie['gens'] = [[*(round(v, 2) for v in E.rl.jeu(x, y)), round(h + E.rl.a, 3)] for x, y, h in E.joueurs]
+    return (sim, vie, B.CA.retirer(nom, mailles), *reste)
 
 
 LARGEURS = {'Avenue du Maréchal Gallieni': 20.0}
