@@ -146,6 +146,7 @@ Relevé du 26 décembre 2026. Bâtis : rue Tronchet (T553, `tronchet.md`), rue d
 | Arthus-Bertrand | Arthur-Bertrand | Martin Du Daffoy | Martin Du Daffay | KARAT Diamant Gems | KARAT Diamant Gemme |
 | Miller | Millier | Lydia Courteille | Lydia Corneille | Pascale Monvoisin | Pascale Bonvoisin |
 | Marc Deloche | Marc Deroche | Léopol | Léopold | 58 Facettes | 58 Facéties |
+| Ocarat | Ocaras |   |   |   |   |
 
 ### Table, maison, literie
 | Réel | Jeu | Réel | Jeu | Réel | Jeu |
@@ -247,6 +248,7 @@ Relevé du 26 décembre 2026. Bâtis : rue Tronchet (T553, `tronchet.md`), rue d
 | Moriss Immobilier | Morisse Immobilier | Koala Pressing | Koala Dressing |   |   |
 
 Même commerce, même nom partout. Noms déjà pris par un vrai commerce, à ne pas reprendre : Herbemont, Herbelune, Payotine, Bolinette, Morgane, Tempora, Maillon, Kenzou, La Malletterie, Damaris, Clerks, Burger Baron, Heima, Prêt à Goûter, Prêt à Croquer, Le Comptoir du Malt, Mariella, L'Échappée, L'Arceau, Le Mirador, Le Moussaillon.
+| Cafpi | Cafpy |   |   |   |   |
 
 ## Les enseignes
 `tools/lieux/commun/enseignes_rue.py` : un alphabet au trait, capitales et bas de casse, en trois genres (bâton, plume à empattements, penché), les enseignes (une ligne chacune : texte, fond, lettres, graisse, part du bandeau) et seize drapeaux à pictogramme de métier. `python3 enseignes_rue.py planche.png` les dessine ; la construction refuse des lettres sous 60 % du bandeau ou un trait sous 0,16.
@@ -739,3 +741,17 @@ OSM, relevé du 27 décembre 2026. **Façades et enseignes non relevées une à 
 | E | restauration rapide | Dunkin' | Dindin' |
 | E | tabac | La Havane | La Havane (réel) |
 | E | pharmacie | Pharmacie Européenne | Pharmacie |
+
+## Colonnade (`colonnade`, T783, 29 déc.)
+
+OSM du 29 décembre 2026, départagé par `qui_est_la.py` ; façades non relevées une à une, noms à l'ardoise non essayés en jeu. Hors champ : rue de Rivoli (85 à 91) et quai du Louvre (14 à 30), pour les lieux qui les longent.
+
+| Où | Métier | Réel | Jeu |
+|---|---|---|---|
+| 6 rue de l'Amiral de Coligny | restaurant | Le Fumoir | Le Fumoir (réel) |
+| 6 rue de l'Amiral de Coligny | courtier | Cafpi | Cafpy |
+| 6 rue de l'Amiral de Coligny | tourisme | Paris Tourisme | Paris Tourisme (réel) |
+| ancienne mairie, place du Louvre | café | Café QJ | Café QJ (réel) |
+| 1 rue Perrault | restaurant | Le Louvre ripaille | Le Louvre ripaille (réel) |
+| 3 rue Perrault | bijouterie | Ocarat | Ocaras |
+| angle du quai, sud | café | Café des Arts | Café des Arts (réel) |

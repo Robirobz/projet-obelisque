@@ -9709,3 +9709,7 @@ toutes rouges. `check -- --lieu` : filtre gardé, les bassins protègent le lieu
 - Mesure sur 100 graines, réseau lent, main → T702 : courses au-delà d'une limite 24 → 16 ; médiane des 99es centiles 5,20 → 5,10 m (max 6,92 → 7,62) ; pas le plus irrégulier médian 0,81 → 0,75 m (max 3,17 → 1,92). Réseau courant : 10 → 12 courses sur 100.
 - L'essai juge désormais la course médiane de neuf avec les mêmes limites, et la pire avec un plafond nouveau, plus large qu'une course isolée (1 / 3 / 1 m ; 3 / 10 / 4 m). Sans prolongement des états ou sans lissage, les deux cas échouent. Aucun code du jeu changé.
 - Pilotes, 24 grilles, piste de main → T702 (simulation) : passages dans les larges 5,13 → 4,88, en tout 34,3 → 35,1, chocs > 3 m/s 4,96 → 3,67, > 8 m/s 0,88 → 0,58, coups de barrière 5,96 → 3,54, marge d'asphalte 0,68 → 0,67 m (s = 787), personne coincé.
+
+## T783 — `colonnade`, relevé et brouillon (29 déc. 2026)
+
+Lieu hors jeu (`horsJeu`), parent `carree`, porte (1464,6 ; 53,19) ; relevé dans `docs/details-colonnade.md`. Paquet `colonnade-v1.txt` : 852 512 octets, 16 160 triangles, textures 16,8 Mo (feuille de sol ramenée à 768 × 1152). La façade de la Colonnade est posée en deux blocs (`batis`) qui laissent le passage du guichet ; le château d'OSM est exclu (`volumes`). `check --lieu colonnade` : une règle rouge, `catalogue` (porte à 146 m de celle de `carree`, en vue dans l'axe) ; au raccord, `carrefour` de `carree` sur `colonnade` et `louvre`. Aucun essai de rendu.

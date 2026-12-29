@@ -1,0 +1,46 @@
+# La Colonnade et la place du Louvre (`colonnade`, T783)
+
+Relevé du 29 décembre 2026. Brouillon hors jeu (`horsJeu`). `[O]` mesuré sur OpenStreetMap, `[P]` vu sur photo, `[S]` supposé, non vérifié.
+
+## Repère et ouvertures
+
+- Repère local de la fiche : origine jeu (1541,5 ; 53), axe nord local à 6,76° ; u vers l'est local, v vers le nord. Cadre du relevé : x 1455 à 1680, y -80 à 175.
+- Porte vers `carree` : (1464,6 ; 53,19), normale (0,99305 ; 0,11771). Avancée de 1,6 m vers l'est depuis (1463 ; 53) : l'aire de `carree` finit vers x 1464,9.
+- Ouverture sud proposée, non posée : (1549,1 ; -36,4), normale (0,118 ; -0,993), rue de l'Amiral-de-Coligny sur le quai du Louvre ; x > 1500, elle mène à `pontneuf`.
+
+## Dimensions
+
+| Ouvrage | Mesure |
+|---|---|
+| Colonnade, façade est | u ≈ -61, v -78 à +96, environ 174 m [O] (183 m selon Wikipédia) ; avant-corps central et pavillons d'angle |
+| Hauteur de la façade | environ 29 m [S] ; colonnes, leur hauteur et leur nombre [S] |
+| Ordre | soubassement lisse à fenêtres cintrées, étage à colonnes corinthiennes jumelées en deux galeries, pavillon central à fronton triangulaire, balustrade plate sans comble [P] |
+| Fossé (creusé en 1964) | de u -61 à -36, environ 25 m [O], sec ; profondeur [S], 6 à 7 m |
+| Pont d'entrée | v 5 à 14, évasé à -1 et 20 côté place [O] |
+| Esplanade | u -36 à -12, sol stabilisé, bornes et chaînes au bord de la rue, une marche [P] |
+| Rue de l'Amiral-de-Coligny | axe u ≈ -4 [O], pavés, autocars en file, passages piétons [P] |
+| Place du Louvre | u 4 à 38, v -44 à 59 [O] ; stabilisé, pelouses, arbres taillés (39 dessinés), mâts noirs, bancs [P] |
+| Saint-Germain-l'Auxerrois | x 1585 à 1666, y 21 à 72, égout 20 m [O] ; porche à cinq arches, pignon à rose, grille [P] |
+| Beffroi (Ballu, 1858-1863) | x 1580 à 1590, y 62 à 74, environ 9 × 11 m, 50 m, égout 46,5 [O] ; gothique, étage octogonal [P] ; carillon de 38 cloches [S] |
+| Ancienne mairie du 1er (Hittorff, vers 1859) | x 1580 à 1620, y 77 à 128, égout 17 m [O] ; reprend le pignon à rose de l'église, trois grandes arches, grille ; devenue « QJ » (maison de la jeunesse) [P], date du transfert [S] |
+| Îlot nord (Rivoli) et îlot sud | égout 21,5 et 20,5 m [O] ; au sud, rez-de-chaussée à arcades [P] |
+
+## Teintes (à l'œil sur photo, [S])
+
+Pierre de la Colonnade beige ocre clair ; soubassement un peu plus gris ; église gris-beige plus sombre ; mairie crème (OSM `#ffe0a0` [O]) ; beffroi beige clair ; sol stabilisé sable ; pavés gris ; grilles et mâts noirs.
+
+## Notables hors bâtiments
+
+« Hautes Herbes », sculpture d'acier de Béatrice Guichard (2003), vers (1554 ; 64) [O] : œuvre d'une artiste vivante, avis du propriétaire avant de la dessiner. Mosaïque Invader vers (1540 ; 160) et édicule de métro Guimard vers (1537 ; 157), hors de l'aire [O].
+
+## Photos Panoramax regardées
+
+2025-03-15 : `c3e4eff5` (Colonnade), `6d44f2d3` et `34121372` (mairie, beffroi, église), `60d56b17` (place, îlot nord). 2025-05-08 : `0269c637` et `cdc5a994` (façade, esplanade, autocars), `d7e33cad` et `c30da3a5` (beffroi), `8077e9d2` (chevet, arcades), `63e7cde7` (entrée, bornes), `d720aeeb` (façade de la mairie), `380a4293` (vue du quai). 2025-06-21 : `62ef9ce3` (rue Perrault). Wikimedia Commons : accès refusé (trop de requêtes).
+
+## Autres sources
+
+OpenStreetMap (ODbL) ; Wikipédia, « Colonnade de Perrault » (longueur, 1667-1674, Perrault, Le Vau, Le Brun ; fronton de Lemot, 1808-1810) ; `details-louvre-carree.md`.
+
+## Non dessiné par le brouillon
+
+Colonnes, fronton, fossé et pont, église, porche, beffroi, mairie, grilles, bornes, autocars : le brouillon ne pose que des masses et le mobilier d'OSM.
