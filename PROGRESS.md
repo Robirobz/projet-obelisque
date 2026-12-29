@@ -9033,6 +9033,7 @@ Détail dans `docs/lieux/peletier.md` (« B1080 ») et `docs/lieux/maubeuge3.md`
 - **Vu dans le jeu** (rendu logiciel, stick au doigt, depuis (557,13 ; 36,53), 2 s) : six caps sur huit éloignent de 3,8 à 9,3 m ; droit dans la haie 0,31 m, droit vers l'eau 0.
 - **Page** : 4 352 514 à 4 353 439 octets.
 - **Pas vérifié** : iPhone, plusieurs téléphones, tests de rendu ; la descente de voiture est essayée aux places que donne la portière, pas dans le jeu.
+
 ## B1082 : maubeuge3, arbres du boulevard de Magenta et rive nord (29 déc., builder-visual)
 
 Détail dans `docs/lieux/maubeuge3.md` (« B1082 »).
