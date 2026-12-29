@@ -156,18 +156,18 @@ def finlande(F, a, b, h, fin, plein=True):
 # --------------------------------------------------------------- hôtels de la rue de Constantine
 def porte(M, s, r, zt, c, cochere=False, verre=None):
     """Porte dans son ébrasement : deux vantaux à panneaux, leurs médaillons (`cochere`) ou leur grille forgée sur une glace (`verre`), sous un linteau à claveaux."""
-    M.creux(s - r, s + r, 0.05, zt, 0.45, PIERRE, verre or c, appui=False); D = lambda *q: M.detail(M.rect, *q)
-    M.rect(s - 0.025, s + 0.025, 0.05, zt, -0.41, SOMBRE)
+    M.creux(s - r, s + r, 0.05, zt, 0.38, PIERRE, verre or c, appui=False); D = lambda *q: M.detail(M.rect, *q)
+    M.rect(s - 0.025, s + 0.025, 0.05, zt, -0.34, SOMBRE)
     for a, b in ((s - r - 0.3, s - r), (s + r, s + r + 0.3)): M.saillie(a, b, 0, zt + 0.3, 0.12, PALE, 'gd')
     M.saillie(s - r, s + r, zt, zt + 0.3, 0.12, PALE, 'b')
     if verre:
-        for i in range(1, 8): x = s - r + 2 * r * i / 8; D(x - 0.02, x + 0.02, 0.3, zt, -0.4, c)
-        for z in (0.95, zt * 0.55, zt - 0.5): D(s - r, s + r, z - 0.04, z + 0.04, -0.39, c)
-        M.rect(s - r, s + r, 0.05, 0.9, -0.42, c); return
+        for i in range(1, 8): x = s - r + 2 * r * i / 8; D(x - 0.02, x + 0.02, 0.3, zt, -0.33, c)
+        for z in (0.95, zt * 0.55, zt - 0.5): D(s - r, s + r, z - 0.04, z + 0.04, -0.32, c)
+        M.rect(s - r, s + r, 0.05, 0.9, -0.35, c); return
     for e in (-1, 1):
         a, b = sorted((s + e * r * 0.14, s + e * r * 0.86)); t = tuple(int(v * 1.35) for v in c)
-        for z0, z1 in ((0.35, zt * 0.36), (zt * 0.42, zt * 0.72), (zt * 0.78, zt - 0.15)): D(a, b, z0, z1, -0.42, t); D(a + 0.07, b - 0.07, z0 + 0.07, z1 - 0.07, -0.4, c)
-        if cochere: M.fin.plan([M.p((a + b) / 2 + 0.3 * math.cos(math.pi * i / 5), -0.38, zt * 0.57 + 0.3 * math.sin(math.pi * i / 5)) for i in range(10)], t, M.N)
+        for z0, z1 in ((0.35, zt * 0.36), (zt * 0.42, zt * 0.72), (zt * 0.78, zt - 0.15)): D(a, b, z0, z1, -0.35, t); D(a + 0.07, b - 0.07, z0 + 0.07, z1 - 0.07, -0.33, c)
+        if cochere: M.fin.plan([M.p((a + b) / 2 + 0.3 * math.cos(math.pi * i / 5), -0.31, zt * 0.57 + 0.3 * math.sin(math.pi * i / 5)) for i in range(10)], t, M.N)
 
 
 def claveaux(M, B, z0, z1):
