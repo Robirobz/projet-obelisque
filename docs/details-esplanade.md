@@ -38,7 +38,7 @@ Dans le code, x = −v (positif vers l'ouest, côté Fabert). Tout est dans `too
 
 ## Raccord (T788)
 
-- Porte vers `bourbon` (bout du quai de `bourbon` v3) : (−264,7 ; −451,3), normale (−0,885 ; −0,466). Sortie vers `invalides` (−205 ; −965) : dégagée, non ouverte.
+- Porte vers `bourbon` (bout du quai de `bourbon` v3) : (−264,7 ; −451,3), normale (−0,885 ; −0,466). Sortie vers `invalides` (T786) : (−196 ; −975,2), normale (0,365 ; −0,931), soit u ≈ 500 ; l'aire s'arrête à u = 493, sa barrière à plus de 6 m de la porte ; rien d'`esplanade` ne déborde chez `invalides` (T715, sans cas connu). Au raccord : prolonger l'aire jusqu'à la porte et ouvrir la barrière.
 - Il faudra rebâtir `bourbon` avec la porte de l'enfant. Son pan `murs-dos` à x = −299,7 (y −520 à −338) traverse le passage : `remplace` masque tout `zone-bourbon-bourbon-murs-dos` (effet à l'écran non vérifié) ; n'ôter plutôt que ce pan.
 - `ZONES_PROTO` à 16 et serveur à redéployer à la main. Porte à 3049 m pour une borne à 3500 m.
 - `--raccord bourbon` (v3) : POSSIBLE ; marges du parent 47 727 tri / 4 000, 21 appels / 6, 1 194 236 octets / 62 000 ; enfant à garder 2 400 tri et 5 appels ; atlas identique.

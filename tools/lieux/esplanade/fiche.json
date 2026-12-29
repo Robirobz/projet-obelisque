@@ -1,5 +1,5 @@
 {
-  "//": "T784 : brouillon de relevé de l'esplanade des Invalides (docs/details-esplanade.md), derrière `bourbon` (porte sur le quai d'Orsay). Fermé (`horsJeu`) tant que T785 n'a pas fini (étape 1 : volumes, lumière, sol). Cotes du `style` dans le repère du lieu (`repere` : origine à la tête sud du pont Alexandre III, y vers le dôme, x vers l'ouest). `aire`, `voile`, `coiffes`, `ecran` du catalogue sont réécrits à chaque construction. Sortie vers `invalides` prévue vers (-205 ; -965), y 487 du repère : à garder dégagée.",
+  "//": "T784 : brouillon de relevé de l'esplanade des Invalides (docs/details-esplanade.md), derrière `bourbon` (porte sur le quai d'Orsay). Fermé (`horsJeu`) tant que T785 n'a pas fini (étape 1 : volumes, lumière, sol). Cotes du `style` dans le repère du lieu (`repere` : origine à la tête sud du pont Alexandre III, y vers le dôme, x vers l'ouest). `aire`, `voile`, `coiffes`, `ecran` du catalogue sont réécrits à chaque construction. Sortie vers `invalides` prévue vers (−196 ; −975,2), y 500 du repère : l'aire s'arrête à 493, passage à garder dégagé.",
   "rang": 38,
   "paquet": {
     "version": 2,
@@ -69,7 +69,7 @@
           -134,
           131,
           134,
-          500
+          493
         ],
         [
           -82,
@@ -170,10 +170,10 @@
     "ny": -0.46601,
     "aire": [
       [
-        -263.881,
-        -803.748,
+        -265.158,
+        -800.489,
         134.0,
-        184.5,
+        181.0,
         21.4
       ],
       [

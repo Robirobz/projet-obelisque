@@ -9753,11 +9753,12 @@ Cotes et reste à faire : `docs/details-bourbon.md`, « Dessiné à l'étape 1 �
 
 Cotes, sources et reste à faire : `docs/details-esplanade.md`, « Dessiné à l'étape 1 ».
 
-- **Mesuré** (`lieu.mjs`), avant puis après : 1 521 348 puis 1 532 820 octets (1 131 894 puis 1 144 146 téléchargés) ; 44 763 puis 34 647 triangles au pire ; 25 puis 24 appels ; textures 17,6 Mio les deux fois.
+- **Mesuré** (`lieu.mjs`), avant puis après : 1 521 348 puis 1 532 368 octets (1 131 894 puis 1 144 026 téléchargés) ; 44 763 puis 34 481 triangles au pire ; 25 puis 24 appels ; textures 17,6 Mio les deux fois.
 - **Où allaient les triangles** : mobilier 48 % (21 582, barrières, lampadaires et bancs), arbres 40 %, sol 6 %, façades 3 %. Il ne reste que les barrières, 5 548 ; lampadaires et bancs reviennent à l'étape 4 ; les arbres font maintenant 52 % du pire cas.
 - **Octets** : le premier dessin du sol pesait 1 753 268 octets. Enrobé lisse, grain plus doux et feuille à plat là où personne ne la voit l'ont ramené sous 1 600 000.
 - **Piège** : une boîte d'arrêt plus grande que l'emprise en L du petit bâtiment arrêtait le marcheur dans le vide (`marche-mur-invisible`, 12 cases) ; deux boîtes, 0 case.
 - **Piège d'essai** : `elaguer` retire les toits hauts, un rayon vertical ne trouve donc que le sol ; mesurer les hauteurs sur les murs.
+- **Bout sud** : porte d'`invalides` (T786) en (−196 ; −975,2). `sans_bout` avait déjà ôté les façades de fond : 939 points du paquet v1 dans l'aire d'`invalides` (compte de T786), 0 avec le v2 ; cas connu retiré de `t715-murs.test.mjs`. La barrière du bout passait à 0,55 m de la porte : aire arrêtée à u = 493 au lieu de 500.
 - Aucun code commun touché ; `esplanade.py` réutilise `bourbon.py`. Paquet v1 retiré.
 - **Non vérifié** : iPhone, temps d'image, nuit et Noël, passage de la porte lieu ouvert. Aucune suite de rendu, vitest entier non lancé.
 ## T786 : relevé et brouillon fermé des Invalides (29 déc.)

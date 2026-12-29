@@ -54,6 +54,6 @@ it('l\'axe se lit : rien du paquet ne ferme la vue d\'un piéton au nord vers le
   for (const x of [-4, 0.3, 4]) { expect(tirer([x, 150.3, 3], [0, -1, 0], 400), `nord ${x}`).toEqual([]); expect(tirer([x, 150.3, 3], [0, 1, 0], 600), `sud ${x}`).toEqual([]); }
 });
 
-it('la porte et la sortie n\'ont pas bougé et restent dégagées sur 6 m', () => {
-  for (const [X, Y] of [[-264.7, -451.3], [-205, -965]]) expect(p.sim.solides.filter(s => staticGap(s, X, Y) < 6).map(s => s.tag), `${X} ; ${Y}`).toEqual([]);
+it('la porte vers `bourbon` et celle d\'`invalides` (T786) restent dégagées sur 6 m, barrière du bout comprise', () => {
+  for (const [X, Y] of [[-264.7, -451.3], [-196, -975.2]]) expect(p.sim.solides.filter(s => staticGap(s, X, Y) < 6).map(s => s.tag), `${X} ; ${Y}`).toEqual([]);
 });
