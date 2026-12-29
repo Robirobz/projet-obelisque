@@ -25,17 +25,12 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 
 | ID | Task | Status | Owner | Notes |
 |---|---|---|---|---|
-| T744 | HD fronts: retry, running player. Left: iPhone | review | builder-gameplay | T741 |
 | T745 | HD bakery 3: Land&Donkeys (`amsterdam` v14); B1102 | review | builder-devanture | T742 |
-| T749 | Special shop insides never overwritten (`devantures-hd.md`). Left: iPhone | review | builder-gameplay | T741 |
 | T750 | HD restaurant, worn in `vignon` v14. Left: iPhone | review | builder-interieur | T741 |
 | T743 | HD fronts: unlit inside, same picture | todo | builder-devanture | T737 |
 | T740 | `paix`: the other façades | todo | builder-visual | Textures full (`docs/lieux/paix.md`) |
 | T751 | Godot no. 41, Sonnet front agent (`devantures.md`); then assemble | doing | builder-devanture-simple | T746 |
 | T751 | Interface en 10 langues (`jeu.md`, « Languages »). Reste : relecture par des natifs, iPhone | review | builder | |
-| T741 | HD shop fronts: inside shared by trade, downloaded once (owner, 29 Dec; `devantures-hd.md`) | todo | builder-devanture | T736 |
-| T742 | HD bakery base: Paulo of `malesherbes`, then another bakery; outside per address | todo | builder-devanture | T741 |
-| T743 | HD shop fronts: unlit inside at identical picture, then frame time | todo | builder-devanture | T737 |
 | T580 | **PRIORITY (owner, 27 Dec): Louvre follow-ups**, in order: the B rows below, then `louvre.md` | review | builder-visual | PR #319 merged and reviewed. 29 Dec, PR #320 merged and reviewed: the one sphinx in place (`galerie` v8, 59,675 of 60,000 triangles), B1072, B818. Limits: the sphinx is not visible from the garden (terrace wall of `carrousel`); its pier is taller than the real one. Not seen on an iPhone, frame time not measured. Left: `louvre.md` rows, B1070. B876: evocations kept unless the owner says otherwise. Merge once ready (owner) |
 | T731 | Rue d'Amsterdam open again (`havre.md`) | review | builder-visual | - |
 | T730 | Clichy ground (`clichy.md`) | review | builder-visual | - |

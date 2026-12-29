@@ -507,6 +507,8 @@ The owner asked (17 Dec) for one long autonomous night session to finish every t
 ## Tâches terminées
 | T741 | HD fronts: inside shared by trade, downloaded once (`docs/lieux/devantures-hd.md`) | done | builder-devanture | reviewed |
 | T742 | HD bakery base: second Paulo, `malesherbes` | done | builder-devanture | reviewed |
+| T744 | HD fronts: download asked again after a cut, struggling phone, running player (`docs/lieux/devantures-hd.md`). Left: iPhone | done | builder-gameplay | T741 |
+| T749 | Special shop insides never overwritten (owner, 29 Dec; `docs/lieux/devantures-hd.md`): lock in the tool, two reviews, B1109 and B1111 closed. Left: iPhone | done | builder-gameplay | T741 |
 | T738 | `paix`: rue de la Paix, survey and closed draft (`docs/details-paix.md`) | done | builder | PR #324 |
 | T739 | `paix` v3: façades of n° 1, 3 and 5 (`docs/lieux/paix.md`) | done | builder-visual | PR #324 |
 | T732 | Godot no. 8 (`vignon.md`, v13): look approved by the owner (28 Dec); still open: his iPhone | done | builder-visual | merged in PR #322 (29 Dec) |
