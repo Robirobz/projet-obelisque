@@ -7,7 +7,7 @@ import { ding } from '../audio';
 import { net, sendGp } from '../net';
 import { t as texte } from './langue';
 
-export const session = new SessionGp(sendGp, () => performance.now());
+export const session = new SessionGp(o => sendGp(o), () => performance.now());
 /** Peut-on courir à plusieurs : connecté, à un serveur qui connaît les courses. */
 export const aPlusieurs = (): boolean => net.online && net.gp;
 

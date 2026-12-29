@@ -18,7 +18,7 @@ import { decorGp, RUBAN, type DecorGp } from '../decor/gp';
 import type { PaquetZone } from '../zones/paquet';
 import { carteGp, type CarteGp } from './gp-carte';
 import { pilotesGp, type PilotesGp } from './gp-pilotes';
-import { buildLabel } from '../scene';
+import { buildLabel } from '../decor/outils';
 import { aPlusieurs, brancherSalon, entrerSalon, nomPilote, pasSalon, session } from './gp-salon';
 import { bloc, ordinal, t as texte } from './langue';
 import { fmtTime } from '@shared/lap';

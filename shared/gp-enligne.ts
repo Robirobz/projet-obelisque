@@ -188,7 +188,7 @@ export class SessionGp {
       if (age > SILENCE_S) {
         d.libre = true; this.volets[k] = 0; stepCar(a, piloter(c, autos, k, F1_CAR, dt, entrees[k - 1]), F1_CAR, dt);
       } else {
-        const f = Math.exp(-dt / LISSE_S); d.ex *= f; d.ey *= f; d.eh *= f;
+        const f = det.exp(-dt / LISSE_S); d.ex *= f; d.ey *= f; d.eh *= f;
         prolonge(d.v, d.a, age, OU);
         a.x = OU.x + d.ex; a.y = OU.y + d.ey; a.h = OU.h + d.eh; a.vx = OU.vx; a.vy = OU.vy; a.vf = det.hypot(OU.vx, OU.vy); a.steer = d.v.steer; a.hit = 0;
       }
