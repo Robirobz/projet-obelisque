@@ -36,12 +36,12 @@ describe.skipIf(!present)('la devanture du 100, rue Saint-Lazare (T776)', () => 
   });
   it('la potence porte le signe à l’endroit sur ses deux faces', () => {
     const { faces } = lancer();
-    // les faces de la potence : à `s` constant (le carré à plat devant la grille court le long de la façade)
-    const signes = faces.filter(f => f[0] === 'stl100-signe' && f[1][0][0] === f[1][1][0]).sort((p, q) => p[1][0][0] - q[1][0][0]);
+    // les faces de la potence, de biais : ni à plat (`d` constant) ni le chant (`stl100-rouge`)
+    const signes = faces.filter(f => f[0] === 'stl100-signe' && f[1][0][1] !== f[1][1][1]).sort((p, q) => p[1][0][0] - q[1][0][0]);
     expect(signes.length).toBe(2);
     signes.forEach(([, P, , uv], i) => {
-      // vue de son côté (`-s` puis `+s`), la droite du lecteur va vers la rue puis vers le mur ; les u y croissent
-      expect(Math.sign(P[1][1] - P[0][1])).toBe(i === 0 ? 1 : -1);
+      // de face, la droite du lecteur va vers les `s` croissants ; au revers, à l'inverse ; les u croissent dans les deux cas
+      expect(Math.sign(P[1][0] - P[0][0])).toBe(i === 0 ? 1 : -1);
       expect(uv[1][0]).toBeGreaterThan(uv[0][0]);
     });
   });
