@@ -10267,3 +10267,14 @@ Demande : « améliore les graphismes de la fête foraine, que ça ressemble à 
 - La liste complète des essais a trouvé quatre défauts que `t900`, `t901` et `t931` ne voyaient pas : bouts de joints ouverts (`b1108`, Kuiten et Cosy), un éclat de soleil hors borne sur la pointe d'une suspension (`t743`, Kuiten), arrêt sans rien de dessiné devant Cosy (contrôle du lieu) ; réparés dans les boutiques. `t758` photographiait encore la HD depuis 2 m : il prend le recul de l'outil.
 - Vu en photo de biais, par aucun essai : pierre et acier dans le même plan autour des portes de Kuiten et Cosy (triangles sombres) ; réparé, et tenu par `t931`.
 - Non fait : essais de rendu, temps d'image, vitest entier, iPhone.
+
+## T934 : rue Tronchet, corrections de la relecture de T931 (30 déc.)
+
+- Bandeaux de pierre de Kuiten et Cosy à la clarté des piles, N de KUITEN à trois traits égaux, un seul ton autour du nom dans la simple, bouts des corniches et flanc du voisin de Cosy fermés (`style.flancs`). Détail : `devantures-hd.md`, « Rue Tronchet ».
+- Trouvé en relisant ses propres photos : le flanc du voisin, posé sur le joint, partait avec la devanture simple ; le trou restait donc en HD. `couper` (`pres_paquets.py`) le laisse maintenant au lieu.
+- `velos` de v28 : règle B1049, appliquée à la première reconstruction complète ; prouvé en rebâtissant avec et sans. Même nombre de vélos, un potelet de moins. Rien de restauré.
+- `tronchet` v29 : 1 812 088 octets (1 829 804 sans photos), 53 718 triangles (+400), textures 23,831 Mio et 42,0 texels/m inchangés. Kuiten v2 4 758 triangles, 94 372 octets ; Cosy v2 5 845, 146 216.
+- Annexe `tronchet-vignon` v5 : la reconstruction en retire au sort le grain d'une bande de sol (même géométrie), avec l'ancien code aussi. Fichier déjà en ligne gardé, empreinte recalculée par `fiches.empreinte`.
+- Autres lieux rephotographiés de force, ancien et nouveau code : paquets identiques.
+- Essai `t934` : 8 sur 8 ; les 8 échouent sur les paquets de v28. Celui qui compare les clartés demande numpy : il ne tourne pas sur GitHub.
+- Non fait : essais de rendu, temps d'image, vitest entier, iPhone.

@@ -1,6 +1,6 @@
 {
  "paquet": {
-  "version": 28,
+  "version": 29,
   "constructeur": "brouillon",
   "releve": {
    "bbox": [
@@ -28,6 +28,7 @@
    "gorge": 14.0,
    "hauteur": 22.0,
    "maisons": true,
+   "flancs": true,
    "etages_max": 8,
    "garees": true,
    "sans_bout": "n",
@@ -1791,7 +1792,7 @@
    {
     "cle": "kuiten",
     "metier": "vetements",
-    "version": 1,
+    "version": 2,
     "x": -14.3,
     "y": 689.4,
     "nx": 1.0,
@@ -1802,7 +1803,7 @@
    {
     "cle": "cosy",
     "metier": "vetements",
-    "version": 1,
+    "version": 2,
     "x": -14.3,
     "y": 748.5,
     "nx": 1.0,
@@ -1843,7 +1844,7 @@
    "bords": "glace"
   }
  },
- "sha256": "22b349496b5a062b865451aae93e46660d75749e72f4927ef5f0a76eccfa524e",
+ "sha256": "f9c1fb3e9a3beaa27fde97f6b483167369cbe3e8e43c898e5877668079651b99",
  "annexes": {
   "tronchet-mathurins-v4.txt": "a005358026d32158302187372011ecd0f1135f5953665ed281364e29538d2d04",
   "tronchet-vignon-v5.txt": "551863c963a35ca00b53958326a61e3e9b7c9713e2331bf5c95ee4ebc86152a0",
@@ -1856,8 +1857,8 @@
   "tronchet-pres-centrale-v1.txt": "28cc6572ef7d3f9de3c40d6435c390e47c45b365765abd6fbfb9b3a8c027ce65",
   "tronchet-pres-cuvex-v1.txt": "3c6cd330d7e36913c926b7455d84f37afc0dc7f3ef142959a89e68fddac9339f",
   "tronchet-pres-caramel-v1.txt": "906a431a524ab612446edd100f89dcf5fef0b79d8ca6fae58e0f4dd723b6ad74",
-  "tronchet-pres-kuiten-v1.txt": "09cd07b771db92ba7a419f2272e5fed2d3beb6f1c2a9edf031125a83d9780978",
-  "tronchet-pres-cosy-v1.txt": "018332dda7bbd72feb950d08c5d50ec51ba1ef7a4c256e7a6ab963deacebd5c6",
+  "tronchet-pres-kuiten-v2.txt": "14a11c7e232cae22ed0d892d5e9b825f3d00c9d81fa8871b39bfa2007d1c325c",
+  "tronchet-pres-cosy-v2.txt": "0ef0be4a694e5aaeb4c5b2eb859ae94bfa7835d2f988d624a9d04405713823c8",
   "tronchet-pres-village-v1.txt": "d649bedb0857334f7b872f52c25f6eed46d8c8493af25e2d910e66b1d093d91e"
  }
 }
