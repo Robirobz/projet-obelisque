@@ -1,5 +1,5 @@
 // T1021 — petites reprises de la place, de la nuit et de Noël : portes des palais allumées (B803), neige perdue dans la trémie du
-// métro (B668), fers de lance de la grille est (B531). Sans navigateur : les vrais crochets sur les vrais shaders de Three.js.
+// métro (B668), fers de lance de la grille est (B531), etc. Sans navigateur : les vrais crochets sur les vrais shaders de Three.js.
 import { describe, expect, it } from 'vitest';
 import * as THREE from 'three';
 
@@ -11,9 +11,11 @@ const { fenetresDeNuit, PORTES_FORCE } = await import('../src/decor/fenetres-nui
 const { lueurPorte, portesAllumees, PORTES_NUIT } = await import('../src/decor/portes');
 const { BOUCHE, materiauImages } = await import('../src/decor/mobilier-pres');
 const { ferDeLance, solJardin } = await import('../src/temporaire');
-const { STATICS, WORLD } = await import('@shared/world');
+const { START_LINE, STATICS, WORLD } = await import('@shared/world');
 const { ALLUMEURS, heureMeneur, procheRoute } = await import('@shared/festival');
 const { lanternes } = await import('../src/decor/reverberes');
+const { casesDepart } = await import('../src/decor/sol-texture');
+const { GIVRE_DEPART, GLACE_SOL } = await import('../src/neige');
 const { surMur } = await import('../src/decor/nuit');
 const { LAMPE_PIERRE } = await import('../src/decor/lampes-pierre');
 
@@ -84,5 +86,15 @@ describe('B561 : lampes gardées éteintes par les allumeurs', () => {
   });
   it('contrôle : ailleurs sur la place, des lampes sont bien à portée de chaque sorte de pierre longée', () => {
     for (const nom of ['d5-guerites', 'd5-balpierre']) expect(lanternes().some(l => l.r > 0 && PORTEUSES[nom](l.x, -l.z) < l.r * LAMPE_PIERRE.noms[nom][1]), nom).toBe(true);
+  });
+});
+
+describe('B798 : damier du départ sous la glace de Noël', () => {
+  it('la bande givrée couvre toutes les cases peintes, et la clarté du dallage y est remplacée avant de servir à la glace', () => {
+    const e = 20, X0 = 100, cases = casesDepart(e, START_LINE.x0 * e + X0, START_LINE.x1 * e + X0, -START_LINE.y * e); expect(cases.length).toBeGreaterThan(20);
+    for (const [px, py, c] of cases) for (const q of [px, px + c]) { expect((q - X0) / e).toBeGreaterThanOrEqual(START_LINE.x0); expect((q - X0) / e).toBeLessThanOrEqual(START_LINE.x1);
+      for (const r of [py, py + c]) expect(Math.abs(r / e + START_LINE.y)).toBeLessThanOrEqual(GIVRE_DEPART.demi); }
+    const i = GLACE_SOL.indexOf('lum = mix('); expect(i).toBeGreaterThan(GLACE_SOL.indexOf('float lum =')); expect(i).toBeLessThan(GLACE_SOL.indexOf('+ lum * vec3('));
+    expect(GLACE_SOL.trim().startsWith('#ifdef NEIGE')).toBe(true);
   });
 });
