@@ -1,5 +1,5 @@
 // T909 : les lettres du 12, boulevard Montmartre (Le Café Zéphyr) : chaque mot posé une fois, à l'endroit, non étiré, net ; le nom sur le bandeau (38 % de sa
-// largeur, un peu à gauche du milieu), puis « BILLARD », le nom et « BRASSERIE » dans cet ordre sur le lambrequin du store, sans se toucher.
+// largeur, un peu à gauche du milieu ; bandeau de 3,25 à 10,75 m sur les 11,6 m de la clef), puis « BILLARD », le nom et « BRASSERIE » dans cet ordre sur le lambrequin du store, sans se toucher.
 export const python = `
 import json
 from unittest.mock import MagicMock
@@ -23,8 +23,8 @@ export const essais = ({ it, expect, lancer, tenir }) => {
     }
     const de = (nom) => r.find((p) => p[0] === nom);
     const [, a, b] = de('mon012-nom');
-    expect((b - a) / 11.6).toBeGreaterThan(0.36); expect((b - a) / 11.6).toBeLessThan(0.41);
-    expect((a + b) / 2 / 11.6).toBeCloseTo(0.475, 2);
+    expect((b - a) / 7.5).toBeGreaterThan(0.36); expect((b - a) / 7.5).toBeLessThan(0.41);
+    expect(((a + b) / 2 - 3.25) / 7.5).toBeCloseTo(0.475, 2);
     const [bi, la, br] = ['mon012-billard', 'mon012-lamb', 'mon012-brasserie'].map(de);
     expect(bi[2]).toBeLessThan(la[1]); expect(la[2]).toBeLessThan(br[1]);
   });
