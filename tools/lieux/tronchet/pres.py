@@ -1,5 +1,5 @@
-"""T900, T901, T931, T962 : les devantures en haute définition de la rue Tronchet (docs/lieux/devantures-hd.md). Trottoir ouest, à l'ombre : Café Madeleine (12 m), Michel Croizel (8,8 m), Saint Jamais (9 m), Centrale
-d'Optique (4,3 m), Kuiten et Cosy (devantures de pierre), Petit Gâteau (9,3 m), Kikks Junior (10 m), Jacadit (6,4 m) ; trottoir est, au soleil (`au_soleil`) : Pierre Cuvex (8,8 m), Caramel (6,8 m), Village Madeleine (store rayé, terrasse). Leur dehors est la façade simple refaite au propre, aux cotes et aux teintes de `boutiques.py` (docs/details-tronchet.md) ; leur dedans vient de leur métier, tel quel.
+"""T900, T901, T931, T962, T971 : les devantures en haute définition de la rue Tronchet (docs/lieux/devantures-hd.md). Trottoir ouest, à l'ombre : Café Madeleine (12 m), Michel Croizel (8,8 m), Saint Jamais (9 m), Centrale
+d'Optique (4,3 m), Kuiten et Cosy (devantures de pierre), Petit Gâteau (9,3 m), Kikks Junior (10 m), Jacadit (6,4 m), Le Week-end (store et terrasse), Rubber D (2,6 m), Arthus (7,8 m) ; trottoir est, au soleil (`au_soleil`) : Pierre Cuvex (8,8 m), Caramel (6,8 m), Village Madeleine (store rayé, terrasse). Leur dehors est la façade simple refaite au propre, aux cotes et aux teintes de `boutiques.py` (docs/details-tronchet.md) ; leur dedans vient de leur métier, tel quel.
 Une adresse de plus : sa palette, son nom, sa salle garnie, puis `facade` et `store` à ses cotes. Repère : `s` vers la droite vu de la rue (vers le nord à l'ouest, vers le sud à l'est), `d` vers la rue, `z` vers le haut."""
 import json, math, os, random
 
@@ -16,6 +16,7 @@ import metier_opticien as OP
 import metier_vetements as VE
 from devanture_pres import Atelier, GAIN, KM, bruit
 from etalages_pres import SOL, feuille, mot
+from zones_outils import VERS_SOLEIL
 
 HAUTS = {p['cle']: p['haut'] for p in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'fiche.json')))['paquet']['pres']}      # jusqu'où la coupe ôte la devanture simple : la HD la referme jusque-là
 REFLET = (176, 172, 164)                                                            # les fenêtres d'en face dans la glace : à la teinte commune, des taches carrées sur les murs pâles (relecture de T900)
@@ -41,7 +42,8 @@ def facade(A, baies, porte, Z, V, corniche, caissons=3, meneaux=2, imposte=2.25,
         g = x0 == 0; A.bloc(x0, x1, -0.03, 0.1, SOL, V, 'bois', 'gd', 0.9); m = V - 0.2
         for a, b in ((0.24, 0.78), (0.8, m)): E.panneau(A, x0, x1, a, b, 0.1, 'bois', 0.015, 0.045)
         A.pan(x0, x1, m, V, 0.1, 'bois'); A.pan(x0, x1, 0.78, 0.8, 0.1, 'bois'); A.bloc(x0 - 0.01 * (not g), x1 + 0.01 * g, 0.1, 0.125, SOL - 0.02, 0.24, 'use', 'fgdh'); A.bloc(x0 - 0.01 * (not g), x1 + 0.01 * g, 0.1, 0.13, m, m + 0.05, 'bois', 'fgdhb')
-    for a, b in ((max(b for _, b in baies if b <= p0 + 1e-6), p0), (p1, min(a for a, _ in baies if a >= p1 - 1e-6))): A.bloc(a, b, -0.06, 0.1, SOL, V, 'bois', 'fgd', 0.9); A.bloc(a, b, 0.1, 0.12, SOL - 0.02, 0.24, 'use', 'fgdh')
+    for a, b in ((max((b for _, b in baies if b <= p0 + 1e-6), default=bout), p0), (p1, min((a for a, _ in baies if a >= p1 - 1e-6), default=L - bout))):
+        if b - a > 1e-6: A.bloc(a, b, -0.06, 0.1, SOL, V, 'bois', 'fgd', 0.9); A.bloc(a, b, 0.1, 0.12, SOL - 0.02, 0.24, 'use', 'fgdh')      # une porte contre le pilastre du bout (T971) n'a pas de montant de ce côté
     E.porte(A, p0, p1, V, 'bois', 'metal', imposte=imposte, vantaux=vantaux, poignee=poignee)
     if V > HAUT: [A.pan(a, b, HAUT - 0.04, V, d, 'bois') for a, b, d in (*((a, b, -0.075) for a, b in baies), (p0, p1, -0.145))]      # le jour au-dessus du plafond de la pièce : on y voyait le ciel
     [A.pan(0, L, a, b, 0.14, 'c-bandeau', 1.4) for a, b in ((V, z0 + 0.02),) if not clair]; [A.pan(0, L, a, b, 0.14, 'c-bandeau', 1.4) for a, b in ((V, z0 - 2.4 * clair), (z0 - 2.4 * clair, z0 - clair), (z0 - clair, z0 + 0.02)) if clair]; A.plat(0, L, -0.06, 0.14, V, 'c-bandeau', False, 1.4); [A.joue(x, -0.03, 0.14, V, z1, 'bois', g) for x, g in ((0, -1), (L, 1))]
@@ -70,11 +72,11 @@ def facade_pierre(A, baies, porte, Z, V, corniche, meneaux=1, imposte=2.12, bout
 def estrade(A, a, b, Z, mat, k=0.7):
     """Le plancher d'une vitrine basse, à la hauteur du seuil de la glace : l'estrade du métier est à 36 cm, trop haute ici."""
     with A.dedans(): A.part = 'estrade'; A.bloc(a, b, -0.98, -0.06, SOL, Z - 0.004, mat, 'h', 0.6); A.pan(a, b, SOL, Z - 0.004, -0.98, mat, dos=True)
-def teintes(A, liste):
+def teintes(A, liste, PIECES=VE.PIECES):
     """Des pièces du métier dans d'autres teintes : [(nom, s, d, z, angle, {matière: autre matière})]. Même forme ; elles sont cuites dans la salle de l'adresse, la pièce partagée ne change pas. Une matière en `+` est prise dans la palette de l'adresse."""
     for nom_, s, d, z, a, quoi in liste:
         i0 = len(A.F)
-        with A.dedans(nom_, (s, d, z, a)): VE.PIECES[nom_](A)
+        with A.dedans(nom_, (s, d, z, a)): PIECES[nom_](A)
         A.poses.pop()
         for i in range(i0, len(A.F)):
             P, N, mat, *r = A.F[i]; neuf = quoi.get(mat, mat) if isinstance(mat, str) else mat; ici = isinstance(neuf, str) and neuf[0] == '+'; A.F[i] = (P, N, neuf[1:] if ici else neuf, *r); A.de[i] = (0 if ici else A.de[i][0], None)
@@ -137,6 +139,17 @@ def au_soleil(A):
     def mailles():
         k = A.k; A.k = {i: np.asarray(v) if A.de[i][0] else (np.asarray(v) / 0.68) ** 0.6 for i, v in k.items()}; L = mailler(); A.k = k; n = L[1]['normal']; murs = abs(n - (A.n[0], 0.0, -A.n[1])).max(1) < 1e-6; n[murs] *= -1; return L
     A.textures, A.mailles = textures, mailles; return A
+def a_lombre(A):
+    """T971, une devanture qui tourne le dos au soleil : le métal et la laque (tout bois `peint` a cette laque) gardent leur vraie normale pour renvoyer la rue, et l'atelier ne sait pas que la maison leur fait de l'ombre :
+    les flancs des montants, tournés vers le bout de la rue, prenaient le plein soleil, crème sur un bois gris, même sous le store. Ce qui verrait le soleil est couché juste hors de ses rayons ; le reste de la normale, donc du reflet, ne change pas."""
+    mailler = A.mailles; S = np.array([VERS_SOLEIL[0], VERS_SOLEIL[2], -VERS_SOLEIL[1]]); S = S / np.linalg.norm(S)
+    def mailles():
+        L = mailler()
+        for m in L:
+            if 'normal' not in m: continue
+            n = np.asarray(m['normal'], float); g = n @ S; v = n - np.maximum(g, 0)[:, None] * 1.02 * S; l = np.linalg.norm(v, axis=1); m['normal'] = np.where((g > 0)[:, None], np.where((l > 0.05)[:, None], v / np.maximum(l, 1e-9)[:, None], (A.n[0], 0.0, -A.n[1])), n)
+        return L
+    A.mailles = mailles; return A
 
 
 # ---------------------------------------------------------------- Café Madeleine
@@ -179,6 +192,18 @@ def chaise(A, s, d, g, toile, biais=0.0):
 def gueridon(A, s, d, n=9):
     """Une table ronde de terrasse : marbre cerclé de laiton, fût et pied de fonte."""
     A.tour(s, d, SOL + 0.72, [(0.33, 0), (0.335, 0.03)], 'metal', 14); A.tour(s, d, SOL + 0.75, [(0.335, 0), (0, 0.002)], 'c-marbre', 14); A.tour(s, d, SOL + 0.08, [(0.03, 0), (0.022, 0.64)], 'c-fonte', 6); A.tour(s, d, SOL, [(0.21, 0), (0.19, 0.025), (0.035, 0.09)], 'c-fonte', n)
+def spot(A, s, d, z):
+    """Une lampe encastrée sous la toile : sa platine d'acier et son verre allumé, à fleur du dessous comme dans la devanture simple (T971)."""
+    A.part = 'store'; [A.plat(s - r, s + r, d - r, d + r, z - e, mat, False, k=k) for r, e, mat, k in ((0.062, 0.001, 'metal', 1.0), (0.046, 0.005, 'c-lampe', 2.6))]
+
+
+def derriere_banquette(A):
+    """Les faces du lambris que la banquette du Week-end cache en entier (moulures du bas, dessous de la cimaise) : vérifié depuis 516 points de la rue et de la terrasse. Elles paient les lampes du store."""
+    def cachee(P, mat, part):
+        s, d, z = (sum(p[i] for p in P) / len(P) for i in range(3)); return part == 'piece' and mat == 'c-bleu' and d < -2.98 and 4.4 < s < 7.2 and (s > 5.5 and z < 0.32 or 1.0 < z < 1.02)
+    garde = [i for i, (P, N, mat, k, part, u) in enumerate(A.F) if not cachee(P, mat, part)]; A.F[:] = [A.F[i] for i in garde]; A.de[:] = [A.de[i] for i in garde]
+
+
 def haie(A, s, d0, d1, sel):
     """Un bac de bois peint et sa haie taillée, irrégulière, des rameaux qui dépassent."""
     R = random.Random(sel); w = 0.22; z0, z1 = SOL + 0.04, 0.54; A.bloc(s - w, s + w, d0, d1, z0, z1, 'c-bac', 'fagd', 0.7); [A.bloc(s - w - 0.015, s + w + 0.015, d0 - 0.015, d1 + 0.015, a, b, 'c-bac', 'fagdh') for a, b in ((z1 - 0.05, z1), (z0, z0 + 0.05))]
@@ -573,7 +598,7 @@ def gateau(a, b):
     C = [(x + t * 0.11 * math.cos(math.pi * i / 7), z + t * (0.31 + 0.11 * math.sin(math.pi * i / 7))) for i in range(14)]
     for i in range(14): p, q = C[i], C[(i + 1) % 14]; A.face([(x, 0.162, z + t * 0.31), (p[0], 0.162, p[1]), (q[0], 0.162, q[1])], 'c-lettre', (0, 1, 0)); A.face([(p[0], 0.14, p[1]), (q[0], 0.14, q[1]), (q[0], 0.162, q[1]), (p[0], 0.162, p[1])], 'c-tranche', (p[0] - x, 0, p[1] - z - t * 0.31))
     A.part = 'papiers'; E.affiche(A, 'papier', 4.47, 1.2, 0.36, 0.396, -0.035); E.pied(A, 0, A.L)
-    return A
+    return a_lombre(A)
 
 
 # ---------------------------------------------------------------- Kikks Junior
@@ -604,7 +629,7 @@ def kikks(a, b):
         n = np.array(f[1], float).reshape(-1, 3) * (0.3, 1, 1)
         if f[4] == 'store' and isinstance(f[2], str) and f[2] == 'toile' and f[0][:, 2].max() < 3.195 and n[:, 1].min() > 0.8 and abs(n[:, 2]).max() < 0.01: A.F[i] = (f[0], n / np.linalg.norm(n, axis=1)[:, None], 'c-lambrequin', 1.0 - 0.25 * float(n[:, 0].mean()), *f[4:])
     A.part = 'papiers'; E.affiche(A, 'papier', 4.82, 1.2, 0.36, 0.396, -0.035); E.pied(A, 0, A.L)
-    return A
+    return a_lombre(A)
 
 
 # ---------------------------------------------------------------- Jacadit
@@ -630,8 +655,198 @@ def jacadit(a, b):
     i0, k, base = len(A.F), 0.462, 3.21 - 0.231; A.part = 'nom'; A.lettres('Jacadit', A.L / 2 - 0.06 * k, base, 0.14, k, 'c-lettre', 'c-tranche', 0.17, 0.14, 'main', 0.022)
     A.F[i0:] = [(P + np.outer(P[:, 2] - base, (0.24, 0, 0)), *q) for P, *q in A.F[i0:]]      # la pente de l'enseigne peinte
     A.part = 'papiers'; E.affiche(A, 'papier', 3.02, 1.2, 0.36, 0.396, -0.035); E.pied(A, 0, A.L)
-    return A
+    return a_lombre(A)
 
 
-RECETTES = {'madeleine': (madeleine, HAUT), 'croizel': (croizel, HAUT), 'jamais': (jamais, HAUT), 'centrale': (centrale, HAUT), 'cuvex': (cuvex, HAUT), 'caramel': (caramel, HAUT),
+# ---------------------------------------------------------------- T971 : trois voisines d'affilée, un café, des montres, des caleçons
+def chez(A, f, s, d, z, a=0, *q, **o):
+    """Comme `ici`, avec les matières et les images de l'adresse : ce qu'aucune autre boutique du métier ne montre."""
+    i0 = len(A.F)
+    with A.dedans('objet', (s, d, z, a)): A.pal = 0; f(A, *q, **o)
+    A.poses.pop()
+    for i in range(i0, len(A.F)): A.de[i] = (0, None)
+    fil(A, i0)
+def nappe(A, P, mat, fin=1.0, part=(0, 0, 1, 1), dos=None):
+    """Une étoffe tendue sur une grille de points `P[rang][colonne]`, la lumière lissée d'une maille à l'autre ; `mat` : une image (lue dans `part`) ou une couleur ; `dos` : la couleur de l'envers."""
+    P = np.asarray(P, float); n, m = P.shape[0] - 1, P.shape[1] - 1; u = np.gradient(P, axis=1); v = np.gradient(P, axis=0); N = np.cross(u, v); N /= np.linalg.norm(N, axis=2, keepdims=True) + 1e-9; x0, y0, x1, y1 = part
+    for i in range(n):
+        for j in range(m):
+            Q = [P[i][j], P[i][j + 1], P[i + 1][j + 1], P[i + 1][j]]; k = [N[i][j], N[i][j + 1], N[i + 1][j + 1], N[i + 1][j]]; c = mat
+            if mat[:2] != 'c-': X = lambda q: x0 + (x1 - x0) * q / m; Y = lambda q: y1 + (y0 - y1) * q / n; c = (mat, (X(j), Y(i + 1), X(j + 1), Y(i))); Q, k = [Q[3], Q[2], Q[1], Q[0]], [k[3], k[2], k[1], k[0]]
+            A.face(Q, c, sum(k) / 4, normales=k)
+            if dos: A.face([q - np.array((0, 0.004, 0)) for q in Q], dos, -sum(k) / 4)
+
+
+# ---------------------------------------------------------------- Le Week-end
+BRIQUE = (158, 52, 40)
+RANGS_WEEK = (1.75, 3.85, 5.95)                                                     # les tables de la terrasse simple
+LAMPES_WEEK = [(s, d, 1.88, 0.95) for s, d in ((1.35, -1.4), (5.75, -1.1))] + [(s, -1.5, 2.4, 0.95) for s in (0.9, 2.4, 3.85, 5.3, 6.8)] + [(s, -2.45, 2.6, 0.85) for s in (1.0, 2.9, 4.8, 6.6)] + [(s, 1.6, 2.8, 0.4) for s in (1.5, 3.85, 6.2)]
+GARNI_WEEK = [
+    ('cloche', 0.7, -1.85, C), ('tireuse', 1.5, -1.9, C), ('bouquet', 2.05, -1.85, C), ('bocaux', 2.55, -1.9, C), ('table-chene', 5.3, -1.3, SOL), ('gouter', 5.35, -1.3, T, 5),
+    ('abat-jour', 1.35, -1.4, 1.95), ('abat-jour', 5.75, -1.1, 1.95), ('cadre', 4.9, CA.PLAT, 1.95), ('cadre', 5.75, CA.PLAT, 2.05), ('cadre', 6.6, CA.PLAT, 1.95)]
+
+
+def weekend(a, b):
+    """Bois rouge sombre, la longue banne brique au nom cursif, trois rangs de tables entre deux haies ; dedans, le grand comptoir de chêne à gauche, la banquette et ses cadres à droite."""
+    A = Atelier('dimanche', a, b, matieres((112, 40, 32), BRIQUE, (82, 38, 32), (200, 154, 86)), {'c-bandeau': (112, 40, 32, 0.95), 'c-ourlet': (138, 44, 34), 'c-lampe': (255, 236, 200), 'c-dessous': (150, 46, 30), 'c-rotin': (150, 106, 62), 'c-marbre': (214, 208, 196, 0.35), 'c-fonte': (44, 46, 48, 0.55), 'c-bac': (40, 66, 48, 0.6)}, LAMPES_WEEK, CA.AMBIANCE, CA.CHAUD, metier=CA.palette(), **LARGE)
+    l = nom(A, 'dimanche', BRIQUE); A.tuile('haie', feuillage()); A.tuile('brique', cannage((166, 54, 40), (240, 224, 196))); A.tuile('miel', cannage((206, 164, 96), (238, 222, 184))); E.horaires(A, encre=(120, 34, 30))
+    def carte(d, l_, h):
+        d.rectangle([l_ * 0.05, h * 0.035, l_ * 0.95, h * 0.965], outline=(246, 234, 210), width=4); mot(d, l_ / 2, h * 0.19, h * 0.1, 'BRUNCH', (250, 214, 130), 0.16); d.line([(l_ * 0.3, h * 0.27), (l_ * 0.7, h * 0.27)], fill=(250, 214, 130), width=3)
+        for i, t in enumerate(('OEUFS', 'CRÊPES', 'TARTINES', 'JUS FRAIS')): mot(d, l_ / 2, h * (0.42 + 0.145 * i), h * 0.06, t, (246, 234, 210), 0.14)
+    A.tuile('carte', feuille(80, 88, (74, 30, 26), carte)); E.voiles(A, fenetre=REFLET); baies, porte = ((0.2, 3.1), (4.6, 7.5)), (3.2, 4.5)
+    salle(A, CA.salle, comptoir=(0.35, 2.95), facade='chene', dessus='c-marbre', murs=((0.06, 3.3, 'coffee'),), ton='c-citron', lambris=('c-bleu', 1.05), sol='chene', banquettes=((4.4, 7.2),), coussins=('c-rouge', 'c-creme', 'c-bleu')); derriere_banquette(A); CA.poser(A, debout(GARNI_WEEK))
+    facade(A, baies, porte, 0.42, 2.78, (3.46, 3.55), meneaux=1)
+    store(A, 2.8, 3.41, 3.19, 0.44, (0.1, 1.95, 3.85, 5.75, 7.6), 16, l)
+    for i in range(5): spot(A, 0.81 + 1.52 * i, 2.5, 3.41 - 0.22 * 2.35 / 2.65 - 0.04)      # les cinq lampes de la simple, aux mêmes places
+    A.part = 'terrasse'; J = random.Random(11)
+    for i, s in enumerate(RANGS_WEEK):
+        for y in LIGNES: gueridon(A, s, y, 8); [chaise(A, s + g * (0.62 + J.uniform(-0.03, 0.04)), y + J.uniform(-0.04, 0.04), g, 'brique' if (i + (y > 1)) % 2 else 'miel', J.uniform(-0.16, 0.16)) for g in (-1, 1)]
+    for s, k in ((0.35, 12), (7.35, 15)): haie(A, s, 0.12, 2.58, k)
+    CA.poser(A, [('creme', RANGS_WEEK[0] + 0.05, 2.0, SOL + 0.755, 15), ('journal', RANGS_WEEK[1] - 0.06, 0.75, SOL + 0.755, -14)])
+    A.part = 'papiers'; E.affiche(A, 'carte', 3.86, 1.2, 0.4, 0.44, -0.035); E.pied(A, 0, A.L)
+    return a_lombre(A)
+
+
+# ---------------------------------------------------------------- Rubber D
+SUIE = (30, 29, 31)
+VIVES = ('c-orange', 'c-turquoise', 'c-jaune', 'c-rouge', 'c-violet', 'c-vert')
+LAMPES_RUBBER = [(s, -0.3, 2.55, 1.1) for s in (0.5, 1.15, 1.95)] + [(s, -1.4, 2.5, 1.1) for s in (0.7, 1.9)] + [(s, -2.35, 2.7, 0.9) for s in (0.7, 1.9)]
+TEINTES_RUBBER = [('montre-sport', 0.52 + 0.2 * i, -0.3, EB + 0.08, 6 - 4 * i, {'c-marine': '+' + c}) for i, c in enumerate(VIVES[:4])] + [('montre-sport', 0.62 + 0.24 * i, -0.55, EB + 0.24, 5 - 4 * i, {'c-marine': '+' + c}) for i, c in enumerate(('c-vert', 'c-blanc', 'c-violet'))]
+GARNI_RUBBER = [
+    ('gradin-suede', 0.83, -0.42, EB), *BI.rangee(('montre-sobre', 'montre-verte', 'montre-claire', 'montre-acier'), 0.53, 0.2, -0.42, EB + 0.16), ('potence-1', 0.5, -1.87, BI.COMPTOIR), ('potence-2', 0.88, -1.87, BI.COMPTOIR, 6), ('pendule-3', 2.535, -1.25, 1.95, -90), ('pendule-1', 2.535, -1.95, 2.1, -90), ('orchidee', 1.25, -1.85, BI.COMPTOIR), ('suspension', 0.8, -1.8, 2.1)]
+
+
+def montre_geante(A, bracelet='c-orange', h=0.98):
+    """L'enseigne de la vitrine : une montre de sport haute d'un mètre, pendue de face : le bracelet de caoutchouc à godrons qui se cintre vers le fond, ses trous, son passant, la boîte et sa lunette crantée, trois poussoirs, les aiguilles en relief."""
+    r, w = 0.17, 0.092; ar = lambda z: -0.16 * (abs(z) / (h / 2)) ** 2.4; la = lambda z: w * (1 - 0.22 * max(0, abs(z) - r) / (h / 2 - r))
+    for g in (-1, 1):
+        Z = [g * (r * 0.8 + (h / 2 - r * 0.8) * i / 9) for i in range(10)]
+        nappe(A, [[(x * la(z), ar(z) - 0.012 * abs(x), z) for x in ((1, 0.55, -0.55, -1) if g > 0 else (-1, -0.55, 0.55, 1))] for z in Z], bracelet)
+        for x in (-1, 1): [A.face([(x * la(p), ar(p) - 0.012, p), (x * la(q), ar(q) - 0.012, q), (x * la(q), ar(q) - 0.04, q), (x * la(p), ar(p) - 0.04, p)], bracelet, (x, 0, 0), k=0.8) for p, q in zip(Z, Z[1:])]
+        for i in range(4 if g > 0 else 7):
+            z = g * (r + 0.055 + 0.042 * i)
+            if g > 0: d = ar(z) + 0.003; A.face([(-la(z) * 0.8, d - 0.008, z - 0.008), (la(z) * 0.8, d - 0.008, z - 0.008), (la(z) * 0.8, d - 0.008, z + 0.008), (-la(z) * 0.8, d - 0.008, z + 0.008)], 'c-noir', (0, 1, 0.1))
+            else: d = ar(z - 0.004) + 0.004; A.face([(-0.026, d, z - 0.006), (0.026, d, z - 0.006), (0.026, d, z + 0.006), (-0.026, d, z + 0.006)], 'c-noir', (0, 1, -0.2))
+    z = h / 2 - 0.05; A.bloc(-0.09, 0.09, ar(z) - 0.03, ar(z) + 0.014, z - 0.016, z + 0.016, 'c-acier', 'fgdhb'); [A.bloc(x - 0.002, x + 0.002, ar(z) - 0.002, ar(z) + 0.002, z, HAUT - 1.98, 'c-acier', 'fgd') for x in (-0.07, 0.07)]      # deux câbles jusqu'au plafond
+    n = 24; T = [2 * math.pi * i / n for i in range(n + 1)]; P = [(r * 0.96, -0.02), (r * 1.06, 0.004), (r * 1.06, 0.03), (r * 0.98, 0.044), (r * 0.8, 0.036)]; M = ('c-acier', 'c-acier', 'c-noir', 'c-noir')
+    for (a0, d0), (a1, d1), m in zip(P, P[1:], M): [A.face([(q * math.cos(x), d, q * math.sin(x)) for q, d, x in ((a0, d0, t), (a0, d0, v), (a1, d1, v), (a1, d1, t))], m, (math.cos((t + v) / 2) * (d1 - d0), a0 - a1, math.sin((t + v) / 2) * (d1 - d0))) for t, v in zip(T, T[1:])]
+    for i in range(12): t = math.pi * i / 6; q, y = math.cos(t), math.sin(t); A.face([(r * (a * q - b * y), 0.0445, r * (a * y + b * q)) for a, b in ((0.86, -0.02), (0.96, -0.02), (0.96, 0.02), (0.86, 0.02))], bracelet if i % 3 == 0 else 'c-blanc', (0, 1, 0))
+    e = 0.127; A.face([(-e, 0.033, -e), (e, 0.033, -e), (e, 0.033, e), (-e, 0.033, e)], ('cadran', (0, 0, 1, 1)), (0, 1, 0)); [A.face([(0, 0.031, 0), *((r * 0.82 * math.cos(x), 0.031, r * 0.82 * math.sin(x)) for x in (t, v))], 'c-noir', (0, 1, 0)) for t, v in zip(T[::2], T[2::2])]
+    for t, l0, l1, ep, m in ((math.pi / 2 - 2 * math.pi * 10.15 / 12, 0.02, 0.5, 0.011, 'c-blanc'), (math.pi / 2 - 2 * math.pi * 9 / 60, 0.02, 0.72, 0.008, 'c-blanc'), (math.pi / 2 - 2 * math.pi * 36 / 60, -0.16, 0.74, 0.003, bracelet)):
+        u, v = np.array((math.cos(t), math.sin(t))), np.array((-math.sin(t), math.cos(t))); q = [u * l0 * r - v * ep, u * l1 * r - v * ep * 0.6, u * l1 * r + v * ep * 0.6, u * l0 * r + v * ep]; A.face([(x, 0.04, y) for x, y in q], m, (0, 1, 0))
+    for y, l in ((0.0, 0.028), (0.075, 0.02), (-0.075, 0.02)): x = math.sqrt((r * 1.05) ** 2 - y * y); A.bloc(x - 0.004, x + l, 0.004, 0.028, y - 0.016, y + 0.016, 'c-acier', 'fdhb')
+
+
+def bracelets(A, teintes_, graine=1, haut=2.0, pas=0.052):
+    """Les bracelets de caoutchouc à changer, à cheval sur une tringle d'acier que tiennent deux câbles : le brin percé devant, l'autre et sa boucle derrière, jamais deux pendus pareil. (0, 0, 0) : le milieu de la tringle."""
+    R = random.Random(graine); n = len(teintes_); l = n * pas / 2 + 0.012; A.bloc(-l, l, -0.006, 0.006, -0.006, 0.006, 'c-acier', 'fgdhb'); [A.bloc(x - 0.0015, x + 0.0015, -0.0015, 0.0015, 0.006, HAUT - haut, 'c-acier', 'fgd') for x in (-l + 0.004, l - 0.004)]
+    for i, c in enumerate(teintes_):
+        x = (i - (n - 1) / 2) * pas + R.uniform(-0.004, 0.004); w = R.choice((0.015, 0.017, 0.018)); h = R.uniform(0.15, 0.19); o = R.uniform(-0.007, 0.007); a = R.uniform(0.008, 0.02)
+        D = [(0.0, 0.009, 1), (0.007, 0.006, 1), (0.012 + a * 0.3, -0.05, 0.97), (0.012 + a, -h * 0.62, 0.9), (0.012 + a * 0.6, -h, 0.82)]; nappe(A, [[(x + o * -z / h + g * w * k, y, z) for g in (-1, 1)] for y, z, k in D], c)
+        nappe(A, [[(x - g * w * k, -y, z * 0.8) for g in (-1, 1)] for y, z, k in D], c); A.face([(x + o - w * 0.82, 0.012 + a * 0.6, -h), (x + o + w * 0.82, 0.012 + a * 0.6, -h), (x + o + w * 0.4, 0.012 + a * 0.5, -h - 0.013), (x + o - w * 0.4, 0.012 + a * 0.5, -h - 0.013)], c, (0, 1, 0))
+        for k in range(4): z = -h * (0.5 + 0.12 * k); y = np.interp(-z, (0.05, h * 0.62, h), (0.012 + a * 0.3, 0.012 + a, 0.012 + a * 0.6)) + 0.002; q = x + o * -z / h; A.face([(q - 0.004, y, z - 0.004), (q + 0.004, y, z - 0.004), (q + 0.004, y, z + 0.004), (q - 0.004, y, z + 0.004)], 'c-noir', (0, 1, 0))
+        z = -h * 0.8; A.bloc(x - w * 1.15, x + w * 1.15, -0.03, -0.012, z - 0.022, z, 'c-acier', 'fgdb')
+
+
+def rubber(a, b):
+    """Tout noir, capitales blanches, une seule glace et la porte contre le bout ; la montre géante orange pendue au milieu, des montres de sport à bracelets vifs sur leurs gradins, une boutique blanche derrière."""
+    A = Atelier('tourmaline', a, b, matieres(SUIE, SUIE, (46, 45, 48), (188, 190, 194)), {'c-bandeau': (*SUIE, 0.95), 'c-lettre': (246, 246, 242), 'c-tranche': (120, 120, 122), 'c-fer': (52, 50, 52), 'c-noir': (30, 30, 33, 0.6), 'c-blanc': (244, 244, 240), 'c-acier': (196, 200, 206, 0.3), 'c-orange': (240, 112, 24, 0.7), 'c-turquoise': (24, 168, 176, 0.7), 'c-jaune': (246, 198, 32, 0.7), 'c-rouge': (206, 34, 40, 0.7), 'c-violet': (112, 62, 158, 0.7), 'c-vert': (62, 156, 66, 0.7)}, LAMPES_RUBBER, BI.AMBIANCE, BI.CHAUD, metier=BI.palette(), **LARGE)
+    def papier(d, l, h): d.rectangle([l * 0.05, h * 0.04, l * 0.95, h * 0.96], outline=(246, 246, 242), width=3); ER.cadran(d, l / 2, h * 0.3, h * 0.4, (246, 246, 242), SUIE); [mot(d, l / 2, h * y, h * q, t, c, 0.15) for t, y, q, c in (('BRACELETS', 0.63, 0.075, (246, 246, 242)), ('CAOUTCHOUC', 0.75, 0.075, (240, 132, 50)), ('PILES', 0.88, 0.075, (246, 246, 242)))]
+    A.tuile('cadran', BI.cadran(2, 96)); A.tuile('papier', feuille(88, 88, SUIE, papier)); E.horaires(A, (240, 240, 236), SUIE); E.voiles(A, fenetre=REFLET); baies, porte = ((0.2, 1.416),), (1.516, 2.4)
+    salle(A, BI.salle, etals=baies, comptoirs=((0.25, 1.5),), style='clair', depart=2.2, cotes=False); BI.poser(A, debout(GARNI_RUBBER)); teintes(A, TEINTES_RUBBER, BI.PIECES); chez(A, montre_geante, 0.81, -0.36, 1.98)
+    for i, (s, z, t) in enumerate(((0.42, 2.02, 'orange turquoise noir jaune rouge'), (1.2, 2.02, 'vert blanc violet orange noir'), (0.42, 1.52, 'rouge violet blanc vert turquoise'), (1.2, 1.52, 'jaune noir turquoise rouge orange'))): chez(A, bracelets, s, -0.44 - 0.03 * (i % 2), z, 3 * (-1) ** i, ['c-' + q for q in t.split()], 11 + i, z)
+    facade(A, baies, porte, 0.7, 2.78, (3.46, 3.55), caissons=2, meneaux=1); enseigne(A, 'tourmaline', 0.2, 2.78); drapeau(A, 'dr-cadran', 0.32, 2.95, sens=1)
+    A.part = 'papiers'; E.affiche(A, 'papier', 1.99, 1.22, 0.3, 0.3, -0.035); E.pied(A, 0, A.L)
+    return a_lombre(A)
+
+
+# ---------------------------------------------------------------- Arthus
+GRENAT, CREME = (126, 34, 34), (246, 234, 210)
+VV, TV, CV = VE.VITRINE, VE.TABLE, VE.COMPTOIR
+MOTIFS = ('ancres', 'pois', 'raies', 'carreaux', 'coeurs', 'citrons', 'voiliers', 'etoiles')
+LAMPES_ARTHUS = [(s, -0.3, 2.6, 1.0) for s in (0.58, 3.2, 4.6, 6.0, 7.2)] + [(s, -1.5, 2.6, 1.1) for s in (1.2, 3.0, 4.8, 6.6)] + [(s, -2.35, 2.7, 0.95) for s in (0.9, 2.7, 4.6, 6.6)]
+GARNI_ARTHUS = [
+    ('cube-blanc', 3.85, -0.5, VV, 6), ('cube-blanc', 5.75, -0.52, VV, -5), ('table-blanche', 5.0, -1.75, SOL, 4), ('cabine-corail', 6.95, -2.98, SOL), ('pouf-terre', 6.1, -2.1, SOL), ('caisse', 3.4, -1.95, CV), ('sacs-papier', 2.75, -1.92, CV, 8), ('miroir', 0.5, -2.6, SOL, 10),
+    ('suspension-corail', 2.9, -1.6, 2.15), ('suspension-corail', 5.0, -1.6, 2.15), ('spots', 3.6, -0.95, HAUT - 0.01), ('spots', 6.2, -0.95, HAUT - 0.01)]
+
+
+def motif(nom_, n=96):
+    """Un coton imprimé, 45 cm de côté : un dessin repris en quinconce, chaque fois un peu tourné, sur un fond qui n'est jamais tout à fait uni."""
+    fond, c, c2 = {'ancres': ((34, 54, 104), (244, 236, 216), None), 'pois': ((190, 34, 40), (250, 244, 232), None), 'raies': ((240, 236, 224), (52, 98, 168), (196, 44, 46)), 'carreaux': ((40, 104, 78), (24, 48, 60), (232, 200, 92)),
+                   'coeurs': ((242, 190, 196), (196, 32, 56), None), 'citrons': ((34, 134, 142), (250, 212, 60), (78, 152, 66)), 'voiliers': ((150, 194, 222), (250, 248, 240), (196, 44, 46)), 'etoiles': ((36, 34, 46), (246, 200, 70), None)}[nom_]
+    q = n * 4; im = Image.new('RGB', (q, q), fond); d = ImageDraw.Draw(im); R = random.Random(len(nom_) + ord(nom_[0]))
+    if nom_ == 'raies':
+        for i in range(12): x = q * i / 12; d.rectangle([x, 0, x + q * 0.036, q], fill=c); d.rectangle([x + q * 0.054, 0, x + q * 0.062, q], fill=c2)
+    elif nom_ == 'carreaux':
+        v = np.asarray(im, float).copy(); x = np.arange(q) * 6 / q % 1; b = (x < 0.42).astype(float); f = ((x > 0.68) & (x < 0.74)).astype(float); t = (b[:, None] + b[None]) / 2; v = v * (1 - 0.75 * t[..., None]) + np.array(c) * 0.75 * t[..., None]; t = np.maximum(f[:, None], f[None]) * 0.8; v = v * (1 - t[..., None]) + np.array(c2) * t[..., None]; im = Image.fromarray(np.uint8(v))
+    else:
+        p = q / 5
+        for i in range(-1, 7):
+            for j in range(-1, 7):
+                x, y, a, r = (i + 0.5 * (j % 2)) * p + R.uniform(-3, 3), j * p * 0.9 + R.uniform(-3, 3), R.uniform(-0.35, 0.35), p * 0.34; k, s = math.cos(a), math.sin(a); T = lambda *P: [(x + r * (u * k - v * s), y + r * (u * s + v * k)) for u, v in P]; e = max(3, round(r * 0.24))
+                if nom_ == 'pois': d.ellipse([x - r * 0.62, y - r * 0.62, x + r * 0.62, y + r * 0.62], fill=c)
+                elif nom_ == 'ancres': d.line(T((0, -0.7), (0, 0.9)), fill=c, width=e); d.line(T((-0.45, -0.35), (0.45, -0.35)), fill=c, width=e); d.line(T((-0.8, 0.25), (-0.5, 0.75), (0, 0.95), (0.5, 0.75), (0.8, 0.25)), fill=c, width=e, joint='curve'); u, v = T((0, -0.85))[0]; d.ellipse([u - r * 0.24, v - r * 0.24, u + r * 0.24, v + r * 0.24], outline=c, width=e // 2 + 1)
+                elif nom_ == 'coeurs': d.polygon(T((0, 0.85), (-0.8, -0.05), (-0.75, -0.55), (-0.38, -0.7), (0, -0.35), (0.38, -0.7), (0.75, -0.55), (0.8, -0.05)), fill=c)
+                elif nom_ == 'citrons': d.polygon(T((-0.95, 0), (-0.6, -0.45), (0, -0.6), (0.6, -0.45), (0.95, 0), (0.6, 0.45), (0, 0.6), (-0.6, 0.45)), fill=c); d.polygon(T((0.2, -0.6), (0.55, -1.1), (0.95, -0.85), (0.6, -0.5)), fill=c2)
+                elif nom_ == 'voiliers': d.polygon(T((-0.8, 0.45), (0.8, 0.45), (0.5, 0.85), (-0.5, 0.85)), fill=c2); d.polygon(T((-0.05, -0.95), (-0.05, 0.3), (-0.7, 0.3)), fill=c); d.polygon(T((0.1, -0.7), (0.1, 0.3), (0.65, 0.3)), fill=c)
+                else: d.polygon(T(*[(m * math.cos(math.pi * (g / 5 - 0.5)), m * math.sin(math.pi * (g / 5 - 0.5))) for g in range(10) for m in ((0.95, 0.42)[g % 2],)]), fill=c)
+    v = Atelier.image(im.resize((n, n), Image.LANCZOS)); return v * (1 + 0.07 * bruit(n, n, (4, 9), 3))[..., None]
+def calecon(A, tissu, ceinture='c-creme', graine=1, pinces=True):
+    """Un caleçon de coton pendu par la taille, 41 cm : ceinture froncée, ventre bombé, plis qui tombent dans les deux jambes, la patte et ses boutons, l'envers dans l'ombre. (0, 0, 0) : le milieu de la ceinture."""
+    R = random.Random(graine); f0, f1 = R.uniform(0, 6), R.uniform(0, 6); U = np.linspace(-1, 1, 9); pli = lambda u, z: 0.012 * min(1, -z / 0.2) * math.sin(7 * u + f0) + 0.005 * math.sin(13 * u + f1)
+    def pt(u, z, w, p): return (w * math.sin(u * 1.25) / math.sin(1.25), p * math.cos(u * math.pi / 2) + pli(u, z), z)
+    H = [pt(u, 0.0, 0.158, 0.05) for u in U]; B = [pt(u, -0.034, 0.163, 0.056) for u in U]; C1 = [pt(u, -0.13, 0.186, 0.074) for u in U]; C2 = [pt(u, -0.225, 0.202, 0.072) for u in U]; y = lambda z: 1 + z / 0.42
+    nappe(A, [H, B], ceinture); nappe(A, [B, C1, C2], tissu, part=(0, y(-0.225), 1, y(-0.034)))
+    for g, I in ((-1, range(0, 5)), (1, range(4, 9))):
+        o = R.uniform(-0.008, 0.008); bas = lambda q, z, x0, x1, p: (g * (x0 + (x1 - x0) * (q if g > 0 else 1 - q)) + o * (z < -0.4), p * math.sin(math.pi * (0.12 + 0.76 * q)) + 0.008 * math.sin(9 * q + f1), z + (0.006 * math.sin(6 * q + f0) if z < -0.4 else 0))
+        nappe(A, [[C2[i] for i in I], [bas(k / 4, -0.32, 0.016, 0.214, 0.066) for k in range(5)], [bas(k / 4, -0.41, 0.03, 0.226, 0.06) for k in range(5)]], tissu, part=(0 if g < 0 else 0.5, 0, 0.5 if g < 0 else 1, y(-0.225)))
+        A.face([(g * 0.0, -0.01, -0.225), (g * 0.202, -0.01, -0.225), (g * 0.226, -0.004, -0.41), (g * 0.03, -0.004, -0.41)], (tissu, (0, 0, 0.5, 0.45)), (0, -1, 0)); A.face([(g * 0.0, -0.008, -0.225), (g * 0.202, -0.008, -0.225), (g * 0.226, -0.002, -0.41), (g * 0.03, -0.002, -0.41)], 'c-envers', (0, 1, 0))
+    A.face([(-0.202, -0.01, -0.225), (0.202, -0.01, -0.225), (0.158, -0.004, 0), (-0.158, -0.004, 0)], (tissu, (0, 0.45, 1, 1)), (0, -1, 0)); A.face([(-0.17, -0.007, -0.07), (0.17, -0.007, -0.07), (0.158, -0.002, 0), (-0.158, -0.002, 0)], 'c-envers', (0, 1, 0))
+    p = lambda z, k: (0.012 + 0.012 * k, np.interp(z, (-0.225, -0.13, -0.034), (0.072, 0.074, 0.056)) + pli(0, z) + 0.004, z); A.face([p(-0.2, -1), p(-0.2, 1), p(-0.04, 1), p(-0.04, -1)], (tissu, (0.3, 0.3, 0.36, 0.7)), (0.3, 1, 0)); [A.face([(0.012 + a, p(z, 0)[1] + 0.003, z + b) for a, b in ((-0.007, -0.007), (0.007, -0.007), (0.007, 0.007), (-0.007, 0.007))], 'c-creme', (0, 1, 0)) for z in (-0.08, -0.14)]
+    if pinces: [A.bloc(g * 0.115 - 0.006, g * 0.115 + 0.006, 0.008, 0.042, -0.035, 0.045, 'c-bois', 'fgdh') for g in (-1, 1)]
+def bassin(A, tissu, ceinture='c-creme'):
+    """Une demi-silhouette sur son pied de laiton, de la taille aux cuisses, son caleçon enfilé."""
+    def anneau(z, w, p, x=0.0, y=0.0, n=12, f=0.0): return [(x + w * math.sin(t), y - p * math.cos(t) * (1 + f * math.sin(5 * t)), z) for t in (2 * math.pi * i / n for i in range(n + 1))]
+    def etoffe(S, mat, moitie=True):
+        n = (len(S[0]) - 1) // 2
+        for k in (0, 1): nappe(A, [r[::-1][n * k:n * k + n + 1] for r in S], mat)
+    A.tour(0, 0, 0, [(0.13, 0), (0.125, 0.014), (0.012, 0.022)], 'metal', 12); A.tour(0, 0, 0.02, [(0.011, 0), (0.011, 0.42)], 'metal', 6)
+    etoffe([anneau(0.9, 0.128, 0.088), anneau(0.8, 0.13, 0.092), anneau(0.71, 0.142, 0.1)], 'c-peau'); A.face([(-0.1, -0.06, 0.9), (0.1, -0.06, 0.9), (0.1, 0.06, 0.9), (-0.1, 0.06, 0.9)], 'c-peau', (0, 0, 1))
+    etoffe([anneau(0.74, 0.147, 0.106), anneau(0.705, 0.15, 0.108)], ceinture); etoffe([anneau(0.705, 0.15, 0.108), anneau(0.6, 0.18, 0.128, f=0.02), anneau(0.49, 0.192, 0.13, f=0.03)], tissu)
+    for g in (-1, 1): etoffe([anneau(0.52, 0.098, 0.112, g * 0.094, n=10), anneau(0.4, 0.105, 0.112, g * 0.106, n=10, f=0.05), anneau(0.31, 0.112, 0.115, g * 0.112, n=10, f=0.08)], tissu); etoffe([anneau(0.33, 0.08, 0.082, g * 0.108, n=8), anneau(0.2, 0.07, 0.074, g * 0.108, n=8)], 'c-peau')
+def plies(A, tissus, graine=1):
+    """Des caleçons pliés en pile, de travers, le pli rond vers la rue."""
+    R = random.Random(graine); z = 0.0
+    for t in tissus:
+        h, w, q, a, x = R.uniform(0.026, 0.036), R.uniform(0.112, 0.124), R.uniform(0.09, 0.102), R.uniform(-0.12, 0.12), R.uniform(-0.01, 0.01); c, s = math.cos(a), math.sin(a); T = lambda u, v, k: (x + u * c - v * s, u * s + v * c, z + k); o = R.uniform(0, 0.4)
+        V = [(-q, h), (q - 0.018, h + 0.002), (q + 0.004, h * 0.7), (q + 0.004, h * 0.3), (q - 0.01, 0.0)]; Y = (1.0, 0.5, 0.42, 0.36, 0.3)
+        for i in range(4): nappe(A, [[T(-w, *V[i]), T(w, *V[i])], [T(-w, *V[i + 1]), T(w, *V[i + 1])]], t, part=(o, Y[i + 1], o + 0.55, Y[i]))
+        for g in (-1, 1): A.face([T(g * w, -q, 0), T(g * w, q - 0.01, 0), T(g * w, q - 0.01, h), T(g * w, -q, h)], (t, (o, 0.3, o + 0.45, 0.38)), (g, 0, 0))
+        z += h
+def corde(A, a, b, z, d, liste, creux=0.05, graine=1):
+    """Une corde à linge entre deux poteaux, qui plie sous ce qu'elle porte : [(s, tissu, ceinture)]."""
+    R = random.Random(graine); f = lambda s: z - creux * (1 - ((s - (a + b) / 2) / ((b - a) / 2)) ** 2); S = [a + (b - a) * i / 14 for i in range(15)]; A.part = 'corde'
+    for s, t in zip(S, S[1:]): A.face([(s, d, f(s) - 0.005), (t, d, f(t) - 0.005), (t, d, f(t) + 0.005), (s, d, f(s) + 0.005)], 'c-corde', (0, 1, 0)); A.face([(s, d - 0.005, f(s) + 0.004), (t, d - 0.005, f(t) + 0.004), (t, d + 0.005, f(t) + 0.004), (s, d + 0.005, f(s) + 0.004)], 'c-corde', (0, 0, 1))
+    for i, (s, t, c) in enumerate(liste): chez(A, calecon, s, d - 0.02, f(s) - 0.005, R.uniform(-9, 9), t, c, graine * 20 + i)
+
+
+def arthus(a, b):
+    """Bois grenat du sol à la corniche, grandes capitales crème, la porte entre une petite glace et une très grande ; une corde à linge de caleçons imprimés d'un bout à l'autre, des demi-silhouettes et des piles dessous."""
+    A = Atelier('artus', a, b, matieres(GRENAT, GRENAT, (92, 30, 30), (206, 172, 112)), {'c-bandeau': (*GRENAT, 0.95), 'c-lettre': CREME, 'c-tranche': (170, 140, 100), 'c-fer': (70, 40, 38), 'c-creme': (244, 236, 218), 'c-rouge': (190, 36, 42), 'c-nuit': (34, 50, 92), 'c-envers': (150, 140, 128), 'c-peau': (226, 214, 196, 0.6), 'c-bois': (206, 164, 108), 'c-corde': (222, 204, 166)}, LAMPES_ARTHUS, VE.AMBIANCE, VE.CHAUD, metier=VE.palette(), **LARGE)
+    def papier(d, l, h): d.rectangle([l * 0.05, h * 0.04, l * 0.95, h * 0.96], outline=GRENAT, width=3); [mot(d, l / 2, h * y, h * q, t, GRENAT, 0.15) for t, y, q in (('CALEÇONS', 0.3, 0.1), ('PYJAMAS', 0.52, 0.09), ('ET ROBES', 0.7, 0.07), ('DE CHAMBRE', 0.84, 0.07))]
+    for m in MOTIFS: A.tuile(m, motif(m))
+    A.tuile('papier', feuille(80, 88, (246, 238, 222), papier)); E.horaires(A, encre=GRENAT); E.voiles(A, fenetre=REFLET); baies, porte = ((0.2, 0.954), (2.454, 7.6)), (1.054, 2.354)
+    salle(A, VE.salle, ('niches', 'chemises', None, None), estrades=baies, comptoir=(2.5, 4.1), sol='chene', mur='c-ivoire', meuble='c-noyer', tapis=(4.4, 7.4, -2.5, -1.1, 'c-bordeaux')); VE.poser(A, debout(GARNI_ARTHUS))
+    A.part = 'poteaux'; [A.tour(s, -0.62, VV, [(0.024, 0), (0.02, 1.86)], 'bois', 8) for s in (2.56, 7.5, 0.26, 0.9)]
+    K = (('ancres', 'c-creme'), ('coeurs', 'c-rouge'), ('carreaux', 'c-creme'), ('citrons', 'c-nuit'), ('pois', 'c-creme'), ('voiliers', 'c-rouge'), ('raies', 'c-nuit'), ('etoiles', 'c-rouge'), ('coeurs', 'c-creme'))
+    corde(A, 2.56, 7.5, 2.14, -0.62, [(2.98 + 0.512 * i + 0.02 * (-1) ** i, *k) for i, k in enumerate(K)], 0.09, 1); corde(A, 0.26, 0.9, 2.1, -0.62, [(0.58, 'pois', 'c-nuit')], 0.02, 2)
+    for s, d, t, c, g in ((3.05, -0.42, 'raies', 'c-rouge', 12), (4.75, -0.44, 'pois', 'c-creme', -8), (6.75, -0.42, 'ancres', 'c-rouge', -14), (0.56, -0.42, 'citrons', 'c-creme', 10)): chez(A, bassin, s, d, VV, g, t, c)
+    for s, d, z, a_, t, g in ((3.72, -0.44, VV + 0.2, 8, ('etoiles', 'voiliers', 'pois', 'carreaux'), 3), (4.0, -0.5, VV + 0.2, -10, ('coeurs', 'raies', 'ancres'), 4), (5.62, -0.46, VV + 0.2, 6, ('citrons', 'ancres', 'coeurs'), 5), (5.9, -0.52, VV + 0.2, -8, ('raies', 'carreaux', 'etoiles', 'voiliers'), 6),
+                             (3.6, -0.2, VV, 14, ('carreaux', 'citrons'), 7), (5.35, -0.2, VV, -12, ('voiliers', 'etoiles'), 8), (7.25, -0.35, VV, -10, ('coeurs', 'pois', 'raies'), 9), (4.75, -1.72, TV + 0.012, 6, ('ancres', 'pois', 'citrons', 'coeurs'), 10), (5.1, -1.75, TV + 0.012, -6, ('carreaux', 'voiliers', 'raies'), 11)): chez(A, plies, s, d, z, a_, t, g)
+    facade(A, baies, porte, 0.42, 2.69, (3.37, 3.46), caissons=3, meneaux=2); enseigne(A, 'artus', 0.435, 2.69); drapeau(A, 'dr-artus', 0.32, 2.95, sens=1)
+    A.part = 'papiers'; E.affiche(A, 'papier', 1.5, 1.22, 0.36, 0.396, -0.035); E.pied(A, 0, A.L)
+    return a_lombre(A)
+
+
+RECETTES = {'dimanche': (weekend, HAUT), 'tourmaline': (rubber, HAUT), 'artus': (arthus, HAUT), 'madeleine': (madeleine, HAUT), 'croizel': (croizel, HAUT), 'jamais': (jamais, HAUT), 'centrale': (centrale, HAUT), 'cuvex': (cuvex, HAUT), 'caramel': (caramel, HAUT),
             'kuiten': (kuiten, HAUT), 'cosy': (cosy, HAUT), 'village': (village, HAUT), 'baleine': (gateau, HAUT), 'iksolo': (kikks, HAUT), 'jacadabra': (jacadit, HAUT)}      # la recette et le plafond de sa pièce
