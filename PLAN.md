@@ -26,7 +26,7 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 | T789 | Raccord 2, `esplanade` (ouverte, relue) → `invalides` | review | builder | Serveur niveau 17 à redéployer. Reste `invalides` (niveau 18) |
 | T783, T785, T787 | **Concorde → Invalides** : `docs/details-{bourbon,esplanade,invalides}.md` | review | builder-visual | `invalides` dessiné, fermé |
 | T800–T806 | **Grands Boulevards, Opéra to République** (owner, 29 Dec): seven chained places, drafts done; state, order and backlog (B1200–B1218): `docs/lieux/grands-boulevards.md` | doing | | |
-| T874–T883, T886, T893–T899, T902–T927 | `capucines`, `montmartre` shops, notables | doing | builders | B1240–B1247, B1261–B1268, B1290–B1309, B1312–B1319, B1356–B1379, B1390–B1395, B1400–B1421 |
+| T874–T883, T886, T893–T899, T902–T929 | `capucines`, `montmartre` | doing | builders | B1240–B1423 (parts) |
 | T846, T847 | `capucines` shops check; `montmartre` drawing 1 | doing | builder | B1222–B1225 |
 | B1160 | Grand Prix, review of PR #349 | review | builder | Merged; not seen on iPhone; detail: `PLAN-archive.md`, `PROGRESS.md` |
 | T891 | B1261: `elysees` and `georgev` removed hidden faces with their own eyes only; redone with the neighbours' eyes | review | builder-visual | Both had the defect, small at the game camera: a full-height slit (6–7 px of 633) from `rondpoint`, a slit of sky (4 px) from `elysees`. `style.caches.vus_de` + `epreuve`: packs v15 and v14, 0 missing triangle over 8 px from the neighbours (30, 8, 7, 7 before). 58,643 and 54,364 triangles, calls unchanged. Test `t891-voisins`. `rondpoint`, `etoile` not rebuilt (+1, +7 far triangles). Not checked: iPhone, night, rendering suites |
@@ -46,16 +46,14 @@ One row per street being built, kept by its own branch (owner, 28 Dec). Read eve
 
 | Rue | Branche | Fait | Portes (x ; y) et raccord | Touche aussi |
 |---|---|---|---|---|
-| rue:capucines | `claude/peaceful-carson-rl6lf8` | façades faites | `garnier` → `capucines` (507 ; 893), n (0,76 ; 0,65), voitures | `garnier` |
+| rue:capucines | `claude/peaceful-carson-rl6lf8` | raccordé (T924) | `garnier` → `capucines` (507 ; 893), n (0,76 ; 0,65), voitures | `garnier` |
 | rue:montmartre | `claude/peaceful-carson-rl6lf8` | façades faites | `capucines` → `montmartre` (783 ; 1126), n (0,76 ; 0,65), voitures |  |
 | rue:bourbon, esplanade, invalides | `claude/eloquent-hopper-iaxbkq` | T789 | sud | `rive-loin` |
-| rue:capucines | `claude/peaceful-carson-rl6lf8` | dessin 1 fait | `garnier` → `capucines` (507 ; 893), n (0,76 ; 0,65), voitures | `garnier` |
-| rue:montmartre | `claude/peaceful-carson-rl6lf8` | relevé et brouillon | `capucines` → `montmartre` (783 ; 1126), n (0,76 ; 0,65), voitures |  |
-| rue:poissonniere | `claude/peaceful-carson-rl6lf8` | relevé et brouillon | `montmartre` → `poissonniere` (1109 ; 1291), n (0,977 ; 0,211), voitures |  |
-| rue:bonnenouvelle | `claude/peaceful-carson-rl6lf8` | relevé et brouillon | `poissonniere` → `bonnenouvelle` (1466 ; 1366), n (0,979 ; 0,203), voitures |  |
-| rue:saintdenis | `claude/peaceful-carson-rl6lf8` | relevé, brouillon, deux arcs | `bonnenouvelle` → `saintdenis` (1797 ; 1416,5), n (0,996 ; 0,091), voitures |  |
-| rue:saintmartin | `claude/peaceful-carson-rl6lf8` | relevé et brouillon | `saintdenis` → `saintmartin` (2128,6 ; 1458), n (0,993 ; 0,121), voitures |  |
-| rue:republique | `claude/peaceful-carson-rl6lf8` | relevé et brouillon | `saintmartin` → `republique` (2550 ; 1553,5), n (0,977 ; 0,215), voitures |  |
+| rue:poissonniere | `claude/peaceful-carson-rl6lf8` | brouillon | `montmartre` → `poissonniere` (1109 ; 1291), n (0,977 ; 0,211) |  |
+| rue:bonnenouvelle | `claude/peaceful-carson-rl6lf8` | brouillon | `poissonniere` → `bonnenouvelle` (1466 ; 1366), n (0,979 ; 0,203) |  |
+| rue:saintdenis | `claude/peaceful-carson-rl6lf8` | brouillon | `bonnenouvelle` → `saintdenis` (1797 ; 1416,5), n (0,996 ; 0,091) |  |
+| rue:saintmartin | `claude/peaceful-carson-rl6lf8` | brouillon | `saintdenis` → `saintmartin` (2128,6 ; 1458), n (0,993 ; 0,121) |  |
+| rue:republique | `claude/peaceful-carson-rl6lf8` | brouillon | `saintmartin` → `republique` (2550 ; 1553,5), n (0,977 ; 0,215) |  |
 
 ## Backlog (not ordered, not started)
 

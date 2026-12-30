@@ -1,8 +1,8 @@
 {
-  "//": "T800 : boulevard des Capucines et début du boulevard des Italiens, de l'Opéra à la porte vers `montmartre` (783 ; 1126), docs/details-capucines.md. Premier jet, fermé (`horsJeu`), sans raccord avec `garnier`. `style.aire` est tenue à la main, repère du lieu (origine à la porte, y le long du boulevard, x à droite, côté sud).",
+  "//": "T800 : boulevard des Capucines et début du boulevard des Italiens, de l'Opéra à la porte vers `montmartre` (783 ; 1126), docs/details-capucines.md. Raccordé à `garnier` (T924). Le bout vers `montmartre`, encore fermé : façade automatique au bord du cadre (`cadre` finit à 396 ; le remettre à 364 au raccord). `style.aire` est tenue à la main, repère du lieu (origine à la porte, y le long du boulevard, x à droite, côté sud).",
   "rang": 39,
   "paquet": {
-    "version": 7,
+    "version": 8,
     "constructeur": "boutiques_capucines",
     "releve": {
       "bbox": [
@@ -33,7 +33,7 @@
         -52,
         52,
         -8,
-        364
+        396
       ],
       "barriere": [
         -15.8,
@@ -1651,14 +1651,53 @@
         "color": 64
       },
       "sieges": true,
-      "arbres_mini": 0.64
+      "arbres_mini": 0.64,
+      "fronts_au_voisin": [
+        [
+          484,
+          915,
+          492,
+          924
+        ]
+      ],
+      "repli": {
+        "nom": "garnier",
+        "zone": [
+          -90,
+          -4,
+          90,
+          170
+        ],
+        "sol": [
+          -35,
+          -7,
+          35,
+          60
+        ],
+        "pixels": 900,
+        "paires": true,
+        "yeux": [
+          4,
+          360,
+          16
+        ],
+        "demi": {
+          "garnier": 4,
+          "garnier-m": 4
+        },
+        "fondre": {
+          "z-mur-ombre": "z-mur-dos"
+        },
+        "fond_reel": true,
+        "sans_arbres": true
+      }
     }
   },
   "catalogue": {
     "octetsMax": 2097152,
     "fermeture": "barriere",
     "porte": -2,
-    "proto": 16,
+    "proto": 18,
     "x": 507.0,
     "y": 893.0,
     "nx": 0.76414,
@@ -2890,7 +2929,13 @@
         ]
       ]
     },
-    "remplace": [],
+    "remplace": [
+      "zone-garnier-loin-capucines-sol",
+      "zone-garnier-loin-capucines-volumes",
+      "zone-garnier-loin-capucines-mur",
+      "zone-garnier-loin-capucines-mur-dos",
+      "zone-garnier-loin-capucines-feuilles"
+    ],
     "voile": [
       {
         "recul": 120,
@@ -2919,20 +2964,15 @@
         ]
       }
     ],
-    "ecran": {
-      "haut": 17,
-      "baies": [
-        [
-          2.2,
-          5.0
-        ],
-        [
-          24,
-          5.0
-        ]
-      ]
-    },
-    "parent": "garnier"
-  },
-  "horsJeu": "T800 : premier jet, pas encore raccordé à `garnier`, notables et devantures à dessiner"
+    "parent": "garnier",
+    "repli": [
+      "repli-sol",
+      "repli-volumes",
+      "repli-mur",
+      "repli-mur-dos",
+      "repli-mur-garnier"
+    ],
+    "aCote": true,
+    "prendA": 130
+  }
 }

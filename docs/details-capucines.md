@@ -57,7 +57,7 @@ Dates et auteurs ci-dessous : de mémoire, non vérifiés.
 - **Coût** (contrôle du lieu, avant puis après) : 1 295 060 puis 1 245 852 octets ; 24 828 puis 23 766 triangles au pire ; 20 appels et 17,5 Mio de textures, inchangés.
 
 ### Reste à faire à l'œil
-- Au bout, passé y 362, l'horizon est vide comme une mer : à fermer au raccord avec `montmartre`.
+- Au bout, passé y 362 : fermé par T924 (sol et façade), à rouvrir au raccord avec `montmartre`.
 - Les réverbères restent presque noirs vus de près (les feux et les arcades répétées sont repris par T853).
 - La ligne d'axe ne se dédouble pas avant les refuges, comme elle le fait sur les photos.
 
@@ -75,7 +75,7 @@ Dates et auteurs ci-dessous : de mémoire, non vérifiés.
 ### Rue de Marivaux, au bout à droite (T865, paquet v4)
 - **Ce que c'était** : pas un immeuble. La rue de Marivaux (relevé OSM : du boulevard à la place Boieldieu) coupe en biais le coin du cadre, passé la porte de sortie. Le brouillon fermait là les deux bords du cadre par des façades nues (`bouts`) : 19 m sur le bord du fond, de (806 ; 1102) à (819 ; 1088), et 13 m sur le bord droit, de (819 ; 1089) à (809 ; 1080), toutes deux en travers de la chaussée que `montmartre` ouvre (135 points à `t715-murs`).
 - **Correction** : `bouts_sans` ôte ces deux pans (leur ombre au sol reste, le sol ne change pas). À la place, `fonds` pose le vrai front est de la rue, celui de l'îlot d'en face (relevé : de (811,3 ; 1122,3) vers (820,9 ; 1069,0), égout 24 à 25 m), sur 42 m, 7 étages, 0,5 m en retrait dans l'îlot : `montmartre` dessine ce même front, qui le cachera quand les deux lieux seront montrés ensemble.
-- **Vu du boulevard** (trottoir nord, au bout) : une façade à fenêtres là où se dressait le pan nu. Son pied flotte au-dessus du vide : le sol s'arrête au cadre, 0 à 20 m avant elle. À fermer au raccord, avec le bout du boulevard ; ce `fonds` est alors à ôter.
+- **Vu du boulevard** (trottoir nord, au bout) : une façade à fenêtres là où se dressait le pan nu. Son pied flottait 0 à 20 m au-delà du sol ; T924 a prolongé le sol. Ce `fonds` est à ôter au raccord avec `montmartre`.
 - **Coût** (contrôle du lieu, v3 puis v4) : 1 483 020 puis 1 483 372 octets ; 1 105 291 puis 1 105 637 téléchargés ; 38 458 puis 38 492 triangles au pire ; 20 appels et 19,2 Mio de textures, inchangés.
 
 ### Lieu assemblé (T912, paquet v5)
@@ -122,8 +122,17 @@ Mesures sur des vues Panoramax redressées (Etalab 2.0 : 5 nov. 2017, nov. 2024,
 - **Marge mince** : `camera-coupe` à 39,9 pour mille (503 poses, 504 permises ; 37,7 en v6) : avant tout nouvel objet haut sur le trottoir, en ôter un.
 - **Essai** : `t921-arbres-capucines` (places, noms, essences, terrasses, mobilier, sortie des voitures) ; cinq cas sur six échouent sur la v6, le sixième porte son contre-exemple.
 
+### Raccord avec `garnier` (T924, paquet v8)
+- **Vue du parent** : `style.repli` tiré du paquet de `garnier` ; `style.ecran` ôté.
+- **Bout vers `montmartre`** : `style.cadre` finit à 396 au lieu de 364. Le sol continue 32 m derrière la barrière et le bord du cadre se ferme d'une façade automatique : ni vide ni bout de sol, vu de trois points au bout du boulevard.
+- **Chargement** : `aCote` et `prendA` 130 au catalogue (`moteur.md`). La rue arrive de côté : la barrière est devant la voiture au dernier virage seulement.
+- **Coût** (contrôle du lieu, v7 puis v8) : 46 443 puis 50 351 triangles au pire ; fichier 1 724 952 puis 1 789 836 octets ; téléchargés 1 286 667 puis 1 335 480 ; appels 22 puis 27 ; textures 22,1 puis 22,3 Mio ; matériaux 15 puis 17 ; `camera-coupe` 503 puis 502 poses.
+- **Reste sous les plafonds, pour `montmartre`** : 9 649 triangles, 307 316 octets, 264 520 téléchargés, 13 appels, 1,7 Mio.
+- **Notables** : le lieu entre dans le jeu, l'essai `notables` s'applique. Six lignes au rang 2 sans rien à dessiner (« rien de particulier » ou « pas visible ») passent au rang 3, raisons inchangées, comme pour `fayette` et `peletier` ; pièce du cinéma du 2 désignée par un nom que l'on trouve dans son fichier. Le grand magasin de l'angle, laissé « au raccord avec garnier », reste une rangée ordinaire.
+- **À revoir** : des platanes du relevé (x -8,4) se dressent dans la file de stationnement près de la porte.
+
 ### Ce qui se réemploie pour les six autres lieux
 - Tel quel, dans la fiche : `hauteurs`, `sans_verandas`, `trottoir_enrobe`, `pieds_ronds`, `angles_arrondis`, `sans_mitoyens`, `clarte`, `ombrage`, `pied`, `ombre_chaude`, `voisines_distinctes` ; `docs/lieux/fiche.md` décrit les nouvelles (T828) ; `ombre_chaude`, `angles_arrondis` : voir le code de `tools/lieux/commun/`.
-- Mur de `garnier` resté dans l'aire (`t715-murs`) : plafond connu porté de 159 à 164 points ; même mur, un potelet déplacé n'en cache plus 6. À ôter au raccord (B1216).
+- Mur de `garnier` resté dans l'aire (`t715-murs`) : plafond connu porté de 159 à 164 points ; même mur, un potelet déplacé n'en cache plus 6. Ôté par T924 (B1216).
 - À relever pour chacun : `lignes` (sens et files), `bordures_depuis`, `debouches` et l'aire des rues latérales.
 - Ordre qui évite les reprises : ôter les vérandas d'abord (elles changent les fronts), puis tracer l'aire jusqu'aux murs avec des boîtes qui se recouvrent, puis lire `node test/lieu.mjs <nom> --banc`, enfin les teintes.
