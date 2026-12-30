@@ -7,7 +7,7 @@
 import { dansBoite } from './camera-mur';
 import * as THREE from 'three';
 import { chauffer } from './chauffe';
-import { desinscrire, inscrire } from '../decor/devant';
+import { desinscrire, inscrire, ouvert as murOuvert } from '../decor/devant';
 import { fermerZone, GRILLE, ouvrirZone, PORTE_MIN } from '@shared/world';
 import { ANNEXE, CACHE_ZONES, CARREFOURS, cleAnnexe, paquetAnnexe, coupePres, paquetMetier, paquetPres, PRES, type PresCat, CHARGES_MAX, LIEE, LOIN_M, nomPaquet, NIVEAU, PARENT, porteEntre, porteEnVue, porteProche, PAIRE, PORTES, porteVers, rangEn, revAires, sansMurs as estSansMurs, VUE_M, ZONES, type ZoneCat, type ZoneSim } from '@shared/zones';
 import type { BoxShape, SolidShape } from '@shared/world';
@@ -18,6 +18,7 @@ import { cacherArbres } from './masque';
 import { derriere, horsChamp, monterCopies, type Copies } from './inst';
 import { MARGE_VOILE, partPortee, reculDe, voilee } from './recul';
 import { cachee, horsAxe, masquee, profondeurDe, traversDe, type Boite } from './ecran';
+import { devantPorche, pasVu, plageVue, vusDuPorche, type Tranche } from './porche';
 import { approche, avancer, chemin, cycleNeuf, distancePorte, REGLES, retenue, type Cycle, type Entree } from './cycle';
 import { hypot } from '@shared/maths';
 import { COTES, type PorteBarree } from '@shared/portes';
@@ -257,6 +258,13 @@ function mailleDe(m: MailleZone, nom: string, g: THREE.BufferGeometry, mat: THRE
 }
 /** T425 : une feuille de sol y perd ses écrans dressés (`solPlat`), hors des lieux à pied. */
 const traiteur = (a: Active, m: MailleZone, mats: MatZone[]) => { const plat = !a.cat.pietons && mats.find(d => d.nom === m.mat)?.base === 'sol'; return <T extends Uint16Array | Uint32Array>(i: T): T => (plat ? solPlat(m.att.position.a, i) : i); };
+/** T1055 : ce qu'on voit d'un maillage par le porche d'une façade d'en face (`porche.ts`) : le nombre de ses indices entiers, les tranches vues qui les suivent, son rang de tracé. */
+interface Vus { tout: number; tranches: Tranche[]; ordre: number }
+function partVue(a: Active, g: THREE.BufferGeometry, ordre: number, transparent: boolean): Vus | null {
+  const c = ZONES.find(z => z.porche?.lieux.includes(a.cat.nom)); if (!c) return null;
+  const i = g.index!.array as Uint16Array, r = vusDuPorche(c, g.attributes.position.array, i, !transparent); if (!r) return null;
+  g.setIndex(new THREE.BufferAttribute(r.idx, 1)); g.setDrawRange(0, i.length); return { tout: i.length, tranches: r.tranches, ordre };
+}
 /** Le chantier : une étape par texture (envoyée à la carte graphique avec ses mipmaps), une par maillage, puis les programmes, puis une image où tout est dessiné à taille nulle. */
 function* chantier(a: Active): Generator<true | void, void, void> {
   const h = hote!, p = a.paquet!, plus = PLUS.get(a.cat.nom);
@@ -288,9 +296,10 @@ function* chantier(a: Active): Generator<true | void, void, void> {
     if (m.coupes) { const d = decouper(m, traiter); g.setIndex(new THREE.BufferAttribute(d.idx.slice(), 1)); a.coupes.push({ g, d }); }
     else g.setIndex(new THREE.BufferAttribute(traiter(m.idx), 1));
     g.computeBoundingSphere(); g.computeBoundingBox(); a.geometries.push(g);
+    const vus = m.modele || m.coupes ? null : partVue(a, g, m.ordre, mat!.transparent);
     if (m.modele) { modeles.set(m.nom, { geo: g, mat: m.mat, ordre: m.ordre, ombre: m.ombre }); yield; continue; }
     // B548 : un nom propre à la zone, jamais celui d'une pièce de la place qu'elle remplace
-    const o = mailleDe(m, `zone-${a.cat.nom}-${m.nom}`, g, mat!); if (m.portee) o.userData.portee = m.portee; if (m.annexe) { o.userData.annexe = m.annexe; o.userData.eteint = !m.nom.startsWith('porte-'); } a.mailles.push(o);
+    const o = mailleDe(m, `zone-${a.cat.nom}-${m.nom}`, g, mat!); if (vus) o.userData.vus = vus; if (m.portee) o.userData.portee = m.portee; if (m.annexe) { o.userData.annexe = m.annexe; o.userData.eteint = !m.nom.startsWith('porte-'); } a.mailles.push(o);
     yield;
   }
   if (p.inst.length) {
@@ -964,17 +973,45 @@ export function portesFermees(): readonly PorteBarree[] {
 function desaxer(a: Active): void {
   const p = hote!.camera.position, c = zones[ici] !== a && horsAxe(a.cat, p.x, -p.z, a.desaxe); if (c !== a.desaxe) { a.desaxe = c; accorder(); }
 }
+/** T1055 : la façade à porche devant laquelle est la caméra, et l'œil dans son repère ; aucune tant que la trame ouvre les murs (`ouvert`). `region` : l'œil est dans la région pour laquelle la part vue de chaque maillage a été triée. */
+const AU_PORCHE = { de: null as ZoneCat | null, s: 0, t: 0, z: 0, region: false }, COINS = new Array<number>(24);
+function situerPorche(x: number, y: number, z: number): void {
+  const q = AU_PORCHE; q.de = null; if (!ecranOn || murOuvert()) return;
+  for (const a of zones) {
+    const c = a.cat, p = c.porche; if (!p || !a.montree) continue;
+    const s = profondeurDe(c, x, y), t = traversDe(c, x, y);
+    if (devantPorche(p, s, t, z, true)) { q.de = c; q.s = s; q.t = t; q.z = z; q.region = devantPorche(p, s, t, z); }
+  }
+}
+const MONDE = new THREE.Matrix4(), POINT = new THREE.Vector3(), PLAGE: [number, number] = [0, 0];
+function cacheParPorche(b: THREE.Box3, m?: THREE.Matrix4): boolean {
+  const { de, s, t, z } = AU_PORCHE;
+  for (let k = 0; k < 8; k++) { POINT.set(k & 1 ? b.max.x : b.min.x, k & 4 ? b.max.y : b.min.y, k & 2 ? b.max.z : b.min.z); if (m) POINT.applyMatrix4(m); COINS[k * 3] = profondeurDe(de!, POINT.x, -POINT.z); COINS[k * 3 + 1] = traversDe(de!, POINT.x, -POINT.z); COINS[k * 3 + 2] = POINT.y; }
+  return pasVu(de!.porche!, s, t, z, COINS);
+}
+/** Des copies (statues, lampadaires) : cachées si aucune n'est vue ; au-delà de COPIES, leur boîte commune décide seule. */
+const COPIES = 64;
+function copiesCachees(o: THREE.InstancedMesh): boolean {
+  if (o.boundingBox && cacheParPorche(o.boundingBox)) return true;
+  const b = o.geometry.boundingBox; if (!b || o.count > COPIES) return false;
+  for (let i = 0; i < o.count; i++) { o.getMatrixAt(i, MONDE); if (!cacheParPorche(b, MONDE)) return false; }
+  return true;
+}
 /** T271, T706 : ce qu'aucun bord de l'image ne montre (dans le dos de la caméra, ou à côté du champ) n'est pas dessiné. Juste avant le tracé,
  *  caméra posée : une image de retard laisserait un trou au bord en tournant vite. */
 export function cadrerZones(): void {
   if (!hote || !zones.some(a => a.montree)) return;
   const cam = hote.camera; cam.updateMatrixWorld();
   let cache: Active | null = null; for (const a of zones) if (masquee(a.cat, cam.position.x, -cam.position.z)) cache = a;
-  for (const a of zones) if (a.montree && (a.cycle.etat === 'ouverte' || a.cycle.etat === 'dedans')) for (const o of a.mailles) {
+  situerPorche(cam.position.x, -cam.position.z, cam.position.y);
+  for (const a of zones) if (a.montree && (a.cycle.etat === 'ouverte' || a.cycle.etat === 'dedans')) for (let porche = AU_PORCHE.de?.porche?.lieux.includes(a.cat.nom), j = 0; j < a.mailles.length; j++) {
+    const o = a.mailles[j], vus = o.userData.vus as Vus | undefined, part = porche && AU_PORCHE.region ? vus : undefined;
+    // la part vue, après la façade qui en couvre presque tout : sous un demi-rang, l'ordre de l'opaque ne change que le nombre de pixels peints deux fois
+    if (vus) { PLAGE[0] = 0; PLAGE[1] = vus.tout; if (part) plageVue(AU_PORCHE.de!.porche!, AU_PORCHE.s, AU_PORCHE.t, AU_PORCHE.z, part.tranches, PLAGE); o.geometry.setDrawRange(PLAGE[0], PLAGE[1]); o.renderOrder = vus.ordre + (part && !(o.material as THREE.Material).transparent ? 0.5 : 0); }
     if (o.userData.tue || o.userData.mobile) continue;
     // T709 : derrière les immeubles d'un coin, tout un lieu, ou la vue lointaine qui le remplace
     if (cache && (cache === a || cache.cat.remplace.includes(o.name))) { o.visible = false; continue; }
-    const b = o instanceof THREE.InstancedMesh ? o.boundingBox : o.geometry.boundingBox; o.visible = o.userData.loin !== true && !derriere(cam, b) && (o.castShadow || !horsChamp(cam, b));
+    const copies = o instanceof THREE.InstancedMesh, b = copies ? o.boundingBox : o.geometry.boundingBox; o.visible = o.userData.loin !== true && !(part ? !PLAGE[1] : porche && b && (copies ? copiesCachees(o) : cacheParPorche(b))) && !derriere(cam, b) && (o.castShadow || !horsChamp(cam, b));
   }
 }
 /** À chaque image, avant le rendu : une tranche de chantier. `envoi` (T196) : un paquet photo ou personnes vient d'envoyer des

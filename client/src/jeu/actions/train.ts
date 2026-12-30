@@ -51,8 +51,9 @@ let dernierOn = false;
 let dernierePhase = '';
 
 function majHud(): void {
-  const { montree, dedans, presQuai, enTrajet, cycle, retourDans } = etatTrain();
-  const attenteQuai = !enTrajet && !dedans && presQuai && !cycle.aQuai;
+  const { montree, gare, dedans, presQuai, enTrajet, cycle, retourDans } = etatTrain();
+  const aQuaiIci = gare === 'lazare' ? cycle.aQuai : cycle.aQuaiCardinet;
+  const attenteQuai = !enTrajet && !dedans && presQuai && !aQuaiIci;
   const on = montree && (dedans || attenteQuai);
   if (on !== dernierOn) {
     dernierOn = on;
@@ -60,7 +61,8 @@ function majHud(): void {
   }
   if (!on) return;
 
-  const phaseAff = attenteQuai ? 'attente' : cycle.phase;
+  const estAlerte = cycle.phase === 'alerte' || cycle.phase === 'alerteCardinet';
+  const phaseAff = attenteQuai ? 'attente' : estAlerte ? 'alerte' : cycle.phase;
   if (phaseAff !== dernierePhase) {
     dernierePhase = phaseAff;
     hud.dataset.phase = phaseAff;
@@ -68,8 +70,8 @@ function majHud(): void {
 
   let texte = '';
   if (attenteQuai) texte = t('trainAttenteQuai', { s: retourDans });
+  else if (estAlerte) texte = t('trainFermeture');
   else if (cycle.phase === 'embarquement') texte = t('trainDepartDans', { s: cycle.secondes });
-  else if (cycle.phase === 'alerte') texte = t('trainFermeture');
   else if (cycle.phase === 'aller') texte = t('trainEnRoute', { s: cycle.secondes });
   else if (cycle.phase === 'terminus') texte = t('trainTerminus', { s: cycle.secondes });
   else texte = t('trainRetour', { s: cycle.secondes });

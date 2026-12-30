@@ -226,8 +226,8 @@ describe('T263 — qui suit la règle', () => {
 describe('T263 — branchement (lu dans le source : le rendu ne se charge pas sans navigateur)', () => {
   it('rendu : la règle est décidée à chaque image, caméra posée, juste avant le tracé', () => {
     const l = lire('../src/jeu/rendu.ts').split('\n'), i = l.findIndex(x => /^\s*regarderDevant\(/.test(x));
-    expect(l[i].trim()).toBe('regarderDevant(camera, dt, renderer.domElement.width, renderer.domElement.height); jumeler(renderer, camera, scene);');
-    expect(l[i + 1].trim()).toBe('renderer.render(scene, camera);');
+    expect(l[i].trim()).toMatch(/^regarderDevant\(camera, dt, renderer\.domElement\.width, renderer\.domElement\.height\); cadrerZones\(\);(\s*\/\/.*)?$/);   // T1055 : les lieux se cadrent sur la trame de cette image
+    expect(l[i + 1].trim()).toBe('jumeler(renderer, camera, scene);'); expect(l[i + 2].trim()).toBe('renderer.render(scene, camera);');
     expect(l.filter(x => /^\s*regarderDevant\(/.test(x)).length).toBe(1);
   });
   it('monde : voitures et personnes (foules comprises, posées par `people`) reçoivent la scène par le relais', () => {

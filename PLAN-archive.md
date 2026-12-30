@@ -12,6 +12,10 @@ dans nos T20 (coup de pied), T19 (riposte), T16 (détails) et T17 (conduite au j
 Dans le texte des rangées `-main`, les numéros sont ceux de `main` d'avant la fusion.
 
 ## Done (one line per merged task, newest first)
+- 30 déc. : T1055 (Colonnade ; ferme B1482), devant la Colonnade du Louvre, `carree` et `louvre` ne se dessinent plus que par ce que montre le porche, à image égale. Mesures : `PROGRESS.md`, « T1055 (Colonnade) ». Non vérifiés : iPhone, `regression`, `multi`, `perf`.
+- 30 déc. : T1054 (mesure de fluidité), temps par image d'`arts` à `notredame` contre des lieux jugés fluides, rien de corrigé. Suite : T1055 (Colonnade).
+- 30 déc. : T824, T825, T826 (PR 394), `pontneuf`, `orfevres` et `notredame`, du Pont Neuf à Notre-Dame. Reste : B1464, T993 (façades en double), iPhone.
+- 30 déc. : T1040 à T1043, outils des devantures simples (aperçu d'une façade seule, contrôle court d'un quartier, arbre neuf prêt en une commande, essai qui se remet) et 8 rue d'Amsterdam dessiné avec eux : environ 16 min pour un agent seul, contre 147 en moyenne. Aucun essai de rendu, rien vu sur iPhone.
 - 30 déc. : T1034, suites de la relecture de la PR #407 : les passants des lieux ne marchent plus ni ne restent dans les vélos et scooters garés, pignons lointains alternés selon le rang dans la rangée, B537 rouvert. Aucun essai de rendu.
 - 30 déc. : T1026, passants et trajets : une file ou une bagarre se contourne, un suiveur ne colle plus à son meneur, frappé ou étreint en trottinette on en descend, pas de MONTER au sprint. Vu en jeu ; aucun essai de rendu.
 - 30 déc. : T1023, personnages et foule : pieds de la foule, mêlée de plus de six, descente de la margelle des bassins, bancs de pierre. Vu en jeu ; aucun essai de rendu.
@@ -25,6 +29,7 @@ Dans le texte des rangées `-main`, les numéros sont ceux de `main` d'avant la 
 - 30 Dec: T900 (PR #373, relue), T901 : rue Tronchet en HD, six boutiques (Café Madeleine, Croizel, Saint Jamais, Centrale d'Optique, Cuvex, Caramel).
 - 30 Dec: T769, T770 (merged; no fresh-eyes review), `numeros/` wired at `havre`, `pepiniere`, `amsterdam`, and the survey of 59 shop fronts around gare Saint-Lazare. Went on with T971, then T972.
 - 30 déc. : T783, T785, T787, T789 (PR #374 et #383, relues), l'esplanade puis l'hôtel des Invalides, à pied depuis le pont de la Concorde. Non vérifiés : iPhone, `regression`, `multi`, `ab`, `perf`. Serveur à redéployer (niveau 19). Reste : B1262, pilastres lisses du flanc du Dôme.
+- 30 Dec: T924–T945 (PR #408, reviewed on foot, then fixed once; fix images looked at by the orchestrator, not reviewed again), boulevard des Capucines to boulevard Montmartre. The rest of the Grands Boulevards is paused by the owner. Open: B1499, B1500.
 - 30 Dec: T930 (PR #375 reviewed with fresh eyes, then PR #387: images looked at by the orchestrator, not reviewed again), the Tuileries funfair redrawn, then made cheap again. Not verified: iPhone, `regression`, `multi`, `perf`.
 - 30 Dec: T991, T992 (images looked at by the orchestrator; fresh-eyes review after the merge), `opera`'s newsstand no longer a 23 m block, doubled walls of rue La Fayette dropped, red shop front of rue Halévy clean, `georgev`'s two one-storey pieces back to their height. Closed: B1310, B1440, B1442, B1470. Not verified: iPhone, frame time, rendering suites. Open: B1473.
 - 30 Dec: T990 (images looked at by the orchestrator), the two defects T961 had added to `elysees`, found by the review of PR #384. Open: B1470.
@@ -690,6 +695,10 @@ The owner asked (17 Dec) for one long autonomous night session to finish every t
 
 | ID | Task | Status | Owner | Notes |
 |---|---|---|---|---|
+| T1040 | **Aperçu d'une façade seule, sans rebâtir le lieu ni lancer le jeu** (couleurs, lettres, forme), avec poids et règles `t553` du numéro | done | builder | `npm run apercu -- <lieu> <fichier>` ; usage et limites : `devantures.md`, « L'aperçu ». Verdicts et triangles vérifiés contre de vrais bâtis de `havre` (111, 119, 013). Reste : l'essai chronométré (T1042). Limites : octets et reste du lieu approchés, ni voisines ni nuages, `havre`, `pepiniere` et `amsterdam` seulement |
+| T1041 | Captures et contrôles d'un dessinateur : capture fiable et plus courte, un seul contrôle court du quartier, T722 lit `numeros/` | done | builder-gameplay | `--devanture <lieu>` : 37 s sur `havre`. Capture `--net` nette (avant : 0,75 point par pixel sur toutes les vues), délai 10 min, message d'échec clair ; 162 → 135 s, avec `--seul` 94 → 93 s. T722 lit les textes des numéros. Reste : départ du jeu (B1507). Détail : PROGRESS |
+| T1043 | **Frottements d'un dessinateur de devanture ôtés** : arbre neuf, bande de ciel, réserve de leurres, bâti qui se remet | done | builder-gameplay | `npm run arbre -- <lieu>` : 5,5 s. Aperçu : la corniche commune reste. `planche_aveugle.py --reserve`, refus des vues sombres, trop masquées, ou de moins de 4 leurres. `lieu.py --essai` / `--remettre`. Paquets inchangés. Limites : le script ne voit ni camion ni nom oublié ; la réserve de la gare est hors de Git, elle part avec la session. Détail : PROGRESS |
+| T1042 | Essai chronométré : une devanture neuve de bout en bout avec T1040 et T1041 | done | builder-devanture-simple | 8 rue d'Amsterdam (`amsterdam` v19). 9 min 49 puis 6 min de corrections, un agent seul, petit lieu ; avant : 147 min en moyenne. Premier témoin « aucun » (vitres claires, mauvais leurres), second : reconnue, sûr. Reste au dessin : grille trop claire, crème trop jaune. **Cache de construction abandonné** : un seul bâti par tour (80 s), il ne vaut pas ses 220 lignes. Frottements : T1043 |
 | T504 | **Louvre, delivery 2: the loop** place, Rivoli, Rohan, courtyard, quays: `louvre.md` | done | builder-visual | Not seen: iPhone, frame time. Left: B876, B882, B883 |
 | T506 | **Louvre: fixes of review 2** (14 points): `louvre.md` | done | builder-visual | Not seen: iPhone, frame time, night. Left: B876, B886 |
 | T410 | **The crêpe queue stops standing body to body** (B639) | done | builder-gameplay | 1.35 m ± 0.15, offset, heading, move up in turn; closest standing 0.70 → 1.13 m. Not seen on iPhone; no rendering suite. B780 |
@@ -2120,3 +2129,11 @@ Ses mots : garder ce qui demande beaucoup de travail, faire tout de suite ce qui
 | B1460 | (T980) Dame aux pigeons : index tendu peu lisible (gant bas, à la hanche), `caracteres/pigeons.ts` | Faite (T1033, 30 déc.) : la main de la dame aux pigeons monte à l'épaule |
 | B1296 | (T824) neighbouring river sheets overlap, banks differ: flicker? | Déjà réglée (T1033, 30 déc.) : aucune surface d'eau doublée entre lieux de la chaîne |
 | B1120 | (T580) Night at the Louvre: never looked at (courtyard, shop windows, quays) | Déjà réglée (T1033, 30 déc.) : les lieux ferment déjà la nuit |
+
+## Tâches fusionnées (T824 à T826, PR 394 ; déplacées de `PLAN.md` le 30 déc.)
+
+| ID | Task | Status | Owner | Notes |
+|---|---|---|---|---|
+| T825 | `orfevres`: quai des Orfèvres, Palais, Sainte-Chapelle | done | builder | v13, niveau 21, corrigée après relecture ; raccords faits ; reste façades en double (T993), iPhone ; fluidité : comme T824 |
+| T826 | `notredame` | done | builder | v11, niveau 21, bouts ouverts, raccord (i) fait ; 59 349 triangles, au-dessus des 95 % visés (57 000), sous la règle de 60 000 ; reste commerces, raccord (ii), façades en double (T993), iPhone ; fluidité : comme T824 |
+| T824 | `pontneuf`: Pont Neuf, place Dauphine | done | builder | v11, niveau 21, corrigé ; reste B1464, iPhone : `lieux/pontneuf.md` ; fluidité (`arts` et `colonnade` aussi) mesurée après la fusion de la PR 394, un défaut donne une PR dédiée (propriétaire, 30 déc.) |
