@@ -2,16 +2,17 @@
 Vu sur les photos Panoramax du 23 juil. 2025 et du 15 oct. 2026, regardées seulement. Jeu : « okapi » (table des marques) ; lettres et affiche à nous.
 
   police : « okapi » en bas de casse, blanc, trait égal demi-gras, panses carrées à coins très ronds, hampes hautes ; au milieu du bandeau, sur chaque baie
-  couleurs : bandeau bleu roi, menuiseries et soubassement gris moyen, piles de pierre crème, entrée sombre
+  couleurs : bandeau bleu ardoise, vitres sombres à reflets, menuiseries et soubassement gris moyen, piles de pierre crème, entrée sombre
   forme en gros : deux baies entre piles : à gauche affiche, entrée à grille, vitre étroite ; à droite une grande vitre en trois ; bandeau bleu au-dessus de chacune
   enseigne sur la rue : petit drapeau bleu « okapi » sur la pile de droite
-  signes distinctifs : l'affiche sombre à noms blancs et rond de couleurs derrière la vitre de gauche, la grille de l'entrée"""
-import boutiques as BO
+  signes distinctifs : l'affiche sombre à noms blancs et rond de couleurs derrière la vitre de gauche, la grille de l'entrée
+
+Vitres : l'ancien intérieur (fanions, bonshommes, voilier : rien de tel sur la vraie) est remplacé par un fond sombre uni portant les reflets (T1042, tour 2)."""
 from devantures_outils import Panneau, aplat, drapeau, uni
 
 LIEU = 'amsterdam'
 CLE = 'am-okiliam'
-BLEU, BLANC, GRIS, PIERRE, NUIT = (36, 80, 168), (246, 246, 244), (108, 112, 116), (222, 214, 196), (20, 22, 32)
+BLEU, BLANC, GRIS, PIERRE, NUIT = (74, 108, 166), (246, 246, 244), (108, 112, 116), (222, 214, 196), (20, 22, 32)
 E = 0.21                                                                           # trait, en hauteurs d'œil
 ZS, ZH, ZF = 0.5, 2.65, 3.35                                                       # haut du soubassement, des glaces, du bandeau
 
@@ -49,7 +50,20 @@ def mot(t, x, z, h, texte, c, esp=0.2):
 
 
 def enseigne():
-    t = Panneau(1.7, ZF - ZH, 96, BLEU); mot(t, 0.85, 0.235, 0.31, 'okapi', BLANC); return t.fini()
+    """Le caisson du nom : un liseré clair en haut, une ombre en bas, et l'ombre portée des lettres en relief."""
+    t = Panneau(1.7, ZF - ZH, 96, BLEU); t.rect(0, 0.66, 1.7, 0.7, (120, 150, 200)); t.rect(0, 0, 1.7, 0.05, (34, 52, 92))
+    mot(t, 0.875, 0.2, 0.31, 'okapi', (26, 40, 76)); mot(t, 0.85, 0.235, 0.31, 'okapi', BLANC); return t.fini()
+
+
+def reflets():
+    """Ce que les glaces sombres renvoient (photo) : un peu de ciel, les toits et les fenêtres d'en face ; rien de l'intérieur."""
+    t = Panneau(3.0, ZH, 28, (50, 57, 59)); t.rect(0, 1.9, 3.0, ZH, (142, 158, 170))
+    for x, l, z in ((0.0, 0.8, 2.12), (0.8, 0.55, 2.3), (1.35, 0.95, 2.03), (2.3, 0.7, 2.22)):
+        t.rect(x, 0.95, x + l - 0.02, z, (108, 103, 92)); t.rect(x + 0.05, z, x + l - 0.08, z + 0.09, (78, 84, 90))
+        for i in range(int((l - 0.1) / 0.22)):
+            for h in (1.08, 1.4, 1.72): t.rect(x + 0.1 + 0.22 * i, h, x + 0.19 + 0.22 * i, h + 0.2, (58, 62, 64))
+    t.rect(0, 0.95, 3.0, 1.0, (130, 124, 110))
+    return t.fini()
 
 
 def petite():
@@ -76,8 +90,8 @@ def grille():
 
 
 def images():
-    r = {'amsterdam008-' + n: uni(c) for n, c in (('bleu', BLEU), ('gris', GRIS), ('pierre', PIERRE), ('ombre', (186, 174, 152)))}
-    r.update({'amsterdam008-nom': enseigne(), 'amsterdam008-drapeau': petite(), 'amsterdam008-affiche': affiche(), 'amsterdam008-grille': grille()})
+    r = {'amsterdam008-' + n: uni(c) for n, c in (('cote', (80, 114, 172)), ('gris', GRIS), ('pierre', PIERRE), ('ombre', (186, 174, 152)))}
+    r.update({'amsterdam008-nom': enseigne(), 'amsterdam008-drapeau': petite(), 'amsterdam008-affiche': affiche(), 'amsterdam008-grille': grille(), 'amsterdam008-reflets': reflets()})
     return r
 
 
@@ -97,7 +111,7 @@ def vitre(F, a, b, meneaux=()):
 def bandeau(F, a, b, H):
     """Le bandeau bleu en trois panneaux, le nom sur celui du milieu, en saillie ; la pierre au-dessus."""
     m = (a + b) / 2
-    aplat(F, a, b, ZH, ZF, 0.10, 'amsterdam008-bleu'); F.mur(m - 0.85, m + 0.85, ZH, ZF, 0.13, 'amsterdam008-nom')
+    aplat(F, a, b, ZH, ZF, 0.10, 'amsterdam008-cote'); F.mur(m - 0.85, m + 0.85, ZH, ZF, 0.15, 'amsterdam008-nom'); F.bloc(m - 0.85, m + 0.85, 0.10, 0.15, ZH, ZF, (24, 36, 70), 'gdb')
     for x in (a, m - 0.9, m + 0.86, b - 0.04): gris(F, x, x + 0.04, ZH, ZF, 0.135)
     gris(F, a, b, ZH - 0.06, ZH, 0.11); aplat(F, a, b, ZF, H, 0.09, 'amsterdam008-pierre')
 
@@ -105,9 +119,7 @@ def bandeau(F, a, b, H):
 def devanture(F, s0, s1, H):
     k = (s1 - s0) / 6.5; X = lambda m: s0 + m * k
     A, B = (0.2, 3.65), (4.05, 6.25)
-    q = BO.BOUTIQUES[CLE]; fond, sol, mur, P = BO.garnir(q); prof = BO.PROF[q['rang']]; F.boite(X(A[0]), X(B[1]), 0.05, ZH, prof, fond, sol, mur)   # la pièce d'avant
-    j = 0
-    for a, b in ((A[0], 1.45), (2.7, A[1]), B): j = F.etaler(X(a), X(b), ZS, prof, P, q['rang'], j)
+    for a, b in (A, B): F.mur(X(a) - 0.1, X(b) + 0.1, 0.0, ZH + 0.2, -0.55, 'amsterdam008-reflets')   # le fond sombre : les reflets, à la place de l'ancien intérieur
     for a, b in ((0, A[0]), (A[1], B[0]), (B[1], 6.5)): pile(F, X(a), X(b), H)
     vitre(F, X(A[0]), X(1.45)); F.mur(X(0.6), X(1.4), ZS, ZH, 0.02, 'amsterdam008-affiche')
     F.mur(X(1.45), X(2.7), 0.0, ZH, 0.02, 'amsterdam008-grille')

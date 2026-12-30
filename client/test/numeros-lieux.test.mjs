@@ -465,11 +465,10 @@ import json, sys
 sys.path[:0] = [sys.argv[1] + '/commun', sys.argv[1] + '/../map']
 from unittest.mock import MagicMock
 import numeros.amsterdam_008 as N
-N.BO = MagicMock(); N.BO.garnir.return_value = (0, 0, 0, ()); N.BO.PROF = MagicMock()
 drapeaux = []
 N.drapeau = lambda F, s, z, nom, l, h, *a, **k: drapeaux.append((l, h, N.images()[nom][0].shape[1::-1]))
 images = N.images()
-F = MagicMock(); F.etaler.return_value = 0
+F = MagicMock()
 N.FACADES['am-okiliam'](F, 20.0, 26.5, 4.0)
 print(json.dumps(dict(noms=[(*c.args[:4], images[c.args[5]][0].shape[1::-1]) for c in F.mur.call_args_list if c.args[5] == 'amsterdam008-nom'], drapeaux=drapeaux)))`;
 
