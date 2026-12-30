@@ -287,7 +287,7 @@ La méthode est dans `devantures.md` (« Autre lieu que `vignon` ») ; le tri de
 - **Largeur et plafond de triangles** de chaque clef (ce que coûte sa devanture d'aujourd'hui, intérieur compris) : `banque` 6,6 m, 113 ; `isaure` 4,1 m, 120 ; `mandarine` 13,5 m, 193 ; `carolombe` 13,7 m, 384 ; `lynx` 10,8 m, 266 ; `calendule` 6,8 m, 224 ; `croquignole` 10,2 m, 274 ; `morganelle` 7,3 et 7,2 m, 456 ; `frenac` 12,6 m, 288 ; `frenac2` 15,4 m, 230 ; `geodix` 9 m, 166 ; `marteau` 8 m, 162 ; `flambelle` 9 m, 192 ; `marquis` 11 m, 266 ; `buffet` 10,4 m, 232 ; `broche` 7,6 m, 186 ; `banque2` 12 m, 168 ; `morillard` 11,4 m, 386 ; `crousti` 8 m, 190 ; `starbrick` 15,2 m, 283. `morganelle` a deux fronts : le dessin est appelé deux fois.
 - **Sous les arcades de l'hôtel** (20 arcades de 4,6 m, numérotées de 0 à 19 de gauche à droite, vues de la cour) : `painjour` 2 et 3, `pharmacie` 4 et 5, `quai` 10 à 13, `verres` 16 à 19 ; libres : 0, 1, 6 à 9, 14, 15. Un seul appel par boutique, d'axe de pile à axe de pile, `H` = 5,5 m sous la corniche ; `F.arches` donne le début et la fin de chaque vide de 3 m. Le verre est déjà là, 45 cm derrière le nu du mur : ni intérieur ni vitre à dessiner, seulement ce qui est devant (bandeau, plaque, soubassement, drapeau). Une plaque de plus de 3 m passe devant les piles. Plafond : 80 triangles pour `painjour`, 96 pour `pharmacie`, 110 pour `quai` et `verres` (aujourd'hui 20, 36, 56 et 56).
 - **Vrais commerces sans clef en jeu** : un fichier de numéro les ajoute sans toucher à la fiche. Places essayées, libres et bâties (111 et 119 vues en jeu, 105 et 102 non) : 111 `[[-39.5, 133.2], 11]`, 119 `[[-78, 131], 11]`, 105 `[[60, 137.5], 9]` (libre de x = 50 à 99), 102 `[[60.1, 157.8], 3.4]` seulement, entre `broche` et `banque2` ; pour plus large, le dessinateur du 104 raccourcit `broche` par sa `place`. Les quatre ensemble, devanture simple et intérieur de série : +126 triangles dans le paquet, −198 au pire endroit (les fenêtres du rez-de-chaussée partent), +3 924 octets, +0,2 Mio. Plafond : 40 triangles de plus que le mur, donc à mesurer par `check -- --lieu havre` avant et après.
-- **Deux lieux, un fichier** : `marquis` (11 m) avec `am-marquisam` d'`amsterdam` (6,2 m) ; `starbrick` (15,2 m) avec `starbrick` de `pepiniere` (4 m). L'assembleur rebâtit les deux lieux.
+- **Deux lieux, un fichier** : `marquis` (11 m) avec `am-marquisam` d'`amsterdam` (6,2 m) ; `starbrick` (15,2 m) avec `starbrick` de `pepiniere` (15,2 m aussi depuis T971). L'assembleur rebâtit les deux lieux.
 
 **Budget mesuré** (`node test/lieu.mjs havre`, 29 déc.) :
 
@@ -295,6 +295,7 @@ La méthode est dans `devantures.md` (« Autre lieu que `vignon` ») ; le tri de
 |---|--:|--:|--:|--:|--:|
 | Plafond | 2 097 152 | 1 600 000 | 60 000 | 24 Mio | 44 (exception) |
 | v25 en ligne | 2 014 092 | 1 505 482 | 59 591 | 21,2 | 44 |
+| **v26, les 21 numéros (T971)** | 2 056 800 | 1 538 111 | 58 072 | 23,3 | 44 |
 | Rebâti sans fichier de numéro | 2 010 304 | 1 502 579 | 59 552 | 21,2 | 44 |
 | Rebâti, les 24 clefs vides | 1 850 320 | 1 383 050 | 54 771 | 20,5 | 44 |
 
@@ -303,3 +304,12 @@ La méthode est dans `devantures.md` (« Autre lieu que `vignon` ») ; le tri de
 - Triangles à gagner sans rien changer à l'image : presque rien, 38 de surface nulle et 32 en double exact dans `havre-volumes2`. 433 autres sont dos à dos (`havre-mobilier2` 224, `havre-pierre-a` et `-b` 120, portes 88, `repli-feuilles` 1) : à regarder avant d'y toucher. Rien n'a été retiré.
 - **L'assembleur** : rebâtir `havre`, même sans aucun numéro, change déjà 21 pièces sur 222 par rapport à la v25 en ligne. Aucune devanture ; mais 7 petits solides posés autrement (1 potelet, 1 corbeille, 5 bornes, déplacés de 2 m au plus) : vérifier qu'aucun ne tombe sur une voiture garée ou devant une vitrine.
 - **Deuxième vague**, budgets des lieux rebâtis : `pepiniere` 53 676 triangles au pire, 1 622 976 octets, 21,8 Mio ; `amsterdam` 49 490, 1 617 404 octets, 20,9 Mio.
+
+## T971 : paquet v26, 21 numéros redessinés d'après photos (30 déc. 2026)
+- **Dessinés** : 100, 101, 102, 104, 105, 107, 108-110, 109, 111, 113-115, 117 et 119 rue Saint-Lazare ; 2 rue d'Amsterdam (angle du 106) ; 1, 6, 9, 10, 11, 12 et 13 rue du Havre ; 43 rue Pasquier. Un fichier chacun dans `tools/lieux/commun/numeros/`. Avec lui : `pepiniere` v18, `amsterdam` v18, annexes `havre-pepiniere-v9` et `pepiniere-havre-v8`.
+- **Reste pour la suite** : 40 352 octets, 61 889 téléchargés, 1 928 triangles, 0,7 Mio de textures. Presque plus de textures : une devanture de plus réemploie des images.
+- **Autocars du bout de rue Saint-Lazare, à l'est** : reculés de 30 m (x = 84 de la fiche). À x = 54 ils cachaient les 100, 101, 102 et 105. La barrière basse reste au même endroit : à pied on s'arrête devant elle, les 100 et 101 se voient de biais, par-dessus.
+- **Solides déplacés par la reconstruction** (v25 contre v26) : quatre bornes et une corbeille, de 2,4 m au plus ; une borne, un potelet et deux corbeilles en moins ; la jardinière du 111 remplacée ; six solides neufs, les jardinières et terrasses des arcades. `vie-solides` : aucune voiture ni passant dedans.
+- **Commerces ajoutés à la fiche** : `beykoz` et `otocos` seulement (26 en tout) ; les autres boutiques neuves sont posées par `LIGNES` dans leur fichier de numéro.
+- **À confirmer** : 102 (façade nouvelle non vue, couleurs supposées), 107 (aucune photo de face), 111 (photo de 2018), arcades de l'hôtel (pharmacie et boulangerie vues de loin). Pas dessinés : BRED au 1 et Proman au 9 rue du Havre.
+- **Limites** : B1451 (pierre nue du 43 rue Pasquier vue de `havre`). Aucun test de rendu, temps d'image non mesuré, rien vu sur iPhone, ni de nuit.
