@@ -1,6 +1,6 @@
 {
  "paquet": {
-  "version": 32,
+  "version": 33,
   "constructeur": "brouillon",
   "releve": {
    "bbox": [
@@ -1891,6 +1891,45 @@
     "demi": 3.9,
     "haut": 3.53,
     "drapeau": 3.65
+   },
+   {
+    "cle": "lainiers",
+    "metier": "vetements",
+    "auto": true,
+    "variante": 7,
+    "version": 1,
+    "x": -14.3,
+    "y": 927.15,
+    "nx": 1.0,
+    "ny": -0.0,
+    "demi": 6.15,
+    "haut": 2.942
+   },
+   {
+    "cle": "savonine",
+    "metier": "beaute",
+    "auto": true,
+    "variante": 0,
+    "version": 1,
+    "x": -14.3,
+    "y": 889.6,
+    "nx": 1.0,
+    "ny": -0.0,
+    "demi": 2.4,
+    "haut": 2.918
+   },
+   {
+    "cle": "edensquare",
+    "metier": "vetements",
+    "auto": true,
+    "variante": 8,
+    "version": 1,
+    "x": 15.305,
+    "y": 915.8,
+    "nx": -0.959259,
+    "ny": -0.282527,
+    "demi": 3.961,
+    "haut": 2.78
    }
   ],
   "pres_coupe": {
@@ -1917,7 +1956,7 @@
    "octets_en_plus": 51200
   }
  },
- "sha256": "44ee8fa018104c088e4c513be70d90d18d42098ad9cc7c498e89f3677caaf291",
+ "sha256": "3e0ab4a7cb7e94229a07e0884d7d33e7b6450d18004b7b64cec6419c240c11ee",
  "annexes": {
   "tronchet-mathurins-v4.txt": "a005358026d32158302187372011ecd0f1135f5953665ed281364e29538d2d04",
   "tronchet-vignon-v5.txt": "551863c963a35ca00b53958326a61e3e9b7c9713e2331bf5c95ee4ebc86152a0",
@@ -1938,6 +1977,9 @@
   "tronchet-pres-jacadabra-v2.txt": "99812b9bb3a187f41bdac68461b1abc22acf0d81c589fb66d49628d46b22f73f",
   "tronchet-pres-dimanche-v1.txt": "746cf71d7930be638c1d8fe1c9a6b1486bfad2b8d75398da0346800d34c8673f",
   "tronchet-pres-tourmaline-v1.txt": "c2666854c40dc6faf895726cdff50a4b377e3f8aaf3ec1611e32f3af917509ee",
-  "tronchet-pres-artus-v1.txt": "98e75245c1eb471382b50c3912e2710e8704773b76cd0b86af8a720f4e4448e8"
+  "tronchet-pres-artus-v1.txt": "98e75245c1eb471382b50c3912e2710e8704773b76cd0b86af8a720f4e4448e8",
+  "tronchet-pres-lainiers-v1.txt": "6ff3b0720a2699f4ca16d3bf7bcc04311141cb3ebc72060913c13c2ddb902220",
+  "tronchet-pres-savonine-v1.txt": "5815ed4a5e65f63a54034dea4c830b28f2d338d74d2ce1739ab9521078965b53",
+  "tronchet-pres-edensquare-v1.txt": "b6b9ae22084d0642090b5e19114b854ef82337fb44156115f74f8c65ab656171"
  }
 }

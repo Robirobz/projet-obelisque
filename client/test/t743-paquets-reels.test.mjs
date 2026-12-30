@@ -13,6 +13,7 @@ import { OSM_REF } from '@shared/map-data';
 import { buildLointain } from '../src/lointain';
 import { ciel, HAZE } from '../src/decor/ciel';
 import { SH } from '../src/soleil';
+import { autos } from './pres-auto.mjs';
 import { comparer } from './lumiere-attendue.mjs';
 
 vi.mock('three', async original => ({ ...await original(), PMREMGenerator: class { fromEquirectangular() { return { texture: {} }; } dispose() {} } }));
@@ -64,7 +65,7 @@ it.each(CAS.map(c => [`${c.z.nom} ${c.p.cle}`, c]))('%s', async (_n, { k, z, p }
   const x = p.x + 4 * p.nx, y = p.y + 4 * p.ny, E = () => etatZones()[k];
   const P = () => E().pres.find(q => q.cle === p.cle);
   viserZones(k, -1); for (let i = 0; i < 6000 && !P().montree; i++) await image1(x, y);
-  expect(E().pres.find(q => q.cle === p.cle)).toMatchObject({ montree: true, raison: '', appels: 3 });
+  expect(E().pres.find(q => q.cle === p.cle)).toMatchObject({ montree: true, raison: '', appels: autos(z.nom).has(p.cle) ? 2 : 3 });      // T992 : posée toute seule, elle garde la glace de la simple : un appel de moins
   const s = texte(nomPaquet(paquetPres(z.nom, p))), q = lirePaquet(await decompresser(deBase64(s)), paquetPres(z.nom, p), s.length), miennes = []; scene.traverse(o => { if (o.isMesh && o.name.startsWith(`zone-${z.nom}-pres-${p.cle}-`)) miennes.push(o); });
   const dedans = miennes.filter(o => o.name.includes('dedans')), autres = miennes.filter(o => !o.name.includes('dedans')); expect(dedans).toHaveLength(1); expect(miennes).toHaveLength(q.mailles.length);
   const { geometry: g, material: m } = dedans[0], n = q.mailles.find(b => dedans[0].name.endsWith(b.nom)).att.normal.a;
@@ -85,7 +86,7 @@ it.each(CAS.map(c => [`${c.z.nom} ${c.p.cle}`, c]))('%s', async (_n, { k, z, p }
     const A = comparer(q.mailles.find(b => dedans[0].name.endsWith(b.nom)), masque[0], p, L, [gris, gris, gris], () => true, (i, c0) => g.attributes.color.array[3 * i + c0]); expect(A.lus).toBeGreaterThan(300); expect(A.pire).toBeLessThan(0.02);
     A.voile.forEach(([bas, haut], c0) => { expect(sh.uniforms.uVoile.value[c0]).toBeGreaterThan(bas * 0.95); expect(sh.uniforms.uVoile.value[c0]).toBeLessThan(haut * 1.05); });
   }
-  for (const o of autres) expect(o.geometry.attributes.color, o.name).toBeUndefined();
+  if (!autos(z.nom).has(p.cle)) for (const o of autres) expect(o.geometry.attributes.color, o.name).toBeUndefined();      // le châssis d'une pose automatique porte les siennes, livrées avec lui (T992)
   // au loin, la devanture est rendue, et sa matière avec elle (une de plus gardée à chaque arrivée, sinon)
   let rendue = false; m.addEventListener('dispose', () => { rendue = true; });
   for (let i = 0; i < 600 && P().etat !== 'repos'; i++) await image1(x + 100 * p.nx, y + 100 * p.ny);

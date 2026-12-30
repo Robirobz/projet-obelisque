@@ -283,7 +283,7 @@ def gpu(doc): return sum(t['l'] * t['h'] * (t['c'] or 4) for t in doc['tex'])
 def peindre(nom, fiche, chemin, livre, neuf, bati):
     """Pose les photos sur `chemin`, le lieu coupé et sans photo, et écrit `neuf`. Ce lieu-là est la référence : ni octet (sauf `octets_en_plus` de sa coupe, accordé par le propriétaire, T962), ni triangle (`bati` : les siens avant la coupe), ni texture de plus ;
     s'il s'alourdit, on recommence avec moins de texels par mètre, en partant toujours de `DENSITE`. Si `livre`, le paquet en place, porte déjà ces photos-là, `neuf` est lui, et rend False."""
-    regle, l = fiche['paquet']['pres_coupe'], fiche['paquet']['pres']
+    regle, l = fiche['paquet']['pres_coupe'], [p for p in fiche['paquet']['pres'] if not p.get('auto')]
     cedes = [regle['cede']] if isinstance(regle.get('cede'), str) else regle.get('cede', [])
     for c, qui, regle_ in fiches.prises(nom, cedes): raise SystemExit('%s : la feuille %s ne peut pas céder, %s la prend dans ce paquet (`%s` de sa fiche)' % (nom, c, qui, regle_))
     hd = {p['cle']: {f: sha(f) for f in fichiers_hd(nom, p)} for p in l}; doc, b = AN.lire(chemin); places = [{k: p[k] for k in ('cle', 'x', 'y', 'nx', 'ny', 'demi', 'haut')} for p in l]
@@ -300,7 +300,7 @@ def peindre(nom, fiche, chemin, livre, neuf, bati):
 
 def poser_photos(nom, fiche, chemin, neuf, bati, densite, cedes, hd, marque, tenues):
     """Un essai à cette densité : son paquet (`octets`), son `simple.json` (`etat`), la densité trouvée et ce qui dépasse. `tenues` garde d'un essai à l'autre ce qui ne dépend pas de la densité."""
-    regle, l = fiche['paquet']['pres_coupe'], fiche['paquet']['pres']; doc, b = AN.lire(chemin); accorde = regle.get('octets_en_plus', 0)
+    regle, l = fiche['paquet']['pres_coupe'], [p for p in fiche['paquet']['pres'] if not p.get('auto')]; doc, b = AN.lire(chemin); accorde = regle.get('octets_en_plus', 0)
     avant = dict(octets=os.path.getsize(chemin), tri=sum(m['tri'] for m in doc['mailles']), gpu=gpu(doc)); M = {}; neuves = set(); bouts = {}
     noms_cartes, noms_verre = ([m['nom'] for m in doc['mailles'] if m['nom'] in regle['entiers'] and next((q for q in doc['mats'] if q['nom'] == m['mat']), {}).get('tex', {}).get('map') == t] for t in (FEUILLE, 'vitrine'))
     for m in doc['mailles']:

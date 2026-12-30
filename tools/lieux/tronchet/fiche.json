@@ -2,7 +2,7 @@
   "//": "Rue Tronchet (T382, docs/details-haussmann.md). Aire, mâts (Ville de Paris, éclairage public, ODbL), bancs, passages, pavés et fond tenus à la main ; arbres du relevé de la Ville.",
   "rang": 3,
   "paquet": {
-    "version": 32,
+    "version": 33,
     "constructeur": "brouillon",
     "releve": {
       "bbox": [
@@ -1893,6 +1893,45 @@
         "demi": 3.9,
         "haut": 3.53,
         "drapeau": 3.65
+      },
+      {
+        "cle": "lainiers",
+        "metier": "vetements",
+        "auto": true,
+        "variante": 7,
+        "version": 1,
+        "x": -14.3,
+        "y": 927.15,
+        "nx": 1.0,
+        "ny": -0.0,
+        "demi": 6.15,
+        "haut": 2.942
+      },
+      {
+        "cle": "savonine",
+        "metier": "beaute",
+        "auto": true,
+        "variante": 0,
+        "version": 1,
+        "x": -14.3,
+        "y": 889.6,
+        "nx": 1.0,
+        "ny": -0.0,
+        "demi": 2.4,
+        "haut": 2.918
+      },
+      {
+        "cle": "edensquare",
+        "metier": "vetements",
+        "auto": true,
+        "variante": 8,
+        "version": 1,
+        "x": 15.305,
+        "y": 915.8,
+        "nx": -0.959259,
+        "ny": -0.282527,
+        "demi": 3.961,
+        "haut": 2.78
       }
     ],
     "pres_coupe": {
