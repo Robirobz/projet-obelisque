@@ -23,16 +23,17 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 
 | ID | Task | Status | Owner | Notes |
 |---|---|---|---|---|
-| T825 | `orfevres`: quai des Orfèvres, Palais, Sainte-Chapelle | review | builder | v13, niveau 20, corrigée après relecture ; raccords faits ; reste B1471, iPhone |
-| T826 | `notredame` | review | builder | v11, niveau 20, bouts ouverts, raccord (i) fait ; 59 349 triangles, au-dessus des 95 % visés (57 000), sous la règle de 60 000 ; reste commerces, raccord (ii), B1471, iPhone |
-| T821 | Louvre to Notre-Dame (owner, 29 Dec): five chained places, by car along the quay, on foot from the cour Carrée | doing | orchestrator | Rows `rue:` below. `ZONES_PROTO` 20 needed, so closed online until the server is redeployed by hand |
+| T825 | `orfevres`: quai des Orfèvres, Palais, Sainte-Chapelle | review | builder | v13, niveau 21, corrigée après relecture ; raccords faits ; reste B1471, iPhone |
+| T826 | `notredame` | review | builder | v11, niveau 21, bouts ouverts, raccord (i) fait ; 59 349 triangles, au-dessus des 95 % visés (57 000), sous la règle de 60 000 ; reste commerces, raccord (ii), B1471, iPhone |
+| T821 | Louvre to Notre-Dame (owner, 29 Dec): five chained places, by car along the quay, on foot from the cour Carrée | doing | orchestrator | Rows `rue:` below. `ZONES_PROTO` 21 needed, so closed online until the server is redeployed by hand |
 | T822 | `arts`: quai, pont des Arts | review | builder | v13, porte est ouverte (T824) ; `details-arts.md` |
-| T824 | `pontneuf`: Pont Neuf, place Dauphine | review | builder | v11, niveau 20, corrigé, fusionné avec main ; reste B1464, iPhone : `lieux/pontneuf.md` |
+| T824 | `pontneuf`: Pont Neuf, place Dauphine | review | builder | v11, niveau 21, corrigé, fusionné avec main ; reste B1464, iPhone : `lieux/pontneuf.md` |
 | B1455 | **Devantures de la gare, première vague (`havre`)**, ex-T971 : 21 numéros du relevé T770 | review | builder-devanture-simple | `havre` v27, `pepiniere` et `amsterdam` v18. Reste : relecture après fusion, puis T972. Limites : 102, 107, 108-110, 111 et 1 Havre « à confirmer » (`docs/details-havre.md`) ; aucun test de rendu, rien vu sur iPhone |
 | T972 | **Devantures de la gare, seconde vague (`pepiniere`, `amsterdam`)** : rues et relevé T770 (`docs/details-havre.md`) | todo | builder-devanture-simple | Reportée par le propriétaire (29 déc.) : seulement une fois B1455 en ligne. Un dessinateur par numéro |
 | T970 | Compteur de joueurs `/stats` | review | builder | `STATS_CLE` |
 | T823 | `colonnade`: Colonnade, place du Louvre | review | builder | v11, en jeu, relue, corrigée ; reste porte sud ; image et iPhone non mesurés : `docs/lieux/colonnade.md` |
 | T800–T806 | **Grands Boulevards, Opéra to République** (owner, 29 Dec): seven chained places, drafts done; state, order and backlog (B1200–B1218): `docs/lieux/grands-boulevards.md` | doing | | |
+| T874–T883, T886, T893–T899, T902–T929, T935–T939 | `capucines`, `montmartre` | doing | builders | B1240–B1433 (parts) |
 | T846, T847 | `capucines` shops check; `montmartre` drawing 1 | doing | builder | B1222–B1225 |
 | B1160 | Grand Prix, review of PR #349 | review | builder | Merged; not seen on iPhone; detail: `PLAN-archive.md`, `PROGRESS.md` |
 | T740 | `paix`: the other façades | todo | builder-visual | Textures full (`docs/lieux/paix.md`) |
@@ -48,23 +49,18 @@ One row per street being built, kept by its own branch (owner, 28 Dec). Read eve
 
 | Rue | Branche | Fait | Portes (x ; y) et raccord | Touche aussi |
 |---|---|---|---|---|
-| rue:orfevres (quai des Orfèvres, Palais, Sainte-Chapelle) | `claude/brave-brown-jrwdkw` | en jeu (v10) | `orfevres` → `notredame` (2270 ; -360,4) n (0,999 ; -0,034) |  |
-| rue:notredame (parvis et cathédrale) | `claude/brave-brown-jrwdkw` | en jeu (v10) | à pied |  |
-| rue:arts (quai François-Mitterrand, pont des Arts) | `claude/brave-brown-jrwdkw` | en jeu (v12) | `galerie` → `arts` (1110,5 ; -145,7) n (0,994 ; 0,11), voitures ; `arts` → `pontneuf` (1500 ; -63,6) n (0,9672 ; 0,2541) | `galerie`, `louvre` |
+| rue:orfevres (quai des Orfèvres, Palais, Sainte-Chapelle) | `claude/brave-brown-jrwdkw` | en jeu (v13) | `orfevres` → `notredame` (2270 ; -360,4) n (0,999 ; -0,034) |  |
+| rue:notredame (parvis et cathédrale) | `claude/brave-brown-jrwdkw` | en jeu (v11) | à pied |  |
+| rue:arts (quai François-Mitterrand, pont des Arts) | `claude/brave-brown-jrwdkw` | en jeu (v13) | `galerie` → `arts` (1110,5 ; -145,7) n (0,994 ; 0,11), voitures ; `arts` → `pontneuf` (1500 ; -63,6) n (0,9672 ; 0,2541) | `galerie`, `louvre` |
 | rue:colonnade (Colonnade, place du Louvre) | `claude/brave-brown-jrwdkw` | en jeu (v11) | `carree` → `colonnade` (1464,6 ; 53,19) n (0,99305 ; 0,11771), à pied ; `colonnade`, sud vers `pontneuf` (1549,1 ; -36,4) n (0,118 ; -0,993) | `carree` |
-| rue:pontneuf (quai du Louvre, Pont Neuf, Vert-Galant, place Dauphine) | `claude/brave-brown-jrwdkw` | en jeu (v10) | `pontneuf` → `orfevres` (1850 ; -271) n (0,886 ; -0,463) | `arts` |
-| rue:arts (quai François-Mitterrand, pont des Arts) | `claude/brave-brown-jrwdkw` | en jeu (v7) | `galerie` → `arts` (1110,5 ; -145,7) n (0,994 ; 0,11), voitures ; `arts` → `pontneuf` (1500 ; -63,6) n (0,967 ; 0,254) | `galerie`, `louvre` |
-| rue:colonnade (Colonnade, place du Louvre) | `claude/brave-brown-jrwdkw` | en jeu (v10) | `carree` → `colonnade` (1464,6 ; 53,19) n (0,99305 ; 0,11771), à pied ; `colonnade`, sud vers `pontneuf` (1549,1 ; -36,4) n (0,118 ; -0,993) | `carree` |
-| rue:pontneuf (quai du Louvre, Pont Neuf, Vert-Galant, place Dauphine) | `claude/brave-brown-jrwdkw` | hors jeu | `pontneuf` → `orfevres` (1850 ; -271) n (0,886 ; -0,463) |  |
-| rue:orfevres (quai des Orfèvres, Palais, Sainte-Chapelle) | `claude/brave-brown-jrwdkw` | hors jeu | `orfevres` → `notredame` à aligner (2270 ; -360,4 d'un côté, 2262 ; -360,2 de l'autre) |  |
-| rue:notredame (parvis et cathédrale) | `claude/brave-brown-jrwdkw` | hors jeu | voir `rue:orfevres` |  |
-| rue:capucines | `claude/peaceful-carson-rl6lf8` | dessin 1 fait | `garnier` → `capucines` (507 ; 893), n (0,76 ; 0,65), voitures | `garnier` |
-| rue:montmartre | `claude/peaceful-carson-rl6lf8` | relevé et brouillon | `capucines` → `montmartre` (783 ; 1126), n (0,76 ; 0,65), voitures |  |
-| rue:poissonniere | `claude/peaceful-carson-rl6lf8` | relevé et brouillon | `montmartre` → `poissonniere` (1109 ; 1291), n (0,977 ; 0,211), voitures |  |
-| rue:bonnenouvelle | `claude/peaceful-carson-rl6lf8` | relevé et brouillon | `poissonniere` → `bonnenouvelle` (1466 ; 1366), n (0,979 ; 0,203), voitures |  |
-| rue:saintdenis | `claude/peaceful-carson-rl6lf8` | relevé, brouillon, deux arcs | `bonnenouvelle` → `saintdenis` (1797 ; 1416,5), n (0,996 ; 0,091), voitures |  |
-| rue:saintmartin | `claude/peaceful-carson-rl6lf8` | relevé et brouillon | `saintdenis` → `saintmartin` (2128,6 ; 1458), n (0,993 ; 0,121), voitures |  |
-| rue:republique | `claude/peaceful-carson-rl6lf8` | relevé et brouillon | `saintmartin` → `republique` (2550 ; 1553,5), n (0,977 ; 0,215), voitures |  |
+| rue:pontneuf (quai du Louvre, Pont Neuf, Vert-Galant, place Dauphine) | `claude/brave-brown-jrwdkw` | en jeu (v11) | `pontneuf` → `orfevres` (1850 ; -271) n (0,886 ; -0,463) | `arts` |
+| rue:capucines | `claude/peaceful-carson-rl6lf8` | raccordé (T924) | `garnier` → `capucines` (507 ; 893), n (0,76 ; 0,65), voitures | `garnier` |
+| rue:montmartre | `claude/peaceful-carson-rl6lf8` | façades faites | `capucines` → `montmartre` (783 ; 1126), n (0,76 ; 0,65), voitures |  |
+| rue:poissonniere | `claude/peaceful-carson-rl6lf8` | brouillon | `montmartre` → `poissonniere` (1109 ; 1291), n (0,977 ; 0,211) |  |
+| rue:bonnenouvelle | `claude/peaceful-carson-rl6lf8` | brouillon | `poissonniere` → `bonnenouvelle` (1466 ; 1366), n (0,979 ; 0,203) |  |
+| rue:saintdenis | `claude/peaceful-carson-rl6lf8` | brouillon | `bonnenouvelle` → `saintdenis` (1797 ; 1416,5), n (0,996 ; 0,091) |  |
+| rue:saintmartin | `claude/peaceful-carson-rl6lf8` | brouillon | `saintdenis` → `saintmartin` (2128,6 ; 1458), n (0,993 ; 0,121) |  |
+| rue:republique | `claude/peaceful-carson-rl6lf8` | brouillon | `saintmartin` → `republique` (2550 ; 1553,5), n (0,977 ; 0,215) |  |
 
 ## Backlog (not ordered, not started)
 

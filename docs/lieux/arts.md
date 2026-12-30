@@ -14,7 +14,7 @@ Demande du propriétaire, 29 décembre 2026 : « mapper depuis le Louvre jusqu'�
 ## Ce qui est en jeu (v12)
 
 - Porte ouest (1110,5 ; -145,7), au bout est de `galerie`, qui devient un carrefour : `galerie`, `louvre` et `arts` se dessinent ensemble. En ligne : serveur de niveau 18.
-- Porte est (1500 ; -63,6), ouverte sur `pontneuf` (T824 ; en ligne : serveur de niveau 20) ; barrière `porte-pontneuf` tant que son paquet manque.
+- Porte est (1500 ; -63,6), ouverte sur `pontneuf` (T824 ; en ligne : serveur de niveau 21) ; barrière `porte-pontneuf` tant que son paquet manque.
 - **v12 (T824, 30 déc.)** : plus rien des barrières fixes au ras du sol chez `pontneuf` ni chez `galerie` ; la chaussée prend sur 60 m le ton de la sienne (`style.paves_vers`) ; un étage de baies de plus aux maisons de `loin-pontneuf`. Détail : `pontneuf.md`, « Raccords ».
 - Sur la carte : « Quai François-Mitterrand » (le nom que porte aussi `galerie`, écrit une fois à l'échelle de la ville) et « Passerelle des Arts ». Aucun repère, aucun commerce.
 
