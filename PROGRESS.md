@@ -11147,9 +11147,9 @@ Huit points de relecture repris d'un coup ; décisions et budget dans `docs/deta
 - **Piège** : reconstruire `madeleine` refait l'annexe `madeleine-malesherbes-v6.txt`, que les changements de `malesherbes` depuis font dériver sous le même nom : elle a été remise telle quelle, avec son empreinte.
 - **Relevé** : `royale.osm` retéléchargé par l'interface 0.6 d'OpenStreetMap (`releves.py`) ; les anciens paquets se rebâtissent à l'octet près. Aucun essai de rendu ; captures courtes seulement.
 
-## T1027 : petites idées du backlog, défauts de décor (30 décembre)
+## T1033 : petites idées du backlog, défauts de décor (30 décembre)
 
-- **Faites** : B1398 et B1481 (`docs/lieux/georgev.md`, « T1027 » ; `georgev` v16, `elysees` v18) ; B1460 : l'index de la dame aux pigeons monte à l'épaule et se tend sur le côté, `caracteres-allure-t870` rouge sur l'ancien geste.
+- **Faites** : B1398 et B1481 (`docs/lieux/georgev.md`, « T1033 » ; `georgev` v16, `elysees` v18) ; B1460 : l'index de la dame aux pigeons monte à l'épaule et se tend sur le côté, `caracteres-allure-t870` rouge sur l'ancien geste.
 - **B1021, pas un défaut du décor** : hors de `garnier`, (415 ; 1055) est hors de l'aire, le jeu repousse le joueur à 57 m, contre la façade de (402 à 424 ; 1108 à 1117). La caméra passe derrière le mur : les faces de face disparaissent, les retours du relief restent (`opera-volumes`, `opera-est-ombre` ; les cacher ôte les pans). De l'aire de `garnier`, 6 816 rayons : aucun ne touche ces pièces.
 - **Closes sans rien changer** : B702 et B1473 (rien sur 6 et 5 vues), B1442 (T992), B1296 (0 m² d'eau en double entre les voisins de la chaîne), B1120 (`GEL.ailleurs` et `cycle.ts` ferment les zones la nuit).
 - **Laissées** : B1159 (pavillon à 98 m), B1113 (à 93 m, aucun scintillement), B1313 (`rondpoint` : 1 976 octets et 40 triangles libres), B1294 (`colonnade`, textures à 97 %), B1385 (panneau bleu : `dossiers` de la recette `cuvex`, `tools/lieux/tronchet/pres.py`).

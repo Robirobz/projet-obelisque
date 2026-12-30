@@ -1,4 +1,4 @@
-// T1027 (B1398) : à la porte d'`elysees` et de `georgev`, côté nord, la première maison d'`elysees` commence 1,4 m plus loin que la porte.
+// T1033 (B1398) : à la porte d'`elysees` et de `georgev`, côté nord, la première maison d'`elysees` commence 1,4 m plus loin que la porte.
 // Personne ne dessinait ces 1,4 m : on voyait le ciel jusqu'au sol entre deux boutiques. Pas d'écran.
 import { expect, it } from 'vitest';
 import { charger } from './lieu/index.mjs';

@@ -237,7 +237,7 @@ class Porte(RepereLieu):
         self.retour.maille(m); a, b = trancher(m, 'x', x0); b, c = trancher(b, 'x', x1); joindre(a, c); c, b = trancher(b, 'y', y0); joindre(a, c); joindre(a, trancher(b, 'y', y1)[1]); self.maille(a); return a
 
     def bande(self, m, x0, y0, x1, y1):
-        """T1027 (B1398) : ce que `vider` ôterait, seul, sans toucher à `m`."""
+        """T1033 (B1398) : ce que `vider` ôterait, seul, sans toucher à `m`."""
         b = copy.deepcopy(m); self.retour.maille(b); b = trancher(trancher(b, 'x', x0)[1], 'x', x1)[0]; b = trancher(trancher(b, 'y', y0)[1], 'y', y1)[0]; self.maille(b); return b
 
 
