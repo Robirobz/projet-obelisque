@@ -296,6 +296,9 @@ def poser_photos(nom, fiche, chemin, neuf, bati, densite, cedes, hd, marque, ten
     if not pose:
         for _ in range(12): d = (bas + haut) / 2; q = ranger(boites, trous, d, otees // 2); bas, haut, pose = (d, haut, q) if q else (bas, d, pose)
         d = bas
+    # la densité gardée est arrondie : si l'arrondi change le compte de texels d'un morceau, il déborderait d'un texel de sa baie (T900, 37,04 noté 37,0)
+    tailles_ = lambda q: [(round((x[1] - x[0]) * q), round((x[3] - x[2]) * q)) for x in boites]
+    while pose and tailles_(d) != tailles_(round(d, 1)): d = round(d - 0.05, 1); pose = ranger(boites, trous, d, otees // 2)
     if not pose: raise SystemExit('%s : la feuille `%s` n\'a pas la place des photos' % (nom, FEUILLE))
     feuille = np.concatenate([feuille, np.zeros((plus, W, 3), np.uint8)]); feuille[libre] = feuille[~libre].mean(0).astype(np.uint8); t['h'] = H + plus
     for m in mailles_de(doc, FEUILLE): M[m['nom']][0]['uv'][:, 1] *= H / (H + plus); neuves.add(m['nom'])

@@ -42,7 +42,7 @@ Précisions du contrat, posées par le moteur :
 
 **Refaire** : `python3 tools/lieux/lieu.py havre --pres` (paquets proches, puis coupe du paquet du lieu ; même fichier à chaque fois). `--annexes` et la construction entière refont la coupe à leur suite.
 
-**Une autre boutique** : une recette dans `tools/lieux/<nom>/pres.py` ; une ligne de `paquet.pres` (`cle`, `version`, `x`, `y`, `nx`, `ny`, `demi`, `haut` : plafond de la pièce) ; les maillages qui cèdent dans `paquet.pres_coupe` : `entiers` (triangle par triangle), `tailles` (murs coupés aux côtés et au plafond), `fonds` (toile cachée derrière ces murs, sur toute sa hauteur). Le lieu change de version.
+**Une autre boutique** : une recette dans `tools/lieux/<nom>/pres.py` ; une ligne de `paquet.pres` (`cle`, `version`, `x`, `y`, `nx`, `ny`, `demi`, `haut` : plafond de la pièce ; `devant`, facultatif, 1,3 m par défaut : jusqu'où la devanture simple s'efface côté rue, 1,6 au Café Madeleine pour son store et sa terrasse) ; les maillages qui cèdent dans `paquet.pres_coupe` : `entiers` (triangle par triangle), `tailles` (murs coupés aux côtés et au plafond), `fonds` (toile cachée derrière ces murs, sur toute sa hauteur). Le lieu change de version.
 
 **Les bouts et la teinte (B1108)**, à vérifier à chaque adresse :
 - **Le retour de chaque bout entre de 3 cm dans la pierre voisine**, du sol au haut du bandeau. La pierre n'est pas partout au même fond : à zéro rue du Havre, rue Vignon et boulevard Malesherbes, à 6 ou 7 cm derrière la façade rue d'Amsterdam (`PIERRE`), où des retours arrêtés à 3 cm laissaient voir le ciel. Le bout des moulures se ferme aussi (`A.face`). Essai : `b1108-retours.test.mjs` lit toutes les adresses de `pres`, une nouvelle y entre seule ; il ne voit ni les moulures ni un jour de moins de 5 cm de haut.
@@ -58,6 +58,9 @@ Précisions du contrat, posées par le moteur :
 | Paulo, bd Malesherbes (T742) | 5 987 | 78 184, plus le métier (131 132) | 3,34 Mio, dont métier 1,95 | 3 |
 | Le Roi du Pot-au-Feu, rue Vignon (T750) | 5 984 | 65 484, plus le métier (184 220) | 3,48 Mio, dont métier 1,95 | 3 |
 | Land&Donkeys, rue d'Amsterdam (T745) | 5 613 | 86 684, plus le métier (131 132) | 3,34 Mio, dont métier 1,95 | 3 |
+| Café Madeleine, rue Tronchet (T900) | 5 963 | 134 628, plus le métier (390 904) | 3,72 Mio, dont métier 2,19 | 3 |
+| Michel Croizel, rue Tronchet (T900) | 5 502 | 64 580, plus le métier (380 720) | 3,96 Mio, dont métier 2,43 | 3 |
+| Saint Jamais, rue Tronchet (T900) | 5 713 | 64 420, plus le métier (370 892) | 3,84 Mio, dont métier 2,31 | 3 |
 
 `havre` v22 : 2 017 708 octets (v21 : 2 015 724). **Éteintes, 80 triangles de plus qu'avant** (59 867 au pire endroit, 59 787 en v21) : les murs et la toile qui passent d'une boutique à l'autre sont partagés au bord de chaque pièce. L'image éteinte est celle de `origin/main` aux cinq poses : seuls passants, voitures, ombres et personnage diffèrent, comme entre deux photos de `main`.
 
@@ -764,12 +767,24 @@ Bornes du banc : 6 000 triangles dont 4 500 au plus dedans, 4 Mio dont 1,4 laiss
 | Land&Donkeys | 21,8 → 11,2 | 13,5 → 12,4 | 40,4 | `amsterdam` v17 : 1 617 764 (−684), 46 680 (−32) |
 | Le Roi du Pot-au-Feu | 24,1 → 11,1 | 10,7 → 7,7 | 34,0 | `vignon` v18 : 1 640 476 (−432), 55 900 (−68) |
 | Paulo, bd Malesherbes | 11,3 → 6,5 | 12,1 → 9,4 | 37,6 | `malesherbes` v15 : 1 839 668 (−4 276), 43 524 (−13) |
+| Café Madeleine, Croizel, Saint Jamais (T900) | non mesuré | non mesuré | 37,0 | `tronchet` v26 : 1 823 768 (−308), 53 645 (−316) |
 
 ΔE mesurés à la première livraison. Refaites depuis le lieu bâti, les six devantures donnent le même écart qu'elle, à 0,4 près au plus (mêmes poses, même cadre pour les deux, un peu plus large que celui du tableau). Textures décodées : 13 312 octets de moins (`havre`), 16 384 de moins (`malesherbes`), autant qu'avant ailleurs. Appels de la vue, devanture simple, mêmes poses au Roi du Pot-au-Feu : 14, 16, 16, 15 avant comme après. Voisins : la feuille `boutiques` est encodée une seule fois de plus que le lieu bâti, quel que soit le nombre de reprises : sur les texels que lisent les autres boutiques, 3,4 à 4,4 sur 255 d'écart moyen au canal le plus touché, 62 au pire.
 
 **Limites.** La photo est plate : de biais à 45°, étagères et lampes glissent encore à l'échange. La glace simple garde ses propres reflets. Sur l'enseigne, la moulure qui passe devant en vue de rue est ôtée le fond du nom et le reste du bandeau prennent la même teinte, celle de sa toile (les nuances de la toile dessinaient un cadre clair autour de LAND&DONKEYS) : l'accent de THÉMA, qui déborde de la carte, y est rogné. « VIENNOISERIE » et « SALON DE THÉ » du store de Malesherbes n'existent qu'en HD. Une seule densité par lieu.
 
 **La nuit** : aucune boutique de ces lieux n'est dessinée, ni simple ni HD : tous les lieux sont fermés (`client/src/jeu/zones.ts`, `toutFermer`). Il n'y a donc pas d'échange de nuit.
+
+## Rue Tronchet (T900, 29 déc.)
+
+Trois adresses côté ouest, `tools/lieux/tronchet/pres.py` ; premières rues des métiers `cafe`, `chocolatier` et `vetements`. Largeurs de la devanture simple (12, 8,8 et 9 m), pas celles du relevé (15, 8 et 10), sinon l'échange se voit.
+
+- **Ajouter une boutique ici** : une fonction (matières, `facade`, `store`, `salle`, garniture), une ligne dans `RECETTES`, une dans `paquet.pres`. Les aides sont communes à la rue.
+- **Sol de la pièce 12 mm au-dessus du trottoir** (`salle`, `debout`) : le sol de la rue (z 0,10) passe sous les immeubles, et ses dalles se mêlaient au parquet. Meubles et objets posés sur leurs tables montent avec lui, sinon la sonde les dit enfoncés. Autres adresses HD : non regardées (B1320).
+- **Bois sous un store : mat** (couleur `c-bandeau`). Verni, le bandeau reflétait le ciel que le store lui cache : violet au café et chez Saint Jamais, bleu nuit chez Croizel, à 3 m de face. Mat, il retrouve le brun ou le vert de la devanture simple (rouge, vert, bleu sur la photo : 39, 7, 19 → 42, 5, 3 au café). Pas une matière de plus : une sixième bande décale l'atlas (vu : tables du café rouges, ourlet déchiré), et ni l'outil ni les essais ne le disent.
+- **`cede: ["eglise", "magasins"]`** : sans ces rangées, photos à 16,9 texels/m et lieu plus lourd ; avec, 37,0 et plus léger.
+- **Densité arrondie** (`simple_pres.py`) : 37,04 noté 37,0 donnait à un morceau un texel de trop, hors de sa baie. L'outil descend maintenant jusqu'à une densité dont l'arrondi garde le même compte.
+- **Défauts restants** : devanture simple de Croizel, une bande orange et une rouge au pied de la vitrine à 3 m (le sol de la baie prend la couleur du bord de la photo ; vu seulement si la HD manque) ; plafonds du café et de Saint Jamais unis ; terrasse simple du café plus grossière que la HD ; mannequins sans visage aux volumes simples.
 
 ## Reste à faire
 
