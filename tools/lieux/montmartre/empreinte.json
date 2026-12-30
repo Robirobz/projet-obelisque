@@ -1,6 +1,6 @@
 {
  "paquet": {
-  "version": 6,
+  "version": 7,
   "constructeur": "boutiques_montmartre",
   "releve": {
    "bbox": [
@@ -794,6 +794,7 @@
     ]
    ],
    "boutiques": "boutiques_montmartre",
+   "sieges": true,
    "terrasses": 0,
    "commerces": [
     [
@@ -1101,5 +1102,5 @@
    }
   }
  },
- "sha256": "a437d4171b0fba71b2fd496c7fc767047c7c8c19ec3500a34476fc10cc6add31"
+ "sha256": "b8838dc14f0a6835b85aae11e24ff796bf22bea1e19df2b8f65db8a1eacf3376"
 }

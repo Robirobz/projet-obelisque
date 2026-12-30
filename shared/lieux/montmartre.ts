@@ -3,7 +3,7 @@ import type { ZoneCat } from '../zones';
 
 export const lieu: { rang: number; zone: ZoneCat } = { rang: 38, zone: {
   nom: "montmartre",
-  version: 6,
+  version: 7,
   octetsMax: 2097152,
   fermeture: "grille",
   porte: -2,
@@ -17,5 +17,5 @@ export const lieu: { rang: number; zone: ZoneCat } = { rang: 38, zone: {
   voile: [{"recul": 120, "noms": ["t163-peinture", "t244-traces", "ombres-mobilier", "bordure", "eau-bassin", "t111-quai", "t38-seine"]}, {"recul": 200, "noms": ["t64-mosaique", "t64-cabines", "t64-porte", "noel-porte-cabine", "d5-balpierre", "d5-balustres", "d5-drapeaux", "ouv-lisses", "moto-bequille"]}],
   ecran: {"haut": 17, "baies": [[2.2, 5.0], [24, 5.0]]},
   carte: {"noms": [["Bd des Italiens", 870, 1202], ["Bd Montmartre", 1030, 1274]]},
-  velos: [[1055.9, 1256.89, 0.1], [844.62, 1146.18, 0.19], [844.99, 1144.21, 0.19], [967.7, 1252.4, -1.37], [966.72, 1252.21, -1.37], [1074.65, 1274.44, 3.41]],
+  velos: [[1055.9, 1256.89, 0.1], [1059.9, 1225.69, 0.1], [844.8, 1145.2, 0.19], [1074.65, 1274.44, 3.41], [1074.4, 1275.4, 3.41], [975.88, 1254.3, -1.37]],
 } };

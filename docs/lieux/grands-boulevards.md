@@ -5,7 +5,7 @@ Demande du propriétaire, 29 déc. 2026. Sept lieux chaînés après `garnier`, 
 | Tâche | Lieu | Tronçon | État |
 |---|---|---|---|
 | T800 | `capucines` | bd des Capucines, début du bd des Italiens | dessin 1 (volumes, ombres, sol : T828) ; commerces recoupés (T846, `capucines-commerces.md`) ; façades (T853 ; rue de Marivaux T865 ; paquet v4) ; toutes les devantures faites et lieu assemblé (T912, paquet v5, `capucines.md`) ; notables et arbres (T914, T921, v7) ; raccord avec `garnier`, géométrie et budgets (T924, v8, `garnier` v11) ; voisins, catalogue et documents (T929) ; reste : traversées et leurs essais (T928) |
-| T801 | `montmartre` | fin du bd des Italiens, carrefour Drouot, bd Montmartre | dessin 1 (T847) ; commerces recoupés (T866, `montmartre-commerces.md`) ; façades (T873) ; devantures faites et lieu assemblé (T923, v4) ; notables (T925, T926, T927, v5) ; 15, 18 et 23 bd Montmartre posés, mur du 16 fermé (T938, v6) ; restent arbres et vie, raccord |
+| T801 | `montmartre` | fin du bd des Italiens, carrefour Drouot, bd Montmartre | dessin 1 (T847) ; commerces recoupés (T866, `montmartre-commerces.md`) ; façades (T873) ; devantures faites et lieu assemblé (T923, v4) ; notables (T925, T926, T927, v5) ; 15, 18 et 23 bd Montmartre posés, mur du 16 fermé (T938, v6) ; arbres et vie (T939, v7) ; reste le raccord |
 | T802 | `poissonniere` | fin du bd Montmartre, bd Poissonnière | brouillon |
 | T803 | `bonnenouvelle` | grand cinéma, bd de Bonne-Nouvelle | brouillon |
 | T804 | `saintdenis` | portes Saint-Denis et Saint-Martin | brouillon, deux arcs |
@@ -29,7 +29,7 @@ Ordre par lieu : volumes et sol, commerces recoupés, façades, devantures (un n
 | B1412 | fait (T935 to T938, `montmartre` v6): the shops of 15, 18 and 23 bd Montmartre have their own fronts |
 | B1422 | `capucines` v9: near the gate with `garnier`, plane trees and parked cars hinder the outer lane (seen at d = -8.4 and -6.5) |
 | B1423 | fait (T938, `montmartre` v6): the wall of 16 bd Montmartre now starts at the top of the shop front, no sky above the blue awning |
-| B1430 | `montmartre` v6 (already in v5): same hole at 2 bd Haussmann, 0.4 m of sky between the shop front `mhau2-bazar` (top at about 3.7 m) and the wall above (from 4.16 m). Same cause as B1423: `haussmann` in `notables_montmartre_est.py` takes `H_VIT` instead of the height of the shop in `FA.vides` |
+| B1430 | fait (T939, `montmartre` v7): the wall of 2 bd Haussmann now starts at the top of the shop front, as for B1423 |
 | B1225 | `_barrer` puts no barrier within 4.5 m of the gate line, even far from the gate (worked around with bollards in `montmartre`) |
 | B1227 | `capucines`: street lamps nearly black, side streets flat, painted windows above the first floor; `style.caches` once the place is finished |
 | B1218 | `capucines` → `montmartre`: closed for now by the façade at the frame edge, about 35 m behind the barrier (T924); goes with B1248 |

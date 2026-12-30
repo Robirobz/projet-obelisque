@@ -10828,3 +10828,10 @@ Trois personnages dont seule la bulle se lisait (relecture de `docs/personnages-
 
 - Défaut trouvé : jointures d'aire de 1 m = murs invisibles en voiture ; portées à 2,1 m (v9). Bout sud d'une rue de côté raccourci de 4,5 m (`t423`). `camera-coupe` à sa limite (503/503).
 - `raccord` à 0 (`--sans-bati`) ; aucune suite de rendu ; image d'un bout de rue regardée ; temps d'image et iPhone non vérifiés.
+
+## T939 : arbres et vie de `montmartre` (paquet v7, 30 déc.)
+
+- 21 troncs décalés, trottoirs de la rue de Marivaux rebouchés, huit terrasses à vraies chaises, abris, kiosques, colonnes, bancs, réverbères ; ciel du 2 bd Haussmann fermé (B1430). Choix, coûts et limites : `docs/details-montmartre.md`, « Arbres et vie ».
+- Fausse piste : « kiosque sans place » au 41 des Italiens venait de la chaussée qui débordait sur le trottoir, pas du kiosque.
+- `boutiques_capucines` ne s'importe que dans `meubler_rue` : en tête de module, il chargeait les numéros du lieu voisin et `t873` rougissait.
+- Vingt-quatre mêmes vues avant et après regardées (rendu logiciel). Aucune suite de rendu ; vitest entier, temps d'image et iPhone non vérifiés.
