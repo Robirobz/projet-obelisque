@@ -11286,6 +11286,13 @@ Reprises à 16 paires (contre `royale` ; départ), autre séance : parvis +11,8 
 - **Vu en jeu** : les 14 de face et des deux biais. Non mesuré : temps d'image. Reste : B1497.
 - **Fusion du 30 décembre** (branche de T1028, T1033 et suivantes) : aucune entrée de `tronchet` n'a changé (fiche, recettes, atelier ; les ajouts de `brouillon.py`, `boutiques.py` et `voisin.py` ne servent qu'avec un `repere`, `dos_porte` ou `net_sauf` qu'il n'a pas) : gardé en v36, lu dans le code, non rebâti. B1452 (T1028) n'a ajouté qu'un essai, hors de `tronchet` ; `cede` reste la seule règle des boutiques posées.
 
+## T1060 : pans bruns de l'esplanade des Invalides (30 décembre)
+- **Fausse piste** : la demande visait un bout d'immeuble mal fermé. Le relevé dit `building=boat` : deux péniches de 5,5 m de large, une façade par flanc (rangées 10, 30, 137, 151), un comble de 5,5 m chacune, d'où les pignons croisés de 7,5 à 10,8 m et le noyau nu dessous. Fermer le bout aurait soigné une maison qui n'existe pas.
+- **Fait** : `BATEAUX` dans `plan_lieu.py` ; quatre façades ôtées, aucune autre changée, 1 155 solides avant comme après. `Esplanade.pan_nu`, à partir de celui de l'Étoile (`nu_mini` réglable).
+- **Trouver les murs nus** : tracer le paquet depuis 738 yeux de l'aire et classer les triangles sans dessin par pixels vus ; deux cours ressortent, (-112 ; -827) cap 55 et (-455 ; -682) cap 201.
+- **Ordre** : `caches.py` des trois lieux, puis les trois `lieu.py` ; mêmes octets aux deux passes suivantes. Avant tout changement, v12, v14 et v9 rebâtis à l'identique sur un relevé neuf.
+- **Essai** : 5 cas, 5 échecs sur les paquets d'avant. Planche regardée avant et après.
+- **Reste vu** : de (-125 ; -745), hors de ce qu'on atteint, un filet de mur nu au fond d'une rue fermée.
 ## T1055 (Colonnade) : la place du Louvre plus fluide, à image égale (30 décembre)
 
 Ferme B1482. Règle et raisons : `docs/lieux/moteur.md`, « What a façade with a porch hides » ; cotes : `docs/details-colonnade.md`.
