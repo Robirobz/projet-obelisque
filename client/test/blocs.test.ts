@@ -2,6 +2,7 @@
 import { expect, it } from 'vitest';
 import { makePeds, stepPeds, type PedGo } from '@shared/peds';
 import { PED_ZONES as ZONES } from '@shared/world';
+import { COUNTER, inTruck } from '@shared/camion';
 
 const DT = 1 / 60;
 /** Une file le long de x (n personnes espacées de 1,35 m) et un promeneur qui veut la traverser en (x0, -4) → (x0, +4).
@@ -35,3 +36,21 @@ for (const [nom, n] of [['une bagarre', 2], ['la file', 5]] as const) {
     expect(avant).toBeGreaterThan(0);
   });
 }
+
+it('près du comptoir, la file se contourne par la queue, sans entrer dans le camion', () => {
+  for (const x0 of [-0.6, -1.2, -1.9]) {
+    const peds = makePeds(4, 3), p = peds[3], go: (PedGo | null)[] = [0, 1, 2].map(j => ({ dx: 0, dy: 0, speed: 0, lien: j ? j - 1 : undefined }));
+    go.push(null);
+    const poser = () => { for (let j = 0; j < 3; j++) { peds[j].st.x = COUNTER.x - j * 1.3; peds[j].st.y = COUNTER.y; } };
+    poser();
+    p.st.x = COUNTER.x + x0; p.st.y = COUNTER.y + 3; p.lead = -1; p.speed = 1.3;
+    let camion = 0, arrive = false;
+    for (let i = 0; i < 1500 && !arrive; i++) {
+      p.tx = COUNTER.x + x0; p.ty = COUNTER.y - 3.2; p.wait = 0;
+      stepPeds(peds, [], DT, go); poser();
+      if (inTruck(p.st.x, p.st.y)) camion++;
+      arrive = Math.hypot(p.st.x - p.tx, p.st.y - p.ty) < 1;
+    }
+    expect({ camion, arrive }, `x0 ${x0}`).toEqual({ camion: 0, arrive: true });
+  }
+});

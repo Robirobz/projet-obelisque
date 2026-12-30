@@ -4,7 +4,7 @@ import { bornerCorps } from './zones';
 import type { CarState } from './car';
 import type { Glisse } from './glisse';
 import { collideStatics, horsVoitures, makeWalker, stepWalker, type WalkerConfig, type WalkerState } from './walker';
-import { PED_ZONES, pushFromProps, type Prop } from './world';
+import { PED_ZONES, pushFromProps, staticGap, STATICS, type Prop } from './world';
 import { stepStagger, type PunchCount } from './punch';
 import { RISE_RATE, TAKE_IMMUNE, TAKE_RISE } from './takedown';
 import { stepLunge, tickActor } from './actor';
@@ -169,7 +169,7 @@ export function stepPeds(peds: Ped[], avoid: readonly Autre[], dt: number, go?: 
 }
 const CAP = { x: 0, y: 0 };
 /** B780, B771 : une file ou une bagarre (`PedGo.lien`) ne se traverse pas. Le point le plus proche du segment repousse comme un corps,
- *  et qui doit passer de l'autre côté le longe vers le bout qui l'allonge le moins. */
+ *  et qui doit passer de l'autre côté le longe vers le bout qui l'allonge le moins, sauf s'il donne sur le décor (tête au comptoir). */
 function contourneBlocs(peds: readonly Ped[], go: readonly (PedGo | null)[], i: number, p: Ped, dx: number, dy: number, out: { x: number; y: number }): void {
   const s = p.st; out.x = dx; out.y = dy;
   for (let j = 0; j < peds.length; j++) {
@@ -187,7 +187,14 @@ function contourneBlocs(peds: readonly Ped[], go: readonly (PedGo | null)[], i: 
     for (let n = 0, m = go[tete]?.lien; n < 8 && m !== undefined; n++, m = go[tete]?.lien) tete = m;
     for (let n = 0; n < 8; n++) { const m = go.findIndex(o => o?.lien === queue); if (m < 0) break; queue = m; }
     const d = (e: number) => det.hypot(peds[e].st.x - s.x, peds[e].st.y - s.y) + det.hypot(p.tx - peds[e].st.x, p.ty - peds[e].st.y);
-    const u = (d(tete) < d(queue) ? 1 : -1) * Math.min(1, w * 3) * 1.5 / Math.sqrt(bb);
+    // un bout qui n'a pas 1 m de libre au-delà de lui n'est pas un passage : contre le camion, on finissait dedans par sa porte
+    const barre = (e: number, v: number | undefined) => {
+      if (v === undefined || v < 0) return false;
+      const o = peds[e].st, m = peds[v].st, lg = det.hypot(o.x - m.x, o.y - m.y) || 1, x = o.x + (o.x - m.x) / lg, y = o.y + (o.y - m.y) / lg;
+      return STATICS.some(t => Math.abs(t.x - x) < 8 && Math.abs(t.y - y) < 8 && staticGap(t, x, y) < BODY_R);
+    };
+    const bt = barre(tete, go.findIndex(o => o?.lien === tete)), bq = barre(queue, go[queue]?.lien);
+    const u = (bt !== bq ? (bq ? 1 : -1) : d(tete) < d(queue) ? 1 : -1) * Math.min(1, w * 3) * 1.5 / Math.sqrt(bb);
     out.x += bx * u; out.y += by * u;
   }
 }
