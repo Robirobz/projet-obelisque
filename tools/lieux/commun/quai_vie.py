@@ -31,7 +31,7 @@ class Vie:
     # --------------------------------------------------------------- arbres
     def planter(self, g):
         """`arbres` : {x : [de, à], echelles : [mini, maxi], plus : [[x, y, hauteur]]}. Les arbres du relevé de la Ville entre ces x, sur les quais bas marqués `arbres` et à moins
-        de 14 m derrière un parapet ; `plus` : des arbres supposés, au sol ; `lots` (T824) : `_lot` ; `pleins` : 1,
+        de 14 m derrière un parapet ; `plus` : des arbres supposés, au sol, ou à la hauteur d'une 4e valeur (sans ombre au sol) ; `lots` (T824) : `_lot` ; `pleins` : 1,
         tout tronc du sol est plein, même hors du sol jouable du plan."""
         B, F = self.B, self.F; mini, maxi = g.get('echelles', [0.5, 1.4]); mis = []; jouable = B.p.elargir(B.p.jouable, 1.0); A = F.arret; j = B.rl.jeu if B.rl else lambda x, y: (x, y)
         plein = lambda x, y: g.get('pleins') or B.p.lire(jouable, x, y)
@@ -57,7 +57,9 @@ class Vie:
             if q and pose(*q, 0.0, H):
                 x, y = q; self.troncs.append((x, y, 'platane')); B.prendre(x, y, 0.45)
                 if plein(x, y): B.solide(x, y, 0.3, 0.3, 'zone-arbre', 3.0)
-        for X, Y, H in g.get('plus', []): x, y = self.l((X, Y)); pose(x, y, 0.0, H); self.troncs.append((x, y, 'seul'))
+        for X, Y, H, *z in g.get('plus', []):
+            x, y = self.l((X, Y)); pose(x, y, z[0] if z else 0.0, H)
+            if not z: self.troncs.append((x, y, 'seul'))
         for q in g.get('lots', []): self._lot(q, pose, plein, j)
 
     def au_mur(self, x, y):

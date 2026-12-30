@@ -84,22 +84,43 @@ describe('arts (T822)', () => {
     const g = Math.min(...R.map(p => p[0])), d = Math.max(...R.map(p => p[0]));
     expect(d - g).toBeGreaterThan(80); expect(Math.abs(d + g)).toBeLessThan(6);
   });
-  it('au ras de la grille de l\'Infante, un piéton qui pousse droit passe entre elle et les voitures garées (B1319)', () => {
-    const cap = 0.3049, u = [Math.cos(cap), Math.sin(cap)];
-    // le long de la grille, départ à `e` mètres de la ligne des anciennes bornes ; rend la distance faite en 24 m de marche au plus
-    const marches = plus => {
-      ouvrirZone({ ...paquet.sim, solides: [...k.monde.statics, ...plus] }, -2);
-      try {
-        return [-0.3, -0.2, -0.1, 0, 0.1].map(e => {
-          const w = makeWalker(1362 - u[1] * e, -92.29 + u[0] * e, cap);
-          for (let i = 0; i < 24 / DEFAULT_WALKER.speed * 60; i++) stepWalker(w, ...u, DEFAULT_WALKER, [], 1 / 60);
-          return (w.x - 1362) * u[0] + (w.y + 92.29) * u[1];
-        });
-      } finally { fermerZone('arts', -2); }
-    };
-    const libre = marches([]), borne = marches([{ kind: 'box', x: 1371.43, y: -89.32, hw: 0.2, hh: 0.2, ca: 0.9539, sa: 0.3001, tag: 'zone-borne', z: 0.6 }]);
-    expect(Math.min(...libre), libre.map(q => q.toFixed(1)).join(' ')).toBeGreaterThan(20);
-    expect(Math.min(...borne), borne.map(q => q.toFixed(1)).join(' ')).toBeLessThan(11);
+  /** Marche droite de `m` mètres au cap `cap` parmi les solides du lieu et `plus` : { d } l'avance, { pire } la plus petite avance en deux secondes. */
+  const marche = (x, y, cap, m, plus = []) => {
+    ouvrirZone({ ...paquet.sim, solides: [...k.monde.statics, ...plus] }, -2);
+    try {
+      const w = makeWalker(x, y, cap), u = [Math.cos(cap), Math.sin(cap)], fin = m / DEFAULT_WALKER.speed * 60 * 1.5; let av = 0, pire = Infinity;
+      const d = () => (w.x - x) * u[0] + (w.y - y) * u[1];
+      for (let i = 1; i <= fin && d() < m; i++) { stepWalker(w, ...u, DEFAULT_WALKER, [], 1 / 60); if (i % 120 === 0) { pire = Math.min(pire, d() - av); av = d(); } }
+      return { d: d(), pire };
+    } finally { fermerZone('arts', -2); }
+  };
+  // le long de la grille, dans son axe (16,3°), de (1362 ; -92,3) à 60 m à l'est et retour ; `e` : l'écart vers le quai
+  const G = 0.284, grille = plus => [-0.3, 0, 0.3, 0.6, 1, 1.5, 2].flatMap(e => {
+    const p = t => [1362 + t * Math.cos(G) + e * Math.sin(G), -92.29 + t * Math.sin(G) - e * Math.cos(G)];
+    return [marche(...p(0), G, 60, plus), marche(...p(58), G + Math.PI, 60, plus)];
+  });
+  it('devant la grille de l\'Infante, un piéton qui pousse droit fait 60 m dans les deux sens sans se coincer (B1319)', () => {
+    const libre = grille([]); expect(libre.map(q => q.d.toFixed(1)).filter(d => d < 60)).toEqual([]);
+    // jamais ralenti à moins d'un mètre par seconde
+    expect(Math.min(...libre.map(q => q.pire))).toBeGreaterThan(2);
+    // contrôle : les quatre voitures d'avant, remises à leur place, arrêtent des marches dans les deux sens
+    const auto = [[1369.73, -91.43], [1376.78, -89.21], [1383.85, -86.99], [1390.9, -84.77]].flatMap(([x, y]) => [-1.35, 0, 1.35].map(t => ({ kind: 'circle', x: x + t * Math.cos(G + 0.02), y: y + t * Math.sin(G + 0.02), r: 0.95, tag: 'garee' })));
+    const pris4 = grille(auto); for (const sens of [0, 1]) expect(pris4.filter((q, i) => i % 2 === sens && q.d < 30).length, `sens ${sens}`).toBeGreaterThan(0);
+  });
+  it('aucune encoche où un piéton se colle entre deux arceaux à vélos', () => {
+    const A = k.monde.statics.filter(s => s.tag === 'zone-borne' && s.hw < 0.15 && Math.hypot(s.x - 1220, s.y + 148) < 5); expect(A.length).toBe(2);
+    expect(Math.hypot(A[0].x - A[1].x, A[0].y - A[1].y)).toBeGreaterThan(2);
+    // parti du creux, il en sort vers la chaussée à tous les écarts
+    for (let x = 1219.2; x < 1221.1; x += 0.2) for (const c of [60, 90, 120]) expect(marche(x, -148.3, c * Math.PI / 180, 4).d, `${x.toFixed(1)} cap ${c}`).toBeGreaterThan(3.5);
+  });
+  it('le sol du débouché sud est d\'une seule matière, et les ponts voisins ont leurs arches', () => {
+    // aucune pierre à plat sous le joueur (la plinthe du parapet, à 6 cm, n'est pas un sol) : elle partait en trame avec le parapet, sur un double uni
+    const Q = piece('arts-quais').att, P = Q.position.a; let plat = 0;
+    for (const i of piece('arts-quais').idx) if (P[i * 3] > 1405 && P[i * 3] < 1465 && P[i * 3 + 1] > 0.08 && P[i * 3 + 1] < 0.2 && P[i * 3 + 2] > 251 && P[i * 3 + 2] < 267 && Q.normal.a[i * 3 + 1] > 0.99) plat++;
+    expect(plat).toBe(0);
+    // le Carrousel, vu du pont des Arts quand `galerie` n'est pas montrée : des clefs de voûte sous le tablier, au milieu du fleuve
+    const R = piece('repli-quais').att.position.a, Z = []; for (let i = 0; i < R.length; i += 3) if (R[i] > 1068 && R[i] < 1110 && R[i + 2] > 185 && R[i + 2] < 290) Z.push(R[i + 1]);
+    expect(Z.filter(z => z > -2 && z < -1).length).toBeGreaterThan(6);
   });
   it('le tablier : des lames sur toute sa longueur et sa largeur, à plat', () => {
     // dans l'atlas du palais, au ras du sol, entre les deux bouts du pont : une face sous chaque mètre de l'axe et de ses côtés
