@@ -11068,3 +11068,14 @@ Huit points de relecture repris d'un coup ; décisions et budget dans `docs/deta
 - B1145 : `collide` (`shared/car.ts`) ne prend que la case de chaque rond et la redemande après une poussée. Essai `b1145-grille-voiture` (40 parcours de 900 pas, au bit près, et une grande poussée qui rougit sans la nouvelle demande). Node, 30 parcours de 900 pas, 374 solides : 1,26 à 1,54 s avant, 0,14 à 0,22 s après.
 - B610 : `SolidShape.z0` (parasols, sommet − 0,45 m) lu par `obstrue` et `envahit`.
 - B321 (en partie) : tronc d'un joueur au volant en blouson sombre (partie `TRONC`, une condition au shader de sommets), manches à sa couleur. Pas regardé en jeu.
+
+## T1023 : petites idées du backlog, personnages et foule (30 décembre)
+
+- **B592, faite** : l'appui pieds écartés de la foule suit `ecartDe` (`aplomb.ts`), comme le corps complet ; la constante unique de 16,5 cm disparaît. Chevilles des femmes du paquet, corps de foule et corps complet : 26 à 28 cm (hommes 32 à 34). Essai dans `t262.test.ts`, rouge avant (4,6 cm d'écart au modèle, 3 admis).
+- **B464, faite** : dans `commit` (`personnages/rendu.ts`), les prioritaires avaient tous le même rang (−1) et passaient à égalité au-delà de `NEAR_MAX`. Ils gardent leur avance, mon joueur le double, et la distance les départage. Tout le banc qui frappe à moins de 13 m : 319 134 triangles détaillés avant, 75 060 après (six corps). Essai dans `charge.test.ts`.
+- **B635, faite** : `Assise.sansDos`, posé par `lignesDe` sur les bancs de pierre : ni dossier ni décalage. Essai dans `siege.test.ts` sur tous les bancs de pierre dégagés du jardin, des deux côtés. Piège : `essaie` repartait d'un `makeGrimpe` neuf pour la descente, donc d'un corps au sol dans la pierre ; il reprend maintenant l'état de la montée.
+- **B646, faite pour la descente** : place prise devant, on glisse assis jusqu'au bout, puis `descente` droit devant (`descenteCote`, 1,15 s). L'étreinte assise, vue une fois, n'a pas été reproduite.
+- **Essais ajustés** : `t350.test.ts` jugeait l'écart en mètres (0,29 et 0,27 pour 33 cm voulus) ; les mêmes parts (0,29 / 0,33 et 0,27 / 0,33) se jugent maintenant sur l'écart voulu de chaque modèle (0,93 au moins mesuré).
+- **Laissées** : B744 (accord de teintes à refaire dans le shader, avec des images de comparaison), B634 (il faut couper l'abri en plusieurs solides, donc la grille des marcheurs), B662 (modèles bruts absents, paquet à refaire), B692 (boucle de danse à cuire pour les deux corps).
+- **Poids** : page 4 896 119 puis 4 896 362 octets (243 de plus, 102 en gzip). Aucun essai de rendu, rien vu à l'écran ; coût par image non mesuré.
+- **Sans suite** : B593, B449, B746, B557 (les deux corps dessinent le motif par pixel avec le même code, `motifPart`).
