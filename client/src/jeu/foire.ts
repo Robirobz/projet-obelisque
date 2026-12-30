@@ -9,7 +9,7 @@ import { flying } from '@shared/balloon';
 import type { SolidShape } from '@shared/world';
 import { cris, catapulte, cliquet, gerbe, orgueForain, rugir, tampon, ventTrain } from '../audio-foire';
 import { viserSujet } from '../decor/efface';
-import { eclairerSol, monterFoire, poserGerbe, type Foire } from '../decor/foire';
+import { eclairerSol, enseigneVue, monterFoire, poserGerbe, type Foire } from '../decor/foire';
 import { ecranAmpoules, suivreFete } from '../decor/foire-moule';
 import { expoBase } from '../decor/nuit';
 import { look, readStick, touchesTenues } from '../input';
@@ -38,7 +38,7 @@ function piecesPlace(on: boolean): void {
     if (Math.max(taille.x, taille.y, taille.z) < 8 || (m.material as THREE.Material).name === 'nappe-eau' || (o as THREE.Points).isPoints && boite.max.y < 12) { o.layers.disable(0); caches.push(o); }
   });
 }
-let abord = -1, quai = -1, nac = 0, vTrain = 0, sAvant = train.s, duree = 0, dedans = 0, yeux = false, tenue = false, change = false;
+let enseigne = true, abord = -1, quai = -1, nac = 0, vTrain = 0, sAvant = train.s, duree = 0, dedans = 0, yeux = false, tenue = false, change = false;
 let lacet = 0, assiette = 0, capAuto = 0, fov = 62, gerbeT = -1, gerbeX = 0, cran = 0;
 const vus = [false, false, false, false, false], p = pointNeuf(), q = pointNeuf();
 /** Où guettent les monstres (m de voie) : les yeux, l'araignée, le squelette, le gluant, la gueule. */
@@ -133,11 +133,14 @@ export function imageFoire(t: number): void {
     const fl = hypot(q.f[0], q.f[1]) || 1, fx = q.f[0] / fl, fy = q.f[1] / fl;
     M.makeRotationY(Math.atan2(-fy, -fx) + tour).scale(S.set(ech, k === 0 ? Math.max(0.001, ech) : ech, ech)).setPosition(q.x - fy * cote, Math.max(0, z), -(q.y + fx * cote)); poser(o, M);
   }
-  f.gerbe.visible = gerbeT >= 0; if (gerbeT >= 0) { poser(f.gerbe, M.identity()); f.gerbe.visible = poserGerbe(f.gerbe, gerbeT, gerbeX, Math.max(BASSIN.x0 + 2, Math.min(gerbeX, p.x + 1)), (BASSIN.y0 + BASSIN.y1) / 2); }
+  f.gerbe.visible = gerbeT >= 0; if (gerbeT >= 0) { poser(f.gerbe, M.identity()); f.gerbe.visible = poserGerbe(f.gerbe, gerbeT, gerbeX, Math.max(BASSIN.x0 + 2, Math.min(gerbeX, p.x + 1)), (BASSIN.y0 + BASSIN.y1) / 2, camera.position); }
   const dx = Math.max(0, QUAIS[0].x - 20 - camera.position.x, camera.position.x - 420), dy = Math.max(0, 130 + camera.position.z); orgueForain(Math.max(0, 1 - hypot(dx, dy) / 70) * (abord === M_HUIT ? 0.25 * (1 - dedans) : 1));
 }
 /** Caméra posée, juste avant le tracé : ce qui est dans le champ, de près ou de loin. */
-export function trierFoire(cam: THREE.PerspectiveCamera): void { if (foire && montree) for (const t of [foire.nacelles, foire.passagers, foire.caisses, foire.pilotes]) t.trier(cam); }
+export function trierFoire(cam: THREE.PerspectiveCamera): void {
+  if (!foire || !montree) return; for (const t of [foire.nacelles, foire.passagers, foire.caisses, foire.pilotes]) t.trier(cam);
+  enseigne = enseigneVue(-cam.position.z, enseigne, abord === M_AUTOS); foire.enseigne.visible &&= enseigne; foire.ampoules.geometry.setDrawRange(0, enseigne ? Infinity : foire.fixes);
+}
 /** Mon personnage, assis dans son manège : la racine de son corps est celle du siège. */
 export function poseFoire(o: Pose): void {
   if (abord < 0 || !foire) return; let leve = 0;

@@ -147,20 +147,27 @@ export function monstre(nom: typeof MONSTRES[number]): Moule {
   return t.peindre([0.72, -0.42, 0.34], 0.16, 1.9);
 }
 
-/** Gerbe de la chute d'eau : gouttes de part et d'autre du wagon, posées par `poserGerbe`. */
-const GOUTTES = 220, gd = new Float32Array(GOUTTES * 4);
-let gerbeBase = new Float32Array(0);
+/** Gerbe de la chute d'eau : filets d'eau de part et d'autre du wagon, posés par `poserGerbe`. Un filet est un fuseau à trois pans (cinq sommets :
+ *  queue, anneau, tête), étiré le long de sa vitesse ; des gouttes rondes se lisaient comme des billes grises. */
+const FILETS = 720, gd = new Float32Array(FILETS * 5);
 export function gerbeGeo(): THREE.BufferGeometry {
-  const t = new Moule(); for (let i = 0; i < GOUTTES; i++) { t.en(i % 3 ? 0xffffff : 0xcdeaf5, MAT).nappe((a, b) => { const A = a * TAU, B = b * Math.PI, r = Math.sin(B); return [r * Math.cos(A) * 0.8, -Math.cos(B) * 1.25, -r * Math.sin(A) * 0.8]; }, 5, 3, { ferme: true, teinte: (_, b) => 0.72 + 0.33 * b }); const k = i * 4; gd[k] = (i * 0.618) % 1; gd[k + 1] = (i * 0.7548) % 1; gd[k + 2] = i % 2 ? 1 : -1; gd[k + 3] = 0.05 + 0.11 * ((i * 0.5698) % 1); }
-  const g = t.geo(false); gerbeBase = Float32Array.from(t.p); (g.getAttribute('position') as THREE.BufferAttribute).setUsage(THREE.DynamicDrawUsage); g.boundingBox!.set(new THREE.Vector3(BASSIN.x0 - 8, 0, -BASSIN.y1 - 8), new THREE.Vector3(BASSIN.x1 + 8, 8, -BASSIN.y0 + 8)); g.boundingBox!.getBoundingSphere(g.boundingSphere!); return g;
+  const t = new Moule(); for (let i = 0; i < FILETS; i++) {
+    const s = t.p.length / 3, k = i * 5, bleu = i % 4 === 0, c = (v: number): number[] => bleu ? [0.62 * v, 0.82 * v, 0.95 * v] : [0.9 * v, 0.97 * v, v]; for (const v of [0.8, 1, 0.92, 0.78, 1]) { t.p.push(0, -5, 0); t.c.push(...c(v)); }
+    for (let j = 0; j < 3; j++) { const m = 1 + j, n = 1 + (j + 1) % 3; t.i.push(s, s + n, s + m, s + 4, s + m, s + n); } gd[k] = (i * 0.618) % 1; gd[k + 1] = (i * 0.7548) % 1; gd[k + 2] = i % 2 ? 1 : -1; gd[k + 3] = 0.018 + 0.045 * ((i * 0.5698) % 1) ** 2; gd[k + 4] = (i * 0.3247) % 1;
+  }
+  const g = t.geo(false); (g.getAttribute('position') as THREE.BufferAttribute).setUsage(THREE.DynamicDrawUsage); g.boundingBox!.set(new THREE.Vector3(BASSIN.x0 - 8, 0, -BASSIN.y1 - 8), new THREE.Vector3(BASSIN.x1 + 8, 8, -BASSIN.y0 + 8)); g.boundingBox!.getBoundingSphere(g.boundingSphere!); return g;
 }
-/** La gerbe à l'âge `t` (s), le wagon étant entré dans l'eau à x0 et rendu à x (l'écume le suit) ; fausse quand elle est retombée. */
-export function poserGerbe(o: THREE.Mesh, t: number, x0: number, x: number, y: number): boolean {
-  const p = o.geometry.getAttribute('position') as THREE.BufferAttribute, a = p.array as Float32Array, par = a.length / 3 / GOUTTES; let vivante = false;
-  for (let i = 0; i < GOUTTES; i++) {
-    const k = i * 4, ne = gd[k] * 1.1, age = t - ne, xe = x0 + (x - x0) * gd[k], vh = 5.5 + 6 * gd[k + 1], vl = 1.6 + 4.5 * (1 - gd[k + 1]); let r = 0, px = 0, py = 0, pz = 0;
-    if (age > 0) { const h = 0.4 + vh * age - 4.9 * age * age; if (h > 0.3) { r = gd[k + 3] * (1.4 - 0.4 * Math.min(1, age)); px = xe - age * (1.5 + 3 * gd[k + 1]); py = h; pz = -(y + gd[k + 2] * (0.8 + vl * age)); vivante = true; } } else vivante = true;
-    for (let j = i * par; j < (i + 1) * par; j++) { a[3 * j] = gerbeBase[3 * j] * r + px; a[3 * j + 1] = gerbeBase[3 * j + 1] * r + py; a[3 * j + 2] = gerbeBase[3 * j + 2] * r + pz; }
+/** La gerbe à l'âge `t` (s), le wagon étant entré dans l'eau à x0 et rendu à x (l'écume le suit) ; fausse quand elle est retombée. Un filet
+ *  s'amincit en approchant de `oeil` et disparaît à 1,5 m : près de la caméra du passager, il barrait l'écran d'une lame blanche. */
+export function poserGerbe(o: THREE.Mesh, t: number, x0: number, x: number, y: number, oeil: THREE.Vector3): boolean {
+  const p = o.geometry.getAttribute('position') as THREE.BufferAttribute, a = p.array as Float32Array; let vivante = false;
+  for (let i = 0; i < FILETS; i++) {
+    const k = i * 5, j = i * 15, age = t - gd[k] * 1.1, vh = 3 + 7.5 * gd[k + 1] ** 1.6, vl = 0.7 + 4 * gd[k + 4] * (1 - 0.4 * gd[k + 1]), h = 0.4 + vh * age - 4.9 * age * age;
+    if (age <= 0 || h <= 0.3) { vivante ||= age <= 0; a.fill(-5, j, j + 15); continue; } vivante = true;
+    const vx = -1.5 - 3 * gd[k + 1], vy = vh - 9.8 * age, vz = -gd[k + 2] * vl, v = Math.hypot(vx, vy, vz), dx = vx / v, dy = vy / v, dz = vz / v, l = Math.hypot(dx, dz);
+    const X = x0 + (x - x0) * gd[k] + vx * age, Z = -(y + gd[k + 2] * (0.8 + vl * age)), pres = Math.hypot(X - oeil.x, h - oeil.y, Z - oeil.z), r = Math.min(gd[k + 3] * (1.3 - 0.5 * Math.min(1, age)), 0.006 * Math.max(0, pres - 1.5)), long = (0.05 + 0.028 * v) * Math.min(1, pres / 6), ux = -dz / l, uz = dx / l, wx = -uz * dy, wy = uz * dx - ux * dz, wz = ux * dy;
+    a[j] = X - dx * long; a[j + 1] = h - dy * long; a[j + 2] = Z - dz * long; a[j + 12] = X + dx * long * 0.4; a[j + 13] = h + dy * long * 0.4; a[j + 14] = Z + dz * long * 0.4;
+    for (let m = 0; m < 3; m++) { const q = m * TAU / 3, c = Math.cos(q) * r, s = Math.sin(q) * r, n = j + 3 + 3 * m; a[n] = X + ux * c + wx * s; a[n + 1] = h + wy * s; a[n + 2] = Z + uz * c + wz * s; }
   }
   p.needsUpdate = true; return vivante;
 }

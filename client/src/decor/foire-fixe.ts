@@ -30,11 +30,9 @@ function colonne(t: Moule, x: number, y: number, z0: number, z1: number, r: numb
   const h = z1 - z0; t.en(hex, LAQUE).tour(R(x, y, z0), [[r * 1.7, 0], [r * 1.7, 0.18], [r * 1.15, 0.28], [r * 0.95, h * 0.3], [r * 0.85, h - 0.5], [r * 1.5, h - 0.12], [r * 1.5, h]], seg);
   t.fin(() => { t.en(OR, DORE); for (const [z, k] of [[0.3, 1.35], [h * 0.3, 1.2], [h - 0.55, 1.15]]) t.tour(R(x, y, z0 + z), [[r * k * 0.8, -0.05], [r * k, 0], [r * k * 0.8, 0.05]], seg); });
 }
-/** Normale couchée juste hors du soleil de jour : la face n'en reçoit rien et garde la lumière du ciel. */
-const A_L_OMBRE: V = (() => { const s = unit([-SH.dx * SH.k, 1, SH.dy * SH.k]); return unit(add([0, 1, 0], s, -s[1] - 0.02)); })();
-/** Dallage : la zone de la planche répétée par carreaux ; `regle` : appelée à chaque carreau, elle peut en changer la normale. */
-function dalle(t: Moule, x0: number, x1: number, y0: number, y1: number, z: number, zn: Zone, e: number, regle?: (x: number, y: number) => V | null): void {
-  const nx = Math.max(1, Math.round((x1 - x0) / e)), ny = Math.max(1, Math.round((y1 - y0) / e)), a = (x1 - x0) / nx, b = (y1 - y0) / ny; for (let i = 0; i < nx; i++) for (let j = 0; j < ny; j++) { const n = regle?.(x0 + (i + 0.5) * a, y0 + (j + 0.5) * b); t.pan(R(x0 + i * a, y0 + j * b, z), R(x0 + (i + 1) * a, y0 + j * b, z), R(x0 + (i + 1) * a, y0 + (j + 1) * b, z), R(x0 + i * a, y0 + (j + 1) * b, z), zn); if (n) for (let k = 0; k < 4; k++) t.n.splice(t.n.length - 3 * (k + 1), 3, ...n); }
+/** Dallage : la zone de la planche répétée par carreaux */
+function dalle(t: Moule, x0: number, x1: number, y0: number, y1: number, z: number, zn: Zone, e: number): void {
+  const nx = Math.max(1, Math.round((x1 - x0) / e)), ny = Math.max(1, Math.round((y1 - y0) / e)), a = (x1 - x0) / nx, b = (y1 - y0) / ny; for (let i = 0; i < nx; i++) for (let j = 0; j < ny; j++) t.pan(R(x0 + i * a, y0 + j * b, z), R(x0 + (i + 1) * a, y0 + j * b, z), R(x0 + (i + 1) * a, y0 + (j + 1) * b, z), R(x0 + i * a, y0 + (j + 1) * b, z), zn);
 }
 /** Bandeau peint répété le long de a→b (a à gauche, vu de dehors), haut de h. */
 function ruban(t: Moule, a: V, b: V, h: number, zn: Zone, e: number, mat: Matiere = LAQUE): void { const n = Math.max(1, Math.round(Math.hypot(...sub(b, a)) / e)), d = fois(sub(b, a), 1 / n); t.en(0xffffff, mat); for (let k = 0; k < n; k++) { const p = add(a, d, k), q = add(p, d); t.pan(p, q, add(q, Y, h), add(p, Y, h), zn); } }
@@ -112,12 +110,28 @@ export function bassin(t: Moule): void {
 }
 
 // ---- Autos tamponneuses
+/** Normale couchée juste hors du soleil de jour : la face n'en reçoit rien et garde la lumière du ciel. */
+const A_L_OMBRE: V = (() => { const s = unit([-SH.dx * SH.k, 1, SH.dy * SH.k]); return unit(add([0, 1, 0], s, -s[1] - 0.02)); })();
+const F_PISTE = 0.75, H_PISTE = 5.2, CARREAU = 1.65;
+/** Le plancher des autos, carreau par carreau puis ses joints : coins (sens direct vu de dessus), teinte linéaire, au soleil ou non.
+ *  L'ombre du toit est peinte : le soleil de jour ne bouge pas, et lire la carte d'ombres sur tout le plancher coûtait un dixième de l'image. */
+function carreaux(pose: (x0: number, y0: number, x1: number, y1: number, c: V, soleil: boolean) => void): void {
+  const { x, y, hw, hh } = PISTE, nx = Math.round(2 * hw / CARREAU), ny = Math.round(2 * hh / CARREAU), a = 2 * hw / nx, b = 2 * hh / ny, e = 0.02, X0 = x - hw, Y0 = y - hh;
+  const sx = x - hw - F_PISTE + SH.dx * SH.k * H_PISTE, sy = y - hh - F_PISTE + SH.dy * SH.k * H_PISTE, soleil = (u: number, v: number): boolean => u < sx || v < sy;
+  const cx = Array.from({ length: 2 * nx + 1 }, (_, i) => X0 + (i >> 1) * a + (i % 2 ? e : -e)), cy = Array.from({ length: 2 * ny + 1 }, (_, j) => Y0 + (j >> 1) * b + (j % 2 ? e : -e)); cx[0] = X0; cy[0] = Y0; cx[2 * nx] = x + hw; cy[2 * ny] = y + hh;
+  for (let i = 0; i < 2 * nx; i++) for (let j = 0; j < 2 * ny; j++) {
+    const joint = i % 2 === 0 || j % 2 === 0, use = 0.86 + 0.28 * ((i * 0.618 + j * 0.7548) % 1), c: V = joint ? [0.012, 0.014, 0.02] : (i + j) % 4 ? [0.063 * use, 0.077 * use, 0.098 * use] : [0.105 * use, 0.122 * use, 0.153 * use];
+    pose(cx[i], cy[j], cx[i + 1], cy[j + 1], c, soleil(X0 + ((i >> 1) + 0.5) * a, Y0 + ((j >> 1) + 0.5) * b));
+  }
+}
+/** Le plancher, à part du reste de la piste : sans planche ni reflet, c'est la plus grande surface de l'écran depuis une auto. */
+export function plancher(): THREE.BufferGeometry {
+  const p: number[] = [], n: number[] = [], c: number[] = [], i: number[] = [];
+  carreaux((x0, y0, x1, y1, t, soleil) => { const s = p.length / 3, k = soleil ? 1 : 1.35, m = soleil ? [0, 1, 0] : A_L_OMBRE; for (const [u, v] of [[x0, y0], [x1, y0], [x1, y1], [x0, y1]]) { p.push(...R(u, v, 0.19)); n.push(...m); c.push(t[0] * k, t[1] * k, t[2] * k); } i.push(s, s + 1, s + 2, s, s + 2, s + 3); });
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(n, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(c, 3)); g.setIndex(i); g.computeBoundingBox(); g.computeBoundingSphere(); return g;
+}
 export function piste(t: Moule, L: Lampions): void {
-  const { x, y, hw, hh } = PISTE, a = hw + 0.4, b = hh + 0.4, H = 5.2, c = [[-a, -b], [a, -b], [a, b], [-a, b]] as const, f = hw + 0.75, g = hh + 0.75, C = [[-f, -g], [f, -g], [f, g], [-f, g]] as const;
-  // l'ombre du toit sur le plancher est peinte : le soleil de jour ne bouge pas, et lire la carte d'ombres sur tout le plancher coûtait
-  // un dixième de l'image depuis une auto. Un carreau à l'ombre a sa normale couchée hors du soleil ; le bord ouest et sud reste au soleil.
-  const auSoleil = (u: number, v: number): boolean => u < x - f + SH.dx * SH.k * (H - 0.05) || v < y - g + SH.dy * SH.k * (H - 0.05);
-  dalle(t, x - hw, x + hw, y - hh, y + hh, 0.19, ZONE.sol, 3.3, (u, v) => { const s = auSoleil(u, v); t.en(0xffffff, [s ? 0.55 : 0, 0, 0, 0.9]); return s ? null : A_L_OMBRE; });
+  const { x, y, hw, hh } = PISTE, a = hw + 0.4, b = hh + 0.4, H = H_PISTE, c = [[-a, -b], [a, -b], [a, b], [-a, b]] as const, f = hw + F_PISTE, g = hh + F_PISTE, C = [[-f, -g], [f, -g], [f, g], [-f, g]] as const;
   for (let k = 0; k < 4; k++) {
     const p = c[k], q = c[(k + 1) % 4], P = (e: readonly number[], z: number, m = 1): V => R(x + e[0] * m, y + e[1] * m, z), l = Math.hypot(q[0] - p[0], q[1] - p[1]), h = C[k], i = C[(k + 1) % 4];
     ruban(t, P(p, 0.02), P(q, 0.02), 0.62, ZONE.frise, 3.3); const s = (e: readonly number[], d: number): V => R(x + Math.sign(e[0]) * (Math.abs(e[0]) - d), y + Math.sign(e[1]) * (Math.abs(e[1]) - d), 0.6);
@@ -132,8 +146,14 @@ export function piste(t: Moule, L: Lampions): void {
   // grille d'alimentation, ses longerons et les tubes qui éclairent la piste
   t.en(0xffffff, [0, 0, 0.3, 1]); { const nx = 13, ny = 8; for (let i = 0; i < nx; i++) for (let j = 0; j < ny; j++) t.pan(R(x - hw + i * 2 * hw / nx, y - hh + (j + 1) * 2 * hh / ny, H - 0.02), R(x - hw + (i + 1) * 2 * hw / nx, y - hh + (j + 1) * 2 * hh / ny, H - 0.02), R(x - hw + (i + 1) * 2 * hw / nx, y - hh + j * 2 * hh / ny, H - 0.02), R(x - hw + i * 2 * hw / nx, y - hh + j * 2 * hh / ny, H - 0.02), ZONE.grille); }
   t.en(ACIER, ACIER_M); for (let k = -3; k <= 3; k++) t.boite(R(x + k * hw / 3, y, H - 0.1), [0.05, 0, 0], [0, 0.07, 0], [0, 0, hh]); for (const s of [-1, 0, 1]) for (let k = 0; k < 6; k++) { t.en([0xff5fb0, 0x5fe0ff, 0xffe07a][(k + s + 1) % 3], [0, 0, 1, 1]).tube([R(x - hw + 1 + k * 4.3, y + s * 5.4, H - 0.2), R(x - hw + 3.6 + k * 4.3, y + s * 5.4, H - 0.2)], 0.05, 6); }
-  enseigne(t, L, 'autos', R(x, y - hh - 0.95, 3.7), 10.4, 2.5, X, 0.36);
 }
+
+/** L'enseigne des autos pend sous le lambrequin : plus haut, les feuilles de l'allée la cachaient au piéton. À hauteur de caméra, elle se cache à qui serait derrière (`enseigneVue`). */
+export function enseigneAutos(t: Moule, L: Lampions): void {
+  const { x, y, hh } = PISTE; enseigne(t, L, 'autos', R(x, y - hh - 0.95, 2), 8, 1.95, X, 0.3); for (const s of [-1, 1]) t.en(OR, DORE).tube([R(x + s * 3, y - hh - 0.95, 3.3), R(x + s * 3, y - hh - 0.78, H_PISTE)], 0.04, 5);
+}
+/** L'enseigne des autos se dessine-t-elle ? Devant son plan (côté allée) seulement, et jamais pour qui conduit une auto ; 0,4 m de marge entre les deux sens. */
+export const enseigneVue = (camY: number, avant: boolean, conduit: boolean): boolean => !conduit && camY < PISTE.y - PISTE.hh - 0.95 + (avant ? 0.4 : 0);
 
 // ---- Grande roue : pieds en treillis, quai, portique
 function treillis(t: Moule, a: V, b: V, r0: number, r1: number, n: number): void {
@@ -155,7 +175,8 @@ export function roueFixe(t: Moule, L: Lampions): void {
   for (const s of [-1, 1]) { rambarde(t, R(x + s * 1.8, y - 1.84, 0.53), R(x + s * 4.94, y - 1.84, 0.53)); rambarde(t, R(x + s * 4.94, y - 1.84, 0.53), R(x + s * 4.94, y - 1.1, 0.53)); }
   // portique d'entrée : deux colonnes sur leur socle, l'enseigne entre les deux
   for (const s of [-1, 1]) { colonne(t, x + s * 4.6, y - 1.6, 0.53, 3.5, 0.12, s < 0 ? ROUGE : BLEU); t.en(OR, DORE).boule(R(x + s * 4.6, y - 1.6, 5.4), 0.16); t.tube([R(x + s * 4.6, y - 1.6, 3.4), R(x + s * 4.6, y - 1.6, 5.3)], 0.06, 6); }
-  enseigne(t, L, 'roue', R(x, y - 1.75, 3.5), 8.8, 2.2, X, 0.32); t.feston(R(x - 4.4, y - 1.7, 3.52), R(x + 4.4, y - 1.7, 3.52), 0.34, 16, ROUGE, CREME);
+  // sous les feuilles de l'allée, elle aussi
+  enseigne(t, L, 'roue', R(x, y - 1.75, 2.8), 7.8, 1.95, X, 0.29); t.feston(R(x - 4.4, y - 1.7, 4.4), R(x + 4.4, y - 1.7, 4.4), 0.34, 16, ROUGE, CREME);
 }
 
 // ---- Tunnel de la peur
@@ -251,5 +272,7 @@ export function guirlandes(t: Moule, L: Lampions): void {
 export function lueurs(): THREE.BufferGeometry {
   const p: number[] = [], c: number[] = [], i: number[] = [], D: [number, number, number, number][] = [[331, 141.5, 9, 0xffa850], [354, 135.4, 8, 0xffa850], [367, 136.2, 11, 0x9ad0ff], [380, 135.4, 8, 0xffa850], [406, 134.6, 9, 0xffa850], [420, 135.6, 7, 0xffa850], [ARCHE.x, (ARCHE.y0 + ARCHE.y1) / 2, 8, 0xffb060], [486, 141, 10, 0x7aff6a], [508, 141, 12, 0xb07aff], [530, 141, 10, 0x7aff6a], ...STANDS.map((s): [number, number, number, number] => [s.x, s.y - s.p / 2 - 0.6, s.l * 0.95, s.nom === 'barbe' ? 0xff9ac0 : 0xffb060])], k = new THREE.Color();
   for (const [x, y, r, h] of D) { const s = p.length / 3; k.setHex(h); p.push(...R(x, y, 0.05)); c.push(k.r, k.g, k.b); for (const [q, f] of [[0.33, 0.6], [0.66, 0.2], [1, 0]]) for (let j = 0; j < 16; j++) { const a = j / 16 * 6.2832; p.push(...R(x + Math.cos(a) * r * q, y + Math.sin(a) * r * q * 0.75, 0.05)); c.push(k.r * f, k.g * f, k.b * f); } for (let j = 0; j < 16; j++) { const n = (j + 1) % 16; i.push(s, s + 1 + j, s + 1 + n); for (const b of [1, 17]) i.push(s + b + j, s + b + 16 + j, s + b + 16 + n, s + b + j, s + b + 16 + n, s + b + n); } }
+  // sous les tubes allumés, le plancher des autos luit de sa propre teinte
+  carreaux((x0, y0, x1, y1, t) => { const s = p.length / 3; for (const [u, v] of [[x0, y0], [x1, y0], [x1, y1], [x0, y1]]) { p.push(...R(u, v, 0.2)); c.push(t[0] * 1.9, t[1] * 1.2, t[2] * 0.6); } i.push(s, s + 1, s + 2, s, s + 2, s + 3); });
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(c, 3)); g.setIndex(i); g.computeBoundingBox(); g.computeBoundingSphere(); return g;
 }

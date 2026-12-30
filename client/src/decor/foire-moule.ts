@@ -148,7 +148,9 @@ export function laque(planche: THREE.Texture): THREE.MeshLambertMaterial {
   const m = new THREE.MeshLambertMaterial({ vertexColors: true, map: planche }); m.name = 'foire-laque';
   m.onBeforeCompile = sh => {
     Object.assign(sh.uniforms, { uFete: FETE.uFete, uLSky: LUM.uSky, uLGround: LUM.uGround });
-    sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nattribute vec4 aMat;\nvarying vec4 vMat;\nvarying float vPeint;').replace('#include <color_vertex>', '#include <color_vertex>\n#ifdef USE_INSTANCING_COLOR\n\tif ( abs( aMat.z - 0.012 ) > 0.004 ) vColor.rgb = color.rgb;\n#endif').replace('#include <begin_vertex>', `#include <begin_vertex>\n\tvMat = aMat;\n\tvPeint = step( 0.0005, abs( uv.x - ${UNI[0].toFixed(6)} ) + abs( uv.y - ${UNI[1].toFixed(6)} ) );`);
+    sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nattribute vec4 aMat;\nvarying vec4 vMat;\nvarying float vPeint;').replace('#include <color_vertex>', '#include <color_vertex>\n#ifdef USE_INSTANCING_COLOR\n\tif ( abs( aMat.z - 0.012 ) > 0.004 ) vColor.rgb = color.rgb;\n#endif').replace('#include <begin_vertex>', `#include <begin_vertex>\n\tvMat = aMat;\n\tvPeint = step( 0.0005, abs( uv.x - ${UNI[0].toFixed(6)} ) + abs( uv.y - ${UNI[1].toFixed(6)} ) );`)
+      // le vernis s'éteint en fondu de 18 à 30 m : au-delà, il ne se voit plus et coûte autant
+      .replace('#include <project_vertex>', '#include <project_vertex>\n\tvMat.x *= 1.0 - smoothstep( 18.0, 30.0, - mvPosition.z );');
     sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec4 vMat;\nvarying float vPeint;\nuniform vec2 uFete;\nuniform vec3 uLSky;\nuniform vec3 uLGround;')
       // l'aplat ne lit pas la planche : le niveau de réduction (moyenne des deux axes) est calculé, une lecture à la fois : le tiers du prix d'une lecture anisotrope
       .replace('#include <map_fragment>', `vec2 fDx = dFdx( vMapUv ), fDy = dFdy( vMapUv );

@@ -6,14 +6,16 @@ import { AUTO, ROUE, TRAIN } from '@shared/foire';
 import { Troupe } from './foire-troupe';
 import { laVoie } from '@shared/foire-rail';
 import { peindrePlanche } from './foire-atlas';
-import { bassin, entree, gare, guirlandes, lueurs, noir, piste, roueFixe, stands, voie } from './foire-fixe';
+import { bassin, enseigneAutos, entree, gare, guirlandes, lueurs, noir, piste, plancher, roueFixe, stands, voie } from './foire-fixe';
 import { autoGeo, gerbeGeo, mannequin, monstre, MONSTRES, nacelleGeo, roueMobile, wagonGeo } from './foire-mobile';
+import { vcSmooth } from './outils';
 import { FETE, Lampions, laque, Moule, paliers } from './foire-moule';
 export { MONSTRES, poserGerbe } from './foire-mobile';
+export { enseigneVue } from './foire-fixe';
 
 export interface Foire {
   roue: THREE.Mesh; ampoulesRoue: THREE.Mesh; nacelles: Troupe; train: THREE.InstancedMesh; tete: THREE.Mesh; passagers: Troupe;
-  caisses: Troupe; pilotes: Troupe; monstres: THREE.Mesh[]; gerbe: THREE.Mesh; lueurs: THREE.Mesh; mailles: THREE.Mesh[]; mobiles: THREE.Mesh[];
+  caisses: Troupe; pilotes: Troupe; monstres: THREE.Mesh[]; gerbe: THREE.Mesh; enseigne: THREE.Mesh; ampoules: THREE.Mesh; fixes: number; lueurs: THREE.Mesh; mailles: THREE.Mesh[]; mobiles: THREE.Mesh[];
 }
 export const TEINTES = [0xe0142a, 0x1262e0, 0xf6b010, 0x14a552, 0xf04aa8, 0xf0620e, 0x6d30e0, 0x0fb0bf, 0xe8e8ec, 0x98d81a];
 let toile: THREE.CanvasTexture | null = null, mBase: THREE.MeshBasicMaterial | null = null, mLueur: THREE.MeshBasicMaterial | null = null;
@@ -29,10 +31,11 @@ export function* monterFoire(): Generator<void, Foire, void> {
   const fixe = (t: Moule, nom: string, loin = 40, porte = true, recoit = true): void => { const o = pose(new THREE.Mesh(t.geo(), mL), nom); o.castShadow = porte; o.receiveShadow = recoit; paliers(o, loin, o.geometry.boundingBox!); };
   const troupe = (t: Moule, n: number, nom: string, seuil: number, teinte: (i: number) => number = () => 0xffffff): Troupe => { const o = new Troupe(t, mL, n, seuil, teinte); pose(o.pres, nom, true); pose(o.loin, nom + '-loin', true); return o; };
   laVoie(); yield; let t = new Moule(); yield* voie(t, L); yield; fixe(t, 'huit', 40, true, false); yield;
-  t = new Moule(); piste(t, L); fixe(t, 'piste', 40, true, false); yield; t = new Moule(); roueFixe(t, L); entree(t, L); yield; fixe(t, 'pied-roue', 20); yield;
+  t = new Moule(); piste(t, L); fixe(t, 'piste', 40, true, false); pose(new THREE.Mesh(plancher(), vcSmooth), 'plancher').receiveShadow = false; yield; t = new Moule(); roueFixe(t, L); entree(t, L); yield; fixe(t, 'pied-roue', 20); yield;
   t = new Moule(); const S = new Moule(); noir(t, S, L); gare(t, L); bassin(t); yield; fixe(t, 'tunnel', 14); pose(new THREE.Mesh(S.geo(false), mBase), 'interieur'); yield;
   t = new Moule(); stands(t, L); fixe(t, 'baraques', 30); yield; t = new Moule(); guirlandes(t, L); fixe(t, 'guirlandes', 12, false, false); yield;
-  pose(L.points() as unknown as THREE.Mesh, 'ampoules'); const halos = pose(new THREE.Mesh(lueurs(), mLueur), 'lueurs', true); yield;
+  // l'enseigne des autos, seule à se cacher : sa pièce à part, ses ampoules les dernières de la liste
+  const fixes = L.p.length / 3; t = new Moule(); enseigneAutos(t, L); const enseigne = pose(new THREE.Mesh(t.geo(), mL), 'enseigne', true), ampoules = pose(L.points() as unknown as THREE.Mesh, 'ampoules'); const halos = pose(new THREE.Mesh(lueurs(), mLueur), 'lueurs', true); yield;
   t = new Moule(); const LR = new Lampions(); roueMobile(t, LR); const roue = pose(new THREE.Mesh(t.geo(), mL), 'roue', true), ampoulesRoue = pose(LR.points() as unknown as THREE.Mesh, 'roue-ampoules', true); yield;
   const nacelles = troupe(nacelleGeo().avecLoin(nacelleGeo(0.38)), ROUE.n, 'nacelles', 13, i => [0xc8162c, 0x1a4ab8, 0xe8a010, 0x138a5a][i % 4]); yield;
   // le train : sa sphère le suit (jeu/foire.ts), hors du champ il ne coûte rien
@@ -41,7 +44,7 @@ export function* monterFoire(): Generator<void, Foire, void> {
   const caisses = troupe(autoGeo().avecLoin(autoGeo(0.36)), AUTO.n, 'caisses', 9, i => TEINTES[i]), pilotes = troupe(mannequin(false).avecLoin(mannequin(false, 0.55)), AUTO.n, 'pilotes', 9); yield;
   const monstres: THREE.Mesh[] = []; for (const n of MONSTRES) { monstres.push(pose(new THREE.Mesh(monstre(n).geo(false), mBase), `monstre-${n}`, true)); yield; }
   const gerbe = pose(new THREE.Mesh(gerbeGeo(), mBase), 'gerbe', true);
-  return { roue, ampoulesRoue, nacelles, train, tete, passagers, caisses, pilotes, monstres, gerbe, lueurs: halos, mailles, mobiles };
+  return { roue, ampoulesRoue, nacelles, train, tete, passagers, caisses, pilotes, monstres, gerbe, enseigne, ampoules, fixes, lueurs: halos, mailles, mobiles };
 }
 /** Les lueurs au sol suivent la nuit ; le jour, rien à dessiner. */
 export function eclairerSol(f: Foire): void { const n = FETE.uFete.value.x; f.lueurs.visible = f.lueurs.visible && n > 0.02; mLueur!.color.setScalar(0.3 * n); }
