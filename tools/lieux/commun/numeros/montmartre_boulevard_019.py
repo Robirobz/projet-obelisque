@@ -3,9 +3,9 @@ photos Panoramax du 29 oct. 2026 (regardées seulement). Le distributeur sans no
 Mètres depuis le bord gauche vu de la rue et depuis le trottoir, mesurés sur une photo redressée (front de 9,4 m, 6,5 m de haut).
 
 Le café (`mon19-cafe`, « Dindin' » : nom de jeu de la marque)
-  police : « DINDIN' » en capitales bâton très grasses et serrées, orange, 0,34 m de haut sur 1,6 m, sans panneau, deux fois : au milieu de chaque travée (2,3 et 7,1 m)
-  couleurs : front noir neutre (piliers) et bandeau gris très sombre, lettres orange, baies sombres à reflets, affiches orange et blanches, chaises orange
-  forme en gros : deux niveaux vitrés, deux travées de 3,25 m entre trois piliers noirs ; en haut cinq carreaux par travée ; en bas à gauche vitre à comptoir blanc, à droite porte en retrait
+  police : « DINDIN' » en capitales bâton très grasses et serrées, orange rouge à tranche sombre, 0,33 m de haut sur 1,6 m, sans panneau, deux fois : au milieu de chaque travée (2,3 et 7,1 m)
+  couleurs : piliers et bandeau gris-brun sombre, lettres orange rouge, baies sombres à reflets, affiches orange et blanches, chaises orange
+  forme en gros : deux niveaux vitrés, deux travées de 3,25 m entre trois piliers gris-brun ; en haut cinq carreaux par travée ; en bas à gauche vitre à comptoir blanc, à droite porte en retrait
   enseigne sur la rue : un disque blanc en potence, haut sur le pilier de droite (dessin à nous : un beignet)
   signes distinctifs : les deux noms orange, les spots noirs à ampoule sur les piliers, le disque"""
 import numpy as np
@@ -15,20 +15,24 @@ from devantures_outils import Panneau, aplat, uni
 
 LIEU = 'montmartre'
 # la feuille et l'ombre tirent fort au bleu en jeu ((27, 27, 28) peint sortait (9, 15, 29)) : les sombres se peignent chauds pour sortir neutres
-NOIR, BANDEAU, CADRE, ORANGE = (43, 37, 15), (66, 60, 38), (52, 49, 24), (255, 144, 34)
+NOIR, CADRE = (119, 108, 84), (52, 49, 24)                                      # les piliers, gris-brun sombre une fois en jeu
+# la feuille rend ce front à 0,57-0,70 de la peinture : le bandeau se peint plus clair pour sortir à la teinte de la photo, et l'orange
+# plafonne vers 158 de rouge (photo : 238), sa teinte gardée
+BANDEAU, ORANGE, TRANCHE = (146, 132, 94), (255, 118, 30), (132, 40, 10)
 REF_L, HAUT = 9.4, 6.5
 
 
 # capitales très grasses, à nous : hauteur 1 ; (avance, pleins, évidements)
 def _d():
     arc = lambda cx, rx, ry: [(cx + rx * np.cos(a), 0.5 + ry * np.sin(a)) for a in np.linspace(np.pi / 2, -np.pi / 2, 14)]
-    return 0.86, [[(0.0, 0.0), (0.0, 1.0)] + arc(0.38, 0.48, 0.5)], [[(0.31, 0.74)] + arc(0.37, 0.19, 0.24) + [(0.31, 0.26)]]
+    return 0.86, [[(0.0, 0.0), (0.0, 1.0)] + arc(0.38, 0.48, 0.5)], [[(0.27, 0.76)] + arc(0.4, 0.21, 0.26) + [(0.27, 0.24)]]
 
 
 LETTRES = {'D': _d(), 'I': (0.32, [[(0.0, 0.0), (0.0, 1.0), (0.32, 1.0), (0.32, 0.0)]], []),
-           'N': (0.84, [[(0.0, 0.0), (0.0, 1.0), (0.32, 1.0), (0.55, 0.52), (0.55, 1.0), (0.84, 1.0), (0.84, 0.0), (0.53, 0.0), (0.29, 0.49), (0.29, 0.0)]], []),
+           'N': (0.84, [[(0.0, 0.0), (0.0, 1.0), (0.29, 1.0), (0.58, 0.45), (0.58, 1.0), (0.84, 1.0), (0.84, 0.0), (0.55, 0.0), (0.26, 0.55), (0.26, 0.0)]], []),
            "'": (0.24, [[(0.02, 0.58), (0.07, 1.04), (0.28, 1.04), (0.2, 0.58)]], [])}
-NOM_L, NOM_H = 1.76, 0.44
+BAS, DESSUS = 3.45, 4.2                                                          # le bandeau
+NOMS = (2.395, 7.095)                                                            # le milieu de chaque travée
 
 
 def chaud(a):
@@ -37,15 +41,20 @@ def chaud(a):
     return (np.minimum(255, v * (1 + k * (np.array([1.45, 1.4, 0.5]) - 1))).astype(np.uint8), *a[1:])
 
 
-def nom():
-    """« DINDIN' » : 1,62 × 0,34 m, sur la teinte même du bandeau (aucun panneau visible)."""
-    t = Panneau(NOM_L, NOM_H, 48, BANDEAU); texte, gap, h = "DINDIN'", 0.085, 0.34
-    l = sum(LETTRES[q][0] for q in texte) + gap * (len(texte) - 1); kx = 1.62 / l; x = (NOM_L - 1.62) / 2
-    for q in texte:
-        a, pleins, vides = LETTRES[q]
-        for liste, c in ((pleins, ORANGE), (vides, BANDEAU)):
-            for P in liste: t.d.polygon([t.P(x + u * kx, 0.05 + v * h) for u, v in P], fill=c)
-        x += (a + gap) * kx
+def bandeau():
+    """Le bandeau entier et ses deux « DINDIN' » (1,62 × 0,33 m), capitales rondes à tranche rouge sombre ; une seule face, aucun panneau autour des noms."""
+    t = Panneau(REF_L, DESSUS - BAS, 48, BANDEAU); texte, gap, h, gras = "DINDIN'", 0.19, 0.33, 0.007
+    l = sum(LETTRES[q][0] for q in texte) + gap * (len(texte) - 1); kx = (1.62 - 2 * gras) / l
+    for m in NOMS:
+        for dx, dz, c in ((0.016, -0.024, TRANCHE), (0.0, 0.0, ORANGE)):
+            x = m - 0.81 + gras + dx; z0 = 0.22 + dz
+            for q in texte:
+                a, pleins, vides = LETTRES[q]
+                for P in pleins:
+                    R = [t.P(x + u * kx, z0 + v * h) for u, v in P]; t.d.polygon(R, fill=c)
+                    t.d.line(R + R[:2], fill=c, width=round(2 * gras * t.k), joint='curve')
+                for P in vides: t.d.polygon([t.P(x + u * kx, z0 + v * h) for u, v in P], fill=BANDEAU)
+                x += (a + gap) * kx
     return t.fini()
 
 
@@ -82,18 +91,27 @@ def impostes(t, reflet):
     t.rect(0.0, 2.45, 3.25, 2.55, CADRE); t.rect(0.0, 3.36, 3.25, 3.43, CADRE)
 
 
+def gobelet(t, x, z, l, h, c):
+    """Un gobelet : corps évasé, couvercle blanc bombé, paille."""
+    t.d.line([t.P(x, z + h), t.P(x + l * 0.25, z + h * 1.3)], fill=(240, 236, 228), width=max(1, round(0.035 * t.k)))
+    t.d.polygon([t.P(x - l / 2, z + h * 0.8), t.P(x + l / 2, z + h * 0.8), t.P(x + l * 0.32, z), t.P(x - l * 0.32, z)], fill=c)
+    t.d.chord([*t.P(x - l * 0.55, z + h * 1.06), *t.P(x + l * 0.55, z + h * 0.56)], 180, 360, fill=(246, 244, 238))
+
+
 def gauche():
     """Travée de gauche : salle chaude et rouge derrière la vitre, un client et le comptoir, panneau blanc en bas, chaises orange devant."""
-    t = Panneau(3.25, 3.43, 17, (44, 30, 24))
-    flou(t, [(1.5, 1.75, 0.55, 0.25, (150, 78, 24)), (2.75, 2.1, 0.3, 0.3, (112, 40, 30)), (1.35, 1.2, 0.3, 0.2, (108, 36, 26)), (2.3, 1.15, 0.4, 0.4, (76, 62, 50))], 0.09)
+    t = Panneau(3.25, 3.43, 17, (92, 62, 40))
+    flou(t, [(1.6, 2.1, 1.3, 0.35, (214, 164, 96)), (1.5, 1.75, 0.55, 0.25, (190, 110, 40)), (2.75, 2.1, 0.3, 0.3, (112, 40, 30)), (1.35, 1.2, 0.3, 0.2, (108, 36, 26)), (2.3, 1.15, 0.4, 0.4, (76, 62, 50))], 0.09)
     for x, z, r, c in ((1.25, 2.2, 0.055, (255, 214, 140)), (1.72, 1.82, 0.04, (255, 188, 96)), (2.62, 2.28, 0.035, (255, 226, 176))): t.d.ellipse([*t.P(x - r, z + r), *t.P(x + r, z - r)], fill=c)
     t.d.ellipse([*t.P(1.55, 1.58), *t.P(1.86, 1.24)], fill=(18, 14, 14)); t.d.rounded_rectangle([*t.P(1.4, 1.3), *t.P(2.04, 0.9)], radius=0.2 * t.k, fill=(18, 14, 14))
+    t.rect(0.98, 1.0, 3.18, 1.22, (244, 232, 204)); t.rect(0.98, 0.95, 3.18, 1.02, (150, 100, 60))   # le long comptoir
+    for x, c in ((2.05, (236, 108, 34)), (2.5, (214, 60, 90)), (2.95, (236, 108, 34))): gobelet(t, x, 1.22, 0.26, 0.4, c)
     impostes(t, [(0.55, 2.8, 0.5, 0.2, (170, 52, 50)), (1.7, 2.85, 0.6, 0.18, (156, 40, 44)), (2.7, 3.05, 0.4, 0.25, (190, 184, 170)), (0.9, 3.2, 0.7, 0.18, (182, 176, 160))])
     for x in (0.93, 2.3): t.rect(x, 0.95, x + 0.07, 2.5, CADRE)
     t.rect(0.0, 0.0, 0.93, 2.2, (30, 28, 28))                                        # la petite vitrine à tablettes
     for z, a, b, c in ((1.55, 0.12, 0.8, (188, 184, 176)), (1.05, 0.2, 0.62, (150, 148, 144)), (0.55, 0.14, 0.76, (172, 166, 158))):
         t.rect(a, z, b, z + 0.28, c); t.rect(0.05, z - 0.07, 0.88, z, (84, 80, 76))
-    t.rect(0.95, 0.12, 2.32, 0.98, (212, 208, 202)); t.rect(2.42, 0.12, 3.2, 0.98, (178, 176, 174))
+    t.rect(0.95, 0.12, 2.32, 0.92, (212, 208, 202)); t.rect(2.42, 0.12, 3.2, 0.92, (178, 176, 174))
     for x, z in ((2.55, 0.7), (2.85, 0.68), (2.6, 0.45), (2.95, 0.42)): t.d.ellipse([*t.P(x - 0.07, z + 0.07), *t.P(x + 0.07, z - 0.07)], fill=(236, 234, 232))
     def chaise(x, c):
         e = round(0.07 * t.k)
@@ -129,7 +147,7 @@ def droite():
     # à droite : titre blanc en barres inégales, quatre gobelets, pastille rouge
     for z, a, b in ((2.02, 2.5, 3.05), (1.84, 2.46, 3.12), (1.66, 2.52, 3.0), (1.46, 2.48, 3.1)): t.rect(a, z, b, z + 0.12, (238, 236, 232))
     for i, c in enumerate(((214, 110, 40), (190, 72, 44), (226, 134, 52), (174, 92, 42))):
-        x = 2.44 + i * 0.19; t.rect(x, 0.82, x + 0.14, 1.22, c); t.rect(x, 1.18, x + 0.14, 1.3, (232, 222, 208))
+        gobelet(t, 2.44 + i * 0.21, 0.8, 0.19, 0.46, c)
     t.d.ellipse([*t.P(2.48, 0.68), *t.P(2.86, 0.3)], fill=(196, 34, 40)); t.rect(2.45, 0.1, 3.14, 0.2, (210, 208, 204))
     t.rect(0.0, 0.0, P0, 0.1, CADRE); t.rect(P1, 0.0, 3.25, 0.1, CADRE)
     return t.fini()
@@ -142,8 +160,8 @@ def rond():
 
 
 def images():
-    return {'mon019-noir': uni(NOIR), 'mon019-bandeau': uni(BANDEAU), 'mon019-lampe': uni((255, 208, 134)),
-            'mon019-nom': nom(), 'mon019-haut': chaud(haut()), 'mon019-gauche': chaud(gauche()), 'mon019-droite': chaud(droite()), 'mon019-rond': rond()}
+    return {'mon019-noir': uni(NOIR), 'mon019-bandeau': bandeau(), 'mon019-lampe': uni((255, 208, 134)),
+            'mon019-haut': chaud(haut()), 'mon019-gauche': chaud(gauche()), 'mon019-droite': chaud(droite()), 'mon019-rond': rond()}
 
 
 def disque(F, s, d0, z, r):
@@ -165,10 +183,10 @@ AVANT = 0.75
 def cafe(F, s0, s1, H):
     X = lambda m: s0 + m * (s1 - s0) / REF_L
     A, B, C, D = 0.77, 4.02, 5.47, 8.72                                              # les deux travées
-    # piliers noirs, couronnement, bandeau
+    # piliers, couronnement
     for a, b in ((0.0, A), (B, C), (D, REF_L)):
         aplat(F, X(a), X(b), 0.0, 3.45, 0.12, 'mon019-noir'); aplat(F, X(a), X(b), 4.2, 6.38, AVANT, 'mon019-noir')
-    aplat(F, s0, s1, 3.45, 4.2, 0.125, 'mon019-bandeau'); aplat(F, s0, s1, 6.38, HAUT, AVANT, 'mon019-noir')
+    aplat(F, s0, s1, 6.38, HAUT, AVANT, 'mon019-noir')
     F.plat(s0, s1, 0.0, AVANT, HAUT, NOIR); F.plat(s0, s1, 0.0, AVANT, 4.2, NOIR, False)
     for s, g in ((s0, -1), (s1, 1)): F.joue(s, -0.03, 0.12, 0.0, 4.2, NOIR, g); F.joue(s, -0.03, AVANT, 4.2, HAUT, NOIR, g)
     # étage vitré
@@ -181,8 +199,7 @@ def cafe(F, s0, s1, H):
     F.mur(pa, pb, 0.0, PZ, -0.3, 'mon019-droite', (u(P0), u(P1)), (0.0, v))
     for s, g in ((pa, 1), (pb, -1)): F.joue(s, -0.3, 0.05, 0.0, PZ, (52, 50, 48), g)
     F.plat(pa, pb, -0.3, 0.05, PZ, NOIR, False)
-    # les deux noms, au milieu de leur travée
-    for m in ((A + B) / 2, (C + D) / 2): F.mur(X(m - NOM_L / 2), X(m + NOM_L / 2), 3.61, 3.61 + NOM_H, 0.135, 'mon019-nom')
+    F.mur(s0, s1, BAS, DESSUS, 0.125, 'mon019-bandeau')                            # le bandeau et ses noms, une seule face
     # spots des piliers et leur ampoule
     for m in (0.38, 4.72, 9.06):
         aplat(F, X(m - 0.07), X(m + 0.07), 3.66, 4.02, 0.16, 'mon019-noir'); aplat(F, X(m - 0.055), X(m + 0.055), 3.66, 3.76, 0.17, 'mon019-lampe')
@@ -191,4 +208,4 @@ def cafe(F, s0, s1, H):
 
 FACADES = {'mon19-cafe': cafe}
 # vue d'un lieu voisin : (bas, haut, saillie, teinte) ; haut `None` : l'entablement
-LOIN = {'mon19-cafe': ((0.0, 3.45, -0.05, (58, 40, 26)), (3.45, 3.62, 0.04, BANDEAU), (3.62, 3.98, 0.05, (150, 72, 32)), (3.98, None, 0.02, NOIR))}
+LOIN = {'mon19-cafe': ((0.0, 3.45, -0.05, (58, 40, 26)), (3.45, 3.62, 0.04, (150, 136, 100)), (3.62, 3.98, 0.05, (222, 108, 34)), (3.98, None, 0.02, NOIR))}
