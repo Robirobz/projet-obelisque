@@ -33,7 +33,7 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 | T789 | Raccord 2, `esplanade` (ouverte, relue) → `invalides` | review | builder | Serveur niveau 17 à redéployer. Reste `invalides` (niveau 19) |
 | T783, T785, T787 | **Concorde → Invalides** : `docs/details-{bourbon,esplanade,invalides}.md` | review | builder-visual | `invalides` dessiné, fermé |
 | T800–T806 | **Grands Boulevards, Opéra to République** (owner, 29 Dec): seven chained places, drafts done; state, order and backlog (B1200–B1218): `docs/lieux/grands-boulevards.md` | doing | | |
-| T960 | `opera`: B1396 (rue La Fayette torn when closed) and B1397 (slit in the bank's wall) | doing | builder-visual | B1440, B1441 |
+| T960 | `opera` v17: closed rue La Fayette whole again (B1396), slit in the bank's wall gone (B1397). `docs/lieux/opera.md` | review | builder-visual | +76 kB, worst spot 54 781 triangles; open view: `fayette`'s copy of the rue Halévy corner covers a shop (B1440) |
 | T961 | `elysees` v16, `rondpoint` v17: B1312, B1399 (pieces floating in the sky) fixed, plus a loose roof strip; `docs/lieux/elysees.md` | review | builder-visual | B1442 (B1443 unused) |
 | T846, T847 | `capucines` shops check; `montmartre` drawing 1 | doing | builder | B1222–B1225 |
 | B1160 | Grand Prix, review of PR #349 | review | builder | Merged; not seen on iPhone; detail: `PLAN-archive.md`, `PROGRESS.md` |
@@ -343,10 +343,9 @@ Owner, 23 Dec: everything about multiplayer and the server deployment is for lat
 | B1380 | T826 square: lawns, fountain rim | todo |
 | B1313 | (T891) `rondpoint`: large bare grey back wall (`rondpoint-murs-dos-b`) at the `elysees` gate, north side, seen from (-962; 30) heading 173° | todo |
 | B1314 | (T892) `caches.py` with `vus_de` still culls walls hidden only by the place's own closed ends (`coupes`), undrawn once that gate is open: judge each gate state; recheck the other places with a `caches.txt` | todo |
-| B1396 | (review T890) `opera`, `fayette` gate closed: far view of rue La Fayette torn, floating façade bits, pale horizon down to the ground; from (398.7; 1122.3) headings 355° and 30°, (405; 1118) heading 60°. Clean once open; same in v15 | todo |
-| B1397 | (review T890) `opera`: slit 0.7 m wide, nearly full height, in the bank's wall at (346; 1096.5), from (341.1; 1105) heading 6°; same in v15 | todo |
 | B1398 | (review T891) `elysees`/`georgev` gate: passage at x -1464, y 33 and beyond, ends in open sky down to the ground, from (-1470; 20) headings 80° and 100°; older | todo |
 | B1310 | (T890) `opera`'s far view of rue La Fayette still runs within 1.2 m of `opera`'s own fronts north of the crossroads (408–472 ; 1160–1208): duplicate to drop with `ecarter`? | todo |
+| B1440 | (T960) `fayette` open: its copy of the rue Halévy corner (445–458 ; 1092–1115) is drawn over `opera`'s red shop front; drop it from `fayette` (needs its survey data) | todo |
 | B1311 | (T890) `lieu.py opera --releve` fails (`releve_de: haussmann` has no `osm_bbox`); `tools/map/releves.py haussmann --dossier tools/map/data --fetch` works | todo |
 | B1320 | (T900) HD floors at z 0.10 can mix with the street ground under the buildings; varnished fascia under an awning mirrors the sky: both fixed in `tronchet`, other addresses not checked | todo |
 | B1325 | (T901) `havre`, `marceau`: about 1 cm between the top of the HD front (3.45) and the wall above (3.461) (computed) | todo |
