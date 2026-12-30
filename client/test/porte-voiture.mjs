@@ -49,9 +49,11 @@ async function arpenter(s, points, { apres, allure = DEFAULT_WALKER.speed, duree
  *  zones (ce que le rendu dessine), `presDe` : son maillage et où était la voiture. Un troisième nombre dans un point : l'allure à y tenir ;
  *  `pied` : en marchant (T720b), à l'allure `allure` (celle de la marche par défaut). `foule` (T822) : les groupes de plus de deux lieux chargés. `fin` : où l'on s'est arrêté ; `trop` : plus de deux lieux chargés
  *  (quatre si l'un est un carrefour), lesquels. */
-export async function passer({ nom, vers, chaine, points, v, reseau = 0.5, pied = false, allure, duree }) {
+export async function passer({ nom, vers, chaine, points, v, reseau = 0.5, pied = false, allure, duree, niveau }) {
   const P = points.map(([s, d, w]) => [...depuis(nom, s, d), w]), c = cat(nom), sens = points.at(-1)[0] > points[0][0] ? 1 : -1;
   const h = Math.atan2(P[1][1] - P[0][1], P[1][0] - P[0][0]), s = await poser(P[0][0], P[0][1], h, v, [...chaine.slice(0, -1), [...depuis(chaine.at(-1), 20, 0), chaine.at(-1)], [P[0][0], P[0][1], chaine.at(-1), 26]]);
+  // le niveau du serveur ne change qu'une fois la chaîne ouverte
+  if (niveau) H.niveau = niveau;
   H.reseau = reseau; const deja = zoneOuverte(vers);
   let ouverte = null, attente = 0, pres = Infinity, presDe = '', trop = ''; const foule = new Set();
   H.image = () => { const [d, quoi] = facadeLointaine(nom, s.x, s.y); if (d < pres) { pres = d; presDe = `${quoi}, voiture à ${(((s.x - c.x) * c.nx + (s.y - c.y) * c.ny)).toFixed(0)} m de la porte`; } };

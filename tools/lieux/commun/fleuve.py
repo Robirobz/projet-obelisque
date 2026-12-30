@@ -131,15 +131,16 @@ class Fleuve:
         for a, b in zip(P, P[1:] + P[:1]) if bordure else (): n = (b[1] - a[1], a[0] - b[0]) if aire_s(P) > 0 else (a[1] - b[1], b[0] - a[0]); M.plan([(*a, z - bordure), (*b, z - bordure), (*b, z), (*a, z)], (150, 146, 136), (*n, 0))
 
     # --------------------------------------------------------------- quais
-    def parapet(self, L, pied, solide=True, garde=True, M=None, pont=False, dos=False, corniche=0.0, pas=11.0, socle=0):
-        """Mur de quai le long de `L`, le fleuve à sa droite : parapet de 42 cm, tablette et cordon en saillie, mur jusqu'à `pied` ; `pas` : longueur d'un tronçon près de l'aire ; `socle` : hauteur d'une assise basse, coupée à part, qui reste seule là où le voisin dessine le parapet (`chez_voisin`) ; `pont` : sous le cordon, la seule bande d'ombre de la corniche ; `corniche` (T824) : sa saillie au-delà du nu ; son dessus passe sous le parapet, au ras du pavé : ouvert devant la caméra (decor/devant.ts), il ne laisse pas de bande flottante."""
+    def parapet(self, L, pied, solide=True, garde=True, M=None, pont=False, dos=False, corniche=0.0, pas=11.0, assise=False):
+        """Mur de quai le long de `L`, le fleuve à sa droite : parapet de 42 cm, tablette et cordon en saillie, mur jusqu'à `pied` ; `pas` : longueur d'un tronçon près de l'aire ; `assise` (T826) : le dessous du parapet, à -5 cm, pour qu'il ne laisse pas de fente quand la caméra l'ouvre ; `pont` : sous le cordon, la seule bande d'ombre de la corniche ; `corniche` (T824) : sa saillie au-delà du nu ; son dessus passe sous le parapet, au ras du pavé : ouvert devant la caméra (decor/devant.ts), il ne laisse pas de bande flottante."""
         M = M or self.Q; D = {d: decale(L, d) for d in (-0.05, 0.0, 0.35, 0.42, 0.47, 0.5, *([0.42 + corniche, 0.32 + corniche] if corniche else []))}
         for i, (a, b) in enumerate(zip(L, L[1:])):
             l = math.dist(a, b); s = ((b[1] - a[1]) / l, -(b[0] - a[0]) / l, 0); I = (-s[0], -s[1], 0); pres = self.pres_aire(a, b, 6.0); n = max(1, math.ceil(l / (pas if pres and not corniche else 40.0))); P = lambda d, t: melange(D[d][i], D[d][i + 1], t)
             for k in range(n):
                 u, v = k / n, (k + 1) / n; m = P(0.0, (u + v) / 2); g = 0.98 + 0.04 * hasard(*m); f = lambda d, z0, z1, c, w: M.plan([(*P(d, u), z0), (*P(d, v), z0), (*P(d, v), z1), (*P(d, u), z1)], teinte(c, g), w); h = lambda d, e, z, c: M.plan([(*P(d, u), z), (*P(d, v), z), (*P(e, v), z), (*P(e, u), z)], teinte(c, g), (0, 0, 1))
-                if garde and pres: f(0.0, 0.0, 0.14, teinte(PIERRE, 0.72), I); [f(0.0, q, w, PIERRE, I) for q, w in ([(0.14, socle), (socle, 1.0)] if socle else [(0.14, 1.0)])]; f(-0.05, 1.0, HAUT, PALE, I)
+                if garde and pres: f(0.0, 0.0, 0.14, teinte(PIERRE, 0.72), I); f(0.0, 0.14, 1.0, PIERRE, I); f(-0.05, 1.0, HAUT, PALE, I)
                 if garde: f(0.47, 1.0, HAUT, PALE, s); h(-0.05, 0.47, HAUT, PALE)
+                if assise and pres: h(0.0, 0.42, -0.05, teinte(PIERRE, 0.72))
                 if dos: f(0.0, pied, 0.0, PIERRE, I)
                 if corniche:
                     d, e = 0.42 + corniche, 0.32 + corniche; f(d, -0.10, -0.03, PALE, s); X = lambda a, za, b, zb, c, w: M.plan([(*P(a, u), za), (*P(a, v), za), (*P(b, v), zb), (*P(b, u), zb)], teinte(c, g), w)
@@ -384,7 +385,7 @@ class Fleuve:
         for r in c['rives']:
             for m in r['murs']: self.parapet([l(p) for p in m['ligne']], m.get('pied', QUAI - 0.05), m.get('solide', True), m.get('garde', True), dos=m.get('dos', False), pas=m.get('pas', 11.0))
             for b in r.get('quai_bas', []): self.quai_bas(b['mur'], b['bord'], pas=b.get('pas', 14.0), nuance=b.get('nuance'))
-        for L, m in self.murs_contour: self.parapet(L, m.get('pied', QUAI - 0.05), m.get('solide', True), m.get('garde', True), socle=m.get('socle', 0))
+        for L, m in self.murs_contour: self.parapet(L, m.get('pied', QUAI - 0.05), m.get('solide', True), m.get('garde', True), assise=m.get('assise', False))
         for p in self.ponts: p.dessiner(self); self.SC and p.lunes and self.SC.demi_lunes(p)
         if self.SC: self.SC.corniche(self.ponts)
         for g in c.get('cavaliers', []): x, y = l(g['centre']); a, b = l((0, 0)), l((1, 0)); rot = math.radians(g.get('cap', 0)) + math.atan2(b[1] - a[1], b[0] - a[0]); self.SC.henri(x, y, rot, g, self.B.solide) if g.get('modele') == 'henri4' else CV.cavalier(self.B.V, x, y, rot, g, self.B.solide); self.B.ombre_poly([(x + u * g['emprise'][0] / 2, y + v * g['emprise'][1] / 2) for u, v in ((-1, -1), (1, -1), (1, 1), (-1, 1))], g.get('socle', 5.6) + 2.5)

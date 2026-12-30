@@ -15,11 +15,11 @@ import { brancher, H, pas, poser, rouler } from './t550-conduite.mjs';
 vi.mock('../src/zones/inst', async o => ({ ...(await o()), monterCopies: () => ({ mailles: [], geometries: [], maj() {} }) }));
 vi.mock('../src/zones/paquet', async o => { const m = await o(), vus = new Map(); return { ...m, decompresser: async f => { const k = f.length + ':' + f[9]; if (!vus.has(k)) vus.set(k, await m.decompresser(f)); return vus.get(k); } }; });
 
-const Q = cat('orfevres'), packs = [], DT = 1 / 60;
-let sims, amont;
+const Q = cat('orfevres'), N = cat('notredame'), packs = [], DT = 1 / 60;
+let sims, amont, aval;
 // pour `poser` : la chaîne, puis 26 s dans le lieu d'où l'on part, le temps que le précédent se ferme
 const haltes = (de, x, y) => [...chaine(de).slice(0, -1), [...depuis(de, 20, 0), de], [x, y, de, 26]];
-beforeAll(async () => { brancher(vi); H.etapes = 2700; packs.push(await charger('pontneuf'), await charger('orfevres')); sims = monterDuo(...packs); amont = monterDuo(await charger('arts'), packs[0])[0]; }, 120_000);
+beforeAll(async () => { brancher(vi); H.etapes = 2700; packs.push(await charger('pontneuf'), await charger('orfevres')); sims = monterDuo(...packs); amont = monterDuo(await charger('arts'), packs[0])[0]; aval = monterDuo(packs[1], await charger('notredame'))[1]; }, 120_000);
 afterAll(() => { vi.unstubAllGlobals(); vi.restoreAllMocks(); H.etapes = 0; });
 
 // de la fin d'`arts` à la porte d'`orfevres`, par la tête du Pont Neuf
@@ -27,29 +27,31 @@ const APPROCHE = [[1420, -84], [1500, -63.6], [1580, -46], [1660, -33], [1736, -
 const DEPART = [1746.5, -45];
 // trottoir nord (côté Palais), chaussée, trottoir sud (côté Seine) ; le bout est à 8 m de la porte vers `notredame`
 const TROTTOIRS = {
-  'le trottoir nord': [[1875, -276], [1900, -290], [1950, -313], [2000, -331], [2030, -338], [2060, -343], [2092, -350], [2130, -350], [2200, -353], [2262, -355]],
+  'le trottoir nord': [[1875, -276], [1900, -290], [1950, -313], [2000, -331], [2030, -344], [2060, -343], [2092, -349], [2130, -350], [2200, -353], [2262, -355]],
   'la chaussée': [[1900, -296], [1950, -322.5], [2000, -342], [2060, -350], [2095, -354], [2140, -356], [2200, -358], [2262, -360]],
-  'le trottoir sud': [[1875, -285], [1900, -301], [1950, -327.5], [2000, -345], [2060, -356.5], [2092, -361], [2130, -365], [2200, -367.5], [2262, -369]],
+  'le trottoir sud': [[1875, -285], [1900, -301], [1950, -327.5], [2000, -345], [2060, -353], [2092, -359], [2130, -364.5], [2200, -367.5], [2262, -369]],
 };
 // deux voies de part et d'autre de l'axe (sens unique au quai des Orfèvres : on y roule aussi à deux sens)
 const VOIES = {
   'la voie nord': [[1900, -296], [1950, -321], [2000, -339.5], [2060, -348.5], [2095, -353.5], [2140, -354], [2200, -355.5], [2250, -357.5]],
   'la voie sud': [[1900, -298], [1950, -323], [2000, -341.5], [2060, -350], [2095, -354], [2140, -358], [2200, -360], [2250, -361.5]],
 };
+// la place du parvis, jusqu'à son bout
+const PARVIS = [[2300, -357], [2360, -345], [2420, -330]];
 const PIED = [['à pied', { pied: true, v: 6, allure: DEFAULT_WALKER.speed }], ['en sprint', { pied: true, v: 6, allure: SPRINT.v }]];
 const VOITURE = [['à 8 m/s', { v: 8 }], ['à 14 m/s', { v: 14 }]];
 const long = P => P.slice(1).reduce((t, p, i) => t + Math.hypot(p[0] - P[i][0], p[1] - P[i][1]), 0);
 
 async function faire(points, o) {
-  const V = o.pied ? null : allures(points, o.v), lieu = x => (x < cat('pontneuf').x ? 'arts' : x < Q.x ? 'pontneuf' : 'orfevres');
+  const V = o.pied ? null : allures(points, o.v), lieu = x => (x < cat('pontneuf').x ? 'arts' : x < Q.x ? 'pontneuf' : x < N.x ? 'orfevres' : 'notredame');
   const porte = cat('pontneuf'), t = await passer({ nom: 'pontneuf', vers: lieu(points.at(-1)[0]), chaine: chaine(lieu(points[0][0])), points: points.map(([x, y], i) => [...versPorte(porte, x, y), V?.[i] ?? o.v]), duree: 300, ...o });
   expect(t.chocs.map(c => [Math.round(c.x), Math.round(c.y)])).toEqual([]);
   expect(t.arrive, `arrêt en ${t.fin.map(Math.round)}`).toBe(true);
   expect([t.frein, t.trop]).toEqual([1, '']);
 }
 // le chemin trouvé ne doit pas être bien plus long que le trait des repères : sinon un obstacle, dessiné ou non, coupe le passage
-function chemin(reperes, pied) {
-  const R = route([amont, ...sims], reperes, pied);
+function chemin(reperes, pied, plus = []) {
+  const R = route([amont, ...sims, ...plus], reperes, pied);
   expect(long(R)).toBeLessThan(long(reperes) * 1.06);
   return R;
 }
@@ -61,6 +63,10 @@ describe('pontneuf – orfevres : traversées longues (T825)', () => {
       await faire(R, o); await faire([...R].reverse(), o);
     }, 600_000);
   }
+  for (const [comment, o] of PIED) it(`du quai d'\`arts\` au bout du parvis de \`notredame\`, ${comment}, aller et retour`, async () => {
+    const R = chemin([...APPROCHE, ...TROTTOIRS['la chaussée'], ...PARVIS], true, [aval]);
+    await faire(R, o); await faire([...R].reverse(), o);
+  }, 600_000);
   for (const [quoi, reperes] of Object.entries(VOIES)) for (const [comment, o] of VOITURE) {
     it(`de \`pontneuf\` au bout est par ${quoi}, en voiture ${comment}, dans les deux sens`, async () => {
       const R = chemin([DEPART, ...APPROCHE.slice(6), ...reperes], false);
@@ -130,7 +136,6 @@ describe('pontneuf – orfevres : les bords, la porte et le bout est (T825)', ()
         expect(part, `coincé en (${x1.toFixed(1)} ; ${y1.toFixed(1)}), parti de (${x0.toFixed(1)} ; ${y0.toFixed(1)})`).toBe(true);
       }
     }
-    console.log('INV', JSON.stringify(invisibles));
     expect(invisibles).toEqual([]);
   }, 300_000);
 
@@ -172,24 +177,30 @@ describe('pontneuf – orfevres : les bords, la porte et le bout est (T825)', ()
     }
   }, 300_000);
 
-  it('au bout est, sur toute la largeur de la rue, on s\'arrête à quelque chose qui se voit ; la voiture fait demi-tour', async () => {
-    await ouverts();
-    const invisibles = [];
-    for (const y of [-354, -357, -359, -361, -363, -369, -371]) {
-      const w = makeWalker(2255, y, 0);
-      for (let i = 0; i < 300; i++) stepWalker(w, 0.999, -0.034, DEFAULT_WALKER, [], DT);
-      expect(w.x, `à pied, y ${y}`).toBeGreaterThan(2266);
-      expect(w.x, `à pied, y ${y}`).toBeLessThan(2272);
-      if (vu(w.x, w.y) > SEUIL) invisibles.push([Math.round(w.x * 10) / 10, Math.round(w.y * 10) / 10]);
+  it('au bout est, sur toute la largeur, le piéton attend `notredame` à une barrière visible puis passe ; la voiture s\'arrête aux bornes et fait demi-tour', async () => {
+    const reseau = globalThis.fetch;
+    for (const y of [-357.5, -359, -361, -365, -371]) {
+      let livrer; const recu = new Promise(r => { livrer = r; });
+      vi.stubGlobal('fetch', u => (String(u).includes('notredame-v') ? recu.then(() => reseau(u)) : reseau(u)));
+      try {
+        const s = await poser(2255, y, 0, 0, haltes('orfevres', 2255, y));
+        // à pied : les zones ne doivent pas croire qu'on roule ; on vise (x, y), le marcheur fait le tour de ce qu'il frôle
+        const aller = async x => { H.roule = false; for (let i = 0; i < 900 && Math.hypot(x - s.x, y - s.y) > 1; i++) { const d = Math.hypot(x - s.x, y - s.y); stepWalker(s, (x - s.x) / d, (y - s.y) / d, DEFAULT_WALKER, [], DT); await pas(s); } H.roule = true; return s.x; };
+        expect(await aller(2278), `fermée, y ${y}`).toBeLessThan(N.x + 1.6);
+        expect(s.x, `fermée, y ${y}`).toBeGreaterThan(2266);
+        expect(vu(s.x, s.y), `rien devant (${s.x.toFixed(1)} ; ${y})`).toBeLessThan(SEUIL);
+        livrer();
+        // on recule d'abord hors de l'angle où la barrière a pu faire glisser
+        await aller(2262);
+        expect(await aller(2278), `paquet reçu, y ${y}`).toBeGreaterThan(2276);
+      } finally { vi.stubGlobal('fetch', reseau); }
     }
-    console.log('BOUT', JSON.stringify(invisibles));
-    expect(invisibles).toEqual([]);
     for (const v of [8, 14]) {
       const s = await poser(2225, -357.5, -0.034, v, haltes('orfevres', 2225, -357.5));
       await rouler(s, [[2290, -360]], v, { porte: [Q.x, Q.y], duree: 8 });
-      expect(s.x + rayonV(s) + ecartV(s)).toBeLessThan(2272.5);
+      expect(s.x + rayonV(s) + ecartV(s)).toBeLessThan(N.x + 0.5);
       expect(s.x).toBeGreaterThan(2262);
-      const t = await rouler(s, [[2250, -361], [2225, -358], [2180, -357]], 6, { porte: [Q.x, Q.y], duree: 30 });
+      const t = await rouler(s, [[2250, -361], [2225, -358], [2210, -357.5]], 6, { porte: [Q.x, Q.y], duree: 30 });
       expect(t.arrive, `demi-tour, ${v} m/s, arrêt ${Math.round(s.x)} ${Math.round(s.y)}`).toBe(true);
     }
   }, 300_000);
@@ -219,7 +230,6 @@ describe('pontneuf – orfevres : les bords, la porte et le bout est (T825)', ()
     sims.forEach((s, i) => ouvrirZone(s, packs[i].cat.porte));
     expect(garees.length).toBeGreaterThan(10);
     expect(O.solides.some(q => q.tag === 'garee')).toBe(true);
-    console.log('GAR', JSON.stringify(bloquees), garees.length);
     expect(bloquees).toEqual([]);
   }, 120_000);
 });

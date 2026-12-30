@@ -1,8 +1,8 @@
 {
-  "//": "T825 : quai des Orfèvres, boulevard du Palais, pont Saint-Michel et quai du Marché-Neuf (docs/details-orfevres.md). Porte ouest (1850 ; -271), n (0,8863 ; -0,4631), celle de `pontneuf` ; taillés à la même ligne (`style.partage`) ; porte est vers `notredame` : (2270 ; -360,4), n (0,999 ; -0,034). Volumes, façades, Sainte-Chapelle, boutiques, arbres et vie faits (`style.fleuve`, `commun/palais_cite.py`, `commun/numeros/`, `commun/vie_cite.py`).",
+  "//": "T825 : quai des Orfèvres, boulevard du Palais, pont Saint-Michel et quai du Marché-Neuf (docs/details-orfevres.md). Porte ouest (1850 ; -271), n (0,8863 ; -0,4631), celle de `pontneuf` ; taillés à la même ligne (`style.partage`) ; porte est vers `notredame` (T826), à pied : (2270 ; -360,4), n (0,999 ; -0,034), taillés de même ; la cathédrale vue du quai vient de son paquet (`style.monuments_loin`). Volumes, façades, Sainte-Chapelle, boutiques, arbres et vie faits (`style.fleuve`, `commun/palais_cite.py`, `commun/numeros/`, `commun/vie_cite.py`).",
   "rang": 63,
   "paquet": {
-    "version": 10,
+    "version": 11,
     "constructeur": "brouillon",
     "releve": {
       "bbox": [
@@ -394,6 +394,7 @@
               "cote": "g"
             },
             {
+              "assise": true,
               "mur": [
                 [
                   2123.4,
@@ -419,8 +420,7 @@
                   2330,
                   -378
                 ]
-              ],
-              "socle": 0.55
+              ]
             },
             {
               "bord": [
@@ -3069,84 +3069,6 @@
           {
             "poly": [
               [
-                2296,
-                -287
-              ],
-              [
-                2292,
-                -236.8
-              ],
-              [
-                2300,
-                -120
-              ],
-              [
-                2345,
-                -120
-              ],
-              [
-                2345,
-                -287
-              ]
-            ],
-            "egout": 17,
-            "comble": [
-              4.5,
-              3
-            ],
-            "teinte": [
-              222,
-              211,
-              188
-            ],
-            "baies": [
-              4.8,
-              1.8,
-              [
-                [
-                  0.8,
-                  3.6
-                ],
-                [
-                  5.2,
-                  7.8
-                ],
-                [
-                  9.2,
-                  11.6
-                ],
-                [
-                  13,
-                  15
-                ]
-              ]
-            ],
-            "vers": [
-              [
-                -1,
-                0
-              ]
-            ],
-            "toit": [
-              134,
-              133,
-              131
-            ],
-            "cotes": {
-              "*": "pignon",
-              "2": {
-                "p": "loin-pierre",
-                "n": 20
-              },
-              "3": {
-                "p": "loin-pierre",
-                "n": 8
-              }
-            }
-          },
-          {
-            "poly": [
-              [
                 2213,
                 -187
               ],
@@ -3365,6 +3287,82 @@
             ],
             "solide": 1,
             "sculpte": 1
+          },
+          {
+            "poly": [
+              [
+                2267.6,
+                -352.9
+              ],
+              [
+                2281.6,
+                -353.0
+              ],
+              [
+                2281.6,
+                -341.9
+              ],
+              [
+                2267.6,
+                -341.9
+              ]
+            ],
+            "egout": 29.6,
+            "comble": [
+              10,
+              3.4
+            ],
+            "teinte": [
+              220,
+              209,
+              186
+            ],
+            "baies": [
+              4.6,
+              1.9,
+              [
+                [
+                  2.0,
+                  5.6
+                ],
+                [
+                  7.6,
+                  11.6
+                ],
+                [
+                  13.6,
+                  17.4
+                ]
+              ]
+            ],
+            "vers": [
+              [
+                -1,
+                -1
+              ],
+              [
+                -1,
+                1
+              ]
+            ],
+            "solide": 1,
+            "socle": 2.0,
+            "toit": [
+              122,
+              118,
+              114
+            ],
+            "cotes": {
+              "*": "pignon",
+              "0": {
+                "p": "caserne-pavillon",
+                "n": 3
+              },
+              "3": {
+                "p": "caserne-pavillon",
+                "n": 3
+              }
+            }
           }
         ],
         "rangees": [
@@ -4401,13 +4399,6 @@
               "n": 14
             }
           ],
-          "notredame": {
-            "pose": [
-              2438,
-              -329.2,
-              0.7
-            ]
-          },
           "piliers": [
             {
               "centre": [
@@ -4474,20 +4465,6 @@
               "echelles": [
                 0.6,
                 0.95
-              ]
-            },
-            {
-              "x": [
-                2294,
-                2312
-              ],
-              "y": [
-                -348,
-                -290
-              ],
-              "echelles": [
-                0.6,
-                1.2
               ]
             }
           ]
@@ -5696,56 +5673,136 @@
         [
           2142.0,
           -233.2
+        ],
+        [
+          2269.4,
+          -355.3
+        ],
+        [
+          2269.4,
+          -356.8
+        ],
+        [
+          2269.4,
+          -358.3
+        ],
+        [
+          2269.4,
+          -359.8
+        ],
+        [
+          2269.4,
+          -361.3
+        ],
+        [
+          2269.4,
+          -362.8
+        ],
+        [
+          2269.4,
+          -364.3
         ]
       ],
       "barriere": [
         -7.4,
         7.9
       ],
-      "partage": {
-        "pre": "repli",
-        "cote": 1,
-        "ligne": [
-          [
-            1910.0,
-            -145.5
+      "partage": [
+        {
+          "pre": "repli",
+          "cote": 1,
+          "ligne": [
+            [
+              1910.0,
+              -145.5
+            ],
+            [
+              1848.9,
+              -400.0
+            ]
           ],
-          [
-            1848.9,
-            -400.0
-          ]
-        ],
-        "colonnes": {
-          "z-seine": 1874.0
-        },
-        "plat": {
-          "t111-quai": null,
-          "z-bordure": [
-            150,
-            146,
-            136
+          "colonnes": {
+            "z-seine": 1874.0
+          },
+          "plat": {
+            "t111-quai": null,
+            "z-bordure": [
+              150,
+              146,
+              136
+            ],
+            "z-sol": [
+              150,
+              147,
+              139
+            ]
+          },
+          "sans": [
+            "z-peinture",
+            "z-rue",
+            "z-boutique",
+            "z-vitrine"
           ],
-          "z-sol": [
-            150,
-            147,
-            139
+          "labas": [
+            [
+              1870,
+              2420,
+              -60,
+              60
+            ]
           ]
         },
-        "sans": [
-          "z-peinture",
-          "z-rue",
-          "z-boutique",
-          "z-vitrine"
-        ],
-        "labas": [
-          [
-            1870,
-            2420,
-            -60,
-            60
-          ]
-        ]
-      },
+        {
+          "pre": "loin-notredame",
+          "cote": -1,
+          "ligne": [
+            [
+              2280.2,
+              -60
+            ],
+            [
+              2265.9,
+              -480
+            ]
+          ],
+          "colonnes": {
+            "z-seine": 2270.0
+          },
+          "plat": {
+            "t111-quai": null,
+            "vcFlatP": null,
+            "z-bordure": [
+              150,
+              146,
+              136
+            ],
+            "z-sol": [
+              150,
+              147,
+              139
+            ],
+            "z-rue": [
+              178,
+              168,
+              148
+            ]
+          },
+          "sans": [
+            "z-peinture",
+            "z-boutique",
+            "z-vitrine"
+          ],
+          "ici": [
+            [
+              2180,
+              2284,
+              -356,
+              -341
+            ]
+          ],
+          "garde": "notredame"
+        }
+      ],
       "blocs_volumes": 2,
       "sans_arceaux": [
         [
@@ -5791,14 +5848,82 @@
         },
         {
           "nom": "notredame",
-          "x": 2271.165,
-          "y": -361.15,
-          "nx": 0.9986,
-          "ny": -0.0527,
+          "enfant": 1,
+          "x": 2271.2,
+          "y": -360.44,
+          "nx": 0.9994218328,
+          "ny": -0.034,
           "barriere": [
-            -9.2,
-            12.2
+            -6.9,
+            11.9
           ]
+        }
+      ],
+      "fondre": [
+        [
+          "orfevres-volumes1",
+          "orfevres-volumes2"
+        ],
+        [
+          "orfevres-mobilier1",
+          "orfevres-mobilier2"
+        ]
+      ],
+      "monuments_loin": [
+        {
+          "nom": "notredame",
+          "pre": "loin-notredame",
+          "modeles": [
+            [
+              "cathedrale",
+              "i-cathedrale"
+            ]
+          ],
+          "mailles": [
+            "notredame-volumes1",
+            "verre-nd"
+          ],
+          "plat": {
+            "verre-nd": [
+              58,
+              60,
+              70
+            ]
+          },
+          "zone": [
+            2437,
+            -352,
+            2580,
+            -300
+          ],
+          "yeux": [
+            [
+              2110,
+              -388,
+              10
+            ],
+            [
+              2160,
+              -360,
+              5
+            ],
+            [
+              2200,
+              -362,
+              6
+            ],
+            [
+              2225,
+              -361,
+              7
+            ],
+            [
+              2250,
+              -362,
+              8
+            ]
+          ],
+          "pixels": 4
         }
       ]
     }
@@ -5902,8 +6027,8 @@
       "noms": [
         [
           "Quai des Orfèvres",
-          1990,
-          -338
+          1980,
+          -334
         ],
         [
           "Boulevard du Palais",

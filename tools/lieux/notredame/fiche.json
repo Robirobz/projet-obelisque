@@ -1,12 +1,12 @@
 {
   "//": {
-    "etat": "T826, hors jeu : volumes, lumière et sol, cathédrale sculptée, bord sud (parapet, petit bras, rive gauche, Charlemagne, point zéro), façades, devantures ordinaires et quatre vraies, arbres du relevé, buis, bancs et gens du parvis, square Jean-XXIII et sa fontaine (v9) ; restent douze boutiques, raccord (docs/details-notredame.md)",
-    "porte": "bout est du quai du Marché-Neuf, au milieu de la chaussée : celle d'`orfevres`, (2270 ; -360,4), n (0,999 ; -0,034), 3 m de recouvrement. Sans `parent` tant qu'`orfevres` n'est pas en jeu",
+    "etat": "T826, en jeu : volumes, lumière et sol, cathédrale sculptée, bord sud (parapet, petit bras, rive gauche, Charlemagne, point zéro), façades, devantures ordinaires et quatre vraies, arbres du relevé, buis, bancs et gens du parvis, square Jean-XXIII et sa fontaine, raccord avec `orfevres` (v10) ; restent douze boutiques (docs/details-notredame.md)",
+    "porte": "bout est du quai du Marché-Neuf, au milieu de la chaussée : (2270 ; -360,4), n unitaire (0,999 ; -0,034), enfant d'`orfevres`, à pied ; sept bornes en travers de la chaussée, taillés à la même ligne (`style.partage`)",
     "cadre": "y0 -402 ; au-delà, le petit bras et la rive gauche sont dessinés par style.fleuve et style.fonds"
   },
   "rang": 64,
   "paquet": {
-    "version": 9,
+    "version": 10,
     "constructeur": "notredame",
     "releve": {
       "bbox": [
@@ -240,6 +240,12 @@
           38.43,
           377.47,
           6.73
+        ],
+        [
+          5.8,
+          5,
+          11.8,
+          22
         ]
       ],
       "volumes": [
@@ -657,7 +663,7 @@
             },
             {
               "x": [
-                2262,
+                2272,
                 2420
               ],
               "y": [
@@ -1334,17 +1340,17 @@
       },
       "fonds": [
         [
-          75.8,
+          69.8,
           -23,
-          74.3,
+          72.5,
           -62,
           6,
           8
         ],
         [
-          85.8,
+          66.1,
           29,
-          75.8,
+          69.8,
           -23,
           6,
           8
@@ -1534,24 +1540,98 @@
           4.6,
           "flan"
         ]
-      ]
+      ],
+      "barriere": [
+        -6.9,
+        11.9
+      ],
+      "partage": [
+        {
+          "pre": "repli",
+          "cote": 1,
+          "ligne": [
+            [
+              2280.2,
+              -60
+            ],
+            [
+              2265.9,
+              -480
+            ]
+          ],
+          "colonnes": {
+            "z-seine": 2270.0
+          },
+          "plat": {
+            "t111-quai": null,
+            "vcFlatP": null,
+            "z-bordure": [
+              150,
+              146,
+              136
+            ],
+            "z-sol": [
+              150,
+              147,
+              139
+            ],
+            "z-cathedrale": null
+          },
+          "sans": [
+            "z-peinture",
+            "z-boutique",
+            "z-vitrine",
+            "z-mur-ombre"
+          ],
+          "ici": [
+            [
+              2200,
+              2290,
+              -341.4,
+              -225
+            ],
+            [
+              2266.9,
+              2284,
+              -356,
+              -341.3
+            ]
+          ]
+        }
+      ],
+      "fondre": [
+        [
+          "notredame-mobilier3",
+          "notredame-mobilier2"
+        ],
+        [
+          "notredame-mobilier1",
+          "notredame-mobilier2"
+        ]
+      ],
+      "route_neutre": 0.6,
+      "enrobe_lisse": true,
+      "clarte_porte": {
+        "clarte": 0.83,
+        "clarte_trottoir": 0.98
+      }
     }
   },
   "catalogue": {
     "octetsMax": 2097152,
-    "fermeture": "grille",
-    "porte": -1,
+    "fermeture": "barriere",
+    "porte": -2,
     "proto": 19,
     "x": 2270.0,
     "y": -360.4,
-    "nx": 0.99942,
+    "nx": 0.9994218328,
     "ny": -0.034,
     "carte": {
       "noms": [
         [
           "Notre-Dame",
-          2500,
-          -343
+          2425,
+          -330
         ],
         [
           "Parvis Notre-Dame",
@@ -1560,7 +1640,11 @@
         ]
       ]
     },
-    "remplace": [],
+    "remplace": [
+      "zone-orfevres-loin-notredame-volumes",
+      "zone-orfevres-loin-notredame-seine",
+      "zone-orfevres-loin-notredame-dos"
+    ],
     "voile": [
       {
         "recul": 120,
@@ -1804,9 +1888,21 @@
         16.11,
         6.5,
         6.73
+      ],
+      [
+        2275.5,
+        -369.0,
+        8.5,
+        3.0
       ]
     ],
-    "pietons": true
-  },
-  "horsJeu": "T826 : parent `orfevres` pas encore raccordé, portails et sculpture à faire"
+    "pietons": true,
+    "parent": "orfevres",
+    "repli": [
+      "repli-volumes",
+      "repli-seine",
+      "repli-mur",
+      "repli-mur-dos"
+    ]
+  }
 }
