@@ -30,7 +30,7 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 | T822 | `arts`: quai, pont des Arts | review | builder | v13, porte est ouverte (T824) ; `details-arts.md` |
 | T824 | `pontneuf`: Pont Neuf, place Dauphine | review | builder | v11, niveau 21, corrigé ; reste B1464, iPhone : `lieux/pontneuf.md` ; fluidité (`arts` et `colonnade` aussi) mesurée après la fusion de la PR 394, un défaut donne une PR dédiée (propriétaire, 30 déc.) |
 | T1040 | **Aperçu d'une façade seule en 4 s** (couleurs, lettres, forme), avec poids et règles `t553` du numéro, sans rebâtir le lieu ni lancer le jeu | doing | builder | Mesuré le 30 déc. : 147 min par devanture, dont 6 de dessin ; prototype essayé sur 3 façades |
-| T1041 | Captures et contrôles d'un dessinateur : capture fiable et plus courte, un seul contrôle court du quartier, T722 lit `numeros/` | doing | builder-gameplay | 57 captures sur 200 perdues au délai de 180 s |
+| T1041 | Captures et contrôles d'un dessinateur : capture fiable et plus courte, un seul contrôle court du quartier, T722 lit `numeros/` | review | builder-gameplay | `--devanture <lieu>` : 37 s sur `havre`. Capture `--net` nette (avant : 0,75 point par pixel sur toutes les vues), délai 10 min, message d'échec clair ; 162 → 135 s, avec `--seul` 94 → 93 s. T722 lit les textes des numéros. Reste : départ du jeu (B1507). Détail : PROGRESS |
 | T1042 | Essai chronométré : une devanture neuve de bout en bout avec T1040 et T1041 ; décide aussi si le cache de construction (125 s → 30 s) vaut ses 220 lignes | todo | builder-devanture-simple | Avant T972 |
 | T972 | **Devantures de la gare, seconde vague (`pepiniere`, `amsterdam`)** : rues et relevé T770 (`docs/details-havre.md`) | todo | builder-devanture-simple | Reportée par le propriétaire (29 déc.) : après T1040 à T1042 (30 déc.). Un dessinateur par numéro |
 | T970 | Compteur de joueurs `/stats` | review | builder | `STATS_CLE` |
@@ -307,3 +307,4 @@ Owner, 23 Dec: everything about multiplayer and the server deployment is for lat
 | B630 | T300: the server should keep which parked place a spare slot holds (snapshot `src`, its own return rule), so late joiners never see a duplicate and abandoned square cars go home online; needs a republished server |
 | B631 | T300: only 4 spare slots for taken AI and parked cars; raising it changes `CAR_SLOTS`, so server and page together |
 | B672 | T326: the relay should hold the scooters' places (late joiners, two phones disagreeing) and take a rider's hit on another player | later |
+| B1507 | T1041 : une capture de `lieu.mjs --images` attend 44 à 50 s le départ du jeu (préparation complète au GPU, sans objet pour une photo) ; un départ de sonde sans cette préparation raccourcirait surtout `--seul` (93 s) | later |
