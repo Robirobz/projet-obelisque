@@ -23,8 +23,8 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 
 | ID | Task | Status | Owner | Notes |
 |---|---|---|---|---|
-| T788 | Raccord 1, place et `bourbon` : ouvert et relu ; corrections faites (caméra aux grilles, bassin, haie ouest), paquet v10 | review | builder-visual | Reste : `esplanade`, `invalides`. iPhone et rendu non vérifiés. `docs/lieux/bourbon.md` |
-| T783, T785, T787 | **Concorde → Invalides** : `docs/details-{bourbon,esplanade,invalides}.md` | review | builder-visual | |
+| T789 | Raccord 2, `esplanade` (ouverte, relue) → `invalides` | review | builder | Serveur niveau 17 à redéployer. Reste `invalides` (niveau 18) |
+| T783, T785, T787 | **Concorde → Invalides** : `docs/details-{bourbon,esplanade,invalides}.md` | review | builder-visual | `invalides` dessiné, fermé |
 | T800–T806 | **Grands Boulevards, Opéra to République** (owner, 29 Dec): seven chained places, drafts done; state, order and backlog (B1200–B1218): `docs/lieux/grands-boulevards.md` | doing | | |
 | T874–T883, T886, T893–T899, T902–T927 | `capucines`, `montmartre` shops, notables | doing | builders | B1240–B1247, B1261–B1268, B1290–B1309, B1312–B1319, B1356–B1379, B1390–B1395, B1400–B1421 |
 | T846, T847 | `capucines` shops check; `montmartre` drawing 1 | doing | builder | B1222–B1225 |
@@ -48,7 +48,9 @@ One row per street being built, kept by its own branch (owner, 28 Dec). Read eve
 |---|---|---|---|---|
 | rue:capucines | `claude/peaceful-carson-rl6lf8` | façades faites | `garnier` → `capucines` (507 ; 893), n (0,76 ; 0,65), voitures | `garnier` |
 | rue:montmartre | `claude/peaceful-carson-rl6lf8` | façades faites | `capucines` → `montmartre` (783 ; 1126), n (0,76 ; 0,65), voitures |  |
-| rue:bourbon, esplanade, invalides | `claude/eloquent-hopper-iaxbkq` | T783 | sud | `rive-loin` |
+| rue:bourbon, esplanade, invalides | `claude/eloquent-hopper-iaxbkq` | T789 | sud | `rive-loin` |
+| rue:capucines | `claude/peaceful-carson-rl6lf8` | dessin 1 fait | `garnier` → `capucines` (507 ; 893), n (0,76 ; 0,65), voitures | `garnier` |
+| rue:montmartre | `claude/peaceful-carson-rl6lf8` | relevé et brouillon | `capucines` → `montmartre` (783 ; 1126), n (0,76 ; 0,65), voitures |  |
 | rue:poissonniere | `claude/peaceful-carson-rl6lf8` | relevé et brouillon | `montmartre` → `poissonniere` (1109 ; 1291), n (0,977 ; 0,211), voitures |  |
 | rue:bonnenouvelle | `claude/peaceful-carson-rl6lf8` | relevé et brouillon | `poissonniere` → `bonnenouvelle` (1466 ; 1366), n (0,979 ; 0,203), voitures |  |
 | rue:saintdenis | `claude/peaceful-carson-rl6lf8` | relevé, brouillon, deux arcs | `bonnenouvelle` → `saintdenis` (1797 ; 1416,5), n (0,996 ; 0,091), voitures |  |
@@ -61,6 +63,8 @@ Closed rows, each with its reason: "Backlog clos" in `PLAN-archive.md`.
 
 | ID | Idea |
 |---|---|
+| B1262 | (T789) `invalides`, galerie est : arrêt contre un angle (`docs/details-invalides.md`) |
+| B1272 | `limite.py` jette en silence le sol après la dernière marche de `sol` |
 | B1178 | (T702) The Grand Prix board restarted empty: the track went from 3,831 to 3,827 m, so its name changed (`shared/records.ts`). Old times stay stored, not shown. The online server still lists `gp-3831-2741` only (29 Dec): new laps stay queued on the phone until it is redeployed. Owner (29 Dec): he will redeploy the server himself, later. |
 | B1157 | (T703) Rond-Point: background buildings (front near y -118) stand over the real gardens and hide the Grand Palais court and Palais d'Antin; open them, then give Antin its relief |
 | B1110 | `#recharge` (index.html) gives the whole page 60 s: a slow but live network can never reload; count time without bytes, as T754 did for jumps |
@@ -323,11 +327,13 @@ Owner, 23 Dec: everything about multiplayer and the server deployment is for lat
 | B1314 | (T892) `caches.py` with `vus_de` still culls walls hidden only by the place's own closed ends (`coupes`), undrawn once that gate is open: judge each gate state; recheck the other places with a `caches.txt` | todo |
 | B1310 | (T890) `opera`'s far view of rue La Fayette still runs within 1.2 m of `opera`'s own fronts north of the crossroads (408–472 ; 1160–1208): duplicate to drop with `ecarter`? | todo |
 | B1311 | (T890) `lieu.py opera --releve` fails (`releve_de: haussmann` has no `osm_bbox`); `tools/map/releves.py haussmann --dossier tools/map/data --fetch` works | todo |
-| B1320 | (T900) HD floors at z 0.10 can mix with the street ground under the buildings; varnished fascia under an awning mirrors the sky: both fixed in `tronchet`, other HD addresses not checked | todo |
+| B1320 | (T900) HD floors at z 0.10 can mix with the street ground under the buildings; varnished fascia under an awning mirrors the sky: both fixed in `tronchet`, other addresses not checked | todo |
 | B1325 | (T901) `havre`, `marceau`: about 1 cm between the top of the HD front (3.45) and the wall above (3.461) (computed) | todo |
-| B1385 | (T901) `bijoux` interior: large plain blue panel (Pierre Cuvex) hides half the room; for `builder-interieur` | todo |
+| B1385 | (T901) `bijoux` interior: plain blue panel (Pierre Cuvex) hides half the room; for `builder-interieur` | todo |
+| B1323 | (T901) `voiles` (`etalages_pres.py`) paints dark windows as a glass reflection: square dark patches on light walls at 3 m. `tronchet` passes `fenetre=REFLET`; other HD places keep them | todo |
+| B1324 | (T901) One-pixel hole at the top corner of the simple fronts of Saint Jamais, Centrale and Croizel (`tronchet`), already in v25 (place recipe) | todo |
+| B1382 | (T934) Thin N in EDENNE and LAND&DONKEYS (HD): `francs='N'` | todo |
+| B1383 | (T934) Open cornice ends show sky in other places: `style.flancs` at next rebuild | todo |
 | B1381 | (T931) rue Tronchet: doubled wood faces around the doors of the first six HD shops, to check on a picture | todo |
-| B1323 | (T901) `voiles` (`etalages_pres.py`) paints dark windows as a glass reflection: square dark patches on light walls at 3 m. `tronchet` passes `fenetre=REFLET`; the other HD places keep the dark ones | todo |
-| B1324 | (T901) One-pixel hole at the top corner of the simple fronts of Saint Jamais, Centrale and Croizel (`tronchet`), already there in v25 (place recipe) | todo |
 | B1261 | (T855) Same trap, not checked: `elysees`, `georgev` and `pepiniere` removed hidden faces with their own eyes only, though their neighbours see them; redo their `caches.txt` with `vus_de` | todo |
 | B1260 | (T854) `opera`'s far view of rue La Fayette dates from `fayette` v16: rebuild `opera` to follow v17 (+1,808 triangles, +10 KB) and compare | todo |

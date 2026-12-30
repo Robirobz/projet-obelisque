@@ -154,7 +154,11 @@ def couper(nom, fiche, doc, binaire, chemin):
                 plans = lambda q: np.stack([q[..., 2] - haut, ROGNE - q[..., 0], q[..., 0] - L + ROGNE, q[..., 1] + 0.02, -prof - 0.02 - q[..., 1]], -1)      # > 0 : hors de la pièce ; la hauteur d'abord, le haut du mur n'est plus recoupé
                 A, pris, reste = tailler(A, reste, repere, plans)
             else:
-                q = repere(A['position'])[np.array(reste)]; ici = ((q[..., 0] > -JEU) & (q[..., 0] < 2 * p['demi'] + JEU) & (q[..., 1] > -DERRIERE) & (q[..., 1] < p.get('devant', DEVANT)) & (q[..., 2] < p['haut'])).all(1); pris, reste = [[f for f, v in zip(reste, ici) if v == k] for k in (True, False)]
+                q = repere(A['position'])[np.array(reste)]; ici = ((q[..., 0] > -JEU) & (q[..., 0] < 2 * p['demi'] + JEU) & (q[..., 1] > -DERRIERE) & (q[..., 1] < p.get('devant', DEVANT)) & (q[..., 2] < p['haut'])).all(1)
+                if fiche['paquet'].get('style', {}).get('flancs'):                 # T934 : une face posée sur le joint et tournée vers la boutique est le flanc de la voisine ; cédée, il se rouvrait dès que la HD se montrait
+                    vers = np.cross(q[:, 1] - q[:, 0], q[:, 2] - q[:, 0])[:, 0]     # repère inversé (long du mur, rue, haut) : négatif = tournée vers les s croissants
+                    ici &= ~(((abs(q[..., 0]) < JEU).all(1) & (vers < -1e-9)) | ((abs(q[..., 0] - 2 * p['demi']) < JEU).all(1) & (vers > 1e-9)))
+                pris, reste = [[f for f, v in zip(reste, ici) if v == k] for k in (True, False)]
             if len(pris): neuves.append(('pres/' + p['cle'], pris))
         eventail = lambda l: np.array([(f[0], a, b) for f in l for a, b in zip(f[1:], f[2:])], int).reshape(-1, 3)
         reste, neuves = eventail(reste), [(c, eventail(l)) for c, l in neuves]; bouts += neuves; m.pop('coupes', None); tout = np.concatenate([reste, *(s for _, s in bouts)])
