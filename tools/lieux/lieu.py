@@ -53,7 +53,7 @@ def nouveau(nom, cadre, porte, style, hauteur):
            'carte': {'noms': [[nom.replace('-', ' ').capitalize(), round((cadre[0] + cadre[1]) / 2), round((cadre[2] + cadre[3]) / 2)]], **({'jardin': True} if style == 'jardin' else {})}}
     if s.get('murs'): cat['murs'] = s['murs']
     fiche = {'//': 'Brouillon de lieu.py --nouveau : `aire`, `voile`, `coiffes`, `ecran` sont réécrits à chaque construction, sauf ceux que nomme `style.main`.', 'rang': rang,
-             'paquet': {'version': 1, 'constructeur': 'brouillon', 'releve': {'bbox': bbox(cadre), 'cadre': cadre, 'opencities': True}, 'style': {'genre': style, 'gorge': s['gorge'], 'hauteur': hauteur, **({} if style == 'jardin' else {'maisons': True})}},
+             'paquet': {'version': 1, 'constructeur': 'brouillon', 'releve': {'bbox': bbox(cadre), 'cadre': cadre, 'opencities': True}, 'style': {'genre': style, 'gorge': s['gorge'], 'hauteur': hauteur, **({} if style == 'jardin' else {'maisons': True, 'flancs': True})}},
              'catalogue': {**cat, 'remplace': s['remplace']}}
     os.makedirs(os.path.dirname(f), exist_ok=True)
     open(f, 'w', encoding='utf-8').write(json.dumps(fiche, ensure_ascii=False, indent=2) + '\n')
@@ -75,6 +75,14 @@ def part_prise(nom, fiche):
 def lancer(*args, journal=None, sortie=None):
     env = {**os.environ, 'PYTHONPATH': os.pathsep.join([os.path.join(ICI, 'commun'), CARTE]), **({'LIEUX_JOURNAL': journal} if journal else {})}
     subprocess.run([sys.executable, os.path.join(CARTE, args[0]), *args[1:]], check=True, env=env, stdout=sortie, stderr=sortie and subprocess.STDOUT)
+
+
+def commande_releve(nom, tous):
+    """Quel script retélécharge le relevé d'un lieu : celui de l'extrait qu'il lit (`releve_de`, T556, B1311)."""
+    source = tous[nom]['paquet'].get('releve_de', nom)
+    # la rue Royale lit l'extrait OpenStreetMap brut ; les autres lieux, le relevé complet de releves.py
+    if 'osm_bbox' in tous[source]['paquet']: return ['zones.py', source, '--fetch']
+    return ['releves.py', source, '--dossier', os.path.join(CARTE, 'data'), '--fetch']
 
 
 def de_front():
@@ -140,10 +148,7 @@ def main():
     for nom in o.noms:
         fiche = tous.get(nom) or a.error('lieu inconnu : %s' % nom)
         if o.releve:
-            # la rue Royale lit l'extrait OpenStreetMap brut ; les autres lieux, le relevé complet de releves.py
-            if 'osm_bbox' in fiche['paquet']: lancer('zones.py', nom, '--fetch')
-            elif 'releve_de' in fiche['paquet']: lancer('zones.py', fiche['paquet']['releve_de'], '--fetch')   # T556 : la Madeleine lit l'extrait de la rue
-            else: lancer('releves.py', nom, '--dossier', os.path.join(CARTE, 'data'), '--fetch')
+            lancer(*commande_releve(nom, tous))
     if o.nouveau:                                                                  # un premier jet laisse un quart des octets et des triangles aux passes de détail
         nom = o.noms[0]; lancer('zones.py', nom)
         for allege in range(1, 5):
