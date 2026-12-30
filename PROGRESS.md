@@ -10128,3 +10128,12 @@ Essais : `client/test/t788-traversee.test.mjs` (échoue avec le paquet v7 pour l
 - Faux ami : après `__game.shot`, la boucle s'arrête et l'échange simple / HD ne se fait plus ; appeler `imageDesZones` avant la photo, sinon les deux images sont les mêmes.
 - Sonde `--adresse` : rien aux trois. Essai `t900` : rouge avec le catalogue d'avant.
 - Non faits : tests de rendu, temps d'image, ΔE simple / HD, vitest entier (GitHub), iPhone.
+
+## T901 : rue Tronchet en HD, Centrale d'Optique, Pierre Cuvex, Caramel, et relecture de T900 (30 déc.)
+
+- 5 541, 5 894 et 5 328 triangles ; 62 180, 181 988 et 135 372 octets. Lieu v27 : 55 357 triangles au pire, 39 appels, 23,83 Mio, 1 804 512 octets (v26 : 1 823 768).
+- Relecture : corniches fermées (B1325), `simple_pres.py` de nouveau sans effet sur `havre`, `vignon`, `malesherbes`, `amsterdam` (rejoués, identiques), appuis et plafonds de la simple, carrés sombres (B1323). Trou d'un pixel des simples, plus ancien : B1324.
+- Fausses pistes : les nuages (deux photos à des instants différents, pas un défaut) ; la normale des plafonds (`vcFlat` recalcule la sienne : seule la matière compte).
+- `avant-photos.zon` passe de 436 731 à 1 042 146 octets (dépôt seul, jamais téléchargé) : il garde les feuilles qui cèdent.
+- Essai `t901`, 22 cas. Contre-preuves : paquets de T900, les trois cas du jour rouges ; lieu v26, les six cas du plafond et celui de l'effacement rouges.
+- Non faits : tests de rendu, temps d'image, ΔE simple / HD, vitest entier (GitHub), iPhone.
