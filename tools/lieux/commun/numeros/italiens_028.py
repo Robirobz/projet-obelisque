@@ -2,13 +2,13 @@
 `qui_est_la.py` (29 déc. 2026) : « Ma! Le Bouillon Chic Italien » (restaurant), OpenStreetMap du 2026-08-15, rien contre lui ; il reste (indépendant, nom réel).
 Vu sur les photos Panoramax du 29 oct. 2026, regardées seulement. Mètres depuis le bord gauche vu de la rue (l'ouest) et depuis le trottoir.
 
-Angle de la rue des Italiens et long store (`ita28-restaurant`)
+Long store à l'est du coin de la rue des Italiens (`ita28-restaurant`)
   police : écriture liée rouge brique, pleins et déliés, sur la pierre au-dessus du store (« Le Bouillon  Chic Italien ») et sur le bandeau d'angle crème
   couleurs : toile crème, bords et joues rouge orangé, pierre claire, bandeau d'angle crème sous une corniche vert sombre, bois blond, fond sombre
   mesures (vue redressée du 29 oct.) : nom sur la pierre long de 0,40 fois le store, lettres de 0,3 m, au milieu ; nom du coffre sur la moitié du coffre
-  forme en gros : à gauche un coffre d'angle en saillie au-dessus d'une porte à petits bois ; puis un long store incliné, profond, et ses glaces à poteaux crème et lisses blondes
+  forme en gros : un long store incliné, profond, et ses glaces à poteaux crème et lisses blondes (le coffre d'angle et sa porte : au coin, `italiens_026.py`)
   enseigne sur la rue : aucune
-  signes distinctifs : le bord rouge du store, le coffre d'angle à corniche verte
+  signes distinctifs : le bord rouge du store
 
 Suite du front (`ita28-restaurant-b`)
   police : signature « Ma! » rouge, fine, au bas du pan vers le bout droit (0,9 × 0,35 m, à 0,6 m du bout) ; « Le Bouillon Chic Italien » fin, brun rouge, sur le lambrequin (2,3 m)
@@ -101,21 +101,12 @@ def pierre(F, a, b, z0, H):
 
 
 def restaurant(F, s0, s1, H):
-    """Angle ouest : le coffre en saillie et sa porte à petits bois ; puis le long store et le nom sur la pierre."""
+    """Le long store et le nom sur la pierre ; le coffre d'angle est au coin de la rue des Italiens, dessiné par le 26 (`italiens_026.py`, T912)."""
     k = s0 + 3.0
-    glaces(F, k, s1, [k + 0.15, *(k + (s1 - k) * f for f in (1 / 3, 2 / 3)), s1 - 0.1])
-    pierre(F, k, s1, ZM, H); F.mur(k + (s1 - k) * 0.5 - 1.65, k + (s1 - k) * 0.5 + 1.65, ZM + 0.14, ZM + 0.52, 0.06, 'italiens028-pierre-nom')
+    glaces(F, s0, s1, [s0 + 0.15, k + 0.15, *(k + (s1 - k) * f for f in (1 / 3, 2 / 3)), s1 - 0.1])
+    pierre(F, s0, s1, ZM, H); F.mur(k + (s1 - k) * 0.5 - 1.65, k + (s1 - k) * 0.5 + 1.65, ZM + 0.14, ZM + 0.52, 0.06, 'italiens028-pierre-nom')
     # le store, sur toute sa longueur
-    g0 = k + 0.15; pente(F, g0, g0 + 0.55, 'rouge'); pente(F, g0 + 0.55, s1 - 0.05, 'creme'); store(F, g0, s1 - 0.05, H); lueurs(F, k, s1)
-    # la porte d'angle : huisseries blondes et petits bois
-    aplat(F, s0, k, 0.0, ZG, -0.12, 'italiens028-sombre'); F.verre(s0 + 0.1, k - 0.1, 0.45, ZG, 0.0, False)
-    for s in (s0 + 0.08, s0 + 0.95, s0 + 1.5, s0 + 2.05, k - 0.08): aplat(F, s - 0.05, s + 0.05, 0.0, ZG, 0.07, 'italiens028-bois')
-    for z in (0.45, 1.35, 2.2): aplat(F, s0, k, z, z + 0.07, 0.065, 'italiens028-bois')
-    # le coffre : crème, lettres rouges, corniche vert sombre
-    F.bloc(s0, k, 0.0, 0.5, ZG + 0.04, ZG + 0.9, CREME, 'gd'); F.plat(s0, k, 0.0, 0.5, ZG + 0.04, CREME, False); F.mur(s0 + 0.05, k - 0.05, ZG + 0.04, ZG + 0.9, 0.51, 'italiens028-angle')
-    for z0, z1, d in ((ZG + 0.9, ZG + 1.06, 0.62),):
-        aplat(F, s0 - 0.02, k + 0.02, z0, z1, d, 'italiens028-vert'); F.plat(s0 - 0.02, k + 0.02, 0.0, d, z1, VERT); F.plat(s0 - 0.02, k + 0.02, 0.0, d, z0, VERT, False)
-    pierre(F, s0, k, ZG + 1.06, H)
+    g0 = s0 + 0.05; pente(F, g0, g0 + 0.55, 'rouge'); pente(F, g0 + 0.55, s1 - 0.05, 'creme'); store(F, g0, s1 - 0.05, H); lueurs(F, k, s1)
 
 
 def suite(F, s0, s1, H):

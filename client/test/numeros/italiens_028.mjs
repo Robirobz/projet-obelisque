@@ -18,7 +18,7 @@ print(json.dumps(out))
 export const essais = ({ it, expect, lancer, tenir }) => {
   it('lettres entières, non étirées, et triangles sous le plafond', () => {
     const r = lancer();
-    const attendus = { 'ita28-restaurant': ['italiens028-pierre-nom', 'italiens028-angle'], 'ita28-restaurant-b': ['italiens028-lambrequin'] };
+    const attendus = { 'ita28-restaurant': ['italiens028-pierre-nom'], 'ita28-restaurant-b': ['italiens028-lambrequin'] };
     for (const [cle, w, tri, noms] of r) {
       expect(tri).toBeLessThanOrEqual(200);
       expect(noms.map((n) => n[0]).sort()).toEqual([...attendus[cle]].sort());
