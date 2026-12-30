@@ -13,10 +13,9 @@ from unittest.mock import MagicMock
 import numeros.havre_006 as N
 images, L, H = N.images(), 13.5, 3.85
 F = MagicMock(); F.R.uv.return_value = (0, 1, 0, 1); F.q = lambda s, d, z: (s, d, z); F.n = (-1, 0); F.t = (1, 0)
-F.etaler.return_value = 0
 N.mandarine(F, 0.0, L, H)
 murs = [c.args for c in F.mur.call_args_list]
-tris = 2 * (len(murs) + F.pan.call_count + F.joue.call_count) + sum(len(c.args[1]) - 2 for c in F.E._verser.call_args_list)
+tris = 2 * (len(murs) + F.pan.call_count + F.joue.call_count + F.plat.call_count + F.verre.call_count) + sum(len(c.args[1]) - 2 for c in F.E._verser.call_args_list)
 print(json.dumps(dict(triangles=tris, absentes=[a[5] for a in murs if a[5] not in images], haut=max(a[3] for a in murs),
                       noms=[(*a[:4], images[a[5]][0].shape[1::-1], a[6:] == ()) for a in murs if a[5] == N.NOM])))`;
 
@@ -32,6 +31,6 @@ describe.skipIf(!present)('la devanture du 6, rue du Havre (T776)', () => {
       expect(l / (b - a)).toBeGreaterThan(79); expect((l / (b - a)) / (h / (z1 - z0))).toBeCloseTo(1, 1);
     }
   });
-  // hors intérieur (boîte, glace et pièces, repris tels quels) : 126 au dessin, sous les 193 de la devanture remplacée
-  it('les triangles de la façade restent bas', () => { expect(lu().triangles).toBeLessThanOrEqual(130); });
+  // vitrine comprise : sous les 193 de la devanture remplacée
+  it('les triangles restent sous le plafond de la boutique', () => { expect(lu().triangles).toBeLessThanOrEqual(193); });
 });
