@@ -26,7 +26,8 @@ const ETAPES = { royale: 2170, madeleine: 2190, tuileries: 5230, tronchet: 2030,
   // B1049 : `fayette` et ces cinq-là recomptées de la même façon après leur reconstruction
   peletier: 2101, maubeuge1: 2241, maubeuge2: 2176, maubeuge3: 1987, maubeuge4: 1541,
   // T924 : comptée une étape par image, depuis `garnier`, la chaîne remontée ; trois mesures égales
-  capucines: 1673 };
+  // T941 : recomptée de même sur la v11 (1 673 en v8), et `montmartre` derrière elle ; trois mesures égales pour `montmartre`, une pour `capucines`
+  capucines: 1735, montmartre: 1130 };
 // T625 : un lieu sans compte donnait un prix NaN, donc un chantier sans fin : `garnier` n'ouvrait jamais et l'essai ne voyait pas qu'il tenait la seconde place
 // T720b : `H.etapes` : le compte admis pour un lieu pas encore compté (`npm run raccord`) ; à 0, l'essai refuse
 const prix = () => { const z = etatZones().find(q => q.etat === 'chantier'); if (z && !(ETAPES[z.nom] ?? H.etapes)) throw new Error(`t550-conduite : pas de compte d'étapes pour ${z.nom}`); return z ? 4 * H.images / (ETAPES[z.nom] ?? H.etapes) : 0.1; };

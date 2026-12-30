@@ -82,6 +82,7 @@ export const LIEUX: ZoneCat[] = [
   maubeuge2,
   maubeuge3,
   maubeuge4,
+  montmartre,
   opera,
   peletier,
   pepiniere,
@@ -98,7 +99,6 @@ export const LIEUX: ZoneCat[] = [
 
 export const HORS_JEU: ZoneCat[] = [
   bonnenouvelle,
-  montmartre,
   notredame,
   orfevres,
   paix,

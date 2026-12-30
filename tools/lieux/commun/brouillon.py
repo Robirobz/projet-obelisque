@@ -1200,14 +1200,18 @@ class Brouillon:
             if self.st.get('repli') == 'tronchet': mailles = VS.couper(mailles, self.fiche['catalogue']['y'], 1, [nom + '-' + k for k in ('sol', 'bordures', 'peinture')])   # T389 : avant la porte, le sol est celui du parent
             elif 'repli' in self.st:
                 rp = self.st['repli']; q, y = (VS.Ligne(nom, -1), -rp['ligne']) if 'ligne' in rp else (VS.Porte(nom, -1), rp['sol'][1])      # T651 : `ligne`, le sol commence en travers de la rue, passé le carrefour
+                garde = [(e['nom'], VS.Porte(nom).garder(e['m'], *b)) for b in rp.get('sol_garde', []) for e in mailles if au_sol(e)]      # T941 : `repli.sol_garde`, boîtes de la porte où le sol d'ici reste, passé la coupe : une rue de côté qui repart en arrière, hors du cadre du parent
                 # T686, `repli.net` : tout ce qui est bâti s'arrête au plan de la porte, pas seulement le sol ; pas le feuillage, dont le dernier bloc va au milieu du pas (deux façades au même plan, celle du parent et celle d'ici, scintillaient)
-                mailles = [dict(e, m=VS.rubans(q, e['m'], y) if '-peinture' in e['nom'] and rp.get('cuit') else q.percer(e['m'], y=y, entiers=self.st.get('traits_entiers', False))) if au_sol(e) or rp.get('net') and not e.get('modele') and e['mat'] != 'z-feuilles' else e for e in mailles]; RL.raccorder(self, mailles, textures, mats, rp['nom'], nom, 'repli', -1, rp, copies)
+                mailles = [dict(e, m=VS.rubans(q, e['m'], y) if '-peinture' in e['nom'] and rp.get('cuit') else q.percer(e['m'], y=y, entiers=self.st.get('traits_entiers', False))) if au_sol(e) or rp.get('net') and not e.get('modele') and e['mat'] != 'z-feuilles' else e for e in mailles]
+                for n_, g_ in garde: VS.joindre(next(e['m'] for e in mailles if e['nom'] == n_), g_)
+                RL.raccorder(self, mailles, textures, mats, rp['nom'], nom, 'repli', -1, rp, copies)
             for b in self.st['repli'].get('sol_sans', []) if isinstance(self.st.get('repli'), dict) else []: mailles = [dict(e, m=VS.Porte(nom, -1).vider(e['m'], *b)) if au_sol(e) else e for e in mailles]      # T666 : hors de l'axe, le sol d'une cour que le parent dessine
             for v in self.voisins():                                              # T402 : porte en biais vers un enfant
                 if v.get('sol_ici'):                                              # T651 : le sol d'ici passé la porte, en maillages à part que l'enfant ouvert remplace
                     q, y, large = (VS.Ligne(v['nom']), v['ligne'], VS.fiches.fiches()[v['nom']]['paquet']['style']['cadre'][:2]) if 'ligne' in v else (VS.Porte(v['nom']), v['sol'][1], None)
                     D = [(e, *VS.fendre(q, e['m'], y, large)) for e in mailles if au_sol(e)]; mailles = [e for e in mailles if not au_sol(e)] + [dict(e, m=a) for e, a, _ in D] + [dict(e, m=b, nom='loin-%s-%s' % (v['nom'], e['nom'][len(nom) + 1:])) for e, _, b in D]
                 else: mailles = [dict(e, m=VS.Porte(v['nom']).percer(e['m'], v.get('large_sol', 13.0), v['sol'][1], entiers=self.st.get('traits_entiers', False))) if au_sol(e) else e for e in mailles]
+                for b in v.get('sol_sans', []): mailles = [dict(e, m=VS.Porte(v['nom']).vider(e['m'], *b)) if au_sol(e) else e for e in mailles]      # T941 : le sol d'ici ôté là où l'enfant garde le sien (`repli.sol_garde`)
                 RL.raccorder(self, mailles, textures, mats, v['nom'], v['nom'], 'loin-' + v['nom'], 1, v, copies)
                 B = ReliefRenvoi(self.O, (1, 1, 1), FC.RENVOI, 0.4); q = VS.Porte(v['nom']); RA.barriere(Repere(B, q.x, q.y, q.a), *v['barriere'])
                 for xa, ya, xb, yb in v.get('barriere_aussi', []): RA.barriere(Repere(B, *q.jeu(xa, ya), q.a + math.atan2(yb - ya, xb - xa)), 0.0, math.hypot(xb - xa, yb - ya), 0.0, False)      # T666 : le bord d'une cour qui longe la rue de l'enfant (T668 : sans barreaux fins)

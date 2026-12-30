@@ -237,6 +237,13 @@ class Porte(RepereLieu):
         self.retour.maille(m); a, b = trancher(m, 'x', x0); b, c = trancher(b, 'x', x1); joindre(a, c); c, b = trancher(b, 'y', y0); joindre(a, c); joindre(a, trancher(b, 'y', y1)[1]); self.maille(a); return a
 
 
+    def garder(self, m, x0, y0, x1, y1):
+        """T941 : une copie du maillage (repère du jeu), réduite à la boîte du repère de la porte : l'inverse de `vider`."""
+        r = Maille(m.attrs); r.a, r.idx = {c: list(v) for c, v in m.a.items()}, list(m.idx); self.retour.maille(r)
+        for axe, v, c in (('x', x0, 1), ('x', x1, 0), ('y', y0, 1), ('y', y1, 0)): r = trancher(r, axe, v)[c]
+        self.maille(r); return r
+
+
 def sans_solides(m, S, marge=0.35):
     """T668 : ôte du maillage (repère du jeu) les triangles dont le centre tombe sur un des solides `S` (repère du jeu), à `marge` près : la pièce dessinée d'un solide qu'on retire."""
     idx = np.array(m.idx).reshape(-1, 3); c = np.asarray(m.a['position'], float).reshape(-1, 3)[idx].mean(1); parti = np.zeros(len(idx), bool)
