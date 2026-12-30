@@ -112,9 +112,23 @@ def joue():
     return p.fini()
 
 
+def tshirt(p, x, z, w, c):
+    """Un T-shirt pendu : corps et manches courtes, `z` le haut."""
+    p.d.polygon([p.P(x + u * w, z - v * w) for u, v in ((0.25, 0), (0.75, 0), (1.0, 0.3), (0.82, 0.45), (0.76, 0.32), (0.76, 1.15), (0.24, 1.15), (0.24, 0.32), (0.18, 0.45), (0.0, 0.3))], fill=c)
+
+
 def baie():
-    """La baie vue de la rue : sombre (on s'arrête à la vitre), plinthe, montants fins, et le drapeau pendu à l'entrée."""
+    """La baie vue de la rue : fond sombre, la marchandise en taches (on s'arrête à la vitre), montants fins, drapeau pendu à l'entrée."""
     l = L_B - 2 * PIL_L; p = Panneau(l, 2.3, 55, FOND)
+    jaune, marine, clair = (222, 180, 48), (44, 58, 104), (188, 182, 172)
+    for x, z, c in ((0.12, 1.92, ROUGE), (0.52, 1.82, clair), (2.16, 1.9, BLANC), (2.6, 1.82, ROUGE), (0.3, 1.38, BLANC), (2.84, 1.36, clair)): tshirt(p, x, z, 0.38, c)
+    p.rect(1.14, 1.12, 1.98, 1.9, BOIS); p.rect(1.18, 1.16, 1.94, 1.86, (126, 164, 190)); p.rect(1.18, 1.16, 1.94, 1.34, (64, 96, 112))          # le tableau : ciel, Seine
+    p.rect(1.24, 1.32, 1.86, 1.43, clair); p.rect(1.44, 1.42, 1.56, 1.66, clair); p.rect(1.62, 1.42, 1.72, 1.6, clair)                             # le pont, la cathédrale
+    for k in range(7): tshirt(p, 0.66 + 0.19 * k, 0.88, 0.25, (BLANC, BLANC, ROUGE)[k % 3]); p.rect(0.72 + 0.19 * k, 0.68, 0.84 + 0.19 * k, 0.72, (BLEU, ROUGE)[k % 2])
+    for k, c in enumerate((BLANC, clair, marine, BLANC, ROUGE)): p.rect(0.06 + 0.1 * k, 0.12, 0.14 + 0.1 * k, 0.86, c)                               # le portant des écharpes
+    for r in range(4):
+        for k in range(3): p.rect(2.3 + 0.16 * k, 0.2 + 0.2 * r, 2.42 + 0.16 * k, 0.36 + 0.2 * r, (BLANC, (126, 164, 190), jaune)[(r + k) % 3])          # les cartes postales
+    tshirt(p, 2.7, 1.02, 0.34, jaune); tshirt(p, 2.82, 0.62, 0.38, marine)
     p.rect(0, 0, l, 0.08, BOIS)
     for u in (0.34, 0.66, 0.83): x = u * (l - 0.05); p.rect(x, 0.08, x + 0.05, 2.3, GRIS)
     x = 0.34 * (l - 0.05) - 0.3
@@ -135,7 +149,7 @@ def quad(F, P, n, nom, uv):
 def boutique(F, s0, s1, H):
     """Seize triangles avec la vue lointaine, comme la devanture ordinaire qu'elle remplace : tout le reste est peint."""
     a, b = s0 - DEB, s0 - DEB + L_B; g, d = a + PIL_L, b - PIL_L
-    zl, zb, zt = 2.14, 2.5, min(H - 0.08, 3.3); av = 0.85
+    zl, zb, zt = 2.14, 2.5, H; av = 0.85    # le store monte au haut du jour : rien n'est posé au-dessus, le mur commence à H
     F.mur(g, d, 0.0, zl + 0.1, 0.012, 'marche006-baie')
     for x in (a, d): F.mur(x, x + PIL_L, 0.0, zl + 0.1, 0.08, 'marche006-pilier')
     # le store en pente, son lambrequin, ses joues

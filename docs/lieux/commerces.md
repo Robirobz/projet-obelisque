@@ -882,7 +882,7 @@ OSM, Sirene et terrasses de la Ville (`qui_est_la.py`), 29 décembre 2026 ; faç
 | 5 boulevard du Palais | souvenirs | (sans nom) | Souvenirs |
 | angle quai du Marché-Neuf (2130,-328) | restauration rapide | Stratto | Stratto (réel) |
 | angle quai du Marché-Neuf (2130,-339) | restaurant | Le Soleil d'or | Le Soleil d'or (réel) |
-| 6 quai du Marché-Neuf (2155,-344) | souvenirs | Souvenir factory . Paris | Souvenirs de Paris |
+| 6 quai du Marché-Neuf (2155,-344) | souvenirs | Souvenir factory . Paris | Souvenir's Factory . Paris (réel, à confirmer) |
 | quai du Marché-Neuf (2171,-343) | souvenirs | Signé France | Signé France (réel) |
 
 Non retenus : la buvette du Palais (dans la cour), le bureau de tabac du 5 (fermé, Sirene 2026), l'accueil de jour du 1 (social, sans enseigne), les commerces de la rive gauche et de la place Dauphine (hors du lieu).

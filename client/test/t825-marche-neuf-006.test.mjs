@@ -16,7 +16,7 @@ for (const m of paquet.mailles.filter(k => k.nom.startsWith('orfevres-boutiques'
   const du = U[1][0] - U[0][0], dv = U[3][1] - U[0][1], l = Math.hypot(...s), ht = Math.hypot(...h);
   quads.push({ s, h, du, dv, l, ht, du_m: Math.abs(du) * tex.l / l, dv_m: Math.abs(dv) * tex.h / ht, face: Math.abs(s[0]) > Math.abs(s[2]) });
 }
-const enseignes = { 'le store': [3.98, 1.1], 'le nom sur le lambrequin': [3.98, 0.36] };
+const enseignes = { 'le store': [3.98, 1.21], 'le nom sur le lambrequin': [3.98, 0.36] };
 const trouver = ([l, h]) => quads.filter(q => q.face && Math.abs(q.l - l) < 0.08 && Math.abs(q.ht - h) < 0.08);
 
 describe.skipIf(!trouver(enseignes['le nom sur le lambrequin']).length)('T825 : Souvenir\'s Factory, 6 quai du Marché-Neuf', () => {
