@@ -98,7 +98,7 @@ export function lirePaquet(brut: Uint8Array, cat: Pick<ZoneCat, 'nom' | 'version
     // `rv` : une borne ronde, plus large pour les véhicules que pour un corps à pied (T280, B1247)
     solides: doc.sim.solides.map((s): SolidShape => s.rv ? { kind: 'circle', x: s.x, y: s.y, r: s.hw, rv: s.rv, tag: s.tag, z: s.z } : ({ kind: 'box', x: s.x, y: s.y, hw: s.hw, hh: s.hh, tag: s.tag, z: s.z, ...s.ca !== undefined && { ca: s.ca, sa: s.sa } })) };
   sim.pietons = cat.pietons;
-  sim.dessus = (cat.coiffes ?? []).flatMap(c => doc.sim.solides.filter(s => s.tag === c.sur).map((s): SolidShape => ({ kind: 'box', x: s.x, y: s.y, hw: c.demi, hh: c.demi, tag: 'zone-dessus', z: c.z })));
+  sim.dessus = (cat.coiffes ?? []).flatMap(c => doc.sim.solides.filter(s => s.tag === c.sur).map((s): SolidShape => ({ kind: 'box', x: s.x, y: s.y, hw: c.demi, hh: c.demi, tag: 'zone-dessus', z: c.z, z0: c.z - 0.45 })));
   for (const m of cat.murs ?? []) sim.solides.push({ kind: 'box', ...m, tag: 'zone-mur', z: 20 });
   for (const { plein, ...v } of cat.solidesVoisins ?? []) if (plein) sim.solides.push({ kind: 'box', ...v, tag: 'zone-voisin' });
   // la cabine du Grand Prix, dessinée par la page (decor/cabines.ts), est dans ce lieu : solide tant qu'il est ouvert
