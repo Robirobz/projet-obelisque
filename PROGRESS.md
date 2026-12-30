@@ -10988,5 +10988,21 @@ Huit points de relecture repris d'un coup ; décisions et budget dans `docs/deta
 - **Correction d'`orfevres` (v12, 70e38daa)** fusionnée ensuite. À la porte de `pontneuf`, aucune façade n'est dessinée deux fois ; entre `orfevres` et `notredame`, si, et déjà avec la v11 : B1471.
 - **Page** : 4 894 267 octets contre 4 893 613 pour `main` (7092061e).
 - **Niveau 21** : `main` (7092061e, Grands Boulevards, T924) a pris 20 pendant les contrôles ; `pontneuf`, `orfevres` et `notredame` montent à 21, essais compris (un serveur de niveau 20 les garde fermés).
+- **Carte** : `capucines` et nos lieux réunis, deux noms (« Rue de Rome », « Rue Pasquier ») manquaient à l'ouverture en 667 × 311 (`carte.test.ts` ; `main` seul passait). Le plan plus grand baisse l'échelle de départ : `ouvrir` va jusqu'à sept fois plus près au lieu de six ; essai inchangé, 45 sur 45.
 - **Ancien B1398 en double** : la bascule de « Place Vendôme » sur la carte rejoint B1005 (B1470, pris un moment, est à `opera` sur `main`).
 - **Seconde fusion** (`main` à 6d661f025, devantures de la rue du Havre ; `notredame` v11 de f5da22a78) : sans conflit. Les quatre lieux rebâtis (`--tours`) : `arts` v13, `pontneuf` v11 et `notredame` v11 identiques à l'octet ; `orfevres` passe en v13 (1 190 228 octets, 1 190 308 en v12), car il cuit une copie lointaine de `notredame`, passé en v11 : 30 triangles de `loin-notredame-volumes` et un potelet près de (2271,5 ; -353,8) en moins, rien d'autre. `havre`, `pepiniere` et `amsterdam` non rebâtis avec le code commun de la chaîne (relevés absents de la machine).
+## T992 : `georgev` v15, les deux corps bas (30 décembre)
+
+- Fiche : `fronts` coupés à 125,5 et 244,9 (repère du lieu), quatre `pans` avec `maisons_fixes` et `pieds` à z 10, `sans_souche` en (-1600,4 ; -36,4) et (-1605 ; -51). `brouillon.py` : pas de vitrine si `FA.pied`. `facades.py`, `souches()` : saute celles de `sans_souche` sans changer le tirage des suivantes.
+- Essai T992 lancé sur d'autres paquets : v14 6 échecs sur 10 ; premier jet 3 (boutiques en double, souches) ; sans les souches ôtées 2 ; sans `pieds` 3 ; v15 0.
+- `caches.txt` refait : 1 002 triangles jamais vus sur 40 229, les voisins en gardent 50, la contre-épreuve 117. Deux constructions de suite donnent le même fichier.
+- Piège : `octets()` rend déjà les plans remis en ordre pour la texture `sol` ; la relire par plans place une fausse bande d'ombre au nord. Lue en (1408, 576, 2), elle s'accorde avec le masque d'ombre pris dans la construction.
+
+## T991 : `opera`, `fayette` et `haussmann`, trois restes du carrefour La Fayette (30 décembre)
+
+- **B1470** : la tranche isolée était le kiosque à journaux du relevé (12 m²), monté comme un immeuble. `style.kiosques_releve` (nouvelle clef de `brouillon.py`) l'ôte du bâti et pose le kiosque du jeu ; `ilots` rend le nez de trottoir.
+- **B1310** : deux contours d'`ecarter` ôtent 22 murs nus de `loin-fayette-volumes` ; 18 228 rayons tirés du sol sans une différence.
+- **B1440** : la maison du coin passe en `volumes` `voisin` dans `fayette`. Première version : `opera` rendu, 212 rayons sur 848 passaient au travers du coin de la vue de remplacement, dont `pixels` ôtait les petites pièces ; `repli.garder` les tient toutes.
+- **`haussmann` rebâti** : sa feuille de sol doit rester celle d'`opera` (942 octets d'écart sinon, 15 admis). Les comptes exacts de `t559-raccord` suivent : un kiosque de plus, deux potelets de moins. Ces deux potelets et huit déplacements viennent des outils, à l'identique sans T991.
+- **Poids** : `opera` 1 856 464 puis 1 859 976 octets, `fayette` 1 582 116 puis 1 601 288, `haussmann` 1 935 080 puis 1 937 564 ; plafonds inchangés.
+- **Essai** : `t991-carrefour.test.mjs`, 7 cas sur 8 rouges sur les anciens paquets (le huitième garde les façades pleines). Aucune suite de rendu lancée.
