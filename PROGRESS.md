@@ -10954,6 +10954,7 @@ Ex-T776 (numéro pris sur `main` entre-temps). Résultat, budgets et limites : `
 - `t553` ne lisait que les commerces de la fiche. Étendu aux `LIGNES` et lancé sur la v27, il a trouvé : Garnier sans fond (104 tranches sur 104), Frie (54 sur 54), Bradier (16 sur 56), Tamarin (10 sur 24), le retour du 2 rue d'Amsterdam sans glace ni nom. Corrigé dans les façades, seuils inchangés.
 - `havre.test` compte les dalles d'abri par leur aire (3,68 m² par triangle) : la salle du 111, profonde de 0,62 m, tombait dessus par hasard ; ramenée à 0,60 m plutôt que de changer le compte.
 - Budgets : `docs/lieux/havre.md`. Vues comparées à celles de la v27 et aux photos.
+- Pas vus en image : Frie et le store du 101 (la barrière arrête le joueur : de loin et de biais seulement), Tamarin (14 place du Havre), le rond du 43 rue Pasquier après son dernier décalage de 23 cm.
 - Non fait : essais de rendu, temps d'image, vitest entier, iPhone, nuit.
 ## T990 : `elysees` v17 et `rondpoint` v18 (30 décembre)
 
