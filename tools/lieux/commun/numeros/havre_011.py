@@ -19,7 +19,8 @@ from enseignes_rue import ecrire, large
 LIEU = 'havre'
 
 BLANC, OMBRE, NOIR, STORE = (242, 233, 210), (184, 173, 150), (12, 11, 11), (128, 140, 124)
-BRUN, VESTE, KAKI = (58, 40, 30), (78, 68, 62), (150, 158, 104)     # les deux dernières en teinte de sommet : elles sortent plus sombres
+BRUN, VESTE, KAKI = (58, 40, 30), (120, 108, 100), (150, 158, 104)
+BEIGE = (255, 228, 190)                                                              # VESTE, KAKI, BEIGE : teintes de sommet, elles sortent bien plus sombres
 NOM, NOM_L, NOM_H, LARG = 'havre011-nom', 3.46, 0.7, 3.4                             # la plaque du nom, au mètre : jamais étirée ; largeur de l'encre
 POT, COTE = 'havre011-potence', 0.66
 ZS, ZP, ZB = 0.14, 2.2, 2.55                                                         # soubassement, tête des vitres, pied du bandeau
@@ -70,9 +71,9 @@ def calendule(F, s0, s1, H):
     aplat(F, s0, a, 0.0, zc, 0.06, 'havre011-blanc'); aplat(F, b, s1, 0.0, zc, 0.06, 'havre011-blanc')
     F.boite(a, b, ZS, ZP, prof, 'havre011-brun', (84, 62, 46), (72, 52, 38)); F.verre(a, b, ZS, ZP, 0.0, True, prof)     # fond brun uni (retouche T776)
     l = b - a; x1, x2 = a + 0.34 * l, a + 0.66 * l                                    # vitrine, porte à deux vantaux, vitrine
-    for x, c, bas in ((a + 0.4, VESTE, 1.1), (a + 0.95, KAKI, 0.65), (a + 1.5, VESTE, 1.0)):   # pendus à gauche ; rien derrière la porte
-        if c == VESTE: F.bloc(x - 0.2, x + 0.2, -0.34, -0.3, ZP - 0.62, ZP - 0.47, c, 'f')
-        F.bloc(x - 0.13, x + 0.13, -0.34, -0.3, bas, ZP - (0.62 if c == VESTE else 0.47), c, 'f')
+    for x, c, bas in ((a + 0.4, VESTE, 1.1), (a + 0.95, KAKI, 0.65), (a + 1.5, BEIGE, 1.0)):   # pendus à gauche ; rien derrière la porte
+        if c != KAKI: F.bloc(x - 0.2, x + 0.2, -0.34, -0.3, ZP - 0.62, ZP - 0.47, c, 'f')
+        F.bloc(x - 0.13, x + 0.13, -0.34, -0.3, bas, ZP - (0.47 if c == KAKI else 0.62), c, 'f')
     for n, x in (('manteau2', x2 + 0.55), ('manteau1', b - 0.55)): F.carte(n, x, -0.3, ZS)   # deux mannequins à droite
     aplat(F, a, b, 0.0, ZS, 0.04, 'havre011-ombre')
     aplat(F, a, b, ZP, ZB, 0.04, 'havre011-blanc')
