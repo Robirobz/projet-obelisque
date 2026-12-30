@@ -188,8 +188,8 @@ class Fleuve:
             if g.get('sculpte'): q = (N[0] * 0.3, N[1] * 0.3); self.cloison((a[0] - q[0], a[1] - q[1]), (b[0] - q[0], b[1] - q[1]), 0.3, 'zone-facade', e); continue      # T825 : le solide seul, `cite.piliers` le dessine
             front = cotes.get(str(i), cotes.get('*'))
             if front is not None:                                              # T824 : ce côté est un mur mitoyen nu (`pignon`), ou une façade que le lieu dessine lui-même
-                if front != 'pignon': self.fronts.append(dict(a=a, b=b, ta=T[i], tb=T[(i + 1) % n], som=som, h=h, ret=ret, de=front, suite=(P[0], i)))
-                if isinstance(front, dict): faits.add(i)
+                if front != 'pignon': self.fronts.append(dict(a=a, b=b, ta=T[i], tb=T[(i + 1) % n], som=som, h=h, ret=ret, de=front, suite=(P[0], i), pied=z0, mans=g.get('mansarde')))
+                if isinstance(front, dict) or 'mansarde' in g and front != 'pignon': faits.add(i)
             f = lambda s0, s1, d, y0, y1, c, w=N: M.plan([(a[0] + u[0] * s0 + N[0] * d, a[1] + u[1] * s0 + N[1] * d, y0), (a[0] + u[0] * s1 + N[0] * d, a[1] + u[1] * s1 + N[1] * d, y0), (a[0] + u[0] * s1 + N[0] * d, a[1] + u[1] * s1 + N[1] * d, y1), (a[0] + u[0] * s0 + N[0] * d, a[1] + u[1] * s0 + N[1] * d, y1)], c, w)
             k = max(1, math.ceil(L / 24)) if front in (None, 'pignon') else 0
             for j in range(k): f(L * j / k, L * (j + 1) / k, 0, z0 if front else bas, som if front else cs, teinte(t, 0.97 + 0.06 * hasard(a[0] + j, a[1])))
@@ -218,11 +218,13 @@ class Fleuve:
         # T824, `pignons` : aux deux bouts, `vers` ôtait le mur de côté et le comble restait en l'air, vu de biais
         def flanc(a, b, K):
             l = math.dist(a, b); return dict(vers=g['vers'] + [[k * (b[0] - a[0]) / l, k * (b[1] - a[1]) / l] for k in K], cotes={**g.get('cotes', {}), **{'1' if k > 0 else '3': 'pignon' for k in K}}) if K and g.get('pignons') else {}
+        # T824, `mitoyens` : entre deux maisons de la rangée, le mur nu ; peint, il montrait des fenêtres sur la maison d'à côté et coûtait cinq fois plus
+        mur = lambda i, n, deb, fin: {k: 'pignon' for k, v in (('3', i or not deb), ('1', i < n - 1 or not fin)) if v} if g.get('mitoyens') else {}
         for a, b in zip(L, L[1:]):
             l = math.dist(a, b); n = max(1, round(l / larg)); u = ((b[0] - a[0]) / l, (b[1] - a[1]) / l); s = (u[1], -u[0])
             for i in range(n):
                 p, q = melange(a, b, i / n), melange(a, b, (i + 1) / n); k = hasard(*p); t = teinte(g.get('teinte', (214, 203, 180)), 0.9 + 0.14 * hasard(p[1], p[0]))
-                self.masse({**g, 'poly': [p, q, (q[0] + s[0] * prof, q[1] + s[1] * prof), (p[0] + s[0] * prof, p[1] + s[1] * prof)], 'egout': h0 + (h1 - h0) * k, 'teinte': t, **({'comble': g['combles'][int(hasard(p[1], i) * len(g['combles']))]} if 'combles' in g else {}), **flanc(a, b, [-1] * (a is L[0] and not i) + [1] * (b is L[-1] and i == n - 1)), **({'cotes': {**g['cotes'], **({'3': g['bouts']} if a is L[0] and not i else {}), **({'1': g['bouts']} if b is L[-1] and i == n - 1 else {})}} if 'bouts' in g else {})})
+                self.masse({**g, 'poly': [p, q, (q[0] + s[0] * prof, q[1] + s[1] * prof), (p[0] + s[0] * prof, p[1] + s[1] * prof)], 'egout': h0 + (h1 - h0) * k, 'teinte': t, **({'comble': g['combles'][int(hasard(p[1], i) * len(g['combles']))]} if 'combles' in g else {}), **flanc(a, b, [-1] * (a is L[0] and not i) + [1] * (b is L[-1] and i == n - 1)), **({'cotes': {**g['cotes'], **mur(i, n, a is L[0], b is L[-1]), **({'3': g['bouts']} if a is L[0] and not i else {}), **({'1': g['bouts']} if b is L[-1] and i == n - 1 else {})}} if 'bouts' in g else {})})
 
     def dome(self, g):
         """Tambour, coupole et lanternon à seize pans."""
@@ -393,6 +395,7 @@ class Fleuve:
         for s in c.get('sols', []): self.B.dalle.append(([l(p) for p in s['poly']], [])) if s.get('trottoir') else None
         for g in c.get('masses', []): self.masse(g)
         for g in c.get('rangees', []): self.rangee(g)
+        for a, b in c.get('colonnades', []): importlib.import_module('fronts_loin').colonnade(self.B.V, l(a), l(b))
         for g in c.get('domes', []): self.dome(g)
         for g in c.get('grilles', []): importlib.import_module('facade_seine').grille(self.B, [l(p) for p in g['ligne']], 2.7, 0.75, 0.42) if g.get('infante') else self.grille(g)
         for g in c.get('ponts', []): self.pont(g)
