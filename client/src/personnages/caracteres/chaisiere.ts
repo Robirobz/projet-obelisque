@@ -8,17 +8,17 @@ import { box, colored } from '../../decor/outils';
 import { B } from '../squelette';
 import { buste, droite, gauche, recul, tete, type Allure, type Geste, type Posture } from './allure';
 import { ARRACHE, longueur, N_RUBAN, OURLET_Y, rayonJupe, TICKET, ticketEnMain, tomber } from './chaisiere-regles';
-import { capeline, fleurs } from './coiffes';
+import { chapeauPaille, fleurs } from './coiffes';
 import { OS_PAN, pan, sm } from './coutures';
 
 const rouleau = (p: Posture): void => gauche(p, 0.24, 1.08, 0.08, 0.5);
-const lisse = (p: Posture): void => droite(p, 0.17, 1.0, 0.1, 0.6);
+const lisse = (p: Posture): void => droite(p, 0.27, 1.02, 0.1, 0.6);
 /** Le ticket tendu : à hauteur du nez de qui est assis (1,2 m), à bout de bras. */
 const sousLeNez = (p: Posture, k: number): void => droite(p, 0.3 + 0.32 * k, 1.12 + 0.2 * k, 0.08, 0.4, 0, 0.15);
 
 const gestes: Record<number, Geste> = {
   [G.REPOS]: p => { rouleau(p); lisse(p); buste(p, -0.03); tete(p, -0.04); },
-  [G.EPOUSSETE]: (p, tg) => { rouleau(p); droite(p, 0.17, 0.98 + 0.07 * Math.sin(tg * 12), 0.12, 0.6, 0, 0.3); buste(p, 0.12); tete(p, 0.2); },
+  [G.EPOUSSETE]: (p, tg) => { rouleau(p); droite(p, 0.31, 0.99 + 0.07 * Math.sin(tg * 12), 0.12, 0.6, 0, 0.3); buste(p, 0.12); tete(p, 0.2); },
   // un œil fermé, le pouce au bout du bras : cette chaise-là dépasse
   [G.ALIGNE]: (p, tg) => { const s = Math.sin(tg * 1.7); rouleau(p); droite(p, 0.52, 1.42 + 0.03 * s, 0.04 + 0.14 * s, 0.4, -1.4); buste(p, 0.12, -0.12 * s); tete(p, 0.05, -0.1 * s, 0.24); },
   // l'index saute d'une chaise à l'autre
@@ -55,7 +55,7 @@ export const chaisiere: Allure = {
     a.vetement({ large: 17, haut: 2, os: [B.spine_03, B.spine_01, B.pelvis], couleur: () => 0x4e2912, coudre: (m, i, j, o, w) => {
       const an = (i / 16) * Math.PI * 2, u = 0.5 - 0.5 * Math.cos(an), haut = m.R[B.upperarm_l].y + 0.085, bas = m.R[B.pelvis].y - 0.02, y = haut + (bas - haut) * u, s = m.tranche(Math.min(y, m.R[B.upperarm_l].y - 0.02)), z = -0.085 + (0.085 + s.cote + 0.03) * u;
       o.set((s.avant + s.arriere) / 2 + ((s.avant - s.arriere) / 2 + 0.028) * Math.sign(Math.sin(an)) * Math.abs(Math.sin(an)) ** 0.45, y + (0.5 - j) * 0.012, z + (j - 0.5) * 0.034); w[0] = 1 - sm(0.2, 0.6, u); w[1] = 1 - w[0] - sm(0.6, 0.95, u); w[2] = sm(0.6, 0.95, u); } });
-    capeline(a, 0xe2c27c, 0xa3203c);
+    chapeauPaille(a, 0xe2c27c, 0xa3203c);
     const sac = a.objet(colored([[box(0.23, 0.19, 0.08, 0, -0.095), CUIR], [box(0.236, 0.1, 0.09, 0, -0.045), 0x94552d], [box(0.035, 0.035, 0.1, 0, -0.095), 0xe0b03a]]));
     fleurs(a, [0xf2647f, 0xffd9a0, 0xf2647f], 0xf4efe2);
     const roul = a.objet(colored([[new THREE.CylinderGeometry(0.052, 0.052, 0.05, 12).rotateX(Math.PI / 2), PAPIER], [new THREE.CylinderGeometry(0.017, 0.017, 0.054, 8).rotateX(Math.PI / 2), 0x6b4a30]]));

@@ -1,5 +1,6 @@
 // Les couvre-chefs des personnages à caractère (T857b, T859b) : béret, casquette plate, bob. Une grille recousue sur le tour de tête du
 // corps affiché, cheveux compris, et portée par l'os de la tête : elle suit chaque hochement et ne laisse rien dépasser.
+import type * as THREE from 'three';
 import { B } from '../squelette';
 import type { Atelier, Mesures } from './allure';
 
@@ -19,10 +20,10 @@ function tour(m: Mesures): Tour {
 interface Rang { r: number; y: number; dx?: number; dz?: number; visiere?: number }
 const COLS = 21;
 /** Coud une coiffe, du centre du dessus vers le bord ; `couleur` par rang. */
-function coiffe(at: Atelier, rangs: readonly Rang[], couleur: (rang: number) => number): void {
+function coiffe(at: Atelier, rangs: readonly Rang[], couleur: (rang: number) => number, forme?: (o: THREE.Vector3, t: Tour, rang: number) => void): void {
   at.vetement({ large: COLS, haut: rangs.length, os: [B.head], couleur: (_i, j) => couleur(j), coudre(m, i, j, out, w) {
     const t = tour(m), q = rangs[j], a = (i / (COLS - 1) - 0.5) * 2 * Math.PI, c = Math.cos(a), av = Math.max(0, c) ** 1.5;
-    out.set(t.x + (q.dx ?? 0) + (t.a + 0.012) * q.r * c + (q.visiere ?? 0) * av, t.haut + q.y - (q.visiere ? 0.02 * av : 0), (q.dz ?? 0) - (t.b + 0.012) * q.r * Math.sin(a)); w[0] = 1;
+    out.set(t.x + (q.dx ?? 0) + (t.a + 0.012) * q.r * c + (q.visiere ?? 0) * av, t.haut + q.y - (q.visiere ? 0.02 * av : 0), (q.dz ?? 0) - (t.b + 0.012) * q.r * Math.sin(a)); w[0] = 1; forme?.(out, t, j);
   } });
 }
 /** Béret : large galette qui tombe sur l'oreille droite, bord roulé, petite queue au milieu. */
@@ -45,8 +46,8 @@ export function fichu(at: Atelier, teinte: number, ourlet: number): void {
   for (const c of [1, -1]) at.vetement({ large: 4, haut: 3, os: [B.head], couleur: (i, _j) => i === 3 ? ourlet : teinte, coudre(m, i, j, o, w) {
     const t = tour(m), h = [0.008, 0.026, 0.036, 0.022][i]; o.set(t.x + t.a * 0.42 + (j === 1 ? 0.018 : 0), t.haut + 0.022 + 0.017 * i + (j - 1) * h, c * 0.028 * i); w[0] = 1; } });
 }
-/** Capeline d'un autre temps (T871b) : calotte haute, large ruban, grand bord qui ondule, relevé d'un côté. */
-export function capeline(at: Atelier, teinte: number, ruban: number): void {
+/** Chapeau de paille d'un autre temps (T871b) : calotte haute, large ruban, grand bord qui ondule, relevé d'un côté. */
+export function chapeauPaille(at: Atelier, teinte: number, ruban: number): void {
   coiffe(at, [{ r: 0.02, y: 0.085 }, { r: 0.72, y: 0.082 }, { r: 0.96, y: 0.055 }, { r: 1.04, y: 0.005 }, { r: 1.07, y: 0.001 }, { r: 1.09, y: -0.056 }, { r: 1.1, y: -0.06 }, { r: 1.5, y: -0.046, dx: -0.012, dz: 0.01 }, { r: 1.86, y: -0.056, dx: -0.03, dz: 0.02 }, { r: 1.88, y: -0.066, dx: -0.03, dz: 0.02 }], j => j === 4 || j === 5 ? ruban : teinte);
 }
 /** Roses et plume au ruban d'un chapeau (T871b), devant à gauche : trois boules de tissu et une plume couchée vers l'arrière. */
@@ -58,4 +59,10 @@ export function fleurs(at: Atelier, teintes: readonly number[], plume: number): 
   at.vetement({ large: 2, haut: 7, os: [B.head], couleur: () => plume, coudre(m, i, j, o, w) {
     const t = tour(m), u = j / 6, a = 1.35 + 1.1 * u, e = 0.07 * u, large = 0.075 * Math.sin(Math.PI * (0.12 + 0.8 * u));
     o.set(t.x + ((t.a + 0.012) * 1.1 + e) * Math.cos(a), t.haut - 0.02 + 0.17 * Math.sin(u * 1.9) + (i - 0.5) * large * 0.7, -((t.b + 0.012) * 1.1 + e + (i - 0.5) * large * 0.7) * Math.sin(a)); w[0] = 1; } });
+}
+/** Grand chapeau de feutre : calotte pincée de `haut` m au-dessus du crâne, ruban, bord de `bord` fois le tour de tête qui plonge devant et
+ *  derrière (m) ; `penche` : relevé à gauche, bas sur l'oreille droite (m par m). */
+export function capeline(at: Atelier, teinte: number, ruban: number, { bord, haut, plonge, penche = 0 }: { bord: number; haut: number; plonge: number; penche?: number }): void {
+  const rangs: Rang[] = [{ r: 0.03, y: haut - 0.022 }, { r: 0.55, y: haut }, { r: 0.92, y: haut - 0.02 }, { r: 1.04, y: -0.03 }, { r: 1.07, y: -0.034 }, { r: 1.09, y: -0.074 }, { r: 1.09, y: -0.078 }, { r: bord * 0.75, y: -0.08 }, { r: bord, y: -0.07 }, { r: bord - 0.05, y: -0.079 }];
+  coiffe(at, rangs, j => j === 4 || j === 5 ? ruban : teinte, (o, t, j) => { const u = Math.max(0, rangs[j].r - 1.1) / (bord - 1.1), c = (o.x - t.x) / ((t.a + 0.012) * bord); o.y -= plonge * u * 2.4 * c * c + penche * o.z; });
 }

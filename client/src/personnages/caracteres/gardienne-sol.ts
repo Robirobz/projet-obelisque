@@ -55,7 +55,7 @@ void main() {
 	float baie = smoothstep( 0.18, 0.3, abs( fract( lo * 0.31 ) - 0.5 ) ) * smoothstep( 0.12, 0.25, abs( fract( z * 0.27 ) - 0.5 ) );
 	// au loin les fenêtres se fondent : gardées nettes, elles grouillent
 	baie = mix( baie, 0.6, smoothstep( 0.08, 0.3, fwidth( lo * 0.31 ) + fwidth( z * 0.27 ) ) );
-	vec3 mur = mix( mix( vec3( 0.36, 0.38, 0.4 ), vec3( 0.8, 0.75, 0.66 ), baie ), mix( vec3( 0.95, 0.7, 0.36 ), vec3( 0.2, 0.15, 0.13 ), baie ), nuit );
+	vec3 mur = mix( mix( vec3( 0.36, 0.38, 0.4 ), vec3( 0.8, 0.75, 0.66 ), baie ), mix( vec3( 0.52, 0.38, 0.2 ), vec3( 0.2, 0.15, 0.13 ), baie ), nuit );
 	vec3 r = mix( mur, mix( vec3( 0.78, 0.88, 0.98 ), vec3( 0.1, 0.11, 0.2 ), nuit ), smoothstep( 17.0, 20.0, z ) );
 	// l'eau bombe sur son bord et y prend le ciel : sans ce liseré, le mouillé se lit comme une ombre
 	float bord = smoothstep( -0.1, -0.035, d ) * eau, eclat = smoothstep( 0.62, 0.8, n2 ) * smoothstep( 0.4, 0.6, n );

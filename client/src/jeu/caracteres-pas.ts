@@ -36,7 +36,7 @@ export function pasCaracteres(): void {
     e.vehicule = auVolant ? (driving === F1_SLOT ? V_COURSE : driving === MOTO_SLOT ? V_MOTO : V_VOITURE) : enTrott() ? V_TROTT : V_PIED;
     e.voiture = auVolant ? driving : -1; e.chocs = auVolant ? degats.de(driving) : 0;
     e.siege = jeSuisAssis() ? monSiege.siege : null; e.batte = batteEnMain(); e.court = e.vehicule === V_PIED && e.v > COURSE;
-    e.cycle = e.vehicule === V_TROTT && GENRES[maTrott.genre].nom === 'velo'; e.sol = solDe(e.x, e.y); e.vols = vie.vols;
+    e.cycle = e.vehicule === V_TROTT && GENRES[maTrott.genre].nom === 'velo'; e.sol = solDe(e.x, e.y); e.vols = vie?.vols ?? [];
     e.taxiChocs = degats.de(cars.length + AI_N + TAXI_GAREE); e.taxiLa = !PARKED[TAXI_GAREE].vide;
     stepCaracteres(caracteres, peds, pedVus, pedGo, e, DT, undefined, world.props);
     klaxonTaxi();

@@ -29,10 +29,10 @@ const GOS: PedGo[] = RANGS.map(() => ({ dx: 0, dy: 0, speed: 0, fh: 0, sep: true
 export function stepCaracteres(s: Caracteres, peds: Ped[], shown: number, go: (PedGo | null)[], e: Entree, dt: number, conduites: readonly Conduite[] = CONDUITES, props: readonly Prop[] = AUCUN): void {
   s.t += dt; stepPlaces(s, peds, e);
   if (s.parleur >= 0) { const c = s.c[s.parleur]; if (c.phrase < 0 || c.tp >= PARLE) s.parleur = -1; }
-  for (let q = 0; q < s.c.length; q++) { const c = s.c[q]; if (c.rang >= 0 && c.rang < shown) go[c.rang] = pas(s, c, peds[c.rang], e, dt, conduites[q], props); }
+  for (let q = 0; q < s.c.length; q++) { const c = s.c[q]; if (c.rang >= 0 && c.rang < shown) go[c.rang] = pas(s, c, peds[c.rang], e, dt, conduites[q], props, peds); }
 }
 
-function pas(s: Caracteres, c: Caractere, p: Ped, e: Entree, dt: number, conduite: Conduite, props: readonly Prop[]): PedGo | null {
+function pas(s: Caracteres, c: Caractere, p: Ped, e: Entree, dt: number, conduite: Conduite, props: readonly Prop[], tous: readonly Ped[]): PedGo | null {
   if (c.paru < 1) c.paru = Math.min(1, c.paru + dt / MONTEE);
   c.tg += dt; c.te += dt;
   if (c.phrase >= 0 && (c.tp += dt) >= PARLE) c.phrase = -1;
@@ -89,13 +89,13 @@ function pas(s: Caracteres, c: Caractere, p: Ped, e: Entree, dt: number, conduit
     if (c.bloque > BLOQUE) { c.essais++; c.secours = c.essais > ESSAIS ? SECOURS : COTE * c.essais; c.dcx = -vy / v; c.dcy = vx / v; }
     g.dx = vx / v; g.dy = vy / v; g.speed = Math.min(c.allure, 0.25 + r * 2);
     // envoyé quelque part, sa conduite garde la main en chemin ; il rentre à son poste sans elle
-    if (envoye) conduite(s, c, p, e, dt); else geste(c, G.REPOS);
+    if (envoye) conduite(s, c, p, e, dt, tous); else geste(c, G.REPOS);
     return g;
   }
   c.marche = false;
   c.pivot = 5;
   if (seul) { c.face = q.h; geste(c, G.REPOS); return go0(g, c.face, 5); }
-  conduite(s, c, p, e, dt);
+  conduite(s, c, p, e, dt, tous);
   pasAssis(c, p, dt);
   return go0(g, c.face, c.pivot);
 }

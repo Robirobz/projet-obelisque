@@ -347,6 +347,10 @@ export function coupDeSifflet(volume = 1): void {
 export function tasse(volume = 1, retard = 0): void { if (!ctx || volume <= 0.04) return; cloche(1900, 0.05 * volume, 0.1, retard); cloche(3150, 0.03 * volume, 0.22, retard + 0.07); }
 /** Boule de pétanque qui tombe dans le sable (T859b) ; `choc` : elle en a touché une autre, acier contre acier. */
 export function boule(volume = 1, choc = false): void { if (!ctx || volume <= 0.04) return; bruit(0.12, u => (1 - u) ** 3, 'lowpass', 420, 120, 0.9 * volume); if (choc) { cloche(2150, 0.11 * volume, 0.16); cloche(2830, 0.08 * volume, 0.12, 0.012); } }
+/** Le téléphone de l'influenceur (T870b) : deux bips du retardateur, puis l'obturateur, au bout de ses trois pas. */
+export function declencheur(volume = 1): void { if (!ctx || volume <= 0.04) return; for (const r of [2.5, 3.1]) cloche(1760, 0.022 * volume, 0.07, r); for (const [r, f] of [[3.7, 4200], [3.78, 2600]]) bruit(0.035, u => (1 - u) ** 3, 'bandpass', f, f * 0.7, 0.5 * volume, r); }
+/** Papier du sac de miettes (T872b) : trois froissements. */
+export function papier(volume = 1, retard = 0): void { if (!ctx || volume <= 0.04) return; for (const r of [0, 0.09, 0.2]) bruit(0.07, u => Math.sin(Math.PI * u) * (Math.random() < 0.35 ? 1 : 0.15), 'highpass', 2600, 3800, 0.16 * volume, retard + r); }
 /** Un cahot de valise à roulettes sur le pavé (T857b) : deux petites roues dures, jamais tout à fait pareilles. */
 export function roulette(volume = 1): void { if (!ctx || volume <= 0.04) return; const f = 700 + 500 * Math.random(); for (const r of [0, 0.028]) bruit(0.035, u => (1 - u) ** 2, 'bandpass', f, f * 0.6, 0.4 * volume, r); }
 /** La serpillière mouillée passée sur le trottoir (T865b) : deux allers-retours de drap trempé. */

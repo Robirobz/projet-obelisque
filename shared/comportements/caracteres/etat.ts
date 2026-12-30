@@ -8,7 +8,8 @@ import { auDepart, type Poste, POSTES, RANGS } from './postes';
 import { G } from './textes';
 
 export const CALME = 120;                // s : sans nouveau cran pendant ce temps, il a tout oublié
-export const REPLIQUE = 8;               // s au moins entre deux phrases du même personnage
+export const REPLIQUE = 8;               // s au moins entre deux phrases du même personnage (une réponse à un geste : repondre)
+export const REDITE = 60;                // s avant qu'il puisse redire sa dernière phrase
 export const PARLE = 3;                  // s : durée d'une bulle ; un seul d'entre eux parle à la fois
 export const AUDIBLE = 12;               // m : il ne parle qu'à un joueur plus proche
 export const LOIN = 30, LOIN_OUT = 32;   // m : au-delà, il tient son poste et rien d'autre n'est calculé ; marge pour ne pas osciller
@@ -71,7 +72,7 @@ export interface Caracteres {
   /** Les places peuvent changer de main : plus de six personnages, ou l'un d'eux dans une zone. */ readonly tourne: boolean;
 }
 /** Conduite d'un personnage : appelée à chaque pas où il est debout, libre, à sa place et à moins de 30 m du joueur. */
-export type Conduite = (s: Caracteres, c: Caractere, p: Ped, e: Entree, dt: number) => void;
+export type Conduite = (s: Caracteres, c: Caractere, p: Ped, e: Entree, dt: number, /** Tous les promeneurs : qui est sur son chemin (cycliste). */ tous: readonly Ped[]) => void;
 
 export const makeCaracteres = (postes: readonly Poste[] = POSTES): Caracteres => { const depart = auDepart(postes); return { t: 0, parleur: -1, examen: 0, tourne: postes.length > RANGS.length || postes.some(q => q.lieu !== undefined), c: postes.map((q, qui) => ({
   qui, poste: q, rang: RANGS[depart.indexOf(qui)] ?? -1, allure: PAS, quitte: 0, geste: G.REPOS, tg: 0, phrase: -1, tp: 0, face: q.h, pivot: 5, temps: 0, date: -1e9, bx: q.x, by: q.y, marche: false,
@@ -84,14 +85,18 @@ export const alea = (c: Caractere): number => { c.r = (Math.imul(c.r, 1664525) +
 export function geste(c: Caractere, g: number): void { if (c.geste !== g) { c.geste = g; c.tg = 0; } }
 /** Passe à l'étape `e` de sa conduite. */
 export function etape(c: Caractere, e: number): void { c.e = e; c.te = 0; }
-/** Dit la phrase `id` si les règles le permettent (8 s, jamais deux fois de suite, un seul parleur, joueur à portée). */
-export function dire(s: Caracteres, c: Caractere, id: number, p: Ped, e: Entree): boolean {
-  if (!peutDire(s, c, p, e) || c.derniere === id) return false;
+/** Dit la phrase `id` si les règles le permettent (8 s, la dernière pas redite avant 60 s, un seul parleur, joueur à portée). */
+export function dire(s: Caracteres, c: Caractere, id: number, p: Ped, e: Entree, attente = REPLIQUE): boolean {
+  if (!peutDire(s, c, p, e, attente) || (c.derniere === id && s.t - c.dite < REDITE)) return false;
   c.phrase = c.derniere = id; c.tp = 0; c.dite = s.t; s.parleur = c.qui; return true;
 }
+/** Réponse à un geste du joueur (👋, klaxon, coup sur la voiture) : elle n'attend que la fin de la bulle en cours. */
+export const repondre = (s: Caracteres, c: Caractere, id: number, p: Ped, e: Entree): boolean => dire(s, c, id, p, e, 0);
+/** A-t-il parlé depuis `age` secondes (ce pas compris) ? */
+export const aParle = (s: Caracteres, c: Caractere, age: number): boolean => c.dite > s.t - age - 0.001;
 /** Une phrase, n'importe laquelle, passerait-elle maintenant ? Une conduite attend ce moment pour monter d'un cran. */
-export const peutDire = (s: Caracteres, c: Caractere, p: Ped, e: Entree): boolean =>
-  s.parleur < 0 && s.t - c.dite >= REPLIQUE && det.hypot(e.x - p.st.x, e.y - p.st.y) <= AUDIBLE;
+export const peutDire = (s: Caracteres, c: Caractere, p: Ped, e: Entree, attente = REPLIQUE): boolean =>
+  s.parleur < 0 && s.t - c.dite >= attente && det.hypot(e.x - p.st.x, e.y - p.st.y) <= AUDIBLE;
 /** Monte d'un cran (3 au plus) et date la mémoire. */
 export function cran(s: Caracteres, c: Caractere): void { c.temps = Math.min(3, c.temps + 1); c.date = s.t; }
 export function oublier(c: Caractere): void { c.temps = 0; c.date = -1e9; }
