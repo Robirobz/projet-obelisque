@@ -10719,7 +10719,19 @@ Trois personnages dont seule la bulle se lisait (relecture de `docs/personnages-
 
 - Voisins : `t715-murs`, `zones*`, `lieux`, `t828`, `t924` : 12 fichiers, 181 essais verts, sans rien changer au jeu. Quatre vues (`node test/lieu.mjs capucines --vue …`, rendu logiciel) : de l'Opéra vers les Capucines, retour, bout vers `montmartre` : ni mur en double ni façade de fermeture en trop vus ; 24 à 65 appels, 55 000 à 143 000 triangles. `paix` et `montmartre` restent fermés.
 - README (lieux, crédits, photos ; aucune source CC BY dans `capucines`), `capucines.md`, `grands-boulevards.md`, `zones.md`.
+## T970 — compteur de joueurs anonyme
+
+- Demande : suivre combien de joueurs jouent. Fait maison, sans identifiant : totaux par jour dans `stats_jours` (table ajoutée à `server/schema.ts`, accord du propriétaire), page privée `/stats`. Décision et limites : `docs/domaines/reseau.md` ; étapes : `livraison.md`.
+- Page construite : 4 872 709 → 4 874 923 octets (+2 214). Rien dans la boucle de rendu, aucun objet de scène.
+- Essais : `stats` et `comptage` (6 sur 17 échouent quand la branche du serveur, le report des fractions et la mémoire du jour sont retirés) ; Postgres 16 jetable, requête Neon comprise ; 180 essais ciblés voisins.
+- Vu à 844×390 et 568×320 (accueil, script du jeu retiré : le jeu ne démarrait pas assez vite en rendu logiciel) et 390×844 / 844×390 (page de stats).
+- Non fait : vitest entier, essais de rendu, iPhone, Render et Neon.
 ## T821 : fusion de `main` (PR 374, esplanade des Invalides) dans la PR 359 (30 décembre)
 
 - Les deux branches avaient pris le niveau 17. `main` le garde pour `esplanade` (et `invalides`, fermé) ; `arts` et `colonnade` passent à 18, `ZONES_PROTO` 18. Un serveur de niveau 17 ouvre `esplanade` et garde `arts` et `colonnade` fermés (`t822`, `t823-traversees`, `t789-traversee`). `invalides` demandera 19.
 - `brouillon.py` : `fermees`, `partage`, `sol_tenu` (T822) et `limite.vue`, repère facultatif (T789) ensemble.
+
+## T928 : traversées `garnier` ↔ `capucines` (30 décembre)
+
+- Défaut trouvé : jointures d'aire de 1 m = murs invisibles en voiture ; portées à 2,1 m (v9). Bout sud d'une rue de côté raccourci de 4,5 m (`t423`). `camera-coupe` à sa limite (503/503).
+- `raccord` à 0 (`--sans-bati`) ; aucune suite de rendu ; image d'un bout de rue regardée ; temps d'image et iPhone non vérifiés.

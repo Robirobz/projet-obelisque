@@ -11,7 +11,8 @@ Grands Boulevards, premier tronçon (boulevard des Capucines, début du boulevar
 - T921 : deux essences d'arbres, troncs écartés des noms, terrasses, abris et kiosques (v7, avec le cinéma du 2 de T922).
 - T924 : raccord avec `garnier` (v8, `garnier` v11), lieu ouvert ; bout est fermé en attendant `montmartre`.
 - T929 : voisins relus, catalogue, carte du jeu, crédits et documents à jour.
-- Ensuite : traversées et leurs essais (T928), puis raccord avec `montmartre`.
+- T928 : traversées `garnier` ↔ `capucines` éprouvées à pied et en voiture (`t928-traversee-capucines.test.mjs`), v9. Trois jointures d'aire ne se recouvraient que de 1 m : murs invisibles pour les voitures (s = 305 et 344). Deux boîtes d'aire se recouvrent d'au moins 2,05 m dès qu'une voiture passe (rayon 1 m ; à pied 0,7 m suffit). Bout sud de la rue de côté raccourci de 4,5 m (`t423` : caméra hors du sol dessiné), fermé par sa barrière.
+- Ensuite : raccord avec `montmartre`.
 
 ## Dimensions et catalogue
 
@@ -24,7 +25,7 @@ Grands Boulevards, premier tronçon (boulevard des Capucines, début du boulevar
 - Les neuf rues latérales ne s'ouvrent que sur 25 à 40 m environ (B1201).
 - Des platanes du relevé se dressent dans la file de stationnement près de la porte ; un tronc passe devant l'une ou l'autre enseigne en marchant.
 - Le grand magasin de l'angle reste une rangée ordinaire ; les terrasses vitrées basses manquent (B1217).
-- Marges minces : `camera-coupe` 39,8 pour mille (40 permis), textures 22,3 Mio sur 24.
+- Marges minces : `camera-coupe` 503 poses sur 12 576 (503 permises : aucune de reste ; boîte 6 de `style.aire` resserrée de 0,15 m de chaque côté pour y tenir), textures 22,3 Mio sur 24.
 - Temps d'image non mesuré ; jamais vu sur iPhone. En ligne, fermé tant que le serveur est sous le niveau 19.
 
 ## Au raccord avec `montmartre`
