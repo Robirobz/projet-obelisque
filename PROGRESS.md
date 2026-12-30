@@ -11401,6 +11401,15 @@ Adoptée par le propriétaire sur planches avant / après (30 déc. : « ça me 
   Le passage de 19 à 4 % sur `n-t1080-nord` entre 2 et 3 n'est pas expliqué : cette vue n'a pas de voiture allégée ; le bruit d'une série à l'autre est de cet ordre.
 - **T432, quatrième vue** : les 20 000 triangles de plus (225 042 → 244 980) sont deux voitures garées, à 9,6 et 12,1 m de la caméra, passées de l'intermédiaire (4 336 à elles deux) au détaillé (24 300). Tout à l'image : ce compte ne contient pas d'ombre. Roues vues de dos : 240 580. Plafond 227 500 → 242 900, les trois autres inchangés.
 - **Pas fait** : essais de rendu, bascule de 16 à 19 m image par image, iPhone.
+## T1070 : mobilier commun des rues, essai sur `haussmann` et `garnier` (30 décembre)
+
+Règles et limites : `docs/lieux/moteur.md`, « Mobilier commun ». Fichiers : `client/src/zones/mobilier.ts`, `mobilier-modeles.ts`, `tools/map/feuilles_fines.py`, `client/test/t1070-mobilier.test.ts`.
+
+- Isolées dans les paquets actuels : haussmann 9 feux, 31 potelets, 22 mâts, 19 bornes, 7 bouches de métro, 1 kiosque (48 grilles d'arbre ajoutées) ; garnier 15 feux, 34 potelets, 19 candélabres, 48 bornes. Une borne de garnier et une bouche d'haussmann sont coupées en deux par le découpage du paquet (30 et 165 triangles au lieu de 22 et 145).
+- Coût : page + 12 287 octets (4 913 663 → 4 925 950, builds de la base et de la branche) ; téléchargement 106 728 octets (`feuilles-1.txt`), après le départ ; + 1 à + 3 appels selon la vue ; au plus 6 338 triangles proches en se tenant sur chaque pièce (vitest) ; aucun programme nouveau.
+- Temps d'image (rendu logiciel, `ab-zones.mjs`, sans `flock`, absent de ce Mac) : haussmann, avant l'ajout des feux et l'allègement final : kiosque + 4,4 %, métro + 3,7 % (6 paires), potelets + 7,2 % à 6 paires puis + 3,0 % à 16 ; garnier, version finale, 6 paires : candélabre − 2,7 %, feu + 4,3 % (quartile haut + 49,6 %, machine chargée), carrefour + 1,2 %
+- Vu : la première version de la grille avait ses lames tournées vers le bas (dalle bleu nuit) ; l'enseigne du métro se tordait quand son mât était déplacé sommet par sommet : les pièces du mât se déplacent d'un bloc.
+- Écarté : corbeille détaillée et côtes du dôme en tubes (limite de 12 Ko de la page).
 ## T1056 : pose automatique, murs voisins et relecture de T1053 (30 décembre ; d'abord numérotée autrement)
 
 - **Murs et décor cachés, règle générale.** `intrus` regarde la salle **et** l'ouverture entre les piles, dans tous les lieux, mailles de `entiers` comprises. `regle_de` ajoute à la règle du lieu ses mailles `<lieu>-boutiques…` et `<lieu>-mobilier…` : fini l'oubli de `vignon` et de `malesherbes`. Un voisin sans HD s'ouvre aussi (`ouvrir_lieu`).
