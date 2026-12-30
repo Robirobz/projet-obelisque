@@ -25,7 +25,7 @@ FOND, HAUTEUR = -PROF + 0.03, HAUT - SOL
 DALLE = 32                                                                          # en texels : un carreau du sol (25 cm)
 
 MATIERES = {
-    'chene': ((204, 158, 104), 'bois', 0.22, 0.55, 0.0, 4), 'inox': ((190, 194, 197), 'brosse', 0.1, 0.3, 0.6, 3), 'metro': ((236, 236, 228), 'peint', 0.03, 0.2, 0.0, 5), 'zellige': ((38, 138, 142), 'peint', 0.05, 0.2, 0.0, 6),
+    'chene': ((204, 158, 104), 'bois', 0.22, 0.55, 0.0, 4), 'inox': ((190, 194, 197), 'brosse', 0.1, 0.5, 0.5, 3), 'metro': ((236, 236, 228), 'peint', 0.03, 0.2, 0.0, 5), 'zellige': ((38, 138, 142), 'peint', 0.05, 0.2, 0.0, 6),
     'carreau': ((206, 200, 188), 'pierre', 0.08, 0.5, 0.0, 7), 'viande': ((150, 82, 46), 'croute', 0.34, 0.5, 0.0, 8), 'poulet': ((206, 124, 52), 'croute', 0.26, 0.32, 0.0, 9), 'pain': ((222, 160, 90), 'croute', 0.16, 0.6, 0.0, 10)}
 COULEURS = {
     'lumiere': (255, 246, 226), 'braise': (255, 122, 40), 'c-noir': (34, 34, 36), 'c-blanc': (244, 242, 234), 'c-creme': (240, 226, 196), 'c-anthracite': (66, 68, 72), 'c-sapin': (30, 84, 66), 'c-marbre': (234, 230, 220, 0.3),
@@ -335,7 +335,7 @@ def salle(A, style='grec', comptoir=(3.0, 7.0), plan=None, depart=0.0, peint=Non
             if z - x < 0.02: continue
             A.pan(x, z, h, haut, -prof, ton, 0.75); [A.pan(x, z, SOL + 1.2 * k / n, SOL + 1.2 * (k + 1) / n - (0.006 if n > 1 else 0), -prof, S['bas'], 1.0) for k in range(n)]; n > 1 and A.pan(x, z, SOL, h, -prof - 0.002, 'c-creme' if S['bas'] == 'zellige' else 'c-gris'); A.bloc(x, z, -prof, -prof + 0.02, h - 0.03, h + 0.01, 'chene', 'fh')
         peint and [A.bloc(x - 0.03, x + 0.03, -prof, -prof + 0.03, SOL, haut, 'chene', 'fgd') for x in (f0, f1) if s0 + 0.1 < x < s1 - 0.1]; s, w = f0, m1 - m0
-        while s < f1 - 1e-6: k, v = divmod(depart + s - f0, w); q = min(w - v, f1 - s); i, j = (v, v + q) if k % 2 == 0 else (w - v, w - v - q); A.face([(s, -prof, SOL), (s + q, -prof, SOL), (s + q, -prof, haut), (s, -prof, haut)], ('fond', ((m0 + i) / MUR, 0, (m0 + j) / MUR, y)), (0, 1, 0)); s += q
+        while s < f1 - 1e-6: k, v = divmod(depart + s - f0, w); k, v = (k + 1, 0.0) if w - v < 1e-6 else (k, v); q = min(w - v, f1 - s); i, j = (v, v + q) if k % 2 == 0 else (w - v, w - v - q); A.face([(s, -prof, SOL), (s + q, -prof, SOL), (s + q, -prof, haut), (s, -prof, haut)], ('fond', ((m0 + i) / MUR, 0, (m0 + j) / MUR, y)), (0, 1, 0)); s += q
         if rails: A.bloc(s0 + 0.2, s1 - 0.2, -1.2, -1.16, haut - 0.05, haut - 0.01, 'c-noir', 'fab'); [A.plat(x - 0.32, x + 0.32, -1.2, -1.16, haut - 0.051, 'lumiere', False, k=2.6) for x in np.arange(s0 + 0.75, s1 - 0.5, 1.1)]
         if plan: a, b = plan; A.part = 'plan'; A.bloc(a, b, -prof + 0.02, DP, K - 0.05, K, 'inox', 'fagdh'); A.pan(a, b, SOL + 0.1, K - 0.05, DP - 0.03, 'inox', 0.7); A.pan(a, b, SOL, SOL + 0.1, DP - 0.06, 'c-noir'); [A.joue(x, -prof + 0.02, DP - 0.03, SOL, K - 0.05, 'inox', g, 0.7) for x, g in ((a, -1), (b, 1))]
         if comptoir: devant(A, *comptoir, style, S)

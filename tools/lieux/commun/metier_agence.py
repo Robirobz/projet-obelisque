@@ -25,11 +25,11 @@ DALLE = 64                                                                      
 
 MATIERES = {
     'chene': ((206, 164, 112), 'bois', 0.2, 0.6, 0.0, 4), 'noyer': ((104, 66, 42), 'bois', 0.3, 0.5, 0.0, 5), 'moquette': ((148, 156, 160), 'toile', 0.13, 0.95, 0.0, 6), 'tissu': ((50, 106, 110), 'toile', 0.1, 0.95, 0.0, 7),
-    'laine': ((214, 152, 60), 'toile', 0.1, 0.95, 0.0, 8), 'cuir': ((126, 74, 44), 'croute', 0.12, 0.45, 0.0, 9), 'acier': ((186, 190, 194), 'brosse', 0.1, 0.32, 0.6, 3), 'laiton': ((200, 154, 84), 'brosse', 0.12, 0.34, 0.65, 10)}
+    'laine': ((214, 152, 60), 'toile', 0.1, 0.95, 0.0, 8), 'cuir': ((126, 74, 44), 'croute', 0.12, 0.45, 0.0, 9), 'acier': ((186, 190, 194), 'brosse', 0.1, 0.5, 0.5, 3), 'laiton': ((200, 154, 84), 'brosse', 0.12, 0.5, 0.55, 10)}
 COULEURS = {
     'lumiere': (255, 250, 238), 'c-noir': (36, 37, 40), 'c-blanc': (244, 243, 238), 'c-ivoire': (232, 228, 216), 'c-gris': (150, 156, 160), 'c-ardoise': (78, 86, 94), 'c-canard': (44, 104, 108), 'c-sable': (214, 198, 172),
     'c-corail': (212, 104, 78), 'c-miel': (226, 172, 76), 'c-ciel': (150, 188, 204), 'c-vert': (30, 104, 72, 0.25), 'c-feuille': (66, 108, 58), 'c-feuille2': (112, 148, 80), 'c-terre': (190, 112, 78), 'c-vin': (70, 48, 34),
-    'c-chocolat': (86, 60, 42), 'c-papier': (250, 248, 240), 'c-encre': (52, 66, 92), 'c-mousse': (120, 142, 112), 'c-eau': (170, 206, 222, 0.15), 'c-prune': (112, 72, 92)}
+    'c-chocolat': (86, 60, 42), 'c-papier': (250, 248, 240), 'c-encre': (52, 66, 92), 'c-mousse': (120, 142, 112), 'c-eau': (170, 206, 222, 0.42), 'c-prune': (112, 72, 92)}
 ATLAS = dict(taille=(704, 576), y0=256, libres=((512, 256, 704, 576),))
 
 
@@ -304,7 +304,7 @@ def salle(A, style='clair', comptoirs=(), depart=0.0, ton=None, bas=None, dalles
         A.part = 'piece'; A.plat(s0, s1, -prof, -0.07, haut, 'c-blanc', False, 1.1); A.pan(s0, s1, 2.62, haut, -0.08, 'c-blanc', 1.5, dos=True); h = SOL + 0.98
         for x, g in ((s0, 1), (s1, -1)): A.joue(x, -prof, -0.07, h, haut, ton, g, 0.75); A.joue(x, -prof, -0.07, SOL, h, bas, g, 1.0); a, b = x, x + g * 0.025; A.face([(b, -prof, h - 0.045), (b, -0.07, h - 0.045), (b, -0.07, h), (b, -prof, h)], S['bois'], (g, 0, 0)); A.plat(min(a, b), max(a, b), -prof, -0.07, h, S['bois'])
         s, w = s0, m1 - m0
-        while s < s1 - 1e-6: k, v = divmod(depart + s - s0, w); q = min(w - v, s1 - s); i, j = (v, v + q) if k % 2 == 0 else (w - v, w - v - q); A.face([(s, -prof, SOL), (s + q, -prof, SOL), (s + q, -prof, haut), (s, -prof, haut)], ('fond', ((m0 + i) / MUR, 0, (m0 + j) / MUR, y)), (0, 1, 0)); s += q
+        while s < s1 - 1e-6: k, v = divmod(depart + s - s0, w); k, v = (k + 1, 0.0) if w - v < 1e-6 else (k, v); q = min(w - v, s1 - s); i, j = (v, v + q) if k % 2 == 0 else (w - v, w - v - q); A.face([(s, -prof, SOL), (s + q, -prof, SOL), (s + q, -prof, haut), (s, -prof, haut)], ('fond', ((m0 + i) / MUR, 0, (m0 + j) / MUR, y)), (0, 1, 0)); s += q
         if dalles:
             n = max(1, round((s1 - s0) / 2.2)); p = (s1 - s0) / n
             for k in range(n): x = s0 + p * (k + 0.5); [A.plat(x - 0.55, x + 0.55, d - 0.14, d + 0.14, haut - 0.012, 'lumiere', False, k=2.6) for d in (-0.95, -2.1)]
