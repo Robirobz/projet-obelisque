@@ -10,7 +10,12 @@ const contexte = (): unknown => { const e: Record<string, unknown> = {}, donnees
 const { fenetresDeNuit, PORTES_FORCE } = await import('../src/decor/fenetres-nuit');
 const { lueurPorte, portesAllumees, PORTES_NUIT } = await import('../src/decor/portes');
 const { BOUCHE, materiauImages } = await import('../src/decor/mobilier-pres');
-const { ferDeLance } = await import('../src/temporaire');
+const { ferDeLance, solJardin } = await import('../src/temporaire');
+const { STATICS, WORLD } = await import('@shared/world');
+const { ALLUMEURS, heureMeneur, procheRoute } = await import('@shared/festival');
+const { lanternes } = await import('../src/decor/reverberes');
+const { surMur } = await import('../src/decor/nuit');
+const { LAMPE_PIERRE } = await import('../src/decor/lampes-pierre');
 
 type Sh = { uniforms: Record<string, { value: unknown }>; vertexShader: string; fragmentShader: string };
 const lambert = (): Sh => ({ uniforms: {}, vertexShader: THREE.ShaderLib.lambert.vertexShader, fragmentShader: THREE.ShaderLib.lambert.fragmentShader });
@@ -54,5 +59,30 @@ describe('B531 : fers de lance de la grille est', () => {
         for (let i = 0; i < q.index!.count; i += 3) { const c = V(i).add(V(i + 1)).add(V(i + 2)).divideScalar(3), n = V(i + 1).sub(V(i)).cross(V(i + 2).sub(V(i))); expect(n.x * c.x + n.z * c.z).toBeGreaterThan(0); } }
       expect(b.max.y).toBeCloseTo(0.26 * k); expect(b.max.z).toBeCloseTo(0.04 * k); expect(b.min.y).toBe(0);
     }
+  });
+});
+
+describe('B554 : sol du jardin au dos du mur des Tuileries', () => {
+  it('de la face du mur au jardin peint, face au ciel, entre le sol lointain (−0,06) et le sol de la place', () => {
+    const g = solJardin(), b = new THREE.Box3().setFromBufferAttribute(g.attributes.position as THREE.BufferAttribute);
+    expect(b.min.y).toBeGreaterThan(-0.05); expect(b.max.y).toBeLessThan(0); expect(b.min.x).toBeCloseTo(106.3); expect(b.max.x).toBeCloseTo(118);
+    for (let i = 0; i < g.attributes.normal.count; i++) expect(g.attributes.normal.getY(i)).toBeCloseTo(1);
+    expect(g.attributes.color.getX(0)).toBeLessThan(g.attributes.color.getX(1));
+  });
+});
+
+describe('B561 : lampes gardées éteintes par les allumeurs', () => {
+  // la lueur posée sur la pierre et le mur ne suit pas l'allumage : aucune pierre qui la reçoit ne doit être à portée d'une lampe éteinte
+  const ecart = (x: number, y: number, tags: string[]) => Math.min(...STATICS.filter(s => tags.includes(s.tag)).map(s => s.kind === 'circle' ? Math.hypot(s.x - x, s.y - y) - s.r : Math.hypot(Math.max(0, Math.abs(s.x - x) - s.hw), Math.max(0, Math.abs(s.y - y) - s.hh))));
+  const PORTEUSES: Record<string, (x: number, y: number) => number> = {
+    't48-arcades': (_x, y) => WORLD.halfH - y, 't255-piles': x => WORLD.halfW - 3 - Math.abs(x), 't230-marly': x => WORLD.halfW - 3 - Math.abs(x), 't230-ailes': x => WORLD.halfW - 3 - Math.abs(x),
+    'd5-guerites': (x, y) => ecart(x, y, ['pavilion']), 'd5-balpierre': (x, y) => ecart(x, y, ['balustrade']) };
+  const eteintes = lanternes().filter(l => { const p = procheRoute(l.x, -l.z); return p.d < ALLUMEURS.portee && heureMeneur(p.s) + 0.6 > 0; });
+  it('aucune n’éclaire le mur ni une pierre', () => {
+    expect(eteintes.length).toBeGreaterThan(0); expect(Object.keys(PORTEUSES)).toEqual(Object.keys(LAMPE_PIERRE.noms));
+    for (const l of eteintes) { expect(surMur(l.x, -l.z)).toBe(false); for (const [nom, d] of Object.entries(PORTEUSES)) expect(d(l.x, -l.z), `${nom} près de (${l.x}, ${-l.z})`).toBeGreaterThan(l.r * LAMPE_PIERRE.noms[nom][1]); }
+  });
+  it('contrôle : ailleurs sur la place, des lampes sont bien à portée de chaque sorte de pierre longée', () => {
+    for (const nom of ['d5-guerites', 'd5-balpierre']) expect(lanternes().some(l => l.r > 0 && PORTEUSES[nom](l.x, -l.z) < l.r * LAMPE_PIERRE.noms[nom][1]), nom).toBe(true);
   });
 });
