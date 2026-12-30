@@ -48,6 +48,7 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 | T1030 | Garnitures automatiques : épicerie (`bio`, 14), chocolatier (14, avec `beignets`), boulangerie (12), pharmacie | doing | builder-devanture | Métiers prêts. Des pharmacies sont rangées sous `beaute` (`am-pharma`, `pharmacie-s`…) : l'outil en ferait des parfumeries. Après le registre de T1028. B1490, B1491 |
 | T1031 | Intérieurs partagés nouveaux : agence (`banque`, 31 : banques, assurances, intérim, poste) et restauration rapide (`grill`, `rotisserie`, 23), avec leur garniture | doing | builder-interieur | Après le registre de T1028. B1492, B1493 |
 | T1032 | Intérieurs partagés nouveaux : cantine asiatique (`comptoir-japonais`, 22) et salon de thé (`salonthe`, `the`, 17), avec leur garniture | doing | builder-interieur | Après le registre de T1028. B1494, B1495 |
+| T1033 | Corrections de relecture de T995 : reste de l'ancienne devanture chez Christine Faure, mur de `vignon` dans l'Hôtel Chavanel et au Café Bouton, fente de 6 mm en haut du vitrage (cinq boutiques), essais qui ne les attrapaient pas | doing | builder-devanture | `pres_auto.py` : `cede()` s'arrête trop tôt, les bouts de boutique (0,30 m) sont ignorés. Avant toute pose dans une nouvelle rue. B1497, B1498 |
 
 ## Rues en cours
 
@@ -301,6 +302,7 @@ Owner, 23 Dec: everything about multiplayer and the server deployment is for lat
 | B383 | Server: the 24 h traffic guard counts HTTP answers too, so a `GET /health` loop can lock players out: count sockets only (full text: `PLAN-archive.md`) | T156 review, 24 Dec |
 | B776 | Scuffles differ between phones if started at once | later |
 | B1450 | (T970) Compter les lieux |
+| B1496 | `gp-salon.test.mjs` (T764, classement attendu) est instable : rouge une fois sur `main` (30 déc., run 52733574721), 23/23 trois fois de suite en local ; cause non cherchée | todo |
 | B544 | Left of B365/B364 (T246): a relayed player's climb gets no kept speed, no hands along an oblique edge, no reach, no sloped top; needs the message and the server (see B248) |
 | B249 | Climbing (T56c), online: relay path length, edge normal, post centre and radius, share of a jump down. Detail: `PLAN-archive.md` |
 | B492 | Server (T221, B247): gestures between two people on top. `server/index.ts`: feet within 0.35 m of each other (`memeNiveau`) instead of `low`, height carried in `take`, `npc`, `guard`; then lift the online limits (`niveauDistant`, `findTake`, `npcTarget`) and send the friend message from a top. Detail: `PLAN-archive.md` |
