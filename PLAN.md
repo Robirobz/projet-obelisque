@@ -26,7 +26,7 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 | T788 | Raccord 1, place et `bourbon` : ouvert et relu ; corrections faites (caméra aux grilles, bassin, haie ouest), paquet v10 | review | builder-visual | Reste : `esplanade`, `invalides`. iPhone et rendu non vérifiés. `docs/lieux/bourbon.md` |
 | T783, T785, T787 | **Concorde → Invalides** : `docs/details-{bourbon,esplanade,invalides}.md` | review | builder-visual | |
 | T800–T806 | **Grands Boulevards, Opéra to République** (owner, 29 Dec): seven chained places, drafts done; state, order and backlog (B1200–B1218): `docs/lieux/grands-boulevards.md` | doing | | |
-| T874–T883, T886, T893–T899, T902–T916 | `capucines`, `montmartre` shop fronts, notables | doing | builders | B1240–B1247, B1261–B1268, B1290–B1309, B1312–B1319, B1356–B1379, B1390–B1395 |
+| T874–T883, T886, T893–T899, T902–T918 | `capucines`, `montmartre` shop fronts, notables | doing | builders | B1240–B1247, B1261–B1268, B1290–B1309, B1312–B1319, B1356–B1379, B1390–B1399 |
 | T931 | Rue Tronchet HD, lot 3 : Kuiten et Cosy (mode), Village Madeleine (café) | doing | builder-devanture | « ship toutes les 3 boutiques fini ». Réserve B1381–B1384 ; puis lots suivants par trois |
 | T846, T847 | `capucines` shops check; `montmartre` drawing 1 | doing | builder | B1222–B1225 |
 | B1160 | Grand Prix, review of PR #349 | review | builder | Merged; not seen on iPhone; detail: `PLAN-archive.md`, `PROGRESS.md` |
