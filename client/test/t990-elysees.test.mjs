@@ -44,3 +44,11 @@ it('T990 : l’immeuble derrière le toit bas (x -1173, y -43) n’y passe ni ba
   });
   expect(pris.length).toBe(0);
 });
+
+it('T990 : le mur nu ne vaut que pour ce front, l’avenue d’en face garde ses fenêtres au premier étage', () => {
+  // même front (x -1032 à -1002, y 35), mêmes maillages : plus de reliefs au premier étage, à balcons, qu'au troisième (226 contre 62 ; 40 quand le mur nu débordait sur ce front)
+  const reliefs = (z0, z1) => T.filter(([nom, t]) => /pierre/.test(nom) && t.every(q => q[0] > -1032 && q[0] < -1002 && q[1] > 33 && q[1] < 37 && q[2] > z0 && q[2] < z1)).length;
+  const troisieme = reliefs(12.4, 16.2);
+  expect(troisieme).toBeGreaterThan(0);
+  expect(reliefs(6, 9.8)).toBeGreaterThan(troisieme);
+});

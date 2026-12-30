@@ -23,6 +23,7 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 
 | ID | Task | Status | Owner | Notes |
 |---|---|---|---|---|
+| T990 | Champs-Élysées : façade de côté de l'hôtel bas perdue par T961, balcon à travers un toit bas | review | builder-visual | `elysees` v17 : façade rendue (x -1068), sans la bande flottante ; mur nu derrière le toit bas (x -1173). 58 792 triangles au pire, 1 655 564 octets, 43 appels. `rondpoint` v18 : seule sa vue de l'avenue change, 2 095 176 octets, 59 960 triangles. Essai `t990-elysees`, rouge sur la v16. Reste : essais de rendu, iPhone, vue lointaine de `georgev` non rebâtie. |
 | T970 | Compteur de joueurs `/stats` | review | builder | `STATS_CLE` |
 | T821 | Louvre to Notre-Dame (owner, 29 Dec): five chained places, by car along the quay, on foot from the cour Carrée | doing | orchestrator | Rows `rue:` below. `ZONES_PROTO` 18 needed, so closed online until the server is redeployed by hand |
 | T822 | `arts`: quai, pont des Arts | review | builder | v10, relecture corrigée ; `details-arts.md` |

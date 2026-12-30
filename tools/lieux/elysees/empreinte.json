@@ -1063,6 +1063,14 @@
      "rondpoint",
      "georgev"
     ],
+    "tenus": [
+     [
+      -54.2,
+      -1.5,
+      -52.2,
+      6.0
+     ]
+    ],
     "epreuve": [
      80000,
      5,
@@ -1071,5 +1079,5 @@
    }
   }
  },
- "sha256": "a3a798e3bfcf2c66dd1cb995f546d8d3da287f94db981823178b0efe64497f9f"
+ "sha256": "1453636a17adad7f7dbe23a1eaf67308d1845abe7a802cb1f14a4bb4f9ed8c5a"
 }
