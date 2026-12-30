@@ -10282,3 +10282,10 @@ Demande : « améliore les graphismes de la fête foraine, que ça ressemble à 
 - Coût : 1 970 triangles pour les deux (12 078 -> 14 048 avant l'arrivée de la gardienne et de la chaisière), aucun appel de plus dans le maillage commun ; page 4 761 229 -> 4 772 415 octets, 2 417 661 -> 2 421 603 compressée.
 - Vus en rendu logiciel avec le paquet : gestes à 3 m, 12 m, conduite réelle à la caméra du jeu, jour et nuit.
 - Non fait : essais de rendu, temps d'image, vitest entier, iPhone, écoute des sons.
+
+## T789 (second raccord, brief 2) : serveur au niveau 18 et traversées jusqu'à la cour d'honneur
+
+- `ZONES_PROTO` 18, `proto` d'`invalides` 18 (fiche, puis `lieu.py --catalogue`) ; essais `t494` et `t695-niveau` mis à 18.
+- `t789-traversee` (23 essais) : de la place au fond de la cour et retour aux trois allures, deux lieux au plus ; porte des Invalides sur 11 m ; paquet absent, muet, coupé, lent ; joueur dans le lieu gardé face à un serveur de niveau 17 ; niveau 17 en ligne ; relais au fond de la cour.
+- Pannes provoquées, toutes vues rouges : niveau 17 (1 essai), porte réduite à 6 m (4), lieu refermé sur le joueur (3), lieux jamais rendus (14, dont « 3 au lieu de 2 »), relais qui ramène la cour sur la place (1).
+- Au banc, un saut dans le lieu avant que sa barrière soit couchée ramène le joueur au bord : artefact du saut, à pied la barrière l'arrête.
