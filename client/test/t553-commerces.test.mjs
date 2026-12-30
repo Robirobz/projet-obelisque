@@ -102,7 +102,9 @@ describe.each(Object.entries(LIEUX))('T553, T557, T570 : commerces du lieu %s', 
   it('chaque commerce a une glace et, derrière elle, un fond de 50 cm au moins', () => {
     for (const c of COMMERCES) {
       const V = verre.filter(f => du(c, f.P)); expect(V.length, c.cle).toBeGreaterThan(0);
-      const glace = Math.max(...V.map(f => mur(c, f.P)[0][1])), F = moities.filter(t => du(c, t) && bornes(t, 2)[1] - bornes(t, 2)[0] > 1.5 && glace - bornes(mur(c, t), 1)[1] > 0.5); expect(F.length, `fond de ${c.cle}`).toBeGreaterThan(0);
+      const glace = Math.max(...V.map(f => mur(c, f.P)[0][1])), F = moities.filter(t => du(c, t) && bornes(t, 2)[1] - bornes(t, 2)[0] > 0.05 && glace - bornes(mur(c, t), 1)[1] > 0.5 && bornes(mur(c, t), 1)[1] - bornes(mur(c, t), 1)[0] < 0.02).map(t => bornes(t, 2));
+      // T962 : une photo rangée en morceaux n'a plus de triangle de 1,50 m ; c'est leur réunion, sans trou, qui doit les faire
+      let h = 0, bas = 0, haut = -1; for (const [a, b] of F.sort((x, y) => x[0] - y[0])) { if (a > haut + 0.03) bas = a; haut = Math.max(haut, b); h = Math.max(h, haut - bas); } expect(h, `fond de ${c.cle}`).toBeGreaterThan(1.5);
     }
   });
   it('deux voisins ne montrent jamais la même vitrine, et aucune matière de plus', () => {
