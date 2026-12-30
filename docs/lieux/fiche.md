@@ -96,6 +96,7 @@ T588 : `boutiques` (nom d’un module de `commun/` qui fournit la classe `Boutiq
 ```
 python3 tools/lieux/lieu.py <nom>... [--releve]  # paquets, shared/lieux/, compte rendu (--releve : retélécharge) ; plusieurs noms : de front
 python3 tools/lieux/lieu.py <nom>... --tours     # recommence ceux qui ont lu un paquet changé depuis, jusqu'à ce que plus rien ne bouge
+python3 tools/lieux/lieu.py <nom>... --essai     # bâtit chez soi ; `lieu.py --remettre` rend ensuite tout comme avant (T1043)
 python3 tools/lieux/lieu.py <nom> --nouveau --style rue|boulevard|jardin --cadre=x0,x1,y0,y1 --releve [--porte=x,y,nx,ny] [--hauteur 20]
 python3 tools/lieux/lieu.py <nom> --notables      # édifices notables du relevé (notables.md) ; ne bâtit rien
 python3 tools/lieux/lieu.py --catalogue          # fiche changée hors paquet : sans relevé
