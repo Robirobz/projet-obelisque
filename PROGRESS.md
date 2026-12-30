@@ -10699,6 +10699,12 @@ Trois personnages dont seule la bulle se lisait (relecture de `docs/personnages-
 
 - Mercy-Argenteau, bureaux des Italiens, 2 bd Haussmann et flancs de l'Opéra-Comique (`notables_montmartre_est.py`) ; T925 et T926 réunis dans le même paquet. Banque : non visible.
 - v5 : 1 569 280 octets, 44 374 triangles au pire, 23 appels, 21,5 Mio. Détail, suppositions et piège des pignons : `docs/details-montmartre.md`.
+## T961 : Champs-Élysées, morceaux suspendus dans le ciel (B1312, B1399 ; 30 déc.)
+
+- `elysees` v16, `rondpoint` v17 ; `tools/lieux/commun/` inchangé, donc aucun autre paquet ne bouge. Causes, réglages et coûts : `docs/lieux/elysees.md` et `rondpoint.md`, « T961 ».
+- B1399 : trois vérandas d'un niveau montées à la corniche de l'immeuble derrière elles. B1312 : pignons justes, vus à travers un immeuble du Rond-Point sans mur sur deux retours. En plus : une bande de comble au-dessus de l'hôtel bas.
+- Recherche par calcul : hauteur de chaque front contre celle des murs qui le touchent, puis, hors du jeu, le ciel sous un plein dans chaque colonne de l'image (84 poses autour du passage du Rond-Point : 322 cas avant, 140 après ; les plus gros, regardés, sont des corniches et des souches).
+- `georgev` a le même défaut à deux endroits, (-1590,8 ; -32,7) à (-1608,3 ; -32,6) et (-1716,1 ; 28,1) à (-1709,9 ; 28,1) : 19,5 m pour des côtés de 7,5 m (B1442).
 - Non fait : essais de rendu, temps d'image, vitest entier, iPhone.
 ## T934 : rue Tronchet, corrections de la relecture de T931 (30 déc.)
 
@@ -10735,6 +10741,15 @@ Trois personnages dont seule la bulle se lisait (relecture de `docs/personnages-
 
 - Les deux branches avaient pris le niveau 17. `main` le garde pour `esplanade` (et `invalides`, fermé) ; `arts` et `colonnade` passent à 18, `ZONES_PROTO` 18. Un serveur de niveau 17 ouvre `esplanade` et garde `arts` et `colonnade` fermés (`t822`, `t823-traversees`, `t789-traversee`). `invalides` demandera 19.
 - `brouillon.py` : `fermees`, `partage`, `sol_tenu` (T822) et `limite.vue`, repère facultatif (T789) ensemble.
+
+## T960 : `opera` v17, rue La Fayette fermée et mur de la banque (30 déc.)
+
+- Causes, réglages, coût et limites : `docs/lieux/opera.md`, « T960 ». Outils : `voisin.py` (`pixels_murs`, `grain`, `sol_loin`, `cuire_sol`), `partage.py`, `pignons.py` (`entiere`), `siege_banque.py`.
+- Comparé maille par maille au v16 : aire, solides, trottoirs, passants, voitures et mobilier identiques ; changent `opera-volumes`, `opera-est-ombre`, `opera-est-soleil` (la banque), `loin-fayette-volumes` et `loin-fayette-sol`.
+- Triangles à l'écran, rue fermée, v16 puis v17 : 84 636 et 87 860 (398,7 ; 1122,3, cap 355°), 84 370 et 87 596 (cap 30°), 98 400 et 101 624 (405 ; 1118, cap 60°) ; 45, 47 et 55 appels, inchangés.
+- Regardé dans le jeu à huit poses, rue fermée et ouverte (rendu logiciel). Temps d'image, `regression` et vitest entier non lancés ; rien vu sur iPhone.
+- Trouvé à la fusion de `main` : `opera` et `haussmann` ne se bâtissaient plus (`KeyError: 'ligne'`), `style.partage` désignant deux choses depuis T822. `brouillon.py` ne coupe à la ligne que si la fiche en donne une ; `opera` v17 refait après la fusion est identique à l'octet.
+- PR #384 rouge (`t652-raccord`) : `partage.percer`, trop largement écarté des `loin-*`, laissait dans `loin-fayette-sol` le mur de fond de la façade de fermeture, 2 triangles de 6,5 m en travers de la rue ; seuls les murs cuits en sont exemptés. v17 refait (jamais publié sur `main`) : ces 2 triangles en moins, rien d'autre ne change.
 ## T962 : rue Tronchet en HD, lot 4 : Petit Gâteau, Kikks Junior, Jacadit (30 déc.)
 
 - Recettes `gateau` (`baleine`), `kikks` (`iksolo`), `jacadit` (`jacadabra`), métier `vetements`. Petit Gâteau 5 976 triangles, 144 232 octets ; Kikks 5 958, 142 392 ; Jacadit 5 353, 139 004. Les neuf paquets HD en ligne ne changent pas.
@@ -10743,3 +10758,10 @@ Trois personnages dont seule la bulle se lisait (relecture de `docs/personnages-
 - `havre`, `vignon`, `malesherbes`, `amsterdam` rephotographiés de force avec le code commun : fichiers identiques.
 - `t553` : le fond d'une vitrine se mesure sur la réunion de ses morceaux de photo (seuils inchangés, 1,50 m et 0,50 m) ; la photo de Cuvex, rangée en plus petits morceaux, n'avait plus de triangle de 1,50 m. Essai `t962`, 15 contrôles ; sans les trois boutiques, il échoue.
 - Non fait : essais de rendu, temps d'image, vitest entier, iPhone, écart ΔE.
+
+## T980 : relecture de T932 et T933 (30 décembre, branche `claude/eager-gates-3aswhi`)
+
+- File aux crêpes : `HOLD_T` 90 -> 30 s, `APRES_CREPE_CD = HOLD_T`. Sur 5 parties de 600 s en Node (sans joueur) : crêpe en main dans la file 480,5 s avant, 0 après ; file moyenne 3,54, vide 0 s, 26 servis, identiques avant et après.
+- Personnage de zone (`places.ts`) : au pas où la zone s'ouvre, il paraît debout avec le décor sauf à moins de 2 m (`SUR_LUI`) ; `DOS` et `LOIN_VUE` inchangés ensuite. Vraie boucle, joueur à x = -103 (16,7 m de la dame) : avant, banc vide ; après, assise. Le banc n'est pas dessiné avant l'ouverture : rien ne surgit sur un banc déjà vu.
+- Agent : au bout d'`ATTENTE`, hors de portée (6 m, 11 m d'une auto) il renonce, avant le geste du sifflet comme avant le carnet ; la faute ne compte pas. Le geste « Circulez » sur les bandes n'est pas touché.
+- Essais : 21 cas vus rouges sur l'ancien code. `caracteres-zones` : l'ancien « à 18 m en vue à l'ouverture, personne » est devenu le cas du pas manqué (mêmes bornes, plus « sur ses pieds » et « de dos à 18 m »). Page : +226 octets.
