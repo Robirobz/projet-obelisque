@@ -85,6 +85,13 @@ Choix par défaut de l'orchestrateur, non décisions du propriétaire : ne pas d
 - **Faible à l'image** : la chaussée passe du pavé à l'enrobé d'un coup, à l'est de la porte ; une ligne fine de la barrière qui s'enfonce se voit sur les captures à la porte (éteinte une fois passé, `t822.test.mjs`) ; pignons nus.
 - **Budget** : 53 973 triangles au pire, 31 appels.
 
+## Raccord (ii) avec `arts` : traversées (30 déc., aucun paquet refait)
+
+- `client/test/t824-traversees.test.mjs` : aller et retour, à pied (marche, course) et en voiture (8 et 14 m/s), sur le quai depuis `arts`, le Pont Neuf d'une rive à l'autre, le grand bras au bout est par le quai des Orfèvres ; place Dauphine à pied. Itinéraires trouvés par le test (grille de 0,5 m), témoin : un mur jeté en travers du quai.
+- Passe partout sans barrière ni voiture garée qui coince, sauf une **encoche invisible** (B1396) au raccord du terre-plein et du quai des Orfèvres : la voiture qui file vers l'est à y −221 ou −222 s'arrête net à x 1757 (contact 1759,2), rien n'y est dessiné. La deuxième boîte de l'aire ne recouvre pas la première d'un diamètre de voiture. Correctif essayé en mémoire : l'allonger de 3 m à l'ouest (demi-longueur 60,755, centre vers 1807,71 ; −250,31) ; paquet à refaire. L'essai attend ce choc : retirer l'attente une fois corrigé.
+- **Ligne fine au sol à la porte** (vue « sur-la-porte ») : ce n'est pas la barrière qui descend. `arts-mobilier1` garde, à 1,25 m derrière la porte, les pieds et la lisse basse (z 0,05 à 0,25) d'une barrière fixe : `chez_voisin` n'ôte chez `pontneuf` que les triangles de plus de 0,6 m. À corriger dans `chez_voisin.py`, puis `arts` à refaire.
+- `t822`, porte fermée : de face et à ±4 m de l'axe. À ±10 m l'approche par `arts` n'atteint pas la porte (arrêt 9 à 12 m avant, ou de côté) : cause non cherchée.
+
 ## Sources
 - **W** : Wikipédia en français, « Pont Neuf », « Place Dauphine » et « Square du Vert-Galant » (lues le 29 déc. 2026, faits seulement).
 - OSM (ODbL) par `lieu.py --releve` ; OpenCities ; BD TOPO (58 bâtiments, 42 rapprochés).

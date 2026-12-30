@@ -246,11 +246,12 @@ describe('arts : traversées (T822)', () => {
     const reseau = globalThis.fetch; let attendu = 0;
     vi.stubGlobal('fetch', u => (String(u).includes('pontneuf-v') ? (attendu++, new Promise(() => {})) : reseau(u)));
     try {
-      for (const o of modes) {
-        const t = await aller('pontneuf', P.map(k => [...k, o.v]), o), u = (t.fin[0] - q.x) * q.nx + (t.fin[1] - q.y) * q.ny + (o.pied ? 0 : ecartV({}) + rayonV({}));
-        expect([t.arrive, t.ouverte, t.deja], `fermée, ${o.v} m/s`).toEqual([false, null, false]);
+      for (const o of modes) for (const d of [0, -4, 4]) {
+        // de face puis de biais : la porte tient sur toute sa largeur
+        const t = await aller('pontneuf', [[-80, 0], [-40, 0], [-10, d], [20, d], [40, d]].map(k => [...k, o.v]), o), u = (t.fin[0] - q.x) * q.nx + (t.fin[1] - q.y) * q.ny + (o.pied ? 0 : ecartV({}) + rayonV({}));
+        expect([t.arrive, t.ouverte, t.deja], `fermée, ${o.v} m/s à ${d} m de l'axe`).toEqual([false, null, false]);
         // rien d'invisible n'arrête avant la porte, et le nez ne traverse pas la barrière
-        expect(u).toBeLessThan(1.6); expect(u).toBeGreaterThan(-1.5);
+        expect(u, `${o.v} m/s à ${d} m de l'axe`).toBeLessThan(1.6); expect(u, `${o.v} m/s à ${d} m de l'axe`).toBeGreaterThan(-1.5);
       }
       expect(attendu).toBeGreaterThan(0);
     } finally { vi.stubGlobal('fetch', reseau); }
