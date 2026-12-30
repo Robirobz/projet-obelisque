@@ -105,6 +105,7 @@ def batir(noms, tours=1, annexes=False, pres=False, refaire=(), accepter=False):
                 if not annexes and not pres: lancer('zones.py', n, journal=journal(n), sortie=f)
                 if tous[n]['paquet'].get('annexes') and not pres: lancer(os.path.join(ICI, 'commun', 'annexe.py'), n, journal=journal(n), sortie=f)
                 if tous[n]['paquet'].get('pres'): lancer(os.path.join(ICI, 'commun', 'pres_paquets.py'), n, *([] if pres else ['--coupe']), *('--refaire-a-part=' + c for c in refaire), *(['--accepter-les-changements'] if accepter else []), journal=journal(n), sortie=f)      # T737 : la découpe des annexes vient d'ôter celle des devantures
+                elif not pres: lancer(os.path.join(ICI, 'commun', 'pres_auto.py'), n, '--ouvrir', sortie=f)      # B1477 : ses murs cachés qui traversent une boutique posée chez un voisin ; `pres_paquets` le fait lui-même
                 return True
             except subprocess.CalledProcessError: return False
             finally:

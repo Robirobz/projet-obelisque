@@ -11030,6 +11030,30 @@ Huit points de relecture repris d'un coup ; décisions et budget dans `docs/deta
 - `a_lombre` posé dans les six recettes. Madeleine, Croizel, Jamais et Centrale avaient des normales à 0,855 à 0,875 vers le soleil (206 à 463 sommets) : à 3 m, le flanc d'un montant sur deux et l'appui des glaces étaient crème. Même pose avant et après : ils ont repris la couleur du bois, rien d'autre ne change.
 - Kuiten et Cosy : aucune normale vers le soleil, paquet identique. L'essai « côté ombre » de `t971` lit maintenant les six ; les anciens paquets des quatre autres dépassent sa borne (0,02).
 - Même nombre de triangles et de textures ; de 764 à 952 octets de plus par boutique, `tronchet` v33 au même poids.
+
+## T995 : pose automatique des intérieurs, essai rue Tronchet (30 déc., d'abord numérotée T992)
+
+- **Outil** : `tools/lieux/commun/pres_auto.py` relève les façades en rejouant le constructeur du lieu, trie, pose, bâtit. Détail et tableau : `docs/lieux/devantures-hd.md`, « Pose automatique ».
+- **Ordre** : trois boutiques d'abord (Comptoir des Cantonniers, Savon, Éden Parc), puis fusion de T991 et les neuf possibles de la rue.
+- **Lames grises** (Marionneau et l'hôtel Masséna, à 6 m de biais) : murs aveugles des paquets voisins, cachés par la façade simple. Trouvés par le calcul (`intrus`), boutiques refusées : cinq dans la rue.
+- **Éclats** : portant de Comptoir des Cantonniers à 15,2, bouton de meuble de Savon à 16,0 (borne de `t743` : 12). Le calcul du jeu est refait dans l'outil : pièce poussée, ou facette de la salle tournée vers la rue.
+- **Fausse alerte** : tout le côté est refusé d'abord, à cause d'écrans dressés d'une feuille de sol que le jeu ôte (`solPlat`).
+- **Garnitures** : le même mannequin deux fois par vitrine, puis des vitrines d'objets bas sans mannequin ; réglé par l'alternance debout / bas et le compte des modèles.
+- **Essais adaptés** : `b1108`, `t743`, `t758`, `t931`, `t934`, `t971`, `t991` supposaient toute devanture proche faite à la main ; leurs seuils n'ont pas bougé, ils lisent `pres-auto.mjs`.
+- **Coût** : lieu +892 octets, page +21 octets, 0 Mio de textures.
+- **Haut des glaces** : aucun ciel au-dessus des neuf vitrines, vu à 3 m et à 1,6 m vers le haut (la pose automatique n'appelle pas `allege`). Quatre boutiques plus hautes que la salle (2,95 m) montraient le chant du plafond devant l'imposte et un trait de jour dans les angles : un linteau les cache. Reste une bande de pierre à droite de la porte de Colombine, déjà là dans la devanture simple (B1479).
+- **Contrôles** : tsc ; `docs.mjs` ; vitest ciblé de la rue et `check --lieu tronchet` ; `havre`, `vignon`, `malesherbes`, `amsterdam` et `tronchet` rejoués avec `--pres`, aucun paquet changé. `-0` écrit pour une normale nulle : `lieux.test` rouge, corrigé dans `poser`. Sans la marque `auto` dans la fiche, `t995` échoue.
+- **Non fait** : essais de rendu, temps d'image, vitest entier, iPhone.
+
+### Suite : mise en ligne, `tronchet` v35 (30 décembre)
+
+- **Fusion** de T1010, T996 et `main` : sources des deux côtés gardées, `solidesVoisins` compris, paquet rebâti ; les 18 boutiques à la main identiques à celles de T1010. `t1010` lit maintenant aussi les baies des boutiques automatiques : aucun ciel, 32 boutiques.
+- **B1477** : murs taillés au bord de la pièce par l'outil, clé `pres/<clé>` ou `<lieu>/voisin`. Premier jet arrêté au haut de la glace : une lame grise pendait du plafond (Hôtel Masséna, Christine Faure) ; taillé jusqu'au plafond.
+- **B1484** (déjà en ligne, corrigé) : la coupe de la porte `vignon` emportait des triangles de la vitrine peinte de Café Bouton, la simple s'ouvrait sur la rue ; `couper` les lui rend.
+- **Essai à blanc sur `mathurins`**, dans une copie, rien de livré : cinq défauts d'outil (clés à tiret refusées ; coordonnées restées dans le repère tourné de la rue ; arrêt faute de photo quand aucune HD n'est faite à la main ; boutique d'angle posée deux fois ; lampe dans la réception d'un hôtel étroit).
+- **Essais touchés** : `t743`, borne de 12 gardée pour le mat, 25 pour le laiton au soleil (18,2 mesuré, 2 à 4 sommets par boutique) ; `b1108`, pour une automatique seulement, le retour peut toucher le mur derrière un soubassement plus saillant (Christine Faure, 2,3 cm contre 6,2) ; `t995`, un mur caché peut céder jusqu'au plafond. Sans les retours, `b1108` échoue sur les 14 ; sans l'ouverture, l'essai B1477 échoue.
+- **Contrôles** : tsc ; `docs.mjs` ; `check --lieu` de `tronchet`, `vignon`, `haussmann` ; 643 essais ciblés. **Non faits** : essais de rendu, temps d'image, vitest entier, iPhone.
+
 ## T992 : `georgev` v15, les deux corps bas (30 décembre)
 
 - Fiche : `fronts` coupés à 125,5 et 244,9 (repère du lieu), quatre `pans` avec `maisons_fixes` et `pieds` à z 10, `sans_souche` en (-1600,4 ; -36,4) et (-1605 ; -51). `brouillon.py` : pas de vitrine si `FA.pied`. `facades.py`, `souches()` : saute celles de `sans_souche` sans changer le tirage des suivantes.
