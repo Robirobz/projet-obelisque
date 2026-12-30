@@ -10711,3 +10711,10 @@ Trois personnages dont seule la bulle se lisait (relecture de `docs/personnages-
 - `havre`, `vignon`, `malesherbes`, `amsterdam` rephotographiés de force avec le code commun : fichiers identiques.
 - `t553` : le fond d'une vitrine se mesure sur la réunion de ses morceaux de photo (seuils inchangés, 1,50 m et 0,50 m) ; la photo de Cuvex, rangée en plus petits morceaux, n'avait plus de triangle de 1,50 m. Essai `t962`, 15 contrôles ; sans les trois boutiques, il échoue.
 - Non fait : essais de rendu, temps d'image, vitest entier, iPhone, écart ΔE.
+
+## T980 : relecture de T932 et T933 (30 décembre, branche `claude/eager-gates-3aswhi`)
+
+- File aux crêpes : `HOLD_T` 90 -> 30 s, `APRES_CREPE_CD = HOLD_T`. Sur 5 parties de 600 s en Node (sans joueur) : crêpe en main dans la file 480,5 s avant, 0 après ; file moyenne 3,54, vide 0 s, 26 servis, identiques avant et après.
+- Personnage de zone (`places.ts`) : au pas où la zone s'ouvre, il paraît debout avec le décor sauf à moins de 2 m (`SUR_LUI`) ; `DOS` et `LOIN_VUE` inchangés ensuite. Vraie boucle, joueur à x = -103 (16,7 m de la dame) : avant, banc vide ; après, assise. Le banc n'est pas dessiné avant l'ouverture : rien ne surgit sur un banc déjà vu.
+- Agent : au bout d'`ATTENTE`, hors de portée (6 m, 11 m d'une auto) il renonce, avant le geste du sifflet comme avant le carnet ; la faute ne compte pas. Le geste « Circulez » sur les bandes n'est pas touché.
+- Essais : 21 cas vus rouges sur l'ancien code. `caracteres-zones` : l'ancien « à 18 m en vue à l'ouverture, personne » est devenu le cas du pas manqué (mêmes bornes, plus « sur ses pieds » et « de dos à 18 m »). Page : +226 octets.
