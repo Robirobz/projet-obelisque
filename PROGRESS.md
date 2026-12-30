@@ -11091,7 +11091,7 @@ Huit points de relecture repris d'un coup ; décisions et budget dans `docs/deta
 
 - B1145 : `collide` (`shared/car.ts`) ne prend que la case de chaque rond et la redemande après une poussée. Essai `b1145-grille-voiture` (40 parcours de 900 pas, au bit près, et une grande poussée qui rougit sans la nouvelle demande). Node, 30 parcours de 900 pas, 374 solides : 1,26 à 1,54 s avant, 0,14 à 0,22 s après.
 - B610 : `SolidShape.z0` (parasols, sommet − 0,45 m) lu par `obstrue` et `envahit`.
-- B321 (en partie) : tronc d'un joueur au volant en blouson sombre (partie `TRONC`, une condition au shader de sommets), manches à sa couleur. Pas regardé en jeu.
+- B321 (en partie) : tronc d'un joueur au volant en blouson sombre (partie `TRONC`, une condition au shader de sommets), manches à sa couleur. Regardé en jeu (rendu logiciel, vu par le pare-brise, avec un conducteur IA, et la visée sous un parasol de café) : aucune erreur de page ni de shader.
 
 ## T1023 : petites idées du backlog, personnages et foule (30 décembre)
 
@@ -11130,7 +11130,6 @@ Huit points de relecture repris d'un coup ; décisions et budget dans `docs/deta
 - Abandonnée : B1318 (`galerie`→`arts` en voiture déjà joué par `t822.test.mjs` ; le trou de `raccord` n'a aucun effet en jeu).
 - Lourdes : B1288 (`sculpture-nd`, matière ajourée, compte comme opaque au relevé : il faut une passe non occultante dans `caches_dessin.h`, un relevé neuf et le paquet `notredame` reconstruit), B1324, B1444, B1382 (paquet `tronchet` à reconstruire, lieu en travaux ailleurs).
 - Sous charge, deux cas de `t822` ont dépassé leur temps à la première passe ; rejoués seuls, verts.
-- B321 (en partie) : tronc d'un joueur au volant en blouson sombre (partie `TRONC`, une condition au shader de sommets), manches à sa couleur. Regardé en jeu (rendu logiciel, vu par le pare-brise, avec un conducteur IA, et la visée sous un parasol de café) : aucune erreur de page ni de shader.
 
 ## T1028 : restes de boutiques et de façades, treize lignes du backlog (30 décembre)
 - **B1452, fait** : dans les six boutiques HD hors de `tronchet` (`havre` ×3, `amsterdam`, `malesherbes`, `vignon`), aucun triangle des devantures simples ne reste entre 0,20 et 3,20 m devant la HD ; les drapeaux cèdent (4 triangles à Helmia, 6 aux deux Paulino et à la Marmite). Nouvel essai `t1028-drapeaux`, rouge si l'on compte ce qui cède comme restant.
@@ -11162,3 +11161,10 @@ Huit points de relecture repris d'un coup ; décisions et budget dans `docs/deta
 - **Types** : `npm run types` (incrémental), pris par `check` ; `build` et GitHub restent complets. Erreur glissée dans `graine.ts` puis `shared/maths.ts` : même sortie que `tsc --noEmit` complet, code 2, puis 0 une fois retirée. 18 s à vide, 3,5 s ensuite.
 - **Mesuré** (4 cœurs) : `lieu.mjs esplanade --court` 56 s contre 77 s (`IMAGES=anciennes`), mêmes appels à un près, environ 4 500 triangles d'écart (le corps du joueur, tiré au hasard), aucune erreur. `raccord bourbon esplanade --sans-bati --images` 81 s contre 106 s, « RACCORD BON sur 13, 2 avis » des deux façons. Sans `--sans-bati`, ce dossier de travail n'a pas les relevés : la partie bâtie n'est pas essayée.
 - Douze vues de l'esplanade, nuit de fête comprise : 90 s, aucune erreur, aucune attente dépassée. `CLAUDE.md` et les consignes des agents demandent `npm run types`.
+
+## T1034 : suites de la relecture de la PR #407 (30 décembre)
+
+- **Deux-roues et passants** : `peuplerPas` (`vie-zones.ts`) ajoute à la grille des marcheurs la boîte (1,86 × 0,56 m, le long du cap) de chaque `velos` et `scooters` du catalogue, tous lieux confondus. Essai dans `t996-voisins.test.mjs`, rouge avant (15 passants fautifs, dont `royale` en -10,6 ; 325,3). Chaque lieu garde ses 150 passants. Le tirage change : marcheurs par lieu à deux-roues de -12 à +4 (`madeleine` 66 à 54, 1 766 à 1 509 m de trajets ; `royale` 48 à 46), cases libres perdues au plus 0,4 %.
+- **Effet de bord** : un marcheur retiré au sort de `havre` passait alors dans des potelets d'`amsterdam` (essai T996 rouge) : cinq potelets de plus dans `solidesVoisins` de `havre` (`fiche.json` et `havre.ts`, paquet inchangé).
+- **B802** : le pignon retourné alterne selon le rang dans la rangée (`bloc`, option `rang`), pour les rangées d'`ilot` ; les immeubles posés à l'unité gardent la parité des coordonnées. Pas regardé en jeu, paires non recomptées.
+- `t80.mjs` : `calme` ne filtre plus `frange` (script non lancé). B321 (texte), ligne de T1024 remise dans sa section, B537 rouvert.
