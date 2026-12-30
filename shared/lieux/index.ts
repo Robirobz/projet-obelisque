@@ -56,6 +56,7 @@ export const LIEUX: ZoneCat[] = [
   champs,
   clichy,
   elysees,
+  esplanade,
   etoile,
   fayette,
   galerie,
@@ -89,7 +90,6 @@ export const LIEUX: ZoneCat[] = [
 export const HORS_JEU: ZoneCat[] = [
   bonnenouvelle,
   capucines,
-  esplanade,
   invalides,
   montmartre,
   paix,
