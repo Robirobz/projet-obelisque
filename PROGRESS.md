@@ -9967,6 +9967,13 @@ Reproduit : voiture prise, emmenée, abandonnée hors de vue et rentrée, la pla
 
 Depuis le socle des huit (T865), les essais qui montent la boucle avec un monde réduit tombaient : pas de `vie` (lu par `caracteres-pas.ts`), puis, plus de six postes rendant les places mobiles, `stepPlaces` indexait des rangs de promeneurs absents. Les deux lectures sont gardées ; en jeu rien ne change (`vie` et les 42 promeneurs existent toujours). `GOLD` et `TRACES` inchangés.
 
+## Allure du cycliste furieux et de l'agent au sifflet, 29 décembre (T866b, T869b)
+
+- Cycliste : casque blanc à fentes, gilet jaune fluo à bandes grises, pinces à pantalon, vélo orangé du parc (`jeu/velo-caractere.ts`). `selle.ts` sait poser le pied à terre et tenir un vélo poussé. PEINTURE : d'abord montrée à droite, la caisse et le guidon cachaient la main ; elle est passée à gauche, tronc penché.
+- Agent : képi blanc à bandeau, tunique bleu nuit, baudrier, gants et avant-bras blancs, bâton, sifflet, carnet. Tout en bleu, il se perdait dans les arbres à 15 m. Aucun insigne, mot ni drapeau.
+- Coût mesuré : maillage commun 6 852 -> 8 984 triangles, 12 078 avec les deux de T870b et T872b (cycliste 660, agent 1 472, ramené de 2 356), toujours 1 appel ; vélo 1 appel et 760 triangles en vue, 0 hors de vue ; page 4 733 933 -> 4 745 493 octets, 2 407 356 -> 2 411 872 compressée (parent ae55c423).
+- Regardé en rendu logiciel avec le paquet des personnes : gestes à 3 m et à 12 m, vraie conduite à la caméra du jeu, jour et nuit. L'essai rougit quand on retire le pied à terre, la main sur le vélo poussé ou le bras qui lâche le guidon (un à un).
+- Non fait : essais de rendu, temps d'image, vitest entier, iPhone, écoute de la sonnette et du sifflet.
 ## T870b, T872b : l'allure de l'influenceur et de la dame aux pigeons (29 déc.)
 
 - Influenceur : veste crème ouverte, maillot noir, chapeau sombre à large bord, lunettes de soleil ; trépied à anneau lumineux et téléphone allumé, sans marque. Dame : manteau, col et chapeau prune, ruban, plume, perles, gants blancs, sac de papier.
@@ -9985,6 +9992,6 @@ Depuis le socle des huit (T865), les essais qui montent la boucle avec un monde 
 - Au sol, crochet `sol` d'une allure : un maillage, 34 triangles, un appel, le mouillé et 16 traces. Première version lue comme une ombre : reflet doublé et liseré clair au bord. Fenêtres reflétées qui grouillaient de loin : fondues en un ton.
 - Trouvé en captures : hanches mesurées qui prenaient les mains pendantes (corne sur la jupe) ; couture de derrière ouverte en marchant (poids différents sur ses deux bords) ; main droite dans la jupe au repos et en époussetant ; blouse fendue sur les cuisses, assise.
 - Joueur assis : le ticket est tendu à hauteur de son visage, vu à la caméra du jeu sur trois chaises de suite.
-- Triangles : 1 390 et 1 098 (1 000 visés), 12 434 dans le maillage commun. Page : 4 769 305 octets, +19 585 ; compressée +8 074 (parent 4 749 720). Appels dans les scènes : 129 au plus.
+- Triangles : 1 390 et 1 098 (1 000 visés), 14 566 dans le maillage commun, à douze. Page : 4 769 305 octets, +19 585 ; compressée +8 074 (parent 4 749 720). Appels dans les scènes : 129 au plus.
 - Vues en émulation, avec le paquet : chaque geste posé à 3 m et des gestes à 12 m, puis la conduite réelle à la caméra du jeu, de jour et de nuit (trois passages sur le mouillé, trois chaises). « Merci » après avoir contourné : vu posé seulement.
 - Pas fait : temps d'image, essais de rendu, vitest entier, iPhone, écoute des trois bruits.

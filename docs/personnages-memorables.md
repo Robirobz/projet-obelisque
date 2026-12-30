@@ -241,7 +241,7 @@ Boulistes et serveur ne sont pas déplacés : leur conduite cite encore la place
 | T865 à T872, socle | Huit postes, conduites vides, numéros `G`, `P`, lignes, `Entree`, vélo, banc, volée qui suit | fait |
 | T866a, T869a, T870a, T872a | Conduite des quatre de la place : cycliste, agent, influenceur, pigeons | fait (cycliste raccourci, « trottoir » de l'agent = terre-plein) |
 | T865a, T867a, T868a, T871a | Conduite des quatre d'ailleurs : gardienne, banc, bouquiniste, chaisière | fait (allure à faire) |
-| T866b, T869b | Allure du cycliste et de l'agent | après leur conduite |
+| T866b, T869b | Allure du cycliste et de l'agent | fait (jamais vus sur iPhone, sons jamais écoutés) |
 | T870b, T872b | Allure de l'influenceur et de la dame aux pigeons | fait (vus en émulation, jour et nuit ; pas sur iPhone, son jamais écouté) |
 | T865b, T871b | Allure de la gardienne et de la chaisière | fait, à juger à l'œil sur iPhone |
 | T867b, T868b | Allure de la dame du banc et du bouquiniste | après leur conduite |

@@ -343,6 +343,8 @@ export function coupDeSifflet(volume = 1): void {
   }
   bruit(0.7, u => (u < 0.24 || u > 0.35 ? 1 : 0) * 0.5, 'highpass', 2600, 2600, 0.02 * volume, 0.25);
 }
+/** Sonnette de vélo (T866b) : deux coups de timbre, « dring-dring ». */
+export function sonnette(volume = 1): void { if (!ctx || volume <= 0.04) return; for (const r of [0, 0.045, 0.14, 0.185]) cloche(r < 0.1 ? 2090 : 2160, 0.075 * volume, 0.42, r); }
 /** Tasse posée sur le marbre (T856b) : soucoupe, puis cuillère. */
 export function tasse(volume = 1, retard = 0): void { if (!ctx || volume <= 0.04) return; cloche(1900, 0.05 * volume, 0.1, retard); cloche(3150, 0.03 * volume, 0.22, retard + 0.07); }
 /** Boule de pétanque qui tombe dans le sable (T859b) ; `choc` : elle en a touché une autre, acier contre acier. */
