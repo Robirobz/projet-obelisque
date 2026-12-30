@@ -109,6 +109,8 @@ class Brouillon:
             d['batiments'] = [b for b in d['batiments'] if len(b.get('s', ())) < 3 or abs(aire_s(b['s'])) > 60 or not any(PLN.dans_boite(a, *b['s'][0]) for a in st['aire'])]
             # T828 : `sans_verandas` (m), une emprise de moins de 60 m² à l'égout plus bas (terrasse vitrée de café) n'est pas un immeuble : elle sortait un corps de façade de 7 m sur le trottoir
             if v := st.get('sans_verandas'): d['batiments'] = [b for b in d['batiments'] if len(b.get('s', ())) < 3 or b.get('egout', 99) > v or abs(aire_s(b['s'])) > 60]
+            # T847 : `sans_edicules` (m²), une emprise plus petite que cela à laquelle la Ville ne donne aucun égout (terrasse vitrée, kiosque, passerelle) n'est pas un immeuble
+            if v := st.get('sans_edicules'): d['batiments'] = [b for b in d['batiments'] if len(b.get('s', ())) < 3 or b.get('egout') or abs(aire_s(b['s'])) >= v]
             for x, y, n in st.get('etages', []):
                 for b in d['batiments']:
                     if len(b.get('s', ())) > 2 and dedans(b['s'], x, y): b['building:levels'] = n; b.pop('egout', None)
@@ -234,6 +236,8 @@ class Brouillon:
         for q in q if isinstance(q, list) else [q] if q else []: p.chaussee = (p.chaussee & ~cadre(*q['net'])) | (cadre(*q['axe']) & ~p.bati)
         if 'coupe' in (v := self.st.get('voisin', {})):                                             # T389 : passé la porte, la chaussée est celle de l'enfant
             au_dela = np.broadcast_to(p.Y[:, None] > v['coupe'], p.chaussee.shape); p.chaussee = np.where(au_dela, ~p.masque(VS.trottoirs(v['nom'])) & ~p.bati, p.chaussee)
+        for v in self.voisins():                                                  # T924 : `voisin.chaussee`, contour dans le repère de la porte en biais : la rue de l'enfant débouche ici, là où le relevé du parent n'a qu'un trottoir
+            if 'chaussee' in v: p.chaussee = p.chaussee | p.masque([[self.rl.lieu(*self._porte_de(v['nom']).jeu(*k)) for k in v['chaussee']]]) & ~p.bati
         if 'ilots' in self.st: p.chaussee = p.chaussee & ~p.masque(self.st['ilots'])
 
     # --------------------------------------------------------------- immeubles
@@ -368,7 +372,7 @@ class Brouillon:
             if isinstance(self.st.get('repli'), dict) and all(au_voisin(g) for g in G if any(m[2] == q for m in g[8])): continue   # T402 : derrière la porte en biais, le parent dessine tout l'immeuble
             for x, y, ux, uy in self.st.get('pignons', []):
                 if dedans(c, x - 2 * uy, y + 2 * ux) or dedans(c, x + 2 * uy, y - 2 * ux): c = VO.rogner([tuple(v[:2]) for v in c], x, y, ux, uy)      # T789
-            if abs(aire_s(c)) > 100: VO.noyau(self.V, c, HA.corniche(self, q) - 0.3, lambda x, y: p.lire(vue, x, y), couvert, bas, mitoyen if self.st.get('sans_mitoyens') else None, self.pan_nu)
+            if abs(aire_s(c)) > self.st.get('noyau_mini', 100): VO.noyau(self.V, c, HA.corniche(self, q) - 0.3, lambda x, y: p.lire(vue, x, y), couvert, bas, mitoyen if self.st.get('sans_mitoyens') else None, self.pan_nu)
         deco = AD.batir(self, G, graine) if 'angle_deco' in self.st else ()                # T631 : l'immeuble d'angle Art déco dessine lui-même ses fronts
         propres = FP.batir(self, G, N) if 'facades_propres' in self.st else {}              # T739 : {front: maisons} dessinées d'après leur relevé
         for i, (x0, y0, x1, y1, nx, ny, genre, relief, M) in enumerate(G):

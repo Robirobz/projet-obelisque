@@ -12,6 +12,8 @@ dans nos T20 (coup de pied), T19 (riposte), T16 (détails) et T17 (conduite au j
 Dans le texte des rangées `-main`, les numéros sont ceux de `main` d'avant la fusion.
 
 ## Done (one line per merged task, newest first)
+- **T873** (29 déc.) : `montmartre`, façades : une ligne par maison, 36 devantures ordinaires sans nom, `numeros/` branché, rue Vivienne ouverte jusqu’aux murs ; +12 011 triangles, +198 076 octets. Reste : B1261, B1262. Non vu sur iPhone.
+- 30 Dec: T900 (PR #373, relue), T901 : rue Tronchet en HD, six boutiques (Café Madeleine, Croizel, Saint Jamais, Centrale d'Optique, Cuvex, Caramel).
 - 30 Dec: T769, T770 (merged; no fresh-eyes review), `numeros/` wired at `havre`, `pepiniere`, `amsterdam`, and the survey of 59 shop fronts around gare Saint-Lazare. Went on with T971, then T972.
 - 30 déc. : T783, T785, T787, T789 (PR #374 et #383, relues), l'esplanade puis l'hôtel des Invalides, à pied depuis le pont de la Concorde. Non vérifiés : iPhone, `regression`, `multi`, `ab`, `perf`. Serveur à redéployer (niveau 19). Reste : B1262, pilastres lisses du flanc du Dôme.
 - 30 Dec: T930 (PR #375 reviewed with fresh eyes, then PR #387: images looked at by the orchestrator, not reviewed again), the Tuileries funfair redrawn, then made cheap again. Not verified: iPhone, `regression`, `multi`, `perf`.
