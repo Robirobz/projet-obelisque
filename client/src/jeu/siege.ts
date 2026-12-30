@@ -13,7 +13,7 @@ import { caracteres } from './caracteres';
 import { lulled } from './calins';
 import { mode } from './voiture';
 import type { Pose } from '../people';
-import { surPierre } from '../personnages/assis';
+import { quitterPierre } from '../personnages/assis';
 
 export const monSiege = makeSit();
 const ordre: Ordre = { actif: false, mx: 0, my: 0, tient: false };
@@ -65,7 +65,7 @@ function assise(q: Pose, s: Siege, u: number, quitte: boolean): Pose {
   // T341 : on quitte une margelle en poussant sur les mains (seulement parti bien assis : à mi-chemin, on revient par le même trajet)
   const d = quitte ? descente(s.z, 1 - u) : null, k = d?.haute ? d.recul : reculAssis(u);
   q.x += (s.x - s.dx) * k; q.y += (s.y - s.dy) * k; q.speed = 0;
-  if (d?.haute) return surPierre(q, d, s.z, det.hypot(s.x - s.dx, s.y - s.dy) * (1 - k));
+  if (d?.haute) return quitterPierre(q, d);
   q.lift = (q.lift ?? 0) + leveeAssise(s.z, k); q.assise = q.tilt ? 0 : poidsAssis(u);
   return q;
 }

@@ -19,7 +19,7 @@ import { chemin } from '@shared/comportements/lever';
 import { fontaineDe } from '@shared/comportements/margelles';
 import { OSM_FOUNTAINS } from '@shared/map-data';
 import type { Pose } from '../personnages/couche';
-import { surPierre } from '../personnages/assis';
+import { quitterPierre } from '../personnages/assis';
 
 /** En vue, personne ne paraît à moins de APPARAIT_D m de la caméra ; au-delà il sort du sol en MONTEE s (le fondu de T193). */
 export const APPARAIT_D = 45, MONTEE = 1.2;
@@ -187,7 +187,7 @@ export function poseLever(p: number, q: Pose): Pose {
   q.x += recul * c - tr * kt * n; q.y += recul * n + tr * kt * c;
   // les jambes marchent vers l'avant ; en glissant assis, elles pendent
   q.speed = Math.max(q.speed, cote ? Math.abs(av) * 6 * cote.v * (1 - cote.v) / (0.6 * dur) : det.hypot(l.dx, l.dy) * 6 * u * (1 - u) / dur);
-  if (d.haute) return surPierre(q, d, l.z, kr > 0 ? Math.abs(recul) * (1 / kr - 1) : 0);
+  if (d.haute) return quitterPierre(q, d);
   if (l.z) q.lift = (q.lift ?? 0) + leveeAssise(l.z, k.kr);
   q.assise = q.tilt ? 0 : m;
   return q;
