@@ -60,7 +60,10 @@ R.boites.forEach((q, i) => {
   if (mur > 0.3) { ouvrir.push(boites[i]); console.log(`PLACE NEUVE  ${q.cle} : le mur du lieu bâti est encore fermé sur ${m(mur)} m ; l'aperçu l'ouvre lui-même (le bord du mur peut différer du bâti)`); }
   if (reste > 0.3) console.log(`PLACE CHANGÉE  ${q.cle} : ${m(reste)} m de l'ancienne devanture restent montrés à côté ; au vrai bâti le mur s'y referme`);
 });
-const otes = P.mailles.filter(m => !m.modele).reduce((n, m) => n + (G.preparer(m, boites)?.otes ?? 0), 0), { lignes, fautes } = G.poids(R, G.lieuBati(P, fs.statSync(base).size), otes), regle = G.juger(N, boites.map((b, i) => ({ ...R.boites[i], boite: b })));
+const otes = P.mailles.filter(m => !m.modele).reduce((n, m) => n + (G.preparer(m, boites)?.otes ?? 0), 0), { lignes, fautes } = G.poids(R, G.lieuBati(P, fs.statSync(base).size), otes), toutes = G.juger(N, boites.map((b, i) => ({ ...R.boites[i], boite: b })));
+// hors des lieux que `t553` juge, une devanture sans glace (rideau baissé) est permise : dite, pas comptée
+const juge = new RegExp(`const LIEUX = \\{[^}]*\\b${lieu}:`).test(fs.readFileSync(path.join(CLIENT, 'test/t553-commerces.test.mjs'), 'utf8')), sansGlace = q => !juge && q.includes('aucune glace'), regle = toutes.filter(q => !sansGlace(q));
+for (const q of toutes.filter(sansGlace)) console.log(`À VOIR  ${q} : normal si le rideau est baissé`);
 console.log('Poids (triangles comptés, octets et texture approchés) :\n  ' + lignes.join('\n  ')); if (R.jamais.length) console.log(`  images jamais posées, à retirer : ${R.jamais.join(', ')}`);
 console.log(regle.length ? 'Règles de t553, ce numéro seul :\n  DÉFAUT  ' + regle.join('\n  DÉFAUT  ') : 'Règles de t553, ce numéro seul : aucun défaut');
 let casse = false;

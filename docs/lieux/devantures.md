@@ -87,7 +87,7 @@ Puis ce qui la rend unique : enseigne qui dépasse sur la rue, poteaux blancs, s
   - `images()` : {nom: plaque}, noms préfixés par le numéro (`godot012-nom`) ; blanc, gris ou teinte unie : `uni(couleur)`, posé par `aplat(F, …, 'godot012-blanc')` (une teinte de sommet sort bien plus sombre) ;
   - au besoin `LIGNES = {clef: ligne}`, une ligne écrite comme dans `LISTE` de `boutiques_vignon.py`. Clef de `LISTE` : la ligne est reprise à sa place (successeur : autre clef et autre nom dans la ligne ; devanture neutre : nom `''`). Clef nouvelle, la même dans la ligne : boutique ajoutée. Les autres boutiques ne changent ni de lettres, ni de porte, ni de décor ; deux voisines qui se recouvrent sont raccourcies. **Hors de `vignon`**, il n'y a pas de `LISTE` : `LIGNES` prend une table, voir « Autre lieu que `vignon` ».
 - Deux numéros qui prennent la même clef ou le même nom d'image : la construction s'arrête et nomme les deux fichiers.
-- **Ne rebâtis pas pour regarder** : l'aperçu montre ton fichier en 6 à 9 s, sans bâtir (`havre`, `pepiniere`, `amsterdam`).
+- **Ne rebâtis pas pour regarder** : l'aperçu montre ton fichier en 4 à 6 s (19 à 39 s à l'ouverture du serveur), sans bâtir (`havre`, `pepiniere`, `amsterdam`).
 - Rebâtir, une seule fois, à la fin (à `havre`, environ 2 min 20, dont 125 s pour `zones.py` ; relevé déjà là ; sinon `--releve`) ; hors de `vignon`, seulement `lieu.py <lieu>` : `python3 tools/lieux/commun/boutiques_vignon.py` (récrit `style.commerces` de la fiche, obligatoire après une ligne ajoutée, renommée ou élargie), puis `python3 tools/lieux/lieu.py vignon`. Voir les plaques seules : `python3 tools/lieux/commun/devantures_outils.py vignon planche.png`.
 - Une fonction de dessin par boutique, pas la devanture générique recolorée.
 - Lettres dessinées par nous, dans le genre de l'original, jamais le logo copié. Noms : `docs/lieux/enseignes.md` (petit indépendant : son vrai nom ; marque : une ou deux lettres d'écart).
@@ -127,11 +127,11 @@ Il pose la façade d'un seul fichier de numéro sur le lieu déjà bâti, avec l
 | Octets et texture d'une boutique | approchés ; plafonds 10 ko, 0,4 Mio (0,14 Mio à `havre`) |
 | Reste du lieu | sur le paquet bâti ; l'effet du numéro est approché (à 75 triangles et 8 ko près aux trois essais) : le mur et les voisines changent aussi |
 
-Puis les règles de `t553`, pour ce numéro seul : nom absent, étiré ou serré de plus de 20 %, à l'envers, qui déborde, caché par un store ; fond absent ou à moins de 50 cm derrière la glace. Sous les arcades : pas de règle de fond ni de nom absent.
+Puis les règles de `t553`, pour ce numéro seul : nom absent, étiré ou serré de plus de 20 %, à l'envers, qui déborde, caché par un store ; fond absent ou à moins de 50 cm derrière la glace. Hors des lieux que `t553` juge, une devanture sans glace est « à voir », pas une faute. Sous les arcades : pas de règle de fond ni de nom absent.
 
 **Numéro jamais bâti, ou place changée** : l'outil relit les fronts du lieu (environ 20 s, une fois par changement de place), pose la façade au bon endroit, ouvre lui-même le mur et l'écrit : « PLACE NEUVE ». Un reste de l'ancienne devanture peut dépasser au bord ; « PLACE CHANGÉE » le chiffre.
 
-**Ce qu'il ne montre pas** : voitures, passants, nuages. Le ciel y est dégagé : dans le jeu, l'ombre d'un nuage peut assombrir la même façade, ce n'est pas un défaut de ta teinte. Il ne juge ni les voisines, ni la place des bornes, ni la caméra sous un store (`t425`) : c'est le rôle du bâti final. Lieux acceptés : ceux de `boutiques_numeros.py` ; les autres sont refusés avec un message.
+**Ce qu'il ne montre pas** : voitures, passants, nuages. Le ciel y est dégagé : dans le jeu, l'ombre d'un nuage peut assombrir la même façade, ce n'est pas un défaut de ta teinte. Il ne juge ni les voisines, ni la place des bornes, ni la caméra sous un store (`t425`) : c'est le rôle du bâti final. Il ne monte qu'un lieu : près d'un raccord, le sol et les maisons du lieu voisin manquent (ciel à la place, vu à `amsterdam` 2) ; les arbres aussi, et il le dit. Lieux acceptés : ceux de `boutiques_numeros.py` ; les autres sont refusés avec un message.
 
 ## Autre lieu que `vignon` (T769)
 
