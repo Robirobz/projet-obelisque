@@ -3,22 +3,22 @@ récent contre elle ; des bureaux partagés (2026-04-30) sans devanture. Vue sur
 Mesures en pixels de la façade redressée (1100 × 600, soit environ 11 m ; la hauteur est ramenée à H).
 
 La banque (`mita13-banque`)
-  police : « BANQUE » en capitales bâton moyennes, droites, espacées, gris blanc en relief (non lumineuses), sur le bandeau sombre de la grande arche de droite
-  couleurs : front gris neutre moyen à joints, bandeaux gris foncé, huisseries et soubassement presque noirs, glaces sombres à reflets, bas des vitres dépoli pâle
+  police : « BANQUE » en petites capitales bâton larges, grasses, très espacées, blanc argenté en relief (non lumineuses), sur le bandeau sombre de la grande arche de droite
+  couleurs : front gris neutre moyen à joints, bandeaux gris foncé, huisseries et soubassement presque noirs, glaces sombres à reflets, bas des vitres dépoli vert d'eau, irrégulier
   forme en gros : trois arches à angles arrondis sur deux niveaux (large, étroite, large) entre quatre piliers ; porte vitrée dans l'arche étroite, seconde porte au bord droit
-  enseigne sur la rue : petite plaque carrée sombre en potence sur le pilier de droite
+  enseigne sur la rue : aucune (ni la fiche ni une photo n'en prouve)
   signes distinctifs : les arches arrondies, le rail métallique de l'arche de gauche"""
 import numpy as np
 from PIL import Image, ImageDraw
 
 from devantures_outils import Panneau, aplat
-from enseignes_rue import ecrire, large
 
 LIEU = 'montmartre'
 GRIS, FONCE, NOIR, VERRE = (116, 110, 94), (72, 68, 58), (34, 32, 25), (44, 50, 44)
 LP, HP = 1100, 600                                                                  # la façade redressée
 PX = 0.17                                                                           # texels par pixel de la façade redressée
-NOM_L, NOM_H = 2.5, 0.42
+NOM_L, NOM_H = 2.57, 0.22
+MOT_L, MOT_H = 2.45, 0.17                                                            # le mot : 58 % de la baie, un tiers du bandeau
 
 
 def plaque(l, h, fond, px=PX):
@@ -78,7 +78,8 @@ def bas_large():
     t = plaque(l, h, (36, 42, 36))
     taches(t, [((74, 84, 82), [(14, 70), (18, 210), (70, 210), (90, 130), (64, 60)]), ((92, 100, 100), [(150, 90), (152, 214), (190, 214), (196, 118)]),
                ((58, 72, 68), [(228, 40), (232, 206), (268, 186), (262, 60)]), ((104, 112, 108), [(300, 100), (302, 212), (352, 212), (346, 150), (322, 126)])])
-    taches(t, [((140, 150, 118), [(10, 6), (10, 52), (64, 58), (110, 48), (150, 54), (150, 6)]), ((128, 138, 118), [(166, 6), (166, 44), (232, 54), (300, 40), (300, 6)]), ((146, 152, 126), [(318, 6), (318, 50), (360, 46), (403, 58), (403, 6)])])
+    taches(t, [((150, 184, 158), [(10, 6), (10, 74), (38, 88), (64, 70), (96, 80), (122, 58), (150, 72), (150, 6)]), ((130, 166, 146), [(166, 6), (166, 58), (196, 76), (232, 66), (262, 84), (300, 52), (300, 6)]),
+               ((160, 190, 162), [(318, 6), (318, 68), (342, 82), (366, 60), (403, 78), (403, 6)])])
     for x, z, w, h_, c in ((104, 34, 28, 22, (200, 196, 188)), (112, 34, 12, 8, (170, 52, 44)), (206, 30, 22, 26, (188, 204, 214)), (262, 38, 30, 17, (208, 202, 190)), (268, 36, 16, 6, (150, 50, 46))): t.rect(x, z, x + w, z + h_, c)
     for x in (4, 82, 165, 312, 409): mont(t, x, NOIR, l=9)
     t.rect(0, 214, l, 222, NOIR); t.rect(0, 0, l, 7, NOIR)
@@ -91,6 +92,7 @@ def porte(l=161, h=282, droite=False):
     if droite:
         t.rect(0, 0, l, h, NOIR); t.rect(8, 192, l - 8, 270, (42, 46, 40)); t.rect(8, 14, l - 8, 178, (84, 98, 98))
         taches(t, [((150, 156, 150), [(20, 90), (22, 172), (54, 176), (58, 120)]), ((40, 46, 46), [(36, 14), (40, 92), (62, 96), (66, 14)])])
+        taches(t, [((140, 174, 152), [(8, 14), (8, 58), (30, 70), (52, 52), (74, 64), (74, 14)])])
         t.rect(8, 170, l - 8, 178, NOIR)
     else:
         taches(t, [((70, 84, 84), [(16, 110), (18, 264), (46, 264), (54, 170)]), ((98, 104, 98), [(112, 140), (116, 262), (146, 262), (144, 190), (128, 176)])])
@@ -123,10 +125,9 @@ def joints():
 
 
 def nom():
-    t = Panneau(NOM_L, NOM_H, 58, FONCE)
-    h, esp, e, mot = 0.31, 0.34, 0.165, 'BANQUE'
-    u = min(h, (NOM_L - 0.12) / large(mot, esp, e)); x = (NOM_L - large(mot, esp, e) * u) / 2
-    ecrire(t.d, *t.P(x, (NOM_H - u) / 2), u * t.k, mot, (232, 234, 232), e, esp)
+    t = Panneau(NOM_L, NOM_H, 80, FONCE)
+    x = (NOM_L - MOT_L) / 2
+    t.baton(x, x + MOT_L, (NOM_H - MOT_H) / 2, MOT_H, 'BANQUE', (222, 226, 232), e=0.3, esp=0.5)
     return t.fini()
 
 
@@ -161,8 +162,6 @@ def banque(F, s0, s1, H):
     pose(652, 990, 320, 542, 'bas', u=(0, 0.82)); uni_(652, 990, 542, HP, 'noir', FOND); pose(990, 1072, 320, HP, 'porte2')
     m, z = X(862), Z(281)
     F.mur(m - NOM_L / 2, m + NOM_L / 2, z - NOM_H / 2, z + NOM_H / 2, FOND + 0.03, 'italiens013-nom')
-    # petite plaque en potence, sans emblème
-    F.bloc(X(1088) - 0.04, X(1088) + 0.04, 0.2, 0.62, Z(305), Z(305) + 0.46, NOIR, 'fgdhb'); F.bloc(X(1088) - 0.02, X(1088) + 0.02, AV, 0.2, Z(305) + 0.18, Z(305) + 0.28, NOIR, 'gdh')
 
 
 FACADES = {'mita13-banque': banque}
