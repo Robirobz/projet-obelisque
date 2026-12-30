@@ -1727,7 +1727,7 @@
       {
         "cle": "madeleine",
         "metier": "cafe",
-        "version": 2,
+        "version": 3,
         "x": -11.558,
         "y": 679.0,
         "nx": 0.999972,
@@ -1816,7 +1816,7 @@
       {
         "cle": "village",
         "metier": "cafe",
-        "version": 1,
+        "version": 2,
         "x": 14.4491,
         "y": 794.95,
         "nx": -0.999996,
@@ -1840,7 +1840,7 @@
       {
         "cle": "iksolo",
         "metier": "vetements",
-        "version": 2,
+        "version": 3,
         "x": -14.3,
         "y": 795.0,
         "nx": 1.0,
@@ -1862,7 +1862,7 @@
       {
         "cle": "dimanche",
         "metier": "cafe",
-        "version": 1,
+        "version": 2,
         "x": -14.3,
         "y": 824.85,
         "nx": 1.0,

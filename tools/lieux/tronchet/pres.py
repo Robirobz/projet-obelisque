@@ -28,12 +28,12 @@ LARGE = dict(taille=(768, 288), y0=0, libres=((0, 192, 768, 288), (512, 0, 768, 
 # ---------------------------------------------------------------- le dehors, aux cotes de l'adresse
 def matieres(bois, toile, use, metal=(196, 150, 84), grain='peint'):
     return {'bois': (bois, grain, 0.2, 0.4, 0.0, 0), 'use': (use, 'peint', 0.4, 0.7, 0.0, 1), 'toile': (toile, 'toile', 0.16, 0.95, 0.0, 2), 'metal': (metal, 'brosse', 0.12, 0.36, 0.65, 3), 'seuil': ((150, 144, 136), 'pierre', 0.16, 0.9, 0.0, 8)}
-def nom(A, cle, toile, h=0.44, pas=146):
+def nom(A, cle, toile, h=0.44, pas=146, grain=0.08):
     """L'enseigne de la devanture simple (`enseignes_rue.RUE`), même tracé, même corps, même place, sur la toile de la banne. Rend sa largeur en mètres."""
     texte, _, c, genre, e, esp, pente, part, *_ = ER.RUE[cle]; l = ER.prop(cle) * h; w = round(l * pas); H = round(h * pas)
     def traits(d, l_, h_):
         k = h_ * part; x = (l_ - ER.large(texte, esp, e) * k) / 2; ER.ecrire(d, x, h_ / 2 + k * (0.8 if set(texte) & set('pqgyj') else 1.0) / 2, k, texte, c, e, esp, genre, pente)
-    A.tuile('nom', feuille(w, H, toile, traits) * (1 + 0.08 * bruit(H, w, (3, 9), 5))[..., None]); return l
+    A.tuile('nom', feuille(w, H, toile, traits) * (1 + grain * bruit(H, w, (3, 9), 5))[..., None]); return l
 def facade(A, baies, porte, Z, V, corniche, caissons=3, meneaux=2, imposte=2.25, vantaux=1, poignee='barre', bout=0.2, clair=0.0):
     """Soubassement à caissons, glaces dans leurs châssis, pilastres des deux bouts, porte, bandeau et corniche fermés aux bouts (B1108). `c-bandeau` : le bois, mat ; verni, il reflétait le ciel que le store lui cache. `corniche` : (dessous, dessus). `clair` (T962) : le bandeau se coupe à cette distance sous la corniche, dont l'ombre s'arrête là au lieu de le griser jusqu'en bas (comme la pierre, T934)."""
     L = A.L; A.part = 'menuiserie'; z0, z1 = corniche; haut = HAUTS[A.cle]; p0, p1 = porte
@@ -210,9 +210,10 @@ def haie(A, s, d0, d1, sel):
     R = random.Random(sel); w = 0.22; z0, z1 = SOL + 0.04, 0.54; A.bloc(s - w, s + w, d0, d1, z0, z1, 'c-bac', 'fagd', 0.7); [A.bloc(s - w - 0.015, s + w + 0.015, d0 - 0.015, d1 + 0.015, a, b, 'c-bac', 'fagdh') for a, b in ((z1 - 0.05, z1), (z0, z0 + 0.05))]
     n, m = 6 * max(1, round((d1 - d0) / 1.2)), 3; S = [-1, -0.35, 0.35, 1]; G = lambda: R.uniform(-0.022, 0.022); zt = 1.13
     top = [[(s + (w - 0.03) * S[j] + G(), d0 + 0.04 + (d1 - d0 - 0.08) * i / n + G(), zt + (0.045 if j in (1, 2) else -0.02) + 1.4 * G()) for j in range(4)] for i in range(n + 1)]
-    mi = [[(s + (w + 0.0) * g + G(), d0 + 0.03 + (d1 - d0 - 0.06) * i / n + G(), 0.85 + G()) for g in (-1, 1)] for i in range(n + 1)]; f = lambda i, v0, v1: ('haie', (i % 6 / 6, v0, (i % 6 + 1) / 6, v1))
+    mi = [[(s + (w + 0.0) * g + G(), d0 + 0.03 + (d1 - d0 - 0.06) * i / n + G(), 0.85 + G()) for g in (-1, 1)] for i in range(n + 1)]; U = lambda i: 0.04 + 0.92 * (i % 6 if i // 6 % 2 == 0 else 6 - i % 6) / 6      # une fois sur deux à l'envers, et jamais jusqu'au bord de la tuile : la reprise lisait sa voisine, un fil rouge au milieu de la haie (T991)
+    H = lambda v: 0.03 + 0.94 * v; f = lambda i, v0, v1: ('haie', (U(i), H(v0), U(i + 1), H(v1)))
     for i in range(n):
-        for j in range(m): A.face([top[i][j], top[i + 1][j], top[i + 1][j + 1], top[i][j + 1]], ('haie', (i % 6 / 6, j / 3, (i % 6 + 1) / 6, (j + 1) / 3)), (0, 0, 1))
+        for j in range(m): A.face([top[i][j], top[i + 1][j], top[i + 1][j + 1], top[i][j + 1]], f(i, j / 3, (j + 1) / 3), (0, 0, 1))
         for k, g in ((0, -1), (1, 1)):
             t = 3 * k; bas = [(s + g * (w - 0.03), mi[q][k][1], 0.53) for q in (i, i + 1)]; A.face([bas[0], bas[1], mi[i + 1][k], mi[i][k]], f(i, 0, 0.5), (g, 0, 0)); A.face([mi[i][k], mi[i + 1][k], top[i + 1][t], top[i][t]], f(i, 0.5, 1), (g, 0, 0.3))
     for i, g in ((0, -1), (n, 1)): b = [(s + x * (w - 0.03), mi[i][0][1], 0.53) for x in (-1, 1)]; A.face([b[0], b[1], mi[i][1], mi[i][0]], ('haie', (0.1, 0, 0.45, 0.5)), (0, g, 0)); A.face([mi[i][0], mi[i][1], top[i][3], top[i][0]], ('haie', (0.1, 0.5, 0.45, 1)), (0, g, 0.2)); A.face([top[i][0], top[i][1], top[i][2], top[i][3]], ('haie', (0.1, 0.8, 0.45, 1)), (0, g, 0.2))
@@ -618,8 +619,8 @@ PLANCHES_KIKKS = [('c-corail', 'c-blanc'), ('c-noir', 'c-moutarde'), ('c-canard'
 
 def kikks(a, b):
     """Bois gris très clair, store blanc au nom anthracite ; une salle moutarde aux meubles noirs, denim et kaki en vitrine, des planches à roulettes au mur."""
-    A = Atelier('iksolo', a, b, {**matieres((214, 212, 206), GRIS_CLAIR, (178, 176, 170), (120, 122, 126)), 'toile': (GRIS_CLAIR, 'toile', 0.03, 0.95, 0.0, 2)}, {'c-lambrequin': (*GRIS_CLAIR, 0.95), 'c-bandeau': (214, 212, 206, 0.95), 'c-ourlet': (196, 194, 188), 'c-dessous': (206, 204, 198)}, LAMPES_KIKKS, VE.AMBIANCE, VE.CHAUD, metier=VE.palette(), **LARGE)
-    l = nom(A, 'iksolo', GRIS_CLAIR)
+    A = Atelier('iksolo', a, b, {**matieres((214, 212, 206), GRIS_CLAIR, (178, 176, 170), (120, 122, 126)), 'toile': (GRIS_CLAIR, 'toile', 0.03, 0.95, 0.0, 2)}, {'c-lambrequin': (234, 235, 231, 0.95), 'c-bandeau': (214, 212, 206, 0.95), 'c-ourlet': (196, 194, 188), 'c-dessous': (206, 204, 198)}, LAMPES_KIKKS, VE.AMBIANCE, VE.CHAUD, metier=VE.palette(), **LARGE)
+    l = nom(A, 'iksolo', GRIS_CLAIR, grain=0.0)      # sans grain, et le lambrequin relevé de l'écart mesuré à l'écran (201, 195, 201 contre 195, 186, 189) : la carte se voyait autour du nom (T991)
     def papier(d, l_, h): d.rectangle([0, h * 0.06, l_, h * 0.4], fill=(222, 164, 52)); [mot(d, l_ / 2, h * y, h * q, t, c, 0.17) for t, y, q, c in (('DENIM', 0.285, 0.13, ANTHRACITE), ('BLOUSONS', 0.58, 0.08, BLANC_CASSE), ('SWEATS', 0.74, 0.08, BLANC_CASSE), ('BASKETS', 0.9, 0.08, BLANC_CASSE))]
     A.tuile('papier', feuille(80, 88, ANTHRACITE, papier)); E.horaires(A, encre=ANTHRACITE); E.voiles(A, fenetre=REFLET); baies, porte = ((0.2, 4.25), (5.75, 9.8)), (4.35, 5.65)
     salle(A, VE.salle, (None, 'chemises', None, None, 'costumes'), estrades=baies, comptoir=(7.6, 9.4), sol='c-gris', mur='c-moutarde', meuble='c-noyer', estrade='c-gris'); teintes(A, TEINTES_KIKKS); VE.poser(A, debout(GARNI_KIKKS))
