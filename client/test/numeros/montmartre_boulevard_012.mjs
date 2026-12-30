@@ -1,0 +1,31 @@
+// T909 : les lettres du 12, boulevard Montmartre (Le Café Zéphyr) : chaque mot posé une fois, à l'endroit, non étiré, net ; le nom sur le bandeau (38 % de sa
+// largeur, un peu à gauche du milieu), puis « BILLARD », le nom et « BRASSERIE » dans cet ordre sur le lambrequin du store, sans se toucher.
+export const python = `
+import json
+from unittest.mock import MagicMock
+import numeros
+N = numeros.charger('montmartre'); G = N.facades['mon12-cafe'].__globals__
+im = G['images'](); noms = ('mon012-nom', 'mon012-lamb', 'mon012-billard', 'mon012-brasserie')
+poses = []
+F = MagicMock(); F.t, F.jour = (0, 1), (1, 0); F.q.side_effect = lambda s, d, z: (s, d, z); F.R.uv.side_effect = lambda n, *a: (0, 1, 0, 1)
+F.mur.side_effect = lambda a, b, z0, z1, d, nom, *x: poses.append((nom, a, b, z0, z1, d)) if nom in noms else None
+N.facades['mon12-cafe'](F, 0.0, 11.6, 4.2)
+print(json.dumps([[*p, list(im[p[0]][0].shape[:2])] for p in poses]))
+`;
+
+export const essais = ({ it, expect, lancer, tenir }) => {
+  it('lettres entières, non étirées, à leur place', () => {
+    const r = lancer();
+    expect(r.map((p) => p[0]).sort()).toEqual(['mon012-billard', 'mon012-brasserie', 'mon012-lamb', 'mon012-nom']);
+    for (const [, a, b, z0, z1, , [h, l]] of r) {
+      tenir([a, b, z0, z1], [l, h], { densite: 31.5, ecart: 0.06 });
+      expect(a).toBeGreaterThanOrEqual(0); expect(b).toBeLessThanOrEqual(11.6);
+    }
+    const de = (nom) => r.find((p) => p[0] === nom);
+    const [, a, b] = de('mon012-nom');
+    expect((b - a) / 11.6).toBeGreaterThan(0.36); expect((b - a) / 11.6).toBeLessThan(0.41);
+    expect((a + b) / 2 / 11.6).toBeCloseTo(0.475, 2);
+    const [bi, la, br] = ['mon012-billard', 'mon012-lamb', 'mon012-brasserie'].map(de);
+    expect(bi[2]).toBeLessThan(la[1]); expect(la[2]).toBeLessThan(br[1]);
+  });
+};
