@@ -35,7 +35,7 @@ describe.skipIf(spawnSync('python3', ['-c', 'import numpy, PIL']).status !== 0)(
     expect(w / l).toBeGreaterThan(36);
   });
 
-  it('une potence par boutique, carrée (son image sert aux deux faces, à l’endroit : `drapeau`)', () => {
+  it('une potence par boutique, aux proportions de sa plaque (la même image à l’endroit sur les deux faces)', () => {
     expect(potences.map(p => p[0]).sort()).toEqual(['hav001-carre', 'hav001-potence']);
     for (const [nom, l, h] of potences) expect(l / h).toBeCloseTo(images[nom][0] / images[nom][1], 1);
   });
