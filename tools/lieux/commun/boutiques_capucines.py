@@ -169,6 +169,38 @@ def feu(F, solide, mobilier, x, y, sy):
         F.plan([(x + 0.11 * math.cos(k * math.pi / 3), yf, z + 0.11 * math.sin(k * math.pi / 3)) for k in range(6)], c, (0, sy, 0)); F.bloc(x - 0.13, min(yf, yf + sy * 0.14), x + 0.13, max(yf, yf + sy * 0.14), z + 0.115, z + 0.14, (66, 74, 68), 'hb')
     solide(x, y, 0.1, 0.1, 'zone-feu', 3.4); mobilier.append(['feu', round(x, 2), round(y, 2), sy])
 
+# --- T921 : arbres et vie. Repère du lieu, en mètres.
+# décalage de chaque tronc le long du trottoir (y du relevé : décalage), 2 m au plus, None : arbre retiré : aucun ne passe devant un nom vu de face, de la chaussée
+DECALES = {
+    'N': {23.9: -0.5, 35.8: 1.8, 53.9: 0.4, 59.5: -0.2, 76.2: -0.4, 82.2: None, 131.2: -0.9, 137.2: -2.0, 147.6: -0.7, 153.4: -1.7, 177.8: 1.5, 183.3: 0.4, 189.0: -0.8, 224.8: -0.8,
+          230.2: -1.7, 236.8: -1.1, 265.8: -0.1, 272.2: -2.0, 276.8: -1.2, 288.9: 0.6, 294.9: -0.7, 300.3: 1.9},
+    'S': {43.9: -0.1, 83.2: -0.5, 88.4: -1.3, 100.8: -0.9, 169.6: -0.6, 200.7: -0.4, 208.7: 1.1, 213.4: 0.8, 224.8: 1.5, 229.1: 1.5, 234.1: 1.1, 239.1: 0.8, 334.6: -1.4}}
+LAMPES = {'N': {83: 7.5, 128: 1.8, 198: 3.6, 224: 2.3, 276: -3.0, 302: 2.6}, 'S': {29: 2.8, 203: 1.4}}      # de même pour les réverbères (y arrondi)
+# terrasses des cafés : côté, nu de la devanture au sol, de y0 à y1, distance de la première table au nu
+TERRASSES = [('N', -16.25, 75.0, 80.2, 0.55), ('N', -16.25, 83.2, 89.8, 0.55), ('S', 16.2, 84.6, 93.4, 0.75), ('S', 16.2, 98.6, 104.8, 0.75),
+             ('N', -17.0, 178.6, 183.4, 0.8), ('N', -17.05, 188.0, 191.8, 0.8), ('N', -17.2, 217.2, 225.6, 0.8), ('N', -17.3, 228.0, 234.4, 0.8), ('S', 17.6, 220.8, 228.8, 1.2),
+             ('N', -17.4, 271.2, 281.2, 1.9), ('N', -14.35, 284.0, 290.8, 0.8), ('N', -14.4, 292.8, 301.4, 0.8), ('S', 14.5, 332.6, 341.8, 0.8), ('S', 17.35, 344.4, 351.8, 0.8)]
+# mobilier du relevé de la Ville et d'OpenStreetMap : pièce, x, y (glissé d'un mètre et demi au plus)
+RELEVE = [('abri', 11.0, 212.0), ('abri', -11.8, 268.0), ('arret', -14.55, 39.6), ('kiosque', 15.0, 124.0), ('kiosque', -11.6, 241.0), ('colonne', 12.4, 74.9), ('colonne', -11.2, 357.0)]
+BANCS = [(-11.0, 278.6)]
+
+
+def abri(F, solide, mobilier, x, y, sens):
+    """Abri d'autobus sans affiche, dos à la façade, ouvert vers la chaussée (`sens` : signe de x vers elle) : toit mince, trois montants, lisse et banquette."""
+    G, T_, d = (70, 78, 76), (58, 66, 66), -sens * 0.55
+    for v in (-1.5, 0.0, 1.5): F.bloc(x + d - 0.04, y + v - 0.04, x + d + 0.04, y + v + 0.04, 0, 2.72, G, 'snoe')
+    F.bloc(x - 0.75, y - 1.7, x + 0.75, y + 1.7, 2.72, 2.82, T_, 'hbsnoe')
+    for z in (0.9, 1.5): F.bloc(x + d - 0.02, y - 1.5, x + d + 0.02, y + 1.5, z, z + 0.06, G, 'hsnoe')
+    F.bloc(x + d * 0.94 - 0.17, y - 1.1, x + d * 0.94 + 0.17, y + 1.1, 0.42, 0.48, (150, 116, 78), 'hbsnoe')
+    for v in (-0.9, 0.9): F.bloc(x + d * 0.94 - 0.04, y + v - 0.04, x + d * 0.94 + 0.04, y + v + 0.04, 0, 0.42, G, 'snoe')
+    solide(x + d, y, 0.25, 1.54, 'zone-abri', 2.8); mobilier.append(['abri', round(x, 2), round(y, 2), 0])
+
+
+def arret(F, solide, mobilier, x, y, sens):
+    """Poteau d'arrêt d'autobus : mât gris et drapeau rond, sans texte."""
+    F.prisme(x, y, 0.05, 0.05, 0, 2.7, 5, (92, 100, 98)); F.bloc(x - 0.24, y - 0.03, x + 0.24, y + 0.03, 2.25, 2.7, (52, 122, 106), 'hbsnoe'); F.bloc(x - 0.16, y - 0.04, x + 0.16, y + 0.04, 1.1, 1.75, (206, 208, 200), 'hbsnoe')
+    solide(x, y, 0.07, 0.07, 'zone-potelet', 2.7); mobilier.append(['arret', round(x, 2), round(y, 2), 0])
+
 
 def construire(nom, fiche):
     """Constructeur du lieu (`paquet.constructeur`)."""
@@ -193,6 +225,45 @@ def construire(nom, fiche):
                         if P[3 * v + 1] < 10.5 and -0.275 < (d := (P[3 * v] - x0) * nx + (-P[3 * v + 2] - y0) * ny) < -0.235: P[3 * v] -= nx * (CREUX + d); P[3 * v + 2] += ny * (CREUX + d)
                 self.patiner(cote, avant)
             FA.rangee = rangee
+
+        def arbres_releve(self, x0, x1, y0, y1):
+            """T921 : chaque arbre à la hauteur du relevé, les platanes tirés entre trois teintes un peu jaunies (`style.essences`), le tronc décalé selon `DECALES`."""
+            faits = {'N': set(), 'S': set()}; L = []
+            for a in self.d['ville']['arbres']:
+                x, y = a['p']; a = dict(a)
+                if x0 <= x <= x1 and y0 <= y <= y1:
+                    c = 'N' if x < 0 else 'S'; k = next((k for k in DECALES[c] if abs(k - y) < 0.3), None)
+                    if k is not None: faits[c].add(k)
+                    if k is not None and DECALES[c][k] is None: continue
+                    if k is not None: a['p'] = [x, y + DECALES[c][k]]
+                    if a.get('genre') == 'Platanus': a['genre'] = 'Platanus-%d' % (int(y * 7.3) % 3)
+                L.append(a)
+            for c in 'NS':
+                if absents := set(DECALES[c]) - faits[c]: raise SystemExit('arbres décalés absents du relevé, côté %s : %s' % (c, sorted(absents)))
+            garde = self.d['ville']['arbres']; self.d['ville']['arbres'] = L
+            try: super().arbres_releve(x0, x1, y0, y1)
+            finally: self.d['ville']['arbres'] = garde
+
+        def le_long(self, pas, retrait, *a, **k):
+            """T921 : les réverbères de `LAMPES` décalés le long du trottoir."""
+            r = super().le_long(pas, retrait, *a, **k)
+            return [(x, y + LAMPES['N' if x < 0 else 'S'].get(round(y), 0.0), *q) for x, y, *q in r] if (pas, retrait) == (26.0, 0.9) else r
+
+        def meubler_rue(self):
+            """T921 : le mobilier du relevé d'abord, puis les terrasses (par `BO.tables`, chaises en vrais sièges), puis la rue ordinaire, qui se pose dans ce qui reste."""
+            for x, y in BANCS:
+                n = len(self.mobilier); self.banc_simple(x, y, math.pi if x < 0 else 0.0)
+                if len(self.mobilier) == n: raise SystemExit('banc sans place : (%.1f ; %.1f)' % (x, y))
+            for nom, x, y in RELEVE:
+                pts, ray = ([-1.2, 0.0, 1.2], 0.75) if nom == 'abri' else ([0.0], {'kiosque': 1.6, 'colonne': 0.9, 'arret': 0.15}[nom])
+                q = next(((x + dx, y + dy) for dy in (0, 0.5, -0.5, 1, -1, 1.5, -1.5) for dx in (0, 0.4, -0.4, 0.8, -0.8) if self.p.lire(self.p.jouable, x + dx, y + dy) and all(self.ok(x + dx, y + dy + v, ray, bord=0.1) for v in pts)), None)
+                if not q: raise SystemExit('%s sans place : (%.1f ; %.1f)' % (nom, x, y))
+                F, s, m = self.boite(0.0)(*q)
+                if nom in ('abri', 'arret'): globals()[nom](F, s, m, 0.0, 0.0, 1 if x < 0 else -1)
+                else: getattr(BR.rue(F, s, m), nom)(0.0, 0.0)
+                self.pris += [(q[0], q[1] + v, ray) for v in pts]; self.ombre(*q, 0.7, 1.7 if nom == 'abri' else 0.7, 2.4, 0.5)
+            for c, x, a, b, d in TERRASSES: self.BO.tables.append((x, (a + b) / 2, 1.0 if c == 'N' else -1.0, 0.0, b - a, (d,)))
+            super().meubler_rue()
 
         def patiner(self, cote, avant):
             """Les maisons de `PATINE` passent aux mailles du second ton (deux appels de plus au lieu, aucun programme), leurs reliefs de pierre à la même teinte."""
