@@ -3,8 +3,8 @@ contre lui) ; `commerces.md` le nomme « Huawey ». Vu sur la photo Panoramax du
 vitrines tapissées (fermé ou en travaux : à confirmer). Mètres depuis le bord gauche vu de la rue et depuis le trottoir.
 
 Huawey (`cap9-telephonie`)
-  police : « HUAWEY » en capitales sans empattement, graisse moyenne, un peu espacées, bronze sombre à reflet clair en bas ; une fois au-dessus de chaque vitrine,
-    large de 46 % de la travée, environ 24 cm de haut
+  police : « HUAWEY » en capitales sans empattement, grasses, un peu espacées, or clair chaud rétroéclairé (halo), sur la pierre ; une fois au-dessus de chaque vitrine,
+    large de 52 % de la travée, environ 21 cm de haut
   couleurs : pierre beige clair, encadrement de porte un peu plus clair ; en haut des vitrines un caisson noir puis une bande brun sombre ; vitrines tapissées
     d'un collage en noir, gris et blanc
   forme en gros : front symétrique, pilier, vitrine, pilier, porte dans un grand cadre de pierre en saillie, pilier, vitrine, pilier ; porte en retrait, plafond clair
@@ -12,6 +12,7 @@ Huawey (`cap9-telephonie`)
   enseigne sur la rue : aucune
   signes distinctifs : les deux collages gris sous les caissons noirs, le « 9 » au-dessus de la porte, pas de store"""
 import numpy as np
+from PIL import Image, ImageFilter
 
 from devantures_outils import Panneau, aplat, uni
 from enseignes_rue import ecrire, large
@@ -19,9 +20,9 @@ from enseignes_rue import ecrire, large
 LIEU = 'capucines'
 CLE = 'cap9-telephonie'
 NOM = 'HUAWEY'
-PIERRE, CLAIR, OMBRE, NOIR, BRUN = (192, 176, 150), (208, 193, 168), (140, 126, 106), (17, 12, 7), (52, 40, 28)
+PIERRE, CLAIR, OMBRE, NOIR, BRUN = (192, 176, 150), (208, 193, 168), (140, 126, 106), (36, 27, 9), (52, 40, 28)
 FOND, PLAFOND, LAMPE, METAL, LILAS, BLANC = (46, 38, 24), (118, 100, 76), (244, 216, 166), (150, 140, 126), (188, 170, 214), (226, 224, 226)
-BRONZE, REFLET = (78, 54, 34), (246, 222, 180)
+OR, HALO = (255, 236, 168), (255, 214, 146)
 W = 7.8                                                              # largeur de la photo redressée, ramenée à la boutique
 # bords gauche et droit, en mètres : pilier, vitrine, pilier, porte (cadre puis baie), pilier, vitrine, pilier
 VG, CADRE, BAIE, VD = (0.45, 2.57), (2.85, 4.95), (3.09, 4.71), (5.23, 7.35)
@@ -30,14 +31,14 @@ ZV, ZN, ZC, ZK = 0.62, 3.32, 2.45, 2.77                              # pied des 
 
 def collage(l, h, graine, colonnes):
     """Affiches collées en noir, gris et blanc : fond sombre, et les `colonnes` claires (x0, x1) de la photo, faites de feuilles qui se chevauchent ; sans figure ni texte."""
-    g = np.random.default_rng(graine); p = Panneau(l, h, 40, (54, 52, 52))
+    g = np.random.default_rng(graine); p = Panneau(l, h, 30, (54, 52, 52))
 
     def feuille(x, z, a, b, v): p.d.polygon([p.P(x, z), p.P(x + a, z + g.uniform(-0.04, 0.04)), p.P(x + a + g.uniform(-0.03, 0.03), z + b), p.P(x, z + b)], fill=(v, v, v + 2))
     for _ in range(16): feuille(g.uniform(-0.1, l), g.uniform(-0.1, h), g.uniform(0.15, 0.4), g.uniform(0.15, 0.45), int(g.integers(36, 92)))
     for x0, x1 in colonnes:
         haut = h * g.uniform(0.86, 1.0)
         for k in range(6): feuille(x0 + g.uniform(-0.05, 0.05), haut * k / 6 + g.uniform(-0.04, 0.02), (x1 - x0) * g.uniform(0.8, 1.05), haut / 5, int(g.integers(140, 214)))
-        for _ in range(int(38 * (x1 - x0) / 0.5)):                   # les images imprimées, taches grises à quelques texels
+        for _ in range(int(18 * (x1 - x0) / 0.5)):                   # les images imprimées, taches grises à quelques texels
             x, z = g.uniform(x0, x1), g.uniform(0, haut); v = int(g.integers(50, 130))
             p.rect(x, z, x + g.uniform(0.03, 0.11), z + g.uniform(0.03, 0.13), (v, v, v))
     return p.fini()
@@ -46,13 +47,16 @@ def collage(l, h, graine, colonnes):
 def images():
     r = {'capucines009-' + n: uni(c) for n, c in (('pierre', PIERRE), ('clair', CLAIR), ('ombre', OMBRE), ('noir', NOIR), ('brun', BRUN), ('fond', FOND),
                                                    ('plafond', PLAFOND), ('lampe', LAMPE), ('metal', METAL), ('lilas', LILAS), ('blanc', BLANC))}
-    # le nom, sur la pierre même : aucun panneau visible, aucun liseré sombre ; le reflet clair est sous les lettres
-    p = Panneau(1.08, 0.34, 100, PIERRE); h, e, esp = 0.235, 0.17, 0.1; w = large(NOM, esp, e) * h
-    k = 0.98 / w                                                     # 46 % de la travée (44 % sur la photo) : moins serré, les lettres restent larges
-    for dz, c in ((0.022, REFLET), (0.0, BRONZE)):
-        im = Panneau(w + 0.06, h + 0.06, 200, (0, 0, 0)); ecrire(im.d, *im.P(0.03, 0.03), h * im.k, NOM, (255, 255, 255), e, esp, 'baton')
-        m = im.im.convert('L').resize((round((w + 0.06) * k * p.k), round((h + 0.06) * p.k)))
-        p.im.paste(c, ((p.im.width - m.width) // 2, round((p.im.height - m.height) / 2 + dz * p.k)), m)
+    # le nom, sur la pierre même : aucun panneau visible, aucun liseré sombre ; lettres or clair, leur halo chaud fondu dans la pierre (rétroéclairage)
+    p = Panneau(1.24, 0.30, 115, PIERRE); h, e, esp = 0.205, 0.2, 0.12; w = large(NOM, esp, e) * h
+    k = 1.1 / w                                                      # 52 % de la travée : un peu plus large que sur la photo (47 %), demandé à la relecture
+    im = Panneau(w + 0.06, h + 0.06, 300, (0, 0, 0)); ecrire(im.d, *im.P(0.03, 0.03), h * im.k, NOM, (255, 255, 255), e, esp, 'baton')
+    m = im.im.convert('L').resize((round((w + 0.06) * k * p.k), round((h + 0.06) * p.k)), Image.LANCZOS)
+    coin = ((p.im.width - m.width) // 2, (p.im.height - m.height) // 2)
+    halo = Image.new('L', p.im.size, 0); halo.paste(m, coin)
+    halo = halo.filter(ImageFilter.GaussianBlur(2.6)).point(lambda v: min(255, int(v * 1.5)))
+    p.im.paste(HALO, (0, 0), halo)
+    p.im.paste(OR, coin, m)
     r['capucines009-nom'] = p.fini()
     n = Panneau(0.16, 0.2, 100, PIERRE); ecrire(n.d, *n.P(0.04, 0.03), 0.14 * n.k, '9', (58, 50, 42), 0.16, 0.0, 'baton'); r['capucines009-numero'] = n.fini()
     r['capucines009-collage-g'] = collage(VG[1] - VG[0], ZC - ZV, 9, ((0.1, 0.72), (1.1, 1.62)))
@@ -79,7 +83,7 @@ def huawey(F, s0, s1, H):
         F.verre(X(V[0]), X(V[1]), ZV, ZC, -0.02, False)
         if i: a(V[0] + 0.5, V[0] + 0.78, ZV, ZK, -0.06, 'noir')     # le vide entre les deux panneaux de droite
         m = (V[0] + V[1]) / 2
-        F.mur(X(m - 0.54), X(m + 0.54), 3.53, 3.87, 0.07, 'capucines009-nom')
+        F.mur(X(m - 0.62), X(m + 0.62), 3.55, 3.85, 0.07, 'capucines009-nom')
         for x, g in ((V[0], 1), (V[1], -1)): F.joue(X(x), -0.07, 0.06, ZV, ZN, OMBRE, g, 0.9)
     # les moulures : la corniche claire au-dessus du front, les bases des piliers
     pierre(0.0, W, 4.0, 4.09, 0.14, 'clair'); pierre(0.0, W, 3.97, 4.0, 0.12, 'ombre')
