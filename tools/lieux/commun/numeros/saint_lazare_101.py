@@ -15,8 +15,8 @@ Cinéma 5 Caumartin, à droite (même clef) : nom réel, salle indépendante
   enseigne sur la rue : le grand panneau « CINEMA » en avant de la façade
   signes distinctifs : les quatre affiches, le hall en retrait, le chevalet devant l'entrée
 
-Frée, après la porte de l'immeuble (`libre`, ajoutée) : le téléphone
-  police : « FRÉE » en capitales droites, orange, à même la pierre (l'écriture penchée en bas de casse copiait l'emblème vu)
+Frie, après la porte de l'immeuble (`libre`, ajoutée) : le téléphone
+  police : « FRIE » en capitales droites, orange, à même la pierre (l'écriture penchée en bas de casse copiait l'emblème vu)
   couleurs : orange vif, pierre claire au-dessus, vitrine et cadres noirs
   forme en gros : grande glace à affiche à gauche, bloc noir plus haut à droite, l'entrée sous un bandeau mat
   enseigne sur la rue : aucune
@@ -121,8 +121,8 @@ def images():
     for k, (fond, a, b) in enumerate((((44, 96, 124), (214, 150, 70), (200, 212, 214)), ((112, 36, 44), (226, 176, 60), (40, 26, 30)), ((28, 62, 52), (196, 84, 50), (216, 200, 160)), ((178, 104, 36), (60, 34, 70), (228, 196, 120)))):
         x = 0.1 + 1.06 * k; p.rect(x, 0.08, x + 0.9, 1.12, fond); p.d.ellipse([*p.P(x + 0.16, 0.92), *p.P(x + 0.72, 0.36)], fill=a); p.rect(x + 0.1, 0.18, x + 0.8, 0.28, b)
     r['stl101-affiches'] = p.fini()
-    # « FRÉE » à même la pierre : le haut du mur entier lit un coin de cette plaque (`pierre`), donc aucun cartouche
-    p = Panneau(2.6, 0.95, 28, PIERRE); mot(p, 0.2, 2.4, 0.24, 0.46, 'FRÉE', (255, 118, 0), 0.2, 0.3); r['stl101-free'] = p.fini()
+    # « FRIE » à même la pierre : le haut du mur entier lit un coin de cette plaque (`pierre`), donc aucun cartouche
+    p = Panneau(2.6, 0.95, 28, PIERRE); mot(p, 0.2, 2.4, 0.24, 0.46, 'FRIE', (255, 118, 0), 0.2, 0.3); r['stl101-free'] = p.fini()
     # l'affiche de la glace : un téléphone pliant ouvert (sa pliure) et un autre, plié, ses deux objectifs ; aucune marque
     p = Panneau(2.6, 2.4, 7, (26, 30, 40))
     p.d.polygon([p.P(*q) for q in ((0.25, 1.1), (0.95, 2.2), (1.85, 1.7), (1.15, 0.6))], fill=(70, 96, 134))
