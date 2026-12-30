@@ -10141,3 +10141,24 @@ Demande : « améliore les graphismes de la fête foraine, que ça ressemble à 
 - **Page** : 4721884 → 4788255 octets, même base.
 - **Test** : `test/foire-dessin.test.ts`. Il a trouvé des poteaux de gare, des rochers et la gueule sans solide, et le crâne et les tours qui dépassaient dans le tunnel noir.
 - **Non mesuré** : temps d'image, iPhone. Suites de rendu non lancées.
+
+## T930 : temps d'image de la foire redessinée (30 déc., accord du propriétaire)
+
+`test/ab-zones.mjs <dist 80734cb76^> <dist 80734cb76> tuileries 16`, sous `flock`, deux passes ; témoin `place 16`, deux passes. Rendu logiciel (SwiftShader), 844 × 390, sans paquets de textures ni de personnes : seul le rapport avant/après compte, pas la cadence d'un iPhone. Appels et triangles identiques d'une passe à l'autre à quelques centaines de triangles près.
+
+| Vue | Passe 1 : avant → après | Passe 2 : avant → après | Appels | Triangles |
+|---|---|---|---|---|
+| grand huit, rentrée (479 m) | 191 → 261 ms, +37,4 % | 212 → 274 ms, +33,2 % | 109 → 117 | 296 061 → 341 697 |
+| grand huit, 309 m | 167 → 200 ms, +19,4 % | 209 → 242 ms, +18,9 % | 104 → 113 | 280 841 → 324 234 |
+| grande roue (1 200 pas) | 168 → 206 ms, +23,9 % | 181 → 222 ms, +23,4 % | 111 → 112 | 312 844 → 340 733 |
+| grande roue (2 400 pas) | 158 → 193 ms, +23,3 % | 156 → 192 ms, +22,7 % | 108 → 109 | 304 203 → 316 413 |
+| autos, cap nord | 92 → 213 ms, +132,2 % | 95 → 221 ms, +133,5 % | 43 → 46 | 129 906 → 195 019 |
+| autos, cap sud-ouest | 181 → 307 ms, +68,5 % | 199 → 338 ms, +68,3 % | 109 → 115 | 295 881 → 332 680 |
+| à pied vers l'est (x 400) | 131 → 190 ms, +44,8 % | 132 → 191 ms, +43,7 % | 49 → 55 | 126 002 → 178 463 |
+| à pied vers l'ouest (x 400) | 178 → 246 ms, +39,6 % | 171 → 233 ms, +35,5 % | 112 → 120 | 295 940 → 316 796 |
+| témoin, place `oeil-ile` | 208 → 211 ms, -0,4 % | 186 → 187 ms, +1,1 % | 97 → 97 | 237 939 → 237 975 |
+| témoin, place `depart` | 230 → 233 ms, +0,3 % | 201 → 202 ms, +0,9 % | 117 → 117 | 201 918 → 201 930 |
+
+- Les huit vues de la foire dépassent le +5 % de la règle 3b. Page 4 721 924 → 4 788 255 octets (+66 331).
+- Attribution (build d'après contre lui-même, 6 à 8 paires, une passe, part de l'image d'après, vues `autos-nord` / `huit-rentree` / `marche-est`) : planche et reflet de `foire-laque` remplacés par un Lambert à couleurs de sommets, 24 / 12 / 14 % (B/A) ; le reflet calculé seul, 2 / 4 / 4 % ; les ampoules, 0 % (deux vues) ; toute la foire sauf ses passagers, 89 / 42 / 50 %. Sur `autos-nord`, le seul maillage `zone-tuileries-foire-piste` : 36 %.
+- Cause la plus probable : le coût par pixel de `foire-laque` (lecture de la planche 2048 × 1024) sur de grandes surfaces, surtout la piste des autos ; un rendu logiciel surpondère les lectures de texture. Économie la plus simple (non faite, gain non mesuré) : ne pas lire la planche pour les grands aplats de la piste (matériau Lambert à couleurs de sommets, ou branche sur `aMat`).
