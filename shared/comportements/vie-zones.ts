@@ -207,8 +207,11 @@ export function* peuplerPas(sim: ZoneSim, vie: Vie, porte: Porte, n = ZGENS_N, s
   // (0,55 m des solides : un point est à 0,36 m au plus du centre de sa case)
   // T280 : les promeneurs d'un jardin restent en deçà de sa grille (un segment ne repart pas vers la place, à travers les bornes)
   if (sim.pietons) cases(x0, y0, x1, y1, (k, x, y) => { if ((x - porte.x) * porte.nx + (y - porte.y) * porte.ny < 1) ko[k] |= 1; });
-  const genants: SolidShape[] = [...sim.solides, ...(porte.solidesVoisins ?? []).map((v): SolidShape => ({ ...v, kind: 'box', tag: 'zone-voisin' })), ...deuxRoues()];
+  const genants: SolidShape[] = [...sim.solides, ...(porte.solidesVoisins ?? []).map((v): SolidShape => ({ ...v, kind: 'box', tag: 'zone-voisin' }))];
   for (const s of genants) { const z = forme(s, 0.6); yield* bandes(z.bas, z.haut, z.rangee, (k, x, y) => { if (!(ko[k] & 2) && jeu(s, x, y) < 0.55) ko[k] |= 2; }); }
+  // T1034 : les deux-roues de toute la carte, sans tranche : quelques cases chacun, aucune hors de la grille (une tranche par deux-roues
+  // retardait l'ouverture des lieux)
+  for (const s of deuxRoues()) cases(s.x - 2, s.y - 2, s.x + 2, s.y + 2, (k, x, y) => { if (jeu(s, x, y) < 0.55) ko[k] |= 2; });
   // T482 : on contourne ceux qui regardent une vitrine
   for (const p of GENS) if (VITRINES[p.v].zone === sim.nom) cases(p.x - 1, p.y - 1, p.x + 1, p.y + 1, (k, x, y) => { if (det.hypot(x - p.x, y - p.y) < 0.95) ko[k] |= 2; });
   for (const p of vie.pelouses ?? []) yield* dansContour(p as [number, number][], k => { ko[k] |= 2; });
