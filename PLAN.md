@@ -76,7 +76,6 @@ Closed rows, each with its reason: "Backlog clos" in `PLAN-archive.md`.
 | B1038 | Clichy: planted bed of the west esplanade |
 | B531 | Found in T250: the railing of the east garden gate (by the Tuileries terrace wall, another mesh than the west fence of `bords.ts`) still has fat matte-yellow pyramid tips; give it the slender gilded spearheads of T250 (`GRILLE`) |
 | B283 | After T111: the loggia glass mask (1024 × 512) could be stored at half width (about −1.4 MB of GPU memory) if soft glass edges on the pavilions hold up close; each pavilion flank repeats one bay variant three times. |
-| B362 | After T146: within 0.3 m of a kerb the standing height is a ramp (`groundSmooth`), so soles float or sink by 2.5 to 7 cm there; seen in close-up only. Fix: a step up in time or a height per foot. Detail: `PLAN-archive.md` |
 | B2 | Battle-royale style mode, the owner's second gameplay option after free roam |
 | B25 | Square, not built: signal cabinets, lane separators, planters, plaques, dropped kerbs, kerb line, event layer (list: `PLAN-archive.md`) |
 | B31 | After T21: **same rules for everyone**: pedestrians should also stop an AI car by standing in its way, take it, drive off and leave it. Looked at in T121, not started: needs a driving mind for NPCs and a server that knows them. Detail: `PLAN-archive.md` |
@@ -85,8 +84,7 @@ Closed rows, each with its reason: "Backlog clos" in `PLAN-archive.md`.
 | B72 | (T130 did the fall forward and the prone get-up) Still open: a real pivot clip, start/stop clips. Neither pack has them: write them with `Body` of `tools/anim/prise.py` (PROGRESS, T129). A forward fall must still raise `tilt` (T116 reads it in `guet.ts`). |
 | B102 | T40: far blocks from OpenStreetMap footprints; bend the Seine west of the bridge. Detail: `PLAN-archive.md` |
 | B100 | T38: soft car reflections (128 px cube faces); a 1024 × 512 source costs about +4.7 MB: iPhone first. Detail: `PLAN-archive.md` |
-| B110 | T49: tyre smoke and wheel dust (`effects.ts`) cross walls and cars. Scene light and floor fade done by T396. |
-| B533 | T251: crash smoke still cuts on walls, posts and cars: a clip plane per puff. Detail: `PLAN-archive.md` |
+| B533 | T251: crash smoke still cuts on walls, posts and cars: a clip plane per puff. Detail: `PLAN-archive.md`. Regardée le 30 déc. (T1024) : la seule bonne voie est un plan de coupe par bouffée (shader) |
 | B284 | T112: outline of parked cars at the 75/80 m switch; the hull could also serve AI and shared cars beyond 120 m; needs the frame-time run. Whole text in `PLAN-archive.md` |
 | B323 | T129: the river side of the south pavement is no quay spot: a walking zone on the promenade (full text: `PLAN-archive.md`) | todo |
 | B424 | T184: 47 players in view give 356,994 triangles (over 350,000); crowd body for far players, fewer name labels | todo |
@@ -95,16 +93,14 @@ Closed rows, each with its reason: "Backlog clos" in `PLAN-archive.md`.
 | B172 | Shadows beyond the ground and kerbs (T81): lawns, gardens, far ground, cars, people and barriers do not receive the dynamic shadow; none is nearly free (T115). Whole text in `PLAN-archive.md` |
 | B644 | T313: no closed fist on the ten fallback profiles (their simplified fingers turn inside out); needs a hand with more rings baked in `tools/humans/` |
 | B775 | Triangles over 350,000 (T160, B543, B615, B713, B790): concert from the stage 460,000, inside the audience 368,000 to 408,000, night obelisk at 30 m 372,000, Tuileries near the limit; ideas: far shapes for `ornements`, fewer crowd details |
-| B777 | T426: a façade corner hides half of him at (387.9; 1107.3), heading 246–258; at (−104.8; 15.2), heading 36, T396's opened object swaps in one frame |
 | B779 | T425: ground under an opened building is one flat colour; zone generators still write the T284 screens; church gate posts (±5, 492) have no solid |
 | B237 | Crowd hair still a helmet beyond the 40 nearest people (T371, T398 done). T97 dropped by the owner; its code: 562efb25 |
-| B321 | Driver: sleeves and jacket colour, head top, legs, AI driver out at the first bat hit, SUV wheel, race suit (hair and skin done, T177) |
 | B464 | T211: in a crowd where all strike, every gesture is a top priority for the detailed bodies and ties among them go past `NEAR_MAX` and the charge ceiling (`personnages/rendu.ts`, `lim` = -1 with `<=`; read in the code, not measured) |
 | B370 | After T155: concert spectators are 110-triangle skinned bodies at any distance (16,500 triangles from across the square); far ones could take the far silhouettes of `personnages/silhouettes.ts` if raised arms and dance can be hinted. Detail: `PLAN-archive.md` |
 | B422 | T183: paint wear on asphalt is a soft speckle; real paint cracks in plates of 5 to 20 cm. Detail: `PLAN-archive.md` |
 | B445 | T288, T381 done. From a zone, still drawn at any distance: pigeons, scooters, balloons, truck, booths; street throat (y < 200) at 134 to 137 calls (`moteur.md`) |
 | B442 | (T191) Opening rue Royale: atlas upload is one step of 182 to 270 ms (software; limit 30): iPhone first. Detail: `PLAN-archive.md` |
-| B443 | rue Royale: church steps cannot be climbed; night look (B570) |
+| B443 | rue Royale: church steps cannot be climbed; night look (B570). Regardée le 30 déc. (T1024) : demande des surfaces praticables dans `shared/` et dans le paquet |
 | B570 | (T192) At night a zone keeps the day sheets and textures of its own pack (only the square's materials darken): seen nowhere yet, look at both zones at night |
 | B572 | (T192) Painted horizon following the camera: look at it from rue Royale, the Madeleine and the balloon. Detail: `PLAN-archive.md` |
 | B590 | (T272) Fallback profiles: no painted volume, wash nor sneakers |
@@ -127,7 +123,6 @@ Closed rows, each with its reason: "Backlog clos" in `PLAN-archive.md`.
 | B657 | (T302) Flower cards: soft under 2 m, one-sided, no buckets on the ground; plain trough parapets. Detail: `PLAN-archive.md` |
 | B611 | (T293) Former lanes on the palace setts read as pale parallel bands; north raised area (58, 128) plain, 11 levels lighter. |
 | B616 | T288: nothing ties `ZoneCat.ecran` to the pack's real walls (pixel probe not in the suite). Regardée le 30 déc. (T1020) : un paquet seul n'est pas étanche (sauf `madeleine`), il faut ses voisins et les maillages de la place |
-| B610 | T286: the camera rule reads an overhead-only solid as a column from the ground (`decor/devant.ts`), so a sight line under a canopy also dithers |
 | B617 | T294: `vcMetal` ties gloss to metalness: dark paint cannot shine; a glossy non-metal class |
 | B618 | T294: truck's baked ground shadow is its old box; awning and sign cast none |
 | B613 | T287: tan pack block floats on the south gate pier's back (108.3, -15.6) |
@@ -135,12 +130,10 @@ Closed rows, each with its reason: "Backlog clos" in `PLAN-archive.md`.
 | B504 | T233, T250: soft leaves within 11 m: 1024 px atlas or fine leaf grain, measured (full text: `PLAN-archive.md`) |
 | B537 | Found in T253: Christmas world, game camera at (36, 14) facing north: a flat dark green triangle fills mid-frame, before and after T253 (`planches/T253/4-nuit-noel-avant-apres.jpg`, last row). | todo | builder-visual | |
 | B554 | T263: the plain grey strip behind the Tuileries wall when the camera is in the garden (gravel or planted border, nearly free), and the wall's top floating like a slab seen from a balloon at (118, 45), 12 m up | later |
-| B555 | T263: a parked car hides the player behind it (28 % at (−92.9, −49.1, π)); should parked cars follow `decor/devant.ts`? (dark stage and mosaic: done, T290) | later |
 | B646 | T341: a rim sitter who cannot get down straight ahead still drifts down; a rim pair seemed to hug while seated (seen once, not reproduced) |
 | B692 | T351 : la foule ambiante ne danse pas au concert ; il faut une boucle de danse sur l'horloge musicale dans `concert.ts` (corps de foule et personnes entières, téléphones, attitudes, sortie de foule) |
 | B634 | No sitting on the bus shelter benches of the square (`SIEGES_PLACE`); garden armchairs: B653 |
 | B635 | Stone benches (marked in the pack) still climbed as if they had a back (`shared/escalade.ts`) |
-| B1145 | (T768) `collide` (`shared/car.ts`) tests every solid at each step: nearby cells only, prove an identical path. Detail: `PLAN-archive.md` |
 | B662 | T303: h4's sleeves, f3's top hem: one tint too few (`pack.py`) |
 | B653 | T320: the garden's low armchairs are in the pack (`fauteuil` rows) but not offered: the upright sitting pose hovers above their tilted seat; they need a reclined pose |
 | B654 | T320: garden figures: blank faces, mitten hands, marble grain too faint; the 34 m switch was not sampled frame by frame |
@@ -148,7 +141,7 @@ Closed rows, each with its reason: "Backlog clos" in `PLAN-archive.md`.
 | B668 | Stairwell at Christmas: nobody walks down; snow to the bottom |
 | B673 | T326: selfie camera and emote gestures while riding (the camera can turn round a stopped rider with no phone); pedestrians do not ride | later |
 | B676 | No parked scooters nor motorbikes in the rue Royale itself (the Madeleine has three) |
-| B712 | Caméra à pied : dos à une façade ordinaire, elle entre dans le mur (terrasses, kiosques, palais faits, T573) | todo |
+| B712 | Caméra à pied : dos à une façade ordinaire, elle entre dans le mur (terrasses, kiosques, palais faits, T573). Regardée le 30 déc. (T1024) : l'étendre aux façades de rue heurte la règle des immeubles qui s'ouvrent et demande une mesure dans chaque lieu |
 | B744 | Crowd bodies in the shade by day: dark tops about twice too light (linear) against the full person (T391) | todo |
 | B639 | T303: no truly fat body yet | later |
 | B746 | Christmas without the people pack: the ten fallback bodies keep bare arms and legs (T393) | todo |
