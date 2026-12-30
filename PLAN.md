@@ -23,7 +23,8 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 
 | ID | Task | Status | Owner | Notes |
 |---|---|---|---|---|
-| T991 | Rue Tronchet HD, lot 6 : Étame, Aubaine, Sophie-flore ; défauts de la relecture de T971 ; étude pour finir la rue | review | builder-devanture | `tronchet` v33 : 39 appels sur 40, 23,72 Mio sur 24, 42 texels/m mesurés, 44 816 octets de plus que sans photos sur 51 200. Plus de place pour un lot ; étude dans `devantures-hd.md`, « Finir la rue » : tasser les feuilles (trois lots), puis couper la rue en deux. Non faits : tests de rendu, temps d'image, iPhone |
+| B1455 | **Devantures de la gare, première vague (`havre`)**, ex-T971 (numéro pris aussi par la rue Tronchet) : 21 numéros du relevé T770 (cour et rue du Havre, rue Saint-Lazare, 2 rue d'Amsterdam, 43 rue Pasquier) | review | builder-devanture-simple | Un dessinateur par numéro, témoins, reprises, puis un assemblage : `havre` v27, `pepiniere` et `amsterdam` v18. Reste : relecture après fusion, puis T972. Limites : 102, 107, 108-110, 111 et 1 Havre « à confirmer » (`docs/details-havre.md`) ; aucun test de rendu, rien vu sur iPhone |
+| T972 | **Devantures de la gare, seconde vague (`pepiniere`, `amsterdam`)** : rue de Rome, place Gabriel Péri, rues de la Pépinière, du Rocher, de l'Arcade et d'Amsterdam, d'après le relevé T770 (`docs/details-havre.md`) | todo | builder-devanture-simple | Reportée par le propriétaire (29 déc.) : ne commence qu'une fois la première vague (B1455, ex-T971) en ligne, pour livrer petit à petit. Même méthode, un dessinateur par numéro |
 | T970 | Compteur de joueurs `/stats` | review | builder | `STATS_CLE` |
 | T821 | Louvre to Notre-Dame (owner, 29 Dec): five chained places, by car along the quay, on foot from the cour Carrée | doing | orchestrator | Rows `rue:` below. `ZONES_PROTO` 18 needed, so closed online until the server is redeployed by hand |
 | T822 | `arts`: quai, pont des Arts | review | builder | v10, relecture corrigée ; `details-arts.md` |
@@ -32,6 +33,7 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 | T826 | `notredame` | review | builder | v9, hors jeu, reste shops, raccord |
 | T823 | `colonnade`: Colonnade, place du Louvre | review | builder | v11, en jeu, relue, corrigée ; reste porte sud ; image et iPhone non mesurés : `docs/lieux/colonnade.md` |
 | T800–T806 | **Grands Boulevards, Opéra to République** (owner, 29 Dec): seven chained places, drafts done; state, order and backlog (B1200–B1218): `docs/lieux/grands-boulevards.md` | doing | | |
+| T874–T883, T886, T893–T899, T902–T929, T935–T939 | `capucines`, `montmartre` | doing | builders | B1240–B1433 (parts) |
 | T846, T847 | `capucines` shops check; `montmartre` drawing 1 | doing | builder | B1222–B1225 |
 | B1160 | Grand Prix, review of PR #349 | review | builder | Merged; not seen on iPhone; detail: `PLAN-archive.md`, `PROGRESS.md` |
 | T740 | `paix`: the other façades | todo | builder-visual | Textures full (`docs/lieux/paix.md`) |
@@ -40,6 +42,7 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 | T457 | **Heavy bakes off the main thread** (ground, wall, clouds, hair), same pixels | todo | builder | After T444 |
 | T700, T704, T705 | **Champs-Élysées jusqu'à l'Étoile**, la suite : `docs/lieux/champs-reste.md` | todo | | T700: rendering run, ask the owner |
 | T72 | **Realistic people, then the square** (owner, 22 Dec: "pedestrians look really bad"; he likes cars, fluidity and gameplay) | doing | orchestrator | Stay on WebGL2. Limits: judged on a recent iPhone; same start, at most 25 MB loaded after play starts; crowd size stays, far detail gives way first; no character customisation; MIT files allowed if needed; reference shots never enter the repo. Now: T295 (daylight), independent look |
+| T995 | Intérieurs automatiques : la pièce du métier derrière les devantures simples, essai rue Tronchet (accord du 30 déc.) | doing | builder-devanture | Fait main et intérieurs spéciaux jamais écrasés. Photos au propriétaire avant toute mise en ligne |
 
 ## Rues en cours
 
@@ -47,11 +50,18 @@ One row per street being built, kept by its own branch (owner, 28 Dec). Read eve
 
 | Rue | Branche | Fait | Portes (x ; y) et raccord | Touche aussi |
 |---|---|---|---|---|
+| rue:capucines | `claude/peaceful-carson-rl6lf8` | raccordé (T924) | `garnier` → `capucines` (507 ; 893), n (0,76 ; 0,65), voitures | `garnier` |
+| rue:montmartre | `claude/peaceful-carson-rl6lf8` | façades faites | `capucines` → `montmartre` (783 ; 1126), n (0,76 ; 0,65), voitures |  |
 | rue:arts (quai François-Mitterrand, pont des Arts) | `claude/brave-brown-jrwdkw` | en jeu (v7) | `galerie` → `arts` (1110,5 ; -145,7) n (0,994 ; 0,11), voitures ; `arts` → `pontneuf` (1500 ; -63,6) n (0,967 ; 0,254) | `galerie`, `louvre` |
 | rue:colonnade (Colonnade, place du Louvre) | `claude/brave-brown-jrwdkw` | en jeu (v10) | `carree` → `colonnade` (1464,6 ; 53,19) n (0,99305 ; 0,11771), à pied ; `colonnade`, sud vers `pontneuf` (1549,1 ; -36,4) n (0,118 ; -0,993) | `carree` |
 | rue:pontneuf (quai du Louvre, Pont Neuf, Vert-Galant, place Dauphine) | `claude/brave-brown-jrwdkw` | hors jeu | `pontneuf` → `orfevres` (1850 ; -271) n (0,886 ; -0,463) |  |
 | rue:orfevres (quai des Orfèvres, Palais, Sainte-Chapelle) | `claude/brave-brown-jrwdkw` | hors jeu | `orfevres` → `notredame` à aligner (2270 ; -360,4 d'un côté, 2262 ; -360,2 de l'autre) |  |
 | rue:notredame (parvis et cathédrale) | `claude/brave-brown-jrwdkw` | hors jeu | voir `rue:orfevres` |  |
+| rue:poissonniere | `claude/peaceful-carson-rl6lf8` | brouillon | `montmartre` → `poissonniere` (1109 ; 1291), n (0,977 ; 0,211) |  |
+| rue:bonnenouvelle | `claude/peaceful-carson-rl6lf8` | brouillon | `poissonniere` → `bonnenouvelle` (1466 ; 1366), n (0,979 ; 0,203) |  |
+| rue:saintdenis | `claude/peaceful-carson-rl6lf8` | brouillon | `bonnenouvelle` → `saintdenis` (1797 ; 1416,5), n (0,996 ; 0,091) |  |
+| rue:saintmartin | `claude/peaceful-carson-rl6lf8` | brouillon | `saintdenis` → `saintmartin` (2128,6 ; 1458), n (0,993 ; 0,121) |  |
+| rue:republique | `claude/peaceful-carson-rl6lf8` | brouillon | `saintmartin` → `republique` (2550 ; 1553,5), n (0,977 ; 0,215) |  |
 | rue:capucines | `claude/peaceful-carson-rl6lf8` | dessin 1 fait | `garnier` → `capucines` (507 ; 893), n (0,76 ; 0,65), voitures | `garnier` |
 | rue:montmartre | `claude/peaceful-carson-rl6lf8` | relevé et brouillon | `capucines` → `montmartre` (783 ; 1126), n (0,76 ; 0,65), voitures |  |
 | rue:poissonniere | `claude/peaceful-carson-rl6lf8` | relevé et brouillon | `montmartre` → `poissonniere` (1109 ; 1291), n (0,977 ; 0,211), voitures |  |
@@ -322,7 +332,7 @@ Owner, 23 Dec: everything about multiplayer and the server deployment is for lat
 | B1078 | (T710) `havre` and `haussmann` v21: unchanged tools give another pack: rebuild with `--tours`, compare. Detail: `PLAN-archive.md` |
 | B1112 | (B1101) Loose leaf tufts, small trees: shared model, 19 packs | todo |
 | B1113 | (B1101) Façade piece drawn twice, 8 cm apart, `maubeuge3` (-58; 417) | todo |
-| B1142 | (T767) Near HD fronts, skip whole objects out of view or behind the frontage: same image, small gain | todo | ×0.89–0.91 at 3 m, ×0.96 at 10 m. Needs a proven wall rectangle per street |
+| B1142 | (T767) Near HD fronts: skip objects out of view or behind the frontage | todo | ×0.89–0.91 at 3 m; needs a proven wall rectangle per street |
 | B1085 | (T738) Ouvrir `paix` : raccord avec `vendome` (`docs/lieux/paix.md`), bras Capucines/Casanova et hôtels d'angle | todo |
 | B1064 | (T733) browser test of it | todo |
 | B1155 | (T702) `Brouillon` rebuilds the plan with Concorde's two hôtels and drops the kerb-based roadway: check the other rotated boulevard places (augustin, elysees, georgev, haussmann, malesherbes, vignon), not verified | todo |
@@ -342,21 +352,20 @@ Owner, 23 Dec: everything about multiplayer and the server deployment is for lat
 | B1310 | (T890) `opera`'s far view of rue La Fayette still runs within 1.2 m of `opera`'s own fronts north of the crossroads (408–472 ; 1160–1208): duplicate to drop with `ecarter`? | todo |
 | B1440 | (T960) `fayette` open: its copy of the rue Halévy corner (445–458 ; 1092–1115) is drawn over `opera`'s red shop front; drop it from `fayette` (needs its survey data) | todo |
 | B1311 | (T890) `lieu.py opera --releve` fails (`releve_de: haussmann` has no `osm_bbox`); `tools/map/releves.py haussmann --dossier tools/map/data --fetch` works | todo |
-| B1320 | (T900) HD floors at z 0.10 mix with the street ground; varnished fascia mirrors the sky: fixed in `tronchet`, others not checked | todo |
+| B1320 | (T900) HD floors at z 0.10 mix with the street ground; fascia mirrors the sky: fixed in `tronchet` only | todo |
+| B1324, B1381, B1382, B1444 | `tronchet` HD, small finds: `docs/lieux/devantures-hd.md`, « Petits restes » | todo |
 | B1325 | (T901) `havre`, `marceau`: about 1 cm between the top of the HD front (3.45) and the wall above (3.461) (computed) | todo |
-| B1385 | (T901) `bijoux` interior: plain blue panel (Pierre Cuvex) hides half the room; for `builder-interieur` | todo |
-| B1382 | (T934) Thin N in EDENNE and LAND&DONKEYS (HD): `francs='N'` | todo |
+| B1385 | (T901) `bijoux` interior: plain blue panel (Pierre Cuvex) hides half the room | todo |
 | B1383 | (T934) Open cornice ends elsewhere: `style.flancs` at next rebuild | todo |
-| B1381 | (T931) `tronchet`: doubled wood faces at the doors of the first six HD shops, to check | todo |
-| B1444 | (T962) `tronchet`: `clair` for the older wood fascias | todo |
-| B1452 | (T971) HD shops of the other places: a simple blade sign above `haut`, or a deep awning without `devant`, may stay drawn under the HD; count as in `t971`, fix with `drapeau` or `devant` | todo |
-| B1323 | (T901) `voiles`: dark square patches on light walls at 3 m; `tronchet` passes `fenetre=REFLET`, other HD places do not | todo |
-| B1324 | (T901) One-pixel hole, top corner of the simple Saint Jamais, Centrale, Croizel (`tronchet`) | todo |
+| B1452 | (T971) HD shops elsewhere: simple blade sign above `haut` or deep awning without `devant` may stay under the HD; count as in `t971` | todo |
+| B1323 | (T901) `voiles`: dark squares on light walls at 3 m; `fenetre=REFLET` only in `tronchet` | todo |
 | B1261 | (T855) Same trap, not checked: `elysees`, `georgev` and `pepiniere` removed hidden faces with their own eyes only, though their neighbours see them; redo their `caches.txt` with `vus_de` | todo |
 | B1260 | (T854) `opera`'s far view of rue La Fayette dates from `fayette` v16: rebuild `opera` to follow v17 (+1,808 triangles, +10 KB) and compare | todo |
 | B1460 | (T980) Dame aux pigeons : index tendu peu lisible (gant bas, à la hanche), `caracteres/pigeons.ts` | todo |
-| B1471 | (T991) Café terraces, every place: simple table tops blue-grey (72,77,97), HD ones cream (190,171,164), the tint jumps at the switch; `terrasse`, `commun/commerces.py`: replay every place that has one | todo |
-| B1472 | (T991) Rue Tronchet, above Arthus: the cornice of a house stops dead at the next house, no return or cap; shared façade code, look for the same cut elsewhere | todo |
-| B1473 | (T991) Avenue George V: the doors of `lansquenet`, `jeandegand`, `louisvoyageur` have nothing behind their panel (exempt in `t553`, `PORTE_NUE`); give them a photo or a room, then empty the list | todo |
+| B1471 | (T991) Café terraces, everywhere: simple tables blue-grey (72,77,97), HD cream (190,171,164), tint jumps; `commun/commerces.py` | todo |
+| B1472 | (T991) `tronchet`, above Arthus: a house's cornice stops dead at the next one; shared façade code, check elsewhere | todo |
+| B1473 | (T991) George V: nothing behind the doors of `lansquenet`, `jeandegand`, `louisvoyageur` (`PORTE_NUE` in `t553`) | todo |
 | B1442 | (T961) `georgev`: two one-storey bumps drawn 19.5 m high, (-1600; -33) and (-1713; 28), same defect as B1399 | todo |
+| B1453 | (T971 gare) `havre-pepiniere`: bare stone where the café of 43 rue Pasquier stands, seen from the forecourt towards (-281.5; 1103) | todo |
+| B1454 | (T971 gare) `photo_devanture.py` does not find the 2025 photos that exist around the station: cause to find | todo |
 | B1470 | (review of T960) `opera`: lone slice of façade, one window wide, with a roof plate beside it, near (448; 1152) up to 24 m; seen from place Diaghilev, (436; 1100) heading 50. Older than v17 | todo |
