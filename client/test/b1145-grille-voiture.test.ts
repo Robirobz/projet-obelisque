@@ -49,7 +49,7 @@ describe('B1145 : la voiture ne teste que les objets de sa case', () => {
     // loin de tout : une boîte de 12 m rejette le rond avant de 6,5 m, à 3 cm dans un poteau absent de sa case de départ (3 cm : trop peu
     // pour que les passes suivantes le rattrapent)
     const x = 40, y = 40, ajouts = STATICS.length;
-    STATICS.push({ kind: 'box', x, y, hw: 6, hh: 9 }, { kind: 'circle', x: x + 7, y: y + 1.25 + 1.47, r: 0.5 });
+    STATICS.push({ kind: 'box', x, y, hw: 6, hh: 9, tag: 'essai' }, { kind: 'circle', x: x + 7, y: y + 1.25 + 1.47, r: 0.5, tag: 'essai' });
     const un = (muette: boolean) => {
       grille.muette = muette;
       const s = makeCar(x + 0.5, y, Math.PI / 2);
