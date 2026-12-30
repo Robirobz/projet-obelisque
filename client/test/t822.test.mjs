@@ -1,8 +1,9 @@
 // T822 : `arts` au bord de la Seine : on longe le quai et le tablier du pont des Arts, un solide ferme le bord, on ne va jamais sur l'eau, la pierre porte ses joints.
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
-import { DEFAULT_WALKER } from '@shared/walker';
+import { DEFAULT_WALKER, makeWalker, stepWalker } from '@shared/walker';
 import { SPRINT } from '@shared/sprint';
 import { ecartV, rayonV } from '@shared/car';
+import { fermerZone, ouvrirZone } from '@shared/world';
 import { ZONES_PROTO } from '@shared/proto';
 import { charger, lignee, preparer, ZONES } from './lieu/index.mjs';
 import { chemin, jugerTrajet, monterDuo, portesEntre, recul, versPorte } from './lieu/passage.mjs';
@@ -82,6 +83,23 @@ describe('arts (T822)', () => {
     expect(Math.max(...R.filter(p => Math.abs(p[0]) > 15).map(p => p[2]))).toBeLessThan(28);
     const g = Math.min(...R.map(p => p[0])), d = Math.max(...R.map(p => p[0]));
     expect(d - g).toBeGreaterThan(80); expect(Math.abs(d + g)).toBeLessThan(6);
+  });
+  it('au ras de la grille de l\'Infante, un piéton qui pousse droit passe entre elle et les voitures garées (B1319)', () => {
+    const cap = 0.3049, u = [Math.cos(cap), Math.sin(cap)];
+    // le long de la grille, départ à `e` mètres de la ligne des anciennes bornes ; rend la distance faite en 24 m de marche au plus
+    const marches = plus => {
+      ouvrirZone({ ...paquet.sim, solides: [...k.monde.statics, ...plus] }, -2);
+      try {
+        return [-0.3, -0.2, -0.1, 0, 0.1].map(e => {
+          const w = makeWalker(1362 - u[1] * e, -92.29 + u[0] * e, cap);
+          for (let i = 0; i < 24 / DEFAULT_WALKER.speed * 60; i++) stepWalker(w, ...u, DEFAULT_WALKER, [], 1 / 60);
+          return (w.x - 1362) * u[0] + (w.y + 92.29) * u[1];
+        });
+      } finally { fermerZone('arts', -2); }
+    };
+    const libre = marches([]), borne = marches([{ kind: 'box', x: 1371.43, y: -89.32, hw: 0.2, hh: 0.2, ca: 0.9539, sa: 0.3001, tag: 'zone-borne', z: 0.6 }]);
+    expect(Math.min(...libre), libre.map(q => q.toFixed(1)).join(' ')).toBeGreaterThan(20);
+    expect(Math.min(...borne), borne.map(q => q.toFixed(1)).join(' ')).toBeLessThan(11);
   });
   it('le tablier : des lames sur toute sa longueur et sa largeur, à plat', () => {
     // dans l'atlas du palais, au ras du sol, entre les deux bouts du pont : une face sous chaque mètre de l'axe et de ses côtés
@@ -217,18 +235,18 @@ describe('arts : traversées (T822)', () => {
     }
   }, 240_000);
 
-  it(`serveur d'avant le niveau ${16} : la porte ouest reste fermée, à pied et en voiture ; au niveau ${16}, elle s'ouvre`, async () => {
-    expect(ZONES_PROTO).toBeGreaterThanOrEqual(16);
+  it(`serveur d'avant le niveau ${17} : la porte ouest reste fermée, à pied et en voiture ; au niveau ${17}, elle s'ouvre`, async () => {
+    expect(ZONES_PROTO).toBeGreaterThanOrEqual(17);
     const P = [...GALERIE, ...ouest.slice(ouest.porte, ouest.porte + 31)];
     try {
-      for (const niveau of [15, 16]) {
+      for (const niveau of [15, 16, 17]) {
         H.niveau = niveau;
         for (const o of [{ pied: true, v: 6, allure: SPRINT.v }, { v: 14 }]) {
           const t = await trajet(enSD(P, o.v), 'galerie', o);
-          expect(t.arrive, `niveau ${niveau}`).toBe(niveau >= 16);
-          expect(t.ouverte !== null, `niveau ${niveau}`).toBe(niveau >= 16);
+          expect(t.arrive, `niveau ${niveau}`).toBe(niveau >= 17);
+          expect(t.ouverte !== null, `niveau ${niveau}`).toBe(niveau >= 17);
           // fermée : on reste devant la porte
-          if (niveau < 16) expect(versPorte(p, ...t.fin)[0]).toBeLessThan(1);
+          if (niveau < 17) expect(versPorte(p, ...t.fin)[0]).toBeLessThan(1);
         }
       }
     } finally { H.niveau = Infinity; }
