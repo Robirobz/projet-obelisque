@@ -10260,3 +10260,12 @@ Paquet rebâti une fois avec toutes les devantures de `numeros/` (33 dessinées,
 - Coût : 1 970 triangles pour les deux (12 078 -> 14 048 avant l'arrivée de la gardienne et de la chaisière), aucun appel de plus dans le maillage commun ; page 4 761 229 -> 4 772 415 octets, 2 417 661 -> 2 421 603 compressée.
 - Vus en rendu logiciel avec le paquet : gestes à 3 m, 12 m, conduite réelle à la caméra du jeu, jour et nuit.
 - Non fait : essais de rendu, temps d'image, vitest entier, iPhone, écoute des sons.
+
+## T914 : les deux édifices notables de capucines (paquet v6, 30 déc.)
+
+- Ancien siège du Crédit lyonnais et Palais Berlitz, d'après des vues Panoramax redressées ; mesures, sources, choix et coûts : `docs/details-capucines.md`, « Édifices notables ». Code : `tools/lieux/commun/notables_capucines.py`, branché sur `FA.rangee` dans `boutiques_capucines.py`.
+- Trois défauts trouvés en route : des panneaux du mur blanc passaient à l'ombre un par un (ombre lue au nu du relevé, donc dans l'immeuble lui-même : lue 70 cm devant) ; vitrages noirs ou violets et pierre brune orangée (teintes neutres, plus claires) ; haut du Palais Berlitz dessiné à 30 m pour 27,5 m mesurés (corrigé).
+- Première version à 13 309 triangles : cadres de fenêtres faits d'un fond sombre sous les glaces au lieu de montants, retours portés par les piles : 11 597.
+- Essai `client/test/t914-notables-capucines.test.mjs` : quatre de ses cinq cas échouent sur le paquet v5 ; le cinquième (rien n'avance au sol) garde une limite.
+- Le cinéma du 2 Capucines reste « à faire » : un pan de vitrine sombre, ni enseigne ni marquise.
+- Non faits : tests de rendu, temps d'image, vitest entier (GitHub), iPhone.

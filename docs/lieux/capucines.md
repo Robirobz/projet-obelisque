@@ -7,4 +7,5 @@ Grands Boulevards, premier tronçon (boulevard des Capucines, début du boulevar
 - T853 : façades et devantures ordinaires sans nom (v3). T865 : rue de Marivaux (v4).
 - Devantures au nom, une par une (`tools/lieux/commun/numeros/`), fusionnées sans rebâtir le paquet.
 - T912 : lieu assemblé et bâti une fois (v5), coffre d'angle remis au coin de la rue des Italiens.
-- Ensuite : édifices notables, arbres et vie, raccord avec `garnier` et `montmartre`.
+- T914 : ancien siège du Crédit lyonnais et Palais Berlitz dessinés d'après photos (v6) ; café du 4 et cinéma du 32 reconnus faits.
+- Ensuite : cinéma du 2 Capucines (enseigne et marquise manquent), arbres et vie, raccord avec `garnier` et `montmartre`.

@@ -46,7 +46,7 @@ Dates et auteurs ci-dessous : de mémoire, non vérifiés.
 ## Limites du premier jet
 - **Au raccord** : une façade de `garnier` ferme encore le boulevard entre y 15 et 35 (`garnier-murs`) : à ôter alors, avec sa ligne `garnier > capucines` des cas connus de `test/t715-murs` (B1216).
 - Aire tenue à la main (173 boîtes dans la fiche) ; les neuf rues latérales s'ouvrent sur 25 à 40 m environ, Louis-le-Grand et Helder comprises (B1201).
-- Aucun édifice notable dessiné ; terrasses vitrées basses du relevé retirées (B1217). Façades et devantures : section « Façades ». Commerces recoupés, teintes, terrasses et ordre de dessin (T846) : `docs/lieux/capucines-commerces.md`.
+- Notables dessinés (T914) : Crédit lyonnais, Palais Berlitz, café du 4, cinéma du 32 ; reste le cinéma du 2 ; terrasses vitrées basses du relevé retirées (B1217). Façades et devantures : section « Façades ». Commerces recoupés, teintes, terrasses et ordre de dessin (T846) : `docs/lieux/capucines-commerces.md`.
 - Sources : OpenStreetMap (© les contributeurs, ODbL), Ville de Paris (ODbL), IGN BD TOPO (Licence Ouverte 2.0), Panoramax.
 
 ## Volumes, lumière et sol (T828, paquet v2)
@@ -79,7 +79,7 @@ Dates et auteurs ci-dessous : de mémoire, non vérifiés.
 - **Coût** (contrôle du lieu, v3 puis v4) : 1 483 020 puis 1 483 372 octets ; 1 105 291 puis 1 105 637 téléchargés ; 38 458 puis 38 492 triangles au pire ; 20 appels et 19,2 Mio de textures, inchangés.
 
 ### Lieu assemblé (T912, paquet v5)
-- Toutes les devantures de `numeros/` montées d'un coup : 38 clefs, 33 dessinées ; peintes exprès : `cap2-cinema`, `cap3-cafe`, `ita19-banque`, `ita22-banque`, `ita31-banque`. Coffre d'angle remis au coin de la rue des Italiens (`italiens_026.py` ; il était 11 m plus loin, au 28).
+- Toutes les devantures de `numeros/` montées d'un coup : 38 clefs, 33 dessinées ; peintes exprès : `cap2-cinema`, `cap3-cafe`, `ita19-banque`, `ita22-banque`, `ita31-banque` (le 19 et le 31 sont depuis T914 dans le dessin de leur édifice). Coffre d'angle remis au coin de la rue des Italiens (`italiens_026.py` ; il était 11 m plus loin, au 28).
 - **Budgets** (contrôle du lieu, v4 puis v5) : fichier 1 483 372 puis 1 626 616 octets sur 2 097 152 ; téléchargés 1 105 637 puis 1 213 663 sur 1 600 000 ; triangles au pire 38 492 puis 35 938 sur 60 000 ; appels 20 puis 20 sur 40 ; textures 19,2 puis 22,0 Mio sur 24 ; matériaux 15, 0 écart avec la place.
 - **Quel compte de triangles** : le plafond porte sur « au pire » (règle `budget-triangles` : le pire point de vue, chaque copie à son niveau de détail), ici 35 938. Le total du paquet, toutes les copies additionnées à plein (49 312 à la construction ; 51 327 à l'essai de T876), n'est jamais dessiné ainsi et n'est pas jugé.
 - **Reste** : 470 536 octets, 386 337 téléchargés, 24 062 triangles, 20 appels, 2,0 Mio de textures. Partage proposé (non mesuré) :
@@ -93,6 +93,22 @@ Dates et auteurs ci-dessous : de mémoire, non vérifiés.
 
 - Les textures manqueront les premières : un édifice notable prend sa place dans les feuilles existantes avant d'en ouvrir une. `style.caches` (T663) reste à lancer une fois le lieu fini.
 - **Vu en jeu** (32 vues de la chaussée, caméra du jeu, rendu logiciel) : ni devanture absente, ni recouvrement (fiche : 0), ni enfoncement vu. Restent : `cap3-cafe` (peint) se lit comme un grand pan beige ; le grand panneau pâle du cinéma du 32 se lit vide ; les stores baissés beiges du 8 et du 6 Capucines aussi. Non vu sur iPhone.
+
+### Édifices notables (T914, paquet v6 ; `tools/lieux/commun/notables_capucines.py`)
+Mesures sur des vues Panoramax redressées (Etalab 2.0 : 5 nov. 2017, nov. 2024, 29 oct. 2026), à 0,5 à 1 m près ; le bon bâtiment contrôlé par le nom gravé et la rue. Wikimedia Commons : erreur 429 à chaque essai.
+
+| Hauteurs (m) | Crédit lyonnais, 19 Italiens | Palais Berlitz, 31 Italiens |
+|---|---|---|
+| Bas | fenêtres basses grillées 0,3 à 2,6 ; baies de métal sur deux niveaux 3 à 8,6 ; balustrade 10 à 11 | pierre brune, ouvertures aux angles coupés jusqu'à 5,8 |
+| Étages | croisées 11 à 13,3 et 15 à 17 ; corniche 19 à 21,5 | bandeaux de fenêtres à 6, 9,4, 12,8 et 16,1, hauts de 1,65 |
+| Haut | comble et lucarnes 21,5 à 24,5 ; crête 26 | balcon 18,7 ; retraits à 22,5 et 25 ; terrasse 27,5 |
+| Rythme | deux fois six travées de 3,2 ; avant-corps de 12,9 (y 273,1 à 285,9) | travées de 6,4 (relevé 6,5), piles de 1 à 1,2 |
+| Couronnement | horloge 23 à 25, corniche 29,5, fronton cintré 34, dôme carré 40 | aucun |
+
+- **Laissés de côté, exprès** : le nom gravé (bandeau nu) ; au Palais Berlitz (auteur mort en 1972), cannelures, consoles et plaques. Figures de l'horloge : masses seules.
+- **Non photographié** : les deux rues de côté du Crédit lyonnais (même ordre, prolongé à plat) et le côté rue de Hanovre du Palais Berlitz (mêmes bandeaux). Porte de banque du 31 : non vue, non dessinée.
+- **Méthode** : `Ruban` (murs bout à bout, onglets aux angles, `P(s, avancée, z)`) ; pierre et croisées de l'atlas, le reste en couleurs de sommet dans les blocs du mobilier : ni texture, ni matière, ni appel de plus. L'ombre d'un mur se lit 70 cm devant lui (`Devant`), sinon il tombe dans l'ombre de son propre immeuble. Le noyau du Crédit lyonnais est ramené à 20,7 m : l'égout du relevé (34,5) dépassait du comble.
+- **Coût** : 7 329 triangles et 4 268 (11 597 sur 12 000 permis) à la place des façades ordinaires ; au pire point de vue 35 938 → 44 023 sur 60 000 ; fichier 1 626 616 → 1 700 052 octets ; téléchargés 1 213 663 → 1 268 418 ; appels 20, textures 22,0 Mio et matériaux 15, inchangés. Temps d'image non mesuré.
 
 ### Ce qui se réemploie pour les six autres lieux
 - Tel quel, dans la fiche : `hauteurs`, `sans_verandas`, `trottoir_enrobe`, `pieds_ronds`, `angles_arrondis`, `sans_mitoyens`, `clarte`, `ombrage`, `pied`, `ombre_chaude`, `voisines_distinctes` ; `docs/lieux/fiche.md` décrit les nouvelles (T828) ; `ombre_chaude`, `angles_arrondis` : voir le code de `tools/lieux/commun/`.
