@@ -1,6 +1,6 @@
 # `montmartre` : fin du bd des Italiens, carrefour Richelieu-Drouot, bd Montmartre (T801)
 
-Relevé du 29 déc. 2026. Coordonnées en mètres du jeu. Brouillon hors jeu (`horsJeu`), paquet v7 depuis T939.
+Relevé du 29 déc. 2026. Coordonnées en mètres du jeu. Dans le jeu depuis T941 (paquet v8), derrière `capucines`.
 
 ## Cadre et portes
 
@@ -63,7 +63,7 @@ Relevé du 29 déc. 2026. Coordonnées en mètres du jeu. Brouillon hors jeu (`h
 - **Murs (B1203)** : les immeubles n'ont pas de solide ; l'aire seule arrête le joueur. Elle suit l'angle exact de chaque mur, on passe d'une boîte à l'autre sans mur invisible, et aucun mur dessiné n'y entre.
 - **Sol** : bordures et passages de la Ville ; trottoirs d'enrobé gris, arbres en pied de terre rond, mêmes teintes que `capucines`. Largeur des lignes, tirets, bandes cyclables et teintes : estimés à l'œil sur photos. Voitures garées du bd Montmartre ramenées hors des bandes cyclables.
 - **Coût** (contrôle du lieu, avant puis après) : 1 295 820 puis 1 158 492 octets ; 41 259 puis 23 079 triangles au pire ; 21 puis 22 appels ; textures 16,7 puis 17,9 Mio ; aucun programme nouveau.
-- **Reste à l'œil** : horizon pâle au bout du bd Montmartre et petit mur invisible sur la ligne de porte, tous deux à fermer au raccord.
+- **Reste à l'œil** : horizon pâle au bout du bd Montmartre, à fermer au raccord avec `poissonniere`.
 - **Rue de Marivaux (T865)** : la première rue à droite. `capucines` y dressait deux façades nues de bord de cadre (19 m et 13 m, en travers de la chaussée) : ôtées de son paquet v4, `t715-murs` ne compte plus aucun point entre les deux lieux. Tracé et aire d'ici inchangés.
 
 ## Façades (T873, paquet v3)
@@ -158,3 +158,10 @@ Photos Panoramax (Etalab 2.0 : 29 oct. 2026, 5 nov. 2017 ; CC BY-SA 4.0 : 19 fé
 - **Vie** : 150 passants, par cinquième de profondeur 32, 26, 25, 29, 38, jusqu'à 364 m sur 367 ; 38 voitures garées (40), dont l'essai vérifie qu'on sort.
 - **Limites** : le feu du 12 (333,3 au nord) coupe encore LE CAFÉ ZÉPHYR ou BRASSERIE de biais ; il tient à son passage piéton. En marchant, un tronc repasse devant un nom : l'essai juge de face, de l'axe et de la file opposée. Les noms des 9 et 9 bis (Kilo Chop) et du 16 ne sont pas mesurés, seulement regardés. Les feux ne comptent pas dans l'essai.
 - **Essai** : `t939-arbres-montmartre` ; cinq cas sur six échouent sur la v6 (`T939_PAQUET`), le sixième porte son contre-exemple.
+
+## Raccord avec `capucines` (T941, paquet v8)
+
+- **Porte** : barrière, voitures admises, `proto` 20, `aCote`. Ni `prendA` ni `cedeA` : le contrôle ouvre à 38 m (8 m/s), 74 m (14 m/s) et 34 m à pied ; au retour 37, 74 et 33 m ; deux lieux chargés au plus.
+- **Près de la porte** : quatre arbres du relevé et trois voitures garées à moins de 20 m ne sont plus posés (`arbres_releve`, `sans_garees`) ; `t939` applique la même règle au relevé.
+- **Rue de Marivaux** : elle repasse derrière la ligne de porte, hors du cadre du parent ; `repli.sol_garde` y garde le sol d'ici. Sans lui, trou de sol ou trottoir posé sur la chaussée.
+- **Limite, déjà là en v7** : de la rue de Marivaux vers (813 ; 1092), caméra tournée vers l'ouest, le mur le plus proche manque de chaque côté de l'image et la place se voit derrière. Le mur est dans le paquet ; cause non trouvée. Peut-être la même que celle de la rue Favart (« Limites » de T927).

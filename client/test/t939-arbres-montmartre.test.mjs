@@ -18,6 +18,8 @@ const jeu = (r, u, t) => { const [x, y] = r[0] === 'I' ? [t, u] : [t * CK + (u -
 const solides = d.sim.solides.map(s => ({ ...s, p: lieu(s.x, s.y) })), de = (...t) => solides.filter(s => t.includes(s.tag.slice(5)));
 
 // places des troncs des deux boulevards au relevé de la Ville (u, m)
+// T941 : aucun tronc à moins de 20 m de la porte (u 0) ; ceux du relevé qui y sont ne sont pas plantés
+const PORTE_LIBRE = 20;
 const RELEVE = {
   IN: [4.6, 20.4, 26.1, 32.3, 38, 43.4, 68.7, 74.1, 79.8, 85.7, 91.9, 96.9, 102.2, 107.6, 113.3],
   IS: [2.8, 8.1, 12.8, 39, 45.4, 51.5, 74.2, 79.4, 86, 91.4, 97.9, 103.6, 108.6, 115.2, 120.7, 126.5, 132.2, 137.9, 154.6, 162.1, 167.7, 173.1],
@@ -68,8 +70,8 @@ const sort = (r, u, t, tous) => {
 describe('T939 : arbres et vie de montmartre', () => {
   it('chaque tronc reste à 2 m au plus de sa place du relevé (2,7 m pour un seul), aucun ne manque, à 3,5 m au moins du suivant', () => {
     let bouges = 0;
-    for (const [r, places] of Object.entries(RELEVE)) {
-      const l = de('arbre').filter(s => s.p[0] === r && Math.abs(s.p[2]) < 14).map(s => s.p[1]).sort((a, b) => a - b); expect(l.length, r).toBe(places.length);
+    for (const [r, toutes] of Object.entries(RELEVE)) {
+      const places = toutes.filter(u => u > PORTE_LIBRE), l = de('arbre').filter(s => s.p[0] === r && Math.abs(s.p[2]) < 14).map(s => s.p[1]).sort((a, b) => a - b); expect(l.length, r).toBe(places.length);
       l.forEach((u, i) => {
         const e = Math.abs(u - places[i]); if (e > 0.25) bouges++;
         expect(e, `${r}, u ${u.toFixed(1)}`).toBeLessThan(places[i] === 332.5 ? 2.72 : 2.05); if (i) expect(u - l[i - 1], `${r}, u ${u.toFixed(1)}`).toBeGreaterThan(3.5);

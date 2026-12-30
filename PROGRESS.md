@@ -10907,3 +10907,13 @@ Ex-T776 (numéro pris sur `main` entre-temps). Résultat, budgets et limites : `
 - Fausse piste : « kiosque sans place » au 41 des Italiens venait de la chaussée qui débordait sur le trottoir, pas du kiosque.
 - `boutiques_capucines` ne s'importe que dans `meubler_rue` : en tête de module, il chargeait les numéros du lieu voisin et `t873` rougissait.
 - Vingt-quatre mêmes vues avant et après regardées (rendu logiciel). Aucune suite de rendu ; vitest entier, temps d'image et iPhone non vérifiés.
+
+## T941 : raccord de `montmartre` (v8) avec `capucines` (v11), géométrie et budgets (30 déc.)
+
+- Détail : `docs/details-montmartre.md` et `docs/details-capucines.md`, « Raccord ». Clefs neuves `repli.sol_garde` et `voisin.sol_sans` : `docs/lieux/fiche.md`.
+- Fausse piste : la coupe du sol de l'enfant (`repli.sol[1]` = -2) tombe à y +2, l'axe est retourné. Des boîtes arrêtées à -2 laissaient une bande de ciel de 4 m en travers de la rue de Marivaux.
+- Mêmes vues sur le commit de départ : le mur proche qui manque rue de Marivaux y manquait déjà.
+- Essais suivis, sans tolérance élargie : `t828` contrôle l'égout de 28 m dans `montmartre`, qui dessine désormais cet immeuble, et 27,5 m dans `capucines` ; `t921` et `t939` retirent du relevé les arbres à moins de 20 m de la porte (consigne du brief).
+- Étapes de chantier (`t550-conduite`) : `montmartre` 1 130, `capucines` 1 735. `camera-coupe` : 39,1 et 27,4 pour mille (`capucines`, `montmartre`).
+- Raccord bon sur 18 (un avis, redan en (766,5 ; 1138,4)) ; au pire 119 appels et 260 770 triangles.
+- Aucune suite de rendu ; vitest entier, temps d'image et iPhone non vérifiés.
