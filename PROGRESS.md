@@ -10353,6 +10353,12 @@ Essais : `client/test/t788-traversee.test.mjs` (échoue avec le paquet v7 pour l
 - Essais `B1231` de `t750` et `t745` : rouges avec les anciens paquets, verts avec les nouveaux.
 - Non fait : tests de rendu, vitest entier, iPhone.
 
+## T825 : `orfevres`, arbres et vie (30 décembre)
+
+- `vie_cite.py` (nouveau) et `penche` (`zones.py`, `paquet.ts`, `inst.ts`) ; paquet v7. Détail, chiffres et suppositions : `docs/details-orfevres.md`, « État après les arbres et la vie ».
+- Trouvé en route : une place assise comptée « libre » mais enfermée entre chaise et barrière à 2,0 m (passée à 2,6 m) ; des tables et chaises effacées par la caméra à cause du nom de solide `zone-table` ; quatre badauds debout par table `zone-terrasse`, qui bouchaient la devanture ; des gens de la fiche refusés par le jeu, faute de place.
+- Essai : `test/t825-vie.test.mjs`, 8 cas ; 7 échouent sur le paquet v6, le 8e ne regarde que `pencher`.
+- Non fait : tests de rendu, temps d'image (6 à 13 appels de plus par vue), vitest entier, iPhone.
 ## T823 : `colonnade`, étape 7, le raccord avec la cour Carrée (29 décembre)
 
 - Géométrie et budgets seulement ; `carree` v5 → v6, `colonnade` v8 → v9, `ZONES_PROTO` 16. Détail : `docs/details-colonnade.md`, étape 7.

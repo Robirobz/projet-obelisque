@@ -41,6 +41,11 @@ function matrice(p: Float32Array, i: number, bas: number, large = 1, part = 1): 
   const k = i * POSE, s = p[k + 4] * part;
   return M.compose(P.set(p[k], p[k + 1] + bas, p[k + 2]), Q.setFromAxisAngle(Y, p[k + 3]), S.set(s * large, s, s * large));
 }
+/** T825 : l'arbre penche autour de son pied (hauteur `y0`), de `kx`, `kz` mètres par mètre de haut ; le tronc, le houppier et ses images lointaines du même angle. */
+export function pencher(m: THREE.Matrix4, y0: number, kx: number, kz: number): THREE.Matrix4 {
+  const e = m.elements; for (let c = 0; c < 16; c += 4) { const h = c === 12 ? e[13] - y0 : e[c + 1]; e[c] += kx * h; e[c + 2] += kz * h; }
+  return m;
+}
 /** Sphère englobante posée à la main : les images sont placées par leur shader, three.js ne la trouverait pas seul. */
 function englober(w: THREE.InstancedMesh, pts: ArrayLike<number>, n: number): void {
   const s = w.boundingSphere ??= new THREE.Sphere(); let x = 0, y = 0, z = 0;
@@ -176,16 +181,16 @@ export function monterCopies(scene: THREE.Scene, zone: string, inst: readonly In
       const p = r.d.poses, large = r.d.large ?? 1, tv = r.d.teinte?.voute, tb = r.d.teinte?.bois; if (r.f) r.f.n = 0;
       for (let i = 0; i < r.niv.length; i++) {
         const k = i * POSE, px = p[k], pz = p[k + 2], n = r.niv[i] = r.proche ? niveauArbre(Math.hypot(px - x, -pz - y), r.niv[i]) : 3;
-        const { u, cl } = tirer(px, pz);
+        const { u, cl } = tirer(px, pz), f = (r.d.penche ?? 0) * u, kx = f * Math.cos(p[k + 3] * 5), kz = f * Math.sin(p[k + 3] * 5), y0 = p[k + 1];
         C.setRGB((0.84 + 0.3 * u) * cl, (0.9 + 0.18 * u) * cl, (0.7 + 0.5 * u) * cl);
-        const feuil = matrice(p, i, modele.pied(p[k + 4]), large);
+        const feuil = pencher(matrice(p, i, modele.pied(p[k + 4]), large), y0, kx, kz);
         // T282 : le dessous du houppier (famille 1) prend la teinte du lot
         if (n === 0) for (let j = 1; j < pres.length; j++) { if (j !== 2 || !images) ajouter(pres[j], feuil, j === 1 && tv ? C2.setRGB(C.r * tv[0], C.g * tv[1], C.b * tv[2]) : C); }
         if (n <= 1 && images) ajouter(images, feuil, C);
         // sans les images (?feuilles=0), les couronnes pleines restent jusqu'au niveau lointain
         if (n === 1 && !images) ajouter(pres[2] ?? null, feuil, C);
-        if (n >= 2) ajouter(r.f, image ? modele.massif(M, px, -pz, p[k + 4], p[k + 4] * large).setPosition(px, p[k + 1] + modele.pied(p[k + 4]), pz) : feuil, C);
-        if (n <= 2 && r.proche) { C.setScalar(0.82 + 0.3 * u); if (tb) C.setRGB(C.r * tb[0], C.g * tb[1], C.b * tb[2]); ajouter(n === 0 ? pres[0] : legers, matrice(p, i, 0, large), C); }
+        if (n >= 2) ajouter(r.f, image ? pencher(modele.massif(M, px, -pz, p[k + 4], p[k + 4] * large).setPosition(px, y0 + modele.pied(p[k + 4]), pz), y0, kx, kz) : feuil, C);
+        if (n <= 2 && r.proche) { C.setScalar(0.82 + 0.3 * u); if (tb) C.setRGB(C.r * tb[0], C.g * tb[1], C.b * tb[2]); ajouter(n === 0 ? pres[0] : legers, pencher(matrice(p, i, 0, large), y0, kx, kz), C); }
       }
       clore(r.f);
     }
