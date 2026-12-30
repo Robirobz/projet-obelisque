@@ -115,13 +115,13 @@ Rebâti ; comparé maille par maille au v15, seule `loin-fayette-volumes` change
 
 - **Tri trop sévère** : les murs lointains ou rasants tombaient sous le seuil de pixels. `pixels_murs` 40 donne aux murs leur propre seuil, et `yeux_aussi` ajoute dix points de vue au bord de la barrière.
 - **Aucun sol passé 82 m** : l'horizon pâle descendait jusqu'à terre. `sol_loin` 82,2 cuit celui de `fayette`, en morceaux de 12 m au moins.
-- **`partage.percer`** : le rectangle qui ouvre la vraie rue (`sans_fermeture`) ôtait aussi 20 m de façade dans son image. Il ne touche plus les maillages `loin-*`.
+- **`partage.percer`** : le rectangle qui ouvre la vraie rue (`sans_fermeture`) ôtait aussi 20 m de façade dans son image. Il ne touche plus les murs cuits de `loin-*`. Il perce toujours le sol de la vue, qui porte le mur de fond de la façade ôtée : 6,5 m de haut en travers de la rue, à (478 ; 1198), resté dans un premier v17 et trouvé par `t652-raccord` ; il ne se voyait sur aucune capture (rue fermée, trois poses dans l'axe), rue ouverte la vue est cachée.
 - **`pignons.degager`** prenait les façades cuites, posées dans le plan exact des vraies, pour des pignons nus. `entiere` 1 met la vue à l'abri des façades de ce voisin.
 - Un troisième contour d'`ecarter` ôte un morceau de fenêtres sans mur, à 300 m.
 
 **B1397, la fente de la banque** (346 ; 1096,5) : la dernière travée ouest s'arrêtait à 0,7 m de l'arc de la rotonde, et l'autre aile à 0,33 m. Les deux vont jusqu'à l'arc (`siege_banque.py`) ; les autres travées et les collisions ne bougent pas.
 
-**Coût**, v16 puis v17 : 1 780 564 puis 1 856 516 octets sur 2 097 152 ; 1 329 238 puis 1 385 982 téléchargés sur 1 600 000 ; 49 275 puis 54 781 triangles au pire sur 60 000 ; 40 appels et 23,2 Mio, inchangés. La vue passe de 8 302 à 13 806 triangles. À l'écran, rue fermée : 3 224 à 3 226 triangles de plus aux trois poses de B1396, aucun appel de plus ; rue ouverte, la vue est cachée.
+**Coût**, v16 puis v17 : 1 780 564 puis 1 856 464 octets sur 2 097 152 ; 1 329 238 puis 1 385 982 téléchargés sur 1 600 000 ; 49 275 puis 54 781 triangles au pire sur 60 000 ; 40 appels et 23,2 Mio, inchangés. La vue passe de 8 302 à 13 806 triangles. À l'écran, rue fermée : 3 224 à 3 226 triangles de plus aux trois poses de B1396, aucun appel de plus ; rue ouverte, la vue est cachée.
 
 - **Réserve de poids** : `t559-raccord` gardait 300 ko libres, il en garde 220 ; la vue en a pris 76. Le plafond du lieu n'a pas changé.
 - **Essayé et écarté** : arrondir les positions lointaines à 2, 5 ou 10 cm (le paquet grossit de 3 à 6 ko) ; un sol en morceaux de 6 m (4 099 triangles pour lui au lieu de 1 836 passé 100 m, à grain voisin, sans différence visible).
