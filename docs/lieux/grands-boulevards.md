@@ -32,8 +32,9 @@ Ordre par lieu : volumes et sol, commerces recoupés, façades, devantures (un n
 | B1430 | fait (T939, `montmartre` v7): the wall of 2 bd Haussmann now starts at the top of the shop front, as for B1423 |
 | B1356 | `montmartre`, 15 Italiens (T902): corner drawn flat, the real one turns in a curve towards rue de Gramont |
 | B1428 | `montmartre`, 23 bd Montmartre (T937): two Chinese characters of the band drawn by hand, to confirm |
-| B1475 | rue de Marivaux, vers (813 ; 1092), caméra vers l'ouest : les murs proches disparaissent aux deux bords de l'image, déjà là avant T941, cause non trouvée |
-| B1479 | `t423-rues` red since T941 (green on the commit before): `capucines`, back to the east edge of the side-street box, from (780 ; 1062.6) to (771 ; 1086.6): 88 bottom-of-image points without ground over 1,167 poses, where `voisin.sol_sans` removes the parent's ground; fix the fiche boxes, rebuild the pack |
+| B1475 | fait (T944, `montmartre` v9) : l'aire finissait aux bornes, la caméra du joueur en sortait et les façades s'ouvraient |
+| B1479 | fait (T944, `capucines` v12) : 5 m sans sol d'aucun des deux lieux ; `t423-rues` vert |
+| B1482 | autres bouts de rue fermés (rue Favart vers (856 ; 1094) d'abord, cause non vérifiée) : aire prolongée derrière les bornes et `bornes_liees`, comme rue de Marivaux (T944) |
 | B1225 | `_barrer` puts no barrier within 4.5 m of the gate line, even far from the gate (worked around with bollards in `montmartre`) |
 | B1227 | `capucines`: street lamps nearly black, side streets flat, painted windows above the first floor; `style.caches` once the place is finished |
 | B1218 | fait (T941): `capucines` opens on `montmartre` |

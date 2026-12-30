@@ -12,27 +12,27 @@ Grands Boulevards, deuxième tronçon : fin du boulevard des Italiens, carrefour
 - T941 : raccord avec `capucines`, géométrie et budgets (v8, `capucines` v11) ; lieu ouvert.
 - T942 : traversées `capucines` ↔ `montmartre` et leurs essais (brief voisin).
 - T943 : voisins relus, catalogue, carte du jeu, crédits et documents à jour.
+- T944 : sol de la rue de côté de `capucines` refermé (B1479), façades de la rue de Marivaux entières au bout de la rue (B1475) ; v9, `capucines` v12.
 
 ## Dimensions et catalogue
 
 - Chaussée de 16,6 à 17,3 m, trottoirs d'environ 9 m, 35 m de façade à façade ; coude en (931 ; 1253). Détail et sources : `docs/details-montmartre.md`.
 - Rang 39, enfant de `capucines` ; porte (783 ; 1126), normale (0,76 ; 0,65), barrière, voitures admises ; `proto` 20, `aCote`, ni `prendA` ni `cedeA`. Bout est, en (1109 ; 1291) : fermé en attendant `poissonniere`. Sur la carte du joueur : « Bd des Italiens » et « Bd Montmartre ».
 
-## Chiffres au raccord (contrôle du lieu, T941)
+## Chiffres au raccord (contrôle du lieu, T944)
 
-| | `montmartre` v8 | `capucines` v11 | Plafond |
+| | `montmartre` v9 | `capucines` v12 | Plafond |
 |---|---|---|---|
-| Triangles au pire point | 47 950 | 52 587 | 60 000 |
-| Fichier, octets | 1 691 320 | 1 864 056 | 2 097 152 |
+| Triangles au pire point | 47 988 | 52 598 | 60 000 |
+| Fichier, octets | 1 691 180 | 1 864 164 | 2 097 152 |
 | Appels du lieu | 31 | 33 | 40 |
 | Textures, Mio | 22,1 | 22,4 | 24 |
 
-Les deux lieux ensemble, au pire : 119 appels et 260 770 triangles (plafonds 150 et 350 000). `camera-coupe` : 27,4 pour mille (`capucines` 39,1, sur 40).
+Les deux lieux ensemble, au pire : 118 appels et 259 458 triangles (plafonds 150 et 350 000). `camera-coupe` : 27,4 pour mille (`capucines` 39,1, sur 40).
 
 ## Limites connues
 
-- `t423-rues` est rouge depuis T941 (vert juste avant) : dos au bord est de la rue de côté de `capucines`, de (780 ; 1062,6) à (771 ; 1086,6), le bas de l'image ne trouve aucun sol en 88 points sur 1 167 poses, là où `voisin.sol_sans` ôte le sol du parent (B1479). Fiche à corriger, paquet à rebâtir.
-- Rue de Marivaux, vers (813 ; 1092), caméra vers l'ouest : les murs proches disparaissent aux deux bords de l'image ; déjà là avant T941, cause non trouvée (B1475). Un pan de la rue Favart manque de même vu de (856 ; 1094).
+- Un pan de la rue Favart manque vu de (856 ; 1094) : sans doute la cause trouvée rue de Marivaux (T944, l'aire finit au bout de la rue et la caméra en sort), non vérifié (B1482).
 - Porte de `capucines` : ni arbre ni voiture garée à moins de 20 m (quatre arbres du relevé non plantés).
 - Rues latérales : rez-de-chaussée répétés, pas de lucarnes sur les boulevards ; 16-18 Italiens en maison ordinaire (B1262). Opéra-Comique : deux flancs seulement (B1420).
 - Hôtel des ventes de la rue Drouot non dessiné (droits). Le 14 est bouché exprès, le 16 non lu sur photo.

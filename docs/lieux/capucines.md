@@ -14,6 +14,7 @@ Grands Boulevards, premier tronçon (boulevard des Capucines, début du boulevar
 - T928 : traversées `garnier` ↔ `capucines` éprouvées à pied et en voiture (`t928-traversee-capucines.test.mjs`), v9. Trois jointures d'aire ne se recouvraient que de 1 m : murs invisibles pour les voitures (s = 305 et 344). Deux boîtes d'aire se recouvrent d'au moins 2,05 m dès qu'une voiture passe (rayon 1 m ; à pied 0,7 m suffit). Bout sud de la rue de côté raccourci de 4,5 m (`t423` : caméra hors du sol dessiné), fermé par sa barrière.
 - T940 : reprise après relecture (v10). Crédit lyonnais de près : pierre à refends, croisées au fond d'un tableau, chambranles, grilles, chaînes de pierre aux deux bouts ; bandeau illisible du 26 et lettre isolée du 34 ôtés ; trois voitures garées ôtées avant `garnier` (`style.sans_garees`) ; « Le Centorial » et l'hôtel du nord jugés cachés sur vues.
 - T941 : raccord avec `montmartre`, géométrie et budgets (v11, `montmartre` v8) ; bout ouvert.
+- T944 : bande sans sol au bord de la rue de côté refermée (v12, `montmartre` v9).
 
 ## Dimensions et catalogue
 
@@ -34,4 +35,4 @@ Grands Boulevards, premier tronçon (boulevard des Capucines, début du boulevar
 - Le `fonds` de la rue de Marivaux est ôté, `style.cadre` revenu à 364 et `capucines > montmartre` sorti de `CONNUS` (`t715-murs`) : B1248 et B1218 fermés.
 - Le sol change de lieu à 2 m passé la porte. La rue de Marivaux repart en arrière : `montmartre` y garde son sol (`repli.sol_garde`), `capucines` ôte le sien (`voisin.sol_sans`).
 - Voisins, catalogue et documents : T943 (`montmartre.md`) ; traversées : T942.
-- `t423-rues` rouge depuis ce raccord : 88 points sans sol sur 1 167 poses au bord est de la rue de côté (B1479, `montmartre.md`).
+- T944 : la limite entre les deux sols passe à y −25 du repère de la porte, sous l'immeuble plein entre la rue de côté et la rue de Marivaux. À y −40, elle dépassait le `cadre` de `montmartre` (y −35) : 5 m sans sol d'aucun lieu, et `t423-rues` rouge (B1479).

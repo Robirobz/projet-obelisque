@@ -1,6 +1,6 @@
 {
  "paquet": {
-  "version": 8,
+  "version": 9,
   "constructeur": "boutiques_montmartre",
   "releve": {
    "bbox": [
@@ -412,6 +412,13 @@
      -7.05,
      218.45,
      -28.78
+    ],
+    [
+     43.5,
+     -5.94,
+     52.2,
+     2.41,
+     -31.5
     ]
    ],
    "arbres_releve": [
@@ -754,6 +761,15 @@
     ]
    ],
    "mure": 1.15,
+   "bornes_liees": true,
+   "sans_fermeture": [
+    [
+     44,
+     -10,
+     56,
+     1
+    ]
+   ],
    "bornes": [
     [
      807.81,
@@ -1162,9 +1178,15 @@
     "sol_garde": [
      [
       25,
-      -40,
+      -25,
       140,
       2
+     ],
+     [
+      51,
+      -40,
+      140,
+      -25
      ],
      [
       -90,
@@ -1183,5 +1205,5 @@
    ]
   }
  },
- "sha256": "b5d86e1549fedbbef107f1cb0d9e7da91299208e603e11d1351ca2da1e4e840d"
+ "sha256": "b9a128777c385be4dc5f2de93bc738815a30abf60167d7398a29941b211a81fe"
 }
