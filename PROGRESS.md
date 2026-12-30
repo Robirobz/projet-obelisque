@@ -10876,3 +10876,12 @@ Repère local I : `RepereLieu(-200, -965, -68.6)`. Écart = part des pixels qui 
 ## T825 : `orfevres` v12, correction après relecture (30 décembre)
 
 Huit points de relecture repris d'un coup ; décisions et budget dans `docs/details-orfevres.md`, « Correction après relecture ». Les fonds sont des `masses` et des `rangees` de `style.fleuve`, coupés par `style.partage` (`repli` et `loin-notredame`), sans matière nouvelle. L'essai de la terrasse pousse le marcheur 4 s à 31 caps depuis cinq points et refuse moins de 2,5 m parcourus : 103 arrêts sur 155 dans la v11, aucun dans la v12. `README.md` cite désormais `orfevres` et `notredame`. Non fait : suites de rendu, mesure du temps par image, iPhone.
+
+## T824 : fusion d'origin/main (25d0f24b) dans la chaîne Pont-Neuf, quai des Orfèvres, Notre-Dame (30 décembre)
+
+- **Niveau de serveur** : 19 est pris sur `main` par `invalides` ; `pontneuf`, `orfevres` et `notredame` passent à 20, `ZONES_PROTO` 20. Aucune branche distante ne prend 20 ; `claude/lieu-batignolles` (T880) prend 19 elle aussi et devra monter. Un serveur de niveau 19 laisse les trois lieux fermés : `t822.test.mjs`, `t825-raccord.test.mjs`, `t826-raccord.test.mjs` (ce dernier essai est nouveau).
+- **`brouillon.py`** : `limite` est une liste (main), `partage` un objet ou une liste (la chaîne), une entrée sans `ligne` est ignorée (`opera`).
+- **Paquets rebâtis** (`arts` v13, `pontneuf` v11, `orfevres` v12, `notredame` v10) : identiques à l'octet, aucune version montée.
+- **Correction d'`orfevres` (v12, 70e38daa)** fusionnée ensuite. À la porte de `pontneuf`, aucune façade n'est dessinée deux fois ; entre `orfevres` et `notredame`, si, et déjà avec la v11 : B1471.
+- **Page** : 4 892 577 octets contre 4 891 950 pour `main`.
+- **Ancien B1398 en double** : la bascule de « Place Vendôme » devient B1470.

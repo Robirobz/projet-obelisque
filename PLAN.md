@@ -350,6 +350,7 @@ Owner, 23 Dec: everything about multiplayer and the server deployment is for lat
 | B1320 | (T900) HD floors at z 0.10 mix with the street ground; varnished fascia mirrors the sky: fixed in `tronchet`, others not checked | todo |
 | B1325 | (T901) `havre`, `marceau`: about 1 cm between the top of the HD front (3.45) and the wall above (3.461) (computed) | todo |
 | B1470 | map: Place Vendôme flips twice at scale 0.09 | todo |
+| B1471 | (T824) gate `orfevres`/`notredame`: the same façades are drawn by both packs once open, near (2253 to 2273 ; -236) and (2270 ; -353) (`maisons2`, `volumes2` over `murs`), about 360 m² coplanar; seen by computation, not in the game; older than `orfevres` v12 | todo |
 | B1397 | `passage.mjs` `libre` ignores box and long solids | todo |
 | B1385 | (T901) `bijoux` interior: plain blue panel (Pierre Cuvex) hides half the room; for `builder-interieur` | todo |
 | B1382 | (T934) Thin N in EDENNE and LAND&DONKEYS (HD): `francs='N'` | todo |
@@ -365,3 +366,4 @@ Owner, 23 Dec: everything about multiplayer and the server deployment is for lat
 | B1460 | (T980) Dame aux pigeons : index tendu peu lisible (gant bas, à la hanche), `caracteres/pigeons.ts` | todo |
 | B1442 | (T961) `georgev`: two one-storey bumps drawn 19.5 m high, (-1600; -33) and (-1713; 28), same defect as B1399 | todo |
 | B1470 | (review of T960) `opera`: lone slice of façade, one window wide, with a roof plate beside it, near (448; 1152) up to 24 m; seen from place Diaghilev, (436; 1100) heading 50. Older than v17 | todo |
+| B1471 | (T824) gate `orfevres`/`notredame`: the same façades are drawn by both packs once open, near (2253 to 2273 ; -236) and (2270 ; -353) (`maisons2`, `volumes2` over `murs`), about 360 m² coplanar; seen by computation, not in the game; older than `orfevres` v12 | todo |
