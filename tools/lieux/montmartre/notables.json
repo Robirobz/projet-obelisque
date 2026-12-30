@@ -173,40 +173,40 @@
   {
    "osm": "ajout-grevin",
    "nom": "musée de cire (Musée Grévan) et son entrée",
-   "x": 1057,
-   "y": 1299,
+   "x": 1081,
+   "y": 1304,
    "rang": 1,
-   "etat": "à faire",
+   "etat": "fait",
    "traits": [
-    "porche en arc à décor ocre et or",
-    "bandeau rouge au nom du musée, devanture rouge à affiches",
-    "colonne à spectacles sur le trottoir devant"
+    "porche de marbre rose en arc surbaissé, deux lignes d'or cintrées au-dessus",
+    "relief d'or à plaque rouge, nom du musée en or sous une marquise noire",
+    "devanture rouge en trois panneaux à droite, bannière rouge verticale à gauche"
    ],
    "sources": [
-    "Panoramax, vue à 360° du 19 févr. 2025, regardée",
-    "position estimée, non relevée"
+    "docs/details-montmartre.md",
+    "OpenStreetMap (allée du passage, tracé de l'hôtel)",
+    "Panoramax (CC BY-SA 4.0, 19 févr. 2025), regardée et mesurée, rien copié"
    ],
-   "tache": "T801",
-   "cout": "au plus 1 500 triangles"
+   "piece": "tools/lieux/commun/notables_montmartre_nord.py def _musee"
   },
   {
    "osm": "ajout-jouffroy",
    "nom": "entrée du passage Jouffroy",
-   "x": 1065,
+   "x": 1069,
    "y": 1301,
    "rang": 1,
-   "etat": "à faire",
+   "etat": "fait",
    "traits": [
-    "arche au rez-de-chaussée d'un hôtel clair",
-    "nom du passage en lettres au-dessus",
-    "trois étages de fenêtres et balustrade au-dessus"
+    "arche claire profonde entre colonnes jumelles posées sur des socles bleu nuit",
+    "nom du passage en lettres claires sur une dalle arrondie qui avance d'un mètre",
+    "hôtel clair au-dessus : bandeaux de fenêtres, terrasse à balustrade, corps en retrait entre deux ailes"
    ],
    "sources": [
-    "Panoramax, vue à 360° du 19 févr. 2025, regardée",
-    "position : allée OSM"
+    "docs/details-montmartre.md",
+    "OpenStreetMap (allée du passage, tracé de l'hôtel)",
+    "Panoramax (CC BY-SA 4.0, 19 févr. 2025), regardée et mesurée, rien copié"
    ],
-   "tache": "T801",
-   "cout": "au plus 800 triangles"
+   "piece": "tools/lieux/commun/notables_montmartre_nord.py def _passage_jouffroy"
   },
   {
    "osm": "ajout-panoramas",
