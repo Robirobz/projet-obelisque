@@ -1,11 +1,11 @@
 # Grands Boulevards, de l'Opéra à la place de la République
 
-Demande du propriétaire, 29 déc. 2026. Sept lieux chaînés après `garnier`, environ 2,3 km, fermés (`horsJeu`) jusqu'à leur raccord ; `capucines` est ouvert depuis T924, `montmartre` depuis T941. Portes : tableau « Rues en cours » de `PLAN.md`. Une PR par lieu une fois raccordé ; `ZONES_PROTO` est à 20 depuis T924 (19 : `invalides` ; 17 : `esplanade`, 18 : `arts` et `colonnade` ; à revoir à chaque fusion de `main`), une fois pour les sept, et leurs fiches aussi, sans rebâtir un paquet, sauf `montmartre`, encore à 16 : à monter à son raccord. Le serveur est à redéployer à la main.
+Demande du propriétaire, 29 déc. 2026. Sept lieux chaînés après `garnier`, environ 2,3 km, fermés (`horsJeu`) jusqu'à leur raccord ; `capucines` est ouvert depuis T924, `montmartre` depuis T941. Portes : tableau « Rues en cours » de `PLAN.md`. Une PR par lieu une fois raccordé ; `ZONES_PROTO` est à 20 depuis T924 (19 : `invalides` ; 17 : `esplanade`, 18 : `arts` et `colonnade` ; à revoir à chaque fusion de `main`), une fois pour les sept, et leurs fiches aussi, sans rebâtir un paquet (`montmartre` : 20 depuis T941). Le serveur est à redéployer à la main.
 
 | Tâche | Lieu | Tronçon | État |
 |---|---|---|---|
 | T800 | `capucines` | bd des Capucines, début du bd des Italiens | dessin 1 (volumes, ombres, sol : T828) ; commerces recoupés (T846, `capucines-commerces.md`) ; façades (T853 ; rue de Marivaux T865 ; paquet v4) ; toutes les devantures faites et lieu assemblé (T912, paquet v5, `capucines.md`) ; notables et arbres (T914, T921, v7) ; raccord avec `garnier`, géométrie et budgets (T924, v8, `garnier` v11) ; voisins, catalogue et documents (T929) ; reste : traversées et leurs essais (T928) |
-| T801 | `montmartre` | fin du bd des Italiens, carrefour Drouot, bd Montmartre | dessin 1 (T847) ; commerces recoupés (T866, `montmartre-commerces.md`) ; façades (T873) ; devantures faites et lieu assemblé (T923, v4) ; notables (T925, T926, T927, v5) ; 15, 18 et 23 bd Montmartre posés, mur du 16 fermé (T938, v6) ; arbres et vie (T939, v7) ; raccord avec `capucines`, géométrie et budgets (T941, v8) ; restent traversées, voisins, catalogue |
+| T801 | `montmartre` | fin du bd des Italiens, carrefour Drouot, bd Montmartre | dessin 1 (T847) ; commerces recoupés (T866, `montmartre-commerces.md`) ; façades (T873) ; devantures faites et lieu assemblé (T923, v4) ; notables (T925, T926, T927, v5) ; 15, 18 et 23 bd Montmartre posés, mur du 16 fermé (T938, v6) ; arbres et vie (T939, v7) ; raccord avec `capucines`, géométrie et budgets (T941, v8) ; voisins, catalogue et documents (T943, `montmartre.md`) ; traversées et leurs essais : T942 |
 | T802 | `poissonniere` | fin du bd Montmartre, bd Poissonnière | brouillon |
 | T803 | `bonnenouvelle` | grand cinéma, bd de Bonne-Nouvelle | brouillon |
 | T804 | `saintdenis` | portes Saint-Denis et Saint-Martin | brouillon, deux arcs |
@@ -30,6 +30,10 @@ Ordre par lieu : volumes et sol, commerces recoupés, façades, devantures (un n
 | B1422 | `capucines`: three parked cars removed near the gate with `garnier` (T940); surveyed plane trees still stand at the edge of the outer lane (d = -8.4) |
 | B1423 | fait (T938, `montmartre` v6): the wall of 16 bd Montmartre now starts at the top of the shop front, no sky above the blue awning |
 | B1430 | fait (T939, `montmartre` v7): the wall of 2 bd Haussmann now starts at the top of the shop front, as for B1423 |
+| B1356 | `montmartre`, 15 Italiens (T902): corner drawn flat, the real one turns in a curve towards rue de Gramont |
+| B1428 | `montmartre`, 23 bd Montmartre (T937): two Chinese characters of the band drawn by hand, to confirm |
+| B1475 | rue de Marivaux, vers (813 ; 1092), caméra vers l'ouest : les murs proches disparaissent aux deux bords de l'image, déjà là avant T941, cause non trouvée |
+| B1479 | `t423-rues` red since T941 (green on the commit before): `capucines`, back to the east edge of the side-street box, from (780 ; 1062.6) to (771 ; 1086.6): 88 bottom-of-image points without ground over 1,167 poses, where `voisin.sol_sans` removes the parent's ground; fix the fiche boxes, rebuild the pack |
 | B1225 | `_barrer` puts no barrier within 4.5 m of the gate line, even far from the gate (worked around with bollards in `montmartre`) |
 | B1227 | `capucines`: street lamps nearly black, side streets flat, painted windows above the first floor; `style.caches` once the place is finished |
 | B1218 | fait (T941): `capucines` opens on `montmartre` |

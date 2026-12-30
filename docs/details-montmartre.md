@@ -44,7 +44,7 @@ Relevé du 29 déc. 2026. Coordonnées en mètres du jeu. Dans le jeu depuis T94
 ## Reste
 
 - Façades notables : faites (T925, T926, T927 ; `tools/lieux/montmartre/notables.json`) ; sept commerces des 15, 18 et 23 sans dessin propre (B1412).
-- Raccord sur `capucines` ; voisins `peletier` et `fayette` non modifiés.
+- Raccord sur `capucines` : fait (T941, T943 ; histoire courte : `docs/lieux/montmartre.md`) ; voisins `peletier` et `fayette` non modifiés.
 
 ## Volumes, lumière et sol (T847, paquet v2)
 
