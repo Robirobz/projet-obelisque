@@ -2,8 +2,9 @@
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import { SPRINT } from '@shared/sprint';
 import { ecartV, rayonV } from '@shared/car';
-import { charger, lignee, ZONES } from './lieu/index.mjs';
-import { depuis, passer } from './porte-voiture.mjs';
+import { charger } from './lieu/index.mjs';
+import { chaine } from './lieu/route.mjs';
+import { passer } from './porte-voiture.mjs';
 import { brancher, H } from './t550-conduite.mjs';
 
 // les copies et la décompression ne jouent aucun rôle dans un trajet (comme t822)
@@ -49,8 +50,6 @@ describe('raccord pontneuf – orfevres (T825)', () => {
 describe('raccord pontneuf – orfevres : traversées', () => {
   beforeAll(() => { brancher(vi); H.etapes = 2700; });
   afterAll(() => { vi.unstubAllGlobals(); vi.restoreAllMocks(); H.etapes = 0; H.niveau = Infinity; });
-  const bout = z => z.aire.flatMap(([x, y, , h, a = 0]) => [1, -1].map(k => [x - k * (h - 4) * Math.sin(a * Math.PI / 180), y + k * (h - 4) * Math.cos(a * Math.PI / 180)])).reduce((m, k) => (Math.hypot(k[0] - z.x, k[1] - z.y) > Math.hypot(m[0] - z.x, m[1] - z.y) ? k : m));
-  const chaine = de => [...lignee(ZONES.find(z => z.nom === de)).slice(0, -1).flatMap(z => [[...depuis(z.nom, 20, 0), z.nom], [...bout(z), z.nom, 26]]), de];
   const L = [[-60, 0], [-30, 0], [-10, 0], [15, 0], [40, 0]], modes = [{ pied: true, v: 6, allure: SPRINT.v }, { v: 8 }, { v: 14 }];
   const aller = (vers, o) => passer({ nom: 'orfevres', vers, chaine: chaine(vers === 'orfevres' ? 'pontneuf' : 'orfevres'), points: (vers === 'orfevres' ? L : [...L].reverse()).map(k => [...k, o.v]), ...o });
   it('à pied et en voiture, aller et retour ; son paquet pas encore reçu, on reste à la barrière qui se voit', async () => {
@@ -64,5 +63,12 @@ describe('raccord pontneuf – orfevres : traversées', () => {
       expect(attendu).toBeGreaterThan(0);
     } finally { vi.stubGlobal('fetch', reseau); }
     for (const vers of ['orfevres', 'pontneuf']) for (const o of modes) { const t = await aller(vers, o); expect(t.arrive, `vers ${vers}, ${o.v} m/s, arrêt ${t.fin.map(Math.round)}`).toBe(true); expect(t.chocs).toEqual([]); }
+  }, 240_000);
+  it('un serveur de niveau 18 laisse `orfevres` fermé, à pied et en voiture ; au niveau 19, il s\'ouvre', async () => {
+    for (const niveau of [18, 19]) for (const o of modes) {
+      H.niveau = niveau; const t = await aller('orfevres', o);
+      expect([t.arrive, t.ouverte !== null], `niveau ${niveau}, ${o.v} m/s`).toEqual([niveau >= 19, niveau >= 19]);
+    }
+    H.niveau = Infinity;
   }, 240_000);
 });
