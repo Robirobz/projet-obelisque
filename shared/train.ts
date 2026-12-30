@@ -20,12 +20,11 @@ export const LAZARE_O: RepereGare = {
 };
 
 /** Repère local de `cardinet` : origine au sud du quai A (côté tunnel des Batignolles, cap 158,56°), +y vers Clichy-Levallois. */
-const CARDINET_RAD = (68.56 * Math.PI) / 180;
 export const CARDINET_O: RepereGare = {
   x: -1560.0,
   y: 2033.6,
-  ca: Math.cos(CARDINET_RAD),
-  sa: Math.sin(CARDINET_RAD),
+  ca: 0.3655275410786416,
+  sa: 0.9308005246630464,
   deg: 68.56,
 };
 
