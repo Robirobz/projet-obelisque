@@ -7,7 +7,7 @@ calendule (le jeu dit « Nina Kendoza »)
   enseigne sur la rue : carré blanc à chant sombre, au-dessus de la devanture, à gauche
   signes distinctifs : deux projecteurs noirs sur la corniche, store roulé gris vert en haut de la vitrine de gauche, petit boîtier en haut du pilier de droite
 
-L'enseigne en potence porte le nom sur deux lignes (sur la photo, une ligne trop fine pour se lire).
+L'enseigne en potence porte le nom sur deux lignes (sur la photo, une ligne trop fine pour se lire)."""
 import math
 
 import boutiques as BO
