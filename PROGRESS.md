@@ -10695,6 +10695,11 @@ Trois personnages dont seule la bulle se lisait (relecture de `docs/personnages-
 - Vu en photo de biais, par aucun essai : pierre et acier dans le même plan autour des portes de Kuiten et Cosy (triangles sombres) ; réparé, et tenu par `t931`.
 - Non fait : essais de rendu, temps d'image, vitest entier, iPhone.
 
+## T927 : monuments de montmartre, paquet v5 (30 déc.)
+
+- Mercy-Argenteau, bureaux des Italiens, 2 bd Haussmann et flancs de l'Opéra-Comique (`notables_montmartre_est.py`) ; T925 et T926 réunis dans le même paquet. Banque : non visible.
+- v5 : 1 569 280 octets, 44 374 triangles au pire, 23 appels, 21,5 Mio. Détail, suppositions et piège des pignons : `docs/details-montmartre.md`.
+- Non fait : essais de rendu, temps d'image, vitest entier, iPhone.
 ## T934 : rue Tronchet, corrections de la relecture de T931 (30 déc.)
 
 - Bandeaux de pierre de Kuiten et Cosy à la clarté des piles, N de KUITEN à trois traits égaux, un seul ton autour du nom dans la simple, bouts des corniches et flanc du voisin de Cosy fermés (`style.flancs`). Détail : `devantures-hd.md`, « Rue Tronchet ».

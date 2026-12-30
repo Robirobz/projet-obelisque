@@ -20,6 +20,9 @@ import facades as FC
 import grand_magasin as GM
 import hauteurs as HA
 import maisons as MA
+import notables_montmartre_est as NE
+import notables_montmartre_nord as NO
+import notables_montmartre_sud as NS
 import numeros
 import pieces_vitrine as PV
 from boutiques import B
@@ -34,10 +37,10 @@ NUS = {'IN': ((-17.8, -2.3, -17.9, 46.9), (-17.8, 71.2, -17.8, 117.4)), 'IS': ((
 # (y de fin, genre et dessin de `Maisons.front`, étages au-dessus du rez-de-chaussée) ; deux voisines n'ont jamais le même dessin. PATINE : les maisons (par leur y de fin) à la pierre du
 # second ton de la place (facades.py `TON_B`)
 MAISONS = {'IN': ((60.0, 'c', 1, 6), (94.5, 'r', 2, 6), (999.0, 'h', 0, 6)),
-           'IS': ((-14.0, 'h', 0, 6), (15.0, 'r', 2, 6), (37.7, 'l', 1, 6), (60.0, 'h', 0, 6), (84.0, 'r', 2, 6), (102.4, 'a', 1, 5), (118.4, 'h', 0, 5), (133.3, 'r', 2, 4), (158.8, 'l', 1, 5), (999.0, 'h', 0, 5)),
-           'MN': ((172.6, 'h', 0, 6), (200.0, 'l', 1, 6), (230.1, 'r', 2, 6), (252.0, 'h', 0, 6), (278.0, 'l', 1, 5), (303.0, 'r', 2, 6), (324.2, 'h', 0, 5), (342.3, 'l', 1, 6), (350.5, 'r', 2, 5), (367.4, 'h', 0, 6), (372.9, 'l', 1, 5), (388.0, 'r', 2, 4), (999.0, 'h', 0, 5)),
-           'MS': ((224.6, 'h', 0, 5), (243.9, 'l', 1, 6), (254.2, 'r', 2, 5), (274.0, 'h', 0, 6), (299.6, 'l', 1, 5), (318.0, 'r', 2, 5), (332.6, 'h', 0, 5), (350.2, 'l', 1, 4), (358.0, 'r', 2, 4), (369.0, 'c', 1, 4), (382.0, 'h', 0, 5), (999.0, 'r', 2, 4))}
-PATINE = {'IN': (94.5,), 'IS': (15.0, 60.0, 102.4, 133.3, 999.0), 'MN': (200.0, 252.0, 303.0, 342.3, 367.4, 388.0), 'MS': (243.9, 274.0, 318.0, 350.2, 369.0, 999.0)}
+           'IS': ((-14.0, 'h', 0, 6), (15.0, 'r', 2, 6), (37.7, 'l', 1, 6), (60.0, 'h', 0, 6), (84.0, 'r', 2, 6), (102.4, 'a', 1, 5), (118.4, 'h', 0, 5), (158.8, 'l', 1, 5), (999.0, 'h', 0, 5)),
+           'MN': ((200.0, 'l', 1, 6), (230.1, 'r', 2, 6), (252.0, 'h', 0, 6), (264.0, 'l', 1, 5), (303.0, 'r', 2, 6), (NO.HOTEL[0], 'h', 0, 5), (NO.HOTEL[1], 'l', 1, 6), (367.4, 'h', 0, 6), (372.9, 'l', 1, 5), (388.0, 'r', 2, 4), (999.0, 'h', 0, 5)),
+           'MS': ((224.6, 'h', 0, 5), (243.9, 'l', 1, 6), (254.2, 'r', 2, 5), (274.0, 'h', 0, 6), (299.6, 'l', 1, 5), (318.0, 'r', 2, 5), (332.6, 'h', 0, 5), (350.2, 'l', 1, 4), (358.0, 'r', 2, 4), (365.4, 'c', 1, 4), (382.0, 'h', 0, 5), (999.0, 'r', 2, 4))}
+PATINE = {'IN': (94.5,), 'IS': (15.0, 60.0, 102.4, 999.0), 'MN': (252.0, 367.4, 388.0), 'MS': (243.9, 274.0, 318.0, 350.2, 999.0)}
 PILASTRES = (('IN', 0.6, 45.6, 5.0),)                                              # siège blanc du 16-18 bd des Italiens : (rive, y0, y1, pas) de ses pilastres, du premier à la corniche
 CREUX = 0.36                                                                       # croisées et portes derrière le mur ; `Maisons.front` les met à 0,24 et 0,27 m
 # teinte : (devanture, cadre)
@@ -65,7 +68,7 @@ LISTE = [
     ('MS', 265.4, 4.0, 'mon17-tabac', '', 'bazar', 'T', 'noir', dict(c=(150, 40, 34), st=(150, 40, 34), pieces=('papiers',))), ('MS', 270.6, 5.6, 'mon17-japonais', '', 'comptoir-japonais', 'T', 'gris', dict(porte=0.85, pieces=('comptoir',))),
     ('MS', 280.8, 5.6, 'mon15-rapide', '', 'grill', 'T', 'noir', dict(c=(32, 48, 36), cadre=(196, 178, 60), bas=0.2, pieces=('comptoir',), fond='f-vert')), ('MS', 287.2, 6.2, 'mon15-restaurant', '', 'tables', 'T', 'noir', dict(c=(184, 32, 30), st=(178, 30, 28), cadre=(214, 60, 50), pieces=('table2',), fond='f-rouge', porte=0.5)),
     ('MS', 295.0, 8.4, 'mon15-banque', '', 'banque', 'T', 'pierre', dict(p=True, bas=0.8, cadre=(56, 74, 118), porte=0.85)), ('MS', 304.8, 5.2, 'mon13-or', '', 'or', 'T', 'or', dict(c=(44, 40, 36), bas=0.7)),
-    ('MS', 327.4, 9.2, 'mon13-boulangerie', '', 'pain', 'T', 'noir', dict(c=(204, 180, 146), bas=0.3, pieces=('pains', 'comptoir'), porte=0.15)), ('MS', 335.6, 5.0, 'mon11-the', '', 'the', 'T', 'noir', dict(c=(46, 46, 52), porte=0.5, pieces=('boites',))),
+    ('MS', 327.4, 9.2, 'mon13-boulangerie', '', 'pain', 'T', 'noir', dict(c=(204, 180, 146), bas=0.3, pieces=('pains', 'comptoir'), porte=0.15)), ('MS', 339.95, 5.0, 'mon11-the', '', 'the', 'T', 'noir', dict(c=(46, 46, 52), porte=0.5, pieces=('boites',))),
     ('MS', 346.4, 7.2, 'mon9-wagon', '', 'restaurant', 'T', 'or', dict(c=(24, 32, 68), bas=0.75, porte=0.85)), ('MS', 353.6, 5.4, 'mon9-rapide', '', 'tables', 'T', 'clair', dict(c=(232, 222, 198), st=ROI, pieces=('comptoir', 'plateaux'), fond='f-blanc')),
     ('MS', 375.4, 9.0, 'mon5-maison', '', 'meubles', 'T', 'pierre', dict(p=True, bas=0.16, porte=0.5, pieces=('fauteuil', 'canape')))]
 AMBIANCES = (('f-bistro', ('comptoir', 'table1')), ('f-salon', ('table2', 'comptoir')), ('f-feuilles', ('table2', 'comptoir')))
@@ -162,7 +165,7 @@ class Devanture(BL.Devanture):
 class Boutiques(BL.Boutiques):
     """Les commerces du lieu (`style.boutiques`), les numéros dessinés un à un (`numeros/`) à la place de la devanture ordinaire."""
     def __init__(self, V, O, liste, passage=False, arcades=(), plus=None):
-        super().__init__(V, O, liste, passage, arcades, {**(plus or {}), **NU.images(set(PV.pieces()))}); self.vus = set(); propres = NU.images(set(PV.pieces()))
+        super().__init__(V, O, liste, passage, arcades, {**(plus or {}), **NU.images(set(PV.pieces())), **NO.images()}); self.vus = set(); propres = NU.images(set(PV.pieces()))
         for n, (a, bords) in self.images.items():                                  # les grands fonds, vus derrière la glace, à 16 texels par mètre comme les petits
             if n[:2] == 'f-' and a.shape[1] > 100 and n not in propres: self.images[n] = np.pad(np.asarray(Image.fromarray(a[2:-2, 2:-2]).resize((56, 37), Image.BOX)), ((2, 2), (2, 2), (0, 0)), 'edge'), bords
         for self.h in range(96, 1040, 8):
@@ -190,15 +193,17 @@ def construire(nom, fiche):
     class Lieu(BR.Brouillon):
         def __init__(self, *a):
             super().__init__(*a); FA = self.FA; nue = FA.rangee; self.mesures, self.faits = {}, set()
+            self.nord, self.sud = NO.Nord(self, mur('MN', 338.0)), NS.Notables(self); self.est = NE.Est(self)      # T925 : l'hôtel, le passage Jouffroy et le musée de cire ; T926 : théâtre des Variétés et passage des Panoramas
 
             def rangee(x0, y0, x1, y1, nx, ny, genre, relief, graine, coupes=(0, 0), maisons=None, toit=FC.TOIT):
                 """Les maisons de `MAISONS` sur les nus relevés des deux boulevards ; les rues de côté et les pans coupés restent au dessin ordinaire."""
                 g = (x0, y0, x1, y1); rive = rive_de(*g)
                 if not rive: return nue(x0, y0, x1, y1, nx, ny, genre, relief if self.pres(*g) else min(relief, 1), graine, coupes, maisons, toit)
-                self.faits.add(g); tenu = FA.variantes, FA.sobre, FA.perces, FA.leger, FA.P, FA.vitrines; FA.lucarnes = False; avant = [m.n() for m in HA.mailles(FA)]; m = maisons_de(rive, marche(rive, x0, y0), marche(rive, x1, y1), self.mesures[g])
-                libres = [(a, b, im) for im, (sa, sb, *_) in enumerate(m) for a, b in trous(sa, sb, FA.vitrines)]; FA.variantes, FA.sobre, FA.perces, FA.leger, FA.P, FA.vitrines = True, True, 1, True, SansConsole(FA.P), sorted([*FA.vitrines, *((a, b, im) for a, b, im in libres)])
-                FA.front(x0, y0, x1, y1, nx, ny, m, max(toit, 7.5), graine, coupes, True); FA.variantes, FA.sobre, FA.perces, FA.leger, FA.P, FA.vitrines = tenu; FA.lucarnes = True
-                hauts = {(u, v): h for u, v, h, _ in FA.vides}; FA.vides = [v for v in FA.vides if type(v[3]) is str]
+                self.faits.add(g); tenu = FA.variantes, FA.sobre, FA.perces, FA.leger, FA.P, FA.vitrines, FA.propres; FA.vitrines = sorted([*FA.vitrines, *self.sud.prises(g)]); FA.lucarnes = False; avant = [m.n() for m in HA.mailles(FA)]; m = maisons_de(rive, marche(rive, x0, y0), marche(rive, x1, y1), self.mesures[g])
+                propres, pieds, FA.vitrines, siens = self.nord.prendre(rive, marche(rive, x0, y0), m, FA.vitrines); FA.propres = {*tenu[6], *propres}    # T925 : l'hôtel et ses deux entrées
+                libres = [(a, b, im) for im, (sa, sb, *_) in enumerate(m) if im not in propres for a, b in trous(sa, sb, [*FA.vitrines, *pieds])]; FA.variantes, FA.sobre, FA.perces, FA.leger, FA.P, FA.vitrines = True, True, 1, True, SansConsole(FA.P), sorted([*FA.vitrines, *libres, *pieds])
+                FA.front(x0, y0, x1, y1, nx, ny, m, max(toit, 7.5), graine, coupes, True); FA.variantes, FA.sobre, FA.perces, FA.leger, FA.P, FA.vitrines, FA.propres = tenu; FA.lucarnes = True
+                murs = m; hauts = {(u, v): h for u, v, h, _ in FA.vides}; FA.vides = [v for v in FA.vides if type(v[3]) is str] + [(u, v, FC.H_VIT, cle) for u, v, cle in siens]
                 for im in {q[2] for q in libres}: self.rez(g, nx, ny, [(a, b, hauts[a, b]) for a, b, k in libres if k == im], m[im][5], im + graine)
                 for m, n0 in zip(HA.mailles(FA), avant):                               # croisées et portes reculées de `CREUX`
                     P = m.a['position']
@@ -208,7 +213,8 @@ def construire(nom, fiche):
                     N, P = FA.P.a['normal'], FA.P.a['position']
                     for v in range(avant[[m is FA.P for m in HA.mailles(FA)].index(True)], FA.P.n()):
                         if abs(N[3 * v + 1]) < 0.1 and abs(N[3 * v] * nx - N[3 * v + 2] * ny) < 0.1 and N[3 * v] * VERS_SOLEIL[0] - N[3 * v + 2] * VERS_SOLEIL[1] > max(rasant, 0.0): N[3 * v], N[3 * v + 1], N[3 * v + 2] = nx, 0.0, -ny
-                self.patiner(rive, avant)
+                self.patiner(rive, avant); self.sud.batir(g, avant); self.est.front(g, avant, marche(rive, x0, y0), murs, FA.vitrines)      # T927
+                if propres: self.nord.batir(g, nx, ny, hauts[pieds[0][:2]])
                 for _, a, b, pas in (q for q in PILASTRES if q[0] == rive):
                     for k in range(round((b - a) / pas) + 1): self.pilastre(rive, a + k * (b - a) / round((b - a) / pas), g, nx, ny)
             FA.rangee = rangee
@@ -267,11 +273,13 @@ def construire(nom, fiche):
         def rendre(self):
             moi, garde = self, BR.HA
             def mesurer(bat, g, m): r = HA.maisons(bat, g, m); moi.mesures[tuple(g[:4])] = r; return r
-            def etirer(M, avant, g, R, plat): return None if tuple(g[:4]) in moi.faits else HA.etirer(M, avant, g, R, plat)
-            BR.HA = SimpleNamespace(corniche=HA.corniche, maisons=mesurer, mailles=HA.mailles, etirer=etirer)
+            def etirer(M, avant, g, R, plat):
+                if tuple(g[:4]) in moi.faits: return
+                HA.etirer(M, avant, g, R, plat); moi.est.cote(tuple(g[:4]), avant, lambda s: next((h for a, b, _, h in R if a <= s <= b), R[-1][3]))      # T927 : les flancs de l'opéra, à la hauteur du relevé
+            BR.HA = SimpleNamespace(corniche=lambda bat, q: moi.nord.noyau(bat, q) or HA.corniche(bat, q), maisons=mesurer, mailles=HA.mailles, etirer=etirer)
             try: r = super().rendre()
             finally: BR.HA = garde
-            n = sum(map(len, NUS.values()))
+            self.nord.verifier(); self.sud.verifier(); self.est.verifier(); n = sum(map(len, NUS.values()))
             if len(self.faits) != n: raise SystemExit('%d fronts de boulevard dessinés sur %d : NUS ne suit plus le relevé' % (len(self.faits), n))
             return r
 

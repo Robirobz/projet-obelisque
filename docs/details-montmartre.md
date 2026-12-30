@@ -43,7 +43,7 @@ Relevé du 29 déc. 2026. Coordonnées en mètres du jeu. Brouillon hors jeu (`h
 
 ## Reste
 
-- Façades notables (`tools/lieux/montmartre/notables.json`) ; sept commerces des 15, 18 et 23 sans dessin propre (B1412).
+- Façades notables : faites (T925, T926, T927 ; `tools/lieux/montmartre/notables.json`) ; sept commerces des 15, 18 et 23 sans dessin propre (B1412).
 - Raccord sur `capucines` ; voisins `peletier` et `fayette` non modifiés.
 
 ## Volumes, lumière et sol (T847, paquet v2)
@@ -71,7 +71,7 @@ Relevé du 29 déc. 2026. Coordonnées en mètres du jeu. Brouillon hors jeu (`h
 - **Où** : `tools/lieux/commun/boutiques_montmartre.py`, constructeur du lieu, sur le modèle de `capucines` (T853). `MAISONS` : une ligne par maison des deux boulevards (découpe et étages lus sur photo : estimés ; corniches mesurées) ; `PATINE` : celles à la seconde pierre.
 - **Relief** : croisées du premier et baies du rez-de-chaussée sobre à 0,36 m derrière le mur (`CREUX`) ; vitrines des commerces à environ 0,2 à 0,3 m, leurs portes à 0,6 m ; encadrements, corniches, balcons en saillie. Consoles sous balcons peintes seulement. Tableaux à l'ombre quand le soleil rase le mur.
 - **Commerces** : 36 devantures sans nom, dont deux fermées et bouchées (5 It., 14 Mont.). Six places corrigées d'après les photos contre le tableau (Marivaux et son caviste, Zéphyr, Kilo Chop, Mezzencore, Ox).
-- **Laissés sobres** : musée de cire, théâtre des Variétés, passages Jouffroy et des Panoramas ; siège blanc du 16-18 It. à pilastres.
+- **Laissés sobres** : siège blanc du 16-18 It. à pilastres (musée de cire et passage Jouffroy : T925 ; théâtre des Variétés et passage des Panoramas : T926).
 - **Rue Vivienne** : les barrières basses longeaient les murs parce que l'aire s'arrêtait 1,2 à 1,8 m avant eux. Deux bandes d'aire la mènent au mur, elles ne se posent plus ; celle qui ferme la rue reste, avec une borne entre elle et le mur. Trois autres bandes devant des portes en creux du boulevard (`marche-mur-invisible` : 0 case).
 - **Reste** : rez-de-chaussée répétés et plats dans les rues latérales (sobres, ils coûtaient environ 7 000 triangles) ; terrasses ôtées (`terrasses` 0) ; étages tirés de trois dessins ; ni premier rang de lucarnes ni garde-corps d'attique sur les boulevards (`lucarnes`, `maisons.py`) : `t847-montmartre` mesure l'égout au plus haut du front.
 - **Essai** : `t873-facades-montmartre`.
@@ -96,3 +96,53 @@ Relevé du 29 déc. 2026. Coordonnées en mètres du jeu. Brouillon hors jeu (`h
 
 - **Vu en jeu** (36 devantures à 8 m et 4 m, avant et après, et 22 vues de biais ; rendu logiciel, de jour) : ni devanture absente, ni trou, ni recouvrement entre voisines, ni vrai nom. Petite enseigne rouge de Chipotla : entière, au ras du bout du store.
 - **Restes à l'œil** : panneaux beiges sans rien au 9 Italiens (banque) ; des troncs cachent des noms (10, 13, 20 et 21 Montmartre), à voir aux arbres ; barrière basse devant le 5 et le 8 Montmartre, déjà là avant, à ôter au raccord ; de côté, le store du KFD cache en partie son second nom.
+
+## Théâtre des Variétés et passage des Panoramas (T926 ; `tools/lieux/commun/notables_montmartre_sud.py`)
+
+Mesures sur des vues Panoramax redressées (Etalab 2.0 : 19 févr. 2025, 29 oct. 2026), à 0,3 à 0,5 m près. Wikimedia Commons non consultée.
+
+| Hauteurs (m) | Théâtre, 7 Montmartre (large de 7,40) | Passage, 11 Montmartre (large de 4,36) |
+|---|---|---|
+| Bas | trois marches 0,46 ; colonnes lisses et piles jusqu'à 4,8 ; porche profond de 2,6 | piles de pierre grise 6,6 ; ouverture 3,36 ; couloir de 9 |
+| Milieu | nom doré 5,1 à 5,6 ; corniche 6,06 ; balustrade 6,86 ; loge profonde de 1,7 | nom 6,6 à 7,3 ; denticules, corniche et consoles jusqu'à 8,33 |
+| Haut | colonnes ioniques 10,45 ; écran 7 à 8 ; lettres rouges 9 à 9,5 ; fronton 11,4 à 12,85 | balcon filant de la maison, laissé |
+
+- **Méthode** : `Ruban` de T914, tout en couleurs de sommet dans les blocs du mobilier, lettres comprises (traits de géométrie). `Maisons.front` dessine le long front entier, puis `evider` le taille entre deux bornes : toute la hauteur au théâtre, sous le balcon au passage ; les pignons des voisines restent. Ce mur est toujours à l'ombre : le modelé des colonnes est posé dans leurs couleurs (`fut`), sinon elles se lisaient comme des planches.
+- **On n'entre ni dans l'un ni dans l'autre** : l'aire s'arrête devant. La grille du passage est donc **fermée** (repliée sur la photo) : ouverte, on butait sur rien (`marche-mur-invisible`, 6 cases).
+- **À nous** : deux affiches en aplats, écran « CE SOIR », enseignes rondes sans nom, vitrines du couloir. Aucun titre, logo ni visage repris.
+- **Déplacés** : le salon de thé du 11 glisse de 4,35 m vers l'est (`MAISONS`, `LISTE`), l'ordre des photos (boulangerie, passage, thé, wagon) ; la porte de la maison du 11 n'a plus de place et disparaît. Le théâtre prend 7,40 m au lieu de 11 : la maison du 5 gagne le reste.
+- **Supposé** : fond du couloir et de sa verrière, fond de la loge, toit de zinc, flancs des voisines au-dessus du toit.
+- **Limites** : de loin (vue simplifiée d'un autre lieu) et dans l'ombre portée, l'ancienne maison reste ; lettres dorées illisibles au-delà d'environ 10 m ; un platane cache une colonne en face ; caissons, lustres et masques réduits à des aplats.
+- **Coût** (contrôle du lieu, v4 puis rebâti ; le paquet se commite en T927) : 1 961 et 864 triangles, 165 ôtés ; au pire point de vue 32 567 puis 35 198 sur 60 000 ; fichier 1 457 900 puis 1 484 856 octets ; téléchargés 1 087 036 puis 1 106 821 ; appels 23 et textures 21,1 Mio inchangés ; aucun programme nouveau. Temps d'image non mesuré.
+- **Essai** : `t926-notables-montmartre`, sur le paquet commité depuis la v5.
+
+## Musée de cire et passage Jouffroy (T925 ; `tools/lieux/commun/notables_montmartre_nord.py`)
+
+- **Où** : 10-12 bd Montmartre, y de marche 322,6 à 364,9. Le musée est à l'est de l'arche, pas à l'ouest comme le disait la liste des notables : arche (1069 ; 1301), porche (1081 ; 1304), corrigés.
+- **Photo** : Panoramax, 19 févr. 2025, CC BY-SA 4.0, regardée et mesurée, rien copié. Prise à 10 m du mur ; largeurs et hauteurs calées sur les arêtes des immeubles ; au-dessus de 11 m la profondeur est estimée. Wikimedia Commons : accès refusé, rien vu.
+- **Passage** : arcade de 3,04 m, naissance à 4,25, clef à 5,77, profonde de 2,4 m ; au fond, la galerie peinte en perspective (verrière, vitrines allumées, damier). Socles bleu nuit de 2,2 m qui avancent de 0,42 m et arrêtent les pas (`solide`), colonnes jumelles, dalle arrondie à 0,98 m du mur. Un portillon bas ferme l'arcade : **ajouté**, il montre pourquoi on s'arrête (`marche-mur-invisible`), la photo n'en a pas.
+- **Hôtel** : bandeaux de fenêtres, terrasse à 10,95 m, corps en retrait de 4,5 m (corniche 18, attique 20,2), deux ailes à 17,5 m. Son nom n'est pas repris : « HÔTEL » seul. L'aile gauche n'a que 2,5 m contre environ 5,5 : le café du 12, déjà posé, tient le reste.
+- **Musée** : porche de marbre rose en arc surbaissé (2,04 m, clef à 3,35), profond de 1,7 m, relief d'or, nom sous une marquise noire à 1,05 m, bannière rouge, porte bleu nuit et devanture rouge au pied de la maison suivante. **Inventés** : le rideau d'or (la photo a deux figures), les deux lignes de l'arc, l'affiche au masque, le fond du porche.
+- **Comment** : `Nord.prendre` retire l'hôtel des maisons du front (`FA.propres`) et garde ses deux commerces ; `Nord.noyau` abaisse son volume plein sous la terrasse ; onze plaques entrent dans la feuille des commerces. Aucune matière, aucun appel, aucun programme de plus.
+- **Coût** (paquet v4 rebâti sans, puis avec) : 1 982 triangles à la pièce, + 1 446 au paquet (elle remplace un pan de façade), + 26 744 octets au fichier, feuille des commerces de 552 à 616 lignes (0,33 Mio), de − 1 à + 2 appels selon la vue (sept vues). Temps d'image non mesuré.
+- **Essai** : `t925-entrees-montmartre`, sur le paquet commité depuis la v5.
+- **Limites** : un platane cache le nom du musée à 8 m de face ; les deux petites affiches sont la même, retournée ; la colonne à spectacles devant le musée n'est pas dessinée (B1416).
+
+## Quatre édifices de T927 (paquet v5 ; `tools/lieux/commun/notables_montmartre_est.py`)
+
+Photos Panoramax (Etalab 2.0 : 29 oct. 2026, 5 nov. 2017 ; CC BY-SA 4.0 : 19 févr. 2025), redressées et regardées, rien copié.
+
+| Édifice | Dessiné | Supposé |
+|---|---|---|
+| Hôtel de Mercy-Argenteau, 16 bd Montmartre (39 m) | treize travées, portail, balcon filant à 5,35 m sur consoles, portes-fenêtres, deux corniches, lucarnes, comble de zinc ; corniche à 21 m, sous les 25 des voisines | pied derrière les arbres, portail, souches |
+| Bureaux des 3-5 Italiens (40,4 m, façade de 2003) | cadre de béton clair, dalles beiges, grandes vitres décalées, dernier étage de verre en retrait, sans corniche | teinte des vitres, toit plat |
+| 2 bd Haussmann | dix travées blanches, deux niveaux vitrés entre des piles, entresol à arcs, corniche à modillons, attique, lucarnes ; deux coins ronds de 4,5 et 4,4 m de rayon, tambour, terrasse et mât | entrée du milieu, tambour, flancs des coins |
+| Opéra-Comique | ses deux flancs seulement, rues de Marivaux (12 travées) et Favart (8) : pied à refends, balcon de pierre sur consoles, étage à baies en arc, corniche, attique | tout ce qui est au-dessus du balcon (contre-jour), nombre de travées |
+
+- **Opéra-Comique** : la façade à colonnes de la place Boieldieu n'est pas dessinée, on ne la voit de nulle part dans la rue jouable. Du boulevard, on n'aperçoit que l'amorce des flancs.
+- **Ancien siège de banque** : non visible. Il est à plus de 70 m avant la porte d'entrée, et `capucines` le dessine (`lyonnais`) ; du bout ouest, on voit l'horizon fermé. L'hôtel des ventes et lui passent en rang 3, seul rang qui admet « pas visible ».
+- **Méthode** : comme T926, `Ruban` et `evider`, tout dans les blocs du mobilier ; les commerces gardent leur place, `evider` s'arrête au-dessus d'eux. `Est.verifier` arrête la construction si une pièce manque. Les bornes de trois maisons ont bougé (`MAISONS`) pour tomber sur celles des édifices.
+- **Piège** : `pignons.degager` prend un triangle de mur nu de plus de 6 m² pour un pignon et le perce ; `Ruban.bande` découpe donc ses murs en panneaux de moins de 11 m².
+- **Coût** (contrôle du lieu, avec T925 et T926 puis avec T927) : paquet de 50 288 à 58 018 triangles, fichier de 1 511 724 à 1 569 280 octets, textures 21,5 Mio inchangées, solides 241 inchangés. v5 : 44 374 triangles au pire, 23 appels, 1 169 866 octets téléchargés. Réserve : 15 626 triangles, 527 872 octets, 17 appels, 2,5 Mio. Temps d'image non mesuré.
+- **Essai** : `t927-notables-montmartre` (`T927_PAQUET=<fichier>` lit un autre paquet) ; sur un paquet sans ces pièces, quatre cas sur cinq rougissent. `t873-facades-montmartre` n'attend plus que trois arêtes en creux au lieu de quatre, par 8 m, devant les grandes vitres des bureaux.
+- **Limites** : les arbres cachent beaucoup de Mercy et des bureaux depuis le trottoir d'en face ; de près, on ne voit que leur pied. Un pan de rue Favart manque vu de (856 ; 1094), hors d'atteinte ; il manquait déjà en v4, cause non cherchée.

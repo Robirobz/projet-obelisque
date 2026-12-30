@@ -55,8 +55,8 @@ Du plus vu de la chaussée au moins vu (jugé : angle, longueur, proximité d'un
 | 2 à 18 It., nord (y 4 à 105) | siège de banque : grande façade blanche à pilastres, grille noire ; puis immeuble blanc | peinte, aucun commerce vu ; ne pas écrire le nom du toit |
 | 5 It., sud (y 119) | immeuble neuf vitré, palissades turquoise, entrée d'un passage | peinte |
 | 7 It., sud (y 90) | portes cochères vertes sous arches de marbre rose | peinte |
-| 7 Mont., sud (y 358) | théâtre : colonnes sur deux niveaux, petit fronton, lettres rouges (Théâtre des Variétés) | édifice notable, pas une devanture |
-| 11 Mont., sud (y 341) | arche du passage des Panoramas, nom lu au-dessus (entrée que `details-montmartre.md` disait non identifiée) | édifice notable |
+| 7 Mont., sud (y 358 à 365) | théâtre : colonnes sur deux niveaux, petit fronton, lettres rouges (Théâtre des Variétés) | dessiné (T926), pas une devanture |
+| 11 Mont., sud (y 332 à 337) | arche du passage des Panoramas, nom lu au-dessus | dessiné (T926) |
 | 10-12 Mont., nord (y 345) | arche du passage Jouffroy, café à l'entrée | édifice notable |
 | 12-14 Mont., nord (y 306 à 324) | rez-de-chaussée bois sombre et portes jaunes, bouché ou en travaux | peinte |
 | 1 à 4 Mont. (y après 385) | hôtel, boulangerie : hors du lieu | au voisin `poissonniere` |
