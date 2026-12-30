@@ -1,4 +1,4 @@
-"""Chocolatiers posés tout seuls (T1030). Contrat : `garnitures.py`. Les beignets restent dehors : le métier n'a ni beignet ni présentoir à beignets."""
+"""Chocolatiers posés tout seuls (T1050). Contrat : `garnitures.py`. Les beignets restent dehors : le métier n'a ni beignet ni présentoir à beignets."""
 from garnitures import SOL, file, rampes, salle
 
 COMMERCES = {'chocolat': 'maison'}

@@ -1,4 +1,4 @@
-// T1030 : épiceries, chocolatiers, boulangeries et pharmacies posés tout seuls (`tools/lieux/commun/garnir_*.py`), sur des façades étroites, larges, sans porte.
+// T1050 : épiceries, chocolatiers, boulangeries et pharmacies posés tout seuls (`tools/lieux/commun/garnir_*.py`), sur des façades étroites, larges, sans porte.
 // L'outil lui-même juge : `recette` refuse une garniture qui traverse, flotte ou barre la porte.
 import { beforeAll, describe, expect, it } from 'vitest';
 import { execFileSync, spawnSync } from 'node:child_process';
@@ -28,7 +28,7 @@ for boutique, commerce in (('x', 'pain'), ('x', 'chocolat'), ('am-pharma', 'beau
 print(json.dumps(r))`;
 
 
-describe.skipIf(!python)('T1030 : quatre garnitures', () => {
+describe.skipIf(!python)('T1050 : quatre garnitures', () => {
   let r; const posees = k => Object.entries(r[k].poses), NOMS = [];
   beforeAll(() => { r = JSON.parse(execFileSync('python3', ['-c', code], { cwd: DEPOT, encoding: 'utf8' }).trim().split('\n').pop()); NOMS.push(...Object.keys(r)); }, 240000);
 
@@ -48,5 +48,19 @@ describe.skipIf(!python)('T1030 : quatre garnitures', () => {
     expect(a('x pain', /^(baguettes|gradin-|tarte|corbeille-|croissants)/)).toEqual([]); expect(a('x pain', /^suspension$/)).toEqual([]); expect(a('x bio', /^cageot-/)).toEqual([]); expect(a('pouilles bio', /^(vitrine-coupe|conserves|huiles|confitures)/)).toEqual([]);
     expect(a('x chocolat', /^(bonbons|tablette|macarons|cabosse|bocaux)/)).toEqual([]); expect(a('am-pharma beaute', /^ecran$/)).toEqual([]); expect(a('am-pharma2 beaute', /^(vase|alambic|meuble)$/)).toEqual([]);
     for (const f of ['large', 'sans-porte']) expect(r['francpanier bio'].poses[f + 0][1]).toContain('gondole');
+  });
+  it('un seul tableau noir au mur de la boulangerie jusqu\'à 9,8 m, et `franc` écarte les départs où la salle tournait sans fin', () => {
+    const q = JSON.parse(execFileSync('python3', ['-c', `
+import sys, json; sys.path[:0] = ['tools/lieux/commun', 'tools/map']
+import garnir_boulangerie as B, garnir_epicerie as E
+def tourne(d, a, b, pas):
+    s = a
+    for _ in range(40):
+        if s >= b - 1e-6: return False
+        s += min(pas - (d + s - a) % pas, b - s)
+    return True
+cas = [(d / 100, a / 100, a / 100 + 5.3, pas) for pas in (4.7 - 2.4, 2.4, 8.28) for d in (0, 55, 120) for a in range(6, 500)]
+print(json.dumps({'tableaux': [len(B.mur(L / 10, m * L / 100)[1]) for L in range(25, 99) for m in range(1, 10)], 'avant': sum(tourne(*c) for c in cas), 'apres': sum(tourne(m.franc(*c), *c[1:]) for c in cas for m in (B, E))}))`], { cwd: DEPOT, encoding: 'utf8' }).trim());
+    expect([...new Set(q.tableaux)]).toEqual([1]); expect(q.avant).toBeGreaterThan(0); expect(q.apres).toBe(0);
   });
 });

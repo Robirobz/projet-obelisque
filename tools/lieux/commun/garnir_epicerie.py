@@ -1,4 +1,4 @@
-"""Primeurs, épiceries fines et supérettes posés tout seuls (T1030). Contrat : `garnitures.py`."""
+"""Primeurs, épiceries fines et supérettes posés tout seuls (T1050). Contrat : `garnitures.py`."""
 from garnitures import SOL, file, rampes, salle
 
 COMMERCES = {'bio': 'primeur'}

@@ -925,9 +925,24 @@ Un métier = un fichier `tools/lieux/commun/garnir_<métier>.py`, trouvé tout s
 - Deux fichiers qui réclament la même place : l'outil s'arrête et nomme les deux. `python3 tools/lieux/commun/garnitures.py` dit qui garnit quoi et ce qui attend.
 - Changer une garniture refait toutes les boutiques déjà posées de ce métier : toucher aux trois premières change la rue Tronchet.
 
+**Épicerie, chocolatier, boulangerie, pharmacie (T1050)**
+
+| Fichier | Prend | Ce que la variante change |
+|---|---|---|
+| `garnir_epicerie.py` | `bio` ; par leur clé : épicerie fine (`pouilles`, `nonna`), miel, vrac, supérettes | étal de cageots ou vitrine à la coupe, tables, gondoles, ordre des rayonnages, sol, lampes |
+| `garnir_chocolatier.py` | `chocolat` ; `am-berlingot` en confiserie. Pas `beignets` : le métier n'a ni beignet ni présentoir à beignets | maison brune ou confiserie menthe et rose, deux listes de vitrine chacune |
+| `garnir_boulangerie.py` | `pain` | pain, pâtisserie, viennoiserie ou goûter en vitrine, comptoir, globes, sens du mur peint |
+| `garnir_pharmacie.py` | par leur clé seulement : elles sont rangées sous `beaute` ou `vide`. Une pharmacie qui n'y est pas inscrite devient une parfumerie | officine claire (postes séparés, écrans) ou ancienne (boiseries, bocaux), ordre des rayons, affiche |
+
+- **Un mur peint porte ses propres tableaux vides.** Celui de la boulangerie en a deux : `mur` choisit le départ et le sens pour qu'un seul se voie, sous l'ardoise écrite ; au-delà de 9,9 m il en vient un second, écrit aussi, comme dans la boutique modèle. Un autre mur peint : regarder d'abord ce qui y est dessiné.
+- **Boucle sans fin (B1490).** `salle` de `metier_cafe.py` (donc de l'épicerie) et de `metier_boulangerie.py` avance le long du mur par pas flottants ; un pas qui tombe un cheveu avant la fin du motif n'avance plus (675 murs sur 4 446 rejoués). `franc`, dans les deux garnitures, décale le départ d'un centième de millimètre. Le remède de fond est celui de `metier_chocolatier.py` : `+ 1e-9` dans le reste.
+- **Fiche du lieu, `pres_coupe.entiers`.** Y mettre toutes les mailles des boutiques et du mobilier (`<lieu>-boutiques-*`, `<lieu>-mobilier*`) : à l'essai, Vignon et Amsterdam en oubliaient une, et les anciens objets flous de la vitrine simple restaient au milieu de la pièce.
+- **Mur aveugle du lieu même (B1491).** `intrus` saute les mailles de `entiers` : un flanc d'immeuble rangé dans `vignon-mobilier2` traverse encore les pièces d'`eglantine` et de `francpanier` (pan gris uni). À corriger dans `pres_auto.py` avant de poser Vignon.
+- **Largeurs refusées par la pharmacie** : 2,52 à 3,07 m, 3,72 à 4,06 m, 4,91 à 5,04 m (aucun nombre de travées ne tombe à 12 % près). Aucune pharmacie relevée n'y est.
+
 ### Une nouvelle rue : marche à suivre et temps
 
-**Avant de commencer** : les devantures simples posées (façades de `boutiques.py`) ; les métiers prêts et leur garniture (aujourd'hui vêtements, beauté, hôtel ; café, restaurant et bijoux ont leur métier, pas leur garniture) ; de la marge dans le budget du lieu.
+**Avant de commencer** : les devantures simples posées (façades de `boutiques.py`) ; les métiers prêts et leur garniture (aujourd'hui vêtements, beauté, hôtel, épicerie, chocolatier, boulangerie, pharmacie ; café, restaurant et bijoux ont leur métier, pas leur garniture) ; de la marge dans le budget du lieu.
 
 1. Relevé de la rue : `python3 tools/lieux/lieu.py <lieu> --releve`.
 2. Fiche, dans `paquet` : `"pres": []` et `"pres_coupe"` avec `entiers` (les mailles `<lieu>-boutiques-*` et le mobilier qui porte leur relief), `tailles` (vide), `fonds` (`<lieu>-sol`).

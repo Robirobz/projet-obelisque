@@ -1,4 +1,4 @@
-"""Pharmacies posées toutes seules (T1030). Contrat : `garnitures.py`. Elles sont rangées sous d'autres commerces : chacune est nommée. La croix verte est déjà dehors, sur la devanture simple."""
+"""Pharmacies posées toutes seules (T1050). Contrat : `garnitures.py`. Elles sont rangées sous d'autres commerces : chacune est nommée. La croix verte est déjà dehors, sur la devanture simple."""
 from garnitures import SOL, file, rampes, salle
 
 COMMERCES = {}
