@@ -18,7 +18,7 @@ const python = (code, ...args) => {
 
 // Chaque boutique a sa couleur (jeu et photo la même), les leurres d'autres ; un bandeau blanc sur la façade porte des « lettres » magenta.
 const COULEURS = { Alpha: [30, 60, 200], Beta: [30, 150, 60], Gamma: [200, 140, 20] };
-const LEURRES = [[20, 20, 20], [120, 20, 20], [100, 100, 100], [20, 140, 160]];
+const LEURRES = [[70, 60, 90], [120, 20, 20], [100, 100, 100], [20, 140, 160]];
 const PANNEAU = [100, 40, 400, 120];
 const vue = (image, plus) => ({ image, cadre: [0, 0, 500, 400], ...(plus ?? { masques: [PANNEAU] }) });
 const entree = () => ({ boutiques: Object.keys(COULEURS).map(nom => ({ nom, jeu: vue(`${nom}.png`), photo: vue(`${nom}.png`) })), leurres: LEURRES.map((_, i) => vue(`l${i}.png`)) });
@@ -48,7 +48,7 @@ const proche = (a, b) => a.every((v, i) => Math.abs(v - b[i]) < 12);
 
 describe.skipIf(!outils)('planche_aveugle.py', () => {
   beforeAll(() => {
-    const vues = [...Object.entries(COULEURS), ...LEURRES.map((c, i) => [`l${i}`, c])];
+    const vues = [...Object.entries(COULEURS), ...LEURRES.map((c, i) => [`l${i}`, c]), ['noire', [11, 11, 11]]];
     spawnSync('python3', ['-c', `
 import json, sys
 from PIL import Image, ImageDraw
@@ -114,7 +114,10 @@ print(json.dumps(sum(k for k, (r, v, b) in im.getcolors(im.width * im.height) if
 
   it('refuse, sans rien écrire', () => {
     const cas = {
-      'au moins 4 leurres': q => q.leurres.pop(),
+      'au moins 4 leurres lisibles, reçu 3': q => q.leurres.pop(),
+      'trop sombre (clarté 11': q => { q.boutiques[0].photo = vue('noire.png'); },
+      // 200 × 200 : 20 % de la vue tel quel, 40 % une fois agrandi
+      'couvrent 40%': q => { q.boutiques[0].photo.masques = [[100, 40, 300, 240]]; },
       'fichier absent': q => { q.leurres[0].image = 'rien.png'; },
       'hors de l\'image': q => { q.boutiques[0].jeu.cadre = [0, 0, 501, 400]; },
       'donner des "masques"': q => { delete q.boutiques[0].photo.masques; },
@@ -135,6 +138,40 @@ print(json.dumps(sum(k for k, (r, v, b) in im.getcolors(im.width * im.height) if
     expect(lancer(json, loin, depot).stderr).toContain('dans le dépôt');
     for (const reponses of ['y/p', 'y/r', 'y/p/r', 'y']) expect(lancer(json, path.join(tmp, 'y/p'), path.join(tmp, reponses)).stderr).toContain('loin des planches');
     expect(fs.existsSync(depot) || fs.existsSync(path.join(tmp, 'y'))).toBe(false);
+  }, 60_000);
+
+  it('laisse un leurre illisible de côté, et le dit', () => {
+    const q = entree();
+    q.leurres.push(vue('noire.png'));
+    const r = fabriquer(q);
+    expect(r.status).toBe(0);
+    expect(r.stderr).toContain('leurre 5 : trop sombre');
+    expect(cle(r).photos).toBe(7);
+  }, 60_000);
+
+  it('réserve de rue : cadrée et masquée une fois, jamais l’adresse jugée ; refusée sans six adresses', () => {
+    // six adresses, dont celle qu'on juge ; elle seule est magenta sous son masque et bleue autour
+    const noms = ['Alpha', 'l0', 'l1', 'l2', 'l3', 'Gamma'], d = path.join(tmp, 'reserve'), json = path.join(tmp, 'reserve.json');
+    const demande = L => { fs.writeFileSync(json, JSON.stringify({ leurres: L })); return lancer('--reserve', json, d); };
+    const L = noms.map((n, i) => ({ ...vue(`${n}.png`), adresse: `${i + 1}, rue d'Essai` }));
+    expect(demande(L.slice(1)).stderr).toContain('6 adresses au moins');
+    expect(demande([{ ...L[0], adresse: 'rue sans numéro' }, ...L.slice(1)]).stderr).toContain('avec le numéro');
+    expect(demande([...L, { ...vue('noire.png'), adresse: '9 rue d\'Essai' }]).stderr).toContain('trop sombre');
+    expect(fs.existsSync(d)).toBe(false);
+    fs.writeFileSync(json, JSON.stringify({ leurres: L }));
+    const depot = path.resolve(import.meta.dirname, '../../qa/t748');
+    expect(lancer('--reserve', json, depot).stderr).toContain('dans le dépôt');
+    expect(fs.existsSync(depot)).toBe(false);
+    expect(demande(L).status).toBe(0);
+    // les originaux ne servent plus : la réserve se suffit
+    const q = { boutiques: [{ nom: '1 Rue d’Essai', jeu: vue('Alpha.png'), photo: vue('Alpha.png') }], leurres: 'reserve/leurres.json' };
+    for (const graine of ['1', '2', '3']) {
+      const r = fabriquer(q, '--graine', graine), { cases } = python(LIRE, path.join(r.planches, 'manche_a.jpg'), '1', '6'), juste = cle(r).lettres.A.photo;
+      expect(cases.map(c => c.lettres)).toEqual([0, 0, 0, 0, 0, 0, 0]);
+      expect(cases.slice(1).flatMap((c, i) => proche(c.fond, COULEURS.Alpha) ? [i + 1] : [])).toEqual([juste]);
+    }
+    q.boutiques[0].nom = 'Alpha';
+    expect(fabriquer(q).stderr).toContain('chaque boutique donne son "adresse"');
   }, 60_000);
 
   it('--corrige : juste ou faux par boutique, et le total ; réponse incomplète refusée', () => {

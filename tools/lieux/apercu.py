@@ -97,7 +97,7 @@ def notes(lieu, fichier, NU):
     f = os.path.join(CACHE, '%s-%s.json' % (lieu, cle_notes(lieu, NU))); neuf = not os.path.exists(f)
     if neuf:
         os.makedirs(CACHE, exist_ok=True)
-        if not any(os.path.exists(os.path.join(CARTE, 'data', lieu + e)) for e in ('.osm', '.json')): stop('le relevé de %s manque (tools/map/data) : `python3 tools/lieux/lieu.py %s --releve`, ou copier ce dossier d’un autre arbre de travail' % (lieu, lieu))
+        if not any(os.path.exists(os.path.join(CARTE, 'data', lieu + e)) for e in ('.osm', '.json')): stop('le relevé de %s manque (tools/map/data) : `npm run arbre -- %s` depuis client/ le pose' % (lieu, lieu))
         print('apercu : fronts de %s à relever (une fois par changement de place, environ 20 s)' % lieu, file=sys.stderr, flush=True)
         r = subprocess.run([sys.executable, os.path.abspath(__file__), '--notes', lieu, os.path.abspath(fichier), f], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
         if r.returncode or not os.path.exists(f): stop('les fronts de %s n’ont pas pu être relevés :\n%s' % (lieu, '\n'.join(r.stdout.strip().splitlines()[-6:])))

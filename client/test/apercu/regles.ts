@@ -24,9 +24,11 @@ function triangles(m: Geo): P3[][] {
 const court = (nom: string): string => nom.replace(/^zone-/, '');
 const BOUTIQUE = /boutiques/, RELIEF = /mobilier|volumes/, MUR = /murs|pierre|volumes|verre$/;
 
-/** Un triangle du lieu fait-il partie de la devanture que cette boîte remplace ? `c` : son centre dans le repère de la boîte. */
-function ancienne(nom: string, b: Boite, c: P3): boolean {
-  const boutique = BOUTIQUE.test(nom); if (c[0] < b[6] - 0.05 || c[0] > b[7] + 0.05 || c[1] > 2.2) return false;
+/** Un triangle `T` du lieu, dans le repère de la boîte, fait-il partie de la devanture qu'elle remplace ? Son centre en décide. */
+function ancienne(nom: string, b: Boite, T: P3[]): boolean {
+  const boutique = BOUTIQUE.test(nom), c = [0, 1, 2].map(k => (T[0][k] + T[1][k] + T[2][k]) / 3); if (c[0] < b[6] - 0.05 || c[0] > b[7] + 0.05 || c[1] > 2.2) return false;
+  // un relief qui déborde chez les voisines est au front entier : la corniche de 20 m de la rue d'Amsterdam partait avec une devanture, et laissait voir le ciel (T1043)
+  if (!boutique) { const s = bornes(T, 0); if (s[0] < b[6] - 0.6 || s[1] > b[7] + 0.6) return false; }
   // sous les arcades, les piles, la glace et la salle sont au lieu : seul ce qui est devant la glace (à 45 cm derrière le nu) part
   if (b[9]) return c[1] > (boutique ? -0.42 : 0.02) && c[2] < b[8];
   return c[1] > -8 && c[2] < b[8] + (boutique ? 2 : 0.6);
@@ -44,8 +46,8 @@ export function preparer(m: Geo, boites: Boite[], ouvrir: Boite[] = []): Prepare
   const cles = Object.keys(m.att), P = m.att.position.a, garde: number[] = [], neufs: number[][] = []; let otes = 0; const total = P.length / 3;
   const lire = (v: number): number[] => { const r = [P[3 * v], -P[3 * v + 2], P[3 * v + 1]]; for (const k of cles) { const { a, t } = m.att[k]; for (let i = 0; i < t; i++) r.push(a[v * t + i]); } return r; };
   for (let i = 0; i < m.idx.length; i += 3) {
-    const v = [m.idx[i], m.idx[i + 1], m.idx[i + 2]], c = [0, 1, 2].map(k => (P[3 * v[0] + k] + P[3 * v[1] + k] + P[3 * v[2] + k]) / 3);
-    if (perce && boites.some(b => ancienne(nom, b, dans(b, c[0], -c[2], c[1])))) { otes++; continue; }
+    const v = [m.idx[i], m.idx[i + 1], m.idx[i + 2]];
+    if (perce && boites.some(b => ancienne(nom, b, v.map(k => dans(b, P[3 * k], -P[3 * k + 2], P[3 * k + 1]))))) { otes++; continue; }
     let morceaux: number[][][] | null = null;
     if (mur) for (const b of ouvrir) {
       const D = v.map(k => dans(b, P[3 * k], -P[3 * k + 2], P[3 * k + 1])), s = bornes(D, 0), d = bornes(D, 1), z = bornes(D, 2);
