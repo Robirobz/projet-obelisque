@@ -10238,3 +10238,11 @@ Demande : « améliore les graphismes de la fête foraine, que ça ressemble à 
 - Coût : 1 970 triangles pour les deux (12 078 -> 14 048 avant l'arrivée de la gardienne et de la chaisière), aucun appel de plus dans le maillage commun ; page 4 761 229 -> 4 772 415 octets, 2 417 661 -> 2 421 603 compressée.
 - Vus en rendu logiciel avec le paquet : gestes à 3 m, 12 m, conduite réelle à la caméra du jeu, jour et nuit.
 - Non fait : essais de rendu, temps d'image, vitest entier, iPhone, écoute des sons.
+
+## T932 : un rang par personnage mémorable (30 décembre, branche `t932-postes`, à finir)
+
+- **Fait.** `RANGS` donne un rang à chacun des 14, plus de rotation des places ; les promeneurs sans consigne contournent les personnages (`peds.ts`, `AU_LARGE` 1,4 m ; sans cela deux promeneurs emportaient un personnage à 10 à 30 m) ; `FOULE_REDUITE` 12 -> 18 ; rangs 30 et 26 réaffectés (quai sud, passage piéton) ; la foule de fond s'écarte du trépied (B1366). Le trépied n'est plus jamais seul : l'influenceur est toujours à son poste.
+- **Essais.** `caracteres-arrivees.test.ts` : 7 sur 7 ; 7 échecs sur la base. `caracter*`, `camion-sortie`, `t202`, `t242`, `t401`, `but`, `garde-boucle`, `noel-foule` et voisins : 671 essais, les 2 échecs restants réglés (`t242`, `noel-foule`).
+- **Reste, 19 échecs sur 984** dans 88 autres fichiers qui marchent les piétons (non vérifiés sur la base) : `comportements` (empreintes GOLD, 3), `grimpe` (TRACES, 3), `sosies` (3), `t311` (2), `t311-groupes` (2), `telephone-jeu` (2), `crepes`, `npc`, `t315`, `t345-monde` (1 chacun : `t345-monde` attend le quart sur l'ancien compte, 9 et 9 ; le quart des non exceptés donne 5 et 5). Cause probable : des rangs cités en dur jouent désormais un personnage, et les empreintes changent. À vérifier un par un, en particulier `crepes` (file à moins de 3 servie 0,40 du temps, attendu 0,6) et `t311` (public du concert : moins de venues, seuil 20).
+- **Coût.** Appels de dessin : même nombre de promeneurs. Page : lot des huit 4 788 255 -> 4 872 208 octets (gzip 2 427 557 -> 2 459 060, relecteur) ; T932 : 4 872 208 -> 4 870 232 (gzip 2 459 008 -> 2 458 407). Coût du pas non mesuré (boucle de 14 distances par promeneur sans consigne). Crêpes : 38 servis de jour et 45 de nuit (57 et 58 avant).
+- **Non fait.** Aucun essai de rendu, rien vu à l'écran.

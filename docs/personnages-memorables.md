@@ -102,7 +102,7 @@ Les phrases sont des propositions. Les emplacements restent à vérifier dans le
 
 ## 5. Ce que ça coûte (estimation, rien n'est mesuré)
 
-- **Aucune personne en plus** : six places prises parmi les 36 piétons, comme le vendeur de crêpes. Pas de nouveau corps. Au-delà de six personnages, les places vont aux plus proches du joueur et ne changent de main que hors de vue ; chacun garde sa mémoire.
+- **Aucune personne en plus** : chaque personnage a son rang parmi les 36 piétons, toute la partie (T932). Dix sont sur la place dès le premier pas ; il y reste 21 passants ordinaires (29 avant), 3 en dernier mode de secours. Les quatre des zones ne paraissent que zone ouverte, hors de vue.
 - **Objets** (plateau, plan, valise, lumineux, boules, mètre, chapeau) : une forme groupée, un matériau, **un appel de dessin**, présente dès le chargement.
 - **Bulles** : une image peinte par le code au chargement et **un appel**, seulement quand quelqu'un parle.
 - **Logique** : quelques comparaisons par pas et par personnage ; rien au-delà de 30 m.
@@ -153,7 +153,7 @@ Le propriétaire les juge ensemble sur son iPhone. Numéros de réserve pour ce 
 
 Demandés par le propriétaire le 29 décembre : « Une fois que tu auras mis en place les 5 premiers, je veux bien que tu bosses sur les 8 suivants et que tu les mettes en place et que tu merges dans la foulée. » Mêmes règles (sections 2 et 4), même socle. Numéros de réserve : B1340 à B1355.
 
-Quatorze personnes en tout, mais **six au plus tenues à la fois** : les plus proches du joueur. Sinon la place perdrait ses passants. Quatre des huit vivent hors de la place, dans des lieux chargés à l'approche. Les emplacements viennent du code et n'ont pas été regardés dans le jeu.
+Quatorze personnes en tout, mais **chacune à son poste** (T932, 30 décembre : à six places partagées, un sur deux manquait à l'arrivée). La place y perd des passants (21 au lieu de 29). Quatre des huit vivent hors de la place, dans des lieux chargés à l'approche. Les emplacements viennent du code et n'ont pas été regardés dans le jeu.
 
 ### La gardienne qui vient de laver (T865) : rue Royale, première porte cochère
 
@@ -259,8 +259,8 @@ Trouvé en route :
 - **B1234** (fait, 29 décembre) : le taxi, à 1,5 m de sa voiture, ne la retient plus tant qu'il se tient debout hors de sa carrosserie ; prise, elle revient comme les autres et il garde sa note. Reproduit avant de corriger (`caractere-taxi-place.test.ts`).
 - **B1238** : file des crêpes, défaut ancien vu à T856d : la tête et le second peuvent se croiser (le second debout entre la tête et le comptoir, à sa propre place) et se bloquer pour de bon ; vu avec le joueur tenu 2,8 m en retrait, 3 graines sur 80 (8, 20, 75) servent 15 crêpes ou moins en 10 min.
 - **B1343** : les conduites ne voient ni les joueurs des autres téléphones ni votre auto garée (`Entree` n'a que le joueur local) : le cycliste ne freine pas devant eux.
-- **B1366** : le trépied de l'influenceur se renverse devant vous, un promeneur ou une auto, mais la foule de fond et les joueurs des autres téléphones le traversent encore.
-- **T932** (relecture du 30 déc.) : dix personnages de la place pour six rangs, et un poste ne paraît que caché, à plus de 60 m du joueur. En marchant droit vers chacun, un sur deux manquait (50 arrivées sur 108), dont le cycliste, le touriste et le voiturier ; un trépied sans influenceur reste dessiné et se traverse.
+- **B1366** : le trépied de l'influenceur se renverse devant vous, un promeneur ou une auto, la foule de fond s'en écarte (T932) ; les joueurs des autres téléphones le traversent encore.
+- **T932** (fait, 30 décembre) : un rang par personnage ; voir `comportements.md`, « Caractères ». Limite : moins de passants ordinaires sur la place (21 sur 36, 29 avant), et la file des crêpes sert un tiers de moins.
 - **T933** (même relecture) : à la caméra du jeu, le doigt sur les lunettes de la dame du banc, les gestes de l'agent et le comptage de la dame aux pigeons ne se lisent pas ; seules leurs bulles se lisent.
 
 ## 7. Sources sur Paris
