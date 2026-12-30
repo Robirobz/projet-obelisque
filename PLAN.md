@@ -23,14 +23,14 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 
 | ID | Task | Status | Owner | Notes |
 |---|---|---|---|---|
-| T821 | Louvre to Notre-Dame (owner, 29 Dec): five chained places, by car along the quay, on foot from the cour Carrée | doing | orchestrator | Rows `rue:` below. `ZONES_PROTO` 17 needed, so closed online until the server is redeployed by hand |
+| T821 | Louvre to Notre-Dame (owner, 29 Dec): five chained places, by car along the quay, on foot from the cour Carrée | doing | orchestrator | Rows `rue:` below. `ZONES_PROTO` 19 needed, so closed online until the server is redeployed by hand |
 | T822 | `arts`: quai, pont des Arts | review | builder | v12, porte est ouverte (T824) ; `details-arts.md` |
-| T824 | `pontneuf`: Pont Neuf, place Dauphine | review | builder | v9, en jeu ; raccords faits, à relire : `lieux/pontneuf.md` |
-| T825 | `orfevres`: quai des Orfèvres, Palais, Sainte-Chapelle | review | builder | v8, en jeu ; raccord (i) fait ; reste (ii), `notredame` |
+| T824 | `pontneuf`: Pont Neuf, place Dauphine | review | builder | v10, en jeu ; raccords faits, à relire : `lieux/pontneuf.md` |
+| T825 | `orfevres`: quai des Orfèvres, Palais, Sainte-Chapelle | review | builder | v9, en jeu ; raccord (i) fait ; reste (ii), `notredame` |
 | T826 | `notredame` | review | builder | v9, hors jeu, reste shops, raccord |
 | T823 | `colonnade`: Colonnade, place du Louvre | review | builder | v11, en jeu, relue, corrigée ; reste porte sud ; image et iPhone non mesurés : `docs/lieux/colonnade.md` |
-| T788 | Raccord 1, place et `bourbon` : ouvert et relu ; corrections faites (caméra aux grilles, bassin, haie ouest), paquet v10 | review | builder-visual | Reste : `esplanade`, `invalides`. iPhone et rendu non vérifiés. `docs/lieux/bourbon.md` |
-| T783, T785, T787 | **Concorde → Invalides** : `docs/details-{bourbon,esplanade,invalides}.md` | review | builder-visual | |
+| T789 | Raccord 2, `esplanade` (ouverte, relue) → `invalides` | review | builder | Serveur niveau 17 à redéployer. Reste `invalides` (niveau 20) |
+| T783, T785, T787 | **Concorde → Invalides** : `docs/details-{bourbon,esplanade,invalides}.md` | review | builder-visual | `invalides` dessiné, fermé |
 | T800–T806 | **Grands Boulevards, Opéra to République** (owner, 29 Dec): seven chained places, drafts done; state, order and backlog (B1200–B1218): `docs/lieux/grands-boulevards.md` | doing | | |
 | T846, T847 | `capucines` shops check; `montmartre` drawing 1 | doing | builder | B1222–B1225 |
 | B1160 | Grand Prix, review of PR #349 | review | builder | Merged; not seen on iPhone; detail: `PLAN-archive.md`, `PROGRESS.md` |
@@ -52,11 +52,11 @@ One row per street being built, kept by its own branch (owner, 28 Dec). Read eve
 | Rue | Branche | Fait | Portes (x ; y) et raccord | Touche aussi |
 |---|---|---|---|---|
 | rue:arts (quai François-Mitterrand, pont des Arts) | `claude/brave-brown-jrwdkw` | en jeu (v12) | `galerie` → `arts` (1110,5 ; -145,7) n (0,994 ; 0,11), voitures ; `arts` → `pontneuf` (1500 ; -63,6) n (0,9672 ; 0,2541) | `galerie`, `louvre` |
-| rue:colonnade (Colonnade, place du Louvre) | `claude/brave-brown-jrwdkw` | en jeu (v10) | `carree` → `colonnade` (1464,6 ; 53,19) n (0,99305 ; 0,11771), à pied ; `colonnade`, sud vers `pontneuf` (1549,1 ; -36,4) n (0,118 ; -0,993) | `carree` |
-| rue:pontneuf (quai du Louvre, Pont Neuf, Vert-Galant, place Dauphine) | `claude/brave-brown-jrwdkw` | en jeu (v9) | `pontneuf` → `orfevres` (1850 ; -271) n (0,886 ; -0,463) | `arts` |
-| rue:orfevres (quai des Orfèvres, Palais, Sainte-Chapelle) | `claude/brave-brown-jrwdkw` | hors jeu | `orfevres` → `notredame` à aligner (2270 ; -360,4 d'un côté, 2262 ; -360,2 de l'autre) |  |
+| rue:colonnade (Colonnade, place du Louvre) | `claude/brave-brown-jrwdkw` | en jeu (v11) | `carree` → `colonnade` (1464,6 ; 53,19) n (0,99305 ; 0,11771), à pied ; `colonnade`, sud vers `pontneuf` (1549,1 ; -36,4) n (0,118 ; -0,993) | `carree` |
+| rue:pontneuf (quai du Louvre, Pont Neuf, Vert-Galant, place Dauphine) | `claude/brave-brown-jrwdkw` | en jeu (v10) | `pontneuf` → `orfevres` (1850 ; -271) n (0,886 ; -0,463) | `arts` |
+| rue:orfevres (quai des Orfèvres, Palais, Sainte-Chapelle) | `claude/brave-brown-jrwdkw` | en jeu (v9) | `orfevres` → `notredame` à aligner (2270 ; -360,4 d'un côté, 2262 ; -360,2 de l'autre) |  |
 | rue:notredame (parvis et cathédrale) | `claude/brave-brown-jrwdkw` | hors jeu | voir `rue:orfevres` |  |
-| rue:bourbon, esplanade, invalides | `claude/eloquent-hopper-iaxbkq` | T783 | sud | `rive-loin` |
+| rue:bourbon, esplanade, invalides | `claude/eloquent-hopper-iaxbkq` | T789 | sud | `rive-loin` |
 | rue:capucines | `claude/peaceful-carson-rl6lf8` | dessin 1 fait | `garnier` → `capucines` (507 ; 893), n (0,76 ; 0,65), voitures | `garnier` |
 | rue:montmartre | `claude/peaceful-carson-rl6lf8` | relevé et brouillon | `capucines` → `montmartre` (783 ; 1126), n (0,76 ; 0,65), voitures |  |
 | rue:poissonniere | `claude/peaceful-carson-rl6lf8` | relevé et brouillon | `montmartre` → `poissonniere` (1109 ; 1291), n (0,977 ; 0,211), voitures |  |
@@ -71,6 +71,8 @@ Closed rows, each with its reason: "Backlog clos" in `PLAN-archive.md`.
 
 | ID | Idea |
 |---|---|
+| B1262 | (T789) `invalides`, galerie est : arrêt contre un angle (`docs/details-invalides.md`) |
+| B1272 | `limite.py` jette en silence le sol après la dernière marche de `sol` |
 | B1178 | (T702) The Grand Prix board restarted empty: the track went from 3,831 to 3,827 m, so its name changed (`shared/records.ts`). Old times stay stored, not shown. The online server still lists `gp-3831-2741` only (29 Dec): new laps stay queued on the phone until it is redeployed. Owner (29 Dec): he will redeploy the server himself, later. |
 | B1157 | (T703) Rond-Point: background buildings (front near y -118) stand over the real gardens and hide the Grand Palais court and Palais d'Antin; open them, then give Antin its relief |
 | B1110 | `#recharge` (index.html) gives the whole page 60 s: a slow but live network can never reload; count time without bytes, as T754 did for jumps |
@@ -343,15 +345,15 @@ Owner, 23 Dec: everything about multiplayer and the server deployment is for lat
 | B1314 | (T892) `caches.py` with `vus_de` still culls walls hidden only by the place's own closed ends (`coupes`), undrawn once that gate is open: judge each gate state; recheck the other places with a `caches.txt` | todo |
 | B1310 | (T890) `opera`'s far view of rue La Fayette still runs within 1.2 m of `opera`'s own fronts north of the crossroads (408–472 ; 1160–1208): duplicate to drop with `ecarter`? | todo |
 | B1311 | (T890) `lieu.py opera --releve` fails (`releve_de: haussmann` has no `osm_bbox`); `tools/map/releves.py haussmann --dossier tools/map/data --fetch` works | todo |
-| B1320 | (T900) HD floors at z 0.10 can mix with the street ground under the buildings; varnished fascia under an awning mirrors the sky: both fixed in `tronchet`, other HD addresses not checked | todo |
+| B1320 | (T900) HD floors at z 0.10 can mix with the street ground under the buildings; varnished fascia under an awning mirrors the sky: both fixed in `tronchet`, other addresses not checked | todo |
 | B1325 | (T901) `havre`, `marceau`: about 1 cm between the top of the HD front (3.45) and the wall above (3.461) (computed) | todo |
-| B1385 | (T901) `bijoux` interior: large plain blue panel (Pierre Cuvex) hides half the room; for `builder-interieur` | todo |
 | B1398 | map: Place Vendôme flips twice at scale 0.09 | todo |
 | B1397 | `passage.mjs` `libre` ignores box and long solids | todo |
+| B1385 | (T901) `bijoux` interior: plain blue panel (Pierre Cuvex) hides half the room; for `builder-interieur` | todo |
+| B1323 | (T901) `voiles` (`etalages_pres.py`) paints dark windows as a glass reflection: square dark patches on light walls at 3 m. `tronchet` passes `fenetre=REFLET`; other HD places keep them | todo |
+| B1324 | (T901) One-pixel hole at the top corner of the simple fronts of Saint Jamais, Centrale and Croizel (`tronchet`), already in v25 (place recipe) | todo |
 | B1382 | (T934) Thin N in EDENNE and LAND&DONKEYS (HD): `francs='N'` | todo |
 | B1383 | (T934) Open cornice ends show sky in other places: `style.flancs` at next rebuild | todo |
 | B1381 | (T931) rue Tronchet: doubled wood faces around the doors of the first six HD shops, to check on a picture | todo |
-| B1323 | (T901) `voiles` (`etalages_pres.py`) paints dark windows as a glass reflection: square dark patches on light walls at 3 m. `tronchet` passes `fenetre=REFLET`; the other HD places keep the dark ones | todo |
-| B1324 | (T901) One-pixel hole at the top corner of the simple fronts of Saint Jamais, Centrale and Croizel (`tronchet`), already there in v25 (place recipe) | todo |
 | B1261 | (T855) Same trap, not checked: `elysees`, `georgev` and `pepiniere` removed hidden faces with their own eyes only, though their neighbours see them; redo their `caches.txt` with `vus_de` | todo |
 | B1260 | (T854) `opera`'s far view of rue La Fayette dates from `fayette` v16: rebuild `opera` to follow v17 (+1,808 triangles, +10 KB) and compare | todo |

@@ -9,14 +9,14 @@ Demande du propriétaire, 29 décembre 2026 : « mapper depuis le Louvre jusqu'�
 | T824 | 3. Pont et statue de près (v5) | fait, à relire |
 | T824 | 4. Arbres et vie (v6) ; quatre vraies devantures (v7) | fait, à relire |
 | T824 | Raccord à `arts` : (i) géométrie (v8), (ii) traversées, (iii) porte, voisins et docs (`arts` v12) | fait, à relire |
-| T825 | Raccord à `orfevres` (v9) | fait, à relire |
+| T825 | Raccord à `orfevres` (v9 ; v10 : pieds de deux bornes ôtés chez `colonnade`) | fait, à relire |
 
-## Ce qui est en jeu (v9)
+## Ce qui est en jeu (v10)
 
-- **Portes** : ouest (1500 ; -63,6), est (1850 ; -271). En ligne : serveur au niveau de `ZONES_PROTO`, à redéployer.
+- **Portes** : ouest (1500 ; -63,6), est (1850 ; -271). En ligne : serveur de niveau 19 (`ZONES_PROTO`), à redéployer.
 - **Carte** : « Pont Neuf », « Square du Vert-Galant », « Place Dauphine ». Crédits dans `README.md`.
 - **Praticable** : quai, deux bras, vingt demi-lunes, terre-plein, place et sa rue d'entrée. Le parapet arrête au-dessus de l'eau, du square et des escaliers ; la grille devant la statue.
-- **Paquet** : 55 494 triangles au pire (plafond 55 500, plus de marge), 33 appels, 1 285 244 octets.
+- **Paquet** : 55 494 triangles au pire (plafond 55 500, plus de marge), 33 appels, 1 285 032 octets.
 
 ## Décisions
 

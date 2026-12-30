@@ -1,6 +1,6 @@
 # Orfèvres : de la sortie du Pont Neuf au parvis (T825, en jeu depuis la v8)
 
-29 déc. 2026. Lieu `orfevres`, en jeu, parent `pontneuf`, serveur 17. Repère du jeu en mètres (obélisque, x est, y nord, tourné de 25,8°). « OSM » : OpenStreetMap ; « Ville » : données de la Ville de Paris ; « (s) » : supposé ; le reste mesuré sur ces données.
+29 déc. 2026. Lieu `orfevres`, en jeu, parent `pontneuf`, serveur de niveau 19. Repère du jeu en mètres (obélisque, x est, y nord, tourné de 25,8°). « OSM » : OpenStreetMap ; « Ville » : données de la Ville de Paris ; « (s) » : supposé ; le reste mesuré sur ces données.
 
 ## Portes (milieu de chaussée)
 - **Ouest**, quai des Orfèvres : (1850 ; -271), normale (0,8863 ; -0,4631), la même des deux côtés. Le quai commence au Pont Neuf, (1748 ; -218,6) : jusqu'à la porte, il est à `pontneuf`.
@@ -72,11 +72,12 @@ Pierre #736a5c, pavillon gris #626157, toit de la chapelle #808483, flèche #5c6
 - Piège : le solide `zone-table` veut dire « table sous parasol », la caméra efface ce qui est dessus ; une table nue est un `zone-gueridon`.
 - Faible : à contre-jour, les couronnes vues du boulevard sont sombres.
 
-## Raccord (i) avec `pontneuf` (30 déc., paquet v8, en jeu)
+## Raccord (i) avec `pontneuf` (30 déc., paquet v8 puis v9, en jeu)
 - **Ligne commune** [1910 ; -145,5] à [1848,9 ; -400] : au-delà, tout va dans des vues (`repli-volumes`, `repli-seine`, `repli-arbres`) éteintes quand `pontneuf` est montré. L'eau est coupée à x 1874, une nappe par côté. Le Palais entier reste ici (`labas` limité à y > -60).
 - **Maisons 13 à 17** du quai (ouest de la rue de Harlay) : à `pontneuf` ; ici ni murs de côté ni solide. Trois arceaux et un cycliste adossé qui gênaient à la jonction : ôtés ou déplacés.
 - **Porte est** : (2270 ; -360,4), normale (0,999 ; -0,034), laissée libre. `notredame` a déjà cette porte dans son `catalogue` ; (2262 ; -360,2) y est seulement l'origine de son dessin (`style.repere`). Garder 2270.
-- **Budget** : 40 171 triangles au pire (43 402), 36 appels (33), 1 084 416 octets (1 132 788).
+- **Bout est (v9)** : barrière dessinée `fermee-notredame` (`style.fermees`), tant que `notredame` n'est pas en jeu. Avant, `chez_voisin` avait ôté le haut de la barrière et laissé ses pieds. À l'ouverture : `enfant: 1`, et la placer 1,2 m après la porte.
+- **Budget** : 40 245 triangles au pire (43 402), 37 appels (33), 1 085 912 octets (1 132 788).
 - **Faible à l'image** : un grand pignon pâle et nu à gauche de la rue, vu de la porte.
 
 ## À dessiner à la main (vu du brouillon ; 1 à 5 faits, 6 en volume)

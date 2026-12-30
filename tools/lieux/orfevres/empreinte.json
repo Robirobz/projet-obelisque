@@ -1,6 +1,6 @@
 {
  "paquet": {
-  "version": 8,
+  "version": 9,
   "constructeur": "brouillon",
   "releve": {
    "bbox": [
@@ -5763,8 +5763,21 @@
       -30
      ]
     }
+   ],
+   "fermees": [
+    {
+     "nom": "notredame",
+     "x": 2271.165,
+     "y": -361.15,
+     "nx": 0.9986,
+     "ny": -0.0527,
+     "barriere": [
+      -3.4,
+      3.4
+     ]
+    }
    ]
   }
  },
- "sha256": "4436a7cc5815ee965c9753c5df013788b05f8c3ae3aea4b02ff10c2deb42c76f"
+ "sha256": "a3771a2ef1b1712e8ef7d761f11f60d9a93bb601f62a7d7d13af8e39cc2b6c05"
 }

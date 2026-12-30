@@ -18,8 +18,8 @@ const centres = m => { const p = m.att.position.a, L = []; for (let i = 0; i < m
 const est = ([x, y]) => x - (1910 + (y + 145.5) * (1910 - 1848.9) / (400 - 145.5));
 
 describe('raccord pontneuf – orfevres (T825)', () => {
-  it('une porte de normale unitaire, enfant de `pontneuf`, au niveau 17', () => {
-    expect([q.parent, q.proto, q.x, q.y]).toEqual(['pontneuf', 17, 1850, -271]); expect(Math.hypot(q.nx, q.ny)).toBeCloseTo(1, 4);
+  it('une porte de normale unitaire, enfant de `pontneuf`, au niveau 19', () => {
+    expect([q.parent, q.proto, q.x, q.y]).toEqual(['pontneuf', 19, 1850, -271]); expect(Math.hypot(q.nx, q.ny)).toBeCloseTo(1, 4);
   });
   it('la barrière se dresse 1,2 m après la porte, en travers du quai', () => {
     const p = maille(P, 'porte-orfevres').att.position.a, U = [], V = [];
@@ -33,6 +33,11 @@ describe('raccord pontneuf – orfevres (T825)', () => {
     const vues = (z, pre) => z.paquet.mailles.map(m => m.nom).filter(n => n.startsWith(pre));
     expect(vues(P, 'loin-orfevres-').length).toBe(2); for (const n of vues(P, 'loin-orfevres-')) expect(q.remplace).toContain(`zone-pontneuf-${n}`);
     expect(vues(O, 'repli-').length).toBe(2); for (const n of vues(O, 'repli-')) expect(q.repli).toContain(n);
+  });
+  it('le bout est, vers `notredame` : une barrière entière, et aucun pied de meuble resté seul au-delà', () => {
+    const p = O.paquet.mailles.find(m => /^(fermee|porte)-notredame$/.test(m.nom)).att.position.a, h = [], y = []; for (let i = 0; i < p.length; i += 3) { h.push(p[i + 1]); y.push(-p[i + 2]); }
+    expect(Math.max(...h)).toBeGreaterThan(0.9); expect(Math.min(...h)).toBeLessThan(0.1); expect(Math.min(...y)).toBeLessThan(-364); expect(Math.max(...y)).toBeGreaterThan(-358.4);
+    expect(O.paquet.mailles.filter(m => m.nom.startsWith('orfevres-mobilier')).flatMap(centres).filter(c => c[0] > 2270.6)).toEqual([]);
   });
   it('`orfevres` éteint, `pontneuf` montre le Palais, la rive gauche et l\'eau jusqu\'au-delà de 2 080 m', () => {
     const V = centres(maille(P, 'loin-orfevres-volumes')), dans = (x0, x1, y0, y1, z) => V.some(c => c[0] > x0 && c[0] < x1 && c[1] > y0 && c[1] < y1 && c[2] > z);

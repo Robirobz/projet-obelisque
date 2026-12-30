@@ -1541,7 +1541,7 @@
     "octetsMax": 2097152,
     "fermeture": "grille",
     "porte": -1,
-    "proto": 2,
+    "proto": 19,
     "x": 2270.0,
     "y": -360.4,
     "nx": 0.99942,

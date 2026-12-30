@@ -2,7 +2,7 @@
   "//": "T825 : quai des Orfèvres, boulevard du Palais, pont Saint-Michel et quai du Marché-Neuf (docs/details-orfevres.md). Porte ouest (1850 ; -271), n (0,8863 ; -0,4631), celle de `pontneuf` ; taillés à la même ligne (`style.partage`) ; porte est vers `notredame` : (2270 ; -360,4), n (0,999 ; -0,034). Volumes, façades, Sainte-Chapelle, boutiques, arbres et vie faits (`style.fleuve`, `commun/palais_cite.py`, `commun/numeros/`, `commun/vie_cite.py`).",
   "rang": 63,
   "paquet": {
-    "version": 8,
+    "version": 9,
     "constructeur": "brouillon",
     "releve": {
       "bbox": [
@@ -5765,6 +5765,19 @@
             -30
           ]
         }
+      ],
+      "fermees": [
+        {
+          "nom": "notredame",
+          "x": 2271.165,
+          "y": -361.15,
+          "nx": 0.9986,
+          "ny": -0.0527,
+          "barriere": [
+            -3.4,
+            3.4
+          ]
+        }
       ]
     }
   },
@@ -5772,7 +5785,7 @@
     "octetsMax": 2097152,
     "fermeture": "barriere",
     "porte": -2,
-    "proto": 17,
+    "proto": 19,
     "x": 1850.0,
     "y": -271.0,
     "nx": 0.8863,
