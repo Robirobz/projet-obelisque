@@ -32,11 +32,11 @@ import math, collections, pres_auto as PA, pres_paquets as PP, annexe as AN, fic
 V = PA.releve('tronchet'); vrai = PA.Plan; sortie = {}
 def tri(n): d, _ = AN.lire(os.path.join(fiches.SORTIE, fiches.nom_metier(n, fiches.metiers()[n]['version']))); return {m['nom']: m['idx'][1] // 3 for m in d['mailles']}
 class Muet:
-    def eteindre(s, l, m=()): return l
+    def eteindre(s, l, m=(), i=()): return l
 def poser(cle, metier, genre, k):
     v = V[cle]; p = PA.entree(cle, metier, v, k); a, b = PP.coins(p); plans = []
     PA.Plan = lambda *q: plans.append(vrai(*q)) or plans[-1]
-    A = PA.recette(p, v, a, b, T[metier], genre, Muet()); return {'essais': len(plans) // 2, 'tri': sum(len(f[0]) - 2 for f in A.F), 'L': A.L, 'poses': dict(collections.Counter(q[0] for q in A.poses))}
+    A = PA.recette(p, v, a, b, T[metier], genre, Muet()); return {'essais': int(len(plans) / 2), 'tri': sum(len(f[0]) - 2 for f in A.F), 'L': A.L, 'poses': dict(collections.Counter(q[0] for q in A.poses))}
 T = {n: tri(n) for n in ('cafe', 'restaurant')}
 print(json.dumps({'range': {**{c: G.ranger(V[c])[:2] for c in ('temple', 'bout-marmite')}, 'cantine': G.ranger({'boutique': 'rizroule', 'commerce': 'cafe'})[0]}, 'cafe': [poser('temple', 'cafe', 'cafe', k) for k in range(2)], 'genres': {g: poser('bout-marmite', 'restaurant', g, 0) for g in ('bistrot', 'brasserie', 'soignee')}}))`);
     expect(r.range).toMatchObject({ temple: ['cafe', 'cafe'], 'bout-marmite': ['restaurant', 'brasserie'] }); expect(r.range.cantine).not.toBe('cafe');      // une cantine asiatique n'est pas un café
@@ -58,5 +58,22 @@ import pres_auto as PA
 E = PA.Eclats.__new__(PA.Eclats); E.piece = lambda n, s, d, z, a: 9 if abs(s) < 0.1 and abs(d) < 0.1 else 0
 print(json.dumps([E.eteindre([('cadre', 0, 0, 1, a)], ('cadre',))[0][1:3] for a in (90, 0)] + [E.eteindre([('pied', 0, 0, 1, 90)], ('cadre',))[0][1:3]]))`);
     expect(r[0][0]).toBeCloseTo(0); expect(r[0][1]).toBeLessThan(0); expect(r[1][1]).toBeCloseTo(0); expect(r[1][0]).not.toBe(0); expect(r[2]).not.toEqual([0, 0]);
+  });
+  it('une pièce poussée dans sa voisine change de place, et la vitrine passe', () => {
+    const r = lancer(`
+import pres_auto as PA
+E = PA.Eclats.__new__(PA.Eclats); E.piece = lambda n, s, d, z, a: 9 if n == 'epices' and abs(s) < 0.03 and abs(d) < 0.03 else 0
+l = [('couvert', 0.3, 0, 1, 0), ('epices', 0, 0, 1, 0)]; un = E.eteindre(l)[1][1:3]; deux = E.eteindre(l, (), {(1, round(un[0], 3), round(un[1], 3))})[1][1:3]
+print(json.dumps([[float(x) for x in un], [float(x) for x in deux]]))`);
+    expect(r[0]).not.toEqual([0, 0]); expect(r[1]).not.toEqual([0, 0]); expect(r[1]).not.toEqual(r[0]);
+  });
+  it('le décor de la devanture simple oublié dans une pièce est nommé, pas celui qu\'on ôte', () => {
+    const r = lancer(`
+import numpy as np, pres_auto as PA
+R = {'zinc': (np.array([0.0, 0.0]), np.array([1.0, 0.0]), np.array([0.0, 1.0]), 4.0, 2.8)}      # la rue est vers +y : la pièce, vers -y
+P = lambda d: np.array([[1.0, 1.0, -d], [1.4, 1.0, -d], [1.2, 1.5, -d]]); I = np.array([[0, 1, 2]]); vide = I[:0]
+l = [('x-boutiques-soleil', P(-0.3), I, []), ('x-boutiques-ombre', P(-0.3), I, []), ('x-mobilier1', P(0.6), I, []), ('x-mobilier2', P(-0.3), vide, [['pres/zinc', I]]), ('x-murs', P(-0.3), I, [])]
+print(json.dumps(PA.oubliees(l, R, {'x-boutiques-ombre'})))`);
+    expect(r).toEqual({ 'x-boutiques-soleil': ['zinc'] });
   });
 });

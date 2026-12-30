@@ -111,6 +111,20 @@ def intrus(nom, vues):
             for cle, r in R.items():
                 if perces(au_mur(T, r), r[3], r[4]).any() and autre not in trouves.setdefault(cle, []): trouves[cle].append(autre)
     return {c: l for c, l in trouves.items() if l}
+def oubliees(mailles, R, siens):
+    """{maille: [clés]} : le décor de la devanture simple qui resterait debout dans une pièce, faute d'être dans `entiers`. `mailles` : [(nom, sommets, triangles gardés, [[clé, triangles]])]."""
+    trouves = {}
+    for nom, P, tete, l in mailles:
+        if nom in siens or not ('-boutiques-' in nom or '-mobilier' in nom): continue
+        for cle, r in R.items():
+            c = au_mur(P[np.concatenate([tete, *(i for k, i in l if k != 'pres/' + cle)])], r).mean(1)
+            if ((c[:, 0] > 0.15) & (c[:, 0] < r[3] - 0.15) & (c[:, 1] < -0.1) & (c[:, 1] > 0.1 - PROF) & (c[:, 2] > 0.4) & (c[:, 2] < 2.4)).any(): trouves.setdefault(nom, []).append(cle)
+    return trouves
+def oubliees_du_lieu(nom, vues):
+    import annexe as AN
+    fiche = fiches.fiches()[nom]; doc, b = AN.lire(os.path.join(fiches.SORTIE, fiches.nom_paquet(nom, fiche))); l = []
+    for m in dessinees(doc): A, I = tableaux(m, b); l.append((m['nom'], A['position'][:, :3], *bouts(m, I)))
+    return oubliees(l, pieces(nom, vues), {*fiche['paquet']['pres_coupe']['entiers']})
 def ouvrir_maille(m, b, salles):
     """Taille au bord de chaque pièce les murs qui la traversent, et range ce qui est dedans sous la clé de `salles` [(clé, pièce)] ; un bout déjà rangé le reste. Rend (attributs, indices), ou None si rien ne traverse."""
     import pres_paquets as PP
@@ -211,9 +225,10 @@ class Eclats:
     def piece(self, nom, s, d, z, angle):
         P, N, uv = self.pieces[nom]; c, w = math.cos(math.radians(angle)), math.sin(math.radians(angle)); tourne = lambda V: np.stack([V[:, 0] * c + V[:, 2] * w, V[:, 1], V[:, 2] * c - V[:, 0] * w], 1)
         return float(self.pire(tourne(P) + (s, z, d), tourne(N) * self.sens, uv).max(initial=0))
-    def eteindre(self, l, murales=()):
-        """La garniture sans étoile : la pièce fautive est poussée, au plus près, le long de la rue ou vers le fond ; une pièce accrochée glisse le long de son mur, sans le quitter."""
-        pas = sorted([(x, y) for x in np.arange(-0.24, 0.25, 0.04) for y in (0, -0.06, -0.12)], key=lambda q: math.hypot(*q)); return [(n, *min(((s + x, d + y) for x, y in pas if (n not in murales or abs(x * math.cos(math.radians(a - 90)) + y * math.sin(math.radians(a - 90))) < 1e-6) and self.piece(n, s + x, d + y, z, a) < ECLAT), key=lambda q: math.hypot(q[0] - s, q[1] - d), default=(s, d)), z, a) for n, s, d, z, a in l]
+    def eteindre(self, l, murales=(), interdits=()):
+        """La garniture sans étoile : la pièce fautive est poussée, au plus près, le long de la rue ou vers le fond ; une pièce accrochée glisse le long de son mur, sans le quitter.
+        `interdits` {(rang, x, y)} : les places où la sonde l'a déjà vue entrer dans une voisine."""
+        pas = sorted([(x, y) for x in np.arange(-0.24, 0.25, 0.04) for y in (0, -0.06, -0.12)], key=lambda q: math.hypot(*q)); return [(n, *min(((s + x, d + y) for x, y in pas if (n not in murales or abs(x * math.cos(math.radians(a - 90)) + y * math.sin(math.radians(a - 90))) < 1e-6) and (i, round(s + x, 3), round(d + y, 3)) not in interdits and self.piece(n, s + x, d + y, z, a) < ECLAT), key=lambda q: math.hypot(q[0] - s, q[1] - d), default=(s, d)), z, a) for i, (n, s, d, z, a) in enumerate(l)]
 
 
 # ---------------------------------------------------------------- le châssis, aux teintes de la boutique simple
@@ -240,16 +255,22 @@ def recette(p, v, a, b, tri, genre, eclats):
     """L'atelier de cette boutique, garni, vérifié par la sonde du métier ; une garniture qui traverse, flotte ou barre la porte laisse la place à la suivante."""
     import sonde_metier
     base = lambda lampes, M: Atelier(p['cle'], a, b, {}, teintes(v), lampes, M.AMBIANCE, M.CHAUD, metier=M.palette(), taille=(512, 32), y0=0, libres=()); fautes = []
-    for essai in range(ESSAIS):
-        reste = TRI_MAX
-        for tour in range(2):                                                       # le premier tour dit ce que coûtent la salle et le châssis
-            P = Plan(v, p['variante'] + 4 * essai, genre, tri, reste); M, bat, lampes, meuble = garnitures()[p['metier']].garnir(P); A = base(lampes, M); bat(A)
-            if meuble:
-                with A.dedans():
-                    A.part = 'estrade'; [(A.bloc(x, y, -0.95, -0.06, P.Z - 0.05, P.Z, meuble, 'ha', 0.7), A.pan(x, y, SOL, P.Z - 0.05, -0.95, meuble, dos=True)) for x, y in v['baies']]
-            chassis(A, v); reste = TRI_MAX - sum(len(f[0]) - 2 for f in A.F)
-        M.poser(A, eclats.eteindre(debout(P.mis), getattr(M, 'MURALES', ()))); vus = sonde_metier.sonder(M, A, [v['porte']] if v['porte'] else []); fautes.append(vus)
-        if not vus: return A
+    for essai, tours in [(e, n) for n in (1, 12) for e in range(ESSAIS)]:            # les six d'abord telles quelles : une boutique déjà posée sort identique
+        interdits = set()
+        for _ in range(tours):                                                      # puis en changeant de place la pièce que l'éclat a poussée dans sa voisine (une salière dans l'assiette, T1048)
+            reste = TRI_MAX
+            for tour in range(2):                                                   # le premier tour dit ce que coûtent la salle et le châssis
+                P = Plan(v, p['variante'] + 4 * essai, genre, tri, reste); M, bat, lampes, meuble = garnitures()[p['metier']].garnir(P); A = base(lampes, M); bat(A)
+                if meuble:
+                    with A.dedans():
+                        A.part = 'estrade'; [(A.bloc(x, y, -0.95, -0.06, P.Z - 0.05, P.Z, meuble, 'ha', 0.7), A.pan(x, y, SOL, P.Z - 0.05, -0.95, meuble, dos=True)) for x, y in v['baies']]
+                chassis(A, v); reste = TRI_MAX - sum(len(f[0]) - 2 for f in A.F)
+            avant = debout(P.mis); mises = eclats.eteindre(avant, getattr(M, 'MURALES', ()), interdits); M.poser(A, mises); vus = sonde_metier.sonder(M, A, [v['porte']] if v['porte'] else [])
+            if not vus: return A
+            neufs = {(i, round(b[1], 3), round(b[2], 3)) for i, (a_, b) in enumerate(zip(avant, mises)) if tuple(a_[1:3]) != tuple(b[1:3]) and any('%s (%.2f, %.2f, %.2f)' % tuple(b[:4]) in f for f in vus)} - interdits
+            if not neufs: break
+            interdits |= neufs
+        fautes.append(vus)
     raise Refus('%s : aucune garniture ne passe la sonde : %s' % (p['cle'], fautes[-1][:4]))
 
 
@@ -299,6 +320,7 @@ def batir(nom):
     lieu = time.time(); vues = {c: v for c, v in releve(nom).items() if c in {p['cle'] for p in l}}
     for n in sorted({n for q in intrus(nom, vues).values() for n in q} - {nom}): PP.construire(n, paquets=False) if fiches.fiches()[n]['paquet'].get('pres') else ouvrir_lieu(n)
     fiches.generer(); fiches.empreinte(nom, fiches.fiches()[nom]); print('%s : %d boutiques auto en %.0f s (métiers %.0f s, coupe du lieu %.0f s, murs des voisins %.0f s)' % (nom, len(l), fin - milieu, milieu - debut, lieu - fin, time.time() - lieu))
+    for n, c in oubliees_du_lieu(nom, vues).items(): print('ATTENTION : « %s » garde du décor de la devanture simple dans %s : à ajouter à `pres_coupe.entiers`' % (n, ', '.join(c)))
     if (reste := intrus(nom, vues)): raise SystemExit('un mur caché traverse encore : %s' % reste)
 
 
