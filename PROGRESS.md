@@ -11196,3 +11196,5 @@ Huit points de relecture repris d'un coup ; décisions et budget dans `docs/deta
 - **Bâti chez soi** (`tools/lieux/commun/essai.py`) : `lieu.py amsterdam --essai` 90 s, 7 fichiers changés, `--remettre` rend un `git status` vide. Copie gardée dans le dossier Git de l'arbre : un bâti tué se remet aussi, un second essai repart de l'état d'avant le premier.
 - **Paquet** : aucun fichier publié ne change ; `amsterdam` bâti de la base et de la branche, même contenu. Les deux diffèrent de la v18 publiée (647 → 649 triangles de volumes, B1511). Photo d'écorce refusée (403) : l'outil reprend la tuile du paquet `royale`, identique à celle de la v18.
 - Non lancés : vitest entier, tout essai de rendu.
+
+- T1042 (30 déc.) : devanture du 8, rue d’Amsterdam (« okapi ») livrée, lieu `amsterdam` v19 (1 626 840 octets sur 2 097 152) ; vue au jeu bâti dans le conteneur, pas sur iPhone, aucun test de rendu.
