@@ -158,6 +158,66 @@ export const INTERIEUR_CARDINET = {
   zMax: 1.8,
 } as const;
 
+/** Limites et cinématique de la marche à pied dans le couloir central des 3 voitures pendant le trajet. */
+export const MARCHE_RAME = {
+  dxMax: 0.62,
+  dyMin: 1.85,
+  dyMax: RAME_V2.longueur - 1.85,
+  vitesse: 3.2,
+  accel: 18,
+  rot: 10,
+} as const;
+
+export interface EtatMarcheRame {
+  /** Décalage transversal depuis l'axe de la voie (m). */
+  dx: number;
+  /** Décalage longitudinal depuis le nez sud `y0` de la rame (m). */
+  dy: number;
+  /** Vitesse locale transversale (m/s). */
+  vx: number;
+  /** Vitesse locale longitudinale (m/s). */
+  vy: number;
+  /** Cap local dans le repère de la rame (0 = +x local, π/2 = +y local). */
+  capLocal: number;
+}
+
+/** Convertit un cap local dans la rame en cap monde pour le repère de gare donné. */
+export function capMondeRame(o: RepereGare, capLocal: number): number {
+  return Math.atan2(o.sa, o.ca) + capLocal;
+}
+
+/** Fait avancer le joueur d'un pas dans le repère local de la rame en mouvement, borné au couloir entre banquettes et cloisons. */
+export function pasMarcheRame(e: EtatMarcheRame, localMx: number, localMy: number, dt: number): void {
+  const norm = Math.hypot(localMx, localMy);
+  const scale = norm > 1 ? 1 / norm : 1;
+  const tx = localMx * scale * MARCHE_RAME.vitesse;
+  const ty = localMy * scale * MARCHE_RAME.vitesse;
+  const k = Math.min(1, MARCHE_RAME.accel * dt);
+  e.vx += (tx - e.vx) * k;
+  e.vy += (ty - e.vy) * k;
+  if (norm < 0.01 && Math.hypot(e.vx, e.vy) < 0.04) {
+    e.vx = 0;
+    e.vy = 0;
+  }
+
+  let nx = e.dx + e.vx * dt;
+  let ny = e.dy + e.vy * dt;
+  if (nx < -MARCHE_RAME.dxMax) { nx = -MARCHE_RAME.dxMax; if (e.vx < 0) e.vx = 0; }
+  else if (nx > MARCHE_RAME.dxMax) { nx = MARCHE_RAME.dxMax; if (e.vx > 0) e.vx = 0; }
+  if (ny < MARCHE_RAME.dyMin) { ny = MARCHE_RAME.dyMin; if (e.vy < 0) e.vy = 0; }
+  else if (ny > MARCHE_RAME.dyMax) { ny = MARCHE_RAME.dyMax; if (e.vy > 0) e.vy = 0; }
+  e.dx = nx;
+  e.dy = ny;
+
+  if (Math.hypot(e.vx, e.vy) > 0.15) {
+    const cible = Math.atan2(e.vy, e.vx);
+    let diff = cible - e.capLocal;
+    while (diff > Math.PI) diff -= Math.PI * 2;
+    while (diff < -Math.PI) diff += Math.PI * 2;
+    e.capLocal += diff * Math.min(1, MARCHE_RAME.rot * dt);
+  }
+}
+
 /** Vrai si le point monde `(wx, wy, z)` se trouve à l'intérieur de la rame voie 2 à Saint-Lazare. */
 export function dansRame(wx: number, wy: number, z: number = RAME_V2.zPlancher): boolean {
   if (z < INTERIEUR_V2.zMin) return false;
