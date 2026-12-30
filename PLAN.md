@@ -28,9 +28,7 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 | T824 | `pontneuf`: quai du Louvre, Pont Neuf, Vert-Galant, place Dauphine | review | builder | v7, hors jeu ; reste raccords : `details-pontneuf.md` |
 | T825 | `orfevres`: quai des Orfèvres, Palais, Sainte-Chapelle | review | builder | arbres et vie faits (v7), hors jeu ; reste raccord |
 | T826 | `notredame` | review | builder | v9, hors jeu, reste shops, raccord |
-| T825 | `orfevres`: quai des Orfèvres, Palais, Sainte-Chapelle | review | builder | étapes 1 à 4 faites (boutiques, v6), hors jeu ; reste raccord |
 | T823 | `colonnade`: Colonnade, place du Louvre | review | builder | v11, en jeu, relue, corrigée ; reste porte sud ; image et iPhone non mesurés : `docs/lieux/colonnade.md` |
-| T823 | `colonnade`: Colonnade, place du Louvre | review | builder | v10, en jeu ; relecture en cours ; reste porte sud ; image et iPhone non mesurés : `docs/lieux/colonnade.md` |
 | T788 | Raccord 1, place et `bourbon` : ouvert et relu ; corrections faites (caméra aux grilles, bassin, haie ouest), paquet v10 | review | builder-visual | Reste : `esplanade`, `invalides`. iPhone et rendu non vérifiés. `docs/lieux/bourbon.md` |
 | T783, T785, T787 | **Concorde → Invalides** : `docs/details-{bourbon,esplanade,invalides}.md` | review | builder-visual | |
 | T800–T806 | **Grands Boulevards, Opéra to République** (owner, 29 Dec): seven chained places, drafts done; state, order and backlog (B1200–B1218): `docs/lieux/grands-boulevards.md` | doing | | |
