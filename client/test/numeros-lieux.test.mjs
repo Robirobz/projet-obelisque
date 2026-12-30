@@ -367,7 +367,7 @@ from unittest.mock import MagicMock
 import numeros.palais_003 as N
 N.aplat = MagicMock()
 images, r = N.images(), {}
-for cle, l, nom in (('palais-6', 4.8, 'palais003-guerite'), ('palais-7', 3.2, 'palais003-nom')):
+for cle, l, nom in (('palais-6', 4.8, 'palais003-enseigne'), ('palais-7', 3.2, 'palais003-nom')):
     F = MagicMock(); F.t, F.n = (1.0, 0.0), (0.0, -1.0); F.q = lambda s, d, z: (s, d, z); F.R.uv.side_effect = lambda n, u0, u1, v0, v1: (u0, u1, v0, v1)
     N.FACADES[cle](F, 10.0, 10.0 + l, 3.45)
     r[cle] = dict(l=l, noms=[c.args[:4] for c in F.mur.call_args_list if c.args[5] == nom], px=images[nom][0].shape[1::-1], loin=cle in N.LOIN)
@@ -377,7 +377,7 @@ print(json.dumps(r))`;
     for (const { l, noms, px: [w, h], loin } of Object.values(lu(python(code, outils)))) {
       expect(loin).toBe(true); expect(noms.length).toBe(1);
       const [a, b, z0, z1] = noms[0];
-      // La guérite du café dépasse du tronçon de 0,72 m au plus.
+      // Le café dépasse du tronçon de 0,7 m de chaque côté.
       expect(a).toBeGreaterThanOrEqual(10 - 0.7); expect(b).toBeLessThanOrEqual(10 + l + 0.75); expect(z0).toBeGreaterThan(1.9);
       expect(w / (b - a)).toBeGreaterThan(80); expect((w / (b - a)) / (h / (z1 - z0))).toBeCloseTo(1, 1);
     }
@@ -440,7 +440,7 @@ for cle in N.FACADES:
             r['plaques'][nom] = dict(s=[P[0][0], P[1][0]], z=[P[0][2], P[3][2]], uv=uv, travee=[s0, s0 + 3.2, F.L], texels=[w / math.dist(P[0], P[1]), h / math.dist(P[0], P[3])])
 print(json.dumps(r))`;
 
-  it('les huit inscriptions se lisent à l\'endroit, sur leur devanture, nettes (80 texels par mètre) et sans étirement', () => {
+  it('les dix inscriptions se lisent à l\'endroit, sur leur devanture, nettes (80 texels par mètre) et sans étirement', () => {
     const { loin, plaques } = lu(python(code, outils));
     expect(loin).toBe(true);
     expect(Object.keys(plaques).sort()).toEqual(['angle', 'aperitivo', 'frange', 'nom', 'pasta', 'pizze', 'quai', 'service', 'stratto', 'trattoria']);
@@ -451,5 +451,9 @@ print(json.dumps(r))`;
       expect(s[0], nom).toBeGreaterThanOrEqual(['quai', 'pizze', 'pasta', 'trattoria', 'frange'].includes(nom) ? 0 : s0 - 0.8); expect(s[1], nom).toBeLessThanOrEqual(['quai', 'pizze', 'pasta', 'trattoria', 'frange'].includes(nom) ? s0 + 8.6 : Math.max(s1 + 0.8, L));
       expect(Math.min(h, v), nom).toBeGreaterThanOrEqual(80); expect(h / v, nom).toBeGreaterThan(0.8); expect(h / v, nom).toBeLessThan(1.25);
     }
+    // Sur le quai (photo) : PIZZE contre le bord gauche, PASTA un peu avant le milieu, TRATTORIA rentré depuis le bord droit.
+    const { pizze, pasta, trattoria } = plaques, droite = pizze.travee[0] + 8.55, milieu = (pasta.s[0] + pasta.s[1]) / 2 / droite;
+    expect(pizze.s[0]).toBeLessThan(0.2); expect(milieu).toBeGreaterThan(0.38); expect(milieu).toBeLessThan(0.48);
+    expect(droite - trattoria.s[1]).toBeGreaterThan(0.8); expect(trattoria.s[0]).toBeGreaterThan(pasta.s[1] + 0.5);
   });
 });

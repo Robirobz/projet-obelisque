@@ -10417,3 +10417,11 @@ Essais : `client/test/t788-traversee.test.mjs` (échoue avec le paquet v7 pour l
 - **Pierre** : `facade_dauphine.pierre_rez` repeint les cases `z_refend` et `z_enduit` pour ce lieu seul, puis rend les teintes d'origine, que `orfevres` partage. Premier ton trop jaune au soleil sur le pavillon, adouci.
 - Vues avant et après : `lieu.mjs --vue`, six poses ; appels 41 à 48 contre 40 à 47 ; triangles 76 092 à 95 129 contre 75 914 à 94 951. Sur la dernière prise, le pavillon est sous l'ombre d'un nuage du jeu (vérifié : d'une prise à l'autre, seule la feuille des devantures a changé dans le paquet).
 - Non fait : tests de rendu, temps d'image, vitest entier, iPhone.
+
+## T825 : `orfevres`, étape 4, assemblage des boutiques (30 décembre)
+
+- `palais_003`, `palais_005`, `palais_015` et `marche_neuf_006` entrent dans le paquet v6 ; seul lettrage et teintes repris, le 6 n'est pas touché.
+- Budgets au pire, avant puis après : triangles 43 967 / 44 067, appels 25 / 27, octets 1 120 828 / 1 236 692, textures 13,9 / 17,3 Mio. Poids propre du 6 : 22 160 octets (1 214 532 sans, 1 236 692 avec).
+- 3 : store du bas prolongé jusqu'à la tente d'angle, nom fin sur le lambrequin rose (150 texels/m), glace en dégradé. Bosc : cadres et nom assourdis ; ses deux lignes du haut, illisibles sur photo, portent des mots supposés.
+- Piège : une anglaise de 0,17 m sur 23 lettres ne se lit pas à 8 m ; deux mots de moins et 0,20 m. Un bordeaux (138, 36, 36) sort prune à l'écran : il faut (156, 58, 38) ; un bois presque noir sort bleu nuit : (54, 40, 20).
+- Non fait : tests de rendu, temps d'image, vitest entier, iPhone.

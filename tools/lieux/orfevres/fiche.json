@@ -1,9 +1,9 @@
 {
-  "//": "T825 : quai des Orfèvres, boulevard du Palais, pont Saint-Michel et quai du Marché-Neuf (docs/details-orfevres.md). Porte ouest sur le quai à sa sortie du Pont Neuf ; porte est vers `notredame` : (2270 ; -360,4), n (0,999 ; -0,034). Étape 1 faite (volumes, lumière, sol : `style.fleuve`, `commun/palais_cite.py`) ; restent façades, notables et raccord.",
-  "horsJeu": "T825 : étape 1 faite ; pas encore de `parent` pontneuf (ni barrière ni lien)",
+  "//": "T825 : quai des Orfèvres, boulevard du Palais, pont Saint-Michel et quai du Marché-Neuf (docs/details-orfevres.md). Porte ouest sur le quai à sa sortie du Pont Neuf ; porte est vers `notredame` : (2270 ; -360,4), n (0,999 ; -0,034). Volumes, façades, Sainte-Chapelle et boutiques faits (`style.fleuve`, `commun/palais_cite.py`, `commun/numeros/`) ; reste le raccord.",
+  "horsJeu": "T825 : boutiques faites ; pas encore de `parent` pontneuf (ni barrière ni lien)",
   "rang": 63,
   "paquet": {
-    "version": 5,
+    "version": 6,
     "constructeur": "brouillon",
     "releve": {
       "bbox": [

@@ -11,7 +11,7 @@ Le tabac-souvenirs (`palais-8`), sans nom
 
 L'Annexe (`palais-9`)
   police : « L'ANNEXE » en capitales à empattements, grasses et étroites, dorées, au milieu d'un bandeau sombre (30 % de sa largeur) ; « l'annexe » en petite anglaise brune sur le lambrequin crème
-  couleurs : bandeau vert noir, store taupe clair, lambrequin crème festonné, joue crème évasée à droite, menuiseries noires, intérieur chaud de bois et de lampes
+  couleurs : bandeau vert noir, store crème, lambrequin crème festonné, joue crème évasée à droite, menuiseries noires, intérieur chaud de bois et de lampes
   forme en gros : devanture large : bandeau haut, store sur toute la longueur, terrasse vitrée à montants noirs dessous
   enseigne sur la rue : les deux joues de toile crème en bout de store
   signes distinctifs : les lettres d'or sur le bandeau sombre, la guirlande de feuillage sous le store, les chaises cannées derrière le paravent
@@ -23,7 +23,7 @@ from devantures_outils import Panneau, aplat, souple, uni
 LIEU = 'orfevres'
 
 # teintes des photos (soir), éclaircies
-FOND, BOIS, NOIR, TOILE, CREME, JOUE, OR, BRUN, VERT = (74, 68, 32), (104, 70, 44), (34, 28, 20), (168, 154, 126), (232, 220, 184), (232, 204, 146), (255, 232, 92), (110, 76, 52), (66, 98, 52)
+FOND, BOIS, NOIR, TOILE, CREME, JOUE, OR, BRUN, VERT = (74, 68, 32), (104, 70, 44), (34, 28, 20), (228, 214, 178), (232, 220, 184), (232, 204, 146), (255, 192, 48), (110, 76, 52), (66, 98, 52)
 PIERRE, LAME, ARDOISE, BLEU, ROUGE, BLANC = (214, 194, 160), (204, 204, 200), (62, 70, 82), (38, 78, 128), (190, 36, 40), (240, 238, 232)
 
 # capitales à empattements, à nous : (largeur, pleins en polygones, case de 1 de haut)
@@ -101,9 +101,9 @@ def images():
     t.plume(1.43, 2.17, 0.1, 0.125, "l'annexe", BRUN, e=0.12, pente=0.3, alphabet=MAIN)
     for x in (1.33, 2.23): t.d.ellipse([*t.P(x, 0.175), *t.P(x + 0.04, 0.135)], fill=BRUN)
     r['palais005-lambrequin'] = t.fini()
-    # la toile : trois coutures claires, comme sur la photo
+    # la toile : trois coutures, plus sombres que la toile crème, comme sur la photo
     t = Panneau(3.6, 0.5, 30, TOILE)
-    for x in (0.7, 1.75, 2.8): t.d.polygon([t.P(x, 0), t.P(x + 0.035, 0), t.P(x + 0.2, 0.5), t.P(x + 0.165, 0.5)], fill=(210, 200, 174))
+    for x in (0.7, 1.75, 2.8): t.d.polygon([t.P(x, 0), t.P(x + 0.035, 0), t.P(x + 0.2, 0.5), t.P(x + 0.165, 0.5)], fill=(196, 180, 144))
     r['palais005-store'] = t.fini()
     # la rive ajourée de la marquise, et sa petite plaque du numéro
     t = Panneau(2.2, 0.21, 60, BLEU); t.rect(0, 0.17, 2.2, 0.21, (120, 150, 188))
