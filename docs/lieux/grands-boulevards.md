@@ -41,3 +41,9 @@ Ordre par lieu : volumes et sol, commerces recoupés, façades, devantures (un n
 | B1209 | `saintdenis`: shops marked "independent (real)" as a block, new names not searched: `qui_est_la.py` before the shop fronts (T804) |
 | B1211 | `saintmartin`: low walls and railings of the raised pavements, up to 3 m above the roadway (T805) |
 | B1205 | `poissonniere` drafted, left to draw: own façades and shop fronts, cinema and theatre of no. 24, kiosks, Morris column, cycle lane; cobbles of the east end to check |
+| B1245 | `montmartre`: corner return and blue windows of the Mati shop to redo |
+| B1247 | `npm run check -- --lieu <name>`: the "lieu" step can pass its 180 s on a loaded machine; `--resume` |
+| B1265, B1290 | `relais.test.mjs` fails now and then on the return of a shared car (T190) |
+| B1266, B1267, B1306 | `photo_devanture.py` returns the same views for several street numbers |
+| B1376 | `capucines`: beige blinds of 6 and 8 bd des Capucines read as empty panels |
+| B1436 | `capucines`, review of 30 Dec, left aside: no. 38 bd des Italiens has three identical bays; cinema at no. 32 has pale panels and blurred posters at 4 m; the kiosk near (683 ; 1054) cuts the camera |
