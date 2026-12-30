@@ -16,6 +16,7 @@ import enseignes_rue as ER
 import facades as FC
 import grand_magasin as GM
 import hauteurs as HA
+import notables_capucines as NC
 import numeros
 import pieces_vitrine as PV
 from boutiques import B
@@ -150,6 +151,7 @@ class Boutiques(BL.Boutiques):
         x0, y0, x1, y1, nx, ny = g; F = Devanture(self.E[1 if nx * VERS_SOLEIL[0] + ny * VERS_SOLEIL[1] > 0.3 else -1], (x0, y0), (x1, y1), self); G = BL.Devanture(GM.Etal(self.loin, self.E[-1].O), (x0, y0), (x1, y1), self)
         for s0, s1, h, cle in vides:
             b = BO.BOUTIQUES[cle]; self.vus.add(cle)
+            if cle in NC.Notables.COMMERCES: continue
             if cle in NU.facades: NU.facades[cle](F, s0, s1, h); DO.loin(G, s0, s1, h, NU.loin[cle]); continue
             F.boutique(s0, s1, h, cle, pierre); bas = RETOUCHES.get(cle, {}).get('bouche', (92, 76, 58))
             G.pan(s0, s1, 0.0, 2.8, -0.05, bas); G.pan(s0, s1, 2.8, 3.46, 0.02, b['store'] or b['c']); G.pan(s0, s1, 3.46, h, 0.0, BO.PIERRE if b['pierre'] else b['c'])
@@ -174,11 +176,13 @@ def construire(nom, fiche):
 
     class Lieu(BR.Brouillon):
         def __init__(self, *a):
-            super().__init__(*a); FA = self.FA; nue = FA.rangee; self.mesures, self.faits = {}, set()
+            super().__init__(*a); FA = self.FA; nue = FA.rangee; self.mesures, self.faits = {}, set(); self.notables = NC.Notables(self)
 
             def rangee(x0, y0, x1, y1, nx, ny, genre, relief, graine, coupes=(0, 0), maisons=None, toit=FC.TOIT):
                 """Les maisons de `MAISONS` sur les fronts du boulevard ; les autres (rues de côté, pans coupés) à plat, croisées posées sur le mur : leur creux coûtait 3 900 triangles."""
-                g = (x0, y0, x1, y1); L = math.dist(g[:2], g[2:]); cote = 'N' if nx > 0.95 else 'S' if nx < -0.95 else None
+                g = (x0, y0, x1, y1)
+                if self.notables.prendre(*g): self.faits.add(g); return                 # T914 : Crédit lyonnais et Palais Berlitz
+                L = math.dist(g[:2], g[2:]); cote = 'N' if nx > 0.95 else 'S' if nx < -0.95 else None
                 if not cote or L < 4 or abs(x0) > 22 or genre != 'N' or g not in self.mesures: return nue(x0, y0, x1, y1, nx, ny, genre, min(relief, 1), graine, coupes, maisons, toit)
                 if math.dist(g[:2], COIN[:2]) < 0.1: FA.refends(COIN[2], COIN[3], *g[:2], -0.42, 0.91)(0.0, math.dist(COIN[:2], COIN[2:]), 0.0, self.mesures[g][0][3]); self.solide(17.5, 108.45, 1.2, 0.3, 'zone-mur', 20.0, 0.91, 0.42)
                 self.faits.add(g); tenu = FA.variantes, FA.sobre, FA.perces; FA.variantes, FA.sobre, FA.perces = True, True, 1; avant = [m.n() for m in HA.mailles(FA)]
@@ -209,14 +213,14 @@ def construire(nom, fiche):
             moi = self; garde = BR.BL, BR.HA, BR.rue
             def mesurer(bat, g, m): r = HA.maisons(bat, g, m); moi.mesures[tuple(g[:4])] = r; return r
             def etirer(M, avant, g, R, plat): return None if tuple(g[:4]) in moi.faits else HA.etirer(M, avant, g, R, plat)
-            BR.BL, BR.HA = sys.modules[__name__], SimpleNamespace(corniche=HA.corniche, maisons=mesurer, mailles=HA.mailles, etirer=etirer)
+            BR.BL, BR.HA = sys.modules[__name__], SimpleNamespace(corniche=lambda bat, q: moi.notables.noyau(bat, q) or HA.corniche(bat, q), maisons=mesurer, mailles=HA.mailles, etirer=etirer)
             def rue(F, solide, mobilier): R = garde[2](F, solide, mobilier); R.feu = lambda x, y, sy: feu(F, solide, mobilier, x, y, sy); return R
             BR.rue = rue
             try: return super().rendre()
             finally: BR.BL, BR.HA, BR.rue = garde
 
         def _matieres(self, mailles, textures, mats, copies):
-            F = self.F                                                             # le relief des devantures et les volumes dans les blocs du mobilier : autant d'appels de moins
+            self.notables.verifier(); F = self.F                                   # le relief des devantures et les volumes dans les blocs du mobilier : autant d'appels de moins
             for m in (self.V, self.BO.V):
                 if m is not F: n = F.n(); F.idx += [i + n for i in m.idx]; [v.extend(m.a[k]) for k, v in F.a.items()]; m.idx, m.a = [], {k: [] for k in m.a}
             return super()._matieres(mailles, textures, mats, copies)
