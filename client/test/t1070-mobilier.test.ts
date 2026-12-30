@@ -50,11 +50,15 @@ test('de près la pièce cuite est dégénérée et le modèle dessiné, de loin
   // une annexe réécrit l'index en entier : les pièces cuites restent parties
   l.geos.forEach((g, k) => (g.index!.array as Uint16Array).set(avant[k])); mob.refaire(); expect(aire(base)).toBe(pres.reduce((n, q) => n + q.tris.length, 0));
   mob.maj(1e4, 1e4); l.geos.forEach((g, k) => expect(g.index!.array).toEqual(avant[k])); expect(metal.userData.loin).toBe(true);
-  console.log('triangles proches, pire place :', pire, 'sommets', mob.mailles.map(o => o.geometry.attributes.position.count)); expect(pire).toBeLessThan(12000);
+expect(pire).toBeLessThan(10000);
+  // Garnier, ses candélabres et ses feux : le même budget
+  const g = L.garnier, m2 = fin(monterMobilier(g.p, cuites(g), [], M, M)) as Mobilier; let pire2 = 0;
+  for (const q of m2.pieces) { m2.maj(q.x, q.y); pire2 = Math.max(pire2, m2.mailles[0].geometry.drawRange.count / 3); }
+  expect(pire2).toBeLessThan(10000);
 });
 test('les modèles gardent la hauteur et le pied des pièces simples', () => {
   const H = { borne: 0.68, potelet: 1.06, feu: 3.4, mat: 7, candelabre: 5.46, kiosque: 4.3, metro: 3.38, grille: 0.13 };
-  for (const k in H) { const g = MODELES[k as keyof typeof H](); g.metal.computeBoundingBox(); const b = g.metal.boundingBox!; console.log(k, (g.metal.index!.count + (g.images ? (g.images.index?.count ?? g.images.attributes.position.count) : 0)) / 3, b.max.y.toFixed(2), b.min.x.toFixed(2), b.max.x.toFixed(2), b.min.z.toFixed(2), b.max.z.toFixed(2)); expect(Math.abs(b.max.y - H[k as keyof typeof H])).toBeLessThan(0.12); expect(b.min.y).toBeGreaterThan(-0.01); }
+  for (const k in H) { const g = MODELES[k as keyof typeof H](); g.metal.computeBoundingBox(); const b = g.metal.boundingBox!; expect(Math.abs(b.max.y - H[k as keyof typeof H])).toBeLessThan(0.12); expect(b.min.y).toBeGreaterThan(-0.01); }
   const m = L.haussmann.p.mailles.find(m => m.nom === 'platane')!.att.position.a; expect(m.length).toBe(3 * SOMMETS_PLATANE);
   const p = platanePres(m); expect(p.index.length / 3).toBeLessThan(900); expect(p.color.every(v => v >= 0 && v < 1)).toBe(true);
   // la cime et l'aplomb du modèle du paquet
