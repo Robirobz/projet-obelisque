@@ -74,8 +74,6 @@ Closed rows, each with its reason: "Backlog clos" in `PLAN-archive.md`.
 | B1157 | (T703) Rond-Point: background buildings (front near y -118) stand over the real gardens and hide the Grand Palais court and Palais d'Antin; open them, then give Antin its relief |
 | B1037 | Clichy: refuge signs, beacons, lights; small round west refuge (`details-clichy.md`) |
 | B1038 | Clichy: planted bed of the west esplanade |
-| B531 | Found in T250: the railing of the east garden gate (by the Tuileries terrace wall, another mesh than the west fence of `bords.ts`) still has fat matte-yellow pyramid tips; give it the slender gilded spearheads of T250 (`GRILLE`) |
-| B283 | After T111: the loggia glass mask (1024 × 512) could be stored at half width (about −1.4 MB of GPU memory) if soft glass edges on the pavilions hold up close; each pavilion flank repeats one bay variant three times. |
 | B2 | Battle-royale style mode, the owner's second gameplay option after free roam |
 | B25 | Square, not built: signal cabinets, lane separators, planters, plaques, dropped kerbs, kerb line, event layer (list: `PLAN-archive.md`) |
 | B31 | After T21: **same rules for everyone**: pedestrians should also stop an AI car by standing in its way, take it, drive off and leave it. Looked at in T121, not started: needs a driving mind for NPCs and a server that knows them. Detail: `PLAN-archive.md` |
@@ -100,15 +98,12 @@ Closed rows, each with its reason: "Backlog clos" in `PLAN-archive.md`.
 | B445 | T288, T381 done. From a zone, still drawn at any distance: pigeons, scooters, balloons, truck, booths; street throat (y < 200) at 134 to 137 calls (`moteur.md`) |
 | B442 | (T191) Opening rue Royale: atlas upload is one step of 182 to 270 ms (software; limit 30): iPhone first. Detail: `PLAN-archive.md` |
 | B443 | rue Royale: church steps cannot be climbed; night look (B570). Regardée le 30 déc. (T1024) : demande des surfaces praticables dans `shared/` et dans le paquet |
-| B570 | (T192) At night a zone keeps the day sheets and textures of its own pack (only the square's materials darken): seen nowhere yet, look at both zones at night |
-| B572 | (T192) Painted horizon following the camera: look at it from rue Royale, the Madeleine and the balloon. Detail: `PLAN-archive.md` |
 | B590 | (T272) Fallback profiles: no painted volume, wash nor sneakers |
 | B591 | (T272) Stance: asymmetric feet, a step at each leg change; bake in `retarget.py` |
 | B496 | (T230) Winged groups of the garden gate: rider hidden, wing reads as a blade; remodel both. Detail: `PLAN-archive.md` |
 | B497 | (T230) Seen from outside a pair at about 35° off its pedestal's axis, a horse group is head-on and reads as a narrow column; give the head-on view a silhouette (forelegs spread sideways, croup and shoulders at different yaws) |
 | B490 | T220: the crowd body's coarse level starts at 16 m and shows on people who stand (full text: `PLAN-archive.md`) |
 | B542 | Festival night: lamps light neither reliefs nor kerbs and shine through columns; windows pale at 30 to 60 m; far blocks and west gardens too light (Christmas done, T435) |
-| B561 | Left of PR #95 (T64c): no test that a lamp the lamplighters keep dark lights no wall pool nor stone; the lamplighters and their lamps not looked at after the merge; the booth reads as a black block from behind |
 | B754 | Found in T397: the horses' far level (`LOIN`) loses the hind legs and floats; T397 only pushed it from 120 to 200 m. Decimate the near mesh instead | todo | builder-visual | |
 | B551 | T257: the south bank at night is a dark band: lit windows and quay lamps in `nuit-flaques`. Detail: `PLAN-archive.md` |
 | B553 | T258: baked self-shade missing on pack bodies at levels 2 and 3; refit colour bands at the 14 m swap (full text: `PLAN-archive.md`) |
@@ -118,28 +113,20 @@ Closed rows, each with its reason: "Backlog clos" in `PLAN-archive.md`.
 | B657 | (T302) Flower cards: soft under 2 m, one-sided, no buckets on the ground; plain trough parapets. Detail: `PLAN-archive.md` |
 | B611 | (T293) Former lanes on the palace setts read as pale parallel bands; north raised area (58, 128) plain, 11 levels lighter. |
 | B616 | T288: nothing ties `ZoneCat.ecran` to the pack's real walls (pixel probe not in the suite). Regardée le 30 déc. (T1020) : un paquet seul n'est pas étanche (sauf `madeleine`), il faut ses voisins et les maillages de la place |
-| B617 | T294: `vcMetal` ties gloss to metalness: dark paint cannot shine; a glossy non-metal class |
-| B618 | T294: truck's baked ground shadow is its old box; awning and sign cast none |
-| B613 | T287: tan pack block floats on the south gate pier's back (108.3, -15.6) |
-| B626 | (T295 look) After a parked car is taken (T300), two small dark blotches stay at the kerb where its nose stood, seen at (−91.5, −56.1) in tree shade; not compared with `main` without T295. |
+| B613 | T287: tan pack block floats on the south gate pier's back (108.3, -15.6). Regardée le 30 déc. (T1021) : le bloc vient de `tools/map/zones_tuileries.py` (dos des deux piles) : paquet des Tuileries à refaire |
 | B504 | T233, T250: soft leaves within 11 m: 1024 px atlas or fine leaf grain, measured (full text: `PLAN-archive.md`) |
-| B537 | Found in T253: Christmas world, game camera at (36, 14) facing north: a flat dark green triangle fills mid-frame, before and after T253 (`planches/T253/4-nuit-noel-avant-apres.jpg`, last row). | todo | builder-visual | |
-| B554 | T263: the plain grey strip behind the Tuileries wall when the camera is in the garden (gravel or planted border, nearly free), and the wall's top floating like a slab seen from a balloon at (118, 45), 12 m up | later |
 | B692 | T351 : la foule ambiante ne danse pas au concert ; il faut une boucle de danse sur l'horloge musicale dans `concert.ts` (corps de foule et personnes entières, téléphones, attitudes, sortie de foule). Regardée le 30 déc. (T1023) : boucle de danse à créer pour les deux corps, calée sur la musique |
 | B634 | No sitting on the bus shelter benches of the square (`SIEGES_PLACE`); garden armchairs: B653. Regardée le 30 déc. (T1023) : l'abri est un seul solide : le couper, donc revoir la grille des marcheurs |
 | B662 | T303: h4's sleeves, f3's top hem: one tint too few (`pack.py`). Regardée le 30 déc. (T1023) : modèles bruts à retélécharger, paquet des gens à refaire |
 | B653 | T320: the garden's low armchairs are in the pack (`fauteuil` rows) but not offered: the upright sitting pose hovers above their tilted seat; they need a reclined pose |
 | B654 | T320: garden figures: blank faces, mitten hands, marble grain too faint; the 34 m switch was not sampled frame by frame |
 | B655 | T320: far lawn beds east of x = 600 are our own rectangles, not the surveyed outlines; the look changes at x = 612 where the pack's flowers stop |
-| B668 | Stairwell at Christmas: nobody walks down; snow to the bottom |
 | B673 | T326: selfie camera and emote gestures while riding (the camera can turn round a stopped rider with no phone); pedestrians do not ride | later |
 | B676 | No parked scooters nor motorbikes in the rue Royale itself (the Madeleine has three) |
 | B712 | Caméra à pied : dos à une façade ordinaire, elle entre dans le mur (terrasses, kiosques, palais faits, T573). Regardée le 30 déc. (T1024) : l'étendre aux façades de rue heurte la règle des immeubles qui s'ouvrent et demande une mesure dans chaque lieu |
 | B744 | Crowd bodies in the shade by day: dark tops about twice too light (linear) against the full person (T391). Regardée le 30 déc. (T1023) : teintes à raccorder dans le shader, avec images de comparaison |
 | B639 | T303: no truly fat body yet | later |
-| B798 | T436: at Christmas the chequered lap start line (`casesDepart`) shows through the ice by the fir like a paving fault: frost it over | todo |
 | B802 | (T438) Far gables: one shared painting | todo |
-| B803 | (T438) Lit palace doors dim at night (`fenetres-nuit.ts`) | todo |
 | B740 | T384 : Tronchet, bossages du n° 7 peu lisibles à l'ombre, branches hautes encore claires | todo |
 | B785 | T402 : aux portes des rues en chaîne, voitures garées, passants et passages peints de la rue voisine n'apparaissent qu'à l'ouverture (sauf le passage de la porte du Havre) | todo |
 | B788 | T442 : troncs à quatre pans dans la vue lointaine de `royale` et les vues de retour (`troncs_proches`) | todo |
