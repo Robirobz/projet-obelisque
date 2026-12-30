@@ -11115,6 +11115,51 @@ Huit points de relecture repris d'un coup ; décisions et budget dans `docs/deta
 - **Poids** : `opera` 1 856 464 puis 1 859 976 octets, `fayette` 1 582 116 puis 1 601 288, `haussmann` 1 935 080 puis 1 937 564 ; plafonds inchangés.
 - **Essai** : `t991-carrefour.test.mjs`, 7 cas sur 8 rouges sur les anciens paquets (le huitième garde les façades pleines). Aucune suite de rendu lancée.
 
+## T1054 (mesure de fluidité) : temps par image du Louvre à Notre-Dame, sans rien corriger (30 déc.)
+
+D'abord écrite sous T996, pris sur `main` pendant la mesure (passants et lieux voisins).
+
+**Méthode.** `test/ab-zones.mjs ... 6 --ref royale:nord,tuileries:axe,place:depart`, construction de `origin/main` 6ee9266e0, rendu logiciel (SwiftShader, 844 × 390, ratio 1, `hd=0`, `proches=0`), machine au repos, 4 cœurs, une mesure à la fois sous `flock`. Chaque vue est rendue entre les trois références, chacune dans sa page : seul le rapport compte. Quartiles à moins de 5 points de la médiane, presque toujours à 1 ou 2. **Aucun « avant »** : au parent de la fusion de la PR 359 (`65617f6ea`), ni `arts` ni `colonnade` n'existent ; les cinq lieux sont donc comparés à des lieux jugés fluides. Références : `royale:nord` (0 ; 200, cap 90) 82 appels, 137 070 triangles ; `tuileries:axe` (160 ; 0, cap 0, foire au loin) 78, 153 056 ; `place:depart` 113, 200 522. L'axe des Tuileries est la plus légère (environ -23 % sur `royale`), le départ de la place la plus lourde (environ +8 %) et la seule mesurée à 60 i/s sur l'iPhone (23 déc., version d'alors). La règle des +5 % vaut pour un avant/après : entre deux lieux différents elle ne dit que « plus lourd que », pas « trop lourd ».
+
+| Lieu | Vue (`VUES` : x, y, cap) | contre `royale` % | contre `tuileries` % | contre départ % | appels | triangles |
+|---|---|---|---|---|---|---|
+| arts | quai-est (1200 ; -143 ; 6) | -3,4 | +25,8 | -10,2 | 67 | 134 347 |
+| arts | quai-ouest (1320 ; -120 ; 190) | -6,3 | +21,8 | -12,6 | 59 | 107 464 |
+| arts | pont (1427 ; -178 ; 97) | -34,0 | -14,0 | -38,3 | 52 | 112 112 |
+| arts | institut (1428 ; -190 ; 277) | -38,4 | -20,0 | -42,2 | 43 | 103 982 |
+| colonnade | facade (1560 ; 57 ; 180) | +57,5 | +105,0 | +46,4 | 83 | 175 137 |
+| colonnade | eglise (1530 ; 55 ; 0) | +3,1 | +33,3 | -4,9 | 38 | 79 079 |
+| colonnade | pire (1573 ; 66,4 ; 150) | +58,7 | +105,9 | +47,4 | 94 | 187 312 |
+| colonnade | place-nord (1548 ; 135 ; 280) | +21,0 | +56,5 | +10,9 | 59 | 140 814 |
+| pontneuf | quai (1560 ; -48 ; 10) | -15,2 | +10,2 | -20,6 | 50 | 112 949 |
+| pontneuf | pont (1744 ; -45 ; 270) | -12,8 | +13,7 | -18,3 | 49 | 88 771 |
+| pontneuf | statue (1740 ; -201 ; 180) | -21,4 | +3,2 | -26,0 | 39 | 89 092 |
+| pontneuf | dauphine (1790 ; -212 ; 0) | +18,6 | +54,6 | +10,8 | 63 | 120 809 |
+| pontneuf | porte-arts-aller (1493 ; -65,5 ; 15) | -20,1 | +4,5 | -24,9 | 60 | 120 724 |
+| pontneuf | porte-arts-retour (1508 ; -61,5 ; 195) | -11,8 | +15,0 | -18,2 | 72 | 115 077 |
+| orfevres | quai-ouest (1880 ; -287 ; -27) | -17,3 | +8,8 | -23,5 | 70 | 119 417 |
+| orfevres | quai (2000 ; -336 ; -8) | -1,9 | +28,5 | -9,1 | 59 | 109 502 |
+| orfevres | boulevard (2124 ; -300 ; 90) | -8,8 | +18,9 | -16,3 | 50 | 90 467 |
+| orfevres | pont-michel (2116 ; -410 ; 101) | -4,6 | +25,2 | -11,6 | 55 | 86 806 |
+| orfevres | porte-pontneuf-aller (1844 ; -268 ; -27) | -9,1 | +20,8 | -14,5 | 65 | 118 708 |
+| orfevres | porte-pontneuf-retour (1857 ; -275 ; 153) | +6,2 | +38,9 | -2,3 | 58 | 114 705 |
+| notredame | parvis (2385 ; -330 ; 0) | +9,9 | +46,0 | +4,3 | 47 | 88 726 |
+| notredame | parvis-loin (2320 ; -332 ; 3) | +12,1 | +43,6 | +4,0 | 53 | 112 917 |
+| notredame | parvis-ouest (2420 ; -330 ; 180) | +10,7 | +42,3 | +2,3 | 63 | 116 502 |
+| notredame | flanc-sud (2470 ; -382 ; 25) | +17,7 | +54,0 | +11,2 | 40 | 86 361 |
+| notredame | porte-orfevres-aller (2263 ; -360 ; -2) | +4,9 | +37,1 | -2,5 | 64 | 113 035 |
+| notredame | porte-orfevres-retour (2277 ; -361 ; 178) | -2,2 | +27,5 | -9,6 | 71 | 121 377 |
+
+Reprises à 16 paires (contre `royale` ; départ), autre séance : parvis +11,8 ; +4,1. parvis-loin +11,5 ; +4,2. parvis-ouest +10,1 ; +1,8. porte-pontneuf-retour +5,2 ; -2,0.
+
+**D'où vient le coût** (`--masque`, 4 paires ; la part est ce que la vue gagne quand les maillages sont cachés ; les parts ne s'additionnent pas) :
+- `colonnade`, façade et pire vue : `carree` et `louvre` cachés, **-30 % et -27 %**, appels 83 → 33 et 94 → 45, triangles 175 137 → 74 385 et 187 376 → 86 736. Image comparée sur ces deux vues : ce qui change se voit dans l'arcade du porche (la cour devient du ciel). Seuls leurs dos (`-dos`) : -19 % et -14 %. Sculptures `zone-louvre-i-` : -1 à -2 %. Personnages (maillages sans nom) : -5 %. Sol, bordures et peinture du lieu : -32 % sur la façade ; masses : -17 %.
+- `notredame`, parvis et flanc sud : sol, bordures et peinture du lieu **-54 % et -53 %** (part du sol qui couvre le bas de l'écran ; non comparée au sol des références) ; cathédrale, sculpture, verre et voûte -13 et -16 % ; `orfevres` derrière : 0 ; arbres : 0 ; personnages -5 %.
+- `pontneuf`, place Dauphine : le lieu lui-même -68 % ; `orfevres` derrière -8 % ; arbres -1 % ; personnages -6 %. Pas découpé plus loin.
+
+**Proposition, B1482 (faite autrement par « T1055 (Colonnade) »).** Côté place du Louvre (x au-delà de ~1515, avec 3 m de marge), ne pas montrer `carree` ni `louvre`, mais la vue de remplacement `repli-carree` que `colonnade` a déjà. Gain attendu : au plus les -30 / -27 % mesurés, moins le coût du remplacement (non mesuré), soit environ +2 % et +7 % sur le départ au lieu de +46 et +47 %. Prix à l'image : la cour vue par le porche devient simplifiée (aspect non vérifié). Variante à image identique : dessiner la Colonnade avant ce qu'elle cache ; gain non mesuré.
+
+**Limites.** Rendu logiciel : il paie chaque pixel recouvert, alors qu'une puce d'iPhone en écarte une bonne part des surfaces opaques cachées ; le gain réel de B1482 sur les pixels serait plus faible, celui des appels et triangles reste. Ni iPhone, ni paquet de photos, ni gens détaillés, ni nuit, ni conduite, ni temps de chargement. Une caméra par vue, jeu arrêté (ni mouvement ni ouverture de zone). `place-nord` et le reste de Dauphine : cause non isolée. Planches : `planches/T1054/` (hors Git).
 ## T996 : les passants contournent ce que dresse un lieu voisin (30 décembre)
 
 - **Cause confirmée** : `peuplerPas` ne lit que les solides du paquet du lieu. Le passant de `fayette` est le numéro 7 de sa liste, en (447,4 ; 1152,3).
@@ -11241,6 +11286,29 @@ Huit points de relecture repris d'un coup ; décisions et budget dans `docs/deta
 - **Vu en jeu** : les 14 de face et des deux biais. Non mesuré : temps d'image. Reste : B1497.
 - **Fusion du 30 décembre** (branche de T1028, T1033 et suivantes) : aucune entrée de `tronchet` n'a changé (fiche, recettes, atelier ; les ajouts de `brouillon.py`, `boutiques.py` et `voisin.py` ne servent qu'avec un `repere`, `dos_porte` ou `net_sauf` qu'il n'a pas) : gardé en v36, lu dans le code, non rebâti. B1452 (T1028) n'a ajouté qu'un essai, hors de `tronchet` ; `cede` reste la seule règle des boutiques posées.
 
+## T1055 (Colonnade) : la place du Louvre plus fluide, à image égale (30 décembre)
+
+Ferme B1482. Règle et raisons : `docs/lieux/moteur.md`, « What a façade with a porch hides » ; cotes : `docs/details-colonnade.md`.
+
+**Fait.** De la place, `carree` et `louvre` restent ouverts et en scène, mais seuls partent au dessin les triangles que le porche peut montrer à la caméra du moment. Trois pas : parts vues calculées au chantier (`drawRange`), dessin de ces parts après la façade, tranches de gauche à droite et copies cachées. La piste de la mesure (montrer `repli-carree`) a été écartée : elle change ce qu'on voit dans l'arcade.
+
+**Mini-mesure** (rendu logiciel, 844x390, 6 paires sous le verrou ; A = `main` avant la tâche, B = la tâche). Médiane ; écart de `place:depart` (113 appels, 201 446 triangles) mesuré avant par T1054, après sur B.
+
+| Vue | B/A | contre `place:depart`, avant | après | appels | triangles |
+|---|---|---|---|---|---|
+| facade | -26,7 % | +46,5 % | +7,8 % | 83 > 70 | 175 137 > 105 298 |
+| pire | -23,0 % | +49,0 % | +16,8 % | 94 > 85 | 187 376 > 118 559 |
+| place-nord | -6,5 % | +12,9 % | +5,1 % | 58 > 49 | 140 914 > 95 053 |
+
+**Cible de +5 % non tenue** sur `facade` et `pire`, manquée de peu sur `place-nord` ; allègement arrêté au bout des 30 min. La règle seule donnait -20,8 / -14,6 / -7,2 %, l'ordre de tracé en plus -25,7 / -21,4 / -8,1 % (autres séances) : tranches et copies retirent des triangles, presque pas de temps ici. Cacher `carree` et `louvre` tout entiers ne rendrait plus que 9,3 % au plus sur `facade` (mesuré avant les tranches) : le reste du surcoût est dans `colonnade` même, hors sujet. L'ordre de tracé épargne des pixels recouverts, qu'une puce d'iPhone écarte déjà en bonne part : gain non vérifié là-bas ; celui des appels et triangles reste.
+
+**Image** (règle coupée puis active, même instant, 329 160 pixels) : 18 poses, 0 à 47 pixels isolés changent, écart de 51 au plus sur 255 ; 0 quand le mur s'ouvre devant la caméra. Marche aux flèches en courant, de la place (s 95) à la cour (s -45) et retour, sur A et B, image comparée tous les 6 pas de simulation (0,1 s ; pas à chaque image) : 13 pixels changés au plus, 2 au plus à moins de 56 m ; au passage du seuil (caméra à s 19) 2 pixels puis 0. Mêmes arrêts sur A et B : la course s'arrête à s 60,8 à l'aller et 59,9 au retour, contre un obstacle déjà là dans l'axe (d'où deux départs à l'aller), donc collisions inchangées sur ce trajet. Sous le porche et au-delà, triangles comme avant. Regardé : ni trou, ni ciel dans l'arcade.
+
+**Page** : 4 902 786 > 4 907 072 octets (+4 286). Aucun paquet changé.
+
+**Essais.** `t1055-porche.test.mjs` (règle pure, paquets réels : regards tirés au hasard, chaque triangle caché l'est vraiment, tranches complètes) ; `t1055-moteur.test.mjs` (moteur réel : moins de la moitié des triangles devant la façade, tout revient quand le mur s'ouvre ou la règle coupée, bords de la région à ± 0,2 m, rien de créé au passage) : rouge si la règle n'agit jamais, si elle ignore le mur ouvert ou si elle ne rend rien.
+
+**Non vérifié** : iPhone ; `regression`, `multi`, `perf` et le vitest entier non lancés.
 ## T1043 : les frottements d'un dessinateur de devanture (30 décembre)
 - **Arbre neuf** (`client/test/arbre.mjs`, `npm run arbre -- <lieu>`) : arbre jamais installé, 5,5 s, relevé copié d'un autre arbre ; relancée, 0,0 s ; clone sans arbre voisin, relevé téléchargé, 9,5 s. Entre plusieurs relevés : le plus complet, puis le plus partagé, puis le plus récent. `npm run apercu` sans installation ou sans relevé nomme cette commande.
 - **Bande de ciel** : la corniche de 20 m du front (`amsterdam-mobilier1`, 2 triangles, s 80,31 à 100,31) avait son centre dans la boîte du 8 (92,81 à 99,31) et partait avec l'ancienne devanture. `ancienne` (`apercu/regles.ts`) garde un relief qui déborde de plus de 0,6 m. `havre_013`, `saint_lazare_108`, `111`, `119` : aucun triangle concerné.
