@@ -894,7 +894,13 @@ Il relève place, largeur, baies, porte et teintes en rejouant le constructeur d
 **Murs cachés (B1477, réglé dans l'outil).** Un mur aveugle, souvent d'un lieu voisin, que la simple cachait, devenait une lame grise derrière la glace. Il est taillé au bord de la pièce, jusqu'au plafond (`ouvrir_maille`) :
 - du lieu même : sous `pres/<clé>`, ôté quand la HD se montre ;
 - d'un voisin : sous `<lieu>/voisin`, ôté tant que ce lieu est ouvert, rendu sinon (`ouvrir_chez`). Le voisin rebâti seul le refait de lui-même, et monte d'une version s'il est en ligne ;
-- s'il en reste un, `--batir` s'arrête et le nomme.
+- s'il en reste un, `--batir` s'arrête et le nomme ; la barrière d'une rue voisine fermée (`<lieu>-<porte>`) ne compte pas.
+
+**Trois trous de la première version (T1053, réglés dans l'outil)**, trouvés à la relecture de la rue Tronchet :
+- **On mesure, on ne tire plus de rayons.** `perces` rogne chaque triangle à la pièce, à 6 cm de ses bouts. Les rayons s'arrêtaient à 30 cm : un mur restait debout au bord de l'Hôtel Chavanel, du Café Bouton et de Marionneau.
+- **Au coin d'une rue, c'est la cloison qui se pousse** (`retraits`). Ces murs-là sont la vitrine de la boutique d'à côté, qui mord de 17 à 24 cm : la tailler l'aurait ouverte, vue de l'autre rue. Un mur du voisin qui reste à moins de 30 cm (`RETRAIT`) d'un bout n'est donc pas taillé : la pièce est bâtie plus étroite, à ses vraies cotes, et passe devant ; ce qui pendait au mur suit. L'outil écrit `retrait` (les deux cloisons, en mètres) dans `devantures.json`. Au-delà, le mur traverse vraiment : il est taillé.
+- **Le devant aussi.** `cede` va à 14 cm devant la façade, même pour une devanture de pierre (Christine Faure gardait 19 triangles, 17,3 m², de sa vitrine peinte). `baie` ôte entre les piles ce que la maison y avance : un jambage de pierre mordait de 10 cm sur la porte de Colombine et Arlequin.
+- **Le châssis monte 4 mm derrière le bandeau.** Il s'arrêtait 6 mm dessous, et un jour courait en haut des glaces.
 
 **Une boutique que rien ne garnit** (la sonde refuse tout) est laissée de côté, `LAISSÉE DE CÔTÉ` à l'écran, et la rue continue ; si elle était déjà livrée, l'outil s'arrête.
 
@@ -910,7 +916,7 @@ Il relève place, largeur, baies, porte et teintes en rejouant le constructeur d
 | Textures à elle | 0 | 1,43 à 1,66 Mio |
 | Temps d'outil | 2,3 s par boutique, plus 18 s de relevé, 7 s de métiers et 13 s de coupe par lieu | un lot de trois par agent |
 
-Lieu (`tronchet` v35, contre v33 en ligne) : +2 040 octets, +124 triangles, 31 mailles avant et après, 39 appels, 23,6 Mio. `vignon` v19 : +812 octets, et ses photos passent de 34,0 à 33,1 texels/m (sa propre borne d'octets) ; `haussmann` v23 : +184. Les 18 paquets faits à la main sortent identiques.
+Lieu (`tronchet` v35, contre v33 en ligne) : +2 040 octets, +124 triangles, 31 mailles avant et après, 39 appels, 23,6 Mio. `vignon` v19 : +812 octets, et ses photos passent de 34,0 à 33,1 texels/m (sa propre borne d'octets) ; `haussmann` v23 : +184. Les 18 paquets faits à la main sortent identiques. T1053 : `tronchet` v36, +388 octets sur v35, photos à 42,0 texels/m ; les 14 paquets, +1 264 octets en tout ; `vignon`, `mathurins`, `haussmann` et les 18 à la main n'ont pas bougé.
 
 **Rue Tronchet** : 28 boutiques restaient. **Quatorze posées** : Andies, Falconerie, Charles Cotonay, Colombine et Arlequin, Savon, Comptoir des Cantonniers, Éden Parc, Natalyse, Veille, puis Hôtel Chavanel, Hôtel Masséna, Christine Faure, Marionneau, Café Bouton. **Une au métier prêt, garniture à écrire** : `orchange` (bijoux). **Treize sans métier** : bas, lingerie, mariée, `vapeur`, bain (deux), meubles, cuisine, rideaux, sacs, thé, couteaux, coiffure.
 
@@ -922,7 +928,7 @@ Lieu (`tronchet` v35, contre v33 en ligne) : +2 040 octets, +124 triangles, 31 m
 2. Fiche, dans `paquet` : `"pres": []` et `"pres_coupe"` avec `entiers` (les mailles `<lieu>-boutiques-*` et le mobilier qui porte leur relief), `tailles` (vide), `fonds` (`<lieu>-sol`).
 3. `tools/lieux/<lieu>/pres.py` : `PROF, HAUT = 3.0, 2.95` et `RECETTES = {}`.
 4. `pres_auto.py <lieu>` : lire les refus. Puis `--poser --batir`.
-5. Regarder chaque boutique de face et de biais, HD coupée puis montrée ; corriger dans l'outil, jamais au cas par cas.
+5. Regarder chaque boutique de face et des deux biais, HD coupée puis montrée, **les rues voisines affichées** (`__game.zones()` : état `ouverte`) : un mur voisin ne se voit que de biais, et si sa rue est là. Corriger dans l'outil, jamais au cas par cas.
 6. `npm run check -- --lieu` du lieu et des voisins montés de version, essais ciblés, documents.
 
 **Mesuré le 30 déc.** (temps d'horloge)
@@ -940,6 +946,7 @@ Lieu (`tronchet` v35, contre v33 en ligne) : +2 040 octets, +124 triangles, 31 m
 **Estimation, travail d'agent, métiers prêts** (le nombre compte les boutiques posables, pas les façades) :
 - **15 boutiques : 30 à 45 min**, dont environ 13 min de machine ;
 - **30 boutiques : 45 min à 1 h 15**, dont environ 21 min de machine.
+- **S'y ajoute le contrôle à l'image, de face et des deux biais, rues voisines affichées** : 7 min 40 s de machine pour 14 boutiques et trois images chacune (T1053, machine chargée), plus le temps de les lire. La première version l'a sauté pour les voisins ; la relecture y a trouvé deux murs debout. Quand on corrige l'outil après coup, tout refaire a pris 13 min 24 s, dont 10 min 49 s pour les photos des 18 faites à la main.
 - Mesuré : la machine, par extrapolation des temps du tableau. Supposé : deux tours de correction, les documents, aucun défaut d'outil nouveau. La rue des Mathurins n'a été ni regardée en jeu ni passée aux essais.
 - En plus, non mesuré : une garniture à écrire (supposé 20 à 40 min), un métier entier (tâche à part, `builder-interieur`), une rue qui a déjà des boutiques à la main (7 min par reconstruction au lieu d'une).
 - **Le vrai frein est le métier** : aux Mathurins, 7 façades sur 34 sont posables ; 14 attendent une garniture (café, restaurant), 11 un métier, 2 sont déjà faites côté Tronchet.
@@ -968,6 +975,7 @@ Défauts vus sur les photos : marchandises lisses, un peu jouet ; ardoise « PAI
 
 ## Petits restes (rue Tronchet)
 
+- B1497 : (T1053) corner of `tronchet` and `mathurins` (Marionneau): from rue des Mathurins, about 1.5 m of wall is missing between its side window and the corner pier, and one sees into the HD room from behind. `mathurins` hides its return (`murs-dos`, `pierre`, `boutiques-relief`) while `tronchet` is open, and `tronchet` draws nothing there. Already online before T1053; same, a few centimetres, at Café Bouton (`vignon`)
 - B1381 : (T931) `tronchet`: doubled wood faces at the doors of the first six HD shops, to check
 - B1444 : (T962) `tronchet`: `clair` for the older wood fascias
 - B1324 : (T901) One-pixel hole, top corner of the simple Saint Jamais, Centrale, Croizel (`tronchet`)
