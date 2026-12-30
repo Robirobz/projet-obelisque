@@ -1,6 +1,6 @@
 {
  "paquet": {
-  "version": 30,
+  "version": 31,
   "constructeur": "brouillon",
   "releve": {
    "bbox": [
@@ -1826,7 +1826,7 @@
    {
     "cle": "baleine",
     "metier": "vetements",
-    "version": 1,
+    "version": 2,
     "x": -14.3,
     "y": 766.25,
     "nx": 1.0,
@@ -1837,7 +1837,7 @@
    {
     "cle": "iksolo",
     "metier": "vetements",
-    "version": 1,
+    "version": 2,
     "x": -14.3,
     "y": 795.0,
     "nx": 1.0,
@@ -1848,7 +1848,7 @@
    {
     "cle": "jacadabra",
     "metier": "vetements",
-    "version": 1,
+    "version": 2,
     "x": -14.3,
     "y": 803.6,
     "nx": 1.0,
@@ -1881,7 +1881,7 @@
    "octets_en_plus": 51200
   }
  },
- "sha256": "119153bc42360403173fd425ef3d8363e47f49101bf70dca88fdc187f8e669c8",
+ "sha256": "529d0932e8bcfe1e4e5e700f4530a76ce7d84e67989ea14e82ce74682682ddcc",
  "annexes": {
   "tronchet-mathurins-v4.txt": "a005358026d32158302187372011ecd0f1135f5953665ed281364e29538d2d04",
   "tronchet-vignon-v5.txt": "551863c963a35ca00b53958326a61e3e9b7c9713e2331bf5c95ee4ebc86152a0",
@@ -1897,8 +1897,8 @@
   "tronchet-pres-kuiten-v2.txt": "14a11c7e232cae22ed0d892d5e9b825f3d00c9d81fa8871b39bfa2007d1c325c",
   "tronchet-pres-cosy-v2.txt": "0ef0be4a694e5aaeb4c5b2eb859ae94bfa7835d2f988d624a9d04405713823c8",
   "tronchet-pres-village-v1.txt": "d649bedb0857334f7b872f52c25f6eed46d8c8493af25e2d910e66b1d093d91e",
-  "tronchet-pres-baleine-v1.txt": "3258193cb510d0e0abd6b6ea534bd70900fb561dadca0643a2f5bbdb9fdd5f30",
-  "tronchet-pres-iksolo-v1.txt": "a36e264e9a378eb1271b0c8320ae154deb63880d22fff121c312ce90ad7d9cd5",
-  "tronchet-pres-jacadabra-v1.txt": "3b6a9bd611204d3e83288a7b81f2490297a4d193cdc77433e8f975277438366c"
+  "tronchet-pres-baleine-v2.txt": "e7e0576938d8dfa72edde44a71861eeb76316a95e25b67566506879a92986811",
+  "tronchet-pres-iksolo-v2.txt": "5cecdd6cd9485ab4050cfcc3ad82569cc368248c8dc05c9bdf73d87d55506b76",
+  "tronchet-pres-jacadabra-v2.txt": "99812b9bb3a187f41bdac68461b1abc22acf0d81c589fb66d49628d46b22f73f"
  }
 }

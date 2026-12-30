@@ -10684,3 +10684,10 @@ Trois personnages dont seule la bulle se lisait (relecture de `docs/personnages-
 - `havre`, `vignon`, `malesherbes`, `amsterdam` rephotographiés de force avec le code commun : fichiers identiques.
 - `t553` : le fond d'une vitrine se mesure sur la réunion de ses morceaux de photo (seuils inchangés, 1,50 m et 0,50 m) ; la photo de Cuvex, rangée en plus petits morceaux, n'avait plus de triangle de 1,50 m. Essai `t962`, 15 contrôles ; sans les trois boutiques, il échoue.
 - Non fait : essais de rendu, temps d'image, vitest entier, iPhone, écart ΔE.
+
+## T971 : rue Tronchet, relecture du lot 4 (30 déc.)
+
+- **Sol** : `rogne` doublait `u`, donc le grain du dallage, compté en parts de la feuille, faisait 1,36 m en travers au lieu de 2,72 m (mesuré sur la v30, essai `t962`). `uGrainX` dans `sol.ts` (1 partout), ½ écrit par `rogner()` dans la matière du sol : 2,72 × 2,72 m en v31, même photo qu'en v29 à deux poses. La place gagnée reste : 1 820 256 octets (v30 : 1 820 228).
+- **Montants crème** : cause vérifiée, `max(normale · soleil)` valait 0,85 dans le paquet v1 de Petit Gâteau ; `a_lombre` le ramène sous 0,02 dans les trois (paquets v2). Les neuf autres paquets HD ne changent pas.
+- **`t553`** : le fond se mesure par tranches de 10 cm, sur les 177 commerces ; 90 % des tranches au moins doivent avoir 1,50 m de fond. Le mur lointain de la salle éclairée est dans la maille des glaces, que l'essai ne lisait pas : c'est lui que les treize commerces « à 3 % » avaient. Trois portes de l'avenue George V n'ont rien derrière leur panneau (`lansquenet`, `jeandegand`, `louisvoyageur`) : nommées dans l'essai, laissées telles quelles.
+- **Annexes** : `libres_d_annexes()` contrôle aussi les feuilles rognées.

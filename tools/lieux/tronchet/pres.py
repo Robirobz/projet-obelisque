@@ -16,6 +16,7 @@ import metier_opticien as OP
 import metier_vetements as VE
 from devanture_pres import Atelier, GAIN, KM, bruit
 from etalages_pres import SOL, feuille, mot
+from zones_outils import VERS_SOLEIL
 
 HAUTS = {p['cle']: p['haut'] for p in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'fiche.json')))['paquet']['pres']}      # jusqu'où la coupe ôte la devanture simple : la HD la referme jusque-là
 REFLET = (176, 172, 164)                                                            # les fenêtres d'en face dans la glace : à la teinte commune, des taches carrées sur les murs pâles (relecture de T900)
@@ -137,6 +138,17 @@ def au_soleil(A):
     def mailles():
         k = A.k; A.k = {i: np.asarray(v) if A.de[i][0] else (np.asarray(v) / 0.68) ** 0.6 for i, v in k.items()}; L = mailler(); A.k = k; n = L[1]['normal']; murs = abs(n - (A.n[0], 0.0, -A.n[1])).max(1) < 1e-6; n[murs] *= -1; return L
     A.textures, A.mailles = textures, mailles; return A
+def a_lombre(A):
+    """T971, une devanture qui tourne le dos au soleil : le métal et la laque (tout bois `peint` a cette laque) gardent leur vraie normale pour renvoyer la rue, et l'atelier ne sait pas que la maison leur fait de l'ombre :
+    les flancs des montants, tournés vers le bout de la rue, prenaient le plein soleil, crème sur un bois gris, même sous le store. Ce qui verrait le soleil est couché juste hors de ses rayons ; le reste de la normale, donc du reflet, ne change pas."""
+    mailler = A.mailles; S = np.array([VERS_SOLEIL[0], VERS_SOLEIL[2], -VERS_SOLEIL[1]]); S = S / np.linalg.norm(S)
+    def mailles():
+        L = mailler()
+        for m in L:
+            if 'normal' not in m: continue
+            n = np.asarray(m['normal'], float); g = n @ S; v = n - np.maximum(g, 0)[:, None] * 1.02 * S; l = np.linalg.norm(v, axis=1); m['normal'] = np.where((g > 0)[:, None], np.where((l > 0.05)[:, None], v / np.maximum(l, 1e-9)[:, None], (A.n[0], 0.0, -A.n[1])), n)
+        return L
+    A.mailles = mailles; return A
 
 
 # ---------------------------------------------------------------- Café Madeleine
@@ -573,7 +585,7 @@ def gateau(a, b):
     C = [(x + t * 0.11 * math.cos(math.pi * i / 7), z + t * (0.31 + 0.11 * math.sin(math.pi * i / 7))) for i in range(14)]
     for i in range(14): p, q = C[i], C[(i + 1) % 14]; A.face([(x, 0.162, z + t * 0.31), (p[0], 0.162, p[1]), (q[0], 0.162, q[1])], 'c-lettre', (0, 1, 0)); A.face([(p[0], 0.14, p[1]), (q[0], 0.14, q[1]), (q[0], 0.162, q[1]), (p[0], 0.162, p[1])], 'c-tranche', (p[0] - x, 0, p[1] - z - t * 0.31))
     A.part = 'papiers'; E.affiche(A, 'papier', 4.47, 1.2, 0.36, 0.396, -0.035); E.pied(A, 0, A.L)
-    return A
+    return a_lombre(A)
 
 
 # ---------------------------------------------------------------- Kikks Junior
@@ -604,7 +616,7 @@ def kikks(a, b):
         n = np.array(f[1], float).reshape(-1, 3) * (0.3, 1, 1)
         if f[4] == 'store' and isinstance(f[2], str) and f[2] == 'toile' and f[0][:, 2].max() < 3.195 and n[:, 1].min() > 0.8 and abs(n[:, 2]).max() < 0.01: A.F[i] = (f[0], n / np.linalg.norm(n, axis=1)[:, None], 'c-lambrequin', 1.0 - 0.25 * float(n[:, 0].mean()), *f[4:])
     A.part = 'papiers'; E.affiche(A, 'papier', 4.82, 1.2, 0.36, 0.396, -0.035); E.pied(A, 0, A.L)
-    return A
+    return a_lombre(A)
 
 
 # ---------------------------------------------------------------- Jacadit
@@ -630,7 +642,7 @@ def jacadit(a, b):
     i0, k, base = len(A.F), 0.462, 3.21 - 0.231; A.part = 'nom'; A.lettres('Jacadit', A.L / 2 - 0.06 * k, base, 0.14, k, 'c-lettre', 'c-tranche', 0.17, 0.14, 'main', 0.022)
     A.F[i0:] = [(P + np.outer(P[:, 2] - base, (0.24, 0, 0)), *q) for P, *q in A.F[i0:]]      # la pente de l'enseigne peinte
     A.part = 'papiers'; E.affiche(A, 'papier', 3.02, 1.2, 0.36, 0.396, -0.035); E.pied(A, 0, A.L)
-    return A
+    return a_lombre(A)
 
 
 RECETTES = {'madeleine': (madeleine, HAUT), 'croizel': (croizel, HAUT), 'jamais': (jamais, HAUT), 'centrale': (centrale, HAUT), 'cuvex': (cuvex, HAUT), 'caramel': (caramel, HAUT),

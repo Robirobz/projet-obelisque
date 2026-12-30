@@ -249,7 +249,15 @@ def rogner(doc, b, M, neuves, nom):
         v = np.frombuffer(q.get('data') or b[q['o'][0]:sum(q['o'])], np.uint8); w = q['l'] // k
         q['data'] = (v.reshape(q['c'], q['h'], q['l'])[:, :, :w] if q.get('plans') else v.reshape(q['h'], q['l'], q['c'])[:, :w]).tobytes(); q['l'] = w
     for m in l: M[m['nom']][0]['uv'][:, 0] *= k; neuves.add(m['nom'])
+    for q in (q for q in doc['mats'] if q['base'] == 'sol' and q['tex'].get('map') == nom): q['uni'] = {**q.get('uni', {}), 'uGrainX': round(q.get('uni', {}).get('uGrainX', 1) / k, 6)}      # T971 : `sol.ts` compte le grain du dallage en parts de la feuille ; sans ce rapport, des dalles deux fois plus étroites (v30)
     return avant - gpu(doc)
+
+
+def libres_d_annexes(nom, fiche, doc, feuilles):
+    """Les murs d'une annexe lisent les feuilles du lieu : une feuille qu'on resserre ou qu'on rogne ne doit en servir aucune (T971 : `rogne` aussi, qu'elle soit ou non dans `cede`)."""
+    for f in (x for x in fiches.noms_annexes(nom, fiche) if feuilles and os.path.exists(os.path.join(fiches.SORTIE, x))):
+        lues = {m['mat'] for m in AN.lire(os.path.join(fiches.SORTIE, f))[0]['mailles']}; prises = [c for c in dict.fromkeys(feuilles) if any(m['nom'] in lues and c in (m.get('tex') or {}).values() for m in doc['mats'])]
+        if prises: raise SystemExit('%s : l\'annexe %s lit %s, qui ne peut ni céder ni se rogner' % (nom, f, ', '.join(prises)))
 
 
 def baies_de(R, idx, verre):
@@ -326,9 +334,7 @@ def poser_photos(nom, fiche, chemin, neuf, bati, densite, cedes, hd, marque, ten
             if 'color' in M[n][0]: x = bout(n); x[1] = teinter(M[n][0], R[n], x[1], siennes, vues[p['cle']], face); neuves.add(n)
     tete = {n: np.concatenate([x[1] for x in v]) for n, v in bouts.items()}
     for n in M: M[n][1] = tete[n]
-    for f in (x for x in fiches.noms_annexes(nom, fiche) if cedes and os.path.exists(os.path.join(fiches.SORTIE, x))):                       # les murs d'une annexe lisent les feuilles du lieu
-        lues = {m['mat'] for m in AN.lire(os.path.join(fiches.SORTIE, f))[0]['mailles']}; prises = [c for c in cedes if any(m['nom'] in lues for m in doc['mats'] if m.get('tex', {}).get('map') == c)]
-        if prises: raise SystemExit('%s : l\'annexe %s lit %s, qui ne peut pas céder' % (nom, f, ', '.join(prises)))
+    libres_d_annexes(nom, fiche, doc, [*cedes, *regle.get('rogne', ())])
     rangees = {}; gain = sum(resserrer(doc, b, M, neuves, c, rangees) for c in cedes); plus = gain // (t['l'] * 4) // 8 * 8
     o, _ = occupe(doc, M, FEUILLE); W, H = t['l'], t['h']; pris_ = np.array(o.filter(ImageFilter.MaxFilter(2 * MARGE + 1))) == 0; reserve = sum(rogner(doc, b, M, neuves, c) for c in regle.get('rogne', ())) // (W * 4) // 8 * 8
     def agrandie(plus):
