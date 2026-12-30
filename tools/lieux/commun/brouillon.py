@@ -105,6 +105,7 @@ class Brouillon:
         self.s = dict(x=c['x'], y=c['y'], nx=c['nx'], ny=c['ny'], gorge=st.get('gorge', 5.0)); self.cap = math.atan2(c['ny'], c['nx'])
         # T385 : `repere` [x, y, cap] : la rue est en biais ; tout se dessine dans son repère droit, et `rendre` remet le lieu dans celui du jeu
         self.rl = RepereLieu(*st['repere']) if 'repere' in st else None; cadre = st.get('cadre') or fiche['paquet']['releve']['cadre']
+        self.porte = (c['x'], c['y'], c['nx'], c['ny'])                              # B1187 : sans `repere`, la porte est celle de la sortie
         if self.rl:
             self.d = d = self.rl.releve(d); self.s = dict(x=0.0, y=0.0, nx=0.0, ny=1.0, gorge=st.get('gorge', 5.0)); self.cap = math.pi / 2; self.porte = (*self.rl.lieu(c['x'], c['y']), c['nx'] * self.rl.c + c['ny'] * self.rl.s, c['ny'] * self.rl.c - c['nx'] * self.rl.s)
             # un édicule du relevé posé sur le trottoir (kiosque, abri) n'est pas un immeuble : l'aire n'a pas de mur là
@@ -202,8 +203,7 @@ class Brouillon:
         Derrière une porte, l'aire continue chez le voisin : il compte."""
         if 'aire' not in self.st: return False
         x, y, m = s['x'], s['y'], max(s['hw'], s['hh'])
-        # T781 : sans `repere`, la porte est celle de la sortie
-        px, py, nx, ny = self.porte if self.rl else (self.s['x'], self.s['y'], self.s['nx'], self.s['ny'])
+        px, py, nx, ny = self.porte
         if any(PLN.dans_boite(b, x, y, -m) for b in self.aire) or (x - px) * nx + (y - py) * ny < 0: return False
         return not self.passe(x, y)
 
@@ -332,7 +332,7 @@ class Brouillon:
             for fx, fy, tenues in self.st.get('maisons_fixes', []):               # T672 : les maisons d'un front du relevé tenues à la main (milieu du front à 2 m près, repère du jeu) : celles que le voisin dessine au même endroit
                 if math.dist((fx, fy), j((x0 + x1) / 2, (y0 + y1) / 2)) < 2.0: return [(float(a_), float(b_), float(h_), int(d_)) for a_, b_, h_, d_ in tenues]
             if i in self.fonds_e: n = max(1, round(L / 11.0)); return [(L * k / n, L * (k + 1) / n, FC.haut_maison(self.fonds_e[i] + (k + i) % 2), (i + k) % 3) for k in range(n)]
-            m = [] if M else [(0.0, L, FC.haut_maison(FC.etages_de(self.st.get('hauteur', 20.0))), graine[i] % 3)]; bas = self.st['etages_max'] if self.rl else self.st.get('etages_max') or 5 if any(k[6] != 'N' and min(math.dist(a, b) for a in ((x0, y0), (x1, y1)) for b in (k[:2], k[2:4], ((k[0] + k[2]) / 2, (k[1] + k[3]) / 2))) < 45 for k in G) else 7   # un pignon plus haut que l'ordonnance flotterait au-dessus d'elle
+            m = [] if M else [(0.0, L, FC.haut_maison(FC.etages_de(self.st.get('hauteur', 20.0))), graine[i] % 3)]; bas = self.st['etages_max'] if self.rl and 'etages_max' in self.st else self.st.get('etages_max') or 5 if any(k[6] != 'N' and min(math.dist(a, b) for a in ((x0, y0), (x1, y1)) for b in (k[:2], k[2:4], ((k[0] + k[2]) / 2, (k[1] + k[3]) / 2))) < 45 for k in G) else 7   # un pignon plus haut que l'ordonnance flotterait au-dessus d'elle
             while bas < 7 and bas > 2 and FC.haut_maison(bas) > 16.0: bas -= 1
             for sa, sb, q in M:
                 e = max(2, min(bas, self.etages(q))); n = max(1, round((sb - sa) / 24.0))
