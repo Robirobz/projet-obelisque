@@ -103,7 +103,7 @@ Dans le code, x = −v (positif vers l'ouest, côté Fabert). Tout est dans `too
 ## Raccord (T788)
 
 - Porte vers `bourbon` (bout du quai de `bourbon` v3) : (−264,7 ; −451,3), normale (−0,885 ; −0,466). Sortie vers `invalides` (T786) : (−196 ; −975,2), normale (0,365 ; −0,931), soit u ≈ 500. Depuis l'étape 2 l'aire va jusqu'à u = 499,6 par un passage de 13,6 m de large, rien de fixe en travers sur 6 m : le maillage `porte-invalides`, sans solide, est la barrière que le jeu lève et couche à la porte d'un enfant. T715 et la règle « porte dans l'aire du parent » (`lieu/chaine.mjs`) passent tous les deux.
-- `ZONES_PROTO` à 16 et serveur à redéployer à la main. Porte à 3049 m pour une borne à 3500 m.
+- Serveur à redéployer à la main. Porte à 3049 m pour une borne à 3500 m.
 
 ### Ouverture depuis `bourbon` (T789, brief 1 : formes et budgets ; `bourbon` v11, `esplanade` v9)
 
