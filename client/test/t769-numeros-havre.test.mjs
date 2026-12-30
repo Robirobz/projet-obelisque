@@ -78,6 +78,8 @@ class O:
     def a_l_ombre(self, *q): return False
 V = GM.Maille({'position': 3, 'normal': 3, 'color': 3})
 L, A = json.loads('''${JSON.stringify(style.style.commerces)}'''), json.loads('''${JSON.stringify(hotel.arcades)}''')
+# T971 : deux commerces de la fiche (beykoz, otocos) n'existent que par leur fichier de numéro, absent de ce banc
+L = [q for q in L if q[-1] in BO.BOUTIQUES]
 SERIE = []
 serie = BO.Devanture.boutique; BO.Devanture.boutique = lambda F, s0, s1, H, cle, pierre: (SERIE.append(cle), serie(F, s0, s1, H, cle, pierre))
 B = BN.module('havre').Boutiques(V, O(), L, True, [q[-1] for q in A])
