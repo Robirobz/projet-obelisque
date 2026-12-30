@@ -24,6 +24,7 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 | ID | Task | Status | Owner | Notes |
 |---|---|---|---|---|
 | T970 | Compteur de joueurs `/stats` | review | builder | `STATS_CLE` |
+| T990 | `elysees` v17: T961 regressions. Bare wall and slit of sky left of the low mansion (x -1068, y -38 to -48); balcony and window through the low zinc roof near x -1178 | doing | builder-visual | Review of PR #384 |
 | T821 | Louvre to Notre-Dame (owner, 29 Dec): five chained places, by car along the quay, on foot from the cour Carrée | doing | orchestrator | Rows `rue:` below. `ZONES_PROTO` 18 needed, so closed online until the server is redeployed by hand |
 | T822 | `arts`: quai, pont des Arts | review | builder | v10, relecture corrigée ; `details-arts.md` |
 | T824 | `pontneuf`: quai du Louvre, Pont Neuf, Vert-Galant, place Dauphine | review | builder | v7, hors jeu ; reste raccords : `details-pontneuf.md` |
@@ -358,3 +359,4 @@ Owner, 23 Dec: everything about multiplayer and the server deployment is for lat
 | B1260 | (T854) `opera`'s far view of rue La Fayette dates from `fayette` v16: rebuild `opera` to follow v17 (+1,808 triangles, +10 KB) and compare | todo |
 | B1460 | (T980) Dame aux pigeons : index tendu peu lisible (gant bas, à la hanche), `caracteres/pigeons.ts` | todo |
 | B1442 | (T961) `georgev`: two one-storey bumps drawn 19.5 m high, (-1600; -33) and (-1713; 28), same defect as B1399 | todo |
+| B1470 | (review of T960) `opera`: lone slice of façade, one window wide, with a roof plate beside it, near (448; 1152) up to 24 m; seen from place Diaghilev, (436; 1100) heading 50. Older than v17 | todo |
