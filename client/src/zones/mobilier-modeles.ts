@@ -110,7 +110,7 @@ function metro(): Modele {
  *  (tour, plis, remplissage, penchant). Le sac est opaque, dans la classe du verre dépoli (`glow` : sans métal, reflet doux, un reste de clarté) ;
  *  ce qui le fait croire translucide est dans ses couleurs : clair là où il est vide, sombre et tacheté là où l'on devine le contenu. */
 function corbeille(n = 0.5): Modele {
-  const N = 16, H = 0.9, h = (i: number, k: number) => bruit(i + 31 * n, k + 7.3) * 2 - 1, plein = 0.42 + 0.2 * h(1, 90), V = 0x2f7a48;
+  const N = 16, H = 0.9, h = (i: number, k: number) => bruit(i + 31 * n, k + 7.3) * 2 - 1, plein = 0.42 + 0.2 * h(1, 90), V = 0x358650;
   type Rang = (i: number, c: number, s: number) => number[];
   // une nappe de rangs de N points [x, y, z, r, v, b], du haut vers le bas, vue du dehors (`dedans` : du dedans, le troisième rang réduit à un point)
   const nappe = (rangs: Rang[], dedans = false): MP => {
@@ -127,13 +127,13 @@ function corbeille(n = 0.5): Modele {
   const sac = ([[0.88, 0.215, 0.022, 1], [0.69, 0.188, 0.03, 1], [0.5, 0.198, 0.02, 1], [0.36, 0.202, 0.014, 0.88], [0.25, 0.145, 0.016, 0.52], [0.205, 0.09, 0, 0.1]] as const).map(([y, r, f, e], q): Rang => (i, c, s) => {
     const b = 1 - y / H, R = r + f * pli(i) + 0.014 * h(i, q + 10) * (q ? 1 : 0), bas = lisse(plein + 0.1, plein - 0.06, y);
     // vide : clair, un pli sur l'autre, quelques arêtes presque blanches ; plein : sombre, puis papiers clairs et cartons bruns derrière le vert
-    const k = (0.8 + 12 * f * pli(i) + 0.12 * h(i, q + 20) + 0.5 * Math.max(0, h(i, 8) - 0.45)) * (1 - 0.6 * bas), t = h(i, q + 40), w = bas * 0.8 * Math.max(0, t - 0.15), m = bas * 0.12 * Math.max(0, -t);
+    const k = (0.8 + 17 * f * pli(i) + 0.12 * h(i, q + 20) + 0.5 * Math.max(0, h(i, 8) - 0.45)) * (1 - 0.6 * bas), t = h(i, q + 40), w = bas * 0.8 * Math.max(0, t - 0.15), m = bas * 0.12 * Math.max(0, -t);
     return [c * R + 0.05 * b * h(3, 3), y + 0.05 * b * b * (c * h(5, 5) + s * h(6, 6)), s * R * e + 0.05 * b * h(4, 4), k * 0.3 + w + m, k * 0.62 + w * 1.1 + m * 0.4, k * 0.24 + w * 0.7];
   });
   const P: MP[] = [
     nappe(sac),
     // le bord retourné : il bouffe sous le cerceau, son ourlet ondule
-    nappe([(_, c, s) => [c * 0.232, 0.918, s * 0.232, 0.38, 0.72, 0.34], (i, c, s) => { const R = 0.258 + 0.028 * h(i, 2), k = 0.82 + 0.35 * pli(i); return [c * R, 0.785 + 0.045 * h(i, 4), s * R, 0.3 * k, 0.62 * k, 0.26 * k]; }]),
+    nappe([(_, c, s) => [c * 0.232, 0.918, s * 0.232, 0.38, 0.72, 0.34], (i, c, s) => { const R = 0.258 + 0.028 * h(i, 2), k = 0.78 + 0.5 * pli(i); return [c * R, 0.785 + 0.045 * h(i, 4), s * R, 0.3 * k, 0.62 * k, 0.26 * k]; }]),
     // l'élastique qui le serre
     nappe([(_, c, s) => [c * 0.25, 0.888, s * 0.25, 0.012, 0.03, 0.018], (_, c, s) => [c * 0.254, 0.868, s * 0.254, 0.012, 0.03, 0.018]]),
     // la bouche : le sac vu du dedans, de plus en plus sombre
