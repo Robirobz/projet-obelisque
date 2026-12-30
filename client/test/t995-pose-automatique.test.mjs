@@ -88,7 +88,7 @@ PA.poser('tronchet'); apres = json.loads(ecrits[-1])['paquet']['pres']; r['garde
 r['ajoutees'] = [c for c in (p['cle'] for p in apres if p.get('auto')) if PA.prise(v[c], vrai)]
 r['part'] = 'ok'
 r['croise'] = {c: PA.croisee('mathurins', v[c]) for c in ('marionnette', 'pierrot')}; r['chez'] = [c for c in r['croise'] if PA.croisee('tronchet', v[c])]      # la même boutique d'angle, relevée depuis l'autre rue
-PA.retirer('tronchet', 'cafelin'); r['ote'] = [p['cle'] for p in apres if p not in json.loads(ecrits[-1])['paquet']['pres']]
+PA.retirer('tronchet', 'cafelin'); r['ote'] = [p['cle'] for p in fiches.fiches()['tronchet']['paquet']['pres'] if p not in json.loads(ecrits[-1])['paquet']['pres']]
 q = json.loads(ecrits[-1]); a = next(p for p in q['paquet']['pres'] if p.get('auto')); a['aPart'] = {'demande': 'essai', 'date': '2026-12-30'}
 try: fiches.verifier_pres({'tronchet': q}); r['part'] = 'accepté'
 except SystemExit: pass

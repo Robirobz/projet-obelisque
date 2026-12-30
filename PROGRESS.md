@@ -11079,3 +11079,11 @@ Huit points de relecture repris d'un coup ; décisions et budget dans `docs/deta
 - **Essai** : `t996-voisins.test.mjs`, ses deux cas rouges sur l'ancien état ; il échoue dès qu'une reconstruction fait repasser un passant dans un solide voisin (ajouter alors l'entrée à la fiche, puis `lieu.py --catalogue`).
 - Aucun essai de rendu, rien vu à l'écran.
 
+
+## T1052 : cantine asiatique et salon de thé, intérieurs partagés et garnitures automatiques (30 décembre ; d'abord numérotée T1032)
+
+- **Deux métiers neufs**, `asiatique` (38 pièces, 347 388 octets) et `salonthe` (34 pièces, 367 716 octets), 2,43 Mio d'atlas chacun ; pièces, `salle` et défauts : `docs/lieux/devantures-hd.md`. Aucun lieu ne les porte encore : aucune fiche, aucune photo de devanture simple à refaire.
+- **Garnitures** : `garnir_asiatique.py` (quatre cuisines), `garnir_salonthe.py` (salon où l'on s'assoit, marchand debout). À blanc, quatre variantes par façade, toutes posées au premier essai de la sonde : `nori` (14 m), `phare` (8,85), `bout-dragon` (4,47), `bolfumant` (3,95) de 2 176 à 5 891 triangles ; `nectarino` (10 m), `mbertram` (8), `bout-sakuya` (5), `amquille` (3,05) de 1 410 à 5 879.
+- **Boucle sans fin corrigée** dans `metier_cafe.salle` : un pan de mur exactement long comme son dessin laissait un reste d'arrondi. Paquets `cafe` et `asiatique` identiques à l'octet avant et après.
+- **Pièges** : `garnitures.salle` lève les tables de 12 mm, et ce qui est posé dessus seulement entre 0,60 et 0,85 m : sur une table de 0,92 m, ajouter soi-même ces 12 mm. Dans une rue neuve, `pres_coupe.entiers` doit nommer toutes les mailles de boutiques et de mobilier : il en manque dans les fiches de `vignon` (`-ombre1`, `-mobilier1`) et de `malesherbes` (`-mobilier1`, `-mobilier2`), et les anciennes cartes peintes restent alors debout dans la pièce (B1494).
+- **`t995`** : l'essai du retrait comparait à une fiche où l'outil venait d'ajouter toutes les boutiques possibles ; il cassait à chaque nouvelle garniture. Il compare maintenant à la fiche.

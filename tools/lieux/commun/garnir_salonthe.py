@@ -1,4 +1,4 @@
-"""Les salons de thé et les marchands de thé posés tout seuls (T1032). Contrat : `garnitures.py`. On s'assoit dans le salon ; chez le marchand on achète debout, devant le mur de boîtes."""
+"""Les salons de thé et les marchands de thé posés tout seuls (T1052). Contrat : `garnitures.py`. On s'assoit dans le salon ; chez le marchand on achète debout, devant le mur de boîtes."""
 from garnir_asiatique import etaler
 from garnitures import SOL, rampes, salle
 

@@ -1,4 +1,4 @@
-"""T1032 (docs/lieux/devantures-hd.md, « Le salon de thé et le marchand de thé ») : le dedans des salons où l'on goûte et des maisons qui vendent le thé en boîtes.
+"""T1052 (docs/lieux/devantures-hd.md, « Le salon et le marchand de thé ») : le dedans des salons où l'on goûte et des maisons qui vendent le thé en boîtes.
 
 Même contrat que `metier_cafe.py`, qui prête sa salle, son comptoir et ses gâteaux : un atlas, des pièces à taille réelle (`PIECES`), une salle dessinée à
 l'adresse (`salle`), une boutique modèle où la lumière est cuite (`modele`). Deux boutiques en un fonds : le salon (petites tables, fauteuils, vitrine à gâteaux,

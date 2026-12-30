@@ -708,6 +708,62 @@ Défauts qui restent : les travées sont des images, un peu floues à 3 m et pla
 
 **Défauts** : le globe des suspensions montre ses pans à 3 m ; la tablette géante pâlit sous le reflet de la glace, vue de face ; les sujets ronds (rochers, cabosse) restent à facettes à moins de 1 m ; les quatre plateaux peints sont à alterner ; il reste 19 280 octets au paquet pour d'autres pièces.
 
+### La cantine asiatique (T1052)
+
+`tools/lieux/commun/metier_asiatique.py`, métier `asiatique` : cantine à comptoir pour les japonais, chinois, vietnamiens et grillades coréennes (commerce `comptoir-japonais`). Aucun idéogramme, aucun nom : des images seulement.
+
+- **Ce qui se lit** : à 8 m, le comptoir éclairé et ses tabourets, les lanternes, le noren, le mur de cuisine ou de tasseaux ; à 3 m, les bols fumants, la caisse à sushis, les paniers vapeur, le chat, l'ardoise aux dessins.
+- **`salle(A, comptoir, facade, dessus, murs, ton, lambris, sol, banquettes, coussins)`** : `facade` 'bois', 'gres', 'laque' ; `dessus` 'chene', 'sombre', 'c-marbre' ; `murs` [(s0, s1, 'cuisine' (2,90 m) | 'cedre' (2,70) | 'laque' (2,68), départ)] ; `ton` 'c-creme', 'c-ocre', 'c-gris', 'c-sauge' ; `sol` 'carreau', 'chene', 'sombre'. Plats à `T` sur les tables, pièces du comptoir à `C`, d = -1,85 ; cadres à `PLAT`, `etagere` à `FOND`, lampes et noren à `LAMPE` (1,95).
+- **La cuisine se choisit par les pièces** : `caisse-sushi`, `sakes`, `chat`, `noren-indigo`, `bento`, `sushis` (japon) ; `tour-vapeur-*`, `canards`, `vapeur`, mur `laque` (chine) ; `pho`, `chapeaux`, lanternes jaune et verte (vietnam) ; `table-grill`, `hotte`, `bibimbap` (grillades).
+
+| Pièces | Triangles | Largeur × hauteur × profondeur (m) | Quoi |
+|---|---|---|---|
+| `tabouret`, `tabouret-bas` | 148, 132 | 0,34 × 0,73, 0,36 × 0,46 | de comptoir, de table |
+| `chaise-claire`, `chaise-sombre` | 96 | 0,40 × 0,86 × 0,44 | chaise à barreaux, galette |
+| `table-claire`, `table-sombre` | 74 | 0,74 × 0,74 × 0,64 | table de deux |
+| `table-grill`, `hotte` | 236, 160 | 0,74 × 0,77 × 0,64 ; hotte 0,36 de large | braises au milieu, hotte de cuivre pendue |
+| `ramen`, `pho`, `bibimbap` | 218, 349, 252 | 0,30 à 0,37 | bol servi, garniture en relief |
+| `sushis`, `bento`, `vapeur` | 364, 458, 437 | 0,28 à 0,34 | planche, boîte, paniers ouverts |
+| `the`, `pot-baguettes` | 186, 187 | 0,33, 0,22 | théière de fonte ; baguettes et sauces |
+| `caisse-sushi` | 328 | 1,25 × 0,26 × 0,32 | caisse réfrigérée de comptoir |
+| `tour-vapeur-1`, `tour-vapeur-2` | 356, 276 | 0,40 × 0,45, 0,40 × 0,31 | paniers de bambou empilés |
+| `marmite`, `bols`, `sakes` | 255, 552, 413 | 0,48, 0,55, 0,52 | bouillon, piles de bols, bouteilles |
+| `chat`, `canards` | 319, 512 | 0,18 × 0,26, 0,72 × 0,57 | chat porte-bonheur ; canards laqués pendus |
+| `noren-indigo`, `noren-rouge` | 86 | 1,60 × 1,00 avec sa tige | rideau fendu, plis en relief |
+| `lattes`, `estampe`, `lotus`, `eventail` | 52, 26, 26, 70 | 1,12, 0,52, 0,52, 0,94 | au mur |
+| `chapeaux`, `etagere` | 294, 868 | 1,04 × 0,72, 0,96 × 0,96 | chapeaux de paille ; étagère garnie |
+| `bambou`, `chevalet` | 376, 40 | 0,67 × 1,78, 0,54 × 1,13 | en pot ; ardoise à images |
+| `lanterne-rouge`, `-papier`, `-jaune`, `-verte` | 180, 216, 174, 174 | 0,30 à 0,37 de large | suspendues |
+
+**Mesures** (`banc_metier.py`) : 38 pièces, 9 146 triangles, 347 388 octets, atlas 2,43 Mio. Démonstration étroite : 4 104 triangles dedans, 4 454 en tout ; large : 4 451 et 4 917 ; 3,41 Mio chacune.
+
+**Défauts** : la lanterne de papier est presque blanche à 3 m ; un mur nu montre par endroits un reflet flou ; `etagere` et `bols` sont chers, une fois par boutique.
+
+### Le salon et le marchand de thé (T1052)
+
+`tools/lieux/commun/metier_salonthe.py`, métier `salonthe`, pour deux commerces qui ne se confondent pas : `salonthe` (on s'assoit) et `the` (on achète debout).
+
+- **Ce qui se lit** : chez le marchand, à 8 m, le mur de boîtes ; à 3 m, la balance, le samovar, le thé en vrac et ses étiquettes. Au salon, à 8 m, les abat-jour, la vitrine à gâteaux et le papier à feuillage ; à 3 m, le serviteur, la porcelaine, les gâteaux.
+- **`salle`** : comme la cantine ; `facade` 'peint', 'acajou', 'chene' ; `dessus` 'c-marbre', 'sombre', 'chene' ; murs `boites` (2,90 m, marchand), `vaisselier` (2,70) et `papier` (2,68, salon ; `banquettes` dessous) ; `ton` 'c-creme', 'c-rose', 'c-sauge', 'c-petrole' ; `lambris` ('vert' | 'sombre' | 'c-creme', hauteur) ; `sol` 'carreau', 'chene', 'sombre'.
+- **`the-vert` va sur `table-degustation`**, à SOL + 0,933 quand la garniture pose (elle lève les tables de 12 mm), à SOL + 0,92 sinon.
+
+| Pièces | Triangles | Largeur × hauteur × profondeur (m) | Quoi |
+|---|---|---|---|
+| `fauteuil`, `chaise-medaillon`, `pouf` | 191, 191, 160 | 0,64 × 0,78 ; 0,42 × 0,97 ; 0,46 × 0,45 | sièges du salon |
+| `gueridon`, `table-nappe`, `table-degustation` | 180, 150, 284 | 0,62 × 0,74 ; 0,76 × 0,74 ; 0,66 × 0,92 | marbre, nappe à plis, table haute du marchand |
+| `the-porcelaine`, `the-vert`, `gouter`, `bouquet` | 293, 238, 239, 132 | 0,39, 0,40, 0,35, 0,12 | services de table |
+| `presentoir` | 522 | 0,28 × 0,48 | serviteur à trois étages |
+| `vitrine-gateaux` | 596 | 0,92 × 0,43 × 0,40 | vitrine de comptoir garnie |
+| `gateau-fraise`, `cloche`, `macarons` | 254, 367, 435 | 0,34 × 0,24 ; 0,34 × 0,37 ; 0,30 × 0,18 | gâteaux entiers |
+| `balance`, `samovar`, `bocaux-the` | 343, 426, 384 | 0,52 × 0,36 ; 0,42 × 0,61 ; 0,44 × 0,29 | comptoir du marchand |
+| `pile-sombre`, `pile-pastel`, `coffrets` | 294, 294, 88 | 0,37 × 0,42 ; 0,53 × 0,24 | boîtes empilées, coffrets |
+| `caisse-the`, `meuble-vrac`, `etage` | 52, 322, 503 | 0,48 × 0,49 ; 0,94 × 0,84 ; 0,84 × 0,84 | vitrine du marchand |
+| `plante-haute`, `chevalet`, `chevalet-vrac` | 262, 40, 40 | 0,60 × 1,27 ; 0,54 × 1,13 | bouts trop courts pour une table |
+| `theier`, `camomille`, `assiettes`, `etagere-boites` | 26, 26, 305, 654 | 0,46 × 0,62 ; 0,76 × 0,55 ; 0,96 × 0,73 | murs nus |
+| `opaline`, `franges`, `lampe-laiton` | 122, 122, 146 | 0,34 à 0,40 de large | lampes |
+
+**Mesures** (`banc_metier.py`) : 34 pièces, 8 681 triangles, 367 716 octets, atlas 2,43 Mio. Démonstration étroite (marchand) : 3 255 triangles dedans, 3 605 en tout ; large (salon) : 4 483 et 4 949 ; 3,41 Mio chacune.
+
 ## Intérieurs à part
 Un intérieur demandé par le propriétaire pour une adresse précise, différent du standard de son métier. Il n'appartient qu'à cette adresse.
 - **Il ne dépend plus du métier** : tout est dans le paquet de l'adresse (pas de `metier`), comme Théma et Edenne. Tant qu'on ne la rebâtit pas, rien de ce qui change ailleurs ne l'atteint. La rebâtir, en revanche, relance sa recette avec le code du moment, métier compris : l'outil le dit et s'arrête (ci-dessous). Prix : son propre téléchargement et son propre atlas, comptés dans les mêmes bornes.
@@ -923,6 +979,8 @@ Un métier = un fichier `tools/lieux/commun/garnir_<métier>.py`, trouvé tout s
 - `SAUF = {clé: ce qu'elle est}`, facultatif : une boutique de ses commerces qu'il ne garnit pas (`ongles` sous `beaute`) ; un autre fichier peut la prendre par `BOUTIQUES`.
 - `garnir(P)` pose les pièces et rend `(module du métier, fonction qui bâtit la salle, lampes, matière des estrades ou None)`.
 - Deux fichiers qui réclament la même place : l'outil s'arrête et nomme les deux. `python3 tools/lieux/commun/garnitures.py` dit qui garnit quoi et ce qui attend.
+- `garnir_asiatique.py` (T1052) : quatre cuisines (`japon` par défaut ; `BOUTIQUES` range les chinois, vietnamiens et grillades), quatre décors chacune (deux aux grillades) ; le comptoir d'abord, puis les tables avec les triangles qui restent, cinq au plus.
+- `garnir_salonthe.py` (T1052) : `salon` (tables, gâteaux, papier peint et sa banquette) ou `marchand` (mur de boîtes, vrac en vitrine, aucun siège), quatre décors chacun ; `civette`, une cave à cigares sous le commerce `the`, n'est pas garnie.
 - Changer une garniture refait toutes les boutiques déjà posées de ce métier : toucher aux trois premières change la rue Tronchet.
 
 ### Une nouvelle rue : marche à suivre et temps

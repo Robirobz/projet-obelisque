@@ -1,4 +1,4 @@
-"""Les cantines asiatiques posées toutes seules (T1032). Contrat : `garnitures.py`. Le genre choisit les pièces qui disent la cuisine ; la variante, le décor."""
+"""Les cantines asiatiques posées toutes seules (T1052). Contrat : `garnitures.py`. Le genre choisit les pièces qui disent la cuisine ; la variante, le décor."""
 from garnitures import SOL, rampes, salle
 
 COMMERCES = {'comptoir-japonais': 'japon'}

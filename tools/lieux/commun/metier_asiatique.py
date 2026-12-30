@@ -1,4 +1,4 @@
-"""T1032 (docs/lieux/devantures-hd.md, « La cantine asiatique ») : le dedans des comptoirs japonais, chinois, vietnamiens et coréens.
+"""T1052 (docs/lieux/devantures-hd.md, « La cantine asiatique ») : le dedans des comptoirs japonais, chinois, vietnamiens et coréens.
 
 Même contrat que `metier_cafe.py`, qui prête sa salle, son comptoir et quelques objets : un atlas, des pièces à taille réelle (`PIECES`), une salle
 dessinée à l'adresse (`salle`), une boutique modèle où la lumière est cuite (`modele`). Le fonds commun (bois, comptoir ouvert, tabourets, bols, vapeur)
