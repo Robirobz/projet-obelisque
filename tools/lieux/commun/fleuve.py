@@ -202,6 +202,8 @@ class Fleuve:
                 pas, large, niv = g['baies']; m = int((L - 1.5) / pas); o = (L - m * pas) / 2
                 for y0, y1 in niv:
                     for j in range(m): s = o + pas * (j + 0.5); f(s - large / 2, s + large / 2, 0.16 if 'rez' in g and z0 + y0 < bas else 0.06, z0 + y0, z0 + y1, BAIE)
+                    # T826, `croisee` : le chambranle clair et la croisée de bois, pour un mur vu de près
+                    for j in range(m if g.get('croisee') else 0): s = o + pas * (j + 0.5); f(s - large / 2 - 0.2, s + large / 2 + 0.2, 0.04, z0 + y0, z0 + y1 + 0.2, teinte(t, 1.09)); f(s - 0.05, s + 0.05, 0.08, z0 + y0, z0 + y1, PALE); f(s - large / 2, s + large / 2, 0.08, z0 + y0 + (y1 - y0) * 0.68, z0 + y0 + (y1 - y0) * 0.68 + 0.09, PALE)
                     if m: f(0.3, L - 0.3, 0.1, z0 + y0 - 0.45, z0 + y0 - 0.2, teinte(t, 1.05))
             if 'colonnes' in g and np.dot(vers[0], N[:2]) > 0.9:                    # T822 : avant-corps, `colonnes` [nombre, pied, tête], et une figure sur l'attique au-dessus de chacune
                 m, y0, y1 = g['colonnes']

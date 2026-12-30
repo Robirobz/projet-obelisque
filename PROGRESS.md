@@ -10739,3 +10739,12 @@ B1386 : cinq bancs du parvis remis ; `t826-arbres` exige leur place, leur siège
 ## T825 : `pontneuf` – `orfevres`, raccord (ii), traversées (30 décembre)
 
 `client/test/t825-traversees.test.mjs` : d'`arts` au bout du parvis à pied et en sprint, voies à 8 et 14 m/s, bords, porte, bout est, voitures garées. Trouvé dans la v10 : deux débouchés sans rien de dessiné (rue de Harlay, rue de Lutèce) et une voiture garée coincée contre une borne ; corrigés en v11. Mutations vues échouer : paquet jamais reçu (traversées), monde sans solides (bords), paquet jamais livré (porte), niveau non appliqué (essai de niveau 18). Aucun essai de rendu.
+
+## T826 : `notredame`, correction groupée après relecture, v11 (30 décembre)
+
+- Cinq bouts (Cité, Arcole, Cloître, square, promenade) fermés par des rangées inventées : retirées. À la place, `style.fonds` (maisons de l'atlas), `style.fleuve.sols`, `masses`, `ponts_loin`, `rives`, `eau`, `grilles` et 76 arbres, sur les tracés du relevé OSM.
+- `cavalier.py` : `socle_pierre`, actif avec la clé `grave` de la fiche. `fleuve.py` : clé facultative `croisee` des masses. `notredame.py` : `caches.py` juge aussi `sculpture-nd`.
+- Triangles au contrôle : 55 898 (v10), 59 320 (v11). La cible de 57 000 du brief est dépassée de 2 320, la règle de 60 000 tenue. Coûts par ablation, avant les derniers réglages : masses 1 796, fonds environ 1 070, ponts 698, rives 544, grilles 201.
+- Coin nord de la porte ouest : une boîte d'aire en biais ; deux redans au raccord avant, aucun après.
+- Essai : `t826-notredame.test.mjs`, « aucun bout de rue n'est fermé par une façade », avec un mur témoin à 10 m qui le fait échouer.
+- Non lancé : suites de rendu, vitest entier, iPhone.

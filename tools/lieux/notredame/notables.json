@@ -190,10 +190,12 @@
    "traits": [
     "cavalier de bronze vert",
     "deux guerriers à pied",
-    "haut socle de pierre claire"
+    "haut socle de pierre claire",
+    "inscription « Charlemagne et ses Leudes »"
    ],
    "sources": [
     "relevé OpenStreetMap",
+    "Wikipédia, « Charlemagne et ses Leudes »",
     "docs/details-notredame.md"
    ],
    "tache": "T826",
@@ -322,7 +324,7 @@
    "sources": [
     "relevé OpenStreetMap"
    ],
-   "raison": "hors du cadre du lieu (rive gauche, île Saint-Louis ou lieu voisin)"
+   "raison": "hors du cadre du lieu ; silhouette lointaine depuis la v11 (fiche, style.fleuve.ponts_loin)"
   },
   {
    "osm": "w78329745",
@@ -335,7 +337,7 @@
    "sources": [
     "relevé OpenStreetMap"
    ],
-   "raison": "hors du cadre du lieu (rive gauche, île Saint-Louis ou lieu voisin)"
+   "raison": "hors du cadre du lieu ; silhouette lointaine depuis la v11 (fiche, style.fleuve.ponts_loin)"
   },
   {
    "osm": "w20444469",
