@@ -2,6 +2,7 @@
 /** T741 (docs/lieux/devantures-hd.md) : la version du paquet de chaque métier, le dedans commun à ses devantures. */
 export const METIERS: Record<string, number> = {
   asiatique: 1,
+  agence: 1,
   beaute: 1,
   bijoux: 2,
   boulangerie: 1,
@@ -12,6 +13,7 @@ export const METIERS: Record<string, number> = {
   hotel: 1,
   opticien: 1,
   pharmacie: 1,
+  rapide: 1,
   restaurant: 1,
   salonthe: 1,
   vetements: 2,
