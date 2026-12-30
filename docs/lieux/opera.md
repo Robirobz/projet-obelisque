@@ -137,3 +137,9 @@ Rebâti ; comparé maille par maille au v15, seule `loin-fayette-volumes` change
 
 - **Voisins** : `haussmann` (v22) et `fayette` (v18) dessinaient la même tranche dans leur vue d'`opera` ; rebâtis. `haussmann` prend au passage la dérive des outils et du paquet `havre` depuis son v21 : 219 triangles de bornes et corbeilles déplacées, sa vue de `havre`. `garnier` ne la dessinait pas.
 - **Essai** : `t991-carrefour.test.mjs`, rouge sur les v17 et le v21.
+
+**B1310, la vue doublée au nord du carrefour** (v19 ; 408 à 478 ; 1160 à 1200). Porte de `fayette` fermée, `loin-fayette-volumes` redessinait en murs nus les deux immeubles qu'`opera` dessine lui-même, dans le plan de ses propres fonds ou 0,6 m derrière ses façades. Deux contours d'`ecarter` les ôtent : 22 triangles.
+
+- **Aucun trou** : 18 228 rayons tirés de huit points du carrefour rencontrent le même obstacle à la même distance, avec ou sans ; de 48 m de haut, 38 rayons sur 7 616 touchent le revers d'un mur 0,7 à 1,4 m plus loin, un seul passe une fente au ras d'un toit (419 ; 1174). Porte ouverte, la vue est cachée : rien ne change.
+- **Gardé** : le relief de la vue de (469 ; 1203) à (475 ; 1210) et de (480 ; 1160) à (487 ; 1162), où `opera` n'a qu'un mur nu derrière ; et le pignon (478 ; 1170), visible par-dessus le toit.
+

@@ -37,3 +37,28 @@ describe('T991 : le kiosque du carrefour n’est plus un immeuble (B1470)', () =
     for (const [x, y] of [[449.1, 1144.8], [444.5, 1150]]) expect(sol.some(t => t.some(p => Math.hypot(p[0] - x, p[1] - y) < 0.7)), `bordure en ${x};${y}`).toBe(true);
   });
 });
+
+describe('T991 : la vue de la rue La Fayette ne redouble plus les immeubles d’opera (B1310)', () => {
+  /** Les deux immeubles qu'`opera` dessine au nord du carrefour : façades relevées, d'un coin à l'autre, et leur dedans. */
+  const BLOCS = [[[402, 1192], [421.5, 1168.5], [437.9, 1168.7], [468.5, 1201.5], [467, 1204], [440, 1206]], [[454, 1159], [457, 1153], [477.2, 1158], [477.2, 1170], [474.5, 1178]]];
+  const dans = (c, x, y) => c.every(([a, b], i) => { const [e, f] = c[(i + 1) % c.length]; return (e - a) * (y - b) - (f - b) * (x - a) >= 0; });
+  it('aucun mur de la vue dans leur emprise (v18 : 22 triangles)', () => {
+    const murs = triangles(P.opera, n => n === 'loin-fayette-volumes').filter(t => {
+      const z = t.map(p => p[2]); return Math.max(...z) - Math.min(...z) > 5 && BLOCS.some(c => dans(c, (t[0][0] + t[1][0] + t[2][0]) / 3, (t[0][1] + t[1][1] + t[2][1]) / 3));
+    });
+    expect(murs.length).toBe(0);
+  });
+  it('leurs façades restent pleines sans la vue, mètre par mètre : porte ouverte ou fermée, aucun trou', () => {
+    const T = triangles(P.opera, n => n.startsWith('opera-')).filter(t => t.some(p => p[0] > 395 && p[0] < 490 && p[1] > 1145 && p[1] < 1215)), trous = [];
+    for (const [a, b] of [[[422.8, 1169.7], [437.4, 1169.7]], [[437.4, 1169.7], [468, 1202.2]], [[458.4, 1154.8], [479, 1160]], [[456, 1160.2], [475, 1179.8]]]) {
+      const l = Math.hypot(b[0] - a[0], b[1] - a[1]), u = [(b[0] - a[0]) / l, (b[1] - a[1]) / l];
+      // la rue est à droite de la façade parcourue d'ouest en est, à gauche pour la dernière, qui donne sur l'autre côté
+      const s = a[0] === 456 ? 1 : -1, n = [-u[1] * s, u[0] * s];
+      for (let k = 0.5; k < l; k++) for (const z of [2, 6, 10, 14, 18]) {
+        const d = touche(T, [a[0] + u[0] * k + n[0] * 6, a[1] + u[1] * k + n[1] * 6, z], [-n[0], -n[1], 0]);
+        if (!(d < 7.5)) trous.push(`${Math.round(a[0] + u[0] * k)};${Math.round(a[1] + u[1] * k)}/${z}`);
+      }
+    }
+    expect(trous).toEqual([]);
+  });
+});
