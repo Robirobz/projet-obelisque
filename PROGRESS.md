@@ -10144,3 +10144,15 @@ Essais : `client/test/t788-traversee.test.mjs` (échoue avec le paquet v7 pour l
 - **Essais** : 53 fichiers vitest des zones, des lieux et du relais, 598 verts ; tsc et `docs.mjs` propres.
 - **Documents** : `docs/lieux/esplanade.md` (neuf), crédits de `README.md`, `zones.md` (liste des lieux ouverts, une règle), `moteur.md`, `reseau.md`, `bourbon.md`, `details-esplanade.md`, `PLAN.md` (B1262, B1272).
 - Non lancés : suites de rendu, vitest entier. Non vérifié : iPhone, deux joueurs.
+## T930 : la foire des Tuileries redessinée (29 déc.)
+
+Demande : « améliore les graphismes de la fête foraine, que ça ressemble à une vraie fête foraine et pas à un truc de pixels moche », sans toucher à la logique.
+
+- **Dessin.** `decor/foire.ts` n'assemble plus que des morceaux : `foire-fixe.ts` (voie, gare, bassin, piste, pied de roue, tunnel, stands, arche, guirlandes, lueurs), `foire-mobile.ts` (roue, nacelles, wagons, dragon de tête, mannequins, autos, monstres, gerbe), `foire-moule.ts` (`Moule`, laque, ampoules, `paliers`, `FETE`), `foire-atlas.ts` (planche peinte 2048 × 1024), `foire-lettres.ts` (alphabet de cirque). `foire-geo.ts` garde `Tas` pour le train et les montures, sans ses ampoules ni sa police.
+- **Solides ajoutés** (`solidesFoire`) : stands, arche, mâts, rochers du bassin, poteaux du fond de la gare, gencives et arche du tunnel. Voie, manèges, commandes, durées et réseau inchangés.
+- **Triangles par l'index.** Première version à 499 000 sur la gueule. Remèdes : parts d'index (ombre, toujours, menus détails, loin), pièces fines sans ombre, facettes réduites. Les pièces qu'on voit toujours de près en manège (voie, nacelles) ne gagnent rien aux paliers : là, seules les facettes comptent.
+- **Coût, de jour, avant → après** (appels / triangles, rendu logiciel) : allée 54/152 635 → 60/184 023 ; roue 44/131 613 → 48/149 975 ; autos 43/127 620 → 48/176 382 ; gare 45/129 102 → 51/154 445 ; tunnel 43/120 145 → 49/141 167 ; est 110/246 960 → 117/276 622 ; stands 45/120 659 → 50/158 783 ; gueule 111/268 447 → 119/298 589. Tours complets : roue 112/315 185 → 113/343 928 ; autos 68/155 177 → 72/215 198 ; grand huit 110/312 014 → 120/348 638.
+- **Programmes** : 131 → 137. Les deux jumeaux de `foire-laque` naissent dans la seconde qui suit l'ouverture, à pied, sans monter ; aucun ne naît à l'embarquement ensuite.
+- **Page** : 4721884 → 4788255 octets, même base.
+- **Test** : `test/foire-dessin.test.ts`. Il a trouvé des poteaux de gare, des rochers et la gueule sans solide, et le crâne et les tours qui dépassaient dans le tunnel noir.
+- **Non mesuré** : temps d'image, iPhone. Suites de rendu non lancées.
