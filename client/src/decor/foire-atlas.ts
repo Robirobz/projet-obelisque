@@ -121,7 +121,7 @@ let toile: THREE.CanvasTexture | null = null;
 /** Peint la planche par tranches ; la même est rendue aux ouvertures suivantes du jardin. */
 export function* peindrePlanche(): Generator<void, THREE.CanvasTexture, void> {
   if (toile) return toile; let g: G | null = null;
-  const t = canvasTex(W, H, c => { g = c; c.fillStyle = '#ffffff'; c.fillRect(0, 0, W, H); }), c = g as unknown as G; t.anisotropy = 8; yield;
+  const t = canvasTex(W, H, c => { g = c; c.fillStyle = '#ffffff'; c.fillRect(0, 0, W, H); }), c = g as unknown as G; t.anisotropy = 1; yield;
   const S: [keyof typeof FORMES, Teintes][] = [['huit', ROUGES], ['roue', BLEUS], ['tunnel', PEUR], ['autos', VERTS], ['barbe', ROSES], ['canards', BLEUS], ['loterie', ROUGES], ['caisse', VERTS], ['gaufres', CUIVRE], ['fete', ROUGES]];
   for (const [k, v] of S) { enseigne(c, PX[k], FORMES[k], v); yield; }
   fresqueA(c, PX.fresqueA); yield; fresqueB(c, PX.fresqueB); yield; peluches(c, PX.peluches); yield;

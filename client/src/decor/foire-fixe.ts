@@ -3,11 +3,12 @@
 // manège pour que ce qui sort du champ ne coûte rien ; toutes les ampoules fixes sont un seul nuage de points. Les emprises au sol sont
 // celles de shared/foire.ts (`solidesFoire`, `STANDS`, `POTEAUX`) : rien n'est dessiné à hauteur d'homme hors d'un obstacle.
 import * as THREE from 'three';
+import { SH } from '../soleil';
 import { ARCHE, BASSIN, NOIR, piedsVoie, PISTE, POTEAUX, QUAI, ROUE, STANDS, tunnel, vols } from '@shared/foire';
 import { laVoie, PAS_VOIE, V_AIR, V_CHAINE } from '@shared/foire-rail';
 import { FORMES, part, ZONE, type Peinture, type Zone } from './foire-atlas';
 import { ampoulesMot, type P2 } from './foire-lettres';
-import { ACIER_M, add, CHROME, CUIR, ENSEIGNE, fois, LAQUE, Lampions, MAT, Moule, R, sub, TOILE, type Matiere, type V } from './foire-moule';
+import { ACIER_M, add, CHROME, CUIR, ENSEIGNE, fois, LAQUE, Lampions, MAT, Moule, R, sub, TOILE, unit, type Matiere, type V } from './foire-moule';
 
 export const ROUGE = 0xc8162c, CREME = 0xf3e6c6, OR = 0xe0a02c, BLEU = 0x1b3a9a, VIOLET = 0x4a2080, TURQ = 0x149a98, ACIER = 0x8a929e, NOIRC = 0x15131a, BLANC = 0xf4f2ec, BETON = 0x9a958a;
 const CHAUD = 0xffc46a, TEINTES_AMP = [CHAUD, CHAUD, 0xff5a4a, CHAUD, CHAUD, 0x5ad0ff] as const, FILE = [CHAUD] as const;
@@ -29,9 +30,11 @@ function colonne(t: Moule, x: number, y: number, z0: number, z1: number, r: numb
   const h = z1 - z0; t.en(hex, LAQUE).tour(R(x, y, z0), [[r * 1.7, 0], [r * 1.7, 0.18], [r * 1.15, 0.28], [r * 0.95, h * 0.3], [r * 0.85, h - 0.5], [r * 1.5, h - 0.12], [r * 1.5, h]], seg);
   t.fin(() => { t.en(OR, DORE); for (const [z, k] of [[0.3, 1.35], [h * 0.3, 1.2], [h - 0.55, 1.15]]) t.tour(R(x, y, z0 + z), [[r * k * 0.8, -0.05], [r * k, 0], [r * k * 0.8, 0.05]], seg); });
 }
-/** Dallage : la zone de la planche répétée par carreaux. */
-function dalle(t: Moule, x0: number, x1: number, y0: number, y1: number, z: number, zn: Zone, e: number): void {
-  const nx = Math.max(1, Math.round((x1 - x0) / e)), ny = Math.max(1, Math.round((y1 - y0) / e)), a = (x1 - x0) / nx, b = (y1 - y0) / ny; for (let i = 0; i < nx; i++) for (let j = 0; j < ny; j++) t.pan(R(x0 + i * a, y0 + j * b, z), R(x0 + (i + 1) * a, y0 + j * b, z), R(x0 + (i + 1) * a, y0 + (j + 1) * b, z), R(x0 + i * a, y0 + (j + 1) * b, z), zn);
+/** Normale couchée juste hors du soleil de jour : la face n'en reçoit rien et garde la lumière du ciel. */
+const A_L_OMBRE: V = (() => { const s = unit([-SH.dx * SH.k, 1, SH.dy * SH.k]); return unit(add([0, 1, 0], s, -s[1] - 0.02)); })();
+/** Dallage : la zone de la planche répétée par carreaux ; `regle` : appelée à chaque carreau, elle peut en changer la normale. */
+function dalle(t: Moule, x0: number, x1: number, y0: number, y1: number, z: number, zn: Zone, e: number, regle?: (x: number, y: number) => V | null): void {
+  const nx = Math.max(1, Math.round((x1 - x0) / e)), ny = Math.max(1, Math.round((y1 - y0) / e)), a = (x1 - x0) / nx, b = (y1 - y0) / ny; for (let i = 0; i < nx; i++) for (let j = 0; j < ny; j++) { const n = regle?.(x0 + (i + 0.5) * a, y0 + (j + 0.5) * b); t.pan(R(x0 + i * a, y0 + j * b, z), R(x0 + (i + 1) * a, y0 + j * b, z), R(x0 + (i + 1) * a, y0 + (j + 1) * b, z), R(x0 + i * a, y0 + (j + 1) * b, z), zn); if (n) for (let k = 0; k < 4; k++) t.n.splice(t.n.length - 3 * (k + 1), 3, ...n); }
 }
 /** Bandeau peint répété le long de a→b (a à gauche, vu de dehors), haut de h. */
 function ruban(t: Moule, a: V, b: V, h: number, zn: Zone, e: number, mat: Matiere = LAQUE): void { const n = Math.max(1, Math.round(Math.hypot(...sub(b, a)) / e)), d = fois(sub(b, a), 1 / n); t.en(0xffffff, mat); for (let k = 0; k < n; k++) { const p = add(a, d, k), q = add(p, d); t.pan(p, q, add(q, Y, h), add(p, Y, h), zn); } }
@@ -48,15 +51,15 @@ const sur = (r: Rep, d: number, h: number, f = 0): V => add(add(add(r.o, r.d, d)
 function rangsVoie(): number[][] {
   const v = laVoie(), o: number[][] = []; let l: number[] = [];
   for (let i = 0; i < v.n; i++) { if (v.genre[i] === V_AIR) { if (l.length > 1) { if (l[l.length - 1] !== i - 1) l.push(i - 1); o.push(l); } l = []; continue; } if (!l.length) { l.push(i); continue; }
-    const j = l[l.length - 1], c = (q: Float64Array): number => q[3 * i] * q[3 * j] + q[3 * i + 1] * q[3 * j + 1] + q[3 * i + 2] * q[3 * j + 2]; if (i - j >= 20 || i - j >= 3 && Math.min(c(v.f), c(v.u)) < 0.985 || i === v.n - 1) l.push(i); }
+    const j = l[l.length - 1], c = (q: Float64Array): number => q[3 * i] * q[3 * j] + q[3 * i + 1] * q[3 * j + 1] + q[3 * i + 2] * q[3 * j + 2]; if (i - j >= 20 || i - j >= 3 && Math.min(c(v.f), c(v.u)) < 0.978 || i === v.n - 1) l.push(i); }
   if (l.length > 1) o.push(l); return o;
 }
 export function* voie(t: Moule, L: Lampions): Generator<void, void, void> {
   const v = laVoie();
   for (const l of rangsVoie()) {
-    const P = l.map(repere); t.en(ROUGE, LAQUE); t.sansOmbre(() => { for (const s of [-0.55, 0.55]) t.tube(P.map(r => sur(r, s, -0.18)), 0.075, 4); });
+    const P = l.map(repere); t.en(ROUGE, LAQUE); for (const s of [-0.55, 0.55]) t.tube(P.map(r => sur(r, s, -0.18)), 0.075, 3); t.spectral(() => t.tube(P.map(r => sur(r, 0, -0.62)), 0.19, 3));
     // épine : la rampe à chaîne est dorée
-    let d = 0; for (let k = 1; k <= l.length; k++) if (k === l.length || (v.genre[l[k]] === V_CHAINE) !== (v.genre[l[d]] === V_CHAINE)) { const c = v.genre[l[d]] === V_CHAINE; t.en(c ? OR : CREME, LAQUE).tube(P.slice(d, Math.min(l.length, k + 1)).map(r => sur(r, 0, -0.62)), 0.19, 6, false, true); d = k; }
+    let d = 0; for (let k = 1; k <= l.length; k++) if (k === l.length || (v.genre[l[k]] === V_CHAINE) !== (v.genre[l[d]] === V_CHAINE)) { const c = v.genre[l[d]] === V_CHAINE; t.en(c ? OR : CREME, LAQUE).tube(P.slice(d, Math.min(l.length, k + 1)).map(r => sur(r, 0, -0.62)), 0.19, 5, false, true); d = k; }
   }
   yield;
   for (let i = 2, n = 0; i < v.n - 2; i += 7, n++) {
@@ -70,7 +73,7 @@ export function* voie(t: Moule, L: Lampions): Generator<void, void, void> {
   yield; const F = piedsVoie();
   for (const [x, y, z] of F) {
     t.en(BETON, MAT).bloc(x, y, 0, 0.3, 1.1, 1.1); t.en(ACIER, ACIER_M).tour(R(x, y, 0.3), [[0.42, 0], [0.42, 0.05], [0.26, 0.05], [0.24, 0.3]], 6); t.fin(() => { for (let k = 0; k < 4; k++) { const a = Math.PI * (k / 2 + 0.25); t.tour(R(x + Math.cos(a) * 0.34, y + Math.sin(a) * 0.34, 0.34), [[0.045, 0], [0, 0.07]], 4); } });
-    t.en(BLANC, LAQUE).tube([R(x, y, 0.3), R(x, y, z)], q => 0.23 - 0.05 * q, 8); t.sansOmbre(() => { if (z > 3) { t.en(BLEU, LAQUE).tour(R(x, y, 0.3), [[0.25, 0], [0.245, 1.5]], 8); t.en(OR, DORE).tour(R(x, y, 1.8), [[0.25, -0.05], [0.32, 0], [0.25, 0.05]], 6); } t.en(BLANC, LAQUE); for (let k = 1; k < z / 7; k++) t.tour(R(x, y, k * 7), [[0.32, -0.06], [0.32, 0.06]], 6); });
+    t.en(BLANC, LAQUE).tube([R(x, y, 0.3), R(x, y, z)], q => 0.23 - 0.05 * q, 6); t.spectral(() => t.tube([R(x, y, 0.3), R(x, y, z)], 0.21, 3)); t.sansOmbre(() => { if (z > 3) { t.en(BLEU, LAQUE).tour(R(x, y, 0.3), [[0.25, 0], [0.245, 1.5]], 8); t.en(OR, DORE).tour(R(x, y, 1.8), [[0.25, -0.05], [0.32, 0], [0.25, 0.05]], 6); } t.en(BLANC, LAQUE); for (let k = 1; k < z / 7; k++) t.tour(R(x, y, k * 7), [[0.32, -0.06], [0.32, 0.06]], 6); });
     t.en(ROUGE, LAQUE).tour(R(x, y, z - 0.2), [[0.27, -0.45], [0.32, 0], [0.32, 0.12], [0, 0.12]], 6);
   }
   // croisillons entre les poteaux voisins de la montée, au-dessus des têtes
@@ -111,7 +114,10 @@ export function bassin(t: Moule): void {
 // ---- Autos tamponneuses
 export function piste(t: Moule, L: Lampions): void {
   const { x, y, hw, hh } = PISTE, a = hw + 0.4, b = hh + 0.4, H = 5.2, c = [[-a, -b], [a, -b], [a, b], [-a, b]] as const, f = hw + 0.75, g = hh + 0.75, C = [[-f, -g], [f, -g], [f, g], [-f, g]] as const;
-  t.en(0xffffff, [0.55, 0, 0, 0.9]); dalle(t, x - hw, x + hw, y - hh, y + hh, 0.19, ZONE.sol, 3.3);
+  // l'ombre du toit sur le plancher est peinte : le soleil de jour ne bouge pas, et lire la carte d'ombres sur tout le plancher coûtait
+  // un dixième de l'image depuis une auto. Un carreau à l'ombre a sa normale couchée hors du soleil ; le bord ouest et sud reste au soleil.
+  const auSoleil = (u: number, v: number): boolean => u < x - f + SH.dx * SH.k * (H - 0.05) || v < y - g + SH.dy * SH.k * (H - 0.05);
+  dalle(t, x - hw, x + hw, y - hh, y + hh, 0.19, ZONE.sol, 3.3, (u, v) => { const s = auSoleil(u, v); t.en(0xffffff, [s ? 0.55 : 0, 0, 0, 0.9]); return s ? null : A_L_OMBRE; });
   for (let k = 0; k < 4; k++) {
     const p = c[k], q = c[(k + 1) % 4], P = (e: readonly number[], z: number, m = 1): V => R(x + e[0] * m, y + e[1] * m, z), l = Math.hypot(q[0] - p[0], q[1] - p[1]), h = C[k], i = C[(k + 1) % 4];
     ruban(t, P(p, 0.02), P(q, 0.02), 0.62, ZONE.frise, 3.3); const s = (e: readonly number[], d: number): V => R(x + Math.sign(e[0]) * (Math.abs(e[0]) - d), y + Math.sign(e[1]) * (Math.abs(e[1]) - d), 0.6);

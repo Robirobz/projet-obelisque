@@ -110,17 +110,17 @@ export function imageFoire(t: number): void {
   const f = foire; if (!f) return; const vu = montree && camera.position.x > 90;
   for (const o of f.mobiles) o.visible = vu; if (!vu) { if (!montree) orgueForain(0); return; }
   // dans le noir, rien de la foire dehors ne se voit : autant d'appels de dessin en moins
-  if (abord === M_HUIT && dedans > 0.9) f.roue.visible = f.ampoulesRoue.visible = f.nacelles.visible = f.caisses.visible = f.pilotes.visible = false;
+  if (abord === M_HUIT && dedans > 0.9) f.roue.visible = f.ampoulesRoue.visible = f.nacelles.pres.visible = f.caisses.pres.visible = f.pilotes.pres.visible = false;
   suivreFete(t); ecranAmpoules(renderer.domElement.height); eclairerSol(f);
   // la roue
   const a = angleRoue(t); M.makeRotationZ(a).setPosition(ROUE.x, ROUE.z, -ROUE.y); poser(f.roue, M); poser(f.ampoulesRoue, M);
-  for (let k = 0; k < ROUE.n; k++) { nacelle(k, a, na); const b = 0.035 * Math.sin(t * 1.3 + k * 1.7); f.nacelles.setMatrixAt(k, M.makeRotationZ(b).setPosition(na[0], na[1] + ROUE.pend, -ROUE.y)); } f.nacelles.instanceMatrix.needsUpdate = true;
+  for (let k = 0; k < ROUE.n; k++) { nacelle(k, a, na); const b = 0.035 * Math.sin(t * 1.3 + k * 1.7); f.nacelles.poser(k, M.makeRotationZ(b).setPosition(na[0], na[1] + ROUE.pend, -ROUE.y)); }
   // le train et ses passagers (ma place reste vide sans moi dans le wagon de tête)
-  let n = 0; for (let k = 0; k < TRAIN.wagons; k++) { surVoie(train.s - k * TRAIN.pas, q); repere(q, M); if (k === 1) { f.train.boundingSphere!.center.set(q.x, q.z, -q.y); f.passagers.boundingSphere!.center.set(q.x, q.z, -q.y); } if (k === 0) poser(f.tete, M); else f.train.setMatrixAt(k - 1, M); for (const s of [-0.32, 0.32]) { if (k === 0 && abord === M_HUIT) continue; if ((k * 2 + (s > 0 ? 1 : 0)) % 5 === 3) continue; f.passagers.setMatrixAt(n++, I.makeTranslation(0, 0, s).premultiply(M)); } }
-  f.passagers.count = n; f.train.instanceMatrix.needsUpdate = f.passagers.instanceMatrix.needsUpdate = true;
+  let n = 0; for (let k = 0; k < TRAIN.wagons; k++) { surVoie(train.s - k * TRAIN.pas, q); repere(q, M); if (k === 1) f.train.boundingSphere!.center.set(q.x, q.z, -q.y); if (k === 0) poser(f.tete, M); else f.train.setMatrixAt(k - 1, M); for (const s of [-0.32, 0.32]) { if (k === 0 && abord === M_HUIT) continue; if ((k * 2 + (s > 0 ? 1 : 0)) % 5 === 3) continue; f.passagers.poser(n++, I.makeTranslation(0, 0, s).premultiply(M)); } }
+  f.passagers.n = n; f.train.instanceMatrix.needsUpdate = true;
   // les autos
-  n = 0; for (let i = 0; i < AUTO.n; i++) { const c = autos.autos[i]; M.makeRotationY(c.h).setPosition(c.x, 0.18, -c.y); f.caisses.setMatrixAt(i, M); if (i !== 0 || abord !== M_AUTOS) f.pilotes.setMatrixAt(n++, I.makeTranslation(0.05, 0.02, 0).premultiply(M)); }
-  f.pilotes.count = n; f.caisses.instanceMatrix.needsUpdate = f.pilotes.instanceMatrix.needsUpdate = true;
+  n = 0; for (let i = 0; i < AUTO.n; i++) { const c = autos.autos[i]; M.makeRotationY(c.h).setPosition(c.x, 0.18, -c.y); f.caisses.poser(i, M); if (i !== 0 || abord !== M_AUTOS) f.pilotes.poser(n++, I.makeTranslation(0.05, 0.02, 0).premultiply(M)); }
+  f.pilotes.n = n;
   // les monstres : seulement quand le train approche
   for (let k = 0; k < f.monstres.length; k++) {
     const o = f.monstres[k], d = GUETS[k] - train.s; o.visible = d < (k === 4 ? 60 : 34) && d > (k === 0 ? -30 : -5); if (!o.visible) continue;
@@ -136,6 +136,8 @@ export function imageFoire(t: number): void {
   f.gerbe.visible = gerbeT >= 0; if (gerbeT >= 0) { poser(f.gerbe, M.identity()); f.gerbe.visible = poserGerbe(f.gerbe, gerbeT, gerbeX, Math.max(BASSIN.x0 + 2, Math.min(gerbeX, p.x + 1)), (BASSIN.y0 + BASSIN.y1) / 2); }
   const dx = Math.max(0, QUAIS[0].x - 20 - camera.position.x, camera.position.x - 420), dy = Math.max(0, 130 + camera.position.z); orgueForain(Math.max(0, 1 - hypot(dx, dy) / 70) * (abord === M_HUIT ? 0.25 * (1 - dedans) : 1));
 }
+/** Caméra posée, juste avant le tracé : ce qui est dans le champ, de près ou de loin. */
+export function trierFoire(cam: THREE.PerspectiveCamera): void { if (foire && montree) for (const t of [foire.nacelles, foire.passagers, foire.caisses, foire.pilotes]) t.trier(cam); }
 /** Mon personnage, assis dans son manège : la racine de son corps est celle du siège. */
 export function poseFoire(o: Pose): void {
   if (abord < 0 || !foire) return; let leve = 0;

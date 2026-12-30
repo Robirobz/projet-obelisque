@@ -254,9 +254,10 @@ function mailleDe(m: MailleZone, nom: string, g: THREE.BufferGeometry, mat: THRE
 const traiteur = (a: Active, m: MailleZone, mats: MatZone[]) => { const plat = !a.cat.pietons && mats.find(d => d.nom === m.mat)?.base === 'sol'; return <T extends Uint16Array | Uint32Array>(i: T): T => (plat ? solPlat(m.att.position.a, i) : i); };
 /** Deux images à taille nulle : tampons envoyés, même programme, même cible et mêmes états que le vrai dessin ; puis cachés, à leur taille. */
 function* chauffer(l: readonly THREE.Mesh[]): Generator<true, void, void> {
+  const tries = l.map(o => o.frustumCulled);   // chacun retrouve son tri : la rame garde le sien coupé, les manèges ont leur sphère (T930)
   for (const o of l) { o.matrix.makeScale(1e-5, 1e-5, 1e-5); o.matrixWorldNeedsUpdate = true; o.frustumCulled = false; o.visible = true; hote!.scene.add(o); }
   const n = images; while (images < n + 2) yield true;
-  for (const o of l) { o.visible = false; o.matrix.identity(); o.matrixWorldNeedsUpdate = true; o.frustumCulled = !o.userData.mobile; }
+  l.forEach((o, k) => { o.visible = false; o.matrix.identity(); o.matrixWorldNeedsUpdate = true; o.frustumCulled = tries[k]; });
 }
 /** Le chantier : une étape par texture (envoyée à la carte graphique avec ses mipmaps), une par maillage, puis les programmes, puis une image où tout est dessiné à taille nulle. */
 function* chantier(a: Active): Generator<true | void, void, void> {

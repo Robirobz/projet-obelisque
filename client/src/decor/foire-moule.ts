@@ -21,7 +21,7 @@ export const TEINTEE: Matiere = [0.95, 0, 3 / 255, 0.4];
 
 export class Moule {
   p: number[] = []; n: number[] = []; c: number[] = []; u: number[] = []; m: number[] = []; i: number[] = [];
-  private leger: number[] = []; private menu: number[] = []; private loin: number[] = [];
+  private leger: number[] = []; private menu: number[] = []; private loin: number[] = []; private spectre: number[] = [];
   /** `grain` < 1 : la même forme en moins de facettes, pour le lointain (`avecLoin`). */
   constructor(private grain = 1) {}
   private seg(n: number, min: number): number { return this.grain < 1 && n > min ? Math.max(min, Math.round(n * this.grain)) : n; }
@@ -35,6 +35,8 @@ export class Moule {
   private vers(l: number[], f: () => void): void { const a = this.i; this.i = l; f(); this.i = a; }
   /** Formes toujours dessinées, mais sans ombre portée (festons, câbles, moulures). */
   sansOmbre(f: () => void): void { this.vers(this.leger, f); }
+  /** Tracé dans l'ombre portée seulement, à la place des formes ordinaires : une silhouette à peu de facettes. */
+  spectral(f: () => void): void { this.vers(this.spectre, f); }
   /** Petits détails : dessinés de près seulement, sans ombre portée. */
   fin(f: () => void): void { this.vers(this.menu, f); }
   som(p: V, n: V, u = UNI[0], v = UNI[1]): number {
@@ -119,7 +121,7 @@ export class Moule {
   /** Ombre propre peinte dans les couleurs (monstres du tunnel, matériau sans lumière) : lumière `d`, fond `bas`, liseré froid. */
   peindre(d: V, bas: number, gain: number): this { const w = unit(d); for (let k = 0; k < this.p.length; k += 3) { if (this.m[k / 3 * 4 + 2] > 100) { for (let j = 0; j < 3; j++) this.c[k + j] *= gain * 1.15; continue; } const x = this.n[k] * w[0] + this.n[k + 1] * w[1] + this.n[k + 2] * w[2], l = gain * (bas + (1 - bas) * Math.max(0, x) ** 1.3), s = this.m[k / 3 * 4] / 255 * Math.max(0, x) ** 14 * gain * 0.6; this.c[k] = this.c[k] * l + s; this.c[k + 1] = this.c[k + 1] * l + s; this.c[k + 2] = this.c[k + 2] * l * 1.05 + s; } return this; }
   geo(laque = true): THREE.BufferGeometry {
-    const g = new THREE.BufferGeometry(), ix = [...this.i, ...this.leger, ...this.menu, ...this.loin]; g.setIndex(this.p.length / 3 > 65535 ? new THREE.Uint32BufferAttribute(ix, 1) : new THREE.Uint16BufferAttribute(ix, 1)); g.userData.parts = [this.i.length, this.i.length + this.leger.length, this.i.length + this.leger.length + this.menu.length, this.loin.length];
+    const g = new THREE.BufferGeometry(), s = this.spectre.length, ix = [...this.spectre, ...this.i, ...this.leger, ...this.menu, ...this.loin]; g.setIndex(this.p.length / 3 > 65535 ? new THREE.Uint32BufferAttribute(ix, 1) : new THREE.Uint16BufferAttribute(ix, 1)); g.userData.parts = [this.i.length, this.i.length + this.leger.length, this.i.length + this.leger.length + this.menu.length, this.loin.length, s];
     g.setAttribute('position', new THREE.Float32BufferAttribute(this.p, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(this.c, 3));
     if (laque) { g.setAttribute('normal', new THREE.Float32BufferAttribute(this.n, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(this.u, 2)); g.setAttribute('aMat', new THREE.Uint8BufferAttribute(this.m, 4, true)); }
     g.computeBoundingBox(); g.computeBoundingSphere(); return g;
@@ -127,11 +129,11 @@ export class Moule {
 }
 
 const oeil = new THREE.Vector3();
-/** Parts de l'index (T930) : l'ombre ne trace que la première ; à plus de `loin` m de `boite` (2,5 m de marge entre les deux sens) les menus détails se taisent, ou la version de loin remplace tout. */
+/** Parts de l'index (T930) : l'ombre ne trace que la première ; à plus de `loin` m de `boite` (2,5 m de marge entre les deux sens) les menus détails se taisent. */
 export function paliers(o: THREE.Mesh, loin: number, boite: THREE.Box3): void {
-  const g = o.geometry, [ombre, reste, tout, n] = g.userData.parts as [number, number, number, number]; let pres = true;
-  o.onBeforeShadow = () => { g.setDrawRange(0, ombre); }; o.onAfterShadow = () => { g.setDrawRange(0, tout); };
-  o.onBeforeRender = (_r, _s, cam) => { const d = boite.distanceToPoint(oeil.setFromMatrixPosition(cam.matrixWorld)); if (pres ? d > loin + 1.25 : d < loin - 1.25) pres = !pres; if (pres) g.setDrawRange(0, tout); else if (n) g.setDrawRange(tout, n); else g.setDrawRange(0, reste); };
+  const g = o.geometry, [ombre, reste, tout, , s] = g.userData.parts as [number, number, number, number, number]; let pres = true; g.setDrawRange(s, tout);
+  o.onBeforeShadow = () => { g.setDrawRange(0, s || ombre); }; o.onAfterShadow = () => { g.setDrawRange(s, tout); };
+  o.onBeforeRender = (_r, _s, cam) => { const d = boite.distanceToPoint(oeil.setFromMatrixPosition(cam.matrixWorld)); if (pres ? d > loin + 1.25 : d < loin - 1.25) pres = !pres; g.setDrawRange(s, pres ? tout : reste); };
 }
 /** Lumières de la foire : x, sa part de nuit (0 le jour, 1 la nuit) ; y, la force des caissons lumineux. */
 export const FETE = { uFete: { value: new THREE.Vector2(0, 0.12) }, uHeure: { value: 0 } };
@@ -146,8 +148,11 @@ export function laque(planche: THREE.Texture): THREE.MeshLambertMaterial {
   const m = new THREE.MeshLambertMaterial({ vertexColors: true, map: planche }); m.name = 'foire-laque';
   m.onBeforeCompile = sh => {
     Object.assign(sh.uniforms, { uFete: FETE.uFete, uLSky: LUM.uSky, uLGround: LUM.uGround });
-    sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nattribute vec4 aMat;\nvarying vec4 vMat;').replace('#include <color_vertex>', '#include <color_vertex>\n#ifdef USE_INSTANCING_COLOR\n\tif ( abs( aMat.z - 0.012 ) > 0.004 ) vColor.rgb = color.rgb;\n#endif').replace('#include <begin_vertex>', '#include <begin_vertex>\n\tvMat = aMat;');
-    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec4 vMat;\nuniform vec2 uFete;\nuniform vec3 uLSky;\nuniform vec3 uLGround;')
+    sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nattribute vec4 aMat;\nvarying vec4 vMat;\nvarying float vPeint;').replace('#include <color_vertex>', '#include <color_vertex>\n#ifdef USE_INSTANCING_COLOR\n\tif ( abs( aMat.z - 0.012 ) > 0.004 ) vColor.rgb = color.rgb;\n#endif').replace('#include <begin_vertex>', `#include <begin_vertex>\n\tvMat = aMat;\n\tvPeint = step( 0.0005, abs( uv.x - ${UNI[0].toFixed(6)} ) + abs( uv.y - ${UNI[1].toFixed(6)} ) );`);
+    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec4 vMat;\nvarying float vPeint;\nuniform vec2 uFete;\nuniform vec3 uLSky;\nuniform vec3 uLGround;')
+      // l'aplat ne lit pas la planche : le niveau de réduction (moyenne des deux axes) est calculé, une lecture à la fois : le tiers du prix d'une lecture anisotrope
+      .replace('#include <map_fragment>', `vec2 fDx = dFdx( vMapUv ), fDy = dFdy( vMapUv );
+	if ( vPeint > 0.0 ) { vec2 fT = vec2( textureSize( map, 0 ) ); fDx *= fT; fDy *= fT; diffuseColor *= textureLod( map, vMapUv, max( 0.0, 0.25 * log2( max( 1e-6, dot( fDx, fDx ) * dot( fDy, fDy ) ) ) ) ); }`)
       .replace('#include <opaque_fragment>', `if ( vMat.x > 0.02 ) {
 		vec3 fV = normalize( vViewPosition ), fR = reflect( - fV, normal ), fW = inverseTransformDirection( fR, viewMatrix );
 		float fN = 1.0 - clamp( dot( fV, normal ), 0.0, 1.0 ), fF = mix( 0.05, 0.72, vMat.y ); fF += ( 1.0 - fF ) * fN * fN * fN * fN * 0.8;
