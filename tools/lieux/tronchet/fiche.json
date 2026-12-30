@@ -2,7 +2,7 @@
   "//": "Rue Tronchet (T382, docs/details-haussmann.md). Aire, mâts (Ville de Paris, éclairage public, ODbL), bancs, passages, pavés et fond tenus à la main ; arbres du relevé de la Ville.",
   "rang": 3,
   "paquet": {
-    "version": 33,
+    "version": 34,
     "constructeur": "brouillon",
     "releve": {
       "bbox": [
@@ -1727,7 +1727,7 @@
       {
         "cle": "madeleine",
         "metier": "cafe",
-        "version": 3,
+        "version": 4,
         "x": -11.558,
         "y": 679.0,
         "nx": 0.999972,
@@ -1750,7 +1750,7 @@
       {
         "cle": "jamais",
         "metier": "vetements",
-        "version": 3,
+        "version": 4,
         "x": -14.3,
         "y": 706.3,
         "nx": 1,
@@ -1761,7 +1761,7 @@
       {
         "cle": "centrale",
         "metier": "opticien",
-        "version": 2,
+        "version": 3,
         "x": -14.3,
         "y": 713.35,
         "nx": 1,
@@ -1783,7 +1783,7 @@
       {
         "cle": "caramel",
         "metier": "chaussures",
-        "version": 1,
+        "version": 2,
         "x": 14.219,
         "y": 714.6,
         "nx": -0.999997,
@@ -1897,7 +1897,7 @@
       {
         "cle": "etamine",
         "metier": "vetements",
-        "version": 1,
+        "version": 2,
         "x": -14.3,
         "y": 846.55,
         "nx": 1.0,
@@ -1909,7 +1909,7 @@
       {
         "cle": "serenade",
         "metier": "vetements",
-        "version": 1,
+        "version": 2,
         "x": -14.3,
         "y": 853.1,
         "nx": 1.0,
@@ -1920,7 +1920,7 @@
       {
         "cle": "florine",
         "metier": "vetements",
-        "version": 1,
+        "version": 2,
         "x": -14.3,
         "y": 867.2,
         "nx": 1.0,
@@ -1947,6 +1947,9 @@
         "sol"
       ],
       "bords": "glace",
+      "ciel": [
+        "serenade"
+      ],
       "rogne": [
         "sol"
       ],
