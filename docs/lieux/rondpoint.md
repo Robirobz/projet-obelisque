@@ -123,3 +123,7 @@ Paquet v12 (fusion du 27 déc.) : rebâti avec les outils communs, qui savent ma
 - `loin-elysees-*` suit `elysees` v16.
 - **Coût** (`node test/lieu.mjs rondpoint`) : 2 093 908 → 2 095 248 octets (reste 1 904), 59 912 → 59 960 triangles au pire (reste 40), 42 appels inchangés.
 - Essai : `client/test/t961-elysees.test.mjs`.
+
+## T990 (30 déc.), paquet v18
+
+`loin-elysees-*` suit `elysees` v17 (mur de côté de l'hôtel bas) ; tout le reste est identique à la v17. 2 093 544 octets (reste 3 608), 59 877 triangles au pire (reste 123), 42 appels.

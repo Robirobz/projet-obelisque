@@ -1,6 +1,6 @@
 {
  "paquet": {
-  "version": 16,
+  "version": 17,
   "constructeur": "brouillon",
   "releve": {
    "bbox": [
@@ -866,12 +866,17 @@
      -39.9
     ]
    ],
-   "fronts_au_voisin": [
+   "sans_pignon": [
     [
-     -1068.6,
-     -45.0,
-     -1067.4,
-     -41.0
+     -1068.1,
+     -36.9
+    ]
+   ],
+   "pieds": [
+    [
+     -1173.0,
+     -43.5,
+     10.0
     ]
    ],
    "maisons_fixes": [
@@ -1066,5 +1071,5 @@
    }
   }
  },
- "sha256": "4eb01afec878006841b29126ec19a5916706d36e07a190b466684c11b840c71b"
+ "sha256": "a3a798e3bfcf2c66dd1cb995f546d8d3da287f94db981823178b0efe64497f9f"
 }
