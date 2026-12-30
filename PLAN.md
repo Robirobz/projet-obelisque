@@ -24,7 +24,7 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 | ID | Task | Status | Owner | Notes |
 |---|---|---|---|---|
 | T970 | Compteur de joueurs `/stats` | review | builder | `STATS_CLE` |
-| T971 | Rue Tronchet HD, lot 5, et relecture du lot 4 | doing | builder-devanture | Relecture du lot 4 corrigée : grain du sol à 2,72 m, montants crème, `t553` par tranches, annexes des feuilles rognées. Lot 5 : en cours |
+| T971 | Rue Tronchet HD, lot 5, et relecture du lot 4 | review | builder-devanture | Deux commits locaux, rien de poussé. 1 : grain du sol à 2,72 m, montants crème, `t553` par tranches, annexes des feuilles rognées. 2 : Le Week-end, Rubber D, Arthus en HD, leurs simples refaites, `tronchet` v32 (1 847 716 octets, 42 texels/m) ; enseigne en drapeau double corrigée (Arthus, Petit Gâteau). Essais ciblés seulement ; aucun essai de rendu, pas vu sur iPhone |
 | T821 | Louvre to Notre-Dame (owner, 29 Dec): five chained places, by car along the quay, on foot from the cour Carrée | doing | orchestrator | Rows `rue:` below. `ZONES_PROTO` 18 needed, so closed online until the server is redeployed by hand |
 | T822 | `arts`: quai, pont des Arts | review | builder | v10, relecture corrigée ; `details-arts.md` |
 | T824 | `pontneuf`: quai du Louvre, Pont Neuf, Vert-Galant, place Dauphine | review | builder | v7, hors jeu ; reste raccords : `details-pontneuf.md` |
@@ -356,6 +356,7 @@ Owner, 23 Dec: everything about multiplayer and the server deployment is for lat
 | B1383 | (T934) Open cornice ends elsewhere: `style.flancs` at next rebuild | todo |
 | B1381 | (T931) `tronchet`: doubled wood faces at the doors of the first six HD shops, to check | todo |
 | B1444 | (T962) `tronchet`: `clair` for the older wood fascias | todo |
+| B1452 | (T971) HD shops of the other places: a simple blade sign above `haut`, or a deep awning without `devant`, may stay drawn under the HD; count as in `t971`, fix with `drapeau` or `devant` | todo |
 | B1451 | (T971) `tronchet`, six older west HD shops (Madeleine, Croizel, Jamais, Centrale, Kuiten, Cosy): lacquer still takes the full sun on its sides; put `a_lombre`, compare | todo |
 | B1323 | (T901) `voiles`: dark square patches on light walls at 3 m; `tronchet` passes `fenetre=REFLET`, other HD places do not | todo |
 | B1324 | (T901) One-pixel hole, top corner of the simple Saint Jamais, Centrale, Croizel (`tronchet`) | todo |
