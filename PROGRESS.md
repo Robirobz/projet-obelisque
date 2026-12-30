@@ -10756,6 +10756,8 @@ Repère local I : `RepereLieu(-200, -965, -68.6)`. Écart = part des pixels qui 
 - **Coûts** : `esplanade` v12 2 052 148 octets (45 004 libres), 58 691 triangles, 39 appels ; `invalides` v7 1 472 964 octets, 59 862 triangles (138 libres), 33 appels ; `bourbon` v14 1 550 364 octets, 40 938 triangles, 36 appels. Aucun nouveau programme de shader écrit ; matériaux dérivés de ceux de la place, 0 écart.
 - **Contrôles** : `raccord` bon sur 14 et 1 avis connu (angle du parapet), tsc, 246 essais ciblés.
 - **Limites** : grands pilastres lisses du flanc du Dôme ; un reste d'écart sur les troncs et les toits lointains. Non lancés : suites de rendu, vitest entier. Non vérifié : iPhone, temps d'image.
+- **`invalides` v8 (CI de la PR 383)** : les deux premiers `fonds`, posés par erreur dans le repère du jeu (x -199,9), se dressaient dans l'aire de `champs` (`t715-murs`) ; ôtés. Porte fermée en I(0 ; 66), aucun trou de ciel ; pixels changés 1,55 → 1,56 % (côtés 0,92 → 0,86, 0,87 → 0,90), soit le bruit d'une prise à l'autre. 1 472 904 octets, 59 858 triangles. `esplanade` v12 et `bourbon` v14 inchangés à l'octet.
+
 ## T960 : `opera` v17, rue La Fayette fermée et mur de la banque (30 déc.)
 
 - Causes, réglages, coût et limites : `docs/lieux/opera.md`, « T960 ». Outils : `voisin.py` (`pixels_murs`, `grain`, `sol_loin`, `cuire_sol`), `partage.py`, `pignons.py` (`entiere`), `siege_banque.py`.

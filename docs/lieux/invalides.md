@@ -18,7 +18,7 @@ Hôtel des Invalides, de la grille du fossé au pied du Dôme : relevé (T786), 
 
 | Paquet | Octets | Triangles | Appels | Textures |
 |---|---|---|---|---|
-| `invalides` v7 | 1 472 964 | 59 862 (reste 138) | 33 | 12,3 Mio |
+| `invalides` v8 | 1 472 904 | 59 858 (reste 142) | 33 | 12,3 Mio |
 | `esplanade` v12 | 2 052 148 (45 004 sous la limite) | 58 691 | 39 | 20,0 Mio |
 
 Les deux lieux ouverts, vue entière au pire regardé : 71 appels, 157 k triangles (mesuré avec v11 et v6). `bourbon` passe en v14.

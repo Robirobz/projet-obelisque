@@ -2,7 +2,7 @@
   "//": "T787 : l'hôtel des Invalides, derrière `esplanade` (docs/details-invalides.md), ouvert à pied (T789). `aire`, `voile`, `coiffes`, `ecran` sont réécrits à chaque construction, sauf ceux que nomme `style.main`.",
   "rang": 46,
   "paquet": {
-    "version": 7,
+    "version": 8,
     "constructeur": "invalides",
     "releve": {
       "bbox": [
@@ -311,30 +311,6 @@
             "z-feuilles"
           ],
           "fonds": [
-            [
-              -199.9,
-              -126.6,
-              -199.9,
-              -62.6,
-              4.2,
-              [
-                74,
-                78,
-                58
-              ]
-            ],
-            [
-              -199.9,
-              61.4,
-              -199.9,
-              119.4,
-              4.2,
-              [
-                74,
-                78,
-                58
-              ]
-            ],
             [
               -342.1,
               -977.7,
