@@ -11086,3 +11086,11 @@ Huit points de relecture repris d'un coup ; décisions et budget dans `docs/deta
 - Abandonnées : B840 (42 ms une fois ; ouvrir le son hors du toucher ne s'éprouve que sur iPhone, au risque de le rendre muet), B867 (arceaux vides le temps du chantier d'une zone : chose ordinaire en ville).
 - Lourdes : B616 (un paquet seul n'est pas étanche, hors `madeleine` : 70 rayons sur 692 passent à `royale`, 530 sur 723 à `rondpoint` ; il faut les voisins et les maillages de la place), B816 (`hd.mjs` décrit l'ancien départ, à réécrire navigateur ouvert), B130 (`t5` rend chaque image exprès : l'alléger demande de le lancer).
 
+
+## T1025 : petites idées du backlog, outils, deuxième vague (30 déc., builder, branche `claude/t1025-outils2`)
+
+- Faites : B1311 (`lieu.py --releve` suit `releve_de` ; téléchargement réel non lancé), B1322 (`qui_est_la.py` : place et rue homonymes), B1397 (`passage.mjs` `libre` voit boîtes et solides longs), B1454 (`photo_devanture.py` montre aussi les vues planes), B466 (`t80.mjs` : contrôles morts retirés, essai non lancé), B375 (`--historique --branches` : 71 branches, 26 260 versions, une seule alerte, fausse, des caractères de la carte codée).
+- Closes : B898 (boutiques d'angle et BE déjà traitées, T569 et T570), B541 (limite des essais à 180 s depuis la PR #278, cas le plus long 34,7 s sous charge), B1155 (les lieux tournés nommés sont de genre « rue » avec repère : ni hôtels de la Concorde, ni reconstruction du plan).
+- Abandonnée : B1318 (`galerie`→`arts` en voiture déjà joué par `t822.test.mjs` ; le trou de `raccord` n'a aucun effet en jeu).
+- Lourdes : B1288 (`sculpture-nd`, matière ajourée, compte comme opaque au relevé : il faut une passe non occultante dans `caches_dessin.h`, un relevé neuf et le paquet `notredame` reconstruit), B1324, B1444, B1382 (paquet `tronchet` à reconstruire, lieu en travaux ailleurs).
+- Sous charge, deux cas de `t822` ont dépassé leur temps à la première passe ; rejoués seuls, verts.
