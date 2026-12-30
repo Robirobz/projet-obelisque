@@ -16,7 +16,7 @@ Grands Boulevards, premier tronçon (boulevard des Capucines, début du boulevar
 ## Dimensions et catalogue
 
 - Boulevard de 362 m, cap 40,17° ; chaussée d'environ 17 m, trottoirs d'environ 9 m, 35 m de façade à façade ; égouts de 19 à 34,5 m. Détail et sources : `docs/details-capucines.md`.
-- Rang 39, enfant de `garnier` ; porte (507 ; 893), normale (0,764 ; 0,645), barrière, voitures admises ; `proto` 18, `aCote`, `prendA` 130 (`moteur.md`). Sur la carte du joueur : « Boulevard des Capucines » et « Boulevard des Italiens ».
+- Rang 39, enfant de `garnier` ; porte (507 ; 893), normale (0,764 ; 0,645), barrière, voitures admises ; `proto` 19, `aCote`, `prendA` 130 (`moteur.md`). Sur la carte du joueur : « Boulevard des Capucines » et « Boulevard des Italiens ».
 
 ## Limites connues
 
@@ -25,7 +25,7 @@ Grands Boulevards, premier tronçon (boulevard des Capucines, début du boulevar
 - Des platanes du relevé se dressent dans la file de stationnement près de la porte ; un tronc passe devant l'une ou l'autre enseigne en marchant.
 - Le grand magasin de l'angle reste une rangée ordinaire ; les terrasses vitrées basses manquent (B1217).
 - Marges minces : `camera-coupe` 39,8 pour mille (40 permis), textures 22,3 Mio sur 24.
-- Temps d'image non mesuré ; jamais vu sur iPhone. En ligne, fermé tant que le serveur est sous le niveau 18.
+- Temps d'image non mesuré ; jamais vu sur iPhone. En ligne, fermé tant que le serveur est sous le niveau 19.
 
 ## Au raccord avec `montmartre`
 
