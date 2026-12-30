@@ -63,6 +63,7 @@ from repere import Repere, RepereLieu, aire_s, bandes, dedans, net, oreilles
 from sol_jardin import GRAIN_SABLE, sol_perce
 from troncs import tronc, tronc_loin, tronc_moyen
 from zones_outils import SH, VERS_SOLEIL, Maille, ReliefRenvoi, lin
+import vie_cite as VC
 
 # T455 : (teinte des feuilles, largeur, hauteur du houppier) des arbres du relevé qui ne sont pas des platanes, à l'estime
 ESSENCES = {'Prunus': ((0.8, 0.34, 1.2), 0.95, 0.95), 'Aesculus': ((0.7, 0.86, 0.62), 1.1, 1.0), 'Taxus': ((0.4, 0.56, 0.44), 0.72, 0.9), 'Tilia': ((0.94, 1.1, 0.68), 0.85, 1.05), 'Quercus': ((0.82, 0.86, 0.52), 1.05, 0.95),
@@ -814,7 +815,7 @@ class Brouillon:
         for x0, y0, x1, y1, pas in self.st.get('bancs_releve', []):                 # T455 : un banc du relevé sur `pas` dans une boîte, tourné vers l'allée
             for x, y in [q for q in (PLN.points(b)[0] for b in self.d.get('bancs', [])) if x0 < q[0] < x1 and y0 < q[1] < y1 and ici(*q)][::pas]:
                 w = self.voie(x, y); self.banc_simple(x, y, math.atan2(w[0][1], w[0][0]) if w else 0.0)
-        for x, y, rot, *_ in [] if 'mats' in self.st else self.le_long(26.0, 0.9):
+        for x, y, rot, *_ in getattr(self, 'lampes', [] if 'mats' in self.st else self.le_long(26.0, 0.9)):
             if self.FL and self.FL.eclaire(x, y): continue                        # T824 : ce pont a ses candélabres
             q = au_large(x, y, rot, 0.25, 0.18, lambda a, b: p.ici(a, b, 1), GLISSE_LOIN, 'réverbère') if ici(x, y) else (x, y) if self.ok(x, y, 0.25) and p.ici(x, y, 1) else None      # hors de l'aire, un décor : il reste où il est
             if q: x, y = q; poser(x, y, rot, 0.3, 'reverbere', True, ici(x, y)); self.ombre(x, y, 0.08, 0.08, 5.2, 0.6)
@@ -1145,7 +1146,10 @@ class Brouillon:
         self.arbres(); self.clore()
         if self.st.get('couvert'): self.grilles()
         if 'pieds_ronds' in self.st: TR.pieds_ronds(self, self.st['pieds_ronds'])      # T828
+        VQ = VC.VieCite(self, self.st['vie_cite']) if 'vie_cite' in self.st else None      # T825 : terrasses et bancs d'abord, les gens une fois tout posé
+        if VQ: VQ.poser(); self.lampes = VQ.reverberes()
         if self.aretes: self.meubler_rue()
+        if VQ: self.st = {**self.st, 'gens': VQ.gens()}
         if self.jeu == 'parc': self.meubler_parc()
         self.traits += [((x, y0), (x, y1), 2.0, True) for x, y0, y1 in self.st.get('passages_axe', [])]   # T383 : le long de la rue, vers un refuge
         if self.profil: self.traits += self.profil.traits
@@ -1157,6 +1161,7 @@ class Brouillon:
             n0 = len(self.G.idx)
             for q, c, zw in eaux: self.G.reflet(c, zw, 105.0 if abs(aire_s(q)) > 300 else 40.0, n0)
         copies = []; self._matieres(mailles, textures, mats, copies)
+        if VQ: VQ.rendre(mailles, copies)
         if self.st.get('repli') == 'madeleine':
             M, T, K = RA.madeleine(self.O, self.Fe, self.s['y'], 0.4, (self.FA.soleil.attrs, self.FA.soleil.fixes)); mailles += M; textures += T; mats += K
         if self.st.get('repli') == 'tronchet': c = self.fiche['catalogue']; R = VS.rue_derriere('tronchet', self.O, self.Fe, self.rl, (c['x'], c['y']), 0.4, 850.0); K = {e['nom']: e['m'] for e in R}; mailles += R
