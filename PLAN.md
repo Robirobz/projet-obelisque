@@ -363,3 +363,4 @@ Owner, 23 Dec: everything about multiplayer and the server deployment is for lat
 | B1324 | (T901) One-pixel hole, top corner of the simple Saint Jamais, Centrale, Croizel (`tronchet`) | todo |
 | B1261 | (T855) Same trap, not checked: `elysees`, `georgev` and `pepiniere` removed hidden faces with their own eyes only, though their neighbours see them; redo their `caches.txt` with `vus_de` | todo |
 | B1260 | (T854) `opera`'s far view of rue La Fayette dates from `fayette` v16: rebuild `opera` to follow v17 (+1,808 triangles, +10 KB) and compare | todo |
+| B1460 | (T980) Dame aux pigeons : index qui compte peu lisible (gant bas, à la hanche), `caracteres/pigeons.ts` | todo |
