@@ -105,6 +105,7 @@ class Brouillon:
         self.s = dict(x=c['x'], y=c['y'], nx=c['nx'], ny=c['ny'], gorge=st.get('gorge', 5.0)); self.cap = math.atan2(c['ny'], c['nx'])
         # T385 : `repere` [x, y, cap] : la rue est en biais ; tout se dessine dans son repère droit, et `rendre` remet le lieu dans celui du jeu
         self.rl = RepereLieu(*st['repere']) if 'repere' in st else None; cadre = st.get('cadre') or fiche['paquet']['releve']['cadre']
+        self.porte = (c['x'], c['y'], c['nx'], c['ny'])                              # B1187 : sans `repere`, la porte est celle de la sortie
         if self.rl:
             self.d = d = self.rl.releve(d); self.s = dict(x=0.0, y=0.0, nx=0.0, ny=1.0, gorge=st.get('gorge', 5.0)); self.cap = math.pi / 2; self.porte = (*self.rl.lieu(c['x'], c['y']), c['nx'] * self.rl.c + c['ny'] * self.rl.s, c['ny'] * self.rl.c - c['nx'] * self.rl.s)
             # un édicule du relevé posé sur le trottoir (kiosque, abri) n'est pas un immeuble : l'aire n'a pas de mur là
@@ -202,8 +203,7 @@ class Brouillon:
         Derrière une porte, l'aire continue chez le voisin : il compte."""
         if 'aire' not in self.st: return False
         x, y, m = s['x'], s['y'], max(s['hw'], s['hh'])
-        # T781 : sans `repere`, la porte est celle de la sortie
-        px, py, nx, ny = self.porte if self.rl else (self.s['x'], self.s['y'], self.s['nx'], self.s['ny'])
+        px, py, nx, ny = self.porte
         if any(PLN.dans_boite(b, x, y, -m) for b in self.aire) or (x - px) * nx + (y - py) * ny < 0: return False
         return not self.passe(x, y)
 
@@ -332,7 +332,7 @@ class Brouillon:
             for fx, fy, tenues in self.st.get('maisons_fixes', []):               # T672 : les maisons d'un front du relevé tenues à la main (milieu du front à 2 m près, repère du jeu) : celles que le voisin dessine au même endroit
                 if math.dist((fx, fy), j((x0 + x1) / 2, (y0 + y1) / 2)) < 2.0: return [(float(a_), float(b_), float(h_), int(d_)) for a_, b_, h_, d_ in tenues]
             if i in self.fonds_e: n = max(1, round(L / 11.0)); return [(L * k / n, L * (k + 1) / n, FC.haut_maison(self.fonds_e[i] + (k + i) % 2), (i + k) % 3) for k in range(n)]
-            m = [] if M else [(0.0, L, FC.haut_maison(FC.etages_de(self.st.get('hauteur', 20.0))), graine[i] % 3)]; bas = self.st['etages_max'] if self.rl else self.st.get('etages_max') or 5 if any(k[6] != 'N' and min(math.dist(a, b) for a in ((x0, y0), (x1, y1)) for b in (k[:2], k[2:4], ((k[0] + k[2]) / 2, (k[1] + k[3]) / 2))) < 45 for k in G) else 7   # un pignon plus haut que l'ordonnance flotterait au-dessus d'elle
+            m = [] if M else [(0.0, L, FC.haut_maison(FC.etages_de(self.st.get('hauteur', 20.0))), graine[i] % 3)]; bas = self.st['etages_max'] if self.rl and 'etages_max' in self.st else self.st.get('etages_max') or 5 if any(k[6] != 'N' and min(math.dist(a, b) for a in ((x0, y0), (x1, y1)) for b in (k[:2], k[2:4], ((k[0] + k[2]) / 2, (k[1] + k[3]) / 2))) < 45 for k in G) else 7   # un pignon plus haut que l'ordonnance flotterait au-dessus d'elle
             while bas < 7 and bas > 2 and FC.haut_maison(bas) > 16.0: bas -= 1
             for sa, sb, q in M:
                 e = max(2, min(bas, self.etages(q))); n = max(1, round((sb - sa) / 24.0))
@@ -1185,6 +1185,7 @@ class Brouillon:
         if 'vitrines' in self.st: boutiques_garnier.calmer(self.BO, *self.st['vitrines'])      # T624
         if self.jeu == 'pierre': self.FA.BO = self.BO                             # un parc n'a pas de maisons
         if self.BO and 'glace' in self.st: self.BO.glace = self.st['glace']
+        if self.BO and 'dos_porte' in self.st: self.BO.dos_porte = self.st['dos_porte']      # T1033 (B1481) : le noyau de l'immeuble passait 5 cm devant le fond d'une porte en retrait
         if self.BO: self.BO.flancs = self.st.get('flancs', False)                 # T934
         if self.BO and 'fronts_large' in self.st: self.BO.axe_max = self.st['fronts_large'] + 4      # T616 : sur une avenue, les fronts sont à plus de 32 m de l'axe      # T616 : glaces plus hautes sous un rez-de-chaussée haut
         self.BE = BE.Est(ReliefRenvoi(self.O, (1, 1, 1), FC.RENVOI, 0.4), self.O, self.st['commerces_est'], self.EM) if 'commerces_est' in self.st else None; self.commerces = [b for b in (self.BO, self.BE) if b]      # T569
@@ -1248,8 +1249,12 @@ class Brouillon:
                 rp = self.st['repli']; q, y = (VS.Ligne(nom, -1), -rp['ligne']) if 'ligne' in rp else (VS.Porte(nom, -1), rp['sol'][1])      # T651 : `ligne`, le sol commence en travers de la rue, passé le carrefour
                 garde = [(e['nom'], VS.Porte(nom).garder(e['m'], *b)) for b in rp.get('sol_garde', []) for e in mailles if au_sol(e)]      # T941 : `repli.sol_garde`, boîtes de la porte où le sol d'ici reste, passé la coupe : une rue de côté qui repart en arrière, hors du cadre du parent
                 # T686, `repli.net` : tout ce qui est bâti s'arrête au plan de la porte, pas seulement le sol ; pas le feuillage, dont le dernier bloc va au milieu du pas (deux façades au même plan, celle du parent et celle d'ici, scintillaient)
+                B = [(e['nom'], VS.Porte(nom, -1).bande(e['m'], *rp['net_sauf'])) for e in mailles if not au_sol(e) and not e.get('modele') and e['mat'] != 'z-feuilles'] if 'net_sauf' in rp else []      # T1033 (B1398) : là où la première maison du parent commence plus loin que la porte, celle d'ici va jusqu'à elle
                 mailles = [dict(e, m=VS.rubans(q, e['m'], y) if '-peinture' in e['nom'] and rp.get('cuit') else q.percer(e['m'], y=y, entiers=self.st.get('traits_entiers', False))) if au_sol(e) or rp.get('net') and not e.get('modele') and e['mat'] != 'z-feuilles' else e for e in mailles]
                 for n_, g_ in garde: VS.joindre(next(e['m'] for e in mailles if e['nom'] == n_), g_)
+                for n_, b in B:
+                    for e in mailles:
+                        if e['nom'] == n_ and b.tri(): VS.joindre(e['m'], b)
                 RL.raccorder(self, mailles, textures, mats, rp['nom'], nom, 'repli', -1, rp, copies)
             for b in self.st['repli'].get('sol_sans', []) if isinstance(self.st.get('repli'), dict) else []: mailles = [dict(e, m=VS.Porte(nom, -1).vider(e['m'], *b)) if au_sol(e) else e for e in mailles]      # T666 : hors de l'axe, le sol d'une cour que le parent dessine
             for v in self.voisins():                                              # T402 : porte en biais vers un enfant

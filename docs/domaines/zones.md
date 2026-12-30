@@ -115,8 +115,8 @@ A place is a file (`docs/lieux/`: `fiche.md`, `controle.md`). **Notables: `notab
 
 ## Limits true for any zone
 
-- At night the pack keeps day textures (B570), no photo pack. No reflection pass, no climbing onto terraces, nothing knocked over.
-- A player in a zone this phone has not loaded shows in the far scenery.
+- No zone is open outside the day world (T190, `jeu/passage.ts`): a pack never shows at night. No photo pack. No reflection pass, no climbing onto terraces, nothing knocked over.
+- A player in a zone not loaded here shows in the far scenery.
 - Unmeasured: frame time, iPhone, fast opening, textures alternating with photos (B549).
 
 ## Files
