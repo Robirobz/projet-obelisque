@@ -25,7 +25,7 @@ from devanture_pres import lin, srgb
 from zones_outils import webp
 
 TRACE = 3                                                                         # à monter quand ce fichier change l'image
-TRACE_GLACE = 8                                                                   # de même, pour ce qui ne change que les lieux à `bords`
+TRACE_GLACE = 9                                                                   # de même, pour ce qui ne change que les lieux à `bords`
 OEIL, HAUT_OEIL, PLAN = 14.0, 2.1, 0.60
 DENSITE, DENSITE_MINI, FIN = 42, 28, 3                                                              # texels par mètre au plus ; points par texel et par côté avant la moyenne
 MARGE, PETIT, QUALITE, CEDEE = 4, 12, 82, 88
@@ -300,7 +300,7 @@ def poser_photos(nom, fiche, chemin, neuf, bati, densite, cedes, hd, marque, ten
             vide = np.isnan(im[..., 0]); im[vide] = np.nanmean(im.reshape(-1, 3), 0) if vide.any() and not vide.all() else 0
         dehors(p, src, M, R, bout, regle, neuves, tenues.setdefault((cle, 'dehors'), {}))
         if bords: deplier(p, src, M, R, bout, cartes, siennes, vues[p['cle']], neuves)
-        enseignes += enseigne(p, M[cartes][0], R[cartes], bout(cartes)[1], t, bool(bords))      # un nom qui touche le bord de sa carte teindrait le bandeau de sa dernière lettre (Centrale d'Optique)
+        enseignes += enseigne(p, M[cartes][0], R[cartes], bout(cartes)[1], t, vues[p['cle']].setdefault('cotes', []) if bords else None)      # un nom qui touche le bord de sa carte teindrait le bandeau de sa dernière lettre (Centrale d'Optique), et deux texels de WebP le teignaient de deux tons (Cosy, T934)
         for n in R:                                                                # ce que la photo remplace
             x = bout(n); q = R[n][x[1]]; dans = np.zeros(len(q), bool)
             for s0, s1, z0, z1, d in siennes: dans |= (q[..., 0] > s0 - 0.03).all(1) & (q[..., 0] < s1 + 0.03).all(1) & (q[..., 2] > z0 - 0.06).all(1) & (q[..., 2] < z1 + 0.03).all(1) & (q[..., 1].max(1) < (d if n in noms_verre else -0.1))
@@ -344,7 +344,8 @@ def poser_photos(nom, fiche, chemin, neuf, bati, densite, cedes, hd, marque, ten
         feuille[Y - 1:Y - 1 + im.shape[0], X - 1:X - 1 + im.shape[1]] = np.round(srgb(np.clip(im, 0, 1)) * 255)
     for x in pris['enseignes']:
         v, (x0, y0, x1, y1), (s0, s1, z0, z1, d_) = vues[x['cle']], x['texels'], x['place']; im = v['vue'](('enseigne', d_), 2 * v['p']['demi'], v['p']['haut'] + 0.9, -d_, v['pas'], -recul(d_), **({'bord': d_ + 0.12} if v['bords'] else {})); vide = np.isnan(im[..., 0]); im[vide] = np.nanmedian(im[int(z0 * v['pas']):int(z1 * v['pas'])].reshape(-1, 3), 0)
-        feuille[y0:y1, x0:x1] = np.round(sans_moulure(srgb(np.clip(extrait(im, v['pas'], s0, s1, z0, z1, x1 - x0, y1 - y0) / v['dehors'], 0, 1))) * 255)
+        feuille[y0:y1, x0:x1] = carte = np.round(sans_moulure(srgb(np.clip(extrait(im, v['pas'], s0, s1, z0, z1, x1 - x0, y1 - y0) / v['dehors'], 0, 1))) * 255)
+        v['a_teindre'] = v.get('a_teindre', []) + [(A, s, tuple(int(c) for c in np.median(carte[:, [0, 1, -2, -1]].reshape(-1, 3), 0))) for q, A, s in v.get('cotes', ()) if q == x['texels']]      # la toile du nom, telle qu'on vient de la peindre
     vide = np.zeros(feuille.shape[:2], bool); vide[:libre.shape[0]] = libre
     for _, x0, y0, x1, y1, X, Y in pris['tuiles']: vide[max(0, Y - 2):Y + y1 - y0 + 2, max(0, X - 2):X + x1 - x0 + 2] = False
     unir(M, vues, feuille, vide); t['data'] = webp(np.ascontiguousarray(feuille), QUALITE)
@@ -412,15 +413,15 @@ def tourner(A, v, p):
     f = np.array((p['nx'], 0, -p['ny'])); v = v[abs(A['normal'][v] @ f) > 0.8]; A['normal'][v] = f
 
 
-def enseigne(p, A, R, idx, t, marge=False):
-    """La carte de l'enseigne : [{cle, texels [x0, y0, x1, y1], place [s0, s1, z0, z1, d]}], ses texels entiers seulement."""
+def enseigne(p, A, R, idx, t, marge=None):
+    """La carte de l'enseigne : [{cle, texels [x0, y0, x1, y1], place [s0, s1, z0, z1, d]}], ses texels entiers seulement. `marge` (lieux à `bords`) reçoit les sommets de chaque côté du nom, qu'`unir` teint."""
     q, uv = R[idx], A['uv'][idx] * (t['l'], t['h']); f = (np.ptp(q[..., 1], 1) < 0.02) & (q[..., 1].min(1) > -0.05) & (np.ptp(uv[..., 0], 1) > PETIT) & (np.ptp(uv[..., 1], 1) > 6); sortie = []
     for d in sorted(set(q[f][:, 0, 1].round(2).tolist())):
         P, U = (v[f & (abs(q[:, 0, 1] - d) < 0.02)].reshape(-1, k) for v, k in ((q, 3), (uv, 2))); a, b, c, e = P[:, 0].min(), P[:, 0].max(), P[:, 2].min(), P[:, 2].max(); u0, u1 = (U[abs(P[:, 0] - x) < 0.01][:, 0].mean() for x in (a, b)); v0, v1 = (U[abs(P[:, 2] - x) < 0.01][:, 1].mean() for x in (c, e))
         if u1 <= u0 or v1 <= v0: raise SystemExit('%s : enseigne retournée dans la feuille' % p['cle'])
         tourner(A, np.unique(idx[f & (abs(q[:, 0, 1] - d) < 0.02)]), p); x0, y0, x1, y1 = (int(v) for v in (np.floor(u0), np.floor(v0), np.ceil(u1), np.ceil(v1))); s, z = (lambda u: a + (u - u0) * (b - a) / (u1 - u0)), (lambda v: c + (v - v0) * (e - c) / (v1 - v0))
         dedans = np.unique(idx[f & (abs(q[:, 0, 1] - d) < 0.02)]); bord = (abs(q[..., 1] - d) < 0.03).all(1) & (q[..., 2] > c - 0.02).all(1) & (q[..., 2] < e + 0.02).all(1) & ~f      # le reste du bandeau, uni, de part et d'autre du nom : la toile de la HD au ras du nom
-        for cote, x in ((q[..., 0].max(1) < a + 0.02, x0 + 2.5), (q[..., 0].min(1) > b - 0.02, x1 - 2.5)): v = np.setdiff1d(idx[bord & cote], dedans); A['uv'][v, 0] = x / t['l']; A['uv'][v, 1] = (min(v0, v1) + 2.5 if marge else (v0 + v1) / 2) / t['h']; tourner(A, v, p)
+        for cote, x in ((q[..., 0].max(1) < a + 0.02, x0 + 2.5), (q[..., 0].min(1) > b - 0.02, x1 - 2.5)): v = np.setdiff1d(idx[bord & cote], dedans); A['uv'][v, 0] = x / t['l']; A['uv'][v, 1] = (min(v0, v1) + 2.5 if marge is not None else (v0 + v1) / 2) / t['h']; tourner(A, v, p); marge is None or marge.append(([x0, y0, x1, y1], A, v))
         sortie.append({'cle': p['cle'], 'texels': [x0, y0, x1, y1], 'place': [round(float(v), 4) for v in (s(x0), s(x1), z(y0), z(y1), d)]})
     return sortie
 
@@ -473,13 +474,16 @@ def texel(im, teinte, n=5):
 def unir(M, vues, feuille, vide, cote=16):
     """Les pans unis (`deplier`) : chaque teinte HD est peinte dans un carré de la feuille que rien ne lit (un bloc de WebP : plus petit, il prenait du voisin), et tous ses pans lisent son milieu."""
     H, W = feuille.shape[0] // cote, feuille.shape[1] // cote; places = [(y * cote, x * cote) for y, x in np.argwhere(vide[:H * cote, :W * cote].reshape(H, cote, W, cote).all((1, 3)))]; prises = {}
+    def carre(cle, c):
+        """Le milieu du carré de la teinte `c`, peint s'il manque."""
+        if c not in prises:
+            if not places: raise SystemExit('%s : la feuille `%s` n\'a plus de place pour la teinte d\'un pan uni' % (cle, FEUILLE))
+            y, x = prises[c] = places.pop(0); feuille[y:y + cote, x:x + cote] = c
+        y, x = prises[c]; return (x + cote / 2) / feuille.shape[1], (y + cote / 2) / feuille.shape[0]
     for cle, v in vues.items():
-        for i, (_, teinte) in enumerate(v['unis'] if 'a_unir' in v else ()):
-            c = tuple(int(x) for x in np.round(srgb(np.clip(teinte / v['coul'], 0, 1)) * 255))
-            if c not in prises:
-                if not places: raise SystemExit('%s : la feuille `%s` n\'a plus de place pour la teinte d\'un pan uni' % (cle, FEUILLE))
-                y, x = prises[c] = places.pop(0); feuille[y:y + cote, x:x + cote] = c
-            y, x = prises[c]; a = v['a_unir'] + 3 * i; M[v['toile']][0]['uv'][a:a + 3] = ((x + cote / 2) / feuille.shape[1], (y + cote / 2) / feuille.shape[0])
+        for i, (_, teinte) in enumerate(v['unis'] if 'a_unir' in v else ()): a = v['a_unir'] + 3 * i; M[v['toile']][0]['uv'][a:a + 3] = carre(cle, tuple(int(x) for x in np.round(srgb(np.clip(teinte / v['coul'], 0, 1)) * 255)))
+    for cle, v in vues.items():                                                    # T934 : les deux côtés du nom, de sa toile ; deux texels de WebP les teignaient de deux tons
+        for A, s, c in v.get('a_teindre', ()): A['uv'][s] = carre(cle, c)
 
 
 def mailles_photo(x, d): _, (a, b, z0, z1, _), j = x; return (b - a) / max(1, round((b - a) * (SERRE if j else 1) * d)), (z1 - z0) / max(1, round((z1 - z0) * d))
