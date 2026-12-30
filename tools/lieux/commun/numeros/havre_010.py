@@ -1,0 +1,113 @@
+"""10, rue du Havre (lieu `havre`, T776) : un seul commerce à vitrine (le Photomaton d'OpenStreetMap, une cabine, n'a pas de devanture).
+Vu sur les photos Panoramax du 15 octobre 2026, regardées seulement. Mètres depuis le bord gauche vu de la rue et depuis le trottoir.
+
+Frying Tiger (`lynx`) : bazar
+  police : minuscules très grasses et rondes, qui dansent (chaque lettre un peu penchée ou décalée), brun rouge, ombrées de bordeaux ; « copenhagen » deux fois plus petit dessous
+  couleurs : pierre peinte crème partout, montants bleu vert presque noirs, lettres brun rouge
+  forme en gros : large bandeau crème ; à gauche une grande vitrine, un large trumeau crème mouluré, puis la baie d'entrée (vitre, porte double, vitre) ; petit trumeau à droite
+  enseigne sur la rue : aucune potence
+  signes distinctifs : le nom au-dessus de l'entrée seulement, les moulures du bandeau, l'affiche claire à pastille bleue collée à gauche de la porte
+Non dessinés : les autocollants de saison (citrouilles) et le monogramme de la marque sur la vitre droite."""
+import math
+import random
+
+from devantures_outils import Panneau, aplat
+from zones_outils import SLAB_H
+
+LIEU = 'havre'
+
+# une seule plaque de teintes : chaque aplat y lit sa case
+COULEURS = dict(creme=(220, 216, 208), moulure=(170, 167, 160), clair=(240, 238, 232), vert=(18, 40, 54), jaune=(236, 204, 80), rose=(226, 120, 140), bleu=(36, 90, 190), blanc=(244, 244, 240))
+CREME, VERT = COULEURS['creme'], COULEURS['vert']
+BRUN, BORDEAUX = (112, 62, 56), (66, 18, 20)
+LN, HN = 2.7, 0.74                                                                  # le nom sur ses deux lignes
+
+
+def rond(cx, cy, rx, ry, a0=0, a1=360): return [(cx + rx * math.cos(math.radians(a)), cy + ry * math.sin(math.radians(a))) for a in range(a0, a1 + 1, 20)]
+
+
+# Nos minuscules rondes : (avance, chemins), œil de 1, hampes à 1,5, jambages à -0,5
+LETTRES = {
+    'f': (0.56, [[(0.52, 1.42), (0.34, 1.5), (0.2, 1.3), (0.2, 0.0)], [(0.0, 0.92), (0.48, 0.92)]]),
+    'r': (0.56, [[(0.06, 0.95), (0.06, 0.0)], [(0.06, 0.55), (0.24, 0.92), (0.52, 0.9)]]),
+    'y': (0.76, [[(0.02, 0.96), (0.38, 0.06)], [(0.76, 0.96), (0.28, -0.46), (0.08, -0.5)]]),
+    'i': (0.12, [[(0.06, 0.95), (0.06, 0.0)], [(0.06, 1.42), (0.07, 1.42)]]),
+    'n': (0.68, [[(0.04, 0.95), (0.04, 0.0)], [(0.04, 0.62), (0.2, 0.92), (0.46, 0.96), (0.64, 0.74), (0.66, 0.0)]]),
+    'h': (0.68, [[(0.04, 1.46), (0.04, 0.0)], [(0.04, 0.62), (0.2, 0.92), (0.46, 0.96), (0.64, 0.74), (0.66, 0.0)]]),
+    'g': (0.74, [rond(0.34, 0.54, 0.34, 0.42), [(0.7, 0.96), (0.7, -0.14), (0.52, -0.48), (0.14, -0.42)]]),
+    't': (0.52, [[(0.18, 1.34), (0.18, 0.18), (0.34, 0.0), (0.5, 0.08)], [(0.0, 0.92), (0.46, 0.92)]]),
+    'e': (0.72, [[(0.04, 0.5), (0.68, 0.5), (0.62, 0.8), (0.36, 0.97), (0.1, 0.82), (0.0, 0.5), (0.1, 0.16), (0.36, 0.01), (0.66, 0.12)]]),
+    'c': (0.66, [rond(0.38, 0.49, 0.38, 0.48, 45, 315)]),
+    'o': (0.74, [rond(0.37, 0.49, 0.37, 0.48)]),
+    'p': (0.74, [[(0.04, 0.95), (0.04, -0.48)], rond(0.39, 0.49, 0.34, 0.46)]),
+    'a': (0.72, [rond(0.34, 0.45, 0.34, 0.42), [(0.68, 0.95), (0.68, 0.0)]]),
+    ' ': (0.26, []),
+}
+
+
+def mot(p, x0, x1, z, texte, gras, graine, ombre):
+    """`texte` de `x0` à `x1`, pied en `z` : traits ronds, chaque lettre penchée et décalée à sa façon."""
+    R = random.Random(graine); jeu = gras + 0.04
+    u = (x1 - x0) / (sum(LETTRES[q][0] + jeu for q in texte) - 0.04); r = gras * u * p.k / 2
+    for dx, dz, c in ((-ombre, -ombre, BORDEAUX), (0.0, 0.0, BRUN)):
+        x = x0 + gras * u / 2; R.seed(graine)
+        for q in texte:
+            av, T = LETTRES[q]; a = math.radians(R.uniform(-7, 7)); saut = R.uniform(-0.08, 0.08); co, si = math.cos(a), math.sin(a)
+            for Q in T:
+                P = [p.P(x + dx + (av / 2 + (s - av / 2) * co - (v - 0.5) * si) * u, z + dz + (0.5 + saut + (s - av / 2) * si + (v - 0.5) * co) * u) for s, v in Q]
+                p.d.line(P, fill=c, width=round(2 * r), joint='curve')
+                for X, Y in P: p.d.ellipse([X - r, Y - r, X + r, Y + r], fill=c)
+            x += (av + jeu) * u
+
+
+def images():
+    t = Panneau(1.6, 0.2, 20, VERT)
+    for k, c in enumerate(COULEURS.values()): t.rect(0.2 * k, 0, 0.2 * k + 0.2, 0.2, c)
+    p = Panneau(LN, HN, 62, CREME)
+    mot(p, 0.04, 2.66, 0.35, 'frying tiger', 0.34, 4, 0.022)
+    mot(p, 0.54, 2.3, 0.05, 'copenhagen', 0.23, 9, 0.008)
+    return {'hav010-teintes': t.fini(), 'hav010-nom': p.fini()}
+
+
+def P(F, a, b, z0, z1, d, c):
+    k = list(COULEURS).index(c); aplat(F, a, b, z0, z1, d, ('hav010-teintes', ((k + 0.25) / 8, (k + 0.75) / 8), (0.25, 0.75)))
+
+
+def moulure(F, a, b, z0, z1, d, e=0.04):
+    """Le cadre d'un panneau : ombre dessous et à droite, jour dessus et à gauche."""
+    P(F, a, b, z0, z0 + e, d, 'moulure'); P(F, b - e, b, z0, z1, d, 'moulure'); P(F, a, b, z1 - e, z1, d, 'clair'); P(F, a, a + e, z0, z1, d, 'clair')
+
+
+def bazar(F, s0, s1, H):
+    """Le bandeau crème mouluré, la vitrine à gauche, le trumeau, la baie d'entrée et le nom au-dessus d'elle."""
+    import boutiques as BO
+    X = lambda m: s0 + m * (s1 - s0) / 10.8
+    zb, zh = 2.72, min(3.9, H - 0.12)
+    va, vb, ea, eb = X(0.3), X(3.95), X(5.2), X(10.2)                                 # la vitrine de gauche, la baie d'entrée
+    for a, b in ((s0, va), (vb, ea), (eb, s1)): P(F, a, b, 0.0, zb, 0.07, 'creme')
+    P(F, s0, s1, zb, zh, 0.07, 'creme')
+    P(F, s0, s1, zh, min(zh + 0.1, H), 0.12, 'clair'); P(F, s0, s1, zh - 0.07, zh, 0.1, 'moulure')
+    if H > zh + 0.1: P(F, s0, s1, zh + 0.1, H, 0.06, 'creme')
+    for a, b in ((0.3, 3.9), (4.05, 5.1), (5.35, 10.05)): moulure(F, X(a), X(b), zb + 0.14, zh - 0.17, 0.08)
+    moulure(F, X(4.12), X(5.03), 0.62, 2.55, 0.08)
+    x = (ea + eb) / 2; z = min(zb + 0.15, zh - HN - 0.06)
+    F.mur(x - LN / 2, x + LN / 2, z, z + HN, 0.1, 'hav010-nom')
+    # la salle que la boutique avait, derrière toute la devanture
+    q = BO.BOUTIQUES['lynx']; fond, sol, mur, pieces = BO.garnir(q); prof = BO.PROF[q['rang']]
+    for a, b, k in ((va, vb, 0), (ea, eb, 1)): F.boite(a, b, SLAB_H, zb, prof, fond, sol, mur); F.etaler(a, b, SLAB_H, prof, pieces, q['rang'], k)
+    pa, pb = X(6.65), X(8.75)
+    for a, b in ((va, vb), (ea, pa), (pb, eb)):                                       # les vitrines : allège, cadre, glace
+        P(F, a, b, 0.0, 0.22, 0.09, 'vert'); P(F, a, b, zb - 0.09, zb, 0.09, 'vert'); F.verre(a, b, 0.22, zb - 0.09, 0.02, False)
+        for m in (a, b - 0.09): P(F, m, m + 0.09, 0.22, zb - 0.09, 0.09, 'vert')
+    # la porte double, son imposte
+    for m, l in ((pa, 0.16), ((pa + pb) / 2 - 0.09, 0.18), (pb - 0.16, 0.16)): P(F, m, m + l, 0.0, zb, 0.05, 'vert')
+    P(F, pa, pb, 2.32, 2.46, 0.05, 'vert'); P(F, pa, pb, zb - 0.1, zb, 0.05, 'vert'); P(F, pa, pb, 0.0, 0.16, 0.05, 'vert')
+    for m in ((pa + pb) / 2 - 0.2, (pa + pb) / 2 + 0.15): P(F, m, m + 0.05, 0.6, 1.9, 0.07, 'blanc')
+    F.verre(pa, pb, 0.16, zb, 0.0, False)
+    # l'affiche claire et sa pastille, collée sur la vitre à gauche de la porte
+    a = X(5.42); P(F, a, a + 0.86, 1.3, 2.32, 0.04, 'blanc'); P(F, a + 0.1, a + 0.45, 1.45, 1.9, 0.05, 'jaune')
+    P(F, a + 0.45, a + 0.76, 1.55, 2.05, 0.05, 'rose'); P(F, a + 0.48, a + 0.82, 1.98, 2.2, 0.06, 'bleu')
+
+
+FACADES = {'lynx': bazar}
+LOIN = {c: () for c in FACADES}
