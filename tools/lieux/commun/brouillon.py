@@ -108,6 +108,8 @@ class Brouillon:
             d['batiments'] = [b for b in d['batiments'] if len(b.get('s', ())) < 3 or abs(aire_s(b['s'])) > 60 or not any(PLN.dans_boite(a, *b['s'][0]) for a in st['aire'])]
             # T828 : `sans_verandas` (m), une emprise de moins de 60 m² à l'égout plus bas (terrasse vitrée de café) n'est pas un immeuble : elle sortait un corps de façade de 7 m sur le trottoir
             if v := st.get('sans_verandas'): d['batiments'] = [b for b in d['batiments'] if len(b.get('s', ())) < 3 or b.get('egout', 99) > v or abs(aire_s(b['s'])) > 60]
+            # T991 : `kiosques_releve` [[x, y], …] (mètres du jeu) : un kiosque que le relevé donne pour un immeuble (B1470 : 24 m de haut, seul au milieu du carrefour) ; `meubler_rue` le pose
+            for q in st.get('kiosques_releve', []): d['batiments'] = [b for b in d['batiments'] if len(b.get('s', ())) < 3 or not dedans(b['s'], *self.rl.lieu(*q))]
             for x, y, n in st.get('etages', []):
                 for b in d['batiments']:
                     if len(b.get('s', ())) > 2 and dedans(b['s'], x, y): b['building:levels'] = n; b.pop('egout', None)
@@ -871,6 +873,7 @@ class Brouillon:
                 if q and not any(c * x > 0 and a - 2 <= y <= b + 2 for c, a, b in self.st.get('garees_rangs', [])): poser(*q, *((0.0, 0.12, 'potelet') if self.st.get('potelets') else (rot, 0.22, 'borne')))
         # T628, `style.bornes_plus` [[x, y] du jeu] : une borne posée à la main, là où l'aire s'arrête sans rien de dessiné
         for q in plus: poser(*q, 0.0, 0.22, 'borne')
+        for q in self.st.get('kiosques_releve', []): x, y = self.rl.lieu(*q); poser(x, y, 0.0, 3.0, 'kiosque'); self.ombre(x, y, 1.4, 1.4, 3.2, 0.7)
         DR = 0
         for b in self.d.get('velos', []):                                          # arceaux à vélos : en épi, perpendiculaires à la voie la plus proche
             w = self.voie(*PLN.points(b)[0])

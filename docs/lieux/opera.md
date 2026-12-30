@@ -130,3 +130,10 @@ Rebâti ; comparé maille par maille au v15, seule `loin-fayette-volumes` change
 **Essai** : `t960-opera.test.mjs` (façade de droite pleine mètre par mètre, sol continu jusqu'à 130 m, aucun rayon à travers la banque) ; ses trois essais sont rouges sur le v16.
 
 **Limites**. Rue ouverte, `fayette` dessine sa propre copie du coin de la rue Halévy (445 à 458 ; 1092 à 1115) par-dessus la boutique « Étame » d'`opera` : l'enseigne et la vitrine se mêlent au mur. Le défaut est dans le paquet `fayette`, antérieur, et son relevé manque ici (B1440). B1310 a une autre cause et reste ouvert.
+
+## T991 : le carrefour de la rue La Fayette (v18)
+
+**B1470, le pan de façade isolé** (448 ; 1152). C'est le **kiosque à journaux** du carrefour (12 m² au relevé), bâti comme un immeuble de 23 m : un « édicule » de moins de 60 m² n'était ôté que dans l'`aire`. Ni compléter, ni seulement ôter : `kiosques_releve` pose le kiosque du jeu à sa place, et `ilots` rend au carrefour le nez de trottoir de la Ville, que `fayette` dessinait déjà et `opera` non. L'immeuble derrière, que la tranche cachait, reçoit ses fenêtres du 2e au 4e étage (18 triangles). Rien d'autre ne change dans le lieu : mobilier, façades et collisions comparés triangle par triangle.
+
+- **Voisins** : `haussmann` (v22) et `fayette` (v18) dessinaient la même tranche dans leur vue d'`opera` ; rebâtis. `haussmann` prend au passage la dérive des outils et du paquet `havre` depuis son v21 : 219 triangles de bornes et corbeilles déplacées, sa vue de `havre`. `garnier` ne la dessinait pas.
+- **Essai** : `t991-carrefour.test.mjs`, rouge sur les v17 et le v21.

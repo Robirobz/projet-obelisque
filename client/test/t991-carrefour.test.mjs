@@ -1,0 +1,39 @@
+// T991 : le carrefour de la rue La Fayette et le coin de la rue Halévy, lus dans les paquets publiés, sans navigateur.
+import { beforeAll, describe, expect, it } from 'vitest';
+import { charger } from './lieu/index.mjs';
+
+const P = {}, NOMS = ['opera', 'fayette', 'haussmann'];
+const triangles = (p, f) => p.mailles.filter(m => !m.modele && f(m.nom)).flatMap(m => {
+  const Q = m.att.position.a, r = [];
+  for (let i = 0; i < m.idx.length; i += 3) r.push([0, 1, 2].map(j => { const k = 3 * m.idx[i + j]; return [Q[k], -Q[k + 2], Q[k + 1]]; }));
+  return r;
+});
+const moins = (a, b) => a.map((v, i) => v - b[i]), scal = (a, b) => a.reduce((s, v, i) => s + v * b[i], 0), vect = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+/** Distance le long du rayon `d` depuis `o` jusqu'au premier triangle ; Infinity : le ciel. */
+function touche(T, o, d) {
+  let r = Infinity;
+  for (const [a, b, c] of T) {
+    const u = moins(b, a), v = moins(c, a), p = vect(d, v), det = scal(u, p); if (Math.abs(det) < 1e-9) continue;
+    const s = moins(o, a), i = scal(s, p) / det, q = vect(s, u), j = scal(d, q) / det, t = scal(v, q) / det;
+    if (i >= -1e-6 && j >= -1e-6 && i + j <= 1 + 1e-6 && t > 0 && t < r) r = t;
+  }
+  return r;
+}
+beforeAll(async () => { for (const [n, z] of (await Promise.all(NOMS.map(n => charger(n)))).entries()) P[NOMS[n]] = z.paquet; });
+
+describe('T991 : le kiosque du carrefour n’est plus un immeuble (B1470)', () => {
+  /** L'emprise du kiosque relevé, à 1 m près : v17 y dressait un pan de façade de 23 m, sa toiture à côté. */
+  const pres = t => { const x = (t[0][0] + t[1][0] + t[2][0]) / 3, y = (t[0][1] + t[1][1] + t[2][1]) / 3; return x > 446 && x < 452 && y > 1150 && y < 1156.5; };
+  it.each(NOMS)('%s : rien n’y dépasse un kiosque', n => {
+    const hauts = triangles(P[n], () => true).filter(t => pres(t) && Math.max(...t.map(p => p[2])) > 5);
+    expect(hauts.length).toBe(0);
+  });
+  it('un kiosque du jeu tient sa place, plein et sur un trottoir', () => {
+    const T = triangles(P.opera, m => m === 'opera-volumes').filter(pres), sol = triangles(P.opera, m => m === 'opera-bordures-20');
+    expect(Math.max(...T.flat().map(p => p[2]))).toBeGreaterThan(4);
+    for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) expect(touche(T, [448.6 - 6 * dx, 1153.6 - 6 * dy, 2], [dx, dy, 0])).toBeLessThan(5);
+    expect(P.opera.sim.solides.filter(s => s.tag === 'zone-kiosque' && Math.hypot(s.x - 448.6, s.y - 1153.6) < 0.1).length).toBe(1);
+    // la bordure du nez de trottoir, au sud et à l'ouest du kiosque (Ville de Paris) : sans elle il serait posé sur la chaussée
+    for (const [x, y] of [[449.1, 1144.8], [444.5, 1150]]) expect(sol.some(t => t.some(p => Math.hypot(p[0] - x, p[1] - y) < 0.7)), `bordure en ${x};${y}`).toBe(true);
+  });
+});
