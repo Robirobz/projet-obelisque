@@ -1,6 +1,6 @@
 {
  "paquet": {
-  "version": 7,
+  "version": 8,
   "constructeur": "boutiques_capucines",
   "releve": {
    "bbox": [
@@ -31,7 +31,7 @@
     -52,
     52,
     -8,
-    364
+    396
    ],
    "barriere": [
     -15.8,
@@ -1649,8 +1649,47 @@
     "color": 64
    },
    "sieges": true,
-   "arbres_mini": 0.64
+   "arbres_mini": 0.64,
+   "fronts_au_voisin": [
+    [
+     484,
+     915,
+     492,
+     924
+    ]
+   ],
+   "repli": {
+    "nom": "garnier",
+    "zone": [
+     -90,
+     -4,
+     90,
+     170
+    ],
+    "sol": [
+     -35,
+     -7,
+     35,
+     60
+    ],
+    "pixels": 900,
+    "paires": true,
+    "yeux": [
+     4,
+     360,
+     16
+    ],
+    "demi": {
+     "garnier": 4,
+     "garnier-m": 4
+    },
+    "fondre": {
+     "z-mur-ombre": "z-mur-dos"
+    },
+    "fond_reel": true,
+    "sans_arbres": true
+   }
   }
  },
- "sha256": "0fb5e830545688029a8005c28a3eaded73343017021b54f2f2f97f020bfa819d"
+ "sha256": "1ad9e8b35bf94c969d5cdfdeb60c50b53408152fa24d9a79d8dfa09174af2c51"
 }

@@ -1,10 +1,10 @@
 # Grands Boulevards, de l'Opéra à la place de la République
 
-Demande du propriétaire, 29 déc. 2026. Sept lieux chaînés après `garnier`, environ 2,3 km, tous fermés (`horsJeu`) jusqu'à leur raccord. Portes : tableau « Rues en cours » de `PLAN.md`. Une PR par lieu une fois raccordé ; `ZONES_PROTO` passera à 17 (le 16 est pris par les Invalides : les fiches, encore à 16, montent aussi au raccord) et le serveur sera redéployé à la main.
+Demande du propriétaire, 29 déc. 2026. Sept lieux chaînés après `garnier`, environ 2,3 km, fermés (`horsJeu`) jusqu'à leur raccord ; `capucines` est ouvert depuis T924. Portes : tableau « Rues en cours » de `PLAN.md`. Une PR par lieu une fois raccordé ; `ZONES_PROTO` est à 17 depuis T924, une fois pour les sept, et leurs fiches aussi, sans rebâtir un paquet, sauf `montmartre`, encore à 16 : à monter à son raccord. Le serveur est à redéployer à la main.
 
 | Tâche | Lieu | Tronçon | État |
 |---|---|---|---|
-| T800 | `capucines` | bd des Capucines, début du bd des Italiens | dessin 1 (volumes, ombres, sol : T828) ; commerces recoupés (T846, `capucines-commerces.md`) ; façades (T853 ; rue de Marivaux T865 ; paquet v4) ; toutes les devantures faites et lieu assemblé (T912, paquet v5, `capucines.md`) ; reste notables, arbres et vie, raccord |
+| T800 | `capucines` | bd des Capucines, début du bd des Italiens | dessin 1 (volumes, ombres, sol : T828) ; commerces recoupés (T846, `capucines-commerces.md`) ; façades (T853 ; rue de Marivaux T865 ; paquet v4) ; toutes les devantures faites et lieu assemblé (T912, paquet v5, `capucines.md`) ; notables et arbres (T914, T921, v7) ; raccord avec `garnier`, géométrie et budgets (T924, v8, `garnier` v11) ; reste : traversées et leurs essais, voisins, catalogue |
 | T801 | `montmartre` | fin du bd des Italiens, carrefour Drouot, bd Montmartre | dessin 1 (T847) ; commerces recoupés (T866, `montmartre-commerces.md`) ; façades faites (T873) |
 | T802 | `poissonniere` | fin du bd Montmartre, bd Poissonnière | brouillon |
 | T803 | `bonnenouvelle` | grand cinéma, bd de Bonne-Nouvelle | brouillon |
@@ -21,12 +21,12 @@ Ordre par lieu : volumes et sol, commerces recoupés, façades, devantures (un n
 | B1200 | `brouillon.py` (about line 120): `genre: boulevard` with `repere` loses the hand-kept `aire` and buildings; the new places use `genre: rue` (T800, T801, T805) |
 | B1217, B1226 | `capucines`: 13 glazed terraces (tried as plain volumes in T853: opaque boxes, removed; positions in `capucines-commerces.md`) and the open-air tables, removed too, to put back in front of the real cafés |
 | B1410 | `capucines`, cinema at no. 2 (T922; recognised blind, "probable"): the real glazed canopy covers the whole front and turns the corner (ours is a flat olive band); widen the entrance beyond 4.6 m; light, warm glazing and tight white doors instead of near-black panes; larger poster boxes; cream stone. "PALACE" was not read on the photo |
-| B1248 | `capucines`: the far façade of rue de Marivaux (T865) floats 0 to 20 m beyond the end of the ground: extend the ground before `capucines` opens alone, remove façade and ground when `montmartre` is connected |
+| B1248 | `capucines`: the far façade of rue de Marivaux (T865) stands on ground since T924. When `montmartre` is connected: remove this `fonds`, put `style.cadre` back from 396 to 364 (the 32 m of ground and the closing façade go), remove `capucines > montmartre` (352) from `CONNUS` of `t715-murs` |
 | B1261 | `boutiques_capucines.py` and `boutiques_montmartre.py` share duplicated code: one common file |
 | B1262 | `montmartre`: side streets repeat their ground floors (about 7,000 triangles to vary them), no dormers on the boulevards (t847 should measure at the cornice); thin slit of sky between two houses at 8 bd Montmartre; 16-18 Italiens reads as an ordinary house, the real one is white with tall pilasters |
 | B1225 | `_barrer` puts no barrier within 4.5 m of the gate line, even far from the gate (worked around with bollards in `montmartre`) |
 | B1227 | `capucines`: street lamps nearly black, side streets flat, painted windows above the first floor; `style.caches` once the place is finished |
-| B1218 | `capucines` → `montmartre`: empty horizon at the east end, to close when connecting |
+| B1218 | `capucines` → `montmartre`: closed for now by the façade at the frame edge, about 35 m behind the barrier (T924); goes with B1248 |
 | B1203 | Buildings under 100 m² get no solid (people walk through), and two touching `aire` boxes leave a gap (T801, `montmartre`) |
 | B1207 | `bonnenouvelle`: draw the big cinema and the raised south pavement (wall, railing, steps) (T803) |
 | B1204 | `poissonniere` to `republique`, at each connection: write `parent`, `fermeture` barrier and `porte` -2 (T802–T806) |
@@ -34,5 +34,4 @@ Ordre par lieu : volumes et sol, commerces recoupés, façades, devantures (un n
 | B1208 | `saintdenis`: traffic around the two arches not modelled; driving through the arch bollards never tried (T804) |
 | B1209 | `saintdenis`: shops marked "independent (real)" as a block, new names not searched: `qui_est_la.py` before the shop fronts (T804) |
 | B1211 | `saintmartin`: low walls and railings of the raised pavements, up to 3 m above the roadway (T805) |
-| B1216 | Connection `garnier` → `capucines`: remove the `garnier` façade that closes the boulevard des Capucines and its line in `CONNUS` of `t715-murs` |
 | B1205 | `poissonniere` drafted, left to draw: own façades and shop fronts, cinema and theatre of no. 24, kiosks, Morris column, cycle lane; cobbles of the east end to check |

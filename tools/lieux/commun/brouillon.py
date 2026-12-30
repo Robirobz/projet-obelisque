@@ -227,6 +227,8 @@ class Brouillon:
         for q in q if isinstance(q, list) else [q] if q else []: p.chaussee = (p.chaussee & ~cadre(*q['net'])) | (cadre(*q['axe']) & ~p.bati)
         if 'coupe' in (v := self.st.get('voisin', {})):                                             # T389 : passé la porte, la chaussée est celle de l'enfant
             au_dela = np.broadcast_to(p.Y[:, None] > v['coupe'], p.chaussee.shape); p.chaussee = np.where(au_dela, ~p.masque(VS.trottoirs(v['nom'])) & ~p.bati, p.chaussee)
+        for v in self.voisins():                                                  # T924 : `voisin.chaussee`, contour dans le repère de la porte en biais : la rue de l'enfant débouche ici, là où le relevé du parent n'a qu'un trottoir
+            if 'chaussee' in v: p.chaussee = p.chaussee | p.masque([[self.rl.lieu(*self._porte_de(v['nom']).jeu(*k)) for k in v['chaussee']]]) & ~p.bati
         if 'ilots' in self.st: p.chaussee = p.chaussee & ~p.masque(self.st['ilots'])
 
     # --------------------------------------------------------------- immeubles

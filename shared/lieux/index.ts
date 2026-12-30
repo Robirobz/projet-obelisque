@@ -51,6 +51,7 @@ export const LIEUX: ZoneCat[] = [
   amsterdam,
   augustin,
   bourbon,
+  capucines,
   carree,
   carrousel,
   champs,
@@ -88,7 +89,6 @@ export const LIEUX: ZoneCat[] = [
 
 export const HORS_JEU: ZoneCat[] = [
   bonnenouvelle,
-  capucines,
   esplanade,
   invalides,
   montmartre,

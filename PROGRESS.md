@@ -10294,3 +10294,12 @@ Paquet rebâti une fois avec toutes les devantures de `numeros/` (33 dessinées,
 - Trois pièges : le tirage de l'orientation suit la place du tronc, un arbre glissé de 0,3 m peut présenter ses plans de feuilles par la tranche (platane sud 43,9 : décalage changé) ; un toit d'abri à 2,4 m coupe la caméra du piéton (`camera-coupe` à 40,8 pour mille, 39,8 à 2,72 m) ; les clefs de `LAMPES` sont arrondies à la façon de Python.
 - Essai `client/test/t921-arbres-capucines.test.mjs` : cinq de ses six cas échouent sur la v6 (`T921_PAQUET`).
 - Non faits : tests de rendu, temps d'image, vitest entier (GitHub), iPhone.
+
+## T924 : raccord de capucines à garnier, géométrie et budgets (30 déc.)
+
+- Porte (507 ; 893) ouverte à pied et en voiture ; `capucines` v8, `garnier` v11, `ZONES_PROTO` 17. Chiffres et choix : `docs/details-capucines.md` (« Raccord avec `garnier` »), `docs/lieux/garnier.md` (« T924 »), `docs/lieux/moteur.md` (`prendA`).
+- Causes trouvées : `opera`, caché mais tenu par le `retourA` de `garnier`, gardait la seconde place jusqu'à 40 m ; boîtes d'aire bord à bord, donc mur invisible ; copie lointaine de l'immeuble d'angle à 10 m de la voiture ; fausse bordure en travers de la chaussée.
+- `npm run raccord -- garnier capucines --images` : bon, 18 contrôles, 3 avis (en voiture, ouverture à 6 et 7 m de la porte en projection ; façade lointaine à 21 m en voiture, 31 m à pied).
+- Essais touchés : ligne `capucines > montmartre` (352 points) ajoutée à `CONNUS` de `t715-murs` pour la façade de fermeture, `garnier > capucines` ôtée ; compte d'étapes 1 673 au banc `t550-conduite` ; `t622-garnier` ne compte plus les maillages du raccord. Nouveau : `t924-raccord-capucines`.
+- `proto` 17 dans cinq fiches encore fermées, aucun paquet rebâti ; `montmartre` reste à 16.
+- Non faits : tests de rendu, temps d'image, vitest entier (GitHub), iPhone, traversées.
