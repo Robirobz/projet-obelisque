@@ -12,7 +12,7 @@ La banque (`mita9-banque`, « Banque »)
   signes distinctifs : la plaque claire, les panneaux de bois aux baies, les joints de pierre
 
 Villa Maasaï (`mita9-restaurant`, petit indépendant : son vrai nom)
-  police : « VILLA MAASAÏ » en capitales bâton blanches moyennes et espacées (0,25 m), à gauche du milieu du lambrequin ; « RESTAURANT » très petit dessous (à confirmer)
+  police : « VILLA MAASAÏ » en capitales bâton blanches fines et très espacées (0,148 m), sur le lambrequin après la place de la figure de gauche ; « RESTAURANT » très petit dessous (à confirmer)
   couleurs : store noir neutre, pilastres de marbre rose-brun, arc mauve sur pierre crème, porte aux montants noirs
   forme en gros : une arche à imposte vitrée et clé sculptée, un store noir incliné, la porte à quatre vantaux étroits vitrés en retrait entre deux larges pilastres
   enseigne sur la rue : aucune potence ; une petite lanterne de fer à gauche du store
@@ -27,7 +27,7 @@ LIEU = 'montmartre'
 REF = 3.73
 PIERRE, JOINT, PLINTHE, BOIS, CADRE = (214, 201, 174), (184, 172, 148), (150, 142, 126), (224, 207, 170), (192, 188, 176)
 # à l'ombre du côté sud la feuille tire au bleu (mesuré : (19, 19, 20) rendu (7, 14, 30)) : le noir se peint chaud pour sortir neutre
-PLAQUE, NOIR, SOMBRE, MARBRE, MAUVE = (208, 208, 204), (33, 28, 8), (34, 30, 14), (138, 90, 76), (158, 124, 122)
+PLAQUE, NOIR, SOMBRE, MARBRE, MAUVE = (208, 208, 204), (33, 28, 8), (34, 30, 14), (134, 82, 60), (158, 124, 122)
 TOILE, ECOINCON = (49, 43, 22), (142, 130, 104)
 BLANC = (246, 240, 222)
 
@@ -67,12 +67,15 @@ def marbre():
     """Un pilastre de marbre rose-brun : veines et deux panneaux moulurés."""
     t = Panneau(1.15, 2.75, 16, MARBRE)
     rng = np.random.default_rng(9)
-    for _ in range(46):
-        x, z = rng.uniform(0, 1.15), rng.uniform(0, 2.75); l = rng.uniform(0.08, 0.34); c = ((162, 112, 94), (112, 70, 60), (172, 130, 112))[rng.integers(3)]
-        t.d.line([t.P(x, z), t.P(x + l * 0.6, z + l * 0.5), t.P(x + l, z + l * 0.45)], fill=c, width=round(0.04 * t.k))
+    for _ in range(26):
+        x, z = rng.uniform(0, 1.15), rng.uniform(0, 2.75); l = rng.uniform(0.1, 0.3); c = ((158, 100, 72), (100, 56, 44), (150, 106, 86), (116, 66, 46))[rng.integers(4)]
+        t.d.polygon([t.P(x, z), t.P(x + l, z + l * 0.3), t.P(x + l * 0.7, z + l), t.P(x - l * 0.2, z + l * 0.6)], fill=c)
+    for _ in range(34):
+        x, z = rng.uniform(0, 1.15), rng.uniform(0, 2.75); l = rng.uniform(0.1, 0.4); c = ((190, 150, 128), (80, 44, 36), (176, 128, 104))[rng.integers(3)]
+        g = rng.choice((-1, 1)); t.d.line([t.P(x, z), t.P(x + g * l * 0.4, z + l * 0.6), t.P(x + g * l * 0.6, z + l * 1.1)], fill=c, width=max(1, round(0.035 * t.k)))
     for z0, z1 in ((0.3, 1.0), (1.15, 2.55)):
-        t.d.rectangle([*t.P(0.2, z1), *t.P(0.95, z0)], outline=(92, 56, 46), width=round(0.05 * t.k)); t.d.line([t.P(0.2, z1), t.P(0.95, z1)], fill=(184, 142, 122), width=round(0.04 * t.k))
-    t.rect(0.0, 0.0, 1.15, 0.2, (80, 52, 46))
+        for c, pts in (((200, 164, 140), ((0.2, z0), (0.2, z1), (0.95, z1))), ((66, 36, 30), ((0.2, z0), (0.95, z0), (0.95, z1)))): t.d.line([t.P(*q) for q in pts], fill=c, width=round(0.07 * t.k))
+    t.rect(0.0, 0.0, 1.15, 0.2, (80, 50, 42)); t.rect(0.0, 0.0, 0.06, 2.75, (186, 140, 116)); t.rect(1.09, 0.0, 1.15, 2.75, (74, 42, 34))
     return lisse(t.fini())
 
 
@@ -85,11 +88,11 @@ def arche():
     cx = 2.7; rx, rz = 2.0, 1.02
     def demi(a, b, fill): t.d.pieslice([*t.P(cx - a, b), *t.P(cx + a, -b)], 180, 360, fill=fill)
     for z in (0.3, 0.68, 1.06): t.d.line([t.P(0.0, z), t.P(5.4, z)], fill=(112, 102, 84), width=round(0.05 * t.k))
-    demi(rx + 0.2, rz + 0.08, MAUVE); demi(rx + 0.04, rz - 0.04, (112, 84, 86)); demi(rx - 0.06, rz - 0.1, (20, 20, 21)); demi(rx - 0.16, rz - 0.18, (84, 92, 80))
+    demi(rx + 0.3, rz + 0.1, MAUVE); demi(rx + 0.06, rz - 0.04, (112, 84, 86)); demi(rx - 0.1, rz - 0.14, (20, 20, 21)); demi(rx - 0.2, rz - 0.22, (84, 92, 80))
     for pts, c in (([(1.15, 0.1), (1.75, 0.75), (2.15, 0.1)], (176, 164, 128)), ([(3.05, 0.1), (3.6, 0.72), (4.1, 0.15)], (132, 140, 112)), ([(2.3, 0.1), (2.55, 0.6), (2.8, 0.1)], (110, 118, 96))):
         t.d.polygon([t.P(*p) for p in pts], fill=c)
     for a in (28, 55, 80, 100, 125, 152):
-        r = np.radians(a); t.d.line([t.P(cx, 0.0), t.P(cx + (rx - 0.1) * np.cos(r), (rz - 0.14) * np.sin(r))], fill=(20, 20, 21), width=round(0.06 * t.k))
+        r = np.radians(a); t.d.line([t.P(cx, 0.0), t.P(cx + (rx - 0.14) * np.cos(r), (rz - 0.18) * np.sin(r))], fill=(20, 20, 21), width=round(0.06 * t.k))
     for dx, z, r in ((0.0, 0.98, 0.15), (-0.2, 1.02, 0.09), (0.2, 1.02, 0.09), (0.0, 0.83, 0.08)): t.d.ellipse([*t.P(cx + dx - r, z + r), *t.P(cx + dx + r, z - r)], fill=(40, 38, 34))
     return lisse(t.fini())
 
@@ -107,14 +110,16 @@ def porte_maasai():
     return lisse(t.fini())
 
 
-NOM_L, NOM_H = 2.4, 0.46
+NOM_L, NOM_H, NOM_X = 3.25, 0.47, 1.3
 
 
 def nom_maasai():
-    """Le nom sur le noir du lambrequin : la même toile, aucun panneau qui se voie."""
-    t = Panneau(NOM_L, NOM_H, 80, NOIR)
-    t.baton(0.05, 2.32, 0.185, 0.245, 'VILLA MAASAÏ', BLANC, e=0.14, esp=0.34)
-    t.baton(0.5, 1.8, 0.035, 0.1, 'RESTAURANT', (214, 210, 196), e=0.18, esp=0.55)
+    """Le nom sur le noir du lambrequin : capitales fines très espacées, qui remplissent le bandeau après la place (laissée vide) de la figure de gauche."""
+    t = Panneau(NOM_L, NOM_H, 110, NOIR)
+    t.baton(0.05, 3.19, 0.21, 0.148, 'VILLA MAASAI', BLANC, e=0.145, esp=1.35)
+    # le tréma à part, plus écarté que celui du caractère : serré, il se fond à l'écran et le Ï se lit T
+    for x in (3.148, 3.21): t.rect(x - 0.012, 0.39, x + 0.012, 0.418, BLANC)
+    t.baton(0.71, 2.69, 0.05, 0.07, 'RESTAURANT', (214, 210, 198), e=0.15, esp=1.4)
     return t.fini()
 
 
@@ -169,7 +174,7 @@ def restaurant(F, s0, s1, H):
     # store : toile noire inclinée et profonde, lambrequin au nom
     a, b = X(0.5), X(4.9); zl, zh, zt, da, dn = Z(2.06), Z(2.53), Z(3.02), 1.0, 0.08
     pente(F, 'mit009-toile', a, b, zh, zt, da, dn)
-    na, nb = X(0.66), X(0.66 + NOM_L)
+    na, nb = X(NOM_X), X(NOM_X + NOM_L)
     pente(F, 'mit009-nom', na, nb, zl, zh, da, da, (0, 1), (0, 1))
     for u, v in ((a, na), (nb, b)): pente(F, 'mit009-noir', u, v, zl, zh, da, da)
     for s, g in ((a, -1), (b, 1)):

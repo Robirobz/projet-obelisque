@@ -1,5 +1,5 @@
 // T911 : les lettres du 9, boulevard des Italiens (« Banque » et « Villa Maasaï ») : chaque nom posé une fois, à l'endroit, non étiré, net ; la banque au-dessus
-// de sa porte, le nom du restaurant sur le lambrequin, à gauche du milieu ; chaque devanture tient sous 120 triangles.
+// de sa porte, le nom du restaurant sur le lambrequin, après la place de la figure de gauche ; chaque devanture tient sous 120 triangles.
 export const python = `
 import json
 from unittest.mock import MagicMock
@@ -29,7 +29,8 @@ export const essais = ({ it, expect, lancer, tenir }) => {
       tenir([a, b, z0, z1], [l, h], { densite: nom === 'mit009-nom' ? 75 : 58, ecart: 0.15, entre: [0, L] });
     }
     const [, a, b] = r.find((p) => p[0] === 'mit009-nom');
-    expect((a + b) / 2).toBeLessThan(2.7);
+    // le nom remplit le bandeau (0,5 à 4,9 m) après le premier cinquième
+    expect(a).toBeGreaterThan(1.1); expect(b - a).toBeGreaterThan(3);
   });
   it('sous le plafond de triangles', () => {
     const [, t] = lancer();
