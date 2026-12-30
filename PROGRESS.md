@@ -11085,7 +11085,7 @@ Huit points de relecture repris d'un coup ; décisions et budget dans `docs/deta
 - **Types** : `npm run types` (incrémental), pris par `check` ; `build` et GitHub restent complets. Erreur glissée dans `graine.ts` puis `shared/maths.ts` : même sortie que `tsc --noEmit` complet, code 2, puis 0 une fois retirée. 18 s à vide, 3,5 s ensuite.
 - **Mesuré** (4 cœurs) : `lieu.mjs esplanade --court` 56 s contre 77 s (`IMAGES=anciennes`), mêmes appels à un près, environ 4 500 triangles d'écart (le corps du joueur, tiré au hasard), aucune erreur. `raccord bourbon esplanade --sans-bati --images` 81 s contre 106 s, « RACCORD BON sur 13, 2 avis » des deux façons. Sans `--sans-bati`, ce dossier de travail n'a pas les relevés : la partie bâtie n'est pas essayée.
 - Douze vues de l'esplanade, nuit de fête comprise : 90 s, aucune erreur, aucune attente dépassée. `CLAUDE.md` et les consignes des agents demandent `npm run types`.
-## T1033 : corrections de la relecture de T995 (30 décembre)
+## T1053 : corrections de la relecture de T995 (30 décembre)
 - **Causes vérifiées** : `cede` s'arrêtait à 6 cm (Christine Faure gardait 19 triangles, 17,3 m²) ; `perces` tirait des rayons à 30 cm des bouts ; `chassis` finissait 6 mm sous le bandeau chez les 14, pas seulement les cinq vues.
 - **Trouvés par les nouveaux essais** : un mur de `mathurins` dans Marionneau, un jambage de pierre de la maison sur 10 cm de la porte de Colombine et Arlequin.
 - **Essai écarté** : tailler les murs des voisins au coin (`vignon` v20, `mathurins` v10) ouvrait leur vitrine, vue de l'autre rue. La cloison de la boutique se pousse à la place (`retraits`, `retrait` dans `devantures.json`) : 0,20 m Hôtel Chavanel, 0,26 Café Bouton, 0,19 Marionneau. Aucun voisin ne monte de version.

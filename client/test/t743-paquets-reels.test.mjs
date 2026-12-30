@@ -61,7 +61,7 @@ it('les deux matières du lointain font le même programme : carte, couleurs de 
 });
 it('le ciel du jeu a rempli la petite toile des reflets', () => { expect(CIEL_BAS.px).toHaveLength(3 * 64 * 32); expect(CIEL_BAS.px[0]).toBeGreaterThan(0); });
 it('des salles à l\'ombre et une au soleil existent', () => { expect(CAS.some(c => c.soleil)).toBe(true); expect(CAS.filter(c => !c.soleil).length).toBeGreaterThan(1); });
-/** Deux ou trois sommets de leur laiton prennent l'éclat du soleil : 15,6 mesurés à l'Hôtel Masséna, 18,2 chez Marionneau (B1477, T1033). */
+/** Deux ou trois sommets de leur laiton prennent l'éclat du soleil : 15,6 mesurés à l'Hôtel Masséna, 18,2 chez Marionneau (B1477, T1053). */
 const ECLATS = { marechal: 17, marionnette: 20 };
 it.each(CAS.map(c => [`${c.z.nom} ${c.p.cle}`, c]))('%s', async (_n, { k, z, p }) => {
   const x = p.x + 4 * p.nx, y = p.y + 4 * p.ny, E = () => etatZones()[k];

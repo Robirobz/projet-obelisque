@@ -68,7 +68,7 @@ describe('T995 : pose automatique des intérieurs', () => {
       }
     }
   };
-  it('B1477, T1033 : aucun mur caché, d\'ici ou d\'un voisin, n\'entre dans une pièce posée, jusqu\'à ses bouts ; le voisin le reprend quand le lieu est fermé', async () => {
+  it('B1477, T1053 : aucun mur caché, d\'ici ou d\'un voisin, n\'entre dans une pièce posée, jusqu\'à ses bouts ; le voisin le reprend quand le lieu est fermé', async () => {
     // Ce que chaque lieu dessine encore quand la boutique est montrée est rogné à la pièce : rien ne doit y dépasser, à 6 cm des bouts comme au milieu (des rayons s'arrêtaient à 35 cm : Hôtel Chavanel, Café Bouton).
     const gris = [], rendus = [];
     for (const z of ZONES) {
@@ -84,7 +84,7 @@ describe('T995 : pose automatique des intérieurs', () => {
     }
     expect([...new Set(gris)]).toEqual([]); for (const c of ['celadon', 'marechal', 'christelle', 'marionnette', 'cafelin']) expect(rendus.some(r => r.startsWith(`tronchet ${c} `)), c).toBe(true);
   }, 60000);
-  it('T1033 : rien de l\'ancienne devanture ne reste devant la pièce, entre ses piles et sous son bandeau', async () => {
+  it('T1053 : rien de l\'ancienne devanture ne reste devant la pièce, entre ses piles et sous son bandeau', async () => {
     for (const z of LIEUX) {
       const paq = await lire(z), sauf = new Set([...paq.mats.filter(m => m.base === 'sol').map(m => m.nom), ...vitre(paq)]), reste = [];
       for (const [nom, zp, p] of CAS) if (zp === z) {
@@ -94,11 +94,11 @@ describe('T995 : pose automatique des intérieurs', () => {
       expect([...new Set(reste)]).toEqual([]);
     }
   });
-  it.each(CAS)('T1033 : %s, le châssis monte jusque derrière le bandeau, sans jour en haut des glaces', async (_n, z, p) => {
+  it.each(CAS)('T1053 : %s, le châssis monte jusque derrière le bandeau, sans jour en haut des glaces', async (_n, z, p) => {
     const { zh } = releve(z, p), haut = Math.max(...[...pres(await lire(paquetPres(z.nom, p)), p, new Set())].filter(([q, m]) => { const n = croix(moins(q[1], q[0]), moins(q[2], q[0])); return m.mat === 'vcFlat' && q.every(x => x[1] > 0 && x[1] < 0.1) && n[1] < -0.999 * Math.hypot(...n); }).flatMap(([q]) => q.map(x => x[2])));
     expect(haut).toBeGreaterThan(zh + 0.002); expect(haut).toBeLessThan(zh + 0.02);
   });
-  it.each(CAS)('T1033 : %s, ses cloisons sont là où le relevé les dit', async (_n, z, p) => {
+  it.each(CAS)('T1053 : %s, ses cloisons sont là où le relevé les dit', async (_n, z, p) => {
     const [g, h] = releve(z, p).retrait ?? [0.05, 0.05], murs = [...pres(await lire(paquetPres(z.nom, p)), p, new Set())].map(([q]) => q).filter(q => Math.max(...q.map(x => x[1])) > -0.2 && Math.max(...q.map(x => x[2])) > 2.4 && Math.max(...q.map(x => x[0])) - Math.min(...q.map(x => x[0])) < 0.002 && Math.min(...q.map(x => x[1])) < -0.25).map(q => q[0][0]);
     expect(Math.min(...murs)).toBeCloseTo(g + 0.01, 2); expect(Math.max(...murs)).toBeCloseTo(2 * p.demi - h - 0.01, 2);
   });

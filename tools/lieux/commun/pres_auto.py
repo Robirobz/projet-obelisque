@@ -90,7 +90,7 @@ def rogner(q, bornes):
 def baie(v): return ((0, v['piles'][0] + 0.02, v['piles'][1] - 0.02), (1, -0.06, 0.13), (2, 0.2, v['zh'] - 0.02))
 def perces(q, r, B=None):
     """Les triangles `q` (n, 3, [long du mur, rue, haut]) qui entrent dans la pièce, d'une cloison à l'autre et du dos de la glace au fond : on mesure ce qui y dépasse.
-    T1033 : des rayons s'arrêtaient à 0,30 m des bouts, et un mur y restait debout derrière la vitre (Hôtel Chavanel, Café Bouton).
+    T1053 : des rayons s'arrêtaient à 0,30 m des bouts, et un mur y restait debout derrière la vitre (Hôtel Chavanel, Café Bouton).
     `B` : ailleurs que dans la pièce ; l'ouverture (`baie`), entre les piles, où un jambage de la maison mordait de 10 cm sur la porte (Colombine et Arlequin)."""
     L, haut, (g, h) = r[3:6]; B = B or ((0, g + 0.01, L - h - 0.01), (1, 0.02 - PROF, -0.05), (2, 0.02, haut)); lo, hi = q.min(1), q.max(1); n = np.cross(q[:, 1] - q[:, 0], q[:, 2] - q[:, 0]); n /= np.maximum(np.linalg.norm(n, axis=1, keepdims=True), 1e-12)      # repère inversé : une face tournée vers la rue a n[1] < 0
     vu = np.all([(lo[:, k] < h) & (hi[:, k] > b) for k, b, h in B], 0) & (hi[:, 2] > 0.3) & (n[:, 1] < 0.999); vu[np.nonzero(vu)[0]] = [rogner(x, B) > 0.002 for x in q[vu]]; return vu      # le dos d'un mur parallèle à la rue n'est pas dessiné
@@ -119,7 +119,7 @@ def intrus(nom, vues):
         if not os.path.exists(ici): continue
         doc, b = AN.lire(ici)
         for m in dessinees(doc):
-            if autre == nom and (m['nom'] in siens or verre(doc, m) and m['nom'] in regle['entiers']): continue      # la glace reste ; ce que `cede` a oublié d'une devanture simple se voit ici (T1033, Christine Faure)
+            if autre == nom and (m['nom'] in siens or verre(doc, m) and m['nom'] in regle['entiers']): continue      # la glace reste ; ce que `cede` a oublié d'une devanture simple se voit ici (T1053, Christine Faure)
             A, I = tableaux(m, b); P = A['position'][:, :3]
             if not ((C[:, 0] > P[:, 0].min() - 12) & (C[:, 0] < P[:, 0].max() + 12) & (C[:, 1] > -P[:, 2].max() - 12) & (C[:, 1] < -P[:, 2].min() + 12)).any(): continue
             tete, l = bouts(m, I); T = P[np.concatenate([tete, *(i for k, i in l if not k.startswith(('pres/', nom + '/')) and '-' not in k)])]      # ce qui s'en va quand ce lieu est ouvert ne gêne pas, ni la barrière d'une rue voisine fermée (`<lieu>-<porte>`), sur le trottoir
@@ -129,7 +129,7 @@ def intrus(nom, vues):
     return {c: l for c, l in trouves.items() if l}
 def retraits(nom):
     """Où une boutique `auto` rentre ses cloisons. Au coin d'une rue, la vitrine du lieu voisin mord de quelques centimètres sur la pièce : la tailler ouvrirait cette vitrine, vue de l'autre rue ; c'est la cloison qui passe
-    devant (T1033, Café Bouton). Jusqu'à `RETRAIT` ; au-delà, le mur est taillé (`ouvrir_chez`). Écrit `retrait` dans `devantures.json`."""
+    devant (T1053, Café Bouton). Jusqu'à `RETRAIT` ; au-delà, le mur est taillé (`ouvrir_chez`). Écrit `retrait` dans `devantures.json`."""
     import annexe as AN
     vues = releve(nom); l = {p['cle'] for p in fiches.fiches()[nom]['paquet']['pres'] if p.get('auto')}; [v.pop('retrait', None) for v in vues.values()]; R, G = pieces(nom, {c: v for c, v in vues.items() if c in l}), {}
     for autre, f in fiches.fiches().items():
@@ -379,7 +379,7 @@ def clair(c, k): return tuple(min(255, round(x * k)) for x in c)
 def teintes(v):
     pierre = (206, 196, 174); c = pierre if v['pierre'] else tuple(v['c']); return {'bois': c, 'cadre': tuple(v['cadre']), 'use': clair(c, 0.9), 'metal': (196, 150, 84), 'seuil': (150, 144, 136)}
 def chassis(A, v):
-    """Soubassement, châssis moulurés, embrasure, porte en relief entre les piles de la boutique simple, sous son bandeau : aux mêmes lignes qu'elle. 4 mm au-dessus du dessous de son bandeau, qui reste et le cache : dans le même plan, les deux clignoteraient ; 6 mm dessous, un jour courait en haut des glaces (T1033)."""
+    """Soubassement, châssis moulurés, embrasure, porte en relief entre les piles de la boutique simple, sous son bandeau : aux mêmes lignes qu'elle. 4 mm au-dessus du dessous de son bandeau, qui reste et le cache : dans le même plan, les deux clignoteraient ; 6 mm dessous, un jour courait en haut des glaces (T1053)."""
     V, av, Z = v['zh'] + 0.004, v['av'], v['zs']; i0, i1 = v['piles']; A.part = 'menuiserie'; relief = not v['pierre'] and v['rang'] != 'T' and Z > 0.3
     for a, b in v['baies']:
         E.soubassement(A, a, b, Z, 'bois', av - 0.02 if av > 0.05 else av + 0.03, max(1, round((b - a) / 0.95)) if relief else 0, 'cadre', 'use'); E.cadre(A, a, b, Z, V, 'cadre', max(1, math.ceil((b - a) / 3.2)), d1=min(0.05, av + 0.02))
@@ -439,7 +439,7 @@ def assembler(nom, p, metiers):
 
 def cede(q, v, verre):
     """Ce que la coupe ôte d'une boutique `auto` : ses faces entre les piles et sous le bandeau ; du verre, seulement la carte peinte du fond : la glace de la rue reste.
-    Devant, 0,14 m partout : l'embrasure et la porte d'une devanture de pierre (`av` 0,02) avancent autant que celles d'une devanture de bois, et restaient dans la pièce (T1033)."""
+    Devant, 0,14 m partout : l'embrasure et la porte d'une devanture de pierre (`av` 0,02) avancent autant que celles d'une devanture de bois, et restaient dans la pièce (T1053)."""
     return ((q[..., 0] > v['piles'][0] - 0.005) & (q[..., 0] < v['piles'][1] + 0.005) & (q[..., 2] < v['zh'] + 0.005) & (q[..., 1] > -2.6) & (q[..., 1] < (-0.5 if verre else max(v['av'], 0.1) + 0.04))).all(1)
 
 
