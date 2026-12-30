@@ -6,6 +6,7 @@ les départage, au coin est du pont du Carrousel : chaque paquet garde sous son 
 sud) ; `lignes` { début de matériau : autre ligne } : le sol se coupe là où finit celui du parent ;
 `colonnes` { début de matériau : x } : l'eau se coupe sous le pont, où sa couture ne se voit pas, et droit : elle reste en quadrilatères à colonnes, où
 le moteur lit ses deux rives (T824, `client/src/zones/rives.ts`) ;
+`murs` : la fin du nom de ses murs au soleil (`-murs`) ;
 `entiers` [débuts de matériau] : jamais coupés ;
 `eau` { matériau : celui de la vue } : l'eau de la vue prend la Seine de la place, dont les rives sont celles des quais du Louvre ;
 `plat` { matériau : couleur, ou null si le maillage en porte } : versé dans les volumes de la vue, un appel de moins }. Les deux fiches disent les mêmes lignes."""
@@ -53,7 +54,7 @@ def partager(l, mailles):
             c = l['plat'][e['mat']]; k = lui.n(); A = {'position': 3, 'normal': 3, 'color': 3}; q = Maille(A); q.idx = lui.idx
             q.a = {'position': lui.a['position'], 'normal': lui.a['normal'], 'color': [*lin(c)] * k if c else lui.a['color']}; lui, e = q, dict(e, mat='vcFlat')
         e = dict(e, mat=l.get('eau', {}).get(e['mat'], e['mat']))
-        n = l['pre'] + SUITE.get(e['mat'], '-' + e['mat'][2:])
+        n = l['pre'] + (SUITE.get(e['mat'], '-' + e['mat'][2:]) or l.get('murs', ''))
         if n in vue: joindre(vue[n]['m'], lui, e['mat'] == 'z-rue-ombre')
         else: vue[n] = {**{k: v for k, v in e.items() if k != 'portee'}, 'nom': n, 'mat': 'z-rue-dos' if e['mat'] == 'z-rue-ombre' else e['mat'], 'm': lui}
     print('partage, %s : %s' % (l['pre'], ', '.join('%s %d' % (e['nom'], e['m'].tri()) for e in vue.values())))

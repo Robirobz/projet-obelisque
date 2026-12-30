@@ -1,12 +1,12 @@
 {
   "//": {
-    "etat": "T826, hors jeu : volumes, lumière et sol, cathédrale sculptée, bord sud (parapet, petit bras, rive gauche, Charlemagne, point zéro), façades, devantures ordinaires et quatre vraies, arbres du relevé, buis, bancs et gens du parvis (v8) ; restent douze boutiques, raccord (docs/details-notredame.md)",
+    "etat": "T826, hors jeu : volumes, lumière et sol, cathédrale sculptée, bord sud (parapet, petit bras, rive gauche, Charlemagne, point zéro), façades, devantures ordinaires et quatre vraies, arbres du relevé, buis, bancs et gens du parvis, square Jean-XXIII et sa fontaine (v9) ; restent douze boutiques, raccord (docs/details-notredame.md)",
     "porte": "bout est du quai du Marché-Neuf, au milieu de la chaussée : celle d'`orfevres`, (2270 ; -360,4), n (0,999 ; -0,034), 3 m de recouvrement. Sans `parent` tant qu'`orfevres` n'est pas en jeu",
     "cadre": "y0 -402 ; au-delà, le petit bras et la rive gauche sont dessinés par style.fleuve et style.fonds"
   },
   "rang": 64,
   "paquet": {
-    "version": 8,
+    "version": 9,
     "constructeur": "notredame",
     "releve": {
       "bbox": [
@@ -128,7 +128,7 @@
         ],
         [
           -62.2,
-          314,
+          325.1,
           25.8,
           378
         ],
@@ -1691,9 +1691,9 @@
         6.1
       ],
       [
-        2608.0,
+        2613.55,
         -342.0,
-        32.0,
+        26.45,
         44.0
       ],
       [
