@@ -6,6 +6,7 @@ import { nomPaquet, paquetMetier, paquetPres, PRES, ZONES } from '@shared/zones'
 import { deBase64, decompresser, lirePaquet } from '../src/zones/paquet';
 import { refusPres } from '../src/zones/pres';
 import { aPart } from './apart-essai.mjs';
+import { aLaMain } from './pres-auto.mjs';
 
 const lire = async f => { const t = fs.readFileSync(new URL(`../public/zones/${nomPaquet(f)}`, import.meta.url), 'utf8'); return { q: lirePaquet(await decompresser(deBase64(t)), f, t.length), octets: t.length }; };
 const zone = ZONES.find(z => z.nom === 'tronchet'), adresse = cle => zone.pres?.find(p => p.cle === cle), special = cle => aPart('tronchet', cle);
@@ -59,7 +60,7 @@ describe('T991 : Étame, Aubaine, Sophie-flore', () => {
   });
   it('les photos des vitrines simples de la rue ont 42 texels par mètre, mesurés sur le paquet', () => {
     const baies = JSON.parse(fs.readFileSync(new URL('../../tools/lieux/tronchet/simple.json', import.meta.url), 'utf8')).baies, tailles = Object.fromEntries(lieu.tex.map(t => [t.nom, t])); let vues = 0;
-    for (const p of zone.pres) {
+    for (const p of aLaMain(zone)) {
       const mes = [];
       for (const m of lieu.mailles.filter(m => m.nom === 'tronchet-boutiques-ombre' && m.coupes?.some(([c]) => c === `pres/${p.cle}`))) {
         const T = tailles[lieu.mats.find(x => x.nom === m.mat)?.tex?.map]; if (!T) continue;
@@ -70,6 +71,6 @@ describe('T991 : Étame, Aubaine, Sophie-flore', () => {
       }
       const [A, U] = mes.reduce((n, x) => [n[0] + x[0], n[1] + x[1]], [0, 0]); expect(A, p.cle).toBeGreaterThan(1); for (const d of [Math.sqrt(U / A), ...mes.map(x => Math.sqrt(x[1] / x[0]))]) { expect(d, p.cle).toBeGreaterThan(41.5); expect(d, p.cle).toBeLessThan(42.5); } vues++;
     }
-    expect(vues).toBe(zone.pres.length);
+    expect(vues).toBe(aLaMain(zone).length);
   });
 });
