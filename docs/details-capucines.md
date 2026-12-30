@@ -70,13 +70,29 @@ Dates et auteurs ci-dessous : de mémoire, non vérifiés.
 - **Laissés simples** : étages tirés de trois dessins de l'atlas ; façades des rues latérales plates (leur relief coûtait 3 900 triangles) ; terrasses vitrées essayées puis ôtées (caissons opaques qui cachaient les boutiques). Les terrasses de plein air de la v2 (tables, chaises, posées au hasard) sont ôtées aussi (`terrasses` 0) : le trottoir est moins vivant, à remettre devant les vrais cafés s'il reste des triangles.
 - **Essai** : `t853-facades-capucines` (creux, pierre qui change, devantures, numéro branché).
 - **Coût** (contrôle du lieu, v2 puis v3) : 1 245 852 puis 1 483 020 octets (71 % du plafond) ; 929 173 puis 1 105 291 téléchargés (69 %) ; 23 766 puis 38 458 triangles au pire (64 %) ; 20 appels (50 %), inchangés ; 17,5 puis 19,2 Mio de textures (80 %).
-- **Reste avant le plafond du lieu** (v4, T865) : 613 780 octets, 494 363 téléchargés, 21 508 triangles, 20 appels, 4,8 Mio de textures. Les textures manqueront les premières. Réserve gratuite pour la fin : `style.caches` (T663) ôte les triangles jamais vus, à lancer une fois le lieu fini ; gain non mesuré ici.
+- **Reste avant le plafond** : voir « Lieu assemblé » plus bas (v5).
 
 ### Rue de Marivaux, au bout à droite (T865, paquet v4)
 - **Ce que c'était** : pas un immeuble. La rue de Marivaux (relevé OSM : du boulevard à la place Boieldieu) coupe en biais le coin du cadre, passé la porte de sortie. Le brouillon fermait là les deux bords du cadre par des façades nues (`bouts`) : 19 m sur le bord du fond, de (806 ; 1102) à (819 ; 1088), et 13 m sur le bord droit, de (819 ; 1089) à (809 ; 1080), toutes deux en travers de la chaussée que `montmartre` ouvre (135 points à `t715-murs`).
 - **Correction** : `bouts_sans` ôte ces deux pans (leur ombre au sol reste, le sol ne change pas). À la place, `fonds` pose le vrai front est de la rue, celui de l'îlot d'en face (relevé : de (811,3 ; 1122,3) vers (820,9 ; 1069,0), égout 24 à 25 m), sur 42 m, 7 étages, 0,5 m en retrait dans l'îlot : `montmartre` dessine ce même front, qui le cachera quand les deux lieux seront montrés ensemble.
 - **Vu du boulevard** (trottoir nord, au bout) : une façade à fenêtres là où se dressait le pan nu. Son pied flotte au-dessus du vide : le sol s'arrête au cadre, 0 à 20 m avant elle. À fermer au raccord, avec le bout du boulevard ; ce `fonds` est alors à ôter.
 - **Coût** (contrôle du lieu, v3 puis v4) : 1 483 020 puis 1 483 372 octets ; 1 105 291 puis 1 105 637 téléchargés ; 38 458 puis 38 492 triangles au pire ; 20 appels et 19,2 Mio de textures, inchangés.
+
+### Lieu assemblé (T912, paquet v5)
+- Toutes les devantures de `numeros/` montées d'un coup : 38 clefs, 33 dessinées ; peintes exprès : `cap2-cinema`, `cap3-cafe`, `ita19-banque`, `ita22-banque`, `ita31-banque`. Coffre d'angle remis au coin de la rue des Italiens (`italiens_026.py` ; il était 11 m plus loin, au 28).
+- **Budgets** (contrôle du lieu, v4 puis v5) : fichier 1 483 372 puis 1 626 616 octets sur 2 097 152 ; téléchargés 1 105 637 puis 1 213 663 sur 1 600 000 ; triangles au pire 38 492 puis 35 938 sur 60 000 ; appels 20 puis 20 sur 40 ; textures 19,2 puis 22,0 Mio sur 24 ; matériaux 15, 0 écart avec la place.
+- **Quel compte de triangles** : le plafond porte sur « au pire » (règle `budget-triangles` : le pire point de vue, chaque copie à son niveau de détail), ici 35 938. Le total du paquet, toutes les copies additionnées à plein (49 312 à la construction ; 51 327 à l'essai de T876), n'est jamais dessiné ainsi et n'est pas jugé.
+- **Reste** : 470 536 octets, 386 337 téléchargés, 24 062 triangles, 20 appels, 2,0 Mio de textures. Partage proposé (non mesuré) :
+
+| Suite | Triangles | Fichier | Téléchargés | Textures | Appels |
+|---|---|---|---|---|---|
+| Édifices notables | 12 000 | 220 ko | 180 ko | 1,0 Mio | 6 |
+| Arbres et vie | 5 000 | 60 ko | 50 ko | 0,3 Mio | 4 |
+| Raccord (bout, rue suivante) | 4 000 | 100 ko | 85 ko | 0,3 Mio | 6 |
+| Marge | 3 062 | 90 536 | 71 337 | 0,4 Mio | 4 |
+
+- Les textures manqueront les premières : un édifice notable prend sa place dans les feuilles existantes avant d'en ouvrir une. `style.caches` (T663) reste à lancer une fois le lieu fini.
+- **Vu en jeu** (32 vues de la chaussée, caméra du jeu, rendu logiciel) : ni devanture absente, ni recouvrement (fiche : 0), ni enfoncement vu. Restent : `cap3-cafe` (peint) se lit comme un grand pan beige ; le grand panneau pâle du cinéma du 32 se lit vide ; les stores baissés beiges du 8 et du 6 Capucines aussi. Non vu sur iPhone.
 
 ### Ce qui se réemploie pour les six autres lieux
 - Tel quel, dans la fiche : `hauteurs`, `sans_verandas`, `trottoir_enrobe`, `pieds_ronds`, `angles_arrondis`, `sans_mitoyens`, `clarte`, `ombrage`, `pied`, `ombre_chaude`, `voisines_distinctes` ; `docs/lieux/fiche.md` décrit les nouvelles (T828) ; `ombre_chaude`, `angles_arrondis` : voir le code de `tools/lieux/commun/`.

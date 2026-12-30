@@ -10182,3 +10182,7 @@ Demande : « améliore les graphismes de la fête foraine, que ça ressemble à 
 - **Page** : 4721884 → 4788255 octets, même base.
 - **Test** : `test/foire-dessin.test.ts`. Il a trouvé des poteaux de gare, des rochers et la gueule sans solide, et le crâne et les tours qui dépassaient dans le tunnel noir.
 - **Non mesuré** : temps d'image, iPhone. Suites de rendu non lancées.
+
+## T912 : lieu capucines assemblé (paquet v5)
+
+Paquet rebâti une fois avec toutes les devantures de `numeros/` (33 dessinées, 5 peintes exprès). Coffre d’angle : photos Panoramax (29 oct. 2026) et relevé, il est au coin de la rue des Italiens (y ≈ 259,4), pas à y ≈ 270,5 ; déplacé de `italiens_028.py` à `italiens_026.py`, essais ajustés (l’ancien 026 ne posait aucun coffre ; échec sur l’ancien non rejoué). Budgets et partage du reste : `docs/details-capucines.md`, « Lieu assemblé ». 32 vues de chaussée regardées ; planches hors dépôt. Aucune suite de rendu.
