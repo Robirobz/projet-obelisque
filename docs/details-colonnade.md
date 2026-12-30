@@ -160,6 +160,6 @@ Boutiques (le 6, rue de l'Amiral-de-Coligny est fait), trémie du parking (B1294
 - **6, rue de l'Amiral-de-Coligny** : les deux bandeaux au même nom sont réels (photos `9229020f`, `12e268c6`, `6345e134`), gardés ; porte dans la travée de gauche, elle était à droite. Le jeu n'a pas les baies en arc de l'étage, ni la porte cochère à gauche des deux travées.
 - **Relief des boutiques** : dessiné une seule fois (116 triangles, aucun retrouvé ailleurs), l'inverse du défaut de T824.
 - **Coût** : 1 660 484 octets (79 %, 1 634 488 en v10), triangles 87 % (82 %), appels 85 % (34 sur 40), textures 97 % (inchangées, au-dessus des 95 % visés). La matière des trois objets est la couleur de sommet : aucun appel de plus.
-- **Pire mesuré à l'écran** : 189 284 triangles et 95 appels, depuis (1573 ; 66,4) cap 150, trois lieux ouverts, en v10 (relecture). Les 167 000 à 174 000 annoncés étaient trop bas ; non remesuré en v11, qui ajoute 2 700 triangles environ au plus.
+- **Pire mesuré à l'écran** : 189 284 triangles et 95 appels, depuis (1573 ; 66,4) cap 150, trois lieux ouverts, en v10 (relecture). Les 167 000 à 174 000 annoncés étaient trop bas ; non remesuré en v11, dont le paquet compte 2 812 triangles de plus.
 - Essai : `client/test/t823-correction.test.mjs`, cinq ; quatre rouges sur la v10, le cinquième garde le relief unique.
 - Limites : le nom du métro se lit de près ou du trottoir sud ; au nord, la barrière de Rivoli laisse peu de recul et la caméra se place au-dessus du joueur.
