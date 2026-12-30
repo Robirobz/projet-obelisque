@@ -6,8 +6,8 @@ regardées seulement. Mètres depuis le bord gauche vu de la rue et depuis le tr
 Le rachat d'or (`mon13-or`)
   police : « RACHAT D'OR » (nom du métier) en capitales bâton grasses jaunes, en relief, seules sur le bandeau (photo : une longue raison sociale jaune et un emblème,
            non repris) ; capitale de 0,36 m, mot sur 3,5 m des 5,2
-  couleurs : front gris anthracite neutre du sol à l'entablement de la boutique, lettres et liseré de pied jaune vif, pierre au-dessus
-  forme en gros : bandeau saillant ; dessous, un front presque plein : panneau aveugle à gauche, porte en retrait à droite du milieu avec son tableau de cours allumé
+  couleurs : front vert-noir d’une seule teinte du sol à l'entablement de la boutique, lettres et liseré de pied jaune vif, entrée en retrait au milieu avec son rideau à lames, fronton blanc à droite
+  forme en gros : bandeau saillant ; dessous, un front presque plein : panneau aveugle à gauche, entrée en retrait au milieu (rideau à lames), fronton blanc à droite
   enseigne sur la rue : potence à droite, « CHANGE OR » jaune et « CASH » blanc sur noir
   signes distinctifs : le liseré jaune au pied, le jaune sur anthracite
 
@@ -24,7 +24,7 @@ from devantures_outils import Panneau, aplat, uni, drapeau
 
 LIEU = 'montmartre'
 REF = 4.2
-ANTHRA, JAUNE, PIERRE = (66, 56, 46), (255, 192, 24), (178, 160, 132)
+JAUNE, PIERRE = (255, 226, 20), (178, 160, 132)
 BEIGE, GRIS, CREME, BLANC, BRUN, SOMBRE = (204, 164, 130), (108, 108, 104), (216, 206, 186), (250, 250, 246), (112, 48, 36), (44, 42, 42)
 
 
@@ -32,6 +32,8 @@ def _o(a, b, z0=0.09, z1=0.91, r=0.12): return [(a, z0 + r), (a, z1 - r), (a + r
 
 
 # capitales bâton très étroites, à nous : hauteur 1, (avance, chemins) ; « & » petit, haut et souligné
+# le vert-noir du rachat d'or : valeur d'entrée réglée sur le rendu ombré de la façade, la même pour le rez et le bandeau
+VERT, CADRE, JOUE, FOND = (78, 86, 68), (112, 126, 114), (62, 68, 60), (50, 56, 49)
 ETROITES = {
     'B': (0.52, [[(0.11, 0.0), (0.11, 1.0)], [(0.11, 0.91), (0.32, 0.91), (0.39, 0.82), (0.39, 0.62), (0.3, 0.52), (0.11, 0.52)], [(0.3, 0.52), (0.42, 0.42), (0.42, 0.18), (0.33, 0.09), (0.11, 0.09)]]),
     'O': (0.55, [_o(0.11, 0.43)]),
@@ -65,7 +67,7 @@ NOM_OR, POT = (3.5, 0.48), (0.66, 0.52)
 
 
 def nom_or():
-    t = Panneau(*NOM_OR, 46, ANTHRA); t.baton(0.03, NOM_OR[0] - 0.03, 0.06, 0.37, "RACHAT D'OR", JAUNE, e=0.18, esp=0.24)
+    t = Panneau(*NOM_OR, 46, VERT); t.baton(0.03, NOM_OR[0] - 0.03, 0.06, 0.37, "RACHAT D'OR", JAUNE, e=0.18, esp=0.24)
     return t.fini()
 
 
@@ -75,12 +77,16 @@ def potence():
     return t.fini()
 
 
-def tableau():
-    """Le tableau des cours derrière la porte : un écran allumé, des lignes inégales."""
-    t = Panneau(0.7, 1.05, 24, (20, 20, 22))
-    t.rect(0.07, 0.12, 0.63, 0.95, (150, 128, 96))
-    for i, (z, b) in enumerate(((0.83, 0.55), (0.71, 0.47), (0.6, 0.57), (0.49, 0.4), (0.38, 0.52), (0.26, 0.44))):
-        t.rect(0.11, z, b, z + 0.055, (236, 206, 140) if i % 3 else (255, 232, 176))
+def rideau():
+    """Le rideau gris à lames horizontales claires, derrière la porte : des lames inégales."""
+    t = Panneau(0.84, 1.6, 24, (78, 84, 82))
+    for i in range(11): t.rect(0.04, 0.06 + 0.138 * i, 0.8, 0.135 + 0.138 * i + 0.008 * (i % 3), ((186, 190, 188), (164, 170, 170), (200, 202, 198))[(i * 2) % 3])
+    return t.fini()
+
+
+def fronton():
+    t = Panneau(0.9, 0.55, 30, VERT)
+    t.d.line([t.P(0.04, 0.08), t.P(0.45, 0.47), t.P(0.86, 0.08)], fill=(244, 244, 238), width=round(0.11 * t.k), joint='curve')
     return t.fini()
 
 
@@ -132,31 +138,37 @@ def etage():
 
 
 def images():
-    teintes = dict(anthra=ANTHRA, jaune=JAUNE, pierre=PIERRE, beige=BEIGE, gris=GRIS, creme=CREME, blanc=BLANC, brun=BRUN, sombre=SOMBRE)
-    return {**{'mon013-' + n: uni(c) for n, c in teintes.items()}, 'mon013-or': nom_or(), 'mon013-potence': potence(), 'mon013-tableau': tableau(),
+    teintes = dict(jaune=JAUNE, pierre=PIERRE, beige=BEIGE, gris=GRIS, creme=CREME, blanc=BLANC, brun=BRUN, sombre=SOMBRE, vert=VERT, cadre=CADRE, fond=FOND)
+    return {**{'mon013-' + n: uni(c) for n, c in teintes.items()}, 'mon013-or': nom_or(), 'mon013-potence': potence(), 'mon013-rideau': rideau(), 'mon013-fronton': fronton(),
             'mon013-bo': nom_bo(), 'mon013-carre': carre(), 'mon013-salle': salle(), 'mon013-etage': etage()}
 
 
 def comptoir_or(F, s0, s1, H):
     k = (H - 0.02) / REF; L = s1 - s0; X = lambda m: s0 + m * L / 5.2; Z = lambda z: z * k
-    pa, pb, hp = 2.4, 3.9, 2.45
-    # front anthracite, la porte en retrait et son tableau des cours
-    for a, b in ((0.0, pa), (pb, 5.2)): aplat(F, X(a), X(b), 0.0, Z(2.75), 0.02, 'mon013-anthra')
-    aplat(F, X(pa), X(pb), Z(hp), Z(2.75), 0.02, 'mon013-anthra')
-    aplat(F, X(pa), X(pb), 0.0, Z(hp), -0.27, 'mon013-sombre')
-    for m, g in ((pa, 1), (pb, -1)): F.joue(X(m), -0.27, 0.02, 0.0, Z(hp), (86, 84, 80), g)
-    F.plat(X(pa), X(pb), -0.27, 0.02, Z(hp), ANTHRA, False)
-    F.mur(X(2.55), X(3.25), Z(0.85), Z(1.9), -0.26, 'mon013-tableau'); aplat(F, X(3.55), X(3.62), Z(0.95), Z(1.45), -0.26, 'mon013-gris')
-    # panneau aveugle à gauche et pilier de droite : des traits à peine détachés
-    for a, b in ((0.35, 2.0), (4.3, 4.85)):
-        for z in (0.5, 2.3): aplat(F, X(a), X(b), Z(z), Z(z + 0.035), 0.035, 'mon013-gris')
-    for s, g in ((s0, -1), (s1, 1)): F.joue(s, -0.03, 0.14, 0.0, H - 0.02, ANTHRA, g)
-    # le liseré jaune au pied, seuil compris
-    for a, b, d in ((0.0, pa, 0.04), (pa, pb, -0.25), (pb, 5.2, 0.04)): aplat(F, X(a), X(b), 0.0, Z(0.13), d, 'mon013-jaune')
-    # bandeau saillant, le nom, la pierre au-dessus
-    aplat(F, s0, s1, Z(2.75), Z(3.65), 0.14, 'mon013-anthra'); F.plat(s0, s1, 0.02, 0.14, Z(2.75), ANTHRA, False); F.plat(s0, s1, 0.0, 0.14, Z(3.65), (96, 92, 86))
-    za = Z(2.96); F.mur(X(2.7 - NOM_OR[0] / 2), X(2.7 + NOM_OR[0] / 2), za, za + Z(NOM_OR[1]), 0.146, 'mon013-or')
-    aplat(F, s0, s1, Z(3.65), H - 0.02, 0.0, 'mon013-pierre')
+    pa, pb, hp = 2.0, 3.45, 2.45
+    # front vert-noir d'une seule teinte (deux valeurs de plaque : le rez, plus ombré, et le bandeau), l'entrée en retrait vers le milieu
+    for a, b in ((0.0, pa), (pb, 5.2)): aplat(F, X(a), X(b), 0.0, Z(2.75), 0.02, 'mon013-vert')
+    aplat(F, X(pa), X(pb), Z(hp), Z(2.75), 0.02, 'mon013-vert')
+    aplat(F, X(pa), X(pb), 0.0, Z(hp), -0.27, 'mon013-fond')
+    for m, g in ((pa, 1), (pb, -1)): F.joue(X(m), -0.27, 0.02, 0.0, Z(hp), JOUE, g)
+    F.plat(X(pa), X(pb), -0.27, 0.02, Z(hp), JOUE, False)
+    F.mur(X(2.18), X(3.02), Z(0.55), Z(2.15), -0.26, 'mon013-rideau'); aplat(F, X(3.2), X(3.26), Z(0.95), Z(1.45), -0.26, 'mon013-gris')
+    # les cadres, plus clairs : l'entrée et les deux panneaux aveugles
+    def cadre(a, b, z0, z1, e, d):
+        for u, v, w, t in ((a, b, z0, z0 + e), (a, b, z1 - e, z1), (a, a + e, z0 + e, z1 - e), (b - e, b, z0 + e, z1 - e)): aplat(F, X(u), X(v), Z(w), Z(t), d, 'mon013-cadre')
+    for a, b in ((0.25, 1.75), (3.65, 4.95)): cadre(a, b, 0.55, 2.55, 0.06, 0.035)
+    for a, b in ((pa - 0.09, pa), (pb, pb + 0.09)): aplat(F, X(a), X(b), Z(0.32), Z(hp + 0.09), 0.045, 'mon013-cadre')
+    aplat(F, X(pa), X(pb), Z(hp), Z(hp + 0.09), 0.045, 'mon013-cadre')
+    # à droite, le petit fronton blanc en V renversé et son panneau blanc étroit
+    F.mur(X(3.86), X(4.76), Z(1.85), Z(2.4), 0.04, 'mon013-fronton')
+    aplat(F, X(4.15), X(4.47), Z(0.8), Z(1.75), 0.04, 'mon013-blanc'); aplat(F, X(4.21), X(4.41), Z(1.35), Z(1.6), 0.043, 'mon013-gris')
+    for s, g in ((s0, -1), (s1, 1)): F.joue(s, -0.03, 0.14, 0.0, H - 0.02, JOUE, g)
+    # la bande jaune du pied, haute, seuil compris
+    for a, b, d in ((0.0, pa, 0.05), (pa, pb, -0.25), (pb, 5.2, 0.05)): aplat(F, X(a), X(b), 0.0, Z(0.32), d, 'mon013-jaune')
+    # bandeau saillant et son nom, corniche sombre au-dessus
+    aplat(F, s0, s1, Z(2.75), Z(3.7), 0.14, 'mon013-vert'); F.plat(s0, s1, 0.02, 0.14, Z(2.75), JOUE, False); F.plat(s0, s1, 0.06, 0.14, Z(3.7), JOUE)
+    za = Z(2.98); F.mur(X(2.7 - NOM_OR[0] / 2), X(2.7 + NOM_OR[0] / 2), za, za + Z(NOM_OR[1]), 0.146, 'mon013-or')
+    aplat(F, s0, s1, Z(3.7), H - 0.02, 0.06, 'mon013-vert')
     drapeau(F, X(5.08), Z(2.82), 'mon013-potence', POT[0], Z(POT[1]), (30, 30, 30), d0=0.22)
 
 
@@ -195,5 +207,5 @@ def boulangerie(F, s0, s1, H):
 
 FACADES = {'mon13-or': comptoir_or, 'mon13-boulangerie': boulangerie}
 # vue d'un lieu voisin : (bas, haut, saillie, teinte) ; haut `None` : l'entablement
-LOIN = {'mon13-or': ((0.0, 0.13, 0.04, JAUNE), (0.13, 2.75, -0.02, ANTHRA), (2.75, 3.65, 0.14, ANTHRA), (3.65, None, 0.0, PIERRE)),
+LOIN = {'mon13-or': ((0.0, 0.32, 0.05, JAUNE), (0.32, 2.75, -0.02, VERT), (2.75, None, 0.14, VERT)),
         'mon13-boulangerie': ((0.0, 2.45, -0.05, SOMBRE), (2.45, 3.15, 0.08, BEIGE), (3.15, None, 0.0, (80, 90, 100)))}
