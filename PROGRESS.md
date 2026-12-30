@@ -10287,6 +10287,9 @@ Paquet rebâti une fois avec toutes les devantures de `numeros/` (33 dessinées,
 - Le cinéma du 2 Capucines reste « à faire » : un pan de vitrine sombre, ni enseigne ni marquise.
 - Non faits : tests de rendu, temps d'image, vitest entier (GitHub), iPhone.
 
+## T923 : lieu montmartre assemblé (paquet v4, 30 déc.)
+
+Paquet rebâti avec les 18 fichiers de `numeros/` (27 devantures sur 36 clefs). B1400 expliqué par deux constructions de contrôle : l'écart vient des seules devantures, pas du relevé ni d'un défaut. Porte du 11 creusée de 0,27 à 0,31 m : `t873` rougissait sur le paquet rebâti. Budgets, partage du reste et vues : `docs/details-montmartre.md`, « Lieu assemblé ». Non fait : essais de rendu, temps d'image, vues de nuit, iPhone, vitest entier.
 ## T921 : arbres et vie de capucines (paquet v7, 30 déc.)
 
 - Deux essences teintées, 35 troncs décalés de 2 m au plus, un retiré, huit réverbères glissés, terrasses à vraies chaises, abris, kiosques, colonnes : choix, coûts et limites dans `docs/details-capucines.md`, « Arbres et vie ». Code : bloc « T921 » de `tools/lieux/commun/boutiques_capucines.py`.
