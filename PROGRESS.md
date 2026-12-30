@@ -10375,3 +10375,8 @@ Trois personnages dont seule la bulle se lisait (relecture de `docs/personnages-
 - Essais touchés : ligne `capucines > montmartre` (352 points) ajoutée à `CONNUS` de `t715-murs` pour la façade de fermeture, `garnier > capucines` ôtée ; compte d'étapes 1 673 au banc `t550-conduite` ; `t622-garnier` ne compte plus les maillages du raccord. Nouveau : `t924-raccord-capucines`.
 - `proto` 17 dans cinq fiches encore fermées, aucun paquet rebâti ; `montmartre` reste à 16.
 - Non faits : tests de rendu, temps d'image, vitest entier (GitHub), iPhone, traversées.
+
+## T929 : voisins, catalogue et documents de capucines (30 déc.)
+
+- Voisins : `t715-murs`, `zones*`, `lieux`, `t828`, `t924` : 12 fichiers, 181 essais verts, sans rien changer au jeu. Quatre vues (`node test/lieu.mjs capucines --vue …`, rendu logiciel) : de l'Opéra vers les Capucines, retour, bout vers `montmartre` : ni mur en double ni façade de fermeture en trop vus ; 24 à 65 appels, 55 000 à 143 000 triangles. `paix` et `montmartre` restent fermés.
+- README (lieux, crédits, photos ; aucune source CC BY dans `capucines`), `capucines.md`, `grands-boulevards.md`, `zones.md`.
