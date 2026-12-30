@@ -147,9 +147,6 @@ Closed rows, each with its reason: "Backlog clos" in `PLAN-archive.md`.
 | B1062 | (T581) `havre`: mansards with round windows south of it; free 1,500 triangles first | todo |
 | B870 | (T490) notables marked B870 (`notables.json`): Olympic cauldron, Mort de Laïs, caryatids, pediments | todo |
 | B1151 | (B961) `rdc_sobre` "retours" in `peletier` and `maubeuge1` to `4`: their side-street returns still paint arcades and shops | todo |
-| B1318 | T822 : `raccord` ne juge pas en voiture `galerie`→`arts` (chemin trouvé : 42 m dans `galerie`) |
-| B466 | (T212) `test/t80.mjs` still checks the removed T88 fringes (line 221 throws): rewrite for the pictures. Detail: `PLAN-archive.md` |
-| B375 | Public-repo guard (T157): file contents of old commits read for `origin/main` only, not other branches. Detail: `PLAN-archive.md` |
 | B378 | Carried things in a hug or a hold (T158): they fade out for both people instead of being avoided; make the partner's hands land on the backpack (the hug's trunk template of `calin.ts` grown by the bag) so the bag can stay |
 | B379 | Patterns and carried things on the ten fallback profiles (T158: pack bodies only; without the pack nobody has a pattern or an object, nor the player his jersey) |
 | B627 | T316: reserve passers-by of a zone and seated people who saw a blow do not step away. Regardée le 30 déc. (T1026) : demande une mémoire par passant et un comportement pour se lever |
@@ -158,7 +155,6 @@ Closed rows, each with its reason: "Backlog clos" in `PLAN-archive.md`.
 | B702 | Leaf bits in the sky; rue Royale planes (blind gables done, T438) | later |
 | B786 | Rue du Havre is asked for only once the gate of rue Tronchet is out of sight: up to 7 s of wait at its barrier. Regardée le 30 déc. (T1026) : avancer le Havre impose de céder Tronchet plus tôt ou de dépasser la mémoire |
 | B380 | After T159: flat pediment tympana: try a relief in a small texture, no new draw call. Detail: `PLAN-archive.md` |
-| B541 | `camion-porte.test.ts` takes 40 s, fails under load: shorten or split its runs, do not raise the limit (full text: `PLAN-archive.md`) |
 | B574 | T260: rue Royale: frame time on its fullest views and a night look not done: ask the owner. Detail: `PLAN-archive.md` |
 | B575 | Rue Royale: windows in relief north of the crossing (trees done, T271) |
 | B819 | (T510) Christmas with the people pack not measured (400k triangles); hatched rink snow bank; grey stadium side walls; biathlon knock-down while aiming not handled | todo |
@@ -166,7 +162,6 @@ Closed rows, each with its reason: "Backlog clos" in `PLAN-archive.md`.
 | B908 | (T575) Sit on the six `Salon` seats. Regardée le 30 déc. (T1026) : paquet des Champs à regénérer, chaque pose à juger |
 | B901 | `caches.py` for the full packs that lack a `caches.txt` (eight have one) | todo |
 | B923 | (T715) `fayette` first box must turn 31° from `opera`'s gate; Le Peletier photos missing | todo |
-| B898 | (T569) `brouillon.py`: shop on a wall under 7 m opens a hole (`vides` stale), fixed for `commerces_est` only | todo |
 | B1021 | T710: between `opera` and `garnier`, seen from (415 ; 1055) towards 40°, a dark façade slab whose foot is cut on the slant stands in front of the corner building (already there before the merge) | todo |
 | B1027 | T720b: 10 joins of 30 blocked (`PROGRESS.md`): `pepiniere` (-351 ; 1025) a car sticks; `haussmann`, `augustin`, `havre`, `opera`/`garnier`, `louvre` with `rohan`, `carrousel` | todo |
 | B1098 | (B1070) mâts du pont du Carrousel (`pylone`, `quais.py`) : plus sombres que le vert-de-gris des photos ; `galerie` puis `louvre` à rebâtir | todo |
@@ -183,26 +178,22 @@ Closed rows, each with its reason: "Backlog clos" in `PLAN-archive.md`.
 | B1113 | (B1101) Façade piece drawn twice, 8 cm apart, `maubeuge3` (-58; 417) | todo |
 | B1142 | (T767) Near HD fronts: skip objects out of view or behind the frontage | todo | ×0.89–0.91 at 3 m; needs a proven wall rectangle per street |
 | B1085 | (T738) Ouvrir `paix` : raccord avec `vendome` (`docs/lieux/paix.md`), bras Capucines/Casanova et hôtels d'angle | todo |
-| B1155 | (T702) `Brouillon` rebuilds the plan with Concorde's two hôtels and drops the kerb-based roadway: check the other rotated boulevard places (augustin, elysees, georgev, haussmann, malesherbes, vignon), not verified | todo |
 | B1156 | (T702) `georgev` seen from the Étoile (`repli-*`): add lamps and car silhouettes (`silhouettes`) | todo |
 | B1159 | (T702) Étoile: low arcaded building with a flat brown roof panel seen from (-2035; -34) heading 341°, left of the hôtel | todo |
 | B1221 | (T822) quais de `galerie`, `quai` sans joints (`aLocal`) | todo |
-| B1322 | (T824) `qui_est_la.py`: 13 place du Pont-Neuf → rue du Pont Neuf; « … Christo et Jeanne-Claude »: no Sirene, Ville | todo |
 | B1296 | (T824) neighbouring river sheets overlap, banks differ: flicker? | todo |
 | B1294 | (T823) `colonnade`: the car-park ramp in the square and its black railing (1.3 m) are not drawn | todo |
 | B1227 | (T823) `colonnade`: isolated bright, red or cyan pixels on façades at 2x, cause not found (full text: `PLAN-archive.md`) | todo |
-| B1288 | (T826) `caches.py`: relever un modèle ajouré | todo |
+| B1288 | (T826) `caches.py`: relever un modèle ajouré. Regardée le 30 déc. (T1025) : matière ajourée comptée opaque au relevé : passe non occultante, relevé neuf et paquet `notredame` à refaire |
 | B1332 | T826 shop sheet: 2 calls, 1.7 MiB | todo |
 | B1380 | T826 square: lawns, fountain rim | todo |
 | B1313 | (T891) `rondpoint`: large bare grey back wall (`rondpoint-murs-dos-b`) at the `elysees` gate, north side, seen from (-962; 30) heading 173° | todo |
 | B1314 | (T892) `caches.py` with `vus_de` still culls walls hidden only by the place's own closed ends (`coupes`), undrawn once that gate is open: judge each gate state; recheck the other places with a `caches.txt` | todo |
 | B1398 | (review T891) `elysees`/`georgev` gate: passage at x -1464, y 33 and beyond, ends in open sky down to the ground, from (-1470; 20) headings 80° and 100°; older | todo |
 | B1473 | (T991) `fayette` open: its closing façades cross rue Halévy, (425;1059)–(456;1093) and (464;1102)–(476;1113), up to 26 m, over `opera`'s own; nothing wrong seen on captures: compare with `opera`'s own street end | todo |
-| B1311 | (T890) `lieu.py opera --releve` fails (`releve_de: haussmann` has no `osm_bbox`); `tools/map/releves.py haussmann --dossier tools/map/data --fetch` works | todo |
 | B1320 | (T900) HD floors at z 0.10 mix with the street ground; fascia mirrors the sky: fixed in `tronchet` only | todo |
 | B1324, B1381, B1382, B1444 | `tronchet` HD, small finds: `docs/lieux/devantures-hd.md`, « Petits restes » | todo |
-| B1397 | `passage.mjs` `libre` ignores box and long solids | todo |
-| B1382 | (T934) Thin N in EDENNE and LAND&DONKEYS (HD): `francs='N'` | todo |
+| B1382 | (T934) Thin N in EDENNE and LAND&DONKEYS (HD): `francs='N'`. Regardée le 30 déc. (T1025) : paquet `tronchet` à refaire, lieu en travaux ailleurs |
 | B1385 | (T901) `bijoux` interior: plain blue panel (Pierre Cuvex) hides half the room | todo |
 | B1383 | (T934) Open cornice ends elsewhere: `style.flancs` at next rebuild | todo |
 | B1452 | (T971) HD shops elsewhere: simple blade sign above `haut` or deep awning without `devant` may stay under the HD; count as in `t971` | todo |
@@ -216,7 +207,6 @@ Closed rows, each with its reason: "Backlog clos" in `PLAN-archive.md`.
 | B1481 | (T991) George V: nothing behind the doors of `lansquenet`, `jeandegand`, `louisvoyageur` (`PORTE_NUE` in `t553`) | todo |
 | B1442 | (T961) `georgev`: two one-storey bumps drawn 19.5 m high, (-1600; -33) and (-1713; 28), same defect as B1399 | todo |
 | B1453 | (T971 gare) `havre-pepiniere`: bare stone where the café of 43 rue Pasquier stands, seen from the forecourt towards (-281.5; 1103) | todo |
-| B1454 | (T971 gare) `photo_devanture.py` does not find the 2025 photos that exist around the station: cause to find | todo |
 
 ## For later: multiplayer and server deployment
 
