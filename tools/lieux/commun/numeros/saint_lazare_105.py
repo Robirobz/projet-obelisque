@@ -47,7 +47,7 @@ def images():
     a = Panneau(LN, HN, PN, CREME); a.baton(0.08, 1.3, 0.2, 0.38, 'SUD', NOIR, 0.21, 0.0, 0.2); etoile(a, 1.4, 0.54, 0.09)
     liee(a, 1.62, 3.4, 0.2, 0.23, 0.11, NOIR, 0.04)
     return {'stl105-sud': a.fini(), 
-            'stl105-creme': uni(CREME), 'stl105-montant': uni(MONTANT)}
+            'stl105-creme': uni(CREME), 'stl105-montant': uni(MONTANT), 'stl105-fond': uni((178, 148, 120))}
 
 
 def bandeau(F, s0, s1, H, nom, l, fond):
@@ -60,10 +60,10 @@ def mode(F, s0, s1, H):
     """Bandeau crème au nom, grande glace, porte à imposte, glace étroite ; un fond uni derrière."""
     L = s1 - s0; X = lambda m: s0 + m * L / 7.0; fond = 'stl105-creme'
     bandeau(F, s0, s1, H, 'stl105-sud', LN, fond)
-    a, b = X(0.22), X(6.78); F.verre(a, b, 0.18, ZH, 0.0, False, 0.6); boite(F, a, b, -0.65, -0.6, 0.18, ZH, FOND, 'f')
+    a, b = X(0.22), X(6.78); F.verre(a, b, 0.18, ZH, 0.0, False, 0.6); aplat(F, a, b, 0.18, ZH, -0.6, 'stl105-fond')   # peint, pas teinté : un fond lisible par t553
     # la pièce fermée : joues, sol et plafond, pour qu'on ne voie pas au travers de biais
-    boite(F, a - 0.01, a, -0.6, 0.095, 0.18, ZH, FOND, 'd'); boite(F, b, b + 0.01, -0.6, 0.095, 0.18, ZH, FOND, 'g')
-    boite(F, a, b, -0.6, 0.095, 0.17, 0.18, FOND, 'h'); boite(F, a, b, -0.6, 0.095, ZH, ZH + 0.01, FOND, 'b')
+    boite(F, a - 0.01, a, -0.6, 0.02, 0.18, ZH, FOND, 'd'); boite(F, b, b + 0.01, -0.6, 0.02, 0.18, ZH, FOND, 'g')
+    boite(F, a, b, -0.6, 0.02, 0.17, 0.18, FOND, 'h'); boite(F, a, b, -0.6, 0.02, ZH, ZH + 0.01, FOND, 'b')
     aplat(F, s0, a, 0.0, ZH, 0.1, fond); aplat(F, b, s1, 0.0, ZH, 0.1, fond); aplat(F, a, b, 0.0, 0.18, 0.07, 'stl105-montant')
     for x, l in ((3.35, 0.2), (5.05, 0.2)): aplat(F, X(x), X(x + l), 0.0, ZH, 0.08, 'stl105-montant')
     aplat(F, X(3.55), X(5.05), 2.2, 2.34, 0.075, 'stl105-montant'); aplat(F, X(3.64), X(3.73), 0.18, 2.2, 0.07, 'stl105-montant'); aplat(F, X(4.87), X(4.96), 0.18, 2.2, 0.07, 'stl105-montant')
