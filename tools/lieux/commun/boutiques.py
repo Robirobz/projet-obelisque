@@ -214,7 +214,7 @@ class Devanture(GM.Front):
         for x, g in ((s0, -1), (s1, 1)): self.joue(x, 0.0, db, zh, zf, c, g)
         if ens and not b['store']: l = self.R.large(cle, L, hf); self.noms(s0, s1, zh, zf, db, ens, l, 2 if L > 15 else 1)
         else: self.pan(s0, s1, zh, zf, db, c if not b['pierre'] else PIERRE)
-        self.bloc(s0, s1, 0.0, 0.24, zf, zf + 0.09, teinte(c, 1.15) if not b['pierre'] else PIERRE, 'fhb')
+        self.bloc(s0, s1, 0.0, 0.24, zf, zf + 0.09, teinte(c, 1.15) if not b['pierre'] else PIERRE, 'fhbgd' if getattr(self.R, 'flancs', False) else 'fhb')      # T934, `style.flancs` : les bouts de la corniche ; ouverts, le ciel s'y voyait en triangle bleu
         if H - zf > 0.12:
             if b['pierre'] or H - zf > 1.0: pierre(s0, s1, zf + 0.09, H)
             else: self.pan(s0, s1, zf + 0.09, H, 0.05, c)
