@@ -4,8 +4,8 @@ Mètres depuis le bord gauche vu de la rue (l'ouest) et depuis le trottoir.
 
 Souvenir's Factory . Paris (`marche-5`)
   police : « SOUVENIR'S FACTORY . PARIS » en capitales à empattements bleu roi, le A de FACTORY orangé, sur 0,93 du lambrequin ; sur le store « PHOTO / GIFTS » à gauche
-    et « T-SHIRT / GADGETS » à droite, capitales à empattements gris sombre ; sur la joue de gauche « Gifts / Souvenirs / … / Photo » en bleu (troisième ligne illisible)
-  couleurs : store et lambrequin crème, panneau du milieu gris-bleu à dessin clair, piliers et joues gris, cœurs rouges, baie très sombre
+    et « T-SHIRT / GADGETS » à droite, capitales à empattements maigres gris-brun ; sur la joue de gauche « Gifts / Souvenirs / … / Photo » en bleu (troisième ligne illisible)
+  couleurs : store et lambrequin crème, panneau du milieu délavé, à peine plus gris, dessin à peine plus clair, piliers et joues gris, cœurs rouges, baie très sombre
   forme en gros : un long store en pente sur toute la boutique, lambrequin droit dessous, deux piliers gris étroits, une large baie ouverte à montants fins
   enseigne sur la rue : aucune potence ; le store avance sur le trottoir, quatre petites lampes au-dessus (non dessinées : budget de triangles)
   signes distinctifs : « PARIS » et son cœur rouge sur chaque pilier, le dessin de Paris (lune, tour Eiffel) au milieu du store, le drapeau tricolore à l'entrée
@@ -18,7 +18,8 @@ LIEU = 'orfevres'
 
 TOILE, OMBRE, GRIS, ENCRE = (222, 214, 196), (176, 170, 156), (146, 146, 150), (48, 48, 54)
 BLEU, ORANGE, ROUGE, FOND, BLANC = (30, 62, 150), (214, 96, 36), (198, 38, 48), (30, 28, 30), (236, 234, 228)
-CIEL, BOIS = (118, 132, 146), (96, 96, 100)
+CIEL, BOIS = (207, 202, 190), (96, 96, 100)
+TAUPE, DESSIN = (132, 116, 100), (228, 224, 212)     # lettres du store ; dessin délavé du panneau du milieu
 
 # capitales à empattements, à nous : (avance, traits) ; un trait = (points, plein)
 _C = lambda cx, cy, rx, ry, a, b, n=10: [(cx + rx * math.cos(math.radians(a + (b - a) * k / n)), cy + ry * math.sin(math.radians(a + (b - a) * k / n))) for k in range(n + 1)]
@@ -73,15 +74,15 @@ def store():
     p = Panneau(L_B, 1.0, 100, TOILE); a, b = 0.34 * L_B, 0.72 * L_B
     p.rect(a, 0.0, b, 1.0, CIEL)
     X = lambda u: a + u * (b - a)
-    p.d.ellipse([*p.P(X(0.08), 0.94), *p.P(X(0.46), 0.58)], fill=BLANC)                          # la lune
+    p.d.ellipse([*p.P(X(0.08), 0.94), *p.P(X(0.46), 0.58)], fill=DESSIN)                         # la lune
     for k, z in enumerate((0.3, 0.42, 0.26, 0.52, 0.34, 0.24)):                                   # les toits et les tours
-        p.rect(X(0.03 + 0.1 * k), 0.06, X(0.11 + 0.1 * k), z, (206, 204, 196))
-    for u in (0.34, 0.45): p.rect(X(u), 0.06, X(u + 0.06), 0.7, (214, 212, 204))
-    p.d.polygon([p.P(X(0.67), 0.05), p.P(X(0.76), 0.3), p.P(X(0.8), 0.62), p.P(X(0.815), 0.94), p.P(X(0.83), 0.94), p.P(X(0.845), 0.62), p.P(X(0.89), 0.3), p.P(X(0.98), 0.05), p.P(X(0.89), 0.05), p.P(X(0.825), 0.2), p.P(X(0.76), 0.05)], fill=(232, 230, 222))
-    p.rect(X(0.755), 0.3, X(0.895), 0.34, (232, 230, 222))
+        p.rect(X(0.03 + 0.1 * k), 0.06, X(0.11 + 0.1 * k), z, DESSIN)
+    for u in (0.34, 0.45): p.rect(X(u), 0.06, X(u + 0.06), 0.7, DESSIN)
+    p.d.polygon([p.P(X(0.67), 0.05), p.P(X(0.76), 0.3), p.P(X(0.8), 0.62), p.P(X(0.815), 0.94), p.P(X(0.83), 0.94), p.P(X(0.845), 0.62), p.P(X(0.89), 0.3), p.P(X(0.98), 0.05), p.P(X(0.89), 0.05), p.P(X(0.825), 0.2), p.P(X(0.76), 0.05)], fill=DESSIN)
+    p.rect(X(0.755), 0.3, X(0.895), 0.34, DESSIN)
     for x in (a, b): p.rect(x - 0.012, 0, x + 0.012, 1.0, OMBRE)
     for x0, x1, z, h, t in ((0.1, 1.07, 0.5, 0.25, 'PHOTO'), (0.28, 0.98, 0.17, 0.2, 'GIFTS'), (2.66, 3.48, 0.52, 0.22, 'T-SHIRT'), (2.72, 3.44, 0.2, 0.2, 'GADGETS')):
-        serif(p, x0 * L_B / 3.56, x1 * L_B / 3.56, z, h, t, ENCRE)
+        serif(p, x0 * L_B / 3.56, x1 * L_B / 3.56, z, h, t, TAUPE, gras=0.11)
     p.rect(0, 0.97, L_B, 1.0, OMBRE)
     return p.fini()
 
@@ -89,13 +90,13 @@ def store():
 def lambrequin():
     p = Panneau(L_B, 0.36, 140, TOILE)
     p.rect(0, 0.345, L_B, 0.36, OMBRE); p.rect(0, 0, L_B, 0.015, OMBRE)
-    serif(p, 0.12, L_B - 0.06, 0.04, 0.27, NOM, BLEU, gras=0.17, esp=0.14, teintes={NOM.index('FACTORY') + 1: ORANGE})
+    serif(p, 0.12, L_B - 0.06, 0.04, 0.27, NOM, BLEU, gras=0.135, esp=0.14, teintes={NOM.index('FACTORY') + 1: ORANGE})
     return p.fini()
 
 
 def pilier(flip=False):
     p = Panneau(PIL_L, 2.3, 90, GRIS)
-    serif(p, 0.015, PIL_L - 0.015, 1.64, 0.18, 'PARIS', BLANC, gras=0.22, esp=0.08)
+    serif(p, 0.012, PIL_L - 0.012, 1.63, 0.21, 'PARIS', BLANC, gras=0.17, esp=0.16)
     c, z = PIL_L / 2, 1.38
     for dx in (-0.065, 0.065): p.d.ellipse([*p.P(c + dx - 0.072, z + 0.1), *p.P(c + dx + 0.072, z - 0.05)], fill=ROUGE)
     p.d.polygon([p.P(c - 0.132, z + 0.0), p.P(c + 0.132, z + 0.0), p.P(c, z - 0.19)], fill=ROUGE)
@@ -131,8 +132,9 @@ def baie():
     tshirt(p, 2.7, 1.02, 0.34, jaune); tshirt(p, 2.82, 0.62, 0.38, marine)
     p.rect(0, 0, l, 0.08, BOIS)
     for u in (0.34, 0.66, 0.83): x = u * (l - 0.05); p.rect(x, 0.08, x + 0.05, 2.3, GRIS)
-    x = 0.34 * (l - 0.05) - 0.3
-    for k, c in enumerate((BLEU, BLANC, ROUGE)): p.d.polygon([p.P(x + 0.09 * k, 2.2), p.P(x + 0.09 * (k + 1), 2.2), p.P(x + 0.09 * (k + 1) + 0.02, 1.05 + 0.05 * k), p.P(x + 0.09 * k, 1.0 + 0.05 * k)], fill=c)
+    x, y = 0.34 * (l - 0.05) - 0.4, 0.0
+    for k, (c, w) in enumerate(((BLEU, 0.12), (BLANC, 0.12), (ROUGE, 0.19))):          # le rouge, plus large : la perspective et le pli le mangent
+        p.d.polygon([p.P(x + y, 2.2), p.P(x + y + w, 2.2), p.P(x + y + w + 0.02, 1.05 + 0.05 * k), p.P(x + y, 1.0 + 0.05 * k)], fill=c); y += w
     return p.fini()
 
 
