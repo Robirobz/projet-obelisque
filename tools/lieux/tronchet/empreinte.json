@@ -1,6 +1,6 @@
 {
  "paquet": {
-  "version": 32,
+  "version": 33,
   "constructeur": "brouillon",
   "releve": {
    "bbox": [
@@ -1891,6 +1891,40 @@
     "demi": 3.9,
     "haut": 3.53,
     "drapeau": 3.65
+   },
+   {
+    "cle": "etamine",
+    "metier": "vetements",
+    "version": 1,
+    "x": -14.3,
+    "y": 846.55,
+    "nx": 1.0,
+    "ny": 0.0,
+    "demi": 3.35,
+    "haut": 3.53,
+    "drapeau": 3.65
+   },
+   {
+    "cle": "serenade",
+    "metier": "vetements",
+    "version": 1,
+    "x": -14.3,
+    "y": 853.1,
+    "nx": 1.0,
+    "ny": 0.0,
+    "demi": 2.9,
+    "haut": 4.54
+   },
+   {
+    "cle": "florine",
+    "metier": "vetements",
+    "version": 1,
+    "x": -14.3,
+    "y": 867.2,
+    "nx": 1.0,
+    "ny": 0.0,
+    "demi": 2.8,
+    "haut": 3.96
    }
   ],
   "pres_coupe": {
@@ -1917,7 +1951,7 @@
    "octets_en_plus": 51200
   }
  },
- "sha256": "44ee8fa018104c088e4c513be70d90d18d42098ad9cc7c498e89f3677caaf291",
+ "sha256": "07abf318c9c709bbea2338b313afa13f917e2c38be27b8ad7899868f86f3dde2",
  "annexes": {
   "tronchet-mathurins-v4.txt": "a005358026d32158302187372011ecd0f1135f5953665ed281364e29538d2d04",
   "tronchet-vignon-v5.txt": "551863c963a35ca00b53958326a61e3e9b7c9713e2331bf5c95ee4ebc86152a0",
@@ -1938,6 +1972,9 @@
   "tronchet-pres-jacadabra-v2.txt": "99812b9bb3a187f41bdac68461b1abc22acf0d81c589fb66d49628d46b22f73f",
   "tronchet-pres-dimanche-v1.txt": "746cf71d7930be638c1d8fe1c9a6b1486bfad2b8d75398da0346800d34c8673f",
   "tronchet-pres-tourmaline-v1.txt": "c2666854c40dc6faf895726cdff50a4b377e3f8aaf3ec1611e32f3af917509ee",
-  "tronchet-pres-artus-v1.txt": "98e75245c1eb471382b50c3912e2710e8704773b76cd0b86af8a720f4e4448e8"
+  "tronchet-pres-artus-v1.txt": "98e75245c1eb471382b50c3912e2710e8704773b76cd0b86af8a720f4e4448e8",
+  "tronchet-pres-etamine-v1.txt": "f0bbe5da6ac73f543d3898fd56992b5ca25754cd3ecb32908c347336a2475c41",
+  "tronchet-pres-serenade-v1.txt": "890ac5c2bcc1e9604d3c493cda7ea8573936d4b99efc14a9c0fd6552019e27a9",
+  "tronchet-pres-florine-v1.txt": "c5f8a889ae1bec57771ae66fe365a373ce161d56400f3f93974faa302efdb9a9"
  }
 }

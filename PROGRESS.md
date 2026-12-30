@@ -10777,3 +10777,14 @@ Trois personnages dont seule la bulle se lisait (relecture de `docs/personnages-
 - **Façade** : `facade` accepte une porte contre le pilastre du bout (Rubber D) ; ourlet du store du Week-end assombri (pointillé blanc à 12 m).
 - **Contrôles** : tsc ; 584 essais ciblés sur 56 fichiers ; `check --lieu tronchet` (487 essais). Essais neufs mis en échec : sept par un paquet reconstruit sans montre géante, bracelets, deux caleçons, `a_lombre` ni `drapeau` ; deux par le paquet d'avant `devant` et les lampes. Les autres (plafonds, copies, tables, porte, densité) n'ont pas été mis en échec. Photos de face et à 45° des deux côtés à 3, 6 et 12 m, simple et HD, sur la version finale.
 - **Non fait** : essais de rendu, vitest entier, iPhone. Le dessous de la toile est un peu plus brun et l'appui des glaces plus gris dans la simple (défauts déjà connus). Drapeaux et terrasses des autres lieux non regardés : B1452.
+
+## T991 : rue Tronchet HD, lot 6 (30 déc.)
+
+- **Choix** : Étame, Aubaine et Sophie-flore, voisines à la suite d'Arthus. Les trois sont du métier `vetements` : entre 840 et 893 m, côté ouest, c'est le seul prêt. Elles diffèrent par la recette (couleur de la pièce, plan des glaces, porte, pièces maîtresses), pas par le métier.
+- **Coût** : 5 799, 4 068 et 5 920 triangles ; 166 764, 152 704 et 193 776 octets, sans leur métier. `tronchet` v33 : 1 875 904 octets (v32 : 1 847 716), 54 698 triangles au pire (55 005), 39 appels, 23,716 Mio de textures (23,216) ; 42,0 texels/m, mesurés sur le paquet pour les dix-huit boutiques (essai `t991`).
+- **Guirlande absente de la simple** : `simple_pres.py` ne regarde pas le sens des faces ; l'envers du mur au-dessus des glaces, que le jeu ne dessine pas, y passait pour un linteau. Ôté par `allege`.
+- **Éclats** : deux suspensions de laiton à 17,5 et 15,5 (borne de `t743` : 12), déplacées après un balayage de l'œil ; `t743` vert ensuite.
+- **Essais mis en échec** : le lieu reconstruit à part sans nœud, pyjamas, kimono, photos, éventails, robes, guirlandes ni `a_lombre` fait échouer sept essais de `t991` sur quinze. Pas mis en échec : plafonds, copies, drapeau d'Étame, texels par mètre.
+- **Photos** : face et 45° des deux côtés à 3, 6 et 12 m, bascule à 11,5 et 12,5 m, simple et HD, sur la version finale ; dallage pareil dans les deux.
+- **Étude** pour finir la rue : `docs/lieux/devantures-hd.md`, « Finir la rue ».
+- **Non fait** : essais de rendu, vitest entier, temps d'image, iPhone.

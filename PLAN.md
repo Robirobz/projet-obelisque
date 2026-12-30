@@ -23,6 +23,7 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 
 | ID | Task | Status | Owner | Notes |
 |---|---|---|---|---|
+| T991 | Rue Tronchet HD, lot 6 : Étame, Aubaine, Sophie-flore ; défauts de la relecture de T971 ; étude pour finir la rue | review | builder-devanture | `tronchet` v33 : 39 appels sur 40, 23,72 Mio sur 24, 42 texels/m mesurés, 44 820 octets de plus que sans photos sur 51 200. Plus de place pour un lot ; étude dans `devantures-hd.md`, « Finir la rue » : tasser les feuilles (trois lots), puis couper la rue en deux. Non faits : tests de rendu, temps d'image, iPhone |
 | T970 | Compteur de joueurs `/stats` | review | builder | `STATS_CLE` |
 | T821 | Louvre to Notre-Dame (owner, 29 Dec): five chained places, by car along the quay, on foot from the cour Carrée | doing | orchestrator | Rows `rue:` below. `ZONES_PROTO` 18 needed, so closed online until the server is redeployed by hand |
 | T822 | `arts`: quai, pont des Arts | review | builder | v10, relecture corrigée ; `details-arts.md` |
