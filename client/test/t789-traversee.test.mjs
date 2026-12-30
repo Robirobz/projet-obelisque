@@ -293,8 +293,8 @@ describe('T789 : la porte des Invalides, moteur des zones compris', () => {
     await pousserN(w, -1, 2); expect(sdN(w)[0]).toBeLessThan(s - 2); expect(dansAire(w.x, w.y)).toBe(true);
   }, 120_000);
 
-  it('serveur de niveau 17 : `esplanade` s\'ouvre, `invalides` n\'est pas demandé et sa barrière arrête ; à 18 il s\'ouvre', async () => {
-    expect([ESPLANADE.proto, INVALIDES.proto, ZONES_PROTO]).toEqual([17, 18, 18]);
+  it('serveur de niveau 17 : `esplanade` s\'ouvre, `invalides` n\'est pas demandé et sa barrière arrête ; fermé aussi à 18 ; à 19 il s\'ouvre', async () => {
+    expect([ESPLANADE.proto, INVALIDES.proto, ZONES_PROTO]).toEqual([17, 19, 19]);
     const w = await neuf(1, -150);
     H.niveau = 17;
     await dansEsplanade(w);
@@ -302,7 +302,11 @@ describe('T789 : la porte des Invalides, moteur des zones compris', () => {
     await pousserN(w, 1, 30);
     expect(ouverte('invalides')).toBe(false); expect(demandes.filter(n => n.startsWith('invalides-'))).toEqual([]);
     expect(ouverte('esplanade')).toBe(true); expect(barriereN().visible).toBe(true); expect(sdN(w)[0]).toBeLessThan(0.5);
-    H.niveau = 18;
+    // 18 (le quai du Louvre et la Colonnade, T822) ne connaît pas non plus l'aire des Invalides
+    H.niveau = 18; await pousserN(w, 1, 5);
+    expect(ouverte('invalides')).toBe(false); expect(demandes.filter(n => n.startsWith('invalides-'))).toEqual([]);
+    expect(barriereN().visible).toBe(true); expect(sdN(w)[0]).toBeLessThan(0.5);
+    H.niveau = 19;
     await attendre(w, () => ouverte('invalides'));
     await pousserN(w, 1, 6); expect(sdN(w)[0]).toBeGreaterThan(4);
   }, 60_000);
@@ -368,7 +372,7 @@ describe('T789 : le relais', () => {
     expect(Math.abs((await vu()).c[0][1])).toBeLessThanOrEqual(PLACE.halfH);
   }, 30_000);
 
-  it('au niveau 18, un piéton est relayé tel quel au fond de la cour des Invalides', async () => {
+  it('au niveau 19, un piéton est relayé tel quel au fond de la cour des Invalides', async () => {
     const A = await phone(), B = await phone();
     expect(A.welcome.z).toBeGreaterThanOrEqual(INVALIDES.proto);
     B.at(-90, 150);

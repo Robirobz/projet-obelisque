@@ -1,6 +1,6 @@
 # Lieu `invalides`
 
-Hôtel des Invalides, de la grille du fossé au pied du Dôme : relevé (T786), dessiné en quatre étapes (T787, 29 déc.), ouvert à pied au bout d'`esplanade` (T789, niveau 18). Parcours, cotes, choix des étapes, sources, droits et noms : `docs/details-invalides.md`.
+Hôtel des Invalides, de la grille du fossé au pied du Dôme : relevé (T786), dessiné en quatre étapes (T787, 29 déc.), ouvert à pied au bout d'`esplanade` (T789, niveau 19). Parcours, cotes, choix des étapes, sources, droits et noms : `docs/details-invalides.md`.
 
 ## Histoire courte
 
@@ -30,5 +30,5 @@ Les deux lieux ouverts, vue entière au pire regardé : 71 appels, 157 k triangl
 - Œuvres peut-être protégées, non dessinées : buste du général Gouraud, stèle Taine.
 - Les notables (`tools/lieux/invalides/notables.json`) sont classés sur plan.
 - Marge d'environ 2 Kio sur les octets d'`esplanade` : plus rien à y ajouter sans rendre.
-- **Serveur** : niveau 18, à redéployer à la main ; un serveur d'avant garde la porte fermée.
+- **Serveur** : niveau 19, à redéployer à la main ; un serveur d'avant garde la porte fermée.
 - **Non vérifié** : rien vu sur iPhone, aucun temps d'image, jamais à deux joueurs ; suites de rendu non lancées.

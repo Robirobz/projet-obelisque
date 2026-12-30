@@ -1,6 +1,6 @@
 # Lieu `esplanade`
 
-Esplanade des Invalides : relevé (T784), dessiné en cinq étapes (T785, 29 déc.), ouvert à pied derrière `bourbon` (T789, niveau 17) ; `invalides` s'ouvre à son bout (niveau 18, `docs/lieux/invalides.md`). Sources, cotes, étapes, mesures, limites et backlog : `docs/details-esplanade.md`.
+Esplanade des Invalides : relevé (T784), dessiné en cinq étapes (T785, 29 déc.), ouvert à pied derrière `bourbon` (T789, niveau 17) ; `invalides` s'ouvre à son bout (niveau 19, `docs/lieux/invalides.md`). Sources, cotes, étapes, mesures, limites et backlog : `docs/details-esplanade.md`.
 
 ## Raccord 2, `bourbon` → `esplanade` (T789, 29 déc.)
 

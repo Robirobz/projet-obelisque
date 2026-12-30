@@ -108,7 +108,7 @@ Dans le code, x = −v (positif vers l'ouest, côté Fabert). Tout est dans `too
 ### Ouverture depuis `bourbon` (T789, brief 1 : formes et budgets ; `bourbon` v12, `esplanade` v10)
 
 - `horsJeu` retiré.
-- `proto` 17, `ZONES_PROTO` 17 (brief 3 ; le brief 1 avait gardé 16 ; `invalides`, fermé, suit) : un serveur déployé entre T788 et T789 annonce 16 sans connaître l'aire et ramènerait le piéton sur la place (B925). Serveur à redéployer à la main ; `invalides` demande 18.
+- `proto` 17, `ZONES_PROTO` 17 (brief 3 ; le brief 1 avait gardé 16 ; `invalides`, fermé, suit) : un serveur déployé entre T788 et T789 annonce 16 sans connaître l'aire et ramènerait le piéton sur la place (B925). Serveur à redéployer à la main ; `invalides` demande 19 (18 : `arts`, `colonnade`).
 - **Une ligne départage les deux paquets** (`style.limite`, `limite.py`) : au-delà, `bourbon` range ce qu'il dessinait dans `loin-esplanade-*` (sol, bordure, peinture, murs, feuillages, volumes), que `remplace` cache ; `esplanade` range son côté quai dans `repli-*`. Ôter le seul pan x = −299,7 ne suffisait pas : la façade y = −519,7, l'aérogare de décor, des arbres, le sol et les bordures faisaient double emploi.
 - Les deux `ligne` diffèrent exprès : `bourbon` garde le ministère et les dix arbres de sa cour, `esplanade` son aérogare. Les `sol` doivent rester **identiques** (sinon trou ou sols superposés), et leur dernière marche doit dépasser le bout du lieu : `limite.py` jette sans rien dire le sol qui est après (le sud de l'esplanade, au-delà de 400 m, avait disparu ; `t785-volumes` l'a vu) ; à la porte, le changement de sol se fait 4 m avant elle, sur l'enrobé des deux.
 - `tronc` 8 (`bourbon`) : troncs de la vue lointaine allongés jusque sous les couronnes relevées, qui semblaient flotter porte fermée.
@@ -137,7 +137,7 @@ Dans le code, x = −v (positif vers l'ouest, côté Fabert). Tout est dans `too
 - Coûts au pire (v11, v6) : `esplanade` 2 095 024 octets, 57 213 triangles, 38 appels, 19,3 Mio ; `invalides` 1 442 464 octets, 57 676 triangles, 32 appels, 12,3 Mio. `bourbon` v13 : seulement sa vue de l'esplanade reprise dans le nouveau paquet (1 551 056 octets, 40 938 triangles, 36 appels). Les deux lieux ouverts : au pire 71 appels et 157 k triangles sur les vues regardées.
 - Mur invisible ôté : l'aire du pont se resserrait de 6 à 5,4 m de l'axe 5 m après la porte, à plus d'un mètre du parapet ; elle le longe maintenant jusqu'à la grille. `t789-invalides.test.mjs` passe la porte sur 11 m de large, bute dessus fermée, et traverse en tous sens le point (−152,4 ; −929,9) où un arrêt avait été signalé : rien n'y arrête, le solide le plus proche est à 9 m.
 - Avis restant de `raccord` : de (−199,3 ; −960) au cap −53 on bute sur l'angle dessiné du parapet du pont, sans jour.
-- Limites : marge de 2 Kio environ sur les octets d'`esplanade`, plus rien à y ajouter sans rendre. `ZONES_PROTO` 18, `proto` d'`invalides` 18 : un serveur d'avant garde sa barrière dressée. Non vérifié : iPhone, temps d'image, deux joueurs.
+- Limites : marge de 2 Kio environ sur les octets d'`esplanade`, plus rien à y ajouter sans rendre. `ZONES_PROTO` 19, `proto` d'`invalides` 19 : un serveur d'avant garde sa barrière dressée. Non vérifié : iPhone, temps d'image, deux joueurs.
 
 ## Commerces, œuvres
 

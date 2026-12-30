@@ -65,7 +65,7 @@ Fichier : `commun/bourbon_decor.py`. Essai : `client/test/t783-decor.test.mjs`.
 
 ## Raccord 1 avec la place (T788, 29 déc.)
 
-- **Ouvert** : `horsJeu` retiré, `proto` 16 (`ZONES_PROTO` 16) ; porte nord (0 ; −170,3), à pied. `esplanade` puis `invalides`, fermés alors, sont ouverts depuis T789 (niveaux 17 et 18).
+- **Ouvert** : `horsJeu` retiré, `proto` 16 (`ZONES_PROTO` 16) ; porte nord (0 ; −170,3), à pied. `esplanade` puis `invalides`, fermés alors, sont ouverts depuis T789 (niveaux 17 et 19).
 - **Vieux serveur** (niveau 15) : barrière en place, rien n'est demandé. À redéployer à la main.
 - **Circulation** : demi-tour au milieu du pont, porte ouverte (B1175 close, `docs/domaines/voitures.md`).
 - **Vues** (sans passants proches ni photos) : au plus 114 appels et 281 570 triangles, au retour vers la porte. Marge restante pour `esplanade` (paquet v7) : 24 360 triangles et 14 appels.

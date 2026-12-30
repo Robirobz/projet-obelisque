@@ -72,4 +72,4 @@ Pierre (208, 196, 170), pâle (224, 214, 192), murs du fossé (181, 168, 143), a
 - **B1262** : galerie est, en longeant le mur du fond de tout près, on bute 1,9 s sur l'angle du mur en avancée (y 213) ; rien au milieu de la galerie. Non corrigé : le mur dessiné avance vraiment de 1,2 m, l'adoucir demande d'en changer le dessin.
 - Toutes étapes : teintes mesurées au pixel, hauteurs marquées « à l'estime ».
 - **Raccord** : fait (T789), voir `docs/details-esplanade.md`, « Ouverture vers `invalides` ».
-- **Serveur** : `proto` 18, `ZONES_PROTO` 18 (`BORNE_M` 3 500 suffit). Un serveur de niveau 17 garde `invalides` fermé et `esplanade` ouvert. À redéployer à la main avec la chaîne. Traversées, pannes du paquet et relais : `client/test/t789-traversee.test.mjs`.
+- **Serveur** : `proto` 19, `ZONES_PROTO` 19 (`BORNE_M` 3 500 suffit). Un serveur de niveau 17 ou 18 garde `invalides` fermé et `esplanade` ouvert. À redéployer à la main avec la chaîne. Traversées, pannes du paquet et relais : `client/test/t789-traversee.test.mjs`.
