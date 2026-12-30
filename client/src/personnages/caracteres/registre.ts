@@ -1,10 +1,12 @@
 // Une ligne par personnage à caractère : son numéro (shared/comportements/caracteres/postes.ts) et son allure, un fichier de ce dossier.
 // Qui n'a pas de ligne garde la tenue du promeneur qui le joue ; sa bulle marche quand même.
-import { AGENT, CYCLISTE, INFLUENCEUR, PIGEONS, POINTEUR, SERVEUR, TAXI, TIREUR, TOURISTE, VOITURIER } from '@shared/comportements/caracteres/postes';
+import { AGENT, CHAISIERE, CYCLISTE, GARDIENNE, INFLUENCEUR, PIGEONS, POINTEUR, SERVEUR, TAXI, TIREUR, TOURISTE, VOITURIER } from '@shared/comportements/caracteres/postes';
 import { agent } from './agent';
 import type { Allure } from './allure';
 import { pointeur, tireur } from './boulistes';
+import { chaisiere } from './chaisiere';
 import { cycliste } from './cycliste';
+import { gardienne } from './gardienne';
 import { influenceur } from './influenceur';
 import { pigeons } from './pigeons';
 import { serveur } from './serveur';
@@ -19,6 +21,8 @@ export const ALLURES: Readonly<Record<number, Allure>> = {
   [POINTEUR]: pointeur,
   [TAXI]: taxi,
   [VOITURIER]: voiturier,
+  [GARDIENNE]: gardienne,
+  [CHAISIERE]: chaisiere,
   [CYCLISTE]: cycliste,
   [AGENT]: agent,
   [INFLUENCEUR]: influenceur,

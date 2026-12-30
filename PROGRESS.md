@@ -9985,3 +9985,13 @@ Depuis le socle des huit (T865), les essais qui montent la boucle avec un monde 
 - Trouvé en mesurant : le maillage commun partait en entier dès qu'un personnage était à moins de 90 m, même dans le dos. Il ne part plus que si l'un d'eux, ou son poste, est dans le champ (obélisque, quatre directions sur huit : un appel et 9 946 triangles de moins).
 - Vus en émulation, avec le paquet : chaque geste posé à 3 m et à 12 m, et la conduite réelle à la caméra du jeu, de jour et de nuit, volée comprise.
 - Pas fait : temps d'image, essais de rendu, vitest entier, iPhone, écoute du papier et du déclencheur.
+
+## T865b, T871b : l'allure de la gardienne et de la chaisière (29 déc.)
+
+- Gardienne : blouse à fleurs, fichu noué, bigoudis, gants roses, serpillière, seau. Chaisière : chapeau de paille à roses et plume, jupe longue, sacoche, rouleau et ruban de 24 tickets. Conduite inchangée (seul `viseTrace` est exporté).
+- Au sol, crochet `sol` d'une allure : un maillage, 34 triangles, un appel, le mouillé et 16 traces. Première version lue comme une ombre : reflet doublé et liseré clair au bord. Fenêtres reflétées qui grouillaient de loin : fondues en un ton.
+- Trouvé en captures : hanches mesurées qui prenaient les mains pendantes (corne sur la jupe) ; couture de derrière ouverte en marchant (poids différents sur ses deux bords) ; main droite dans la jupe au repos et en époussetant ; blouse fendue sur les cuisses, assise.
+- Joueur assis : le ticket est tendu à hauteur de son visage, vu à la caméra du jeu sur trois chaises de suite.
+- Triangles : 1 390 et 1 098 (1 000 visés), 14 566 dans le maillage commun, à douze. Page : 4 769 305 octets, +19 585 ; compressée +8 074 (parent 4 749 720). Appels dans les scènes : 129 au plus.
+- Vues en émulation, avec le paquet : chaque geste posé à 3 m et des gestes à 12 m, puis la conduite réelle à la caméra du jeu, de jour et de nuit (trois passages sur le mouillé, trois chaises). « Merci » après avoir contourné : vu posé seulement.
+- Pas fait : temps d'image, essais de rendu, vitest entier, iPhone, écoute des trois bruits.
