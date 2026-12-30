@@ -10917,7 +10917,7 @@ Ex-T776 (numéro pris sur `main` entre-temps). Résultat, budgets et limites : `
 - **Fil rouge des haies** (Le Week-end, Village Madeleine) : cause confirmée, l'image repartait du bord de sa tuile au sixième pas ; reprise à l'envers et en retrait du bord. Même pose avant et après : le fil a disparu, les feuilles sont les mêmes. L'essai ajouté à `t971` échoue sur les anciens paquets des deux boutiques. La haie de Café Madeleine passe par la même fonction, sans reprise.
 - **Kikks Junior** : la carte du nom, sans grain, et le lambrequin relevé se confondent : 201, 196, 202 contre 198 à 203, 194 à 198, 200 à 205 à 5 m (avant : 200, 195, 200 contre 193, 186, 188). Le HD rejoint aussi la simple.
 - **Essai « Rubber D : la porte »** : cherche maintenant le bois tous les 2 cm du dormant au bout de la façade, sur trois hauteurs, et les deux montants à 1 m ; il échoue quand la porte est ôtée. « 42 texels par mètre » est parti de `t971` : `t991` le mesure sur le paquet.
-- **Backlog** : B1471 tables simples, B1472 corniche au-dessus d'Arthus, B1473 trois portes de l'avenue George V.
+- **Backlog** : B1471 tables simples, B1472 corniche au-dessus d'Arthus, B1481 (ex-B1473) trois portes de l'avenue George V.
 
 ### T991, B1451 : laque au soleil des six anciennes boutiques ouest (30 déc.)
 

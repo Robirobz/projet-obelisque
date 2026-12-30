@@ -42,7 +42,7 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 | T457 | **Heavy bakes off the main thread** (ground, wall, clouds, hair), same pixels | todo | builder | After T444 |
 | T700, T704, T705 | **Champs-Élysées jusqu'à l'Étoile**, la suite : `docs/lieux/champs-reste.md` | todo | | T700: rendering run, ask the owner |
 | T72 | **Realistic people, then the square** (owner, 22 Dec: "pedestrians look really bad"; he likes cars, fluidity and gameplay) | doing | orchestrator | Stay on WebGL2. Limits: judged on a recent iPhone; same start, at most 25 MB loaded after play starts; crowd size stays, far detail gives way first; no character customisation; MIT files allowed if needed; reference shots never enter the repo. Now: T295 (daylight), independent look |
-| T992 | Intérieurs automatiques : la pièce du métier derrière les devantures simples, essai rue Tronchet (accord du 30 déc.) | doing | builder-devanture | Fait main et intérieurs spéciaux jamais écrasés. Photos au propriétaire avant toute mise en ligne |
+| T995 | Intérieurs automatiques : la pièce du métier derrière les devantures simples, essai rue Tronchet (accord du 30 déc.) | doing | builder-devanture | Fait main et intérieurs spéciaux jamais écrasés. Photos au propriétaire avant toute mise en ligne |
 
 ## Rues en cours
 
@@ -363,7 +363,7 @@ Owner, 23 Dec: everything about multiplayer and the server deployment is for lat
 | B1460 | (T980) Dame aux pigeons : index tendu peu lisible (gant bas, à la hanche), `caracteres/pigeons.ts` | todo |
 | B1471 | (T991) Café terraces, everywhere: simple tables blue-grey (72,77,97), HD cream (190,171,164), tint jumps; `commun/commerces.py` | todo |
 | B1472 | (T991) `tronchet`, above Arthus: a house's cornice stops dead at the next one; shared façade code, check elsewhere | todo |
-| B1473 | (T991) George V: nothing behind the doors of `lansquenet`, `jeandegand`, `louisvoyageur` (`PORTE_NUE` in `t553`) | todo |
+| B1481 | (T991) George V: nothing behind the doors of `lansquenet`, `jeandegand`, `louisvoyageur` (`PORTE_NUE` in `t553`) | todo |
 | B1442 | (T961) `georgev`: two one-storey bumps drawn 19.5 m high, (-1600; -33) and (-1713; 28), same defect as B1399 | todo |
 | B1453 | (T971 gare) `havre-pepiniere`: bare stone where the café of 43 rue Pasquier stands, seen from the forecourt towards (-281.5; 1103) | todo |
 | B1454 | (T971 gare) `photo_devanture.py` does not find the 2025 photos that exist around the station: cause to find | todo |
