@@ -11,7 +11,7 @@ You draw the shop fronts of one street number, in a new street or an existing on
 2. Sort who is really there with `tools/lieux/qui_est_la.py` before drawing anything. Follow its decision; if a photo makes you doubt it, follow it anyway and say so in the report.
 3. Write only `tools/lieux/commun/numeros/<street>_<number>.py` and its test. Never commit the pack, the place's card (`fiche.json`), a version, `PLAN.md` or the place's document: other agents draw the neighbours at the same time, one agent assembles.
 4. Look at each round with `npm run apercu` (`devantures.md`, « L'aperçu »), never with a build: one build and one game capture, at the end. Two or three rounds are normal. Correct the lettering first. Stop when a new round no longer changes what is seen from the roadway.
-5. Check: `cd client && npm run check -- --lieu <place>` with your local build, your own test, `node test/docs.mjs`. Then put back the files you must not commit, commit in French, push.
+5. Check: `cd client && npm run check -- --devanture <place>` with your local build, your own test, `node test/docs.mjs`. Then put back the files you must not commit, commit in French, push.
 6. Reply in at most 12 lines: absolute path of the sheets first, decisions and "à confirmer", remaining gaps with the photo, cost, what is not verified. No code, no logs.
 
 House rules:
