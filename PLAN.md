@@ -23,12 +23,8 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 
 | ID | Task | Status | Owner | Notes |
 |---|---|---|---|---|
-| T788 | Raccord 1, place et `bourbon` : ouvert et relu ; corrections faites (caméra aux grilles, bassin, haie ouest), paquet v10 | review | builder-visual | `esplanade` ouvert en T789 ; reste `invalides`. iPhone et rendu non vérifiés. `docs/lieux/bourbon.md` |
-| T789 | Raccord 2, `bourbon` → `esplanade` puis `esplanade` → `invalides` | review | builder | Premier fait, relecture en cours : serveur niveau 17, à redéployer à la main. À faire : `invalides` (niveau 18). Rendu, deux joueurs, iPhone non vérifiés. `docs/lieux/esplanade.md` |
-| T783, T785, T787 | **Concorde → Invalides** : `docs/details-{bourbon,esplanade,invalides}.md` | review | builder-visual | `bourbon` et `esplanade` ouverts (T788, T789) ; `invalides` dessiné, fermé |
-| T856–T860, T865–T872 | **Treize piétons mémorables** (propriétaire, 29 déc.) ; état, ordre, réserves : `docs/personnages-memorables.md` | doing | | |
-| T788 | Raccord 1, place et `bourbon` : ouvert et relu ; corrections faites (caméra aux grilles, bassin, haie ouest), paquet v10 | review | builder-visual | Reste : `esplanade`, `invalides`. iPhone et rendu non vérifiés. `docs/lieux/bourbon.md` |
-| T783, T785, T787 | **Concorde → Invalides** : `docs/details-{bourbon,esplanade,invalides}.md` | review | builder-visual | |
+| T789 | Raccord 2, `bourbon` → `esplanade`, puis → `invalides` | review | builder | Premier fait, relu, corrigé (`bourbon` v12, `esplanade` v10) ; serveur niveau 17 à redéployer à la main. À faire : `invalides` (niveau 18). `docs/lieux/esplanade.md` |
+| T783, T785, T787 | **Concorde → Invalides** : `docs/details-{bourbon,esplanade,invalides}.md` | review | builder-visual | `invalides` dessiné, fermé |
 | T800–T806 | **Grands Boulevards, Opéra to République** (owner, 29 Dec): seven chained places, drafts done; state, order and backlog (B1200–B1218): `docs/lieux/grands-boulevards.md` | doing | | |
 | T931 | Rue Tronchet HD, lot 3 : Kuiten et Cosy (mode), Village Madeleine (café) | doing | builder-devanture | « ship toutes les 3 boutiques fini ». Réserve B1381–B1384 ; puis lots suivants par trois |
 | T846, T847 | `capucines` shops check; `montmartre` drawing 1 | doing | builder | B1222–B1225 |
@@ -65,7 +61,7 @@ Closed rows, each with its reason: "Backlog clos" in `PLAN-archive.md`.
 
 | ID | Idea |
 |---|---|
-| B1262 | (T789) `invalides` : arrêt d'environ 2 s contre un angle de mur au bout de la galerie est |
+| B1262 | (T789) `invalides`, galerie est : arrêt contre un angle (`docs/details-invalides.md`) |
 | B1272 | (T789) `limite.py` jette sans rien dire le sol au-delà de la dernière marche de `sol` : le faire échouer |
 | B1178 | (T702) The Grand Prix board restarted empty: the track went from 3,831 to 3,827 m, so its name changed (`shared/records.ts`). Old times stay stored, not shown. The online server still lists `gp-3831-2741` only (29 Dec): new laps stay queued on the phone until it is redeployed. Owner (29 Dec): he will redeploy the server himself, later. |
 | B1157 | (T703) Rond-Point: background buildings (front near y -118) stand over the real gardens and hide the Grand Palais court and Palais d'Antin; open them, then give Antin its relief |
