@@ -105,7 +105,8 @@ def esthete(F, s0, s1, H):
     z = 2.78                                                                        # assez haut pour passer au-dessus de la barre du trottoir, vu de 8 m
     F.mur((a + b - LE) / 2, (a + b + LE) / 2, z, z + HE, 0.095, 'hav001-esthete')
     drapeau(F, s0 + 0.05, zb + 0.2, 'hav001-potence', 0.62, 0.66, NOIR, 0.12)
-    creux(F, X(0.24), X(1.24), SLAB_H, zb, 0.3, NOIR, (24, 22, 22)); F.verre(X(0.24), X(1.24), SLAB_H, zb, -0.05, False)
+    creux(F, X(0.24), X(1.24), SLAB_H, zb, 0.62, NOIR, (24, 22, 22)); F.verre(X(0.24), X(1.24), SLAB_H, zb, -0.05, False)
+    F.mur(X(0.24), X(1.24), SLAB_H, zb, -0.6, 'hav001-nuit')                                    # le dedans sombre derrière la porte
     P(F, X(1.34), b, 0.0, 0.34, 0.04, 'noir'); salle(F, 'isaure', X(1.34), b - 0.08, 0.34, zb)
     P(F, a, b, zb - 0.08, zb, 0.1, 'noir'); P(F, a, X(0.24), 0.0, zb, 0.04, 'noir')
     for x in (X(1.24), X(2.6), b - 0.1): P(F, x, x + 0.09, 0.0, zb, 0.045, 'noir')

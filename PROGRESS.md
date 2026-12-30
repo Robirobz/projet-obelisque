@@ -10795,6 +10795,10 @@ Repère local I : `RepereLieu(-200, -965, -68.6)`. Écart = part des pixels qui 
 
 ## T971 : devantures de la gare Saint-Lazare, assemblage de la première vague (30 déc. 2026)
 
+Après la fusion de main, l'essai `t553` plus strict a trouvé deux entrées au fond trop près de la glace (1 rue du Havre 0,25 m, 109 rue Saint-Lazare 0,45 m), creusées à 0,60 m ; il lit aussi désormais les fonds unis de la maille du mobilier.
+
+Ligne du plan : B1455, le numéro T971 ayant aussi servi à la rue Tronchet (deux branches en parallèle) ; fichiers et tests gardent `t971`.
+
 Ex-T776 (numéro pris sur `main` entre-temps). Résultat, budgets et limites : `docs/lieux/havre.md`, « T971 ». Marques : `docs/lieux/commerces.md` ; relevé : `docs/details-havre.md`.
 
 - **Relecture des enseignes d'un seul coup**, contre les quasi-copies : « FRIE » en capitales droites au lieu d'une cursive rouge ; Tamarin en lettres détachées ; M du 119 crème et non jaune ; emblème du 2 rue d'Amsterdam réduit à un sandwich, sans le nom entre deux pains ; trois jetons dorés pour la banque du 1 rue du Havre ; « frying tiger » sans sa seconde ligne, qui touchait les jambages.

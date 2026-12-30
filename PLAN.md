@@ -23,8 +23,8 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 
 | ID | Task | Status | Owner | Notes |
 |---|---|---|---|---|
-| T971 | **Devantures de la gare, première vague (`havre`)** : 21 numéros du relevé T770 (cour et rue du Havre, rue Saint-Lazare, 2 rue d'Amsterdam, 43 rue Pasquier) | review | builder-devanture-simple | Un dessinateur par numéro, témoins, reprises, puis un assemblage : `havre` v27, `pepiniere` et `amsterdam` v18. Reste : relecture après fusion, puis T972. Limites : 102, 107, 108-110, 111 et 1 Havre « à confirmer » (`docs/details-havre.md`) ; aucun test de rendu, rien vu sur iPhone |
-| T972 | **Devantures de la gare, seconde vague (`pepiniere`, `amsterdam`)** : rue de Rome, place Gabriel Péri, rues de la Pépinière, du Rocher, de l'Arcade et d'Amsterdam, d'après le relevé T770 (`docs/details-havre.md`) | todo | builder-devanture-simple | Reportée par le propriétaire (29 déc.) : ne commence qu'une fois la première vague (T971) en ligne, pour livrer petit à petit. Même méthode, un dessinateur par numéro |
+| B1455 | **Devantures de la gare, première vague (`havre`)**, ex-T971 (numéro pris aussi par la rue Tronchet) : 21 numéros du relevé T770 (cour et rue du Havre, rue Saint-Lazare, 2 rue d'Amsterdam, 43 rue Pasquier) | review | builder-devanture-simple | Un dessinateur par numéro, témoins, reprises, puis un assemblage : `havre` v27, `pepiniere` et `amsterdam` v18. Reste : relecture après fusion, puis T972. Limites : 102, 107, 108-110, 111 et 1 Havre « à confirmer » (`docs/details-havre.md`) ; aucun test de rendu, rien vu sur iPhone |
+| T972 | **Devantures de la gare, seconde vague (`pepiniere`, `amsterdam`)** : rue de Rome, place Gabriel Péri, rues de la Pépinière, du Rocher, de l'Arcade et d'Amsterdam, d'après le relevé T770 (`docs/details-havre.md`) | todo | builder-devanture-simple | Reportée par le propriétaire (29 déc.) : ne commence qu'une fois la première vague (B1455, ex-T971) en ligne, pour livrer petit à petit. Même méthode, un dessinateur par numéro |
 | T970 | Compteur de joueurs `/stats` | review | builder | `STATS_CLE` |
 | T821 | Louvre to Notre-Dame (owner, 29 Dec): five chained places, by car along the quay, on foot from the cour Carrée | doing | orchestrator | Rows `rue:` below. `ZONES_PROTO` 18 needed, so closed online until the server is redeployed by hand |
 | T822 | `arts`: quai, pont des Arts | review | builder | v10, relecture corrigée ; `details-arts.md` |
@@ -362,5 +362,5 @@ Owner, 23 Dec: everything about multiplayer and the server deployment is for lat
 | B1260 | (T854) `opera`'s far view of rue La Fayette dates from `fayette` v16: rebuild `opera` to follow v17 (+1,808 triangles, +10 KB) and compare | todo |
 | B1460 | (T980) Dame aux pigeons : index tendu peu lisible (gant bas, à la hanche), `caracteres/pigeons.ts` | todo |
 | B1442 | (T961) `georgev`: two one-storey bumps drawn 19.5 m high, (-1600; -33) and (-1713; 28), same defect as B1399 | todo |
-| B1451 | (T971) `havre-pepiniere`: bare stone where the café of 43 rue Pasquier stands, seen from the forecourt towards (-281.5; 1103) | todo |
-| B1452 | (T971) `photo_devanture.py` does not find the 2025 photos that exist around the station: cause to find | todo |
+| B1453 | (T971 gare) `havre-pepiniere`: bare stone where the café of 43 rue Pasquier stands, seen from the forecourt towards (-281.5; 1103) | todo |
+| B1454 | (T971 gare) `photo_devanture.py` does not find the 2025 photos that exist around the station: cause to find | todo |

@@ -162,7 +162,7 @@ def entree(F, s0, s1, H):
     for a, b in ((0.0, 0.4), (4.9, 5.5), (10.1, 10.7), (15.0, 15.4)): pierre(F, X(a), X(b), H)
     for a, b in ((0.4, 4.9), (10.7, 15.0)):
         a, b = X(a), X(b); vitrine(F, a, b, 0.35, 'frenac2'); P(F, (a + b) / 2 - 0.035, (a + b) / 2 + 0.035, 0.35, ZH, 0.045); bandeau(F, a, b); pierre_haute(F, a, b, H); marquise(F, a, b)
-    a, b = X(5.5), X(10.1); creux(F, a, b, SLAB_H, ZH, 0.5, CADRE, FOND); F.verre(a, b, SLAB_H, ZH, -0.05, False)
+    a, b = X(5.5), X(10.1); creux(F, a, b, SLAB_H, ZH, 0.6, CADRE, FOND); F.verre(a, b, SLAB_H, ZH, -0.05, False)
     for x in (a, a + 1.05, (a + b) / 2 - 0.04, b - 1.15, b - 0.08): P(F, x, x + 0.08, SLAB_H, 2.45, -0.03, 'stl109-metal')
     P(F, a, b, 2.4, 2.52, -0.02, 'stl109-metal'); bandeau(F, a, b); pierre_haute(F, a, b, H); marquise(F, a, b)
     F.mur(X(10.95), X(13.85), 0.4, ZH - 0.1, 0.03, 'stl109-affiche-bleue')
