@@ -131,7 +131,7 @@ describe('les cas limites (T311)', () => {
   });
   it('le spectateur qui rentre à sa place ne passe pas à travers un promeneur arrêté sur son chemin', () => {
     raz(); graine(3); G.cd.fill(1e9);
-    const j = 3, k = promote(j), p = M.peds[k], o = M.peds[6], r = k - M.PED_AMB;
+    const j = 3, k = promote(j), p = M.peds[k], o = M.peds[18], r = k - M.PED_AMB;
     expect(k).toBeGreaterThanOrEqual(0);
     // à 6 m de sa place, du côté libre ; le promeneur à mi-chemin, planté
     Object.assign(p.st, { x: c.hx[j], y: c.hy[j] + 6, vx: 0, vy: 0 });

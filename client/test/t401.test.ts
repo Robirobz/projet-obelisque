@@ -230,7 +230,7 @@ describe('une bagarre spontanée (T401)', () => {
     // il rentre dans la foule, à sa place
     expect(jusqua(() => (M.promo as Int16Array).indexOf(c) < 0, 40)).toBeGreaterThanOrEqual(0); expect(crowd.out[c]).toBe(0);
     // un passant qui vient de faire un câlin sorti de la foule, puis rentré : pas de bagarre pour lui pendant 20 s
-    const m = monterPassant(), q = promote(m.c) as number; onHug(PEDK(q), PEDK(5)); rendre(q - N); crowd.out[m.c] = 0;
+    const m = monterPassant(), q = promote(m.c) as number; onHug(PEDK(q), PEDK(20)); rendre(q - N); crowd.out[m.c] = 0;
     minds[21].mode = M_IDLE; H.net.online = false; expect(commence()).toBe(-1);
     horloge += 21_000; setNowMs(horloge); rixe().attente = 0; expect(commence()).toBeGreaterThanOrEqual(0);
     H.net.online = true;
