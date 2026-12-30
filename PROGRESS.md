@@ -10922,3 +10922,4 @@ Huit points de relecture repris d'un coup ; décisions et budget dans `docs/deta
 - **Correction d'`orfevres` (v12, 70e38daa)** fusionnée ensuite. À la porte de `pontneuf`, aucune façade n'est dessinée deux fois ; entre `orfevres` et `notredame`, si, et déjà avec la v11 : B1471.
 - **Page** : 4 892 577 octets contre 4 891 950 pour `main`.
 - **Ancien B1398 en double** : la bascule de « Place Vendôme » sur la carte rejoint B1005 (B1470, pris un moment, est à `opera` sur `main`).
+- **Seconde fusion** (`main` à 6d661f025, devantures de la rue du Havre ; `notredame` v11 de f5da22a78) : sans conflit. `arts` v13, `pontneuf` v11, `orfevres` v12 et `notredame` v11 rebâtis avec le nouveau `boutiques_numeros.py` : identiques à l'octet. `havre`, `pepiniere` et `amsterdam` non rebâtis avec le code commun de la chaîne (relevés absents de la machine).
