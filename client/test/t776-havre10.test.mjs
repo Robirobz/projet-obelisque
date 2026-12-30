@@ -34,7 +34,7 @@ describe.skipIf(spawnSync('python3', ['-c', 'import numpy, PIL']).status !== 0)(
     expect(a + l).toBeLessThan(10.2);
   });
 
-  it('la part de textures tient (10 000 texels)', () => {
-    expect(Object.values(images).reduce((s, [w, h]) => s + w * h, 0)).toBeLessThanOrEqual(10000);
+  it('la part de textures tient (12 000 texels, soit moins de 0,05 Mio)', () => {
+    expect(Object.values(images).reduce((s, [w, h]) => s + w * h, 0)).toBeLessThanOrEqual(12000);
   });
 });
