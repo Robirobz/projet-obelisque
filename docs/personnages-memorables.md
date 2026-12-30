@@ -260,8 +260,9 @@ Trouvé en route :
 - **B1238** : file des crêpes, défaut ancien vu à T856d : la tête et le second peuvent se croiser (le second debout entre la tête et le comptoir, à sa propre place) et se bloquer pour de bon ; vu avec le joueur tenu 2,8 m en retrait, 3 graines sur 80 (8, 20, 75) servent 15 crêpes ou moins en 10 min.
 - **B1343** : les conduites ne voient ni les joueurs des autres téléphones ni votre auto garée (`Entree` n'a que le joueur local) : le cycliste ne freine pas devant eux.
 - **B1366** : le trépied de l'influenceur se renverse devant vous, un promeneur ou une auto, la foule de fond s'en écarte (T932) ; les joueurs des autres téléphones le traversent encore.
+- **B1387** : près du touriste perdu, un groupe de six de la foule de fond peut s'arrêter entre lui, le joueur et la caméra, et les cacher (vu à T932).
 - **T932** (fait, 30 décembre) : un rang par personnage ; voir `comportements.md`, « Caractères ». Prix accepté (le propriétaire : « mieux vaut 5 personnages mémorables que 36 un peu bavards » ; la fluidité d'abord, donc aucun promeneur de plus) : 21 passants ordinaires au lieu de 29 sur la place, une file des crêpes plus courte. Les quatre rangs des zones restent vides tant que leur zone est fermée.
-- **T933** (même relecture, fait, à relire) : à la caméra du jeu, les gestes de la dame du banc, de l'agent et de la dame aux pigeons ne se lisaient pas ; ils partent plus près, face à vous, plus grands et plus longs. Reste : de nuit, on voit la main qui compte mais mal combien de doigts ; droit devant vous, votre propre dos peut cacher la dame du banc.
+- **T933** (même relecture, fait, 30 décembre) : à la caméra du jeu, les gestes de la dame du banc, de l'agent et de la dame aux pigeons ne se lisaient pas ; ils partent plus près, face à vous, plus grands et plus longs. Reste : de nuit, on voit la main qui compte mais mal combien de doigts ; droit devant vous, votre propre dos peut cacher la dame du banc.
 
 ## 7. Sources sur Paris
 
