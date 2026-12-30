@@ -1,9 +1,9 @@
 {
-  "//": "T825 : quai des Orfèvres, boulevard du Palais, pont Saint-Michel et quai du Marché-Neuf (docs/details-orfevres.md). Porte ouest sur le quai à sa sortie du Pont Neuf ; porte est vers `notredame` : (2270 ; -360,4), n (0,999 ; -0,034). Volumes, façades, Sainte-Chapelle et boutiques faits (`style.fleuve`, `commun/palais_cite.py`, `commun/numeros/`) ; reste le raccord.",
-  "horsJeu": "T825 : boutiques faites ; pas encore de `parent` pontneuf (ni barrière ni lien)",
+  "//": "T825 : quai des Orfèvres, boulevard du Palais, pont Saint-Michel et quai du Marché-Neuf (docs/details-orfevres.md). Porte ouest sur le quai à sa sortie du Pont Neuf ; porte est vers `notredame` : (2270 ; -360,4), n (0,999 ; -0,034). Volumes, façades, Sainte-Chapelle, boutiques, arbres et vie faits (`style.fleuve`, `commun/palais_cite.py`, `commun/numeros/`, `commun/vie_cite.py`) ; reste le raccord.",
+  "horsJeu": "T825 : arbres et vie faits ; pas encore de `parent` pontneuf (ni barrière ni lien)",
   "rang": 63,
   "paquet": {
-    "version": 6,
+    "version": 7,
     "constructeur": "brouillon",
     "releve": {
       "bbox": [
@@ -102,6 +102,13 @@
           0.32,
           350.76,
           114.95
+        ],
+        [
+          -169.3,
+          236.95,
+          -163.0,
+          242.95,
+          109.93
         ]
       ],
       "repere": [
@@ -622,7 +629,8 @@
                     2092,
                     -364.6
                   ]
-                ]
+                ],
+                "arbres": 1
               },
               {
                 "mur": [
@@ -684,7 +692,8 @@
                     2084,
                     -415
                   ]
-                ]
+                ],
+                "arbres": 1
               }
             ]
           }
@@ -4553,6 +4562,71 @@
               "haut": 6.2
             }
           ]
+        },
+        "arbres": {
+          "x": [
+            1840,
+            2092
+          ],
+          "pleins": 1,
+          "lots": [
+            {
+              "x": [
+                2100,
+                2140
+              ],
+              "y": [
+                -345,
+                -125
+              ],
+              "echelles": [
+                0.62,
+                1.5
+              ]
+            },
+            {
+              "x": [
+                2126,
+                2272
+              ],
+              "y": [
+                -370,
+                -355
+              ],
+              "echelles": [
+                1.2,
+                1.75
+              ]
+            },
+            {
+              "x": [
+                2148,
+                2215
+              ],
+              "y": [
+                -235,
+                -198
+              ],
+              "echelles": [
+                0.6,
+                0.95
+              ]
+            },
+            {
+              "x": [
+                2294,
+                2312
+              ],
+              "y": [
+                -348,
+                -290
+              ],
+              "echelles": [
+                0.6,
+                1.2
+              ]
+            }
+          ]
         }
       },
       "dalles_grises": {
@@ -5520,7 +5594,246 @@
           }
         }
       },
-      "grain_vrai": 1
+      "grain_vrai": 1,
+      "arceaux": 28,
+      "vie_cite": {
+        "terrasses": [
+          {
+            "nom": "Le Soleil d'or",
+            "x": 2133.6,
+            "y": -347,
+            "cap": -93,
+            "long": 9.0,
+            "rangs": [
+              0.75
+            ],
+            "pas": 1.98,
+            "barriere": 2.6
+          },
+          {
+            "nom": "L'Annexe",
+            "x": 2138.5,
+            "y": -257.6,
+            "cap": 169,
+            "long": 5.6,
+            "rangs": [
+              0.7,
+              2.8
+            ],
+            "pas": 1.98
+          },
+          {
+            "nom": "Les Deux Palais",
+            "x": 2138.9,
+            "y": -236.5,
+            "cap": 169,
+            "long": 5.8,
+            "rangs": [
+              0.6,
+              3.0
+            ],
+            "pas": 1.98
+          }
+        ],
+        "bancs": [
+          [
+            2111.8,
+            -282.1,
+            -7
+          ],
+          [
+            2115.1,
+            -262.5,
+            -7
+          ]
+        ],
+        "gens": {
+          "file": [
+            [
+              2112.75,
+              -238.5
+            ],
+            [
+              2111.25,
+              -254
+            ],
+            1.75
+          ],
+          "groupes": [
+            [
+              2133.5,
+              -226,
+              3
+            ],
+            [
+              2134.6,
+              -271,
+              3
+            ],
+            [
+              2133.4,
+              -285,
+              2
+            ],
+            [
+              2131.5,
+              -301,
+              3
+            ],
+            [
+              2142.5,
+              -347.6,
+              2
+            ],
+            [
+              2163,
+              -348.6,
+              3
+            ],
+            [
+              2216,
+              -351.5,
+              2
+            ],
+            [
+              2241,
+              -353,
+              3
+            ],
+            [
+              2114.6,
+              -204,
+              3
+            ],
+            [
+              2105,
+              -300,
+              3
+            ],
+            [
+              2088,
+              -343.5,
+              2
+            ],
+            [
+              2004,
+              -335.5,
+              2
+            ],
+            [
+              1960,
+              -322,
+              2
+            ],
+            [
+              1915,
+              -300,
+              3
+            ],
+            [
+              2118,
+              -372,
+              2
+            ],
+            [
+              2110,
+              -402,
+              3
+            ],
+            [
+              2090,
+              -385,
+              2
+            ],
+            [
+              2092.5,
+              -404,
+              3
+            ],
+            [
+              2117.6,
+              -407,
+              2
+            ]
+          ],
+          "accoudes": [
+            [
+              1884.5,
+              -294.8,
+              -117,
+              2
+            ],
+            [
+              1921.5,
+              -314,
+              -117,
+              1
+            ],
+            [
+              1957.5,
+              -332.3,
+              -117,
+              2
+            ],
+            [
+              2006,
+              -345.6,
+              -99,
+              2
+            ],
+            [
+              2040,
+              -350.9,
+              -99,
+              1
+            ],
+            [
+              2070,
+              -355.4,
+              -99,
+              3
+            ],
+            [
+              2118.8,
+              -392,
+              7,
+              2
+            ],
+            [
+              2089.5,
+              -396,
+              187,
+              2
+            ],
+            [
+              2146,
+              -365.3,
+              -93,
+              2
+            ],
+            [
+              2200,
+              -368.2,
+              -93,
+              1
+            ]
+          ]
+        }
+      },
+      "bornes_plus": [
+        [
+          2139.2,
+          -233.0
+        ],
+        [
+          2140.6,
+          -233.1
+        ],
+        [
+          2142.0,
+          -233.2
+        ]
+      ]
     }
   },
   "catalogue": {
@@ -5609,6 +5922,13 @@
         81.75,
         10.3,
         -3.02
+      ],
+      [
+        2139.848,
+        -236.596,
+        3.15,
+        3.0,
+        -8.04
       ]
     ],
     "carte": {
@@ -5662,6 +5982,13 @@
           5.0
         ]
       ]
-    }
+    },
+    "coiffes": [
+      {
+        "sur": "zone-table",
+        "demi": 1.2,
+        "z": 2.55
+      }
+    ]
   }
 }

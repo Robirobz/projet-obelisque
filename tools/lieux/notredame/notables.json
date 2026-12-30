@@ -86,14 +86,16 @@
    "x": 2589,
    "y": -347,
    "rang": 2,
-   "etat": "à faire",
+   "etat": "fait",
    "traits": [
-    "rangs de tilleuls (supposé)",
-    "grilles basses",
-    "fontaine au milieu"
+    "pelouse centrale ceinte d'une clôture basse et de massifs",
+    "fontaine de la Vierge : deux bassins, piédestal à arcatures, colonnettes, flèche",
+    "allées de stabilisé, bancs sous les tilleuls (places à l'estime)",
+    "grille et haie du chevet"
    ],
    "sources": [
     "relevé OpenStreetMap",
+    "Panoramax, mai 2016 (d1b2002e, b9b7a6b6, 7baf7b65, cd854c18, 05d152d4, 4452c59c)",
     "docs/details-notredame.md"
    ],
    "tache": "T826",
