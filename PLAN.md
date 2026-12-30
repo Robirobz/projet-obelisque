@@ -339,7 +339,6 @@ Owner, 23 Dec: everything about multiplayer and the server deployment is for lat
 | B1288 | (T826) `caches.py`: relever un modèle ajouré | todo |
 | B1332 | T826 shop sheet: 2 calls, 1.7 MiB | todo |
 | B1380 | T826 square: lawns, fountain rim | todo |
-| B1312 | (T891) `elysees`: two beige plates hang in the sky between the buildings at (-1017; -48) and (-999; -53), z 13 (`elysees-pierre-a`), seen from (-980; -61) heading 162° | todo |
 | B1313 | (T891) `rondpoint`: large bare grey back wall (`rondpoint-murs-dos-b`) at the `elysees` gate, north side, seen from (-962; 30) heading 173° | todo |
 | B1314 | (T892) `caches.py` with `vus_de` still culls walls hidden only by the place's own closed ends (`coupes`), undrawn once that gate is open: judge each gate state; recheck the other places with a `caches.txt` | todo |
 | B1396 | (review T890) `opera`, `fayette` gate closed: far view of rue La Fayette torn, floating façade bits, pale horizon down to the ground; from (398.7; 1122.3) headings 355° and 30°, (405; 1118) heading 60°. Clean once open; same in v15 | todo |
