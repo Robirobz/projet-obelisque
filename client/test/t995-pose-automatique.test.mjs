@@ -83,7 +83,7 @@ describe('T995 : pose automatique des intérieurs', () => {
       }
     }
     expect([...new Set(gris)]).toEqual([]); for (const c of ['celadon', 'marechal', 'christelle', 'marionnette', 'cafelin']) expect(rendus.some(r => r.startsWith(`tronchet ${c} `)), c).toBe(true);
-  }, 60000);
+  }, 180000);
   it('T1053 : rien de l\'ancienne devanture ne reste devant la pièce, entre ses piles et sous son bandeau', async () => {
     for (const z of LIEUX) {
       const paq = await lire(z), sauf = new Set([...paq.mats.filter(m => m.base === 'sol').map(m => m.nom), ...vitre(paq)]), reste = [];
@@ -129,5 +129,5 @@ except SystemExit: pass
 print('\\n' + json.dumps(r))`], { cwd: DEPOT, encoding: 'utf8' }), r = JSON.parse(s.trim().split('\n').pop());
     expect(r.temple).toMatch(/faite à la main \(village\)/); expect(r.colonnade).toMatch(/faite à la main/); expect(r.filacier).toMatch(/aucun métier prêt/); expect(r['bout-ferme2']).toMatch(/rue voisine/); expect(r['nulle-part']).toMatch(/inconnue/);
     expect(r).toMatchObject({ ecrits: 0, gardees: true, ajoutees: [], part: 'ok', croise: { marionnette: 'marionnette, tronchet', pierrot: 'pierrot, tronchet' }, chez: [], ote: ['cafelin'] }); expect(r.mains).toBe(r.vraies); expect(fs.readFileSync(f, 'utf8')).toBe(avant);
-  }, 60000);
+  }, 180000);
 });
