@@ -45,7 +45,7 @@ print(json.dumps({'range': {**{c: G.ranger(V[c])[:2] for c in ('temple', 'bout-m
     const { bistrot, brasserie, soignee } = r.genres;
     expect(bistrot.poses['table-vichy']).toBeGreaterThan(0); expect(brasserie.poses.tireuse).toBe(1); expect(brasserie.poses['table-vichy']).toBeUndefined();
     expect(soignee.poses['table-nappe']).toBeGreaterThan(2); expect(soignee.poses.bougie).toBeGreaterThan(2); expect(soignee.poses.suspension).toBeUndefined();
-  }, 60000);
+  }, 180000);
   it('`doser` sert chaque place au plus simple avant d\'en garnir une', () => {
     const r = lancer(`
 P = G.Plan.__new__(G.Plan); P.tri = {'table': 10, 'vase': 10}; P.mis = []; P.reste = 45

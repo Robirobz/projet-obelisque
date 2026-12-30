@@ -931,6 +931,7 @@ Un métier = un fichier `tools/lieux/commun/garnir_<métier>.py`, trouvé tout s
 - **Mesuré à blanc, reflets compris, trois variantes par façade (30 déc.)** : café, 30 boutiques de 2,6 à 12,4 m, 90 essais sur 90 dans les bornes ; restaurant, 48 boutiques de 2,6 à 13,2 m, 144 sur 144. Au plus 5 898 triangles, 52 044 octets, 2,19 Mio. Refusées : cinq par la largeur (admis : 2,4 à 14 m), les cantines asiatiques par le tri. Façade sans porte relevée (`mthako2`, 6,2 m) : admise.
 - Une cantine asiatique n'est ni un café ni un bistrot : `SAUF` dans les deux, son métier est T1052.
 - **Défauts ouverts d'une rue collée à une autre** (B1486, vus à `pepiniere`) : le mur d'un lieu voisin dans le plan même de la glace n'est pas vu par `intrus` et bouche la vitrine ; une boutique dessinée aussi par le lieu voisin garde sa devanture simple par-dessus la HD. À regarder sur photo avant de publier.
+- **Un seul commerce à plusieurs façades** (`mtgreville`, `mtgreville2`, `mtgreville3`, même enseigne) : l'outil compte trois boutiques, donc trois décors. Mettre à la main la même `variante` dans la fiche.
 - Changer une garniture refait toutes les boutiques déjà posées de ce métier : toucher aux trois premières change la rue Tronchet.
 
 ### Une nouvelle rue : marche à suivre et temps
@@ -960,7 +961,7 @@ Un métier = un fichier `tools/lieux/commun/garnir_<métier>.py`, trouvé tout s
 - **15 boutiques : 30 à 45 min**, dont environ 13 min de machine ;
 - **30 boutiques : 45 min à 1 h 15**, dont environ 21 min de machine.
 - Mesuré : la machine, par extrapolation des temps du tableau. Supposé : deux tours de correction, les documents, aucun défaut d'outil nouveau. La rue des Mathurins n'a été ni regardée en jeu ni passée aux essais.
-- **Garniture à écrire, mesuré (T1048)** : 4 min pour la première version, 45 à 50 min avec les essais, les photos et les corrections (café et restaurant ensemble : 1 h 35 environ, sur une machine partagée à cinq, dont cinq défauts de l'outil commun qui ne reviendront pas).
+- **Garniture à écrire, mesuré (T1048)** : 4 min pour la première version, 55 min avec les essais, les photos et les corrections (café et restaurant ensemble : 1 h 50, sur une machine partagée à cinq, dont cinq défauts de l'outil commun qui ne reviendront pas).
 - En plus, non mesuré : un métier entier (tâche à part, `builder-interieur`), une rue qui a déjà des boutiques à la main (7 min par reconstruction au lieu d'une).
 - **Le vrai frein est le métier** : aux Mathurins, 7 façades sur 34 sont posables ; 14 attendent une garniture (café, restaurant), 11 un métier, 2 sont déjà faites côté Tronchet.
 
