@@ -10986,7 +10986,7 @@ Huit points de relecture repris d'un coup ; décisions et budget dans `docs/deta
 - **`brouillon.py`** : `limite` est une liste (main), `partage` un objet ou une liste (la chaîne), une entrée sans `ligne` est ignorée (`opera`).
 - **Paquets rebâtis** (`arts` v13, `pontneuf` v11, `orfevres` v12, `notredame` v10) : identiques à l'octet, aucune version montée.
 - **Correction d'`orfevres` (v12, 70e38daa)** fusionnée ensuite. À la porte de `pontneuf`, aucune façade n'est dessinée deux fois ; entre `orfevres` et `notredame`, si, et déjà avec la v11 : T993.
-- **Page** : 4 894 267 octets contre 4 893 613 pour `main` (7092061e).
+- **Page** : 4 894 510 octets contre 4 893 856 pour `main` (3ce2e7c5).
 - **Niveau 21** : `main` (7092061e, Grands Boulevards, T924) a pris 20 pendant les contrôles ; `pontneuf`, `orfevres` et `notredame` montent à 21, essais compris (un serveur de niveau 20 les garde fermés).
 - **Carte** : `capucines` et nos lieux réunis, deux noms (« Rue de Rome », « Rue Pasquier ») manquaient à l'ouverture en 667 × 311 (`carte.test.ts` ; `main` seul passait). Le plan plus grand baisse l'échelle de départ : `ouvrir` va jusqu'à sept fois plus près au lieu de six ; essai inchangé, 45 sur 45.
 - **Ancien B1398 en double** : la bascule de « Place Vendôme » sur la carte rejoint B1005 (B1470, pris un moment, est à `opera` sur `main`).
