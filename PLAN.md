@@ -51,6 +51,7 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 | T1050 | Garnitures automatiques : épicerie (`bio`, 14), chocolatier (14, avec `beignets`), boulangerie (12), pharmacie | doing | builder-devanture | Métiers prêts. Des pharmacies sont rangées sous `beaute` (`am-pharma`, `pharmacie-s`…) : l'outil en ferait des parfumeries. Après le registre de T1048. B1490, B1491 |
 | T1051 | Intérieurs partagés nouveaux : agence (`banque`, 31 : banques, assurances, intérim, poste) et restauration rapide (`grill`, `rotisserie`, 23), avec leur garniture | doing | builder-interieur | Après le registre de T1048. B1492, B1493 |
 | T1052 | Intérieurs partagés nouveaux : cantine asiatique (`comptoir-japonais`, 22) et salon de thé (`salonthe`, `the`, 17), avec leur garniture | doing | builder-interieur | Après le registre de T1048. B1494, B1495 |
+| T1070 | Bibliothèque commune de mobilier urbain, essai sur `haussmann` et `garnier` (propriétaire, 30 déc. : « encore trop lisse et pixelisé ») | doing | builder-visual | À moins de 20 m, modèles détaillés à la place des pièces cuites : borne, potelet, mât, candélabre, kiosque, bouche de métro, grille d'arbre, platane, feuilles fines. Reste : son iPhone ; étendre `LIEUX_MOBILIER` (B1531) |
 
 ## Rues en cours
 
@@ -228,3 +229,5 @@ Owner, 23 Dec: everything about multiplayer and the server deployment is for lat
 | B1507 | T1041 : une capture de `lieu.mjs --images` attend 44 à 50 s le départ du jeu (préparation complète au GPU, sans objet pour une photo) ; un départ de sonde sans cette préparation raccourcirait surtout `--seul` (93 s) | later |
 | B1508 | (T1041) Une vingtaine de fichiers de `commun/numeros/` citent de vraies marques en en-tête, contre `enseignes.md` (« ni dans le code ») : les retirer à l'assemblage de T972, puis durcir T722 | todo |
 | B1511 | (T1043) `amsterdam` rebâti sans rien changer diffère de sa v18 (sources communes modifiées depuis) : regarder cet écart à l'assemblage de T972 |
+| B1530 | (T1070) Apporter aux trottoirs des rues les rangs de pavés, le caniveau et l'usure du sol de la place (même shader déjà) |
+| B1531 | (T1070) Mobilier commun : étendre `LIEUX_MOBILIER` aux autres lieux ; y ajouter corbeilles, feux, garde-corps et les réverbères à une lanterne des abords de l'Opéra, dessinés sans ligne `vie.mobilier` ; `lampA` de la place leur irait |
