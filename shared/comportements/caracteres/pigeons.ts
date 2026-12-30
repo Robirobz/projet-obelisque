@@ -13,7 +13,8 @@ export const SEME = 0, COUPABLE = 1, COMPTE = 2, INDEX = 3, APPROCHE = 4, JETTE 
 export const VOIT = 20;                  // m : d'elle, le coupable qu'elle remarque
 export const SUITE_S = 30;
 /** Elle compte quatre doigts, un tous les DOIGT s, tournée vers vous ; au cinquième, il manque Monique (T933). */
-export const DOIGT = 0.55, MANQUE = 0.5 + 4 * DOIGT, COMPTE_S = 4.6;
+export const DOIGT = 0.55, MANQUE = 0.5 + 4 * DOIGT;
+const COMPTE_S = 4.6;
 const DEVANT = 3.4;                      // m : elle vient compter devant vous
 const POSTE = POSTES[PIGEONS];
 

@@ -17,7 +17,7 @@ export const BOUTS: readonly Siege[] = [-1, 1].map(k => ({ ...SIEGE_BANC, x: SIE
 export const VUE = 8, PASSE = 4.4, REPASSE = 11;
 const ELAN = 0.7, REPART = 0.5;
 /** Le temps de voir, puis celui du geste, dont la phrase au moment où les yeux remontent (T933). */
-export const VOIT = 0.3, TOISE_S = 3.4;
+const VOIT = 0.3, TOISE_S = 3.4;
 const JUGE_S = 1.5, INVITE_S = 25, ENCORE = 14;
 
 // Étapes (c.e) ; 0 : apaisé, d'où repart un câlin. c.n : ce passage est déjà compté ; c.reste : au plus près de ce passage (m, 0 : pas encore
