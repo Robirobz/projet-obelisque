@@ -1,15 +1,15 @@
 """34, boulevard des Italiens (lieu `capucines`, T899). `qui_est_la.py` (29 déc. 2026) : une restauration rapide (nom : `commerces.md`, OpenStreetMap du 2026-12-12), rien contre lui ;
 marque déformée en « McDonard's ».
-Vu sur les photos Panoramax du 29 oct. 2026, regardées seulement (22 à 27 m, à demi cachées par un car et un camion selon la vue) : le store vert au M jaune est à lui et
+Vu sur les photos Panoramax du 29 oct. 2026, regardées seulement (22 à 27 m, à demi cachées par un car et un camion selon la vue) : le store vert est à lui et
 non à l'hôtel du 32, dont l'entrée, plus à droite, porte un panneau « HOTEL » sur la pierre et l'enseigne verticale.
 
 Restauration rapide (`ita34-rapide`)
-  police : un grand M jaune sur un panneau noir (le plus lisible) ; le nom ne se lit pas sur les stores : il est en petit, brun-rouge, sur le bandeau blanc sous le store de droite
-  couleurs : store vert sauge, panneau et devanture noirs, jaune vif, blanc, petites taches orange de la carte affichée
-  forme en gros : deux stores inclinés et profonds, celui de gauche plus haut ; à gauche une borne noire dressée devant la façade (M et carte) ; dessous, devanture sombre à porte
-  enseigne sur la rue : la borne noire au M jaune
-  signes distinctifs : le M jaune sur noir, les deux stores verts, le bandeau blanc
-Écart voulu : notre M est à fûts droits, non les arches de la marque. Vitrines : une image sombre à comptoir, silhouettes et petites lueurs, sans salle."""
+  police : le nom ne se lit pas sur les stores : il est en petit, brun-rouge, sur le bandeau blanc sous le store de droite
+  couleurs : store vert sauge, panneau et devanture noirs, blanc, petites taches orange de la carte affichée
+  forme en gros : deux stores inclinés et profonds, celui de gauche plus haut ; à gauche une borne noire dressée devant la façade (nom et carte) ; dessous, devanture sombre à porte
+  enseigne sur la rue : la borne noire dressée devant la façade
+  signes distinctifs : la borne, les deux stores verts, le bandeau blanc
+Écart voulu (T940) : aucune lettre isolée ni couleur de la marque ; en tête de borne, le nom altéré entier, dans notre bâton, blanc cassé sur vert. Vitrines : une image sombre à comptoir, silhouettes et petites lueurs, sans salle."""
 import numpy as np
 
 from devantures_outils import Panneau, aplat, uni
@@ -17,15 +17,15 @@ from devantures_outils import Panneau, aplat, uni
 LIEU = 'capucines'
 
 NOM = "McDonard's"
-SOMBRE, NOIR, VERT, VERTC, JAUNE, BLANC, ORANGE, ROUGE, PIERRE = (20, 22, 18), (20, 20, 20), (100, 122, 98), (114, 136, 110), (250, 190, 20), (244, 244, 238), (220, 120, 34), (184, 40, 34), (200, 190, 168)
+SOMBRE, NOIR, VERT, VERTC, CREME, BLANC, ORANGE, ROUGE, PIERRE = (20, 22, 18), (20, 20, 20), (100, 122, 98), (114, 136, 110), (238, 232, 214), (244, 244, 238), (220, 120, 34), (184, 40, 34), (200, 190, 168)
 
 
 def images():
     r = {'italiens034-' + n: uni(c) for n, c in (('sombre', SOMBRE), ('noir', NOIR), ('vert', VERT), ('vertc', VERTC), ('blanc', BLANC), ('pierre', PIERRE), ('metal', (132, 124, 112)))}
-    # le grand M de la borne, à fûts droits
-    p = Panneau(0.95, 0.85, 80, NOIR)
-    pts = ((0.13, 0.08), (0.2, 0.77), (0.33, 0.77), (0.475, 0.33), (0.62, 0.77), (0.75, 0.77), (0.82, 0.08), (0.69, 0.08), (0.65, 0.52), (0.53, 0.18), (0.42, 0.18), (0.30, 0.52), (0.26, 0.08))
-    p.d.polygon([p.P(*c) for c in pts], fill=JAUNE); r['italiens034-m'] = p.fini()
+    # la tête de la borne : le nom entier dans notre bâton, blanc cassé sur vert, entre deux filets
+    p = Panneau(0.95, 0.85, 110, VERT); p.baton(0.05, 0.9, 0.25, 0.15, NOM, CREME, e=0.19, esp=0.26)
+    for z in (0.14, 0.49): p.rect(0.07, z, 0.88, z + 0.025, CREME)
+    r['italiens034-tete'] = p.fini()
     # la carte affichée : des taches inégales (plats) et des traits de longueurs variées, sans texte
     p = Panneau(0.95, 1.2, 32, NOIR)
     for pts, c in ((((0.07, 0.86), (0.2, 1.12), (0.62, 1.08), (0.7, 0.9), (0.4, 0.8)), (228, 138, 40)), (((0.74, 0.92), (0.8, 1.06), (0.9, 0.98), (0.86, 0.86)), (184, 60, 34)),
@@ -66,7 +66,7 @@ def store(F, s0, s1, zm, zb, D, teinte_toile, joue):
 
 
 def rapide(F, s0, s1, H):
-    """Devanture sombre sous deux stores verts profonds ; la borne noire au M jaune et à la carte, dressée devant à gauche."""
+    """Devanture sombre sous deux stores verts profonds ; la borne noire au nom et à la carte, dressée devant à gauche."""
     L = s1 - s0; X = lambda f: s0 + f * L
     a(F, s0, s1, 0.0, 3.5, -0.12, 'sombre')
     a(F, s0, s1, 3.0, H, -0.02, 'pierre')
@@ -81,9 +81,9 @@ def rapide(F, s0, s1, H):
     store(F, X(0.17), X(0.585), 3.5, 2.92, 1.35, 'vert', VERT)
     store(F, X(0.6), s1 - 0.03, 3.2, 2.6, 1.2, 'vertc', VERT)
     F.mur(X(0.645), X(0.645) + 1.6, 2.29, 2.49, 1.215, 'italiens034-nom')
-    # la borne : bloc noir devant la façade, M en tête, carte dessous
+    # la borne : bloc noir devant la façade, nom en tête, carte dessous
     F.bloc(s0 + 0.05, s0 + 1.1, 0.0, 0.2, 0.0, 2.9, NOIR, 'fgdh')
-    F.mur(s0 + 0.1, s0 + 1.05, 1.98, 2.83, 0.215, 'italiens034-m')
+    F.mur(s0 + 0.1, s0 + 1.05, 1.98, 2.83, 0.215, 'italiens034-tete')
     F.mur(s0 + 0.1, s0 + 1.05, 0.55, 1.75, 0.215, 'italiens034-carte')
 
 

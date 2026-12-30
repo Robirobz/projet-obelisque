@@ -10,8 +10,8 @@ import zones_royale_facades as A
 from zones_outils import VERS_SOLEIL
 
 DOS = MA.DOS
-GRISE, GRISE_F, CHAUDE, CHAUDE_C = (220, 212, 194), (190, 183, 166), (220, 204, 172), (232, 218, 190)      # pierre du bas, son creux ; pierre des étages, ses moulures
-METAL, METAL_C, GLACE, GLACE_H, FER = (62, 66, 62), (84, 96, 86), (112, 110, 110), (142, 148, 150), (52, 52, 50)
+GRISE, GRISE_F, CHAUDE, CHAUDE_C = (228, 211, 180), (198, 184, 158), (220, 204, 172), (232, 218, 190)      # pierre du bas, son creux ; pierre des étages, ses moulures
+METAL, METAL_C, GLACE, GLACE_H, FER = (62, 66, 62), (112, 122, 114), (112, 110, 110), (142, 148, 150), (52, 52, 50)
 ARDOISE, PLOMB, CADRAN = (92, 100, 112), (176, 182, 186), (236, 234, 222)
 BLANCHE, BLANCHE_F, BRUNE, BRUNE_F, HUISSERIE = (234, 230, 220), (200, 196, 186), (186, 170, 150), (160, 145, 127), (62, 62, 60)
 CIEL = ((110, 118, 120), (134, 142, 142), (120, 129, 132), (150, 156, 152))                                  # glaces des bandeaux, un ton par panneau
@@ -27,7 +27,7 @@ class Devant:
 class Ruban:
     """Une suite de murs bout à bout, la rue à droite. `P(s, a, z)` : le point à `s` mètres du début, avancé de `a` vers la rue (angles en onglet)."""
     def __init__(self, V, FA, pts):
-        self.V, self.FA, self.v = V, FA, pts; n = len(pts); self.l = [math.dist(a, b) for a, b in zip(pts, pts[1:])]; self.s = [sum(self.l[:i]) for i in range(n)]; self.L = self.s[-1]
+        self.V, self.FA, self.v = V, FA, pts; n = len(pts); self.l = [math.dist(a, b) for a, b in zip(pts, pts[1:])]; self.s = [sum(self.l[:i]) for i in range(n)]; self.L = self.s[-1]; self.mats = {}
         self.n = [((b[1] - a[1]) / l, (a[0] - b[0]) / l) for a, b, l in zip(pts, pts[1:], self.l)]; self.m = []
         for i in range(n):
             u, w = self.n[max(0, i - 1)], self.n[min(n - 2, i)]; f = 1 / (1 + u[0] * w[0] + u[1] * w[1]); self.m.append(((u[0] + w[0]) * f, (u[1] + w[1]) * f))
@@ -41,6 +41,14 @@ class Ruban:
         if max(t) < 0.08: C[-3 * len(pts):] = [max(2, round(sum(t) / 3 * 64)) / 64] * (3 * len(pts))
 
     def seg(self, s): return next((i for i in range(len(self.l) - 1) if s < self.s[i + 1] - 1e-6), len(self.l) - 1)
+
+    def mat(self, i, z):
+        """Matière de l'atlas d'un mur : au soleil, à moins d'être à l'ombre de l'immeuble d'en face, comme son relief ; le soubassement est jugé à part."""
+        bas = z < 2.5; c = i, bas
+        if c not in self.mats:
+            n, o = self.n[i], self.V.o; x, y, z = self.P(self.s[i] + self.l[i] / 2, 0.0, 1.5 if bas else 5.7, i); soleil = n[0] * VERS_SOLEIL[0] + n[1] * VERS_SOLEIL[1] > DOS
+            self.mats[c] = self.FA.soleil if soleil and not (o is not None and Devant(o, n).a_l_ombre(x, y, z)) else self.FA.dos
+        return self.mats[c]
 
     def P(self, s, a, z, i=None):
         i = self.seg(s) if i is None else i; t = (s - self.s[i]) / self.l[i]; (x, y), (u, w), m, k = self.v[i], self.v[i + 1], self.m[i], self.m[i + 1]
@@ -59,9 +67,10 @@ class Ruban:
     def joue(self, s, vers, a0, a1, z0, z1, c, k=1.0):
         i = self.seg(s - 0.01 * vers) if vers > 0 else self.seg(s + 0.01); n = self.n[i]; self.V.plan([self.P(s, a0, z0, i), self.P(s, a1, z0, i), self.P(s, a1, z1, i), self.P(s, a0, z1, i)], c, (-n[1] * vers, n[0] * vers, 0), k)
 
-    def bloc(self, a, b, z0, z1, av, c, f='bj', k=1.0, fond=0.0):
-        """Saillie : face, dessous (b), dessus (h), joues (j)."""
-        self.bande(a, b, z0, z1, av, c, k=k)
+    def bloc(self, a, b, z0, z1, av, c, f='bj', k=1.0, fond=0.0, rang=None):
+        """Saillie : face, dessous (b), dessus (h), joues (j). `rang` (base, hauteur) : face en pierre à refends."""
+        if rang: self.appareil(a, b, z0, z1, av, *rang)
+        else: self.bande(a, b, z0, z1, av, c, k=k)
         if 'b' in f: self.bande(a, b, z0, z0, fond, c, av, 0.7 * k, -1)
         if 'h' in f: self.bande(a, b, z1, z1, fond, c, av, k, 1)
         if 'j' in f: self.joue(a, -1, fond, av, z0, z1, c, 0.95 * k); self.joue(b, 1, fond, av, z0, z1, c, 0.8 * k)
@@ -73,7 +82,7 @@ class Ruban:
 
     def atlas(self, a, b, z0, z1, av, u0, u1, v0, v1):
         for u, w, i in self.morceaux(a, b):
-            n = self.n[i]; M = self.FA.soleil if n[0] * VERS_SOLEIL[0] + n[1] * VERS_SOLEIL[1] > DOS else self.FA.dos; e = lambda s: (u0 + (u1 - u0) * (s - a) / (b - a)) / A.AL
+            n = self.n[i]; M = self.mat(i, z0); e = lambda s: (u0 + (u1 - u0) * (s - a) / (b - a)) / A.AL
             M.face([self.P(u, av, z0, i), self.P(w, av, z0, i), self.P(w, av, z1, i), self.P(u, av, z1, i)], (*n, 0), uv=[(e(u), v0 / A.AH), (e(w), v0 / A.AH), (e(w), v1 / A.AH), (e(u), v1 / A.AH)])
 
     def pierre(self, a, b, z0, z1, av=0.0):
@@ -83,12 +92,35 @@ class Ruban:
         for j in range(m):
             for q in range(n): o = (a + d * j) % 11; self.atlas(a + d * j, a + d * (j + 1), z0 + (z1 - z0) * q / n, z0 + (z1 - z0) * (q + 1) / n, av, o, o + d, MA.Z_REFEND + 0.01, MA.Z_REFEND + 1.29)
 
-    def croisee(self, a, b, z0, z1, r, k, av=0.0):
-        q = k % 17 * MA.L_CROISEE; self.atlas(a, b, z0, z1, av - r, q + 0.03, q + MA.L_CROISEE - 0.03, MA.Z_CROISEE + 0.02, MA.Z_CROISEE + 1.98)
+    def appareil(self, a, b, z0, z1, av=0.0, base=0.5, h=2.05):
+        """Pierre à refends de l'atlas en rangs calés sur `base`, chaque rang de quatre assises haut de `h` : les joints se suivent d'un morceau de mur à l'autre."""
+        if b - a < 0.02 or z1 - z0 < 0.02: return
+        v = lambda z, j: MA.Z_REFEND + 0.01 + 1.28 * (z - base - h * j) / h; j0 = math.floor((z0 - base) / h + 1e-6); m = max(1, math.ceil((b - a) / 9.0)); d = (b - a) / m
+        for j in range(j0, math.ceil((z1 - base) / h - 1e-6)):
+            u, w = max(z0, base + h * j), min(z1, base + h * (j + 1))
+            for i in range(m): o = (a + d * i) % 11; self.atlas(a + d * i, a + d * (i + 1), u, w, av, o, o + d, v(u, j), v(w, j))
+
+    def croisee(self, a, b, z0, z1, r, k, av=0.0, v0=0.02, v1=1.98):
+        """Croisée de l'atlas ; `v0`, `v1` : la part de sa hauteur gardée (0,25 : sans la traverse blanche du bas)."""
+        q = k % 17 * MA.L_CROISEE; self.atlas(a, b, z0, z1, av - r, q + 0.03, q + MA.L_CROISEE - 0.03, MA.Z_CROISEE + v0, MA.Z_CROISEE + v1)
 
     def forme(self, P, av, c, k=1.0):
         """Polygone convexe de face, [(s, z)], tenu dans un seul mur."""
         i = self.seg(sum(q[0] for q in P) / len(P)); self.face([self.P(s, av, z, i) for s, z in P], c, (*self.n[i], 0), k, av)
+
+    def tympan(self, P, av, base, h):
+        """Polygone convexe de face, tenu dans un seul mur, en pierre à refends : taillé rang par rang."""
+        def coupe(Q, z, g):
+            r = []
+            for a, b in zip(Q, Q[1:] + Q[:1]):
+                da, db = (a[1] - z) * g, (b[1] - z) * g
+                if da >= 0: r.append(a)
+                if da * db < 0: t = da / (da - db); r.append((a[0] + (b[0] - a[0]) * t, z))
+            return r
+        i = self.seg(sum(q[0] for q in P) / len(P)); n = self.n[i]; M = self.mat(i, min(q[1] for q in P)); o = min(q[0] for q in P); Z = [q[1] for q in P]
+        for j in range(math.floor((min(Z) - base) / h), math.ceil((max(Z) - base) / h)):
+            Q = coupe(coupe(list(P), base + h * j, 1), base + h * (j + 1), -1)
+            if len(Q) > 2 and max(q[1] for q in Q) - min(q[1] for q in Q) > 0.02: M.face([self.P(s, av, z, i) for s, z in Q], (*n, 0), uv=[((o % 11 + s - o) / A.AL, (MA.Z_REFEND + 0.01 + 1.28 * (z - base - h * j) / h) / A.AH) for s, z in Q])
 
     def arc(self, s, z, r, r1, av, c, a0=0.0, a1=math.pi, n=10, r0=0.0, k=1.0):
         """Anneau de face entre r et r1, d'un angle à l'autre ; `r0` : profondeur de son intrados."""
@@ -112,12 +144,13 @@ class Ruban:
 # --------------------------------------------------------------- ancien siège du Crédit lyonnais
 BAIE, RIVE = 3.18, 3.1                                                                 # travée des ailes, massif nu de chaque bout
 AVANT = (273.1, 285.9)                                                                  # avant-corps, le long du boulevard
+BAS, HAUT, CORPS = (0.5, 2.05), (2.9, 5.65 / 3), (0.0, 2.4)                              # rangs de refends : soubassement, ordre colossal, avant-corps
 PILES = (273.1, 273.95), (276.5, 277.35), (281.5, 282.3), (285.05, 285.9)              # ses quatre piles, au relevé
 
 
 def _bandeaux(R, a, b, fin=True):
     """Ce qui court d'un bout à l'autre d'une aile : socle, cordon, entablement, balustrade, corniche, comble d'ardoise et sa crête."""
-    B = R.bande; B(a, b, 0.0, 0.5, 0.1, GRISE_F); B(a, b, 2.55, 2.9, 0.16, GRISE); B(a, b, 2.9, 2.9, 0.0, GRISE, 0.16, 1.0, 1); B(a, b, 2.55, 2.55, 0.0, GRISE, 0.16, 0.7, -1)
+    B = R.bande; B(a, b, 0.0, 0.5, 0.1, GRISE_F); B(a, b, 0.5, 0.5, -0.04, GRISE_F, 0.1, 1.0, 1); B(a, b, 2.52, 2.93, 0.16, GRISE); B(a, b, 2.93, 2.93, -0.04, GRISE, 0.16, 1.0, 1); B(a, b, 2.52, 2.52, -0.04, GRISE, 0.16, 0.7, -1)
     B(a, b, 8.55, 9.55, 0.2, GRISE); B(a, b, 8.55, 8.55, -0.4, GRISE, 0.2, 0.62, -1); B(a, b, 9.55, 9.55, 0.2, GRISE, 0.55, 0.62, -1); B(a, b, 9.55, 9.95, 0.55, GRISE); B(a, b, 9.95, 9.95, 0.0, GRISE, 0.55, 1.0, 1)
     B(a, b, 9.95, 10.15, 0.45, GRISE_F); B(a, b, 10.78, 10.98, 0.47, GRISE); B(a, b, 10.98, 10.98, 0.2, GRISE, 0.47, 1.0, 1)
     B(a, b, 18.4, 19.0, 0.2, CHAUDE); B(a, b, 19.0, 19.12, 0.28, CHAUDE_C); B(a, b, 19.12, 20.1, 0.18, CHAUDE); B(a, b, 20.1, 20.1, 0.18, CHAUDE, 0.5, 0.6, -1); B(a, b, 20.1, 20.5, 0.5, CHAUDE_C, k=0.94); B(a, b, 20.5, 20.5, 0.5, CHAUDE, 0.85, 0.6, -1); B(a, b, 20.5, 21.1, 0.85, CHAUDE_C)
@@ -126,18 +159,23 @@ def _bandeaux(R, a, b, fin=True):
 
 def _travee(R, a, b, k, riche):
     """Une travée d'aile. `riche` : relief entier, sur le boulevard ; les rues de côté gardent les baies et les pilastres."""
-    m, d = (a + b) / 2, (b - a) / 2; g = 1.02; u, w = m - g, m + g; F, B = R.bloc, R.bande
-    # soubassement et sa fenêtre basse grillée
-    B(a, u, 0.5, 2.55, 0.0, GRISE); B(w, b, 0.5, 2.55, 0.0, GRISE); B(u, w, 0.5, 0.75, 0.0, GRISE); B(u, w, 2.2, 2.55, 0.0, GRISE); B(u, w, 0.75, 2.2, -0.2, METAL)
+    m, d = (a + b) / 2, (b - a) / 2; g = 1.02; u, w = m - g, m + g; F, B = R.bloc, R.bande; pr = 0.34 if riche else 0.22
+    # soubassement à refends et sa fenêtre basse : deux croisées au fond d'un tableau, chambranle et appui en saillie, grille
+    for x, y, z0, z1 in ((a, u, 0.5, 2.55), (w, b, 0.5, 2.55), (u, w, 0.5, 0.8), (u, w, 2.2, 2.55)): R.appareil(x, y, z0, z1, 0.0, *BAS)
+    for x, y, q in ((u, m, 0), (m, w, 7)): R.croisee(x, y, 0.8, 2.2, pr, k * 3 + q, v0=0.25)
+    R.creux(u, w, 0.8, 2.2, pr, GRISE, appui=riche)
     # ordre colossal : grande baie de métal sombre sur deux niveaux, allège au milieu
-    B(a, u, 2.9, 8.55, 0.0, GRISE); B(w, b, 2.9, 8.55, 0.0, GRISE); r = -0.4
-    B(u, w, 2.9, 5.35, r, GLACE); B(u, w, 5.35, 6.25, r + 0.08, METAL_C); B(u, w, 6.25, 8.55, r, GLACE_H, k=0.92)
-    for x in (u + 0.06, m - 0.36, m + 0.36, w - 0.06) if riche else (m - 0.36, m + 0.36): B(x - 0.05, x + 0.05, 2.9, 8.55, r + 0.1, METAL)
-    for z in (2.9, 5.27, 6.21) + ((4.5, 7.75) if riche else ()): B(u, w, z, z + 0.1, r + 0.1, METAL)
+    R.appareil(a, u, 2.9, 8.55, 0.0, *HAUT); R.appareil(w, b, 2.9, 8.55, 0.0, *HAUT); r = -0.4
+    for z0, z1, q in ((2.9, 5.35, 2), (6.25, 8.55, 9)): R.croisee(u, m, z0, z1, -r, k * 5 + q, v0=0.25); R.croisee(m, w, z0, z1, -r, k * 5 + q + 4, v0=0.25)
+    B(u, w, 5.35, 6.25, r + 0.08, METAL_C)
+    for x, e in ((u + 0.05, 0.07), (m - 0.51, 0.045), (m, 0.09), (m + 0.51, 0.045), (w - 0.05, 0.07)) if riche else ((m, 0.09),): B(max(u, x - e), min(w, x + e), 2.9, 8.55, r + 0.1, METAL)
+    for z in (2.9, 5.27, 6.21) + ((3.74, 7.04) if riche else ()): B(u, w, z, z + 0.1, r + 0.1, METAL)
     for x, v, q in ((u, 1, 0.66), (w, -1, 0.9)): R.joue(x, v, r, 0.0, 2.9, 8.55, GRISE, q)
     if riche:
-        for x in (u + 0.35, m, w - 0.35): B(x - 0.03, x + 0.03, 0.75, 2.2, -0.1, FER)
-        R.creux(u, w, 0.75, 2.2, 0.2, GRISE)
+        for x, y in ((u - 0.17, u), (w, w + 0.17)): F(x, y, 0.8, 2.37, 0.05, GRISE, 'j')
+        F(u, w, 2.2, 2.37, 0.05, GRISE, 'b'); F(u - 0.24, w + 0.24, 0.66, 0.8, 0.12, GRISE, 'bhj')
+        for j in range(7): x = u + 2 * g * (j + 0.5) / 7; B(x - 0.02, x + 0.02, 0.8, 2.2, -0.08, FER)
+        for z in (1.02, 1.94): B(u, w, z, z + 0.035, -0.07, FER)
         for j in range(5): x = a + 0.66 + (b - a - 1.32) * j / 4; B(x - 0.075, x + 0.075, 10.15, 10.78, 0.4, GRISE)
     # deux étages de croisées
     for z0, z1, l in ((11.0, 13.75, 0.72), (15.0, 17.35, 0.62)):
@@ -160,15 +198,15 @@ def _travee(R, a, b, k, riche):
 
 
 def _pilastre(R, s, riche):
-    F = R.bloc; F(s - 0.44, s + 0.44, 2.9, 8.55, 0.2, GRISE, 'j'); F(s - 0.3, s + 0.3, 11.0, 18.4, 0.18, CHAUDE_C, 'j')
-    if riche: F(s - 0.52, s + 0.52, 2.9, 3.35, 0.28, GRISE, 'h'); F(s - 0.52, s + 0.52, 8.05, 8.55, 0.3, GRISE); F(s - 0.5, s + 0.5, 9.95, 10.98, 0.5, GRISE, 'j'); F(s - 0.38, s + 0.38, 17.7, 18.4, 0.3, CHAUDE_C)
+    F = R.bloc; F(s - 0.44, s + 0.44, 2.9, 8.55, 0.2, GRISE, 'j', rang=HAUT); F(s - 0.3, s + 0.3, 11.0, 18.4, 0.18, CHAUDE_C, 'j')
+    if riche: F(s - 0.52, s + 0.52, 2.9, 3.35, 0.28, GRISE, 'bh'); F(s - 0.52, s + 0.52, 8.05, 8.55, 0.3, GRISE); F(s - 0.5, s + 0.5, 9.95, 10.98, 0.5, GRISE, 'j'); F(s - 0.38, s + 0.38, 17.7, 18.4, 0.3, CHAUDE_C)
 
 
 def _aile(R, a, b, riche, rives=(0.0, 0.0)):
     """Une aile de `a` à `b`, en travées égales entre deux rives nues."""
     u, w = a + rives[0], b - rives[1]; n = max(1, round((w - u) / BAIE)); d = (w - u) / n
     for x, y in ((a, u), (w, b)):
-        if y - x > 0.05: R.bande(x, y, 0.5, 2.55, 0.0, GRISE); R.bande(x, y, 2.9, 8.55, 0.2, GRISE); R.pierre(x, y, 10.0, 18.4, 0.05)
+        if y - x > 0.05: R.appareil(x, y, 0.5, 2.55, 0.0, *BAS); R.appareil(x, y, 2.9, 8.55, 0.2, *HAUT); R.pierre(x, y, 10.0, 18.4, 0.05)
     for j in range(n): _travee(R, u + d * j, u + d * (j + 1), j + round(a), riche)
     for j in range(n + 1): _pilastre(R, min(max(u + d * j, a + 0.55), b - 0.55), riche)
 
@@ -179,29 +217,29 @@ def _avant_corps(R, Y):
     cotes = ((P[0][1], P[1][0]), (P[2][1], P[3][0])); ca, cb = P[1][1], P[2][0]; c0 = (ca + cb) / 2; ray = 1.72
     def baie(z0, zs, zh, fond, c, pierre, prof):
         """La baie centrale en plein cintre : son mur, son intrados, son fond."""
-        for x, y in ((ca, c0 - ray), (c0 + ray, cb)): B(x, y, z0, zh, 0.0, c)
+        for x, y in ((ca, c0 - ray), (c0 + ray, cb)): R.appareil(x, y, z0, zh, 0.0, *CORPS) if z0 < 1 else B(x, y, z0, zh, 0.0, c)
         q = [(c0 - ray * math.cos(math.pi * j / 10), zs + ray * math.sin(math.pi * j / 10)) for j in range(11)]
-        for u, w in zip(q, q[1:]): R.forme([u, w, (w[0], zh), (u[0], zh)], 0.0, c)
+        for u, w in zip(q, q[1:]): P_ = [u, w, (w[0], zh), (u[0], zh)]; R.tympan(P_, 0.0, *CORPS) if z0 < 1 else R.forme(P_, 0.0, c)
         R.arc(c0, zs, ray, ray + 0.3, 0.1, pierre, n=10, r0=prof + 0.1); R.joue(c0 - ray, 1, -prof, 0.1, z0, zs, c, 0.66); R.joue(c0 + ray, -1, -prof, 0.1, z0, zs, c, 0.9)
         R.forme(q, -prof, fond)
     # --- rez-de-chaussée : grande porte cintrée, deux portes droites sous un œil
     baie(0.0, 6.0, 9.6, GLACE, GRISE, GRISE, 0.5); B(c0 - ray, c0 + ray, 0.0, 5.7, -0.5, METAL_C); B(c0 - ray, c0 + ray, 5.7, 6.05, -0.38, METAL)
     for j in range(5): x = c0 - ray + 2 * ray * j / 4; B(max(c0 - ray, x - 0.07), min(c0 + ray, x + 0.07), 0.0, 5.7, -0.4, METAL)
-    for j in range(4): x = c0 - ray + 2 * ray * (j + 0.5) / 4; B(x - 0.27, x + 0.27, 1.1, 3.6, -0.44, GLACE); B(x - 0.27, x + 0.27, 3.95, 5.4, -0.44, GLACE_H, k=0.8)
+    for x, q in ((c0 - ray, 3), (c0, 11)): R.croisee(x, x + ray, 1.1, 3.6, 0.44, q, v0=0.25); R.croisee(x, x + ray, 3.95, 5.4, 0.44, q + 2, v0=0.9)
     for j in range(1, 6): t = math.pi * j / 6; u, w = (c0 - ray * math.cos(t), 6.0 + ray * math.sin(t)), (-math.sin(t) * 0.05, -math.cos(t) * 0.05); R.forme([(c0 + w[0], 6.0 + abs(w[1])), (u[0] + w[0], u[1] + w[1]), (u[0] - w[0], u[1] - w[1]), (c0 - w[0], 6.0 + abs(w[1]))], -0.42, METAL)
     R.arc(c0, 6.0, 0.7, 0.82, -0.42, METAL, n=8)
     for x, y in cotes:
-        s = (x + y) / 2; l = 0.82; B(x, s - l, 0.0, 9.6, 0.0, GRISE); B(s + l, y, 0.0, 9.6, 0.0, GRISE); B(s - l, s + l, 5.0, 9.6, 0.0, GRISE); R.creux(s - l, s + l, 0.0, 5.0, 0.45, GRISE, appui=False); B(s - l, s + l, 0.0, 5.0, -0.45, METAL_C)
-        for v in (-1, 1): B(s + v * 0.4 - 0.26, s + v * 0.4 + 0.26, 1.1, 3.5, -0.4, GLACE)
-        B(s - l, s + l, 3.8, 4.0, -0.36, METAL); B(s - 0.66, s + 0.66, 4.1, 4.85, -0.4, GLACE_H, k=0.8); F(s - l - 0.25, s + l + 0.25, 5.2, 5.5, 0.28, GRISE); R.disque(s, 7.15, 0.58, 0.02, GLACE); R.arc(s, 7.15, 0.55, 0.85, 0.12, GRISE, 0.0, 2 * math.pi, 12)
-    for u, w in P: F(u, w, 0.0, 8.2, 0.38, GRISE, 'j'); F(u - 0.06, w + 0.06, 0.0, 0.7, 0.42, GRISE_F, 'hj'); F(u - 0.05, w + 0.05, 8.2, 8.7, 0.5, GRISE); F(u + 0.08, w - 0.08, 8.7, 9.7, 0.95, GRISE, 'j'); B(u + 0.08, w - 0.08, 8.7, 8.7, 0.38, GRISE, 0.95, 0.6, -1)
+        s = (x + y) / 2; l = 0.82; [R.appareil(u, w, z, 9.6, 0.0, *CORPS) for u, w, z in ((x, s - l, 0.0), (s + l, y, 0.0), (s - l, s + l, 5.0))]; R.creux(s - l, s + l, 0.0, 5.0, 0.45, GRISE, appui=False); B(s - l, s + l, 0.0, 5.0, -0.45, METAL_C)
+        R.croisee(s - 0.7, s + 0.7, 1.1, 3.5, 0.4, round(s) * 3, v0=0.25); B(s - 0.08, s + 0.08, 1.1, 3.8, -0.36, METAL)
+        B(s - l, s + l, 3.8, 4.0, -0.36, METAL); R.croisee(s - 0.7, s + 0.7, 4.1, 4.9, 0.4, round(s) * 3 + 5, v0=1.2); F(s - l - 0.25, s + l + 0.25, 5.2, 5.5, 0.28, GRISE); R.disque(s, 7.15, 0.58, 0.02, GLACE); R.arc(s, 7.15, 0.55, 0.85, 0.12, GRISE, 0.0, 2 * math.pi, 12)
+    for u, w in P: F(u, w, 0.0, 8.2, 0.38, GRISE, 'j', rang=CORPS); F(u - 0.06, w + 0.06, 0.0, 0.7, 0.42, GRISE_F, 'hj'); F(u - 0.05, w + 0.05, 8.2, 8.7, 0.5, GRISE); F(u + 0.08, w - 0.08, 8.7, 9.7, 0.95, GRISE, 'j'); B(u + 0.08, w - 0.08, 8.7, 8.7, 0.38, GRISE, 0.95, 0.6, -1)
     # --- bandeau (nu : le nom gravé n'est pas repris), balcon et balustrade
     F(a - 0.1, b + 0.1, 9.6, 10.85, 1.0, GRISE); F(a - 0.2, b + 0.2, 10.85, 11.15, 1.2, GRISE, 'bhj')
     F(a, b, 11.15, 11.3, 1.05, GRISE_F, 'j'); F(a, b, 11.95, 12.15, 1.08, GRISE, 'hj', fond=0.8)
     for u, w in P: F(u, w, 11.15, 12.15, 1.12, GRISE, 'j', fond=0.8)
     for x, y in (*cotes, (ca, cb)): n = round((y - x) / 0.42); [B(x + (y - x) * (j + 0.5) / n - 0.08, x + (y - x) * (j + 0.5) / n + 0.08, 11.3, 11.95, 1.0, GRISE) for j in range(n)]
     # --- étage noble : grande baie cintrée entre deux baies droites sous un œil
-    baie(11.15, 16.65, 19.2, GLACE_H, CHAUDE, CHAUDE_C, 0.5); B(c0 - ray, c0 + ray, 11.15, 16.65, -0.5, GLACE)
+    baie(11.15, 16.65, 19.2, GLACE_H, CHAUDE, CHAUDE_C, 0.5); [R.croisee(c0 + x, c0 + y, z0, z1, 0.5, q, v0=0.25) for x, y, q in ((-ray, -0.62, 1), (-0.62, 0.62, 6), (0.62, ray, 12)) for z0, z1 in ((11.15, 13.95), (13.95, 16.65))]
     for x in (c0 - 0.62, c0 + 0.62): B(x - 0.07, x + 0.07, 11.15, 18.2, -0.42, METAL)
     for z in (13.9, 16.55): B(c0 - ray, c0 + ray, z, z + 0.18, -0.4, METAL)
     for x, y in cotes:
@@ -242,6 +280,8 @@ def lyonnais(R):
     _aile(R, 0.0, s[1], False)
     for i in (1, 2, 3): _aile(R, s[i], s[i + 1], True)
     _aile(R, s[4], a, True, (RIVE, 0.0)); _aile(R, b, s[5], True, (0.0, RIVE)); _aile(R, s[5], R.L, False, (1.2, 0.0)); _avant_corps(R, Y)
+    # une chaîne de pierre en saillie ferme chaque bout, dans les rues de côté : la façade du voisin bute contre elle, et non au nu de l'aile
+    for a, b in ((0.0, 0.42), (R.L - 0.42, R.L)): [R.bloc(a, b, z0, z1, av, c, 'bj', rang=q) for z0, z1, av, c, q in ((0.5, 2.55, 0.12, GRISE, BAS), (2.9, 8.55, 0.24, GRISE, HAUT), (10.0, 18.4, 0.28, CHAUDE, (10.0, 2.1)))]
 
 
 # --------------------------------------------------------------- Palais Berlitz

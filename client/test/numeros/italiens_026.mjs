@@ -25,9 +25,10 @@ export const essais = ({ it, expect, lancer, tenir }) => {
       expect(coffres.length).toBe(cle === 'ita26-cafe' ? 1 : 0);
       if (cle === 'ita26-cafe') expect(coffres[0][0]).toBeLessThanOrEqual(0.1);
       if (cle === 'ita26-restaurant') {
-        // les globes et le bandeau à lettres floues remplacent les lampes jaunes en rectangles
-        expect(fonds).toEqual(expect.arrayContaining(['italiens026-globe', 'italiens026-cartouche', 'italiens026-vif']));
+        // les globes remplacent les lampes jaunes en rectangles ; T940 : plus de lettres floues sur la pierre
+        expect(fonds).toEqual(expect.arrayContaining(['italiens026-globe', 'italiens026-vif']));
         expect(fonds).not.toContain('italiens026-lueur');
+        expect(fonds).not.toContain('italiens026-cartouche');
         const [, , , z0, z1] = noms[0]; expect(z1 - z0).toBeGreaterThanOrEqual(0.4);
       }
       expect(tri).toBeLessThanOrEqual(200);
