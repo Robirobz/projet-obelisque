@@ -1,4 +1,4 @@
-"""107, rue Saint-Lazare (lieu `havre`, T776). Aucune photo de ces deux fronts : les panoramas Panoramax les plus proches sont à 41 m et les
+"""107, rue Saint-Lazare (lieu `havre`, T971). Aucune photo de ces deux fronts : les panoramas Panoramax les plus proches sont à 41 m et les
 montrent de trop biais. Devantures sobres de leur métier. Mètres depuis le bord gauche vu de la rue et depuis le trottoir.
 
 Dr. Martiens (`marteau`), chaussures : à confirmer (charte de la marque et relevé, non vue)

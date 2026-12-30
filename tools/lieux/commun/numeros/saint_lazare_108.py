@@ -1,4 +1,4 @@
-"""108-110, rue Saint-Lazare : les quatre commerces des arcades de l'hôtel (lieu `havre`, T776). `qui_est_la.py` : Grande Pharmacie Bailly et Le Pain Quotidien à dessiner
+"""108-110, rue Saint-Lazare : les quatre commerces des arcades de l'hôtel (lieu `havre`, T971). `qui_est_la.py` : Grande Pharmacie Bailly et Le Pain Quotidien à dessiner
 (OpenStreetMap, 16 oct. 2026) ; Quai 108 et Drinks&Co « à confirmer » (absents d'OpenStreetMap, vus en photo). Photos Panoramax regardées seulement :
 23 juil. et 13 août 2025 (pharmacie, Quai 108, Drinks&Co), 18 mai 2018 (Le Pain Quotidien ; celles de 2025 montrent des bannes sombres à cet endroit : à confirmer).
 La glace et la salle de l'hôtel restent : on ne dessine que ce qui est devant. `F.arches` : le vide de 3 m de chaque arcade.

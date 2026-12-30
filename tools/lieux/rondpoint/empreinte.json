@@ -1,6 +1,6 @@
 {
  "paquet": {
-  "version": 13,
+  "version": 16,
   "constructeur": "rondpoint",
   "releve": {
    "bbox": [
@@ -213,6 +213,16 @@
     ]
    ],
    "arbres_haut": 15.5,
+   "arbres_tailles": {
+    "bas": 5.0,
+    "haut": 14.6,
+    "demi": 2.9
+   },
+   "allees": [
+    7.5,
+    7.5,
+    17.0
+   ],
    "herbe": [
     136,
     152,
@@ -329,8 +339,28 @@
       ]
      ]
     }
+   },
+   "caches": {
+    "creux": [
+     "loin-",
+     "porte",
+     "repli-"
+    ],
+    "vus_de": [
+     "champs",
+     "elysees"
+    ],
+    "epreuve": [
+     80000,
+     5,
+     8
+    ],
+    "dessin": {
+     "SEUIL": 2
+    },
+    "fines": 0.15
    }
   }
  },
- "sha256": "e877347d37e6348c2698b06bb7b4e0b2d4811b40838c23d5fbf7d6d29c2befa6"
+ "sha256": "fc2359e42230d907258698f23bd5230305e1f6b3edc45979abba852d982f38f1"
 }

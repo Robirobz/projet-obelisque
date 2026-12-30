@@ -1,4 +1,4 @@
-"""101, rue Saint-Lazare (lieu `havre`, T776). Vu sur les photos Panoramax du 13 août et du 23 juillet 2025, regardées seulement.
+"""101, rue Saint-Lazare (lieu `havre`, T971). Vu sur les photos Panoramax du 13 août et du 23 juillet 2025, regardées seulement.
 Mètres depuis le bord gauche vu de la rue et depuis le trottoir.
 
 Flan's, à gauche (`flambelle`) : la brasserie de tartes flambées

@@ -1,4 +1,4 @@
-"""102, rue Saint-Lazare (lieu `havre`, T776). Le restaurant de tacos a ouvert le 16 septembre 2025 (Sirene), à la place d'un coiffeur fermé ;
+"""102, rue Saint-Lazare (lieu `havre`, T971). Le restaurant de tacos a ouvert le 16 septembre 2025 (Sirene), à la place d'un coiffeur fermé ;
 les photos Panoramax les plus récentes (13 août 2025) sont antérieures : devanture sobre de son métier, rien de l'ancien. Place réservée de 3,4 m.
 Mètres depuis le bord gauche vu de la rue et depuis le trottoir.
 

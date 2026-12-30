@@ -1,4 +1,4 @@
-"""1, rue du Havre (lieu `havre`, T776). Vu sur les photos Panoramax du 15 octobre 2026, regardées seulement.
+"""1, rue du Havre (lieu `havre`, T971). Vu sur les photos Panoramax du 15 octobre 2026, regardées seulement.
 Mètres depuis le bord gauche vu de la rue et depuis le trottoir.
 
 Banque, à l'angle (`banque`) : SG

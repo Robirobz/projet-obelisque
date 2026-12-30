@@ -1,4 +1,4 @@
-"""104, rue Saint-Lazare (lieu `havre`, T776). Vu sur les photos Panoramax du 17 juillet 2024, du 23 juillet et du 13 août 2025, regardées seulement.
+"""104, rue Saint-Lazare (lieu `havre`, T971). Vu sur les photos Panoramax du 17 juillet 2024, du 23 juillet et du 13 août 2025, regardées seulement.
 Mètres depuis le bord gauche vu de la rue (l'ouest) et depuis le trottoir.
 
 Café Le Saint-Lazare (`buffet`)

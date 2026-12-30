@@ -1,4 +1,4 @@
-"""11, rue du Havre (lieu `havre`, T776). `qui_est_la.py` : « dessiner » (OpenStreetMap du 16 juil. 2026, même enseigne sur la photo). Photos Panoramax du 15 oct. 2026, regardées seulement.
+"""11, rue du Havre (lieu `havre`, T971). `qui_est_la.py` : « dessiner » (OpenStreetMap du 16 juil. 2026, même enseigne sur la photo). Photos Panoramax du 15 oct. 2026, regardées seulement.
 
 calendule (le jeu dit « Nina Kendoza »)
   police : bas de casse géométrique maigre, rond (o, d, e, a en cercles), noir, au milieu du bandeau, moitié de la largeur du front ; « PARIS » en petites capitales espacées dessous
@@ -7,7 +7,7 @@ calendule (le jeu dit « Nina Kendoza »)
   enseigne sur la rue : carré blanc à chant sombre, au-dessus de la devanture, à gauche
   signes distinctifs : deux projecteurs noirs au bout d'un bras, en avant du haut du bandeau, store roulé gris vert en haut de la vitrine de gauche, petit boîtier en haut du pilier de droite
 
-Intérieur refait à la demande (retouche T776) : fond brun uni, deux mannequins à droite, des vêtements pendus à gauche, rien derrière la porte.
+Intérieur refait à la demande (retouche T971) : fond brun uni, deux mannequins à droite, des vêtements pendus à gauche, rien derrière la porte.
 
 L'enseigne en potence porte le nom sur deux lignes (sur la photo, une ligne trop fine pour se lire)."""
 import math
@@ -69,7 +69,7 @@ def calendule(F, s0, s1, H):
     prof = BO.PROF[BO.BOUTIQUES['calendule']['rang']]
     a, b = s0 + 0.2, s1 - 0.42; m = (a + b) / 2; zc = H - 0.24                        # entre les piliers ; pied de la corniche
     aplat(F, s0, a, 0.0, zc, 0.06, 'havre011-blanc'); aplat(F, b, s1, 0.0, zc, 0.06, 'havre011-blanc')
-    F.boite(a, b, ZS, ZP, prof, 'havre011-brun', (84, 62, 46), (72, 52, 38)); F.verre(a, b, ZS, ZP, 0.0, True, prof)     # fond brun uni (retouche T776)
+    F.boite(a, b, ZS, ZP, prof, 'havre011-brun', (84, 62, 46), (72, 52, 38)); F.verre(a, b, ZS, ZP, 0.0, True, prof)     # fond brun uni (retouche T971)
     l = b - a; x1, x2 = a + 0.34 * l, a + 0.66 * l                                    # vitrine, porte à deux vantaux, vitrine
     for x, c, bas in ((a + 0.4, VESTE, 1.1), (a + 0.95, KAKI, 0.65), (a + 1.5, BEIGE, 1.0)):   # pendus à gauche ; rien derrière la porte
         if c != KAKI: F.bloc(x - 0.2, x + 0.2, -0.34, -0.3, ZP - 0.62, ZP - 0.47, c, 'f')

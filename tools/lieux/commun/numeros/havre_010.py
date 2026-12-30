@@ -1,4 +1,4 @@
-"""10, rue du Havre (lieu `havre`, T776) : un seul commerce à vitrine (le Photomaton d'OpenStreetMap, une cabine, n'a pas de devanture).
+"""10, rue du Havre (lieu `havre`, T971) : un seul commerce à vitrine (le Photomaton d'OpenStreetMap, une cabine, n'a pas de devanture).
 Vu sur les photos Panoramax du 15 octobre 2026, regardées seulement. Mètres depuis le bord gauche vu de la rue et depuis le trottoir.
 
 Frying Tiger (`lynx`) : bazar

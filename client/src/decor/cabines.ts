@@ -9,6 +9,7 @@ import { CABINE_DEMI as W, CABINE_H, COURSE, GIVREE, SECRETE, TOUTES_CABINES } f
 import { box, colored, cyl, rng, vcFlat, type Part } from './outils';
 import type { Decor } from './contexte';
 import { ecrireBloc } from './fusion';
+import { creerFeuille } from './feuille-records';
 
 const COQUES = [0x1d3566, 0x2a9bb0, 0x2593a8, 0xe6e8e4, 0x1a2f5c, 0xd9822b];   // une teinte par cabine (la dernière, orange chantier : le Grand Prix) ; la cabine du passage : turquoise
 const POUSSIERE = 0xb8a98a;
@@ -124,6 +125,8 @@ export function cabines(d: Decor): void {
   const v = { ecrire() {} };
   if (damier) { const corps = new THREE.Mesh(course!, vcFlat); corps.name = 'gp-cabine'; cab.add(corps); cab.visible = false; }
   else d.fondre('mobilier-fixe', gond, { garde: true, pose: (h, o) => { v.ecrire = () => ecrireBloc(h, o, gond.geometry, gond.matrixWorld); } });
+  // T775 : la feuille des records, scotchée au dos (celui de la cabine de Noël est à l'ombre, l'autre au soleil)
+  if (i !== SECRETE) cab.add(creerFeuille(i, damier ? 0.036 : -0.027, damier ? 1 : -1, damier ? 0.9 : 2.4));
   // Lueur : fine bande sous la porte et halo au sol devant elle (arc-en-ciel, givre ou damier), additives, hors tonalité
   const lg: THREE.BufferGeometry[] = [];
   const bande = new THREE.PlaneGeometry(PORTE_L, SEUIL - 0.02, damier ? 9 : 1, damier ? 2 : 1).rotateY(Math.PI / 2).translate(W + 0.045, SEUIL / 2, 0);

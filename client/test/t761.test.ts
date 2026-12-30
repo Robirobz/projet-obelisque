@@ -27,6 +27,7 @@ vi.mock('../src/decor/devant', () => ({ inscrire: rien }));
 vi.mock('../src/personnages/lampes', () => ({ lampesNoel: rien, lampesNuit: rien }));
 vi.mock('../src/decor/noel', () => ({ basculerNoel: rien, preparerNoel: rien }));
 vi.mock('../src/jeu/noel', () => ({ entrerNoel: rien, sortirNoel: rien }));
+vi.mock('../src/jeu/feuilles', () => ({ pasFeuilles: rien }));
 vi.mock('../src/audio', () => ({ grondement: rien, thud: rien }));
 
 const { changerMonde, enPassage, stepPassage } = await import('../src/jeu/passage');

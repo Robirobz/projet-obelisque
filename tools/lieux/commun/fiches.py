@@ -70,7 +70,18 @@ def noms_pres(nom, fiche):
 
 def metiers():
     """T741 : {métier : version, empreinte et poids de son paquet}, commun à tous les lieux."""
-    return json.load(open(METIERS, encoding='utf-8'))
+    return {n: m for n, m in json.load(open(METIERS, encoding='utf-8')).items() if n != '//'}
+
+
+def ecrire_metiers(tous):
+    """T776 : une ligne par métier, chacune finie par une virgule : deux métiers ajoutés en parallèle se fusionnent par union (.gitattributes)."""
+    lignes = ''.join(' %s: %s,\n' % (json.dumps(n), json.dumps(m, ensure_ascii=False)) for n, m in sorted(tous.items()))
+    ecrire(METIERS, '{\n' + lignes + ' "//": "une ligne par métier (lieu.py --metier)"\n}\n')
+
+
+def modules_metiers():
+    """T776 : les métiers qui ont leur module, cuits ou pas encore : aucune liste à tenir."""
+    return sorted(os.path.basename(f)[len('metier_'):-3] for f in glob.glob(os.path.join(LIEUX, 'commun', 'metier_*.py')))
 
 
 def nom_metier(m, version): return 'metier-%s-v%d.txt' % (m, version)

@@ -1,4 +1,4 @@
-"""111, rue Saint-Lazare (lieu `havre`, T776) : la brasserie Garnier, petit indépendant, sous son vrai nom.
+"""111, rue Saint-Lazare (lieu `havre`, T971) : la brasserie Garnier, petit indépendant, sous son vrai nom.
 Vu, regardé seulement, sur Panoramax : 18 mai 2018 (la seule date). Mètres depuis le bord gauche vu de la rue et depuis le trottoir.
 
 Garnier (`garnier`)

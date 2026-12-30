@@ -1,4 +1,4 @@
-"""43, rue Pasquier, à l'angle de la rue Saint-Lazare (lieux `havre` et `pepiniere`, T776). `qui_est_la.py` : « dessiner » (OpenStreetMap du 23 juin 2025,
+"""43, rue Pasquier, à l'angle de la rue Saint-Lazare (lieux `havre` et `pepiniere`, T971). `qui_est_la.py` : « dessiner » (OpenStreetMap du 23 juin 2025,
 photo du 1er juillet 2025). Allure : photos Panoramax du 23 juillet 2025 et de 2024, regardées seulement.
 
 starbrick (le jeu dit « Starbocks », marque de `commerces.md`)

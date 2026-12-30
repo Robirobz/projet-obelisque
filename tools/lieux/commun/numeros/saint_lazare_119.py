@@ -1,4 +1,4 @@
-"""119, rue Saint-Lazare (lieu `havre`, T776) : la restauration rapide, sous son nom de jeu (`docs/lieux/commerces.md`).
+"""119, rue Saint-Lazare (lieu `havre`, T971) : la restauration rapide, sous son nom de jeu (`docs/lieux/commerces.md`).
 Vu, regardé seulement, sur Panoramax : 15 octobre 2025 (de près, le soir), 13 août 2025 (de la chaussée), 18 mai 2018. Mètres depuis le bord gauche vu de la rue et depuis le trottoir.
 
 McDonard's (`mcdonard`)

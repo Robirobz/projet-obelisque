@@ -137,3 +137,7 @@ En voiture, on se fracassait sur la barrière du bout de la rue Scribe, où l'on
 - **B935, arrêts sans dessin.** Une borne dans l'angle de la terrasse et un potelet au coin de la rue Scribe (`bornes`, `fiche.md`) : 0 case dans les deux lieux, les deux exceptions sont retirées.
 - **Écarts des paquets.** `garnier` v9 et `opera` v11 rebâtis sans changement sont identiques à l'octet : l'écart vu par T720b ne se reproduit plus. Rebâtir l'un après l'autre (`opera`, `garnier`, `opera`) : en parallèle, les vues `repli-*` sortent d'un paquet à moitié refait.
 - **Essais** : `client/test/t729-opera.test.mjs` (perron, vitres, banque), `t625-raccord.test.mjs` (distance où `opera` revient à l'image).
+
+## T854 : le pan de la place Diaghilev (29 déc.)
+
+La vue lointaine de la rue La Fayette que dessine `opera` barrait la place ; `opera` v15 en rend le bout à `garnier` (`opera.md`, « T854 »). `garnier` n'est pas rebâti. Ne pas ajouter `loin-fayette-volumes` à son `remplace` : la rue manquerait au loin.

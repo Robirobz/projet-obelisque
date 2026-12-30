@@ -1,4 +1,4 @@
-"""13, rue du Havre et 13, place du Havre (lieu `havre`, T776) : une seule boutique d'angle, deux faces, d'après `qui_est_la.py`, sous son nom de jeu.
+"""13, rue du Havre et 13, place du Havre (lieu `havre`, T971) : une seule boutique d'angle, deux faces, d'après `qui_est_la.py`, sous son nom de jeu.
 Vu, regardé seulement, sur Panoramax : 15 octobre 2026, de la chaussée, à 18 et 25 m.
 
 Morgon (`morganelle`), habillement

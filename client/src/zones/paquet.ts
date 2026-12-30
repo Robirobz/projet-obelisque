@@ -23,7 +23,7 @@ export interface VieZone { gens: number[][]; garees: number[][]; mobilier: (stri
 /** `large` : largeur des copies d'arbres rapportée à leur échelle (1 : l'arbre de la place ; moins : un arbre d'alignement, plus élancé). */
 /** T282 : teintes d'un lot de copies d'arbres (multiplient la couleur d'instance) : `voute` le dessous du houppier, `bois` le tronc et les branches. */
 export interface TeinteArbre { voute?: [number, number, number]; bois?: [number, number, number] }
-export interface InstZone { nom: string; modele: string; mat?: string; ombre: boolean; large?: number; teinte?: TeinteArbre; poses: Float32Array; /** T271 : modèles pris au-delà de telles distances (m) du joueur, du plus proche au plus lointain. T283 : un dernier niveau sans nom est la portée des copies. */ niveaux: [string, number][];
+export interface InstZone { nom: string; modele: string; mat?: string; ombre: boolean; large?: number; /** T825 : inclinaison la plus forte d'un arbre du lot (m par m de haut) */ penche?: number; teinte?: TeinteArbre; poses: Float32Array; /** T271 : modèles pris au-delà de telles distances (m) du joueur, du plus proche au plus lointain. T283 : un dernier niveau sans nom est la portée des copies. */ niveaux: [string, number][];
   /** T283 : clarté tirée par copie entre ces deux bornes (multiplie la couleur du modèle), avec un peu de chaud ou de froid. */ tons?: [number, number] }
 export const POSE = 5;
 export const MODELES_PLACE = ['arbre', 'arbre-loin'];
@@ -41,9 +41,9 @@ export interface PaquetZone { /** T741 : devanture proche dont le dedans est au 
 interface Doc {
   metier?: { nom: string; version: number }; pieces?: PosePiece[];
   v: number; nom: string; version: number; source: string; vie: VieZone;
-  sim: { aire: number[][]; solides: { x: number; y: number; hw: number; hh: number; tag: string; z: number; ca?: number; sa?: number }[]; trottoirs: [number, number][][] };
+  sim: { aire: number[][]; solides: { x: number; y: number; hw: number; hh: number; tag: string; z: number; ca?: number; sa?: number; rv?: number }[]; trottoirs: [number, number][][] };
   tex: { nom: string; l: number; h: number; c: number; o: [number, number]; rep: number; plans?: number; aniso: number; srgb: number; type: string }[]; mats: MatZone[];
-  inst?: { nom: string; modele: string; mat?: string; ombre?: number; large?: number; teinte?: TeinteArbre; tons?: [number, number]; niveaux?: [string, number][]; poses: [number, number] }[];
+  inst?: { nom: string; modele: string; mat?: string; ombre?: number; large?: number; penche?: number; teinte?: TeinteArbre; tons?: [number, number]; niveaux?: [string, number][]; poses: [number, number] }[];
   mailles: { modele?: boolean; plans?: number; portee?: number; coupes?: [string, number][]; nom: string; mat: string; att: Record<string, [number, number, number]>; idx: [number, number]; u32: boolean; tri: number; ombre: number; ordre: number }[];
 }
 
@@ -86,7 +86,7 @@ export function lirePaquet(brut: Uint8Array, cat: Pick<ZoneCat, 'nom' | 'version
   });
   const inst = (doc.inst ?? []).map((d): InstZone => {
     if (d.poses[1] % POSE || !(MODELES_PLACE.includes(d.modele) || [d.modele, ...(d.niveaux ?? []).map(v => v[0])].every((n, k, l) => (n === '' && k > 0 && k === l.length - 1) || mailles.some(m => m.modele && m.nom === n)))) throw new Error(`paquet de zone : instances ${d.nom}`);
-    return { nom: d.nom, modele: d.modele, mat: d.mat, ombre: !!d.ombre, large: d.large, teinte: d.teinte, poses: f32(d.poses), niveaux: d.niveaux ?? [], tons: d.tons };
+    return { nom: d.nom, modele: d.modele, mat: d.mat, ombre: !!d.ombre, large: d.large, penche: d.penche, teinte: d.teinte, poses: f32(d.poses), niveaux: d.niveaux ?? [], tons: d.tons };
   });
   let gpu = 0;
   const tex = doc.tex.map((t): TexZone => {
@@ -95,7 +95,8 @@ export function lirePaquet(brut: Uint8Array, cat: Pick<ZoneCat, 'nom' | 'version
     return { nom: t.nom, l: t.l, h: t.h, c: t.c, data: t.plans ? entrelacer(new Uint8Array(brut.buffer, base + o, n), t.c) : new Uint8Array(brut.buffer, base + o, n), rep: !!t.rep, aniso: t.aniso, srgb: !!t.srgb, type: t.type };
   });
   const sim: ZoneSim = { nom: doc.nom, aire: doc.sim.aire.map(boiteAire), trottoirs: doc.sim.trottoirs,
-    solides: doc.sim.solides.map((s): SolidShape => ({ kind: 'box', x: s.x, y: s.y, hw: s.hw, hh: s.hh, tag: s.tag, z: s.z, ...s.ca !== undefined && { ca: s.ca, sa: s.sa } })) };
+    // `rv` : une borne ronde, plus large pour les véhicules que pour un corps à pied (T280, B1247)
+    solides: doc.sim.solides.map((s): SolidShape => s.rv ? { kind: 'circle', x: s.x, y: s.y, r: s.hw, rv: s.rv, tag: s.tag, z: s.z } : ({ kind: 'box', x: s.x, y: s.y, hw: s.hw, hh: s.hh, tag: s.tag, z: s.z, ...s.ca !== undefined && { ca: s.ca, sa: s.sa } })) };
   sim.pietons = cat.pietons;
   sim.dessus = (cat.coiffes ?? []).flatMap(c => doc.sim.solides.filter(s => s.tag === c.sur).map((s): SolidShape => ({ kind: 'box', x: s.x, y: s.y, hw: c.demi, hh: c.demi, tag: 'zone-dessus', z: c.z })));
   for (const m of cat.murs ?? []) sim.solides.push({ kind: 'box', ...m, tag: 'zone-mur', z: 20 });
