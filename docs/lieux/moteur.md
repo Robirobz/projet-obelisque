@@ -68,7 +68,7 @@ Pack `ZON1`: base64 text (the artifact host refuses binaries) of `u32 decoded si
 - **Two zones in turn.** One at a time still; an open zone with nothing movable in it, whose approach rule does not play, is freed at once when another zone's does (`ceder`, `cycle.ts`): the two exits are 200 m apart (under the `FERME_D` of 230 m of that time; 150 m since T288, so most often the first zone has closed by itself already). Chaining a second half (`parent`) is not built.
 - **Sky.** Beyond 300 m from the obelisk on an axis, the sky vault follows the camera (`decalageCiel`).
 - **B548:** pack meshes are named `zone-<zone>-<name>`; `remplace` hides every hub object of a name. **B549:** a pack texture waits for a frame without a photo or people upload, 120 frames at most in all (`ATTENTE_MAX`); not timed.
-- **Not measured:** frame time, anything on a phone. Night: hub materials darken, a pack's own sheet does not (B570). Checks: `zones-moteur.test.mjs` (synthetic pack; portal, cars against walkers, tree levels, two zones, names and freeing).
+- **Not measured:** frame time, anything on a phone. No zone is open outside the day world (T190). Checks: `zones-moteur.test.mjs` (synthetic pack; portal, cars against walkers, tree levels, two zones, names and freeing).
 
 ## Life cycle (`client/src/zones/cycle.ts`, pure, tested)
 
@@ -439,7 +439,7 @@ Offline tools only: "No Rust/WASM" (`CLAUDE.md` §4) is a rule for the game. All
 - A player standing on the roadway of the street is hit by the AI traffic as on the square.
 - People beyond the square read no baked shadow: `partSoleil` (`personnages/materiaux.ts`) already fades it out at the square's edge, and blob shadows do not read it (T185).
 - Looking back at the square from the street: 110 to 115 draw calls and 209,000 to 225,000 triangles since T193; during the first 15 m outside the square the view is still as heavy as before (up to 140 and 343,000 at y = 178 and 184, where the range has not come down yet).
-- T193, not done: the pedestrians' simulation is not paused; pigeons, scooters, balloons, the crêpe truck, the cabins and the stage are drawn at any distance; the furniture's ground shadow patches stay when their post has gone (2 triangles each, one call); from the street the palaces hide most of the square but everything inside the camera's field is still drawn (B445).
+- T193, not done: the pedestrians' simulation is not paused; pigeons stop at 50 m and scooters at 90 m, but balloons, the crêpe truck, the cabins and the stage are drawn at any distance (a few calls, left as is: T1028); the furniture's ground shadow patches stay when their post has gone (2 triangles each, one call); from the street the palaces hide most of the square but everything inside the camera's field is still drawn (B445).
 - T193, never seen on a phone, and only looked at in still captures of the software renderer (the leaving sequence, the line with and without the rule): the sinking of people between 120 and 150 m was not watched in motion, and on the race motorbike (62 m/s) the range comes down in 0.4 s.
 - T193: a person or post beyond its range is absent for a player in the street but present for a player on the square (each phone draws its own view; nothing is relayed).
 - Online against a server that does not know zones, every exit stays closed. A player who opened a zone solo, stands in it and then joins such a server stays where he is on his phone; that server relays him on the square's edge.
