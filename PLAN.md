@@ -230,3 +230,6 @@ Owner, 23 Dec: everything about multiplayer and the server deployment is for lat
 | B1511 | (T1043) `amsterdam` rebâti sans rien changer diffère de sa v18 (sources communes modifiées depuis) : regarder cet écart à l'assemblage de T972 |
 | B1530 | (T1070) Apporter aux trottoirs des rues les rangs de pavés, le caniveau et l'usure du sol de la place (même shader déjà) |
 | B1531 | (T1070) Mobilier commun : étendre `LIEUX_MOBILIER` aux autres lieux ; y ajouter corbeilles, garde-corps et les réverbères à une lanterne des abords de l'Opéra, dessinés sans ligne `vie.mobilier` ; `lampA` de la place leur irait |
+| B1525 | (T1090) Façades des palais creusées en géométrie ou en couleurs de sommets (sous-face des corniches, appuis, bandeau) : repeintes sur leurs toiles seulement, elles ne se voyaient pas à la caméra du jeu |
+| B1526 | (T1090) Faire suivre le soleil doré à ce qui garde le soleil de T91 (`JOUR`, `OMBRE_JOUR`) : ville lointaine cuite, ombres cuites des murs ; recuire les paquets de lieux |
+| B1527 | (T1090) Refaire sur l'ombre dorée du jour les relevés réglés sur celle de T91 : `OMBRE_FONCE_JOUR` (part de lumière + 12 %, bleu / rouge + 40 % des dalles à l'enrobé sombre) et `TACHE_SOL` (tache moins bleue que l'ombre du sol, 4 à 8 niveaux) ; puis resserrer les bornes de `lumiere.test.ts` et `t200.test.ts` |
