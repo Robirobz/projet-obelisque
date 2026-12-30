@@ -364,6 +364,7 @@ Owner, 23 Dec: everything about multiplayer and the server deployment is for lat
 | B1471 | (T991) Café terraces, everywhere: simple tables blue-grey (72,77,97), HD cream (190,171,164), tint jumps; `commun/commerces.py` | todo |
 | B1472 | (T991) `tronchet`, above Arthus: a house's cornice stops dead at the next one; shared façade code, check elsewhere | todo |
 | B1477 | (T995) Blind walls of `vignon`, `haussmann`, `tronchet` cross the room of 5 shops of rue Tronchet (`pres_auto.py`, `intrus`): give them up by `coupes` | todo |
+| B1479 | (T995) `pierrot`, simple front: a strip of wall stone shows between the door and the right pile | todo |
 | B1481 | (T991) George V: nothing behind the doors of `lansquenet`, `jeandegand`, `louisvoyageur` (`PORTE_NUE` in `t553`) | todo |
 | B1442 | (T961) `georgev`: two one-storey bumps drawn 19.5 m high, (-1600; -33) and (-1713; 28), same defect as B1399 | todo |
 | B1453 | (T971 gare) `havre-pepiniere`: bare stone where the café of 43 rue Pasquier stands, seen from the forecourt towards (-281.5; 1103) | todo |

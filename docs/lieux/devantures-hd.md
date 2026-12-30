@@ -76,7 +76,7 @@ Précisions du contrat, posées par le moteur :
 | Étame, rue Tronchet (T991) | 5 799 | 166 764, plus le métier (370 892) | 3,84 Mio, dont métier 2,31 | 3 |
 | Aubaine, rue Tronchet (T991) | 4 068 | 152 704, plus le métier (370 892) | 3,97 Mio, dont métier 2,31 | 3 |
 | Sophie-flore, rue Tronchet (T991) | 5 920 | 193 776, plus le métier (370 892) | 3,84 Mio, dont métier 2,31 | 3 |
-| **Posées toutes seules** (T995), rue Tronchet, neuf | 1 329 à 5 897 | 13 740 à 26 428, plus le métier (370 892 ou 246 932) | celles du métier : 2,31 ou 1,95 Mio | 2 |
+| **Posées toutes seules** (T995), rue Tronchet, neuf | 1 331 à 5 897 | 13 880 à 26 428, plus le métier (370 892 ou 246 932) | celles du métier : 2,31 ou 1,95 Mio | 2 |
 
 `havre` v22 : 2 017 708 octets (v21 : 2 015 724). **Éteintes, 80 triangles de plus qu'avant** (59 867 au pire endroit, 59 787 en v21) : les murs et la toile qui passent d'une boutique à l'autre sont partagés au bord de chaque pièce. L'image éteinte est celle de `origin/main` aux cinq poses : seuls passants, voitures, ombres et personnage diffèrent, comme entre deux photos de `main`.
 
@@ -893,8 +893,8 @@ Il relève place, largeur, baies, porte et teintes en rejouant le constructeur d
 
 | Mesuré rue Tronchet | Posée toute seule | Faite à la main |
 |---|---|---|
-| Octets, sans le métier | 13 740 à 26 428 | 62 948 à 193 776 |
-| Triangles, métier compris | 1 329 à 5 897 | 4 068 à 5 999 |
+| Octets, sans le métier | 13 880 à 26 428 | 62 948 à 193 776 |
+| Triangles, métier compris | 1 331 à 5 897 | 4 068 à 5 999 |
 | Appels | 2 | 3 |
 | Textures à elle | 0 | 1,43 à 1,66 Mio |
 | Temps d'outil | 2,3 s par boutique, plus 18 s de relevé, 7 s de métiers et 13 s de coupe par lieu | un lot de trois par agent |

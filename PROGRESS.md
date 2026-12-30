@@ -10935,6 +10935,7 @@ Ex-T776 (numéro pris sur `main` entre-temps). Résultat, budgets et limites : `
 - **Garnitures** : le même mannequin deux fois par vitrine, puis des vitrines d'objets bas sans mannequin ; réglé par l'alternance debout / bas et le compte des modèles.
 - **Essais adaptés** : `b1108`, `t743`, `t758`, `t931`, `t934`, `t971`, `t991` supposaient toute devanture proche faite à la main ; leurs seuils n'ont pas bougé, ils lisent `pres-auto.mjs`.
 - **Coût** : lieu +892 octets, page +21 octets, 0 Mio de textures.
+- **Haut des glaces** : aucun ciel au-dessus des neuf vitrines, vu à 3 m et à 1,6 m vers le haut (la pose automatique n'appelle pas `allege`). Quatre boutiques plus hautes que la salle (2,95 m) montraient le chant du plafond devant l'imposte et un trait de jour dans les angles : un linteau les cache. Reste une bande de pierre à droite de la porte de Colombine, déjà là dans la devanture simple (B1479).
 - **Contrôles** : tsc ; `docs.mjs` ; vitest ciblé de la rue et `check --lieu tronchet` ; `havre`, `vignon`, `malesherbes`, `amsterdam` et `tronchet` rejoués avec `--pres`, aucun paquet changé. `-0` écrit pour une normale nulle : `lieux.test` rouge, corrigé dans `poser`. Sans la marque `auto` dans la fiche, `t995` échoue.
 - **Non fait** : essais de rendu, temps d'image, vitest entier, iPhone.
 ## T992 : `georgev` v15, les deux corps bas (30 décembre)

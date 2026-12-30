@@ -279,7 +279,9 @@ def chassis(A, v):
         for a, b in ((p0 - 0.1, p0), (p1, p1 + 0.1)):
             if a > i0 - 0.05 and b < i1 + 0.05: A.bloc(a, b, -0.07, av, SOL - 0.02, V, mat, 'fgd', 0.9)
         E.porte(A, p0, p1, V, mat, 'metal', vantaux=2 if p1 - p0 > 1.18 else 1, horaires=False)
-    if V > HAUT: [A.pan(a, b, HAUT - 0.04, V + 0.006, d, 'cadre') for a, b, d in (*((a, b, -0.075) for a, b in v['baies']), *([(*v['porte'], -0.145)] if v['porte'] else ()))]
+    if V > HAUT:                                                                   # le chant du plafond de la salle, caché par un linteau derrière la glace ; il déborde derrière les joues, sans jour dans les angles
+        for a, b in v['baies']: A.pan(a - 0.05, b + 0.05, HAUT - 0.04, V + 0.006, -0.075, 'cadre')
+        if v['porte']: A.bloc(p0 - 0.05, p1 + 0.05, -0.145, -0.06, HAUT - 0.045, V + 0.006, mat, 'fb')
 
 
 def recette(p, v, a, b, tri, genre, eclats):
