@@ -59,7 +59,7 @@ Teintes : pierre nettoyée (214, 201, 176) (supposé ; médiane mesurée sur la 
 - **Étape 6 (square Jean-XXIII, v9), dessinée** : `commun/square_notredame.py`. Pelouse centrale de 24,5 m sur 16,7 à coins coupés, clôture de fer de 50 cm, un mètre d'herbe, une ceinture de massifs, puis l'herbe jusqu'à la fontaine ; allées de stabilisé ; neuf bancs sous les tilleuls ; grille et haie du jardin privé du chevet (x 2587), qui ferment l'aire ; grille du nord, ouverte à x 2593 ; pelouses du flanc sud derrière leur grille (y -383).
 - Fontaine de la Vierge (1845) : bassin en hexagone du relevé (10 m sur 11), second bassin, piédestal triangulaire à arcatures et trois anges, trois faisceaux de colonnettes autour de la Vierge, gâbles, pinacles, flèche à crochets, 13,4 m en tout. Margelle pleine, en plus de la clôture : on s'en approche à 4 m, comme au vrai square.
 - Supposé : hauteur de la fontaine (les panoramas donnent de 10 à 17 m selon la vue, positions GPS incertaines) et son plan en triangle ; limites de la pelouse et des massifs, à un mètre près ; places des bancs ; stabilisé de la promenade du flanc sud, aucune photo lue ; état de 2016, pas de 2025.
-- Bancs du parvis : le relevé en met cinq à y -312,8, hors de tout arbre ; ôtés pour garder le devant libre (demande du propriétaire).
+- Bancs du parvis : le relevé en met cinq à y -312,8, à découvert ; ôtés en v9 par une consigne mal lue, à remettre au raccord (B1386).
 - Faible : massifs en pavés de feuilles, tilleuls ronds et non taillés en rideau, anges et Vierge en silhouettes, eau plus sombre que sur les photos.
 - Reste : douze vraies boutiques, monument à Jean-Paul II, raccord.
 
