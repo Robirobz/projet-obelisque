@@ -1,4 +1,4 @@
-"""Bijoutier, or, joaillier, horloger, orfèvre, posés tout seuls (T1029). Contrat : `garnitures.py`.
+"""Bijoutier, or, joaillier, horloger, orfèvre, posés tout seuls (T1049). Contrat : `garnitures.py`.
 Le mur du métier dit ce qu'on vend : boiseries vertes et bustes (`feutre`) au joaillier, rayons de montres (`clair`) à l'horloger ; le bijoutier et l'acheteur d'or prennent l'un ou l'autre."""
 from garnitures import PROF, SOL, file, rampes, salle
 

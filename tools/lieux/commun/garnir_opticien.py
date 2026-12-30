@@ -1,4 +1,4 @@
-"""Opticien, posé tout seul (T1029). Contrat : `garnitures.py`. Une fois sur deux les rayons rétroéclairés (`clair`), l'autre le noyer du lunetier, qui porte déjà son échelle de lecture au mur : jamais une seconde devant."""
+"""Opticien, posé tout seul (T1049). Contrat : `garnitures.py`. Une fois sur deux les rayons rétroéclairés (`clair`), l'autre le noyer du lunetier, qui porte déjà son échelle de lecture au mur : jamais une seconde devant."""
 from garnitures import SOL, file, rampes, salle
 
 COMMERCES = {'optique': 'optique'}

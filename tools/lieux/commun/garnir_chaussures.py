@@ -1,4 +1,4 @@
-"""Chausseur, baskets, bottines, posés tout seuls (T1029). Contrat : `garnitures.py`. Les souliers vont par paires, le second un peu tourné : alignés un par un, ils font rayon d'entrepôt."""
+"""Chausseur, baskets, bottines, posés tout seuls (T1049). Contrat : `garnitures.py`. Les souliers vont par paires, le second un peu tourné : alignés un par un, ils font rayon d'entrepôt."""
 from garnitures import HAUT, PROF, SOL, file, rampes, salle
 
 COMMERCES = {'chaussures': 'ville', 'baskets': 'baskets', 'bottines': 'bottines'}

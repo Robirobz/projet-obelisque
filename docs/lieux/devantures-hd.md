@@ -927,7 +927,7 @@ Un métier = un fichier `tools/lieux/commun/garnir_<métier>.py`, trouvé tout s
 - Piège : la sonde refuse un objet posé sur un autre déjà porté par le meuble ; le `bureau` de `bijoux` a son plateau au milieu, à ±0,15 m : poser à 0,33.
 - Piège : à la pose, l'ancien étalage de la simple reste devant la pièce si sa maille manque à `pres_coupe.entiers`. `vignon` n'y a ni `vignon-boutiques-ombre1` ni `vignon-mobilier1`, `malesherbes` ni `malesherbes-mobilier1` ni `mobilier2` : les ajouter avant d'y poser (les paquets faits à la main sont à revoir après).
 
-**Prêtes au T1029** (éprouvées à blanc sur les façades relevées, rien de posé) :
+**Prêtes au T1049** (éprouvées à blanc sur les façades relevées, rien de posé) :
 
 | Garniture | Ce qui change d'une variante à l'autre | Limites |
 |---|---|---|
@@ -935,7 +935,7 @@ Un métier = un fichier `tools/lieux/commun/garnir_<métier>.py`, trouvé tout s
 | `chaussures` : `chaussures`, `baskets`, `bottines` | cinq accords de murs et de bois (quatre pour les baskets), rayon et vitrine du genre, coin d'essayage | aucune |
 | `opticien` : `optique` | lunetier à tiroirs (paire) ou boutique claire (impaire), lunettes géantes, table ou bureau, douze groupes de vitrine | le tableau de lettres revient deux ou trois fois dans la version à tiroirs : il est peint dans le mur du métier |
 
-Un local de moins de 2,4 m reste refusé par l'outil (`amcarats`, `amcordonnier`, 2,36 m). Essai : `t1029-garnitures.test.mjs`, quatre façades inventées par métier, première garniture acceptée.
+Un local de moins de 2,4 m reste refusé par l'outil (`amcarats`, `amcordonnier`, 2,36 m). **Boutique d'angle : à regarder depuis l'autre rue avant de poser**, la salle d'équerre sort du mur en biais (`finchley`, B1489) et la sonde ne le dit pas. Essai : `t1049-garnitures.test.mjs`, quatre façades inventées par métier, première garniture acceptée.
 
 ### Une nouvelle rue : marche à suivre et temps
 

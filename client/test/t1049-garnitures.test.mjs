@@ -1,4 +1,4 @@
-// T1029 : bijoux, chaussures, opticien posés tout seuls, à blanc, sur quatre façades (étroite, porte au bout, large, sans porte).
+// T1049 : bijoux, chaussures, opticien posés tout seuls, à blanc, sur quatre façades (étroite, porte au bout, large, sans porte).
 import { describe, expect, it } from 'vitest';
 import { execFileSync, spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
@@ -30,7 +30,7 @@ const garnies = l => { const r = poser(l); expect(r.filter(x => x.refus)).toEqua
 const voisines = (r, a, b) => { for (const f of ['bout', 'large', 'pleine']) { const de = k => r.find(x => x.facade === f && x.k === k).vitrine.join(' '); expect(de(a), `vitrines ${f}`).not.toBe(de(b)); } };
 const dans = (x, motif) => x.pieces.filter(n => motif.test(n)).length;
 
-describe.skipIf(!python)('T1029 : trois garnitures automatiques', () => {
+describe.skipIf(!python)('T1049 : trois garnitures automatiques', () => {
   it('bijoux : un bijoutier montre des parures, un horloger des montres et aucun buste', { timeout: 120000 }, () => {
     const r = garnies([['bijoux', 0], ['bijoux', 1], ['horlogerie', 0]]); voisines(r, 0, 1);
     for (const x of r) { if (x.commerce === 'bijoux') expect(dans(x, /^buste|^plateau-(bagues|joncs|pendentifs)|^ecrin|^boucles/), x.facade).toBeGreaterThan(2); else { expect(dans(x, /^montre|^plateau-montres/), x.facade).toBeGreaterThan(2); expect(dans(x, /^buste/)).toBe(0); } }
