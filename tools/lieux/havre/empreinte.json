@@ -765,13 +765,13 @@
     },
     {
      "genre": "autocar",
-     "x": 54,
+     "x": 84,
      "y": 146,
      "cap": 181
     },
     {
      "genre": "autocar",
-     "x": 54.5,
+     "x": 84.5,
      "y": 151,
      "cap": 2
     },
@@ -1745,7 +1745,7 @@
    "cede": "magasins"
   }
  },
- "sha256": "66a2cce8c50f1f5cfbecd296c2417203830085e7d83410ffb48e8724ecc20a18",
+ "sha256": "a83b26f67852ef51a8765a0ed064cf1aa6025c63dbe33a2d515fa20226538c15",
  "annexes": {
   "havre-pepiniere-v9.txt": "7bc3972fada2ffa23bb753abf6dfc9d01611e2f5bf979e01cd2b24891ebcdec5"
  },
