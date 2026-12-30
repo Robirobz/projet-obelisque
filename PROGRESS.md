@@ -9783,6 +9783,15 @@ Relevé, portes, dimensions et reste à dessiner : `docs/details-orfevres.md`. L
 - **Surcoût de la première planche** : B1332 (le numéro B1310 annoncé est pris par T890, sur une autre branche).
 - **Pas mesuré** : temps par image, iPhone, suites de rendu, vitest entier.
 
+### T826, étape 5 : arbres et vie (v8, 30 déc. 2026)
+
+- **Arbres** : copies du modèle du hub (`fleuve.arbres`, 6 lots) au lieu du kit platane ; 137 dans le paquet, dont 33 tilleuls (largeur 0,78) et 12 cerisiers (1,22, teinte plus claire). Terre stabilisée sous les rangs du parvis (`terres`).
+- **Buis, bancs, gens** (`commun/vie_notredame.py`) : massifs pleins en tuile de feuilles ajourée, lumière cuite aux sommets ; 8 blocs de pierre et 15 bancs à dossier ; file de 11 rangs sur 2, groupes, curieux. `gens` se pose dans une copie de `self.st` : écrit dans la fiche chargée, il passait dans l'empreinte et `lieux.test` tombait.
+- **Coût**, v7 puis v8 (`lieu.mjs`, au pire) : triangles 54 316 puis 52 904 ; appels 25 puis 30 ; octets 1 640 296 puis 1 592 860 ; textures 21,1 puis 20,7 Mio.
+- **Essais** : `t826-arbres` (6 cas ; 5 échouent sur le paquet v7).
+- **Piège de capture** : juste après une téléportation, les passants manquent à l'image ; prendre d'abord la vue opposée au même point.
+- **Pas mesuré** : temps par image, iPhone, suites de rendu, vitest entier.
+
 ## T823 : `colonnade`, étape 1, volumes, lumière et sol (29 décembre)
 
 - Constructeur `commun/colonnade.py` sur `Brouillon` : faces rangées en trois lumières (soleil, ombre, creux) d'après le soleil du lieu et les ombres portées ; façade est entièrement à l'ombre l'après-midi, d'où des gains chauds. Un dessus de pierre à l'ombre prend la normale du mur : sinon il vire au bleu du ciel.

@@ -29,6 +29,11 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 | T822 | `arts`: quai François-Mitterrand, pont des Arts | review | builder | ouvert depuis `galerie` ; `details-arts.md` |
 | T824 | `pontneuf`: quai du Louvre, Pont Neuf, Vert-Galant, place Dauphine | review | builder | étapes 1 à 4 et 4 vraies devantures faites (v7), hors jeu ; square non praticable ; restent 54 devantures, raccords : `details-pontneuf.md` |
 | T826 | `notredame` | review | builder | v7, hors jeu, reste arbres, shops, raccord |
+| T821 | Louvre to Notre-Dame (owner, 29 Dec): five chained places, by car along the quay, on foot from the cour Carrée | doing | orchestrator | Rows `rue:` below. `ZONES_PROTO` 17 needed, so closed online until the server is redeployed by hand |
+| T822 | `arts`: quai François-Mitterrand, pont des Arts | review | builder | ouvert depuis `galerie` ; `details-arts.md` |
+| T824 | `pontneuf`: quai du Louvre, Pont Neuf, Vert-Galant, place Dauphine | review | builder | v7, hors jeu ; reste raccords : `details-pontneuf.md` |
+| T826 | `notredame` | review | builder | v8, hors jeu, reste shops, raccord, square |
+| T823 | `colonnade`: survey and draft (Colonnade, place du Louvre) | review | builder | raccordée à `carree` ; reste relecture, temps par image |
 | T825 | `orfevres`: quai des Orfèvres, Palais, Sainte-Chapelle | review | builder | étapes 1 à 3 faites, hors jeu ; reste boutiques, raccord |
 | T788 | Raccord 1, place et `bourbon` : ouvert et relu ; corrections faites (caméra aux grilles, bassin, haie ouest), paquet v10 | review | builder-visual | Reste : `esplanade`, `invalides`. iPhone et rendu non vérifiés. `docs/lieux/bourbon.md` |
 | T783, T785, T787 | **Concorde → Invalides** : `docs/details-{bourbon,esplanade,invalides}.md` | review | builder-visual | |
@@ -338,5 +343,6 @@ Owner, 23 Dec: everything about multiplayer and the server deployment is for lat
 | B1288 | (T826) `caches.py`: relever un modèle ajouré | todo |
 | B1320 | (T900) HD floors at z 0.10 can mix with the street ground, fascias under awnings mirror the sky: `tronchet` fixed, other HD addresses to check (full text: `PLAN-archive.md`) | todo |
 | B1332 | T826 shop sheet: 2 calls, 1.7 MiB | todo |
+| B1380 | T826 square: lawns, fountain rim | todo |
 | B1261 | (T855) Same trap, not checked: `elysees`, `georgev` and `pepiniere` removed hidden faces with their own eyes only, though their neighbours see them; redo their `caches.txt` with `vus_de` | todo |
 | B1260 | (T854) `opera`'s far view of rue La Fayette dates from `fayette` v16: rebuild `opera` to follow v17 (+1,808 triangles, +10 KB) and compare | todo |
