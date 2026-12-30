@@ -12,9 +12,15 @@ import { ORDRE, parProfil, type FabriqueCouche } from './couche';
 export function poseAsseoir(q: Pose, u: number, dx: number, dy: number, z: number): Pose {
   const h = z > ASSISE_Z + 0.1 ? hisse(z, u) : null, recul = h ? h.recul : reculAssis(u);
   q.x += dx * recul; q.y += dy * recul;
-  if (h) q.floor = (q.floor ?? 0) + h.levee;
-  q.assise = q.tilt ? 0 : h ? h.assise : poidsAssis(u); q.appui = 0;
-  q.pierre = q.tilt || !h ? undefined : { recul: Math.hypot(dx, dy) * (1 - recul), haut: z + 0.08 - h.levee, w: h.mains };
+  if (h) return surPierre(q, h, z, Math.hypot(dx, dy) * (1 - recul));
+  q.assise = q.tilt ? 0 : poidsAssis(u);
+  return q;
+}
+/** Sur un siège haut, en s'y hissant ou en le quittant (`hisse`, `descente`), joueur ou passant : les pieds sont en l'air (`lift`, et non
+ *  un sol surélevé, `floor` : l'ombre de contact reste par terre, T1023) et les mains sur la pierre, à `reste` m derrière. */
+export function surPierre(q: Pose, d: { levee: number; assise: number; mains: number }, z: number, reste: number): Pose {
+  q.lift = (q.lift ?? 0) + d.levee; q.assise = q.tilt ? 0 : d.assise;
+  q.pierre = q.tilt ? undefined : { recul: reste, haut: z + 0.08 - d.levee, w: d.mains };
   return q;
 }
 
@@ -40,9 +46,6 @@ export const assis: FabriqueCouche = k => {
         const ax = m(0.22, 0.62, 0.12), ay = m(-0.97, -0.78, 0.95), az = m(0.12, 0.05, 0.3) * sg, bx = m(0.93, 0.98, 0.1), by = m(-0.36, 0.12, 0.99), bz = m(-0.1, -0.12, 0.08) * sg;
         vers(A[s][0], R.a[s][0], ax, ay, az, w); vers(A[s][1], R.a[s][1], bx, by, bz, w);
         vers(A[s][2], R.a[s][1], bx, by, bz, w);
-        // T341 : les bras descendent le long du corps et poussent sur l'assise qu'on quitte
-        const p = w * (c.q.appui ?? 0);
-        if (p > 0) { vers(A[s][0], R.a[s][0], -0.4, -0.9, 0.2 * sg, p); vers(A[s][1], R.a[s][1], 0.02, -1, 0, p); vers(A[s][2], R.a[s][1], 0.3, -0.95, 0, p); }
       }
     } },
     // T352 : les mains sur le dessus de la pierre, dans le monde : depuis les épaules telles qu'elles seront affichées

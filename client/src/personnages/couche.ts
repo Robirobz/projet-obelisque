@@ -38,8 +38,6 @@ export interface Pose { x: number; y: number; h: number; phase: number; speed: n
   assise?: number;
   /** Foire : racine imposée du corps (repère du siège d'un manège, dans celui du rendu : avant +x, haut +y) ; bras en l'air (0 à 1) ; mains au volant (0 ou 1). */
   wagon?: THREE.Matrix4; bras?: number; volant?: number;
-  /** T341 (assis.ts) : les mains poussent sur le siège qu'on quitte (0 à 1). */
-  appui?: number;
   /** T352 (assis.ts) : mains sur le dessus d'une pierre derrière soi : à `recul` m derrière les pieds, à `haut` m au-dessus d'eux ; w : 0 à 1. */
   pierre?: { recul: number; haut: number; w: number };
   /** Monde de Noël (glisse.ts) : 1 patins, 2 skis de fond, 3 assis au guidon ; gPhase : avancement du cycle (0 à 1), gPousse : force de la poussée
