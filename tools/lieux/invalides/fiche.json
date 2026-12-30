@@ -1,9 +1,8 @@
 {
-  "//": "Brouillon de lieu.py --nouveau : `aire`, `voile`, `coiffes`, `ecran` sont réécrits à chaque construction, sauf ceux que nomme `style.main`.",
+  "//": "T787 : l'hôtel des Invalides, derrière `esplanade` (docs/details-invalides.md), ouvert à pied (T789). `aire`, `voile`, `coiffes`, `ecran` sont réécrits à chaque construction, sauf ceux que nomme `style.main`.",
   "rang": 46,
-  "horsJeu": "brouillon (T787) : façades, notables, arbres et vie faits, jamais regardé sur iPhone ; raccord à `esplanade` à faire (T788)",
   "paquet": {
-    "version": 5,
+    "version": 6,
     "constructeur": "invalides",
     "releve": {
       "bbox": [
@@ -47,7 +46,7 @@
           -6,
           7,
           6,
-          16
+          28.5
         ],
         [
           -5.4,
@@ -182,6 +181,145 @@
           4000,
           787
         ]
+      },
+      "limite": {
+        "repere": [
+          -196.0,
+          -975.2,
+          21.4
+        ],
+        "ligne": [
+          [
+            -400,
+            41
+          ],
+          [
+            -112.01,
+            41
+          ],
+          [
+            -112,
+            0
+          ],
+          [
+            112,
+            0
+          ],
+          [
+            112.01,
+            41
+          ],
+          [
+            400,
+            41
+          ]
+        ],
+        "sol": [
+          [
+            -112,
+            41
+          ],
+          [
+            112,
+            0
+          ],
+          [
+            2000,
+            41
+          ]
+        ],
+        "cote": "sud",
+        "pre": "repli",
+        "vue": {
+          "nom": "esplanade",
+          "yeux": [
+            [
+              6,
+              -5
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              20,
+              -5
+            ],
+            [
+              20,
+              5
+            ],
+            [
+              40,
+              -5
+            ],
+            [
+              40,
+              5
+            ],
+            [
+              56,
+              -5
+            ],
+            [
+              56,
+              5
+            ],
+            [
+              75,
+              -5
+            ],
+            [
+              75,
+              5
+            ],
+            [
+              100,
+              -5
+            ],
+            [
+              100,
+              5
+            ],
+            [
+              250,
+              -5
+            ],
+            [
+              250,
+              5
+            ]
+          ],
+          "caps": [
+            -28,
+            0,
+            28
+          ],
+          "pixels": 8,
+          "plafond": 2300,
+          "k_sol": 6,
+          "sol": [
+            -2000,
+            2000
+          ],
+          "sans": [
+            "esplanade-boutiques",
+            "esplanade-peinture"
+          ],
+          "modeles": [
+            [
+              "tilleul-loin",
+              "tilleuls"
+            ],
+            [
+              "platane-loin",
+              "platanes"
+            ]
+          ],
+          "siens": [
+            "z-feuilles"
+          ]
+        }
       }
     }
   },
@@ -197,10 +335,10 @@
     "ny": -0.931,
     "aire": [
       [
-        -195.804,
-        -975.707,
+        -193.523,
+        -981.526,
         6.0,
-        4.5,
+        10.75,
         21.4
       ],
       [
@@ -347,7 +485,10 @@
       ]
     },
     "remplace": [
-      "dome-loin"
+      "dome-loin",
+      "zone-esplanade-loin-invalides-sol",
+      "zone-esplanade-loin-invalides-volumes",
+      "zone-esplanade-loin-invalides-feuilles"
     ],
     "voile": [
       {
@@ -404,6 +545,13 @@
         ]
       ]
     },
-    "parent": "esplanade"
+    "parent": "esplanade",
+    "repli": [
+      "repli-sol",
+      "repli-volumes",
+      "repli-feuilles",
+      "repli-mur",
+      "repli-mur-dos"
+    ]
   }
 }

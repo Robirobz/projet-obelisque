@@ -273,7 +273,7 @@ class Invalides(Dome, Notables, Facades, B.Brouillon):
         for x0, y0, x1, y1 in ((-41, 26, -11.8, 27), (11.8, 26, 41, 27), (-102, 40, -41, 41), (41, 40, 102, 41), (-102, 41, -101, 150), (101, 41, 102, 150), (-41, 27, -39.6, 41), (39.6, 27, 41, 41)):
             Q.bloc(x0, y0, x1, y1, 0, 0.95, QUAI, 'snoe', 0.95); Q.bloc(x0 - 0.12, y0 - 0.12, x1 + 0.12, y1 + 0.12, 0.95, 1.2, PALE, 'hsnoe'); self.murs_dessines.append((x0, y0, x1, y1))
         # les parapets du pont sur le fossé, de la porte aux pavillons
-        for x0, x1 in ((-6.6, -6.0), (6.0, 6.6)): Q.bloc(x0, 8.0, x1, 25.0, 0, 1.2, QUAI, 'hsnoe'); self.murs_dessines.append((x0, 8.0, x1, 25.0))
+        for x0, x1 in ((-6.6, -6.0), (6.0, 6.6)): Q.bloc(x0, 11.6, x1, 25.0, 0, 1.2, QUAI, 'hsnoe'); self.murs_dessines.append((x0, 11.6, x1, 25.0))
         for x, y in [(s * x, 29.1) for s in (-1, 1) for x in range(16, 40, 6)] + [(s * x, 43.1) for s in (-1, 1) for x in range(46, 100, 18)]:
             self.canon(x, y, 0, -1); self.solide(x, y - 0.1, 0.5, 1.9, 'zone-canon', 1.1)
         for x in (-9.0, 9.0):
