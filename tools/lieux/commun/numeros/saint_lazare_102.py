@@ -20,7 +20,7 @@ ZH, ZF = 2.85, 3.55                                                             
 
 def images():
     r = {n: uni(c) for n, c in (('stl102-noir', NOIR), ('stl102-jaune', JAUNE), ('stl102-pierre', PIERRE), ('stl102-fond', SOMBRE))}
-    a = Panneau(3.4, 0.7, 60, NOIR); a.baton(0.62, 3.2, 0.14, 0.42, "O'TOCOS", BLANC, 0.22, 0.0, 0.34); r['stl102-nom'] = a.fini()
+    a = Panneau(3.4, 0.7, 60, NOIR); a.baton(0.8, 3.24, 0.11, 0.39, "O'TOCOS", BLANC, 0.22, 0.0, 0.34); r['stl102-nom'] = a.fini()
     return r
 
 
