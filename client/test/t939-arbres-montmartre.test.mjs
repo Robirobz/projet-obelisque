@@ -102,9 +102,9 @@ describe('T939 : arbres et vie de montmartre', () => {
       }
     }
   });
-  it('le mobilier du relevé est là : trois abris, cinq kiosques et colonnes, deux bancs, des réverbères sur les deux boulevards', () => {
+  it('le mobilier du relevé est là : trois abris, cinq kiosques et colonnes, deux bancs et les trois ajoutés par T945, des réverbères sur les deux boulevards', () => {
     const n = k => d.vie.mobilier.filter(q => q[0] === k).length;
-    expect([n('abri'), n('kiosque'), n('banc')]).toEqual([3, 5, 2]);
+    expect([n('abri'), n('kiosque'), n('banc')]).toEqual([3, 5, 5]);
     for (const r of ['IN', 'IS', 'MN', 'MS']) expect(de('reverbere').filter(s => s.p[0] === r).length, r).toBeGreaterThanOrEqual(4);
   });
   it('chaque voiture garée rejoint l\'axe de la chaussée ; une file de poteaux tous les 1,5 m l\'en empêcherait', () => {
