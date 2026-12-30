@@ -1,4 +1,4 @@
-"""6, rue du Havre (lieu `havre`, T776). `qui_est_la.py` : Orange, « dessiner » (OpenStreetMap du 6 sept. 2026). Photos Panoramax du 15 oct. 2026, regardées seulement.
+"""6, rue du Havre (lieu `havre`, T971). `qui_est_la.py` : Orange, « dessiner » (OpenStreetMap du 6 sept. 2026). Photos Panoramax du 15 oct. 2026, regardées seulement.
 La boutique prend trois baies entre quatre piliers de pierre.
 
 mandarine (le jeu dit « Oranje »)

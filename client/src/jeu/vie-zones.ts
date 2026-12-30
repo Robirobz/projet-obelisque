@@ -134,8 +134,9 @@ function dessinerGarees(cx: number, cy: number, dt: number): void {
   const n0 = cars.length + AI_N + parked.length, ouvertes = enGp() ? [] : rangsGarees();
   for (let i = 0; i < ouvertes.length; i++) {
     const l = ouvertes[i]; if (rangs.some(r => r.l === l)) continue;
+    // T702 : la vue lointaine montrait déjà ces voitures, elles y sont dès cette image ;
     // la même rue rouverte pendant que ses voitures repartaient : elles reprennent où elles en étaient
-    const k = rangs.findIndex(r => r.l[0].cle === l[0].cle), r: Rang = { l, entree: k < 0 ? 0 : rangs[k].entree, ouverte: true };
+    const k = rangs.findIndex(r => r.l[0].cle === l[0].cle), r: Rang = { l, entree: l[0].vue ? ENTREE_ETALE + ENTREE_S : k < 0 ? 0 : rangs[k].entree, ouverte: true };
     if (k < 0) rangs.push(r); else rangs[k] = r;
     for (const g of l) rangDe.set(g, r);
   }
@@ -170,7 +171,7 @@ function avancerLevers(dt: number): void {
 /** La pose du promeneur p, pendant qu'il se lève : du siège vers sa place debout. Un coup qui le couche l'emporte sur la pose assise. */
 export function poseLever(p: number, q: Pose): Pose {
   const l = lever[p];
-  q.assise = q.appui = 0;
+  // assis d'une autre façon (un personnage sur son banc, jeu/allures.ts) : sa pose reste
   if (!l) return q;
   const dur = l.z ? LEVER_HAUT_S : LEVER_S, u = l.t / dur, c = Math.cos(l.h), n = Math.sin(l.h), av = l.dx * c + l.dy * n, tr = l.dy * c - l.dx * n;
   // T341 : droit devant une margelle, les mains poussent, les pieds arrivent au sol, puis l'on se redresse

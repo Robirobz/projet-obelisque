@@ -21,11 +21,12 @@ import { approche, avancer, chemin, cycleNeuf, distancePorte, REGLES, retenue, t
 import { hypot } from '@shared/maths';
 import { COTES, type PorteBarree } from '@shared/portes';
 import { deBase64, decompresser, lirePaquet, solPlat, type MailleZone, type MatZone, type PaquetZone, type TexZone } from './paquet';
-import { boutsCaches, decouper, garder, joindreAnnexe, type Decoupe } from './annexes';
+import { boutsCaches, decouper, GARDE, garder, joindreAnnexe, type Decoupe } from './annexes';
 import { assembler, distancePres, menageNeuf, menager, noterEchec, noterPage, pese, peseMetier, refusMetier, refusPres, reglerPres, type Partage, type Proche } from './pres';
 import { auSoleil, BASE_DEDANS, CIEL_BAS, figerDedans, lumiereDedans, oeilDe, type Lumiere } from './pres-lumiere';
 import { LUM } from '../personnages/lum';
 import { hdBase } from '../hd';
+import { rives } from './rives';
 import { VITRE_LEVEE, VITRE_REFLET, vitreSansPalais } from '../decor/vitrages';
 
 /** Un paquet nomme ses matériaux ; ce sont ceux de la place, retrouvés par leur nom sur un maillage simple déjà dans la scène
@@ -56,6 +57,9 @@ export function variante(base: THREE.Material, d: MatZone, tex: Map<string, THRE
   if (d.recto) c.side = THREE.FrontSide;
   return c;
 }
+/** T824 : l'eau `z-seine` d'un lieu du fleuve est la Seine de la place elle-même (même matériau, donc même programme et mêmes textures), pas la houle
+ *  des fontaines que son paquet nomme : quatre sinus répétés tous les 10 m, un tissu vu du parapet. Nul pour tout autre matériau. */
+export const eauDuLieu = (scene: THREE.Scene, d: MatZone): THREE.Material | null => (d.nom === 'z-seine' ? materiau(scene, 't38-seine') : null);
 const FORMATS: Record<number, THREE.PixelFormat> = { 1: THREE.RedFormat, 2: THREE.RGFormat, 4: THREE.RGBAFormat };
 const TRANCHE_MS = 4;
 
@@ -76,7 +80,7 @@ interface Active {
 }
 /** Ce que le jeu ajoute à une zone (la foire des Tuileries, jeu/foire.ts) : ses obstacles, inscrits avec ceux du paquet, ses maillages, montés
  *  par le même chantier puis montrés avec les autres (un maillage de `mobiles` règle lui-même sa vue), et l'annonce de l'ouverture. */
-export interface Plus { solides: () => SolidShape[]; mailles: () => Generator<void, { mailles: THREE.Mesh[]; mobiles: THREE.Mesh[] }, void>; montrer: (on: boolean) => void }
+export interface Plus { solides: () => SolidShape[]; aires?: () => BoxShape[]; mailles: () => Generator<void, { mailles: THREE.Mesh[]; mobiles: THREE.Mesh[] }, void>; montrer: (on: boolean) => void }
 const PLUS = new Map<string, Plus>();
 export function completerZone(nom: string, p: Plus): void { PLUS.set(nom, p); }
 let hote: Hote | null = null, images = 0, envoiEnCours = false, joueurX = 0, joueurY = 0;
@@ -262,7 +266,7 @@ function* chauffer(l: readonly THREE.Mesh[]): Generator<true, void, void> {
 function* chantier(a: Active): Generator<true | void, void, void> {
   const h = hote!, p = a.paquet!, plus = PLUS.get(a.cat.nom);
   a.deblai?.(p);
-  if (plus) p.sim.solides.push(...plus.solides());   // avant les gens : personne ne traverse un manège
+  if (plus) { p.sim.solides.push(...plus.solides()); if (plus.aires) p.sim.aire.push(...plus.aires()); }   // avant les gens : personne ne traverse un manège ou un train
   const mats = a.mats = new Map(), tex = a.tex = new Map<string, THREE.Texture>();
   let attendu = 0;
   for (const t of p.tex) {
@@ -272,6 +276,7 @@ function* chantier(a: Active): Generator<true | void, void, void> {
     yield;
   }
   for (const d of p.mats) {
+    const seine = eauDuLieu(h.scene, d); if (seine) { mats.set(d.nom, seine); continue; }
     const base = materiau(h.scene, d.base); if (!base) throw new Error(`matériau inconnu : ${d.base}`);
     const c = variante(base, d, tex); a.materiaux.push(c); mats.set(d.nom, c);
   }
@@ -281,6 +286,9 @@ function* chantier(a: Active): Generator<true | void, void, void> {
     if (!m.modele && !mats.has(m.mat)) mats.set(m.mat, materiau(h.scene, m.mat));
     const mat = mats.get(m.mat); if (!mat && !m.modele) throw new Error(`matériau inconnu : ${m.mat}`);
     const g = geometrieDe(m), traiter = traiteur(a, m, p.mats);
+    if (m.mat === 'z-seine' || m.mat === 't38-seine') rives(g, m.mat === 'z-seine');
+    // T783 : l'appareil de la pierre des quais se lit dans `aLocal` (T390), que le paquet n'a pas : ses positions, le même tampon
+    if ((mat as THREE.Material | null | undefined)?.userData.local) g.setAttribute('aLocal', g.attributes.position);
     // T600 : les bouts qu'une annexe remplace restent dans les indices, retirés du dessin quand elle les couvre
     if (m.coupes) { const d = decouper(m, traiter); g.setIndex(new THREE.BufferAttribute(d.idx.slice(), 1)); a.coupes.push({ g, d }); }
     else g.setIndex(new THREE.BufferAttribute(traiter(m.idx), 1));
@@ -300,7 +308,7 @@ function* chantier(a: Active): Generator<true | void, void, void> {
   // T280 puis T270 : gens assis et voitures garées (leurs solides rejoignent ceux du paquet avant l'ouverture) puis passants, par tranches
   a.sieges = siegesDe(p.sim, p.vie, p.inst);
   a.assis = asseoir(p.sim, p.vie, p.inst);
-  a.garees = garer(p.sim, p.vie, a.cat, passagesPeints(p.mailles)); yield;
+  a.garees = garer(p.sim, p.vie, a.cat, passagesPeints(p.mailles)); if (a.cat.gareesVues) for (const g of a.garees) g.vue = true; yield;
   a.peuple = yield* peuplerPas(p.sim, p.vie, a.cat);
   a.peuple.assis = a.assis;
   let lies = false; const groupe = new THREE.Group(); for (const o of a.mailles) groupe.add(o);
@@ -444,7 +452,7 @@ function reglerAnnexes(a: Active): void {
 }
 /** Retire du dessin les bouts que les annexes ou les devantures proches (T736) remplacent ; `cle` : les seuls maillages qui portent ce bout-là. */
 function recouper(a: Active, cle?: string): void {
-  const cachees = boutsCaches(a.annexes); for (const p of DEVANTURES) if (p.a === a && p.montree) cachees.add(coupePres(p.cat.cle));
+  const cachees = boutsCaches(a.annexes, zones.filter(z => z.montree).map(z => z.cat.nom)); for (const p of DEVANTURES) if (p.a === a && p.montree) cachees.add(coupePres(p.cat.cle));
   for (const { g, d } of a.coupes) if (cle === undefined || d.bouts.some(b => b[0] === cle)) { const i = g.index!; g.setDrawRange(0, garder(d, i.array as Uint16Array, cachees)); i.needsUpdate = true; }
 }
 /** T736 : les devantures en haute définition de tous les lieux (docs/lieux/devantures-hd.md) : règle dans pres.ts, chacune chargée et rendue à part. */
@@ -751,6 +759,8 @@ function montrer(a: Active, on: boolean): void {
   a.montree = on && a.paquet !== null; PLUS.get(a.cat.nom)?.montrer(a.montree);
   if (CHAINE) accorder();
   for (const z of zones) if (z.montree) reglerAnnexes(z);
+  // T854 : les bouts qu'un lieu rend à un voisin sans annexe entre eux (la vue de la rue La Fayette, place Diaghilev), dans la même image
+  for (const z of zones) if (z !== a && z.montree) { recouper(z, a.cat.nom + GARDE); if (a.montree) recouper(a, z.cat.nom + GARDE); }
   releverFixes();
   const vues = zones.filter(z => z.montree);
   masque = !vues.length ? AUCUNE : vues.length === 1 ? vues[0].paquet!.sim.aire : vues.flatMap(z => z.paquet!.sim.aire); masquer();

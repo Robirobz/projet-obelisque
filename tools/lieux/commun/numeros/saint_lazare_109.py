@@ -1,4 +1,4 @@
-"""109, rue Saint-Lazare et 14, place du Havre (lieu `havre`, T776). Vu sur les photos Panoramax du 15 octobre 2026, regardées seulement.
+"""109, rue Saint-Lazare et 14, place du Havre (lieu `havre`, T971). Vu sur les photos Panoramax du 15 octobre 2026, regardées seulement.
 Mètres depuis le bord gauche vu de la rue et depuis le trottoir.
 
 Fnak, le pan coupé (`frenac`) : deux baies à affiches

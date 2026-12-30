@@ -1,6 +1,6 @@
 {
  "paquet": {
-  "version": 11,
+  "version": 14,
   "constructeur": "brouillon",
   "releve": {
    "bbox": [
@@ -789,6 +789,26 @@
      "sans": [
       "etoile-peinture"
      ],
+     "silhouettes": {
+      "zone": [
+       -2040,
+       -60,
+       -1889,
+       55
+      ],
+      "copies": [
+       [
+        "reverbere-loin",
+        "i-reverbere"
+       ]
+      ],
+      "autos": [
+       -2000,
+       -35,
+       -1889,
+       30
+      ]
+     },
      "fondre": [
       [
        "mur-ombre",
@@ -898,8 +918,24 @@
      "k": 6
     }
    },
-   "sel": 10
+   "sel": 10,
+   "caches": {
+    "creux": [
+     "loin-",
+     "porte",
+     "repli-"
+    ],
+    "vus_de": [
+     "elysees",
+     "etoile"
+    ],
+    "epreuve": [
+     80000,
+     5,
+     8
+    ]
+   }
   }
  },
- "sha256": "73d11a502ed6d45e7649c1bcfeb439b843d03fc26886589d028ef82d75dac7c0"
+ "sha256": "80ec3acf60510ebd38bdfe35395867c784bb31fc0d3a762d3696ff49176998af"
 }

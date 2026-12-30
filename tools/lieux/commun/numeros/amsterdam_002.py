@@ -1,4 +1,4 @@
-"""2, rue d'Amsterdam, angle 106, rue Saint-Lazare (lieux `havre` et `amsterdam`, T776). `qui_est_la.py` : l’enseigne reste (OpenStreetMap du 14 déc. 2026).
+"""2, rue d'Amsterdam, angle 106, rue Saint-Lazare (lieux `havre` et `amsterdam`, T971). `qui_est_la.py` : l’enseigne reste (OpenStreetMap du 14 déc. 2026).
 Vu sur les photos Panoramax du 15 oct. 2026, regardées seulement. Jeu : « BURGER KINQ » (table des marques) ; lettres, emblème et affiches à nous.
 Une même enseigne : `marquis` rue Saint-Lazare (11 m, l'angle à gauche), `marquisangle` le pan coupé et `marquisretour` le bout de la rue d'Amsterdam (2,8 et 4 m, ajoutées), `am-marquisam` rue d'Amsterdam (6,2 m).
 

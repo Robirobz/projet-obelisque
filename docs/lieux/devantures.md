@@ -22,7 +22,7 @@ Méthode gardée de l'essai T732 (8, rue Godot-de-Mauroy, 28 déc. 2026) : passe
 ## Rue nouvelle (étapes b et c d'`ajouter-un-lieu`)
 
 1. **Relevé** : chaque commerce est trié par `qui_est_la.py`, numéro par numéro, avant d'entrer au tableau de `docs/details-<lieu>.md`. Un disparu n'y entre pas.
-2. **Façades** (`builder-visual`) : murs, étages, renfoncements, et à chaque commerce du tableau une devanture ordinaire à la bonne place, bon métier, bonne teinte. Il ne dessine ni enseigne ni vitrine propres. Il branche `numeros/` dans le constructeur du lieu : déjà fait pour tout lieu qui prend ses boutiques dans `boutiques.py` (« Autre lieu que `vignon` »).
+2. **Façades** (`builder-visual`) : murs, étages, renfoncements, et à chaque commerce du tableau une devanture ordinaire à la bonne place, bon métier, bonne teinte. Il ne dessine ni enseigne ni vitrine propres. Il branche `numeros/` dans le constructeur du lieu : déjà fait pour tout lieu qui prend ses boutiques dans `boutiques.py` (« Autre lieu que `vignon` ») ; à faire une fois pour un lieu qui a son propre constructeur, `vignon`, `esplanade`, `pontneuf`, `colonnade`, `orfevres` et `notredame` l'ont (« Pourquoi »).
 3. **Devantures** : le déroulé ci-dessus, un agent par numéro qui a un commerce, les plus vus d'abord (tri d'`enseignes.md`), tant que le budget du lieu le permet ; les autres gardent la devanture ordinaire. Le plafond de chaque boutique est celui de sa devanture ordinaire.
 4. **Puis** les notables, les arbres, le raccord. L'intérieur des boutiques n'en fait pas partie (`devantures-hd.md`).
 
@@ -94,12 +94,12 @@ Puis ce qui la rend unique : enseigne qui dépasse sur la rue, poteaux blancs, s
 
 **Juger, puis reprendre**
 - Capture l'après aux mêmes poses. Compare tes cinq lignes une à une, en partant de la police ; une ligne ne va pas : corrige et recommence. Mesure les couleurs dans l'image du jeu, pas dans le code.
-- Reproches revenus chez les premiers témoins de la gare (T776), à vérifier avant la planche : store trop sombre et trop plat (teinte mesurée en jeu, vraie pente) ; noir ou blanc grisés ; secondes lignes hachées (nettes, ou absentes) ; planche avec une photo qui ne montre ni le nom ni la devanture entière.
+- Reproches revenus chez les premiers témoins de la gare (T971), à vérifier avant la planche : store trop sombre et trop plat (teinte mesurée en jeu, vraie pente) ; noir ou blanc grisés ; secondes lignes hachées (nettes, ou absentes) ; planche avec une photo qui ne montre ni le nom ni la devanture entière.
 - Prépare la planche noms cachés : `tools/lieux/planche_aveugle.py`, avec au moins quatre leurres (photos d'autres boutiques de la rue, si possible du même métier ou des mêmes couleurs). La clé et `manche_b.jpg` vont dans un dossier à part, loin de `manche_a.jpg` (la commande et le JSON : en tête du script) ; rends les deux chemins. Ne juge pas toi-même : tu connais la réponse.
 - Deux pièges de cette planche : un seul masque par panneau (mot à mot, la disposition des blocs désigne la paire), et des leurres du même genre que la boutique (façade sombre contre façade sombre, rideau contre rideau).
 
 **Rendre**
-- Pousse ton fichier et son essai (nom à l'endroit, non étiré, net ; enseigne lisible des deux sens), rien d'autre : ni paquet, ni fiche, ni version, ni PLAN, ni `docs/lieux/<lieu>.md`. Tu rebâtis chez toi pour voir, puis tu remets ces fichiers comme ils étaient. La branche a bougé : `git fetch`, fusionner, repousser.
+- Pousse ton fichier et son essai (nom à l'endroit, non étiré, net ; enseigne lisible des deux sens), un `describe` de plus dans `client/test/numeros-lieux.test.mjs`, jamais un fichier d'essai par numéro (un essai qui lance Python tourne à chaque PR, et leur nombre est plafonné), rien d'autre : ni paquet, ni fiche, ni version, ni PLAN, ni `docs/lieux/<lieu>.md`. Tu rebâtis chez toi pour voir, puis tu remets ces fichiers comme ils étaient. La branche a bougé : `git fetch`, fusionner, repousser.
 - Rapport de 12 lignes au plus : dossier des planches d'abord, puis les décisions de `qui_est_la.py` avec les « à confirmer », les écarts qui restent avec la photo, le coût, ce qui n'est pas vérifié.
 
 ## Autre lieu que `vignon` (T769)
@@ -123,7 +123,8 @@ Essais : `t769-numeros-havre.test.mjs` (ces lieux), `t747-numeros.test.mjs` (`vi
 - **Couleurs** : une teinte de sommet sort bien plus sombre en jeu que la même peinte dans la feuille (blanc : 122 contre 200 sur 255), et la feuille tire un peu au bleu. Peindre blancs et gris dans la feuille (`aplat`). La photo et le jeu n'ont pas la même lumière : comparer le rapport entre deux teintes (bandeau sur panneau : 0,80 des deux côtés), pas les valeurs.
 - **Lettres** : traits écrits dans le code (`PLUME`), plus de 80 texels par mètre, sans étirement. Petits caractères peints dans la feuille : en pavés superposés, un « 8 » se lisait « E ».
 - **Rebâtir un lieu** peut déplacer des bornes (T710) : regarder qu'aucune ne tombe sur une voiture garée ; sinon `sans_potelets` dans la fiche.
+- **Lieu qui a son propre constructeur** (faits : `pontneuf` et `orfevres`, `boutiques_dauphine.py` ; `colonnade`, `boutiques_colonnade.py` ; `notredame`, `boutiques_notredame.py` ; clefs à lire en les lançant) : `boutiques_vignon.py` montre où brancher `numeros/` (`numeros.charger('<lieu>')`, `appliquer`, `images`, `facades`, `loin`) ; à faire une fois par lieu, avant de lancer les dessinateurs. `boutiques_esplanade.py` : le même, court, pour une rue dont les façades existent déjà. Si le constructeur verse le relief dans les volumes du lieu (`V` partagé), appeler `rendre(nom, True)` : `False` le dessine une seconde fois (scintillement, 3 340 triangles de trop, vu à `notredame`). Essai : `t747-numeros.test.mjs`.
 - **Photos** : rues sans vue à 360° possibles ; l'outil le dit. Son numéro est celui de l'adresse : la boutique peut être un peu à côté.
 - **Premier numéro dessiné par Sonnet** (41, T751) : reconnu du premier coup parmi les leurres, une retouche.
 - Le premier jet avait les proportions fausses (nom à 90 % de sa planchette au lieu de 73 %, 8 bandes blanches de store au lieu de 17) : compter les rayures et mesurer nom contre panneau avant de dessiner.
-- **`t553` ne voit que le paquet construit** (T776) : sur le paquet du dépôt il reste vert sans juger le nouveau dessin. Le lancer sur le paquet du lieu reconstruit avec le fichier du numéro, avant de rendre ; il s'arrête à la première clé fautive, donc relancer après chaque correction.
+- **`t553` ne voit que le paquet construit** (T971) : sur le paquet du dépôt il reste vert sans juger le nouveau dessin. Le lancer sur le paquet du lieu reconstruit avec le fichier du numéro, avant de rendre ; il s'arrête à la première clé fautive, donc relancer après chaque correction.

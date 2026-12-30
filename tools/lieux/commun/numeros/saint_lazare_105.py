@@ -1,4 +1,4 @@
-"""105, rue Saint-Lazare (lieu `havre`, T776) : la boutique d'après `qui_est_la.py`, sous son nom de jeu.
+"""105, rue Saint-Lazare (lieu `havre`, T971) : la boutique d'après `qui_est_la.py`, sous son nom de jeu.
 Vu, regardé seulement, sur Panoramax : 23 juillet et 13 août 2025, 17 juillet 2024, de la chaussée, à 15 à 25 m. Mètres depuis le bord gauche vu de la rue
 et depuis le trottoir.
 

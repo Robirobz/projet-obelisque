@@ -1,4 +1,4 @@
-"""117, rue Saint-Lazare (lieu `havre`, T776) : de part et d'autre de la porte de l'immeuble, le poulet frit sous son nom de jeu (à gauche vu de la rue)
+"""117, rue Saint-Lazare (lieu `havre`, T971) : de part et d'autre de la porte de l'immeuble, le poulet frit sous son nom de jeu (à gauche vu de la rue)
 et le döner Beykoz, petit indépendant, sous son nom (à droite, contre le 119). OpenStreetMap (16 octobre 2026) donne les deux au 117.
 Vu, regardé seulement, sur Panoramax : 15 octobre 2025 (de près, le soir), 13 août 2025 (de la chaussée).
 

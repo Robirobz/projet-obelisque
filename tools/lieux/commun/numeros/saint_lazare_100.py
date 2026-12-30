@@ -1,4 +1,4 @@
-"""100, rue Saint-Lazare (lieu `havre`, T776). Vu sur les photos Panoramax du 23 juillet 2025 (et du 17 juillet 2024), regardées seulement.
+"""100, rue Saint-Lazare (lieu `havre`, T971). Vu sur les photos Panoramax du 23 juillet 2025 (et du 17 juillet 2024), regardées seulement.
 Mètres depuis le bord gauche vu de la rue (l'ouest) et depuis le trottoir. Banque sans nom propre en jeu (`enseignes.md`) : « BANQUE », notre emblème.
 
 Banque (`banque2`)

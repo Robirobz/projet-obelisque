@@ -1,4 +1,4 @@
-"""113-115, rue Saint-Lazare (lieu `havre`, T776) : la brasserie 1900, sous son nom de jeu (`docs/lieux/commerces.md`).
+"""113-115, rue Saint-Lazare (lieu `havre`, T971) : la brasserie 1900, sous son nom de jeu (`docs/lieux/commerces.md`).
 Vu sur les photos Panoramax du 18 mai 2018, les seules à 360° là, regardées seulement. Mètres depuis le bord gauche vu de la rue et depuis le trottoir.
 
 Brasserie Morillard (`morillard`)

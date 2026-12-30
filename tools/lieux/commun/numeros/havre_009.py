@@ -1,4 +1,4 @@
-"""9, rue du Havre (lieu `havre`, T776) : la boutique du numéro d'après `qui_est_la.py`, sous son nom de jeu.
+"""9, rue du Havre (lieu `havre`, T971) : la boutique du numéro d'après `qui_est_la.py`, sous son nom de jeu.
 Vu, regardé seulement, sur Panoramax : 15 octobre 2026, de la chaussée, à 14 à 20 m.
 
 Carole (`carolombe`), habillement, à l'angle de la rue de l'Isly

@@ -1,4 +1,4 @@
-"""12, rue du Havre (lieu `havre`, T776). `qui_est_la.py` : Krispy Kreme, « dessiner » (OpenStreetMap du 16 juil. 2026). Photos Panoramax du 15 oct. 2026, regardées seulement.
+"""12, rue du Havre (lieu `havre`, T971). `qui_est_la.py` : Krispy Kreme, « dessiner » (OpenStreetMap du 16 juil. 2026). Photos Panoramax du 15 oct. 2026, regardées seulement.
 De gauche à droite sur les photos entières : une baie étroite (enseigne, affiche blanche), un pilier, la vitrine, un pilier, la porte cochère de l'immeuble.
 
 croquignole (le jeu dit « Krispy Crème »)
