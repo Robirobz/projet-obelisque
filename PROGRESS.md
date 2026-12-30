@@ -10900,3 +10900,10 @@ Ex-T776 (numéro pris sur `main` entre-temps). Résultat, budgets et limites : `
 - **Façade** : `facade` accepte une porte contre le pilastre du bout (Rubber D) ; ourlet du store du Week-end assombri (pointillé blanc à 12 m).
 - **Contrôles** : tsc ; 584 essais ciblés sur 56 fichiers ; `check --lieu tronchet` (487 essais). Essais neufs mis en échec : sept par un paquet reconstruit sans montre géante, bracelets, deux caleçons, `a_lombre` ni `drapeau` ; deux par le paquet d'avant `devant` et les lampes. Les autres (plafonds, copies, tables, porte, densité) n'ont pas été mis en échec. Photos de face et à 45° des deux côtés à 3, 6 et 12 m, simple et HD, sur la version finale.
 - **Non fait** : essais de rendu, vitest entier, iPhone. Le dessous de la toile est un peu plus brun et l'appui des glaces plus gris dans la simple (défauts déjà connus). Drapeaux et terrasses des autres lieux non regardés : B1452.
+
+## T939 : arbres et vie de `montmartre` (paquet v7, 30 déc.)
+
+- 21 troncs décalés, trottoirs de la rue de Marivaux rebouchés, huit terrasses à vraies chaises, abris, kiosques, colonnes, bancs, réverbères ; ciel du 2 bd Haussmann fermé (B1430). Choix, coûts et limites : `docs/details-montmartre.md`, « Arbres et vie ».
+- Fausse piste : « kiosque sans place » au 41 des Italiens venait de la chaussée qui débordait sur le trottoir, pas du kiosque.
+- `boutiques_capucines` ne s'importe que dans `meubler_rue` : en tête de module, il chargeait les numéros du lieu voisin et `t873` rougissait.
+- Vingt-quatre mêmes vues avant et après regardées (rendu logiciel). Aucune suite de rendu ; vitest entier, temps d'image et iPhone non vérifiés.
