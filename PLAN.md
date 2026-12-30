@@ -185,6 +185,7 @@ Closed rows, each with its reason: "Backlog clos" in `PLAN-archive.md`.
 | B1453 | (T971 gare) `havre-pepiniere`: bare stone where the café of 43 rue Pasquier stands, seen from the forecourt towards (-281.5; 1103) | todo |
 | B1454 | (T971 gare) `photo_devanture.py` does not find the 2025 photos that exist around the station: cause to find | todo |
 | B1494 | (T1052) `vignon`, `malesherbes` : compléter `pres_coupe.entiers` avant toute pose automatique, sinon les anciennes cartes peintes restent dans la pièce | todo |
+| B1493 | (T1051) `poste` (rue Vignon) : un mur brun du lieu cache le fond de la salle ; à couper avant la pose (voir B1494, B1512) | todo |
 
 ## For later: multiplayer and server deployment
 

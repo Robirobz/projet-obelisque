@@ -11356,3 +11356,10 @@ Ferme B1482. Règle et raisons : `docs/lieux/moteur.md`, « What a façade with 
 - **Boucle sans fin corrigée** dans `metier_cafe.salle` : un pan de mur exactement long comme son dessin laissait un reste d'arrondi. Paquets `cafe` et `asiatique` identiques à l'octet avant et après.
 - **Pièges** : `garnitures.salle` lève les tables de 12 mm, et ce qui est posé dessus seulement entre 0,60 et 0,85 m : sur une table de 0,92 m, ajouter soi-même ces 12 mm. Dans une rue neuve, `pres_coupe.entiers` doit nommer toutes les mailles de boutiques et de mobilier : il en manque dans les fiches de `vignon` (`-ombre1`, `-mobilier1`) et de `malesherbes` (`-mobilier1`, `-mobilier2`), et les anciennes cartes peintes restent alors debout dans la pièce (B1494).
 - **`t995`** : l'essai du retrait comparait à une fiche où l'outil venait d'ajouter toutes les boutiques possibles ; il cassait à chaque nouvelle garniture. Il compare maintenant à la fiche.
+### T1051 (ex-T1031) : l'agence et le comptoir rapide, posés tout seuls (30 déc.)
+
+- **Livré** : `metier_agence.py`, `metier_rapide.py` (trois styles), leurs garnitures et l'essai `t1051`. Aucune adresse ne les porte encore : aucune image de devanture simple à refaire. Pièces, mesures, défauts : `docs/lieux/devantures-hd.md`.
+- **Boucle sans fin** : le mur peint avançait de `w - v` ; quand l'arrondi donne 1e-17, `s` ne bouge plus. Vu sur une façade de 8,85 m ; environ 9 % de largeurs tirées au hasard. Corrigé dans ces deux métiers. Même écriture dans `metier_boulangerie.py`, `metier_cafe.py`, `metier_restaurant.py`, pas touchés (B1492).
+- **Pièces poussées** : `pres_auto` écarte ce qui étincelle au soleil, jusqu'à 24 cm, sans regarder la voisine ; la vitrine à crudités entrait dans la broche. Métal et eau rendus plus mats (inox 0,3 à 0,5 de rugosité).
+- **Essai à blanc** : une copie jetable du dépôt, rues Vignon et Malesherbes ; `pres_coupe.entiers` doit nommer TOUTES les mailles `-boutiques-` et `-mobilier`, sinon le fond des boutiques simples reste devant la salle. À `poste`, un mur brun reste même ainsi (B1493).
+- **Pas fait** : rien vu sur un iPhone, aucun essai de rendu.

@@ -800,6 +800,64 @@ Défauts qui restent : les travées sont des images, un peu floues à 3 m et pla
 
 **Mesures** (`banc_metier.py`) : 34 pièces, 8 681 triangles, 367 716 octets, atlas 2,43 Mio. Démonstration étroite (marchand) : 3 255 triangles dedans, 3 605 en tout ; large (salon) : 4 483 et 4 949 ; 3,41 Mio chacune.
 
+### L'agence (T1051)
+
+`tools/lieux/commun/metier_agence.py`, métier `agence` : banque, assurance, intérim, bureau de poste. Neutre : aucun nom, ni logo, ni taux, ni offre écrite.
+
+- **Ce qui se lit** : à 8 m, le bureau de conseil et ses deux chaises, l'écran, les affiches ; à 3 m, dossiers, lampe de bureau, dépliants, borne, fontaine, coin d'attente.
+- **Deux styles**, `salle(A, style=…)` : `clair` (chêne clair, tissu) et `boise` (noyer, cuir). `comptoirs` [(s0, s1)] : accueil ou guichets ; `depart`, `ton`, `bas`, `dalles` changent le mur et le sol.
+- **`poste(s, d, table, siège, chaises, dessus, angle, écart)`** rend les pièces d'un bureau entier, à poser une par une.
+- **Affiches** `pousse`, `equipe`, `horizon`, `ville` : sur pied, pendue ou en cadre ; une fois chacune par boutique, et une seule là où elle se voit double.
+
+| Pièces | Triangles | Largeur × hauteur × profondeur (m) |
+|---|---|---|
+| `table-chene`, `table-noyer` | 78 | 1,50 × 0,74 × 0,72 |
+| `ordinateur` ; `dossiers` ; `banquier` (lampe) | 102 ; 144 ; 158 | 1,21 × 0,46 × 0,46 ; 0,50 × 0,17 × 0,47 ; 0,28 × 0,37 × 0,20 |
+| `fleurs` ; `depliants` ; `revues` | 156 ; 26 ; 10 | posés sur un comptoir ou une table basse |
+| `chaise-tissu`, `-laine`, `-cuir` | 100 | 0,53 × 0,82 × 0,55 |
+| `siege-gris`, `siege-cuir` | 209 | 0,63 × 1,09 × 0,69 |
+| `fauteuil-tissu`, `fauteuil-cuir` | 196 | 0,73 × 0,77 × 0,67 |
+| `banc-attente` ; `table-basse` | 100 ; 114 | 1,72 × 0,86 × 0,53 ; 0,62 × 0,40 × 0,61 |
+| `presentoir` ; `borne` ; `fontaine` ; `claustra` | 154 ; 38 ; 238 ; 110 | 1,55 ; 1,40 ; 1,32 ; 1,85 de haut |
+| `plante-haute` ; `plante-lames` | 272 ; 108 | 1,27 ; 1,00 de haut |
+| `barre`, `dome` (lampes) ; `horloge` | 26, 148 ; 50 | 1,20 ; 0,42 ; 0,34 de large |
+| `pied-*` ; `pendue-*` ; `cadre-*` | 54 ; 48 ; 34 | 0,64 × 1,34 ; 0,54 × 1,62 ; 0,58 × 0,76 |
+
+**Mesures** (`banc_metier.py`) : 38 pièces, 3 764 triangles, 146 900 octets, atlas 2,19 Mio. Étroite : 2 067 triangles dedans, 2 417 en tout ; large : 3 492 et 3 986 ; 3,16 Mio.
+
+**Défauts** : le mur peint est un peu mou à 3 m.
+
+### Le comptoir rapide (T1051)
+
+`tools/lieux/commun/metier_rapide.py`, métier `rapide` : kebab, burger, poulet rôti. Aucune marque ; les panneaux montrent les plats, leurs lignes ne se lisent pas, aucun prix.
+
+- **Ce qui se lit** : à 8 m, les panneaux de menu allumés, la broche ou la rôtissoire, le comptoir ; à 3 m, crudités, frites, sauces, plateaux, caisse, frigo.
+- **Trois styles** dans le même atlas : `grec` (carreaux turquoise), `burger` (brique anthracite, métro blanc, passe-plat), `roti` (carreaux crème, frise verte).
+- **`salle`** : `comptoir` (s0, s1), façade à d = -1,4, dessus à `COMPTOIR` (1,02 m) ; `plan` (s0, s1), plan de cuisine au fond, dessus à `PLAN` (0,9 m) ; `peint` borne le mur peint : dans une boutique large, sans lui, le passe-plat se répète. `BARRE` (1 m) : dessus de la `tablette` de vitrine. `ROTI` est la démonstration de la rôtisserie.
+
+| Pièces | Triangles | Largeur × hauteur × profondeur (m) |
+|---|---|---|
+| `broche` | 744 | 0,50 × 1,01 × 0,51 |
+| `rotissoire` | 1 908 | 1,06 × 1,78 × 0,63 ; une au plus |
+| `poulets-plat` ; `crudites` | 690 ; 502 | 0,64 × 0,18 × 0,34 ; 1,10 × 0,34 × 0,40 |
+| `plateau-burger` ; `plateau-grec` | 420 ; 380 | 0,40 × 0,21 × 0,28 |
+| `bac-frites` ; `plaque` ; `pains` | 408 ; 371 ; 292 | 0,56 × 0,57 × 0,40 ; 0,80 × 0,23 × 0,51 ; 0,48 × 0,20 × 0,32 |
+| `sauces` ; `gobelets` ; `sacs` ; `caisse` | 224 ; 228 ; 44 ; 34 | 0,31 ; 0,33 ; 0,42 ; 0,43 de large |
+| `frigo` | 713 | 0,64 × 1,95 × 0,61 |
+| `tabouret-rouge`, `-noir`, `-sapin` | 116 | 0,36 × 0,71 × 0,36 |
+| `chaise-turquoise`, `-rouge`, `-sapin` | 86 | 0,42 × 0,86 × 0,47 |
+| `table-chene` ; `tablette` ; `plante-haute` | 68 ; 136 ; 272 | 0,68 × 0,73 × 0,68 ; 1,40 × 1,00 × 0,32 ; 0,60 × 1,27 × 0,42 |
+| `cloche-rouge`, `-noire`, `-verte`, `-jaune` | 139 | 0,33 × 0,75 × 0,34 |
+| `menu-*` ; `affiche-*` ; `pendue-*` | 48 ; 26 ; 32 | 1,33 × 0,83 ; 0,50 × 0,64 ; 0,44 × 1,46 |
+
+**Mesures** (`banc_metier.py`) : 37 pièces, 8 962 triangles, 318 712 octets sur 400 000, atlas 704 × 640, 2,43 Mio. Étroite : 4 342 triangles dedans, 4 692 en tout ; large : 4 392 et 4 886 ; 3,41 Mio.
+
+**Défauts** : la plaque se devine à peine derrière le comptoir ; le mur peint est mou à 3 m ; reflets gris sur les murs de côté (communs à tous les métiers).
+
+**Piège** : `pres_auto.py` écarte de 24 cm au plus toute pièce qui étincelle au soleil ; dans une rangée serrée, elle entre dans sa voisine. Garder l'inox, l'acier et le laiton à 0,5 de rugosité au moins (`t1051` le vérifie).
+
+**Garnitures** (`garnir_agence.py`, `garnir_rapide.py`) : bureau de conseil toujours présent, au fond et face à la porte quand la boutique est étroite et percée au milieu ; guichets pour `poste` et `am-courrier`. Un `grill` est kebab ou burger selon son enseigne (`BOUTIQUES`), sinon un voisin sur deux ; `cy-mangoustan` et `cy-delta`, cantines asiatiques, et `peio`, charcuterie basque aux jambons pendus, sont écartées. Essai à blanc sur 24 vraies façades de cinq lieux (3,5 à 8,9 m) : à la première garniture, aucun défaut à la sonde ; 10 bâties en entier, lumière cuite, 1 221 à 5 646 triangles, 3 à 7 s chacune.
+
 ## Intérieurs à part
 Un intérieur demandé par le propriétaire pour une adresse précise, différent du standard de son métier. Il n'appartient qu'à cette adresse.
 - **Il ne dépend plus du métier** : tout est dans le paquet de l'adresse (pas de `metier`), comme Théma et Edenne. Tant qu'on ne la rebâtit pas, rien de ce qui change ailleurs ne l'atteint. La rebâtir, en revanche, relance sa recette avec le code du moment, métier compris : l'outil le dit et s'arrête (ci-dessous). Prix : son propre téléchargement et son propre atlas, comptés dans les mêmes bornes.

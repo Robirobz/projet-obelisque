@@ -50,7 +50,7 @@ def garnir(P):
         elif l > 0.6: l_ = [('pendue-', m, -0.22, 1.35)]
         else: l_ = []
         for n, *o in l_:
-            if i < 4: n, o = ('pendue-', [m if len(l_) == 1 else m + (0.55 if o[0] > m else -0.55), -0.22, 1.35]) if n == 'pied-' and pres(o[0], o[1]) else (n, o); P.met(n + aff[i], *o); i += 1
+            if i < 4: n, o = ('pendue-', [m if len(l_) == 1 else m + (0.68 if o[0] > m else -0.68), -0.22, 1.35]) if n == 'pied-' and pres(o[0], o[1]) else (n, o); P.met(n + aff[i], *o); i += 1
     bout = ((0.09, 90), (L - 0.09, -90)); [P.met('cadre-' + aff[(2 + k) % 4], s, -1.35, 1.75, r) for k, (s, r) in enumerate(bout)]
     for s in ((0.4, L - 0.4) if L > 6 else (0.4,) if P.axe > L / 2 else (L - 0.4,)):
         if not (p0 - 0.35 < s < p1 + 0.35) and not pres(s, -0.6): P.met('plante-lames' if (q + (s > 1)) % 2 else 'plante-haute', s, -0.6, SOL, 40 * v)
