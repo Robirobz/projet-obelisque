@@ -2,7 +2,7 @@
 // toujours ouvert. Il lève l'index pour raconter la fin sans quitter sa page des yeux ; la dernière page tournée, il secoue le livre.
 import * as THREE from 'three';
 import { G } from '@shared/comportements/caracteres/textes';
-import { papier } from '../../audio';
+import { feuillet } from '../../audio';
 import { box, colored } from '../../decor/outils';
 import { B } from '../squelette';
 import { buste, droite, gauche, recul, tete, type Allure, type Geste, type Mesures, type Posture } from './allure';
@@ -125,5 +125,5 @@ export const bouquiniste: Allure = {
       }
     };
   },
-  son(geste, volume) { if (geste === G.PAGE) papier(volume, 0.85); else if (geste === G.SECOUE) for (const t of [0.25, 1.4, 1.8, 2.2]) papier(volume, t); },
+  son(geste, volume) { if (geste === G.PAGE) feuillet(volume, 0.85); else if (geste === G.SECOUE) for (const t of [0.25, 1.4, 1.8, 2.2]) feuillet(volume, t); },
 };

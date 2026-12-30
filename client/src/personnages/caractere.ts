@@ -73,7 +73,7 @@ export const caractere: FabriqueCouche = k => {
         }
       } },
       { ordre: ORDRE.TENUE, run(c) {
-        const { i } = c, p0 = w[i] * (1 - c.calin); if (p0 < 0.002) return;
+        const { i } = c, p0 = w[i] * (1 - c.calin); c.lacheG = c.lacheD = 0; if (p0 < 0.002) return;
         const p = p0 * p0 * (3 - 2 * p0), o = i * POSTURE_N, j = p * doux(post[o + JAMBES]);
         if (j > 0.002) {
           eul(qa, 0, 0, -post[o + JAMBES + 3] * j); tourner(Q, 0, qa); qa.invert(); tourner(Q, B.thigh_r, qa); tourner(Q, B.thigh_l, qa);
@@ -87,7 +87,7 @@ export const caractere: FabriqueCouche = k => {
         const { i, pf } = c, p0 = w[i] * (1 - c.calin); if (p0 < 0.002) return;
         const p = p0 * p0 * (3 - 2 * p0), o = i * POSTURE_N, R = rest[pf], ech = R[B.head].y / 1.6, j = p * doux(post[o + JAMBES]);
         base.copy(R[0]); if (j > 0.002) { base.x += (post[o + JAMBES + 1] * ech - base.x) * j; base.y += (post[o + JAMBES + 2] * ech - base.y) * j; }
-        for (const b of [0, BRAS]) { const u = post[o + b]; if (u > 0.002) brasVers(R, b, o, p * u * u * (3 - 2 * u), ech); }
+        for (const b of [0, BRAS]) { const u = post[o + b], l = p * u * u * (3 - 2 * u); if (u <= 0.002) continue; brasVers(R, b, o, l, ech); if (b) c.lacheG = l; else c.lacheD = l; }
       } },
       // le bassin recule, les chevilles restent (pieds.ts les tient ensuite comme celles de la marche) ; il descend de ce qui manque aux jambes
       { ordre: ORDRE.APLOMB + 0.6, run(c) {
