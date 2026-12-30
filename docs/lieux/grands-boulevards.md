@@ -27,6 +27,7 @@ Ordre par lieu : volumes et sol, commerces recoupés, façades, devantures (un n
 | B1420 | `montmartre`: the Opéra-Comique has only its two side walls (T927), upper parts guessed: re-read them on better-lit photos; draw the front on place Boieldieu if that square ever becomes playable |
 | B1421 | `pignons.degager` pierces any bare wall triangle above 6 m² as if it were a gable: let a piece declare its walls instead of cutting them into small panels (T927) |
 | B1412 | `montmartre`: seven shops of 15, 18 and 23 bd Montmartre still have an ordinary front without a name (no `numeros/` file) |
+| B1423 | `montmartre` v5: a hole in the wall of the Hôtel de Mercy-Argenteau (16 bd Montmartre): sky and the building behind show between the blue awning of the bookshop and the wall above it; close it at the next assembly |
 | B1225 | `_barrer` puts no barrier within 4.5 m of the gate line, even far from the gate (worked around with bollards in `montmartre`) |
 | B1227 | `capucines`: street lamps nearly black, side streets flat, painted windows above the first floor; `style.caches` once the place is finished |
 | B1218 | `capucines` → `montmartre`: closed for now by the façade at the frame edge, about 35 m behind the barrier (T924); goes with B1248 |
