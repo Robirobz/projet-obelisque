@@ -10200,7 +10200,7 @@ Dessin, mesures et limites : `docs/details-esplanade.md`, « Dessiné à l'étap
 - Face au soleil : le premier réglage cassait la traînée en plaques blanches ; l'éclat suit maintenant à 0,7 le reflet de l'eau plate, et la traînée est continue.
 - Essai `t824-eau` : huit essais, qui tombent tous les huit sur les sources d'avant (surtout parce que les fonctions n'y existent pas ; le témoin de la trame mesure, lui, l'ancienne eau elle-même).
 - L'eau de `quai` et de `galerie`, déjà en ligne, change aussi. Devant la place et la nuit : mêmes formules (tout est pondéré par `vEst.x`, nul là-bas).
-- Non mesuré : temps par image. Non vérifié : iPhone, regression, nappes voisines superposées (B1296).
+- Non mesuré : temps par image. Non vérifié : iPhone, regression.
 ## T825 : `orfevres`, étape 2, façades (29 décembre)
 
 - Nouveau : `commun/facade_cite.py`, bâti sur `facade_dauphine.py` (dont `raccorder` est sorti, sans autre changement) et sur `boutiques_dauphine.Numeros`. Clés facultatives ajoutées à `fleuve.py` et `pont_pierre.py` (`docs/lieux/fiche.md`) ; `cite.tourelles` ôtée, plus personne ne s'en servait.
@@ -11086,7 +11086,7 @@ Huit points de relecture repris d'un coup ; décisions et budget dans `docs/deta
 - **B1021, pas un défaut du décor** : hors de `garnier`, (415 ; 1055) est hors de l'aire, le jeu repousse le joueur à 57 m, contre la façade de (402 à 424 ; 1108 à 1117). La caméra passe derrière le mur : les faces de face disparaissent, les retours du relief restent (`opera-volumes`, `opera-est-ombre` ; les cacher ôte les pans). De l'aire de `garnier`, 6 816 rayons : aucun ne touche ces pièces.
 - **Closes sans rien changer** : B702 et B1473 (rien sur 6 et 5 vues), B1442 (T992), B1296 (0 m² d'eau en double entre les voisins de la chaîne), B1120 (`GEL.ailleurs` et `cycle.ts` ferment les zones la nuit).
 - **Laissées** : B1159 (pavillon à 98 m), B1113 (à 93 m, aucun scintillement), B1313 (`rondpoint` : 1 976 octets et 40 triangles libres), B1294 (`colonnade`, textures à 97 %), B1385 (panneau bleu : `dossiers` de la recette `cuvex`, `tools/lieux/tronchet/pres.py`).
-- Page : 4 896 119 → 4 896 310 octets. Ni temps d'image, ni iPhone.
+- Page : 4 896 119 → 4 896 310 octets avant la fusion de `main` (4 897 613 après). Ni temps d'image, ni iPhone.
 ## T1027 : planches de contrôle et vérification des types plus rapides (30 décembre)
 - **Planches** (`client/test/lieu/images.mjs`, `lieu/voile.mjs`) : entre deux photos rien n'est dessiné, l'horloge est pressée, les voisins en chargement sont attendus. Effets et temps : `docs/lieux/controle.md`.
 - **Types** : `npm run types` (incrémental), pris par `check` ; `build` et GitHub restent complets. Erreur glissée dans `graine.ts` puis `shared/maths.ts` : même sortie que `tsc --noEmit` complet, code 2, puis 0 une fois retirée. 18 s à vide, 3,5 s ensuite.
