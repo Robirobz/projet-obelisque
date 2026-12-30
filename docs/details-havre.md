@@ -52,18 +52,18 @@ Relevé pour lancer un dessinateur par numéro (`lieux/devantures.md`). L'ordre 
 | 1 | 108-110 cours (arcades de l'hôtel), Saint-Lazare | 75008 | `havre` | `pharmacie`, `painjour` | Grande Pharmacie Bailly ; Le Pain Quotidien | Grande Pharmacie ; Le Bain Quotidien | dessiner | OSM 10/26 | à confirmer (non vu en photo) |
 | 2 | cours, ouest de l'hôtel (n° à établir) | 75008 | `havre` | `verres` | Drinks&Co | Drings&Co | dessiner | photo 07/25, OSM 10/26 | sûr ; numéro à confirmer |
 | 3 | cours, sous l'hôtel (n° à établir) | 75008 | `havre` | `quai` | Quai 108 | Quai 108 (réel) | dessiner | photo 07/25, OSM 10/26 | sûr ; numéro à confirmer |
-| 4 | 109 Saint-Lazare et 14 place du Havre | 75009 | `havre` | `frenac`, `frenac2`, `geodix` | Fnac ; Geox | Fnak ; Néox | dessiner | photo 10/26 (Fnac), 07/25 (Geox) | sûr ; Tamaris vu 10/26, Orcanta et Søstrene Grene à confirmer |
-| 5 | 107 Saint-Lazare | 75009 | `havre` | `marteau` | Dr. Martens | Dr. Martiens | dessiner | OSM 07/26 | à confirmer |
-| 6 | 101 Saint-Lazare | 75009 | `havre` | `flambelle` | Flam's ; cinéma 5 Caumartin | Flan's ; — | dessiner | photo 07/25, OSM 07/26 | sûr |
-| 7 | 111 Saint-Lazare | 75008 | `havre` | — | Garnier (restaurant) | — | neuf | OSM 10/25 | à confirmer |
+| 4 | 109 Saint-Lazare et 14 place du Havre | 75009 | `havre` | `frenac`, `frenac2`, `geodix`, `tamarin` | Fnac ; Geox ; Tamaris | Fnak ; Néox ; Tamarin | dessiner | photo 10/26 (Fnac, Tamaris), 07/25 (Geox) | sûr ; Orcanta et Søstrene Grene à confirmer |
+| 5 | 107 Saint-Lazare | 75009 | `havre` | `marteau`, `bradier` | Dr. Martens ; Maison Pradier | Dr. Martiens ; Maison Bradier | dessiner | OSM 07/26 | à confirmer : aucune photo de face trouvée |
+| 6 | 101 Saint-Lazare | 75009 | `havre` | `flambelle`, `libre` | Flam's ; cinéma 5 Caumartin ; Free | Flan's ; 5 Caumartin (réel) ; Frie | dessiner | photo 07/25, OSM 07/26 | sûr |
+| 7 | 111 Saint-Lazare | 75008 | `havre` | `garnier` | Garnier (restaurant) | Garnier (réel) | neuf | photo 2018, OSM 10/25 | à confirmer : allure de 2018 |
 | 8 | 113-115 Saint-Lazare | 75008 | `havre` | `morillard` | Brasserie Mollard | Brasserie Morillard | dessiner | OSM 10/26 | sûr (adresse de l'enseigne) |
-| 9 | 117 Saint-Lazare | 75008 | `havre` | `crousti` | KFC ; Beykoz | KFD ; — | dessiner | photo 08/25 | sûr (KFC) ; Beykoz à confirmer |
-| 10 | 119 Saint-Lazare | 75008 | `havre` | — | McDonald's (façade de bois ouvragée) | — | neuf | photo 10/25 | sûr |
-| 11 | 104 Saint-Lazare | 75008 | `havre` | `buffet`, `broche` | Café Le Saint-Lazare ; Maître Kebabier | Café Le Saint-Lazare (réel) ; Maître Kebabière | dessiner | photo 07/25 et 08/25, OSM 07/26 | sûr |
+| 9 | 117 Saint-Lazare | 75008 | `havre` | `crousti`, `beykoz` | KFC ; Beykoz | KFD ; Beykoz (réel) | dessiner | photo 08/25 | sûr : les deux noms lus sur la photo |
+| 10 | 119 Saint-Lazare | 75008 | `havre` | `mcdonard` | McDonald's (façade de bois ouvragée) | McDonard's | neuf | photo 10/25 | sûr |
+| 11 | 104 Saint-Lazare | 75008 | `havre` | `buffet`, `broche` | Café Le St Lazare ; Maître Kebabier | Café Le St Lazare (réel) ; Maître Kebabière | dessiner | photo 07/25 et 08/25, OSM 07/26 | sûr |
 | 12 | 2 Amsterdam, angle 106 Saint-Lazare | 75009 | `havre` et `amsterdam` | `marquis`, `am-marquisam` (deux fiches : un seul dessin) | Burger King | Burger Kinq | dessiner | photo 10/26 | sûr |
-| 13 | 102 Saint-Lazare | 75008 | `havre` | — (le jeu pose `broche` au droit du 102) | O'Tacos (Joffo fermé en 06/25) | — | neuf, a changé | Sirene 09/25 | à confirmer (non vu) |
+| 13 | 102 Saint-Lazare | 75008 | `havre` | `otocos` | O'Tacos (Joffo fermé en 06/25) | O'Tocos | neuf, a changé | Sirene 09/25 | à confirmer : façade nouvelle non vue, couleurs supposées |
 | 14 | 100 Saint-Lazare | 75008 | `havre` | `banque2` | Caisse d'Épargne | Banque | dessiner | photo 08/25 | sûr |
-| 15 | 105 Saint-Lazare | 75009 | `havre` | — | Courir | — | neuf | OSM 12/26 | à confirmer |
+| 15 | 105 Saint-Lazare | 75009 | `havre` | `sudexpres` | Sud Express | Sud Exprès | neuf | photo, OSM 12/26 | sûr : seul au 105, pas de Courir |
 | | **Débuts de la rue du Havre** | | | | | | | | |
 | 16 | 1 Havre | 75008 | `havre` | `banque`, `isaure` | SG ; Esthème ; BRED | Banque ; Esthète ; — | dessiner (BRED neuve) | photo 10/26, OSM 09/26 | sûr |
 | 17 | 3 Havre | 75008 | `havre` | `helmia` | HEMA | Théma | **HD** | photo 10/26 | sûr |

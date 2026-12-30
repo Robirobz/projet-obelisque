@@ -21,7 +21,7 @@ PROF = 0.66                                                                     
 
 
 def images():
-    a = Panneau(LN, HN, 80, GRIS); e, h, esp = 0.135, 0.29, 0.86; g = [glyphe(c)[0] for c in 'MORGON']
+    a = Panneau(LN, HN, 80, GRIS); e, h, esp = 0.155, 0.29, 0.86; g = [glyphe(c)[0] for c in 'MORGON']
     kx = (LN - 0.08 - e * h) / (sum(g) + 5 * esp); x = 0.04
     for i, c in enumerate('MORGON'):
         a.baton(x, x + g[i] * kx + e * h, (HN - h) / 2, h, c, LETTRE, e, 0.0, 0.0); x += (g[i] + esp) * kx

@@ -2,7 +2,7 @@
 Vu sur les photos Panoramax du 15 octobre 2026, regardées seulement. Mètres depuis le bord gauche vu de la rue et depuis le trottoir.
 
 Frying Tiger (`lynx`) : bazar
-  police : minuscules épaisses et rondes, qui dansent (chaque lettre un peu penchée ou décalée), en brun rouge plein (la face claire cernée de la photo ne se lisait pas à dix mètres, et recopiait l'enseigne vue) ; « copenhagen » plus petit dessous
+  police : minuscules épaisses et rondes, qui dansent (chaque lettre un peu penchée ou décalée), en brun rouge plein (la face claire cernée de la photo ne se lisait pas à dix mètres, et recopiait l'enseigne vue) ; « copenhagen », plus petit dessous sur la photo, se mêlait aux jambages à cette taille : retiré
   couleurs : pierre peinte crème partout, montants et soubassement bleu vert presque noirs, lettres brun rouge
   forme en gros : large bandeau crème ; à gauche une grande vitrine, un large trumeau crème mouluré, puis la baie d'entrée (vitre, porte double, vitre) ; petit trumeau à droite
   enseigne sur la rue : aucune potence
@@ -21,8 +21,8 @@ LV, HV = 1.8, 1.32                                                              
 # une seule plaque de teintes : chaque aplat y lit sa case
 COULEURS = dict(creme=(220, 216, 208), moulure=(142, 137, 127), clair=(248, 246, 240), sombre=(34, 32, 32), vert=(18, 40, 54), jaune=(236, 204, 80), rose=(226, 120, 140), bleu=(36, 90, 190), blanc=(244, 244, 240))
 CREME, VERT = COULEURS['creme'], COULEURS['vert']
-BORDEAUX, FONCE = (112, 28, 30), (70, 34, 30)
-LN, HN = 3.0, 0.74                                                                 # le nom sur ses deux lignes
+BORDEAUX = (112, 28, 30)
+LN, HN = 3.0, 0.62                                                                 # le nom
 
 
 def rond(cx, cy, rx, ry, a0=0, a1=360): return [(cx + rx * math.cos(math.radians(a)), cy + ry * math.sin(math.radians(a))) for a in range(a0, a1 + 1, 20)]
@@ -79,8 +79,7 @@ def images():
     t = Panneau(0.2 * len(COULEURS), 0.2, 20, VERT)
     for k, c in enumerate(COULEURS.values()): t.rect(0.2 * k, 0, 0.2 * k + 0.2, 0.2, c)
     p = Panneau(LN, HN, 62, CREME)
-    mot(p, 0.06, 2.94, 0.33, 'frying tiger', 0.23, 4, BORDEAUX, air=0.17)
-    mot(p, 0.66, 2.34, 0.05, 'copenhagen', 0.17, 9, FONCE, vif=0.0, air=0.24)
+    mot(p, 0.06, 2.94, 0.18, 'frying tiger', 0.23, 4, BORDEAUX, air=0.17)
     return {'hav010-teintes': t.fini(), 'hav010-nom': p.fini(), 'hav010-rayons': rayons().fini()}
 
 

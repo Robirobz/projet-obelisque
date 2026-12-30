@@ -1238,70 +1238,6 @@
      ],
      3.4,
      "otocos"
-    ],
-    [
-     [
-      94.3,
-      138.8
-     ],
-     6.4,
-     "libre"
-    ],
-    [
-     [
-      59.0,
-      137.45
-     ],
-     7.0,
-     "sudexpres"
-    ],
-    [
-     [
-      52.3,
-      137.1
-     ],
-     6.0,
-     "bradier"
-    ],
-    [
-     [
-      8.98,
-      112.55
-     ],
-     4.1,
-     "tamarin"
-    ],
-    [
-     [
-      -39.5,
-      133.2
-     ],
-     11,
-     "garnier"
-    ],
-    [
-     [
-      -78,
-      131
-     ],
-     9,
-     "mcdonard"
-    ],
-    [
-     [
-      27.63,
-      157.85
-     ],
-     2.8,
-     "marquisangle"
-    ],
-    [
-     [
-      26.96,
-      160.95
-     ],
-     4.0,
-     "marquisretour"
     ]
    ],
    "caches": {
@@ -1467,7 +1403,7 @@
   "annexes": [
    {
     "voisin": "pepiniere",
-    "version": 8,
+    "version": 9,
     "coupe": {
      "long": 0,
      "depuis": 0
@@ -1809,9 +1745,9 @@
    "cede": "magasins"
   }
  },
- "sha256": "79d5d78acf3333ccff159840d605e8dc12f55693ffedb91500e8674180bea14a",
+ "sha256": "66a2cce8c50f1f5cfbecd296c2417203830085e7d83410ffb48e8724ecc20a18",
  "annexes": {
-  "havre-pepiniere-v8.txt": "2da86a9a8c57f8d27053585423480c076435efa1969e62b8f29e2270edbb6f7b"
+  "havre-pepiniere-v9.txt": "7bc3972fada2ffa23bb753abf6dfc9d01611e2f5bf979e01cd2b24891ebcdec5"
  },
  "pres": {
   "havre-pres-helmia-v1.txt": "d8efd74a0387461ea8b60a9b824dcb440595b9ce878c5631ad5f415ddb07d9b5",

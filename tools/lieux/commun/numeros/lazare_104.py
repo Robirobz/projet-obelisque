@@ -9,8 +9,8 @@ Café Le Saint-Lazare (`buffet`)
   enseigne sur la rue : aucune potence au café (celle de l'hôtel, au-dessus, n'est pas à lui)
   signes distinctifs : ampoules sous le lambrequin, affiche aux deux toques blanches sur le pilier
 
-Maître Kebabier (`broche`)
-  police : « MAITRE KEBABIER » en bâtons blancs étroits entre deux filets blancs, deux fois
+Maître Kebabière (`broche`)
+  police : « MAITRE KEBABIÈRE » en bâtons blancs étroits entre deux filets blancs, deux fois
   couleurs : façade et stores noirs, filet orange, blanc, affiche rouge vif à gauche, broche au néon orange
   forme en gros : bandeau noir haut, deux stores noirs en pente (le gauche plus avancé), vitres noires, porte au milieu
   enseigne sur la rue : petite potence noire « DÖNER » au bout droit ; emblème rond sur le bandeau (le nôtre, pas le leur)
@@ -61,9 +61,9 @@ def images():
     for z in (0.95, 0.2):
         q.d.ellipse([*q.P(0.08, z + 0.42), *q.P(0.34, z + 0.14)], fill=BLANC_K); q.d.ellipse([*q.P(0.32, z + 0.42), *q.P(0.58, z + 0.14)], fill=BLANC_K); q.d.ellipse([*q.P(0.18, z + 0.5), *q.P(0.48, z + 0.2)], fill=BLANC_K); q.rect(0.17, z, 0.49, z + 0.25, BLANC_K)
     q.rect(0.3, 0.73, 0.36, 0.89, BLANC_K); q.rect(0.25, 0.79, 0.41, 0.83, BLANC_K); r['lazare104-toques'] = q.fini()
-    # Maître Kebabier : le nom entre deux filets
+    # Maître Kebabière : le nom entre deux filets
     m = Panneau(4.0, 0.3, 90, TOILE_N)
-    texte(m, 2.0, 0.06, 0.19, 'MAITRE KEBABIER', BLANC_K, 0.17, 0.2, 'baton', l=3.0)
+    texte(m, 2.0, 0.06, 0.19, 'MAITRE KEBABIÈRE', BLANC_K, 0.17, 0.2, 'baton', l=3.0)
     for x0, x1 in ((0.04, 0.38), (3.62, 3.96)): m.rect(x0, 0.14, x1, 0.17, BLANC_K)
     r['lazare104-nom'] = m.fini()
     # le cône blanc du store : disques empilés, de plus en plus étroits vers le bas
