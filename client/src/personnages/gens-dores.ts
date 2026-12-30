@@ -1,6 +1,6 @@
-// T1070 (essai, `?doree=gens`) — les personnes du paquet prises dans la lumière du soir, de jour seulement (`uDoree`, `lum.ts`).
+// T1090 — les personnes du paquet prises dans la lumière du soir, de jour seulement (`uJour`, `lum.ts`).
 // Trois termes ajoutés à la fin du nuanceur des proches (`proches.ts`, juste avant `opaque_fragment`), sans texture, sans passe
-// ni programme de plus (le même matériau, quelques lignes de plus quand l'essai est allumé) :
+// ni programme de plus (le même matériau). Seul dans son fichier : `proches.ts` n'en reçoit qu'une ligne, et ses réglages `GENS` se lisent ici :
 //   - liseré doré à contre-jour : le bord de la silhouette tourné vers le soleil s'allume quand la caméra regarde vers lui ;
 //   - rebond chaud du dallage au soleil sur les faces tournées vers le bas ;
 //   - vêtements moins criards à l'ombre : leur couleur revient en partie vers son gris, à peine bleuté ; la peau n'est pas touchée.
@@ -12,8 +12,8 @@ export const GENS_DORES = `#if NUM_DIR_LIGHTS > 0
 #ifdef DOUBLE_SIDED
 	b2 *= gFace;
 #endif
-	outgoingLight = mix( outgoingLight, dot( outgoingLight, vec3( 0.3, 0.59, 0.11 ) ) * vec3( 0.96, 1.0, 1.06 ), uDoree * ${f(GENS.terne)} * ( 1.0 - auSoleil ) * ( 1.0 - gPeau ) );
-	outgoingLight += uDoree * directionalLights[ 0 ].color * mix( diffuseColor.rgb, vec3( 0.7 ), 0.5 ) * ( ${f(GENS.lisere)} * b2 * saturate( nS + 0.5 ) * vSoleil * saturate( 0.35 - 1.3 * dS.z ) );
-	outgoingLight += uDoree * diffuseColor.rgb * vec3( ${GENS.rebond.map(f).join(', ')} ) * ( bas * bas * ( 0.4 + 0.6 * vSoleil ) ); }
+	outgoingLight = mix( outgoingLight, dot( outgoingLight, vec3( 0.3, 0.59, 0.11 ) ) * vec3( 0.96, 1.0, 1.06 ), uJour * ${f(GENS.terne)} * ( 1.0 - auSoleil ) * ( 1.0 - gPeau ) );
+	outgoingLight += uJour * directionalLights[ 0 ].color * mix( diffuseColor.rgb, vec3( 0.7 ), 0.5 ) * ( ${f(GENS.lisere)} * b2 * saturate( nS + 0.5 ) * vSoleil * saturate( 0.35 - 1.3 * dS.z ) );
+	outgoingLight += uJour * diffuseColor.rgb * vec3( ${GENS.rebond.map(f).join(', ')} ) * ( bas * bas * ( 0.4 + 0.6 * vSoleil ) ); }
 #endif
 `;

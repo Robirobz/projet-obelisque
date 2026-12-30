@@ -257,8 +257,8 @@ const suivre = (k: 'soleil' | 'ciel' | 'sol'): number[] => { const r = rapportT3
 const JOUR_LUM = { soleil: suivre('soleil'), ciel: suivre('ciel'), sol: suivre('sol') };
 /** T295 : de jour, chaque lumière est multipliée par `AIR.feuillage` (olive et chaud au soleil, froid et sombre à l'ombre) ; la
  *  nuit et Noël partent des valeurs de T91, sans ce facteur. */
-// T1070 (essai) : de jour, le feuillage suit aussi le soleil doré (`rapportDore`, (1, 1, 1) sans l'essai). La nuit et Noël reçoivent
-// leurs lumières en rapport à celles du jour de la scène, donc au jour doré : le même facteur les ramène à leurs valeurs d'avant.
+// T1090 : de jour, le feuillage suit le soleil doré de la scène (`rapportDore`). La nuit et Noël reçoivent leurs lumières en rapport
+// à celles du jour de la scène, donc au jour doré : le même facteur les ramène aux valeurs qu'ils avaient avec le jour de T91.
 const DORE = { soleil: rapportDore('soleil'), ciel: rapportDore('ciel'), sol: rapportDore('sol') };
 const air = (k: 'soleil' | 'ciel' | 'sol'): [number, number, number] => [0, 1, 2].map(i => JOUR_LUM[k][i] * AIR.feuillage[k][i] * DORE[k][i]) as [number, number, number];
 export const LUM = { soleil: { value: new THREE.Vector3(...air('soleil')) }, ciel: { value: new THREE.Vector3(...air('ciel')) }, sol: { value: new THREE.Vector3(...air('sol')) },
