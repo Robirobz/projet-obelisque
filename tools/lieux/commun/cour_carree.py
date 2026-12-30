@@ -76,6 +76,8 @@ class Front:
     # ------------------------------------------------------------------ faces
     def brut(self, P, n, nom, ab, ou=None, lisse=None):
         """Face quelconque (s, p, z), normale (s, p, z), fractions `ab` du morceau `nom`. `ou` : lumière forcée."""
+        # T823 : une fraction hors du morceau lit son voisin d'atlas, ou le noir (le coin noir au-dessus du passage de l'est) ; 4 % au plus, la marge peinte autour
+        assert nom == 'jour' or all(-0.04 < v < 1.04 for q in ab for v in q), ('hors du morceau', nom, ab)
         if ou is None:
             nl = sum(a * b for a, b in zip(n, self.S)); c = [sum(q[i] for q in P) / len(P) + n[i] * 0.06 for i in range(3)]
             ou = '-creux' if n[2] < -0.5 else '-dos' if nl <= 0.03 or self.ombre(*c) else ''
@@ -446,7 +448,7 @@ def passage(f, G, vue):
             t0, t1 = math.pi * k / 6, math.pi * (k + 1) / 6; m = (t0 + t1) / 2; P = lambda t, p: (r * math.cos(t), p, zs + (CHAP - 0.35 - zs) * math.sin(t)); f.brut([P(t0, a), P(t1, a), P(t1, b), P(t0, b)], (-math.cos(m), 0, -math.sin(m)), 'voute', [(0, 0), (1, 0), (1, 1), (0, 1)], '-creux')
     V = [(r * math.cos(math.pi * k / 6), zs + (CHAP - 0.35 - zs) * math.sin(math.pi * k / 6)) for k in range(7)]
     for d in (-1, 1): f.rect(*sorted((d * r, d * 2.6)), 0, CHAP, p0, 'pierre', (-4, 0, 4, CHAP), '-dos')
-    for a, b in zip(V, V[1:]): f.plan([b, a, (a[0], CHAP), (b[0], CHAP)], p0, 'pierre', (-2, CHAP - 4, 2, CHAP), '-dos')      # le mur d'où part la voûte
+    for a, b in zip(V, V[1:]): f.plan([b, a, (a[0], CHAP), (b[0], CHAP)], p0, 'pierre', (-2.6, CHAP - 4, 2.6, CHAP), '-dos')      # le mur d'où part la voûte ; cadre plus large qu'elle : à 4 m, le coin de droite lisait le noir voisin sur la feuille (T823)
     if vue == '':
         # l'ébrasement : du berceau d'ici à celui de la Colonnade, un seul plan de pierre, sans jour entre les deux
         k = colonnade_palais; J = [(k.PASSE * math.cos(math.pi * i / 10), k.NAIS + k.PASSE * math.sin(math.pi * i / 10)) for i in range(11)]
@@ -618,8 +620,9 @@ def construire(nom, fiche):
     EA = Bassins(F, solide); E = [(FX + FR * math.cos(2 * math.pi * i / 40), FY + FR * math.sin(2 * math.pi * i / 40)) for i in range(40)]; margelle(EA, F, E); gerbes(EA, F, MH - 0.15)
     for a, b in ((0, 1), (math.sqrt(0.5), math.sqrt(0.5)), (1, 0), (math.sqrt(0.5), -math.sqrt(0.5))): solide(FX, FY, FR + ML, (FR + ML) * math.tan(math.pi / 8), 'zone-bassin', MH, *((b, a) if (a, b) != (0, 1) else ()))
     for a in range(4): t = math.pi / 8 + a * math.pi / 4; solide(FX, FY, FR + ML, (FR + ML) * math.tan(math.pi / 16), 'zone-bassin', MH, math.cos(t), math.sin(t))
+    # T823 : `zone-pile` tient la caméra (camera-mur.ts) ; en `zone-pavillon` elle entrait entre les colonnes et le décor ouvert les coupait en biais à la profondeur du joueur
     for f in fr:
-        def massif(d, a, b, q0, q1): x, y, _ = f.monde(d * (a + b) / 2, (q0 + q1) / 2, 0); hw, hh = (q1 - q0) / 2, (b - a) / 2; solide(x, y, *((hw, hh) if f.nv[0] else (hh, hw)), 'zone-pavillon', 26)
+        def massif(d, a, b, q0, q1): x, y, _ = f.monde(d * (a + b) / 2, (q0 + q1) / 2, 0); hw, hh = (q1 - q0) / 2, (b - a) / 2; solide(x, y, *((hw, hh) if f.nv[0] else (hh, hw)), 'zone-pile', 26)
         for d in (-1, 1):                                                            # piles de la façade, colonnes, murs du vestibule (à l'ouest, jusqu'à la porte)
             for q in ((2.3, 4.52, SEUIL, PP + 0.6), (7.62, 9.85, SEUIL, PP + 0.6), (7.9, 9.85, FOND, SEUIL), (2.42, 9.85, {'ouest': -20.6, 'est': -PORTE_E}.get(f.nom, -DEDANS), FOND), *((2.62, 3.42, p - 0.4, p + 0.4) for p in COLONNES), (2.85, 3.19, LAMPE - 0.17, LAMPE + 0.17)): massif(d, *q)
     Fe = peindre(st.get('clarte', 1.15), st['sol'], bancs); sol = Maille({'position': 3, 'normal': 3, 'uv': 2}); a = MUR + 0.8; sol_perce(sol, Fe.uv, [-a, a], [(-a, a)], [E]); q = lambda x0, y0, x1, y1, z=0: sol.face([(x, y, z * (x == x1)) for x, y in ((x0, y0), (x1, y0), (x1, y1), (x0, y1))], (0, 0, 1), uv=[Fe.uv(x, y) for x, y in ((x0, y0), (x1, y0), (x1, y1), (x0, y1))]); c, v = MUR - FOND, 7.95; h = a - 0.06; w = c - 0.06; q(-c, -v, -h, v); q(h, -v, c, v); q(-v, h, v, c); q(-v, -c, v, -h); q(-83, -2.6, -w, 2.6); q(w, -v, MUR + PORTE_E, v, SEUIL_E); q(-2.6, w, 2.6, a + 13); q(-2.6, -a - 13, 2.6, -w)      # 6 cm de recouvrement : bord à bord, le fond perçait en pointillé

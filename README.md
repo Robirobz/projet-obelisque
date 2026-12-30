@@ -27,12 +27,12 @@ Captures de la place et de ses alentours immédiats, telles quelles, interface c
 
 ## Où l'on va
 
-On commence sur la place de la Concorde. Au bord, les rues s'ouvrent quand on s'en approche ; 36 lieux se suivent aujourd'hui, à pied et en voiture sauf mention contraire.
+On commence sur la place de la Concorde. Au bord, les rues s'ouvrent quand on s'en approche ; 38 lieux se suivent aujourd'hui, à pied et en voiture sauf mention contraire.
 
 | Direction | Lieux |
 |---|---|
 | **Vers l'ouest** | les Champs-Élysées et leurs jardins, le Rond-Point, l'avenue jusqu'à la place de l'Étoile et l'Arc de triomphe |
-| **Vers l'est** | le jardin des Tuileries (à pied, avec sa fête foraine), le Carrousel et la Cour Carrée (à pied), la cour Napoléon et ses pyramides, la rue de Rivoli, le quai jusqu'à la passerelle des Arts, la place Vendôme |
+| **Vers l'est** | le jardin des Tuileries (à pied, avec sa fête foraine), le Carrousel et la Cour Carrée (à pied), la Colonnade et la place du Louvre (à pied), la cour Napoléon et ses pyramides, la rue de Rivoli, le quai jusqu'à la passerelle des Arts, la place Vendôme |
 | **Vers le nord** | la rue Royale, la Madeleine, le boulevard Haussmann et les grands magasins, l'Opéra, les rues La Fayette, Le Peletier et de Maubeuge |
 | **Vers le sud** | le pont de la Concorde, le palais Bourbon et le quai d'Orsay (à pied) |
 | **Vers le nord-ouest** | la gare Saint-Lazare et sa salle des pas perdus (à pied), la rue d'Amsterdam jusqu'à la place de Clichy, le boulevard Malesherbes, la place Saint-Augustin |
