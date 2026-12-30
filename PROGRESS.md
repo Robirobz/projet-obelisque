@@ -11079,3 +11079,10 @@ Huit points de relecture repris d'un coup ; décisions et budget dans `docs/deta
 - **Essai** : `t996-voisins.test.mjs`, ses deux cas rouges sur l'ancien état ; il échoue dès qu'une reconstruction fait repasser un passant dans un solide voisin (ajouter alors l'entrée à la fiche, puis `lieu.py --catalogue`).
 - Aucun essai de rendu, rien vu à l'écran.
 
+
+## T1028 : restes de boutiques et de façades, treize lignes du backlog (30 décembre)
+- **B1452, fait** : dans les six boutiques HD hors de `tronchet` (`havre` ×3, `amsterdam`, `malesherbes`, `vignon`), aucun triangle des devantures simples ne reste entre 0,20 et 3,20 m devant la HD ; les drapeaux cèdent (4 triangles à Helmia, 6 aux deux Paulino et à la Marmite). Nouvel essai `t1028-drapeaux`, rouge si l'on compte ce qui cède comme restant.
+- **B1383, fait pour la suite** : `lieu.py --nouveau` écrit `style.flancs` ; les anciens lieux le prennent à leur prochaine reconstruction (`fiche.md`). Aucun paquet refait ici.
+- **Consigne écrite, rien de construit** : B1323 (`voiles(…, fenetre=REFLET)`, `devantures-hd.md`), B901 (`caches.py` quand un lieu touche son plafond, `fiche.md`).
+- **Périmées** : B1221 (T783 calcule `aLocal` au chargement pour toute matière `local`), B1078 (`havre` v28 et `haussmann` v23 refaits depuis).
+- **B445** : les pigeons s'arrêtent à 50 m et les trottinettes à 90 m, `moteur.md` disait le contraire. Restent ballons, camion, cabines, scène : quelques appels, laissés.
