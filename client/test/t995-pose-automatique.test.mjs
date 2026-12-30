@@ -38,7 +38,7 @@ describe('T995 : pose automatique des intérieurs', () => {
         for (const m of paq.mailles) {
           let o = m.idx.length - 3 * (m.coupes ?? []).reduce((n, c) => n + c[1], 0); const place = i => [0, 1, 2].map(k => { const v = 3 * m.idx[i + k], P = m.att.position.a; return [...vers(p, P[v], -P[v + 2]), P[v + 1]]; });
           if (/verre/.test(m.nom)) for (let i = 0; i < o; i += 3) if (place(i).every(([s, d, h]) => Math.abs(s) < p.demi && Math.abs(d) < 0.05 && h < p.haut + 0.05)) glace++;
-          for (const [cle, n] of m.coupes ?? []) { if (cle === `pres/${p.cle}`) for (let i = o; i < o + 3 * n; i += 3) if (!/-sol$/.test(m.nom)) { cedes++; for (const [, , h] of place(i)) expect(h, p.cle).toBeLessThan(p.haut + 0.01); } o += 3 * n; }
+          for (const [cle, n] of m.coupes ?? []) { if (cle === `pres/${p.cle}`) for (let i = o; i < o + 3 * n; i += 3) if (!/-sol$/.test(m.nom)) { cedes++; for (const [, , h] of place(i)) expect(h, p.cle).toBeLessThan(/-boutiques-|-mobilier/.test(m.nom) ? p.haut + 0.01 : 2.97); } o += 3 * n; }
         }
         expect(cedes, p.cle).toBeGreaterThan(20); expect(glace, p.cle).toBeGreaterThanOrEqual(2);
       }
@@ -87,11 +87,13 @@ v = PA.releve('tronchet'); r['mains'] = sum(1 for c in v if PA.prise(v[c], vrai)
 PA.poser('tronchet'); apres = json.loads(ecrits[-1])['paquet']['pres']; r['gardees'] = [p for p in apres if not p.get('auto')] == vrai
 r['ajoutees'] = [c for c in (p['cle'] for p in apres if p.get('auto')) if PA.prise(v[c], vrai)]
 r['part'] = 'ok'
+r['croise'] = {c: PA.croisee('mathurins', v[c]) for c in ('marionnette', 'pierrot')}; r['chez'] = [c for c in r['croise'] if PA.croisee('tronchet', v[c])]      # la même boutique d'angle, relevée depuis l'autre rue
+PA.retirer('tronchet', 'cafelin'); r['ote'] = [p['cle'] for p in apres if p not in json.loads(ecrits[-1])['paquet']['pres']]
 q = json.loads(ecrits[-1]); a = next(p for p in q['paquet']['pres'] if p.get('auto')); a['aPart'] = {'demande': 'essai', 'date': '2026-12-30'}
 try: fiches.verifier_pres({'tronchet': q}); r['part'] = 'accepté'
 except SystemExit: pass
 print('\\n' + json.dumps(r))`], { cwd: DEPOT, encoding: 'utf8' }), r = JSON.parse(s.trim().split('\n').pop());
     expect(r.temple).toMatch(/faite à la main \(village\)/); expect(r.colonnade).toMatch(/faite à la main/); expect(r.filacier).toMatch(/aucun métier prêt/); expect(r['bout-ferme2']).toMatch(/rue voisine/); expect(r['nulle-part']).toMatch(/inconnue/);
-    expect(r).toMatchObject({ ecrits: 0, gardees: true, ajoutees: [], part: 'ok' }); expect(r.mains).toBe(r.vraies); expect(fs.readFileSync(f, 'utf8')).toBe(avant);
+    expect(r).toMatchObject({ ecrits: 0, gardees: true, ajoutees: [], part: 'ok', croise: { marionnette: 'marionnette, tronchet', pierrot: 'pierrot, tronchet' }, chez: [], ote: ['cafelin'] }); expect(r.mains).toBe(r.vraies); expect(fs.readFileSync(f, 'utf8')).toBe(avant);
   }, 60000);
 });

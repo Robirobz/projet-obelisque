@@ -44,11 +44,13 @@ def relever(nom):
             finally: del self.E._verser
         k = base = cle if cle.startswith('bout-') else re.sub('[^a-z0-9]', '', cle); i = 2      # le nom d'un paquet : ni tiret ni accent ; `bout-` : le bout de la rue voisine
         while k in vues: k = '%s%d' % (base, i); i += 1
+        if rep: a, c = (np.array(rep.jeu(*map(float, x))) for x in (a, c))      # une rue en biais se dessine droite, dans son repère ; la fiche est dans celui du jeu
         r = lambda *x: [round(float(v) - s0, 3) for v in x]
         vues[k] = dict(boutique=cle, commerce=b['metier'], a=[round(float(v), 4) for v in a], b=[round(float(v), 4) for v in c], zh=round(zh, 3), zs=b['bas'], av=av, piles=r(i0, i1), porte=r(p0, p0 + lp) if lp else None, baies=[r(*v) for v in vides],
                        c=list(b['c']), cadre=list(b['cadre']), pierre=bool(b['pierre']), rang=b['rang'], lumiere=lum)
         return origine(self, s0, s1, H, cle, pierre)
-    if 'repere' in style: zones_outils.tourner_soleil(importlib.import_module('repere').RepereLieu(*style['repere']).a)
+    rep = importlib.import_module('repere').RepereLieu(*style['repere']) if 'repere' in style else None
+    if rep: zones_outils.tourner_soleil(rep.a)
     if 'rasant' in style: zones_outils.raser(style['rasant'])
     boutiques.Devanture.boutique = boutique; chemin = os.path.join(fiches.LIEUX, nom, 'fiche.json'); texte = open(chemin, encoding='utf-8').read()
     try: importlib.import_module(f['paquet'].get('constructeur', 'brouillon')).construire(nom, f)
@@ -152,13 +154,20 @@ def ouvrir_lieu(nom):
     if fiches.change_en_ligne(f, open(ici, 'rb').read()):
         doc, b = AN.lire(ici); doc['version'] = fiche['paquet']['version'] = fiches.monter(nom); AN.ecrire(doc, b, {}, os.path.join(fiches.SORTIE, fiches.nom_paquet(nom, fiche))); os.remove(ici)
     fiches.empreinte(nom, fiche)
+def croisee(nom, v):
+    """La boutique HD d'un AUTRE lieu dont la salle recouvre celle-ci : la même boutique d'angle, vue de l'autre rue. Deux salles se traverseraient."""
+    a, t, w, L, _ = pieces(nom, {'v': v})['v']; G = np.array([a + t * s - w * d for s in np.arange(0.3, L - 0.2, 0.25) for d in np.arange(0.3, PROF - 0.2, 0.25)])
+    for n, f in fiches.fiches().items():
+        for p in f['paquet'].get('pres', []) if n != nom and f.get('paquet') else ():
+            q = G - (p['x'], p['y']); m = np.array((p['nx'], p['ny'])); d = q @ m
+            if ((abs(q @ (m[1], -m[0])) < p['demi'] - 0.1) & (d < -0.1) & (d > 0.1 - PROF)).any(): return '%s, %s' % (p['cle'], n)
 def trier(nom, vues, l):
     """[(clé, métier ou None, ce qu'il vend, pourquoi pas)] ; ne force aucun métier."""
     pris = {p['cle'] for p in l if not p.get('auto')}; prets = fiches.metiers(); sortie = []
     for cle, v in vues.items():
         p = prise(v, l); m, genre = TROC.get(v['commerce'], (None, None)); L = math.dist(v['a'], v['b'])
         non = 'faite à la main (%s)' % p['cle'] if p else 'bout de la rue voisine : à poser dans son lieu' if cle.startswith('bout-') else 'aucun métier prêt pour « %s »' % AUTRES[v['boutique']] if v['boutique'] in AUTRES else 'clé prise par une devanture faite à la main' if cle in pris else 'local vide' if v['commerce'] == 'vide' else \
-            'métier %s prêt, garniture à écrire' % SANS_GARNITURE[v['commerce']] if v['commerce'] in SANS_GARNITURE else 'aucun métier prêt pour « %s »' % v['commerce'] if m not in prets else 'trop étroite ou trop large (%.1f m)' % L if not 2.4 < L < 14 else None
+            'métier %s prêt, garniture à écrire' % SANS_GARNITURE[v['commerce']] if v['commerce'] in SANS_GARNITURE else 'aucun métier prêt pour « %s »' % v['commerce'] if m not in prets else 'trop étroite ou trop large (%.1f m)' % L if not 2.4 < L < 14 else 'sa salle croise celle d\'une boutique déjà en HD (%s)' % x if (x := croisee(nom, v)) else None
         sortie.append((cle, None if non else m, genre, non))
     return sortie
 def entree(cle, metier, v, variante):
@@ -174,6 +183,9 @@ def poser(nom, cles=()):
     for cle, m, g, non in choix:
         if non or (cles and cle not in cles) or any(p['cle'] == cle for p in neuves): continue
         rang = sum(p.get('metier') == m for p in neuves); neuves.append(entree(cle, m, vues[cle], rang)); print('%s : %s (%s), variante %d' % (cle, m, g, rang))
+    inscrire(nom, f, t, neuves)
+def retirer(nom, cle): f = os.path.join(fiches.LIEUX, nom, 'fiche.json'); t = open(f, encoding='utf-8').read(); inscrire(nom, f, t, [p for p in json.loads(t)['paquet']['pres'] if p['cle'] != cle])
+def inscrire(nom, f, t, neuves):
     i = t.index('[', t.index('"pres": [')); _, j = json.JSONDecoder().raw_decode(t, i); marge = ' ' * (len(t[:i]) - 1 - t[:i].rfind('\n') - len('"pres": ')); neuf = t[:i] + json.dumps(neuves, ensure_ascii=False, indent=2).replace('\n', '\n' + marge) + t[j:]
     if json.loads(neuf)['paquet']['pres'] != neuves: raise SystemExit('%s : fiche illisible' % nom)
     fiches.verifier_pres({nom: json.loads(neuf)}); fiches.ecrire(f, neuf)
@@ -271,7 +283,7 @@ def garnir_hotel(P):
     import metier_hotel as M
     L, v, F, T, C, x = P.L, P.v, M.FOND, M.TAPIS, M.COMPTOIR, P.axe; palace = v % 2 == 1 and L > 6; w = min(2.4, max(1.15, L * 0.24))
     p0, p1 = P.porte or (x, x); droite = (L - p1 >= p0) != (v // 2 % 2 == 1 and min(p0, L - p1) > w + 0.8); a = p1 + 0.15 if droite else p0 - 0.15 - w; a = min(max(a, 0.35), L - 0.35 - w); bar = (a, a + w); c = a + w / 2
-    P.met('casier', c, F, 1.45 if palace else 1.5); P.met('reception', c - 0.1, -2.15, C); P.met('lampe-or' if palace else 'lampe-terre', bar[1] - 0.24 if droite else bar[0] + 0.24, -2.22, C)
+    P.met('casier', c, F, 1.45 if palace else 1.5); P.met('reception', c - 0.1, -2.15, C); w > 1.4 and P.met('lampe-or' if palace else 'lampe-terre', bar[1] - 0.24 if droite else bar[0] + 0.24, -2.22, C)
     tapis, k = [], 0; coins = P.libres([(bar[0] - 0.25, bar[1] + 0.25), (p0 - 0.1, p1 + 0.1)], 0.15); coins.sort(key=lambda q: q[0] - q[1])
     if P.porte and not (bar[0] - 0.7 < x < bar[1] + 0.7): P.met('ascenseur', x, F, SOL)
     for a, b in coins:
@@ -287,6 +299,7 @@ def garnir_hotel(P):
     return M, lambda A: salle(A, M.salle, 'palace' if palace else 'charme', (bar,), tuple(tapis), depart=1.45 * v), rampes(L, (-0.45, 2.6, 0.9, 1.6), (-1.5, 2.5, 1.2, 2.0), (-2.35, 2.7, 0.9, 1.8)), None
 
 
+class Refus(SystemExit): """Une boutique que l'outil ne sait pas garnir."""
 GARNITURES = {'vetements': garnir_vetements, 'beaute': garnir_beaute, 'hotel': garnir_hotel}
 def salle(A, f, *a, **o):
     """La pièce du métier, son sol 12 mm au-dessus du trottoir (T934 : à la même hauteur, les deux clignotaient)."""
@@ -358,7 +371,7 @@ def recette(p, v, a, b, tri, genre, eclats):
             chassis(A, v); reste = TRI_MAX - sum(len(f[0]) - 2 for f in A.F)
         M.poser(A, eclats.eteindre(debout(P.mis))); vus = sonde_metier.sonder(M, A, [v['porte']] if v['porte'] else []); fautes.append(vus)
         if not vus: return A
-    raise SystemExit('%s : aucune garniture ne passe la sonde : %s' % (p['cle'], fautes[-1][:4]))
+    raise Refus('%s : aucune garniture ne passe la sonde : %s' % (p['cle'], fautes[-1][:4]))
 
 
 def dehors(A, v):
@@ -397,7 +410,13 @@ def batir(nom):
     import time, pres_paquets as PP
     l = [p for p in fiches.fiches()[nom]['paquet']['pres'] if p.get('auto')]; noms = sorted({p['metier'] for p in l})
     for n in noms: fiches.verifier_versions(n)
-    debut = time.time(); m = {n: PP.metier(n) for n in noms}; milieu = time.time(); [PP.paquet(nom, p, None, m) for p in l]; fin = time.time(); PP.construire(nom, paquets=False)
+    debut = time.time(); m = {n: PP.metier(n) for n in noms}; milieu = time.time()
+    for p in list(l):
+        try: PP.paquet(nom, p, None, m)
+        except Refus as e:                                                          # neuve : laissée de côté, la rue continue ; déjà livrée : on s'arrête
+            if os.path.exists(os.path.join(fiches.SORTIE, fiches.nom_paquet('%s-pres-%s' % (nom, p['cle']), p))): raise
+            print('LAISSÉE DE CÔTÉ : %s' % e); l.remove(p); retirer(nom, p['cle'])
+    fin = time.time(); PP.construire(nom, paquets=False)
     lieu = time.time(); vues = {c: v for c, v in releve(nom).items() if c in {p['cle'] for p in l}}
     for n in sorted({n for q in intrus(nom, vues).values() for n in q} - {nom}): PP.construire(n, paquets=False) if fiches.fiches()[n]['paquet'].get('pres') else ouvrir_lieu(n)
     fiches.generer(); fiches.empreinte(nom, fiches.fiches()[nom]); print('%s : %d boutiques auto en %.0f s (métiers %.0f s, coupe du lieu %.0f s, murs des voisins %.0f s)' % (nom, len(l), fin - milieu, milieu - debut, lieu - fin, time.time() - lieu))

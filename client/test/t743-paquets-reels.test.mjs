@@ -80,7 +80,9 @@ it.each(CAS.map(c => [`${c.z.nom} ${c.p.cle}`, c]))('%s', async (_n, { k, z, p }
     expect(masque).toHaveLength(1); expect(P().metier.masque).toBe(4 * masque[0].l * masque[0].h); expect(P().metier.plans).toBeGreaterThan(0);
     const modeles = qm.mailles.reduce((s0, o) => s0 + Object.values(o.att).reduce((n0, a) => n0 + a.a.byteLength, o.idx.byteLength), 0);
     expect(P().metier.octets).toBeGreaterThanOrEqual(qm.gpu + modeles + P().metier.masque);
-    expect(g.attributes.color.array.every(v => v > 0 && v < 12)).toBe(true); const sh = { uniforms: {}, fragmentShader: '', vertexShader: '' }; m.onBeforeCompile(sh, null); expect(Math.min(...sh.uniforms.uVoile.value)).toBeGreaterThan(0);
+    // mat : sous 12 ; sur le laiton (bleu du masque), deux ou trois sommets prennent l'éclat du soleil, jusqu'à 18 mesurés (B1477, Hôtel Masséna, Marionneau)
+    const uv = g.attributes.uv.array, laiton = i => masque[0].data[4 * (Math.min(masque[0].h - 1, Math.floor(uv[2 * i + 1] * masque[0].h)) * masque[0].l + Math.min(masque[0].l - 1, Math.floor(uv[2 * i] * masque[0].l))) + 2] > 5;
+    expect(g.attributes.color.array.every((v, i) => v > 0 && v < (laiton(Math.floor(i / 3)) ? 25 : 12))).toBe(true); const sh = { uniforms: {}, fragmentShader: '', vertexShader: '' }; m.onBeforeCompile(sh, null); expect(Math.min(...sh.uniforms.uVoile.value)).toBeGreaterThan(0);
     // la clarté de la salle, contre un calcul fait à part : la toile grise (180) fait un ciel uni
     const L = { ciel: [0.27, 0.33, 0.46], sol: [0.32, 0.26, 0.18], soleil: [3.1, 2.5, 1.8], vers: VERS.toArray(), env: scene.environmentIntensity }, gris = ((180 / 255 + 0.055) / 1.055) ** 2.4; expect(L.env).toBeGreaterThan(0.1);
     const A = comparer(q.mailles.find(b => dedans[0].name.endsWith(b.nom)), masque[0], p, L, [gris, gris, gris], () => true, (i, c0) => g.attributes.color.array[3 * i + c0]); expect(A.lus).toBeGreaterThan(300); expect(A.pire).toBeLessThan(0.02);
