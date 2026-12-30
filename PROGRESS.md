@@ -10053,6 +10053,12 @@ Reproduit : voiture prise, emmenée, abandonnée hors de vue et rentrée, la pla
 - Premier passage au banc : maison trop pâle, plateaux du comptoir délavés, rochers sans contraste. Corrigé : bruns plus profonds, niches moins jaunes, fonds de plateau champagne.
 - Vues de près (démonstrations provisoires, 1,15 m puis 0,75 m de la façade). Refaits : macarons (crème et collerette au lieu d'un disque plat), sucettes (spirale entière), rochers (caissette et feuille froissée), cabosse (deux rangs de plus), couvercle du coffret ; ruban tombé devant le coffret retiré, il semblait flotter.
 - Sonde de T850 : démonstrations sans défaut ; dans le modèle, un coffret entrait dans un socle, écarté de 5 cm.
+
+## T891 : elysees et georgev, les murs que seuls les voisins voient (29 déc.)
+
+- Méthode : paquet bâti sans rien ôter, triangles ôtés dessinés un à un depuis les yeux de chaque voisin, puis 60 000 caméras libres par aire. Chiffres et repères : `docs/lieux/elysees.md` et `docs/lieux/georgev.md`, sections T891.
+- Leçon : le calcul hors du jeu surestime. Il donnait 6 418 pixels au mur de dos d'`elysees` ; dans le jeu, le pignon de `rondpoint` en cache presque tout. La preuve est venue d'une même image du jeu, triangles rendus ôtés puis remis.
+- `rondpoint` et `etoile` rebâtis pour voir, puis remis : 1 et 7 triangles de plus dans leurs vues lointaines, sans changement de version.
 ## T856b : l'allure des personnages à caractère, et le serveur vexé (29 déc.)
 
 - Recette et noms exacts : `docs/domaines/personnages.md`, « Look of a character ».
@@ -10185,6 +10191,22 @@ Depuis le socle des huit (T865), les essais qui montent la boucle avec un monde 
 - Agent : à la troisième faute il vient à 4 ou 5 m et verbalise tourné vers vous ; il recule toujours sur la chaussée hors passage, c'est la chute du gag.
 - Cycliste et gardienne : arrêt et seau décalés de 1,5 m en travers de la caméra.
 - Regardé à la caméra du jeu (jour, rendu logiciel). Les six premiers essais nouveaux échouent avec l'ancienne conduite des trois premiers, celui de la gardienne avec la sienne. L'essai de l'influenceur « à portée de bras » compte désormais la prise (`PORTE`) et non la chute.
+## T890 : `opera` v16, la vue de la rue La Fayette suit `fayette` v17 (29 déc.)
+
+- Reconstruction simple : vue de 6 986 à 8 794 triangles, mais `t854` tombe à 194 points de témoin sur 200 : des demi-panneaux manquaient. `paires` : 9 300 triangles. Avec `ecarter` (copie du coin de la rue Halévy) : 8 302.
+- Le mur en trop existait déjà en v15 : 544 triangles de la vue dans l'emprise de cet immeuble. Trouvé en rendant la même pose avec et sans le maillage : 13 % de l'image changeait.
+- Vu à la caméra du jeu, `fayette` refusé par le serveur (porte fermée) : cinq poses avant / après, sans trou de ciel ni mur en travers.
+- L'essai du coin est rouge avec le paquet v15, vert avec le v16.
+- Voisins non rebâtis. Non fait : tests de rendu, vitest entier, temps d'image, nuit, iPhone.
+
+## T892 : `pepiniere` v17, les murs et toits que seuls les voisins voient (29 déc.)
+
+- Réponse à B1261 : oui, le défaut de Marigny existait, en petit. Mesuré avec le paquet v16, 8 000 caméras de jeu par état, 844 x 390 : 268 faces ôtées laissaient un vrai trou de plus de 5 pixels dans au moins une vue (110 de plus de 25, 37 de plus de 100). À l'image, deux endroits : la caserne vue d'`augustin`, les toits vus de `havre`.
+- **Compter les vrais trous, pas les faces ôtées** : une première mesure donnait 221 faces de plus de 100 pixels, presque toutes doublées à 1 à 3 cm par un mur du voisin (`havre-volumes2`, `haussmann` et ses `loin-havre-*`). Ne compter que les pixels où, sans la face, rien n'est dessiné à moins de 5 cm derrière.
+- `vus_de` ne suffit pas ici : `caches.py` juge avec les bouts fermés du lieu (`coupes`), que l'ouverture d'une porte retire. Avec lui, depuis `havre`, encore 126 faces (70, 35) ; depuis `augustin` 8 (6, 3). Le budget permettant de tout dessiner, la liste est réduite par `tenus` à 4 triangles.
+- Sans aucune liste, `t715-murs` est rouge (`pepiniere > haussmann` : 181 points, 167 admis) : d'où les 4 triangles, un dos de mur dessiné porte d'`augustin` fermée.
+- Le jeu refuse un paquet dont la version n'est pas celle de son catalogue et rend le joueur à la place : pour une image « après », construire la page de la branche, ne pas substituer le fichier.
+- Fait : tsc, `docs.mjs`, `check --lieu pepiniere`, dix fichiers d'essais visés. Non fait : tests de rendu, vitest entier, temps d'image, nuit, iPhone.
 ## T900 : rue Tronchet en HD, Café Madeleine, Michel Croizel, Saint Jamais (29 déc.)
 
 - `tools/lieux/tronchet/pres.py` : trois recettes, aides communes prêtes pour T901. Le relevé et la fiche mettent les trois à l'ouest (le brief disait est) ; largeurs de la devanture simple, 12, 8,8 et 9 m.
