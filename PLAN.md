@@ -23,9 +23,7 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 
 | ID | Task | Status | Owner | Notes |
 |---|---|---|---|---|
-| T990 | Champs-Élysées : façade de côté de l'hôtel bas perdue par T961, balcon à travers un toit bas | review | builder-visual | `elysees` v17 : façade rendue (x -1068), sans la bande flottante ; mur nu derrière le toit bas (x -1173). 58 792 triangles au pire, 1 655 564 octets, 43 appels. `rondpoint` v18 : seule sa vue de l'avenue change, 2 095 176 octets, 59 960 triangles. Essai `t990-elysees`, rouge sur la v16. Reste : essais de rendu, iPhone, vue lointaine de `georgev` non rebâtie. |
 | T970 | Compteur de joueurs `/stats` | review | builder | `STATS_CLE` |
-| T990 | `elysees` v17: T961 regressions. Bare wall and slit of sky left of the low mansion (x -1068, y -38 to -48); balcony and window through the low zinc roof near x -1178 | doing | builder-visual | Review of PR #384 |
 | T821 | Louvre to Notre-Dame (owner, 29 Dec): five chained places, by car along the quay, on foot from the cour Carrée | doing | orchestrator | Rows `rue:` below. `ZONES_PROTO` 18 needed, so closed online until the server is redeployed by hand |
 | T822 | `arts`: quai, pont des Arts | review | builder | v10, relecture corrigée ; `details-arts.md` |
 | T824 | `pontneuf`: quai du Louvre, Pont Neuf, Vert-Galant, place Dauphine | review | builder | v7, hors jeu ; reste raccords : `details-pontneuf.md` |
@@ -350,7 +348,6 @@ Owner, 23 Dec: everything about multiplayer and the server deployment is for lat
 | B1325 | (T901) `havre`, `marceau`: about 1 cm between the top of the HD front (3.45) and the wall above (3.461) (computed) | todo |
 | B1385 | (T901) `bijoux` interior: plain blue panel (Pierre Cuvex) hides half the room; for `builder-interieur` | todo |
 | B1382 | (T934) Thin N in EDENNE and LAND&DONKEYS (HD): `francs='N'` | todo |
-| B1383 | (T934) Open cornice ends show sky in other places: `style.flancs` at next rebuild | todo |
 | B1383 | (T934) Open cornice ends elsewhere: `style.flancs` at next rebuild | todo |
 | B1381 | (T931) `tronchet`: doubled wood faces at the doors of the first six HD shops, to check | todo |
 | B1444 | (T962) `tronchet`: `clair` for the older wood fascias | todo |
