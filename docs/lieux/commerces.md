@@ -70,6 +70,7 @@ Relevé du 26 décembre 2026. Bâtis : rue Tronchet (T553, `tronchet.md`), rue d
 | Armand Thiery | Armand Théory | Damart | Damarre | Manoukian | Malounian |
 | Ilva | Silva | On Paris | Oh Paris | Atelier NA | Atelier NB |
 | Dégrif des stocks | Dégrif des Socks |   |   |   |   |
+| Sud Express | Sud Exprès |   |   |   |   |
 
 ### Mode, chemises, extérieur
 | Réel | Jeu | Réel | Jeu | Réel | Jeu |
@@ -121,7 +122,7 @@ Relevé du 26 décembre 2026. Bâtis : rue Tronchet (T553, `tronchet.md`), rue d
 | Dr. Martens | Dr. Martiens | Clarks | Clarke | Camper | Campeur |
 | Paraboot | Paraboat | J.M. Weston | J.M. Western | Bowen | Rowen |
 | Finsbury | Finsberry | Manfield | Mainfield | Rudy's | Ruby's |
-| Giuseppe Zanotti | Giuseppe Zenotti | Sergio Bossi | Sergio Bossa |   |   |
+| Giuseppe Zanotti | Giuseppe Zenotti | Sergio Bossi | Sergio Bossa | Tamaris | Tamarin |
 
 ### Montres
 | Réel | Jeu | Réel | Jeu | Réel | Jeu |
@@ -203,7 +204,7 @@ Relevé du 26 décembre 2026. Bâtis : rue Tronchet (T553, `tronchet.md`), rue d
 | Pizza di Loretta | Pizza di Loretto | Café di Roma | Café di Rome | Hubsy | Hubsi |
 | Latte Cisternino | Latte Cisternina | Yapoké | Yapokou | Açai & You | Açai & Youpi ✓ |
 | Puffy Cookies | Puffin Cookies |   |   |   |   |
-| Popeyes | Popeyas | Free | Frie |  |  |
+| Popeyes | Popeyas | Free | Frie | O'Tacos | O'Tocos |
 | Intersport | Interspot | Habitat | Habitot | Bouygues (Telecom) | Bouygles |
 | Crowne Plaza | Crown Plaza |  |  |  |  |
 
@@ -221,7 +222,7 @@ Relevé du 26 décembre 2026. Bâtis : rue Tronchet (T553, `tronchet.md`), rue d
 | The Whisky Shop | The Whisky Chop | Global Spirits | Global Esprits | Edwart | Edward |
 | Le Chat Bleu | Le Chat Bleuté | Aux Merveilleux | Aux Merveilles | Odette | Odetta |
 | Mûre | Mûres | La Varenne Versailles | La Garenne Versailles | Pierre Oteiza | Pierre Oteizac |
-| Gontran | Goûtran |   |   |   |   |
+| Gontran | Goûtran | Maison Pradier | Maison Bradier |   |   |
 
 ### Restaurants, spectacles, hôtels
 | Réel | Jeu | Réel | Jeu | Réel | Jeu |
