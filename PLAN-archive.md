@@ -27,7 +27,7 @@ Dans le texte des rangées `-main`, les numéros sont ceux de `main` d'avant la 
 - 30 Dec: T900 (PR #373, relue), T901 : rue Tronchet en HD, six boutiques (Café Madeleine, Croizel, Saint Jamais, Centrale d'Optique, Cuvex, Caramel).
 - 30 déc. : T932, T933 (PR #378), suites de la relecture des piétons mémorables : chacun à son poste dès l'arrivée, gestes lisibles à la caméra du jeu. Reste : B1387.
 - 30 déc. : T980, suites de la relecture de T932/T933 : plus de crêpe en main dans la file, la dame du banc là dès l'ouverture, l'agent ne joue plus trop loin.
-- 30 Dec: T900 (PR #373, relue), T901 (PR #376), T931 (PR #380, relue), T934 (PR #381), T962 (PR #385, relue), T971 : rue Tronchet en HD, quinze boutiques (Café Madeleine, Croizel, Saint Jamais, Centrale d'Optique, Cuvex, Caramel, Kuiten, Cosy, Village Madeleine, Petit Gâteau, Kikks Junior, Jacadit, Le Week-end, Rubber D, Arthus).
+- 30 Dec: T900 (PR #373, relue), T901 (PR #376), T931 (PR #380, relue), T934 (PR #381), T962 (PR #385, relue), T971 (PR #389, relue), T991 : rue Tronchet en HD, dix-huit boutiques (Café Madeleine, Croizel, Saint Jamais, Centrale d'Optique, Cuvex, Caramel, Kuiten, Cosy, Village Madeleine, Petit Gâteau, Kikks Junior, Jacadit, Le Week-end, Rubber D, Arthus, Étame, Aubaine, Sophie-flore).
 - 30 déc. : T856–T860, T865–T872, treize piétons mémorables, sur la place et dans quatre rues ou jardins (PR #368 et #372).
 - 29 Dec: T854, T855 (PR #370, images looked at by the orchestrator, no fresh-eyes review), place Diaghilev cleared of the far wall, Marigny theatre whole from the Rond-Point gardens. Open: B1260, B1261.
 - 29 Dec: B1230, B1231 (PR #371) : sonde des intérieurs partagés après relecture, poses de `vignon` et `amsterdam` corrigées.
@@ -766,6 +766,7 @@ The owner asked (17 Dec) for one long autonomous night session to finish every t
 | T934 | Rue Tronchet HD, corrections de la relecture du lot 3 : bandeaux de Kuiten et Cosy, N de KUITEN, trous des corniches et du pilastre voisin | done | builder-devanture | `tronchet` v29, 39 appels sur 40, 42 texels/m. Restent B1382, B1383. Non faits : tests de rendu, temps d'image, iPhone. `PROGRESS.md` T934 |
 | T962 | Rue Tronchet HD, lot 4 : Petit Gâteau, Kikks Junior, Jacadit (enfant) | done | builder-devanture | `tronchet` v30, 39 appels sur 40, 42 texels/m, plus léger que sans photos : les 50 Ko par lot accordés par le propriétaire (30 déc.) n'ont pas servi. Reste B1444. Non faits : tests de rendu, temps d'image, iPhone. Relue : défauts corrigés par T971. `devantures-hd.md` |
 | T971 | Rue Tronchet HD, lot 5 : Le Week-end, Rubber D, Arthus ; défauts du lot 4 (grain du sol, montants crème, double enseigne) | done | builder-devanture | `tronchet` v32, 39 appels sur 40, 42 texels/m, 17 012 octets de plus que sans photos sur 51 200 accordés. Place pour un lot (0,78 Mio de textures). Reste B1451, B1452. Non faits : tests de rendu, temps d'image, iPhone, relecture. `devantures-hd.md` |
+| T991 | Rue Tronchet HD, lot 6 : Étame, Aubaine, Sophie-flore ; défauts de la relecture de T971 ; étude pour finir la rue | done | builder-devanture | `tronchet` v33 : 39 appels sur 40, 23,72 Mio sur 24, 42 texels/m mesurés, 44 816 octets de plus que sans photos sur 51 200. Plus de place pour un lot ; étude dans `devantures-hd.md`, « Finir la rue » : tasser les feuilles (trois lots), puis couper la rue en deux. Non faits : tests de rendu, temps d'image, iPhone |
 | B1230 | Suites de la relecture de T840–T845 et T850 : la sonde des intérieurs partagés | done | builder-interieur | Fait : sièges déclarés par métier, contact voulu borné, porte barrée, pièce murale à l'envers ou décollée, pièce qui flotte ; `--adresse` sonde une boutique en jeu ; doc d'usage ; casier du palace et jambons de l'épicerie déplacés au banc. Aucun paquet changé. `vignon` et `amsterdam` : corrigés par B1231 |
 | B1231 | Poses intérieures de `vignon` et `amsterdam` trouvées par la sonde | done | builder-devanture | Fait : bouteille et épices écartées des couverts, table nappée sortie de la banquette, miche devant sa marche ; rien d'autre ne change. `vignon` v18, `amsterdam` v17. Laissés : quatre fils de suspension au-dessus du plafond, invisibles (mesuré). Essais : `t750`, `t745`. Pas de test de rendu, iPhone non vérifié. Détail : `PROGRESS.md` |
 | T840 | Intérieur partagé : chaussures | done | builder-interieur | Métier `chaussures`, 56 pièces, seize modèles à vraie ouverture, semelle, talon, lacets ou bride ; deux ambiances (bottier, baskets). Au plus 4 482 triangles dedans (démonstrations de 4,5 et 11 m), 2,56 Mio, 236 440 octets. Vu au banc, à l'ombre seulement. `devantures-hd.md`, « Les chaussures ». |
@@ -1829,6 +1830,12 @@ les notes ci-dessous disent l'état de chacun avant la réunion.
 | ID | Task | Status | Owner | Notes |
 |---|---|---|---|---|
 | T743 | HD trade fronts in the shade: unlit inside, light baked on arrival (not the identical picture: `devantures-hd.md`). Owner sees no difference (29 Dec). Frame time ×0.86 (one shop full screen), ×0.96 (10 m). Fresh-eyes review 29 Dec, its test and doc gaps closed. Not seen on iPhone | done | builder-devanture | T737; `devantures-hd.md` |
+## Backlog fermé le 30 déc. (T991)
+
+| ID | Sujet | État |
+|---|---|---|
+| B1451 | (T971) `tronchet`, six older west HD shops (Madeleine, Croizel, Jamais, Centrale, Kuiten, Cosy): lacquer still takes the full sun on its sides; put `a_lombre`, compare | done (T991) : posé sur les six ; Kuiten et Cosy n'avaient rien au soleil |
+
 ## Backlog fermé le 29 déc. (tri du plan, accord du propriétaire)
 
 Raison, puis ancien texte.

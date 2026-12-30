@@ -10916,7 +10916,7 @@ Repère local I : `RepereLieu(-200, -965, -68.6)`. Écart = part des pixels qui 
 - Triangles au contrôle : 55 898 (v10), 59 349 (v11). La cible de 57 000 du brief est dépassée de 2 349, la règle de 60 000 tenue. Coûts par ablation, avant les derniers réglages : masses 1 796, fonds environ 1 070, ponts 698, rives 544, grilles 201.
 - Coin nord de la porte ouest : une boîte d'aire en biais ; deux redans au raccord avant, aucun après.
 - Essai : `t826-notredame.test.mjs`, « aucun bout de rue n'est fermé par une façade », avec un mur témoin à 10 m qui le fait échouer.
-- Façades en double avec `orfevres` (B1471), mesurées sur les paquets : le mur arrière à y -236, à l'ouest de x 2255, passe de `notredame-murs-dos` à `repli-mur-dos` (`style.partage.ici`), éteint quand `orfevres` est montré : 120 m² doublés avant, 67 après. Restent aussi 29 m² à x 2273 et 19 m² à y -353 : ces murs portent le pavillon d'angle, plus haut (36,7 m) que le toit d'`orfevres` (25 m), et les ôter ouvrirait un trou.
+- Façades en double avec `orfevres` (T993), mesurées sur les paquets : le mur arrière à y -236, à l'ouest de x 2255, passe de `notredame-murs-dos` à `repli-mur-dos` (`style.partage.ici`), éteint quand `orfevres` est montré : 120 m² doublés avant, 67 après. Restent aussi 29 m² à x 2273 et 19 m² à y -353 : ces murs portent le pavillon d'angle, plus haut (36,7 m) que le toit d'`orfevres` (25 m), et les ôter ouvrirait un trou.
 - La fontaine du square est un vrai bassin (`zone-bassin`) : `notredame` est rangé sous la clé `louvre` de `client/test/bassins.mjs` ; t1084 et b1091 passent, 40 essais.
 - Non lancé : suites de rendu, vitest entier, iPhone.
 ## T980 : relecture de T932 et T933 (30 décembre, branche `claude/eager-gates-3aswhi`)
@@ -10985,12 +10985,35 @@ Huit points de relecture repris d'un coup ; décisions et budget dans `docs/deta
 - **Niveau de serveur** : 19 est pris sur `main` par `invalides` ; `pontneuf`, `orfevres` et `notredame` passent à 20, `ZONES_PROTO` 20. Aucune branche distante ne prend 20 ; `claude/lieu-batignolles` (T880) prend 19 elle aussi et devra monter. Un serveur de niveau 19 laisse les trois lieux fermés : `t822.test.mjs`, `t825-raccord.test.mjs`, `t826-raccord.test.mjs` (ce dernier essai est nouveau).
 - **`brouillon.py`** : `limite` est une liste (main), `partage` un objet ou une liste (la chaîne), une entrée sans `ligne` est ignorée (`opera`).
 - **Paquets rebâtis** (`arts` v13, `pontneuf` v11, `orfevres` v12, `notredame` v10) : identiques à l'octet, aucune version montée.
-- **Correction d'`orfevres` (v12, 70e38daa)** fusionnée ensuite. À la porte de `pontneuf`, aucune façade n'est dessinée deux fois ; entre `orfevres` et `notredame`, si, et déjà avec la v11 : B1471.
+- **Correction d'`orfevres` (v12, 70e38daa)** fusionnée ensuite. À la porte de `pontneuf`, aucune façade n'est dessinée deux fois ; entre `orfevres` et `notredame`, si, et déjà avec la v11 : T993.
 - **Page** : 4 894 267 octets contre 4 893 613 pour `main` (7092061e).
 - **Niveau 21** : `main` (7092061e, Grands Boulevards, T924) a pris 20 pendant les contrôles ; `pontneuf`, `orfevres` et `notredame` montent à 21, essais compris (un serveur de niveau 20 les garde fermés).
 - **Carte** : `capucines` et nos lieux réunis, deux noms (« Rue de Rome », « Rue Pasquier ») manquaient à l'ouverture en 667 × 311 (`carte.test.ts` ; `main` seul passait). Le plan plus grand baisse l'échelle de départ : `ouvrir` va jusqu'à sept fois plus près au lieu de six ; essai inchangé, 45 sur 45.
 - **Ancien B1398 en double** : la bascule de « Place Vendôme » sur la carte rejoint B1005 (B1470, pris un moment, est à `opera` sur `main`).
 - **Seconde fusion** (`main` à 6d661f025, devantures de la rue du Havre ; `notredame` v11 de f5da22a78) : sans conflit. Les quatre lieux rebâtis (`--tours`) : `arts` v13, `pontneuf` v11 et `notredame` v11 identiques à l'octet ; `orfevres` passe en v13 (1 190 228 octets, 1 190 308 en v12), car il cuit une copie lointaine de `notredame`, passé en v11 : 30 triangles de `loin-notredame-volumes` et un potelet près de (2271,5 ; -353,8) en moins, rien d'autre. `havre`, `pepiniere` et `amsterdam` non rebâtis avec le code commun de la chaîne (relevés absents de la machine).
+## T991 : rue Tronchet HD, lot 6 (30 déc.)
+
+- **Choix** : Étame, Aubaine et Sophie-flore, voisines à la suite d'Arthus. Les trois sont du métier `vetements` : entre 840 et 893 m, côté ouest, c'est le seul prêt. Elles diffèrent par la recette (couleur de la pièce, plan des glaces, porte, pièces maîtresses), pas par le métier.
+- **Coût** : 5 799, 4 068 et 5 920 triangles ; 166 764, 152 704 et 193 776 octets, sans leur métier. `tronchet` v33 : 1 875 904 octets au premier commit (v32 : 1 847 716), 54 698 triangles au pire (55 005), 39 appels, 23,716 Mio de textures (23,216) ; 42,0 texels/m, mesurés sur le paquet pour les dix-huit boutiques (essai `t991`).
+- **Guirlande absente de la simple** : `simple_pres.py` ne regarde pas le sens des faces ; l'envers du mur au-dessus des glaces, que le jeu ne dessine pas, y passait pour un linteau. Ôté par `allege`.
+- **Éclats** : deux suspensions de laiton à 17,5 et 15,5 (borne de `t743` : 12), déplacées après un balayage de l'œil ; `t743` vert ensuite.
+- **Essais mis en échec** : le lieu reconstruit à part sans nœud, pyjamas, kimono, photos, éventails, robes, guirlandes ni `a_lombre` fait échouer sept essais de `t991` sur quinze. Pas mis en échec : plafonds, copies, drapeau d'Étame, texels par mètre.
+- **Photos** : face et 45° des deux côtés à 3, 6 et 12 m, bascule à 11,5 et 12,5 m, simple et HD, sur la version finale ; dallage pareil dans les deux.
+- **Étude** pour finir la rue : `docs/lieux/devantures-hd.md`, « Finir la rue ».
+- **Non fait** : essais de rendu, vitest entier, temps d'image, iPhone.
+
+### T991, relecture de T971 (30 déc.)
+
+- **Fil rouge des haies** (Le Week-end, Village Madeleine) : cause confirmée, l'image repartait du bord de sa tuile au sixième pas ; reprise à l'envers et en retrait du bord. Même pose avant et après : le fil a disparu, les feuilles sont les mêmes. L'essai ajouté à `t971` échoue sur les anciens paquets des deux boutiques. La haie de Café Madeleine passe par la même fonction, sans reprise.
+- **Kikks Junior** : la carte du nom, sans grain, et le lambrequin relevé se confondent : 201, 196, 202 contre 198 à 203, 194 à 198, 200 à 205 à 5 m (avant : 200, 195, 200 contre 193, 186, 188). Le HD rejoint aussi la simple.
+- **Essai « Rubber D : la porte »** : cherche maintenant le bois tous les 2 cm du dormant au bout de la façade, sur trois hauteurs, et les deux montants à 1 m ; il échoue quand la porte est ôtée. « 42 texels par mètre » est parti de `t971` : `t991` le mesure sur le paquet.
+- **Backlog** : B1471 tables simples, B1472 corniche au-dessus d'Arthus, B1481 (ex-B1473) trois portes de l'avenue George V.
+
+### T991, B1451 : laque au soleil des six anciennes boutiques ouest (30 déc.)
+
+- `a_lombre` posé dans les six recettes. Madeleine, Croizel, Jamais et Centrale avaient des normales à 0,855 à 0,875 vers le soleil (206 à 463 sommets) : à 3 m, le flanc d'un montant sur deux et l'appui des glaces étaient crème. Même pose avant et après : ils ont repris la couleur du bois, rien d'autre ne change.
+- Kuiten et Cosy : aucune normale vers le soleil, paquet identique. L'essai « côté ombre » de `t971` lit maintenant les six ; les anciens paquets des quatre autres dépassent sa borne (0,02).
+- Même nombre de triangles et de textures ; de 764 à 952 octets de plus par boutique, `tronchet` v33 au même poids.
 ## T992 : `georgev` v15, les deux corps bas (30 décembre)
 
 - Fiche : `fronts` coupés à 125,5 et 244,9 (repère du lieu), quatre `pans` avec `maisons_fixes` et `pieds` à z 10, `sans_souche` en (-1600,4 ; -36,4) et (-1605 ; -51). `brouillon.py` : pas de vitrine si `FA.pied`. `facades.py`, `souches()` : saute celles de `sans_souche` sans changer le tirage des suivantes.
