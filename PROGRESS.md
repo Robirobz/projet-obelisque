@@ -10694,6 +10694,13 @@ Trois personnages dont seule la bulle se lisait (relecture de `docs/personnages-
 - Docs : histoire du lieu dans `docs/lieux/pontneuf.md`, `docs/details-pontneuf.md` ramené aux faits, cotes et sources ; crédits du quai et du Pont Neuf ajoutés à `README.md`.
 - Non fait : temps d'image, suites de rendu, vitest entier, iPhone.
 
+## T970 — compteur de joueurs anonyme
+
+- Demande : suivre combien de joueurs jouent. Fait maison, sans identifiant : totaux par jour dans `stats_jours` (table ajoutée à `server/schema.ts`, accord du propriétaire), page privée `/stats`. Décision et limites : `docs/domaines/reseau.md` ; étapes : `livraison.md`.
+- Page construite : 4 872 709 → 4 874 923 octets (+2 214). Rien dans la boucle de rendu, aucun objet de scène.
+- Essais : `stats` et `comptage` (6 sur 17 échouent quand la branche du serveur, le report des fractions et la mémoire du jour sont retirés) ; Postgres 16 jetable, requête Neon comprise ; 180 essais ciblés voisins.
+- Vu à 844×390 et 568×320 (accueil, script du jeu retiré : le jeu ne démarrait pas assez vite en rendu logiciel) et 390×844 / 844×390 (page de stats).
+- Non fait : vitest entier, essais de rendu, iPhone, Render et Neon.
 ## T821 : fusion de `main` (PR 374, esplanade des Invalides) dans la PR 359 (30 décembre)
 
 - Les deux branches avaient pris le niveau 17. `main` le garde pour `esplanade` (et `invalides`, fermé) ; `arts` et `colonnade` passent à 18, `ZONES_PROTO` 18. Un serveur de niveau 17 ouvre `esplanade` et garde `arts` et `colonnade` fermés (`t822`, `t823-traversees`, `t789-traversee`). `invalides` demandera 19.
@@ -10706,3 +10713,12 @@ Trois personnages dont seule la bulle se lisait (relecture de `docs/personnages-
 - **`chez_voisin.py` de `main`** ôte des morceaux bas qu'il laissait. `arts` identique (v12, 1 039 920 octets). `pontneuf` v10 : 1 285 032 octets (1 285 244), 32 triangles en moins, deux pieds de bornes chez `colonnade`, qui dessine les siennes. `orfevres` v9 : 30 triangles en moins, les pieds de la barrière du bout est. Avec l'ancien `chez_voisin.py`, `orfevres` ressort à l'octet près : c'est la seule cause.
 - **Trouvé en route** : le haut de cette barrière était déjà ôté en v8 (elle est sur l'aire de `notredame`), on s'arrêtait donc devant deux pieds. Sans eux, `marche-mur-invisible` compte 24 cases à (2270,4 ; -360,9). `style.fermees` dessine maintenant une barrière entière, `fermee-notredame`, à 1,2 m de la porte : 0 case, 1 085 912 octets, 40 245 triangles au pire, 37 appels sur 40. À l'ouverture de `notredame` : `enfant: 1`. Essai dans `t825-raccord`.
 - **Non lancé** : suites de rendu, vitest entier, temps d'image, vrai iPhone.
+- **Seconde fusion** (`main` à T962 et T970) : sans conflit ; lignes en double de `PLAN.md` retirées, `arts`, `pontneuf` et `orfevres` inchangés.
+## T962 : rue Tronchet en HD, lot 4 : Petit Gâteau, Kikks Junior, Jacadit (30 déc.)
+
+- Recettes `gateau` (`baleine`), `kikks` (`iksolo`), `jacadit` (`jacadabra`), métier `vetements`. Petit Gâteau 5 976 triangles, 144 232 octets ; Kikks 5 958, 142 392 ; Jacadit 5 353, 139 004. Les neuf paquets HD en ligne ne changent pas.
+- `tronchet` v30 : 1 820 228 octets (1 830 356 sans photos), 53 250 triangles, 22,716 Mio de textures, 39 appels, photos à 42,0 texels/m. Les 50 Ko accordés par le propriétaire (`octets_en_plus`, tenus par `t758`) n'ont pas servi : ce qui manquait était la place dans la feuille `boutiques` (35,9 texels/m au premier essai). `rogne` ôte la moitié jamais lue de la feuille du sol et la rend.
+- Vus en photo et corrigés : bandeau de Petit Gâteau grisé par l'ombre de la corniche, carte du nom de Kikks plus claire que son store, lune du drapeau à l'envers, vagues en dents de scie. Trouvés par `t743` : deux éclats de soleil chez Jacadit.
+- `havre`, `vignon`, `malesherbes`, `amsterdam` rephotographiés de force avec le code commun : fichiers identiques.
+- `t553` : le fond d'une vitrine se mesure sur la réunion de ses morceaux de photo (seuils inchangés, 1,50 m et 0,50 m) ; la photo de Cuvex, rangée en plus petits morceaux, n'avait plus de triangle de 1,50 m. Essai `t962`, 15 contrôles ; sans les trois boutiques, il échoue.
+- Non fait : essais de rendu, temps d'image, vitest entier, iPhone, écart ΔE.
