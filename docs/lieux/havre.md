@@ -295,7 +295,7 @@ La méthode est dans `devantures.md` (« Autre lieu que `vignon` ») ; le tri de
 |---|--:|--:|--:|--:|--:|
 | Plafond | 2 097 152 | 1 600 000 | 60 000 | 24 Mio | 44 (exception) |
 | v25 en ligne | 2 014 092 | 1 505 482 | 59 591 | 21,2 | 44 |
-| **v26, les 21 numéros (T971)** | 2 056 800 | 1 538 111 | 58 072 | 23,3 | 44 |
+| **v27, les 21 numéros (T971)** | 2 056 784 | 1 538 018 | 58 072 | 23,3 | 44 |
 | Rebâti sans fichier de numéro | 2 010 304 | 1 502 579 | 59 552 | 21,2 | 44 |
 | Rebâti, les 24 clefs vides | 1 850 320 | 1 383 050 | 54 771 | 20,5 | 44 |
 
@@ -305,11 +305,12 @@ La méthode est dans `devantures.md` (« Autre lieu que `vignon` ») ; le tri de
 - **L'assembleur** : rebâtir `havre`, même sans aucun numéro, change déjà 21 pièces sur 222 par rapport à la v25 en ligne. Aucune devanture ; mais 7 petits solides posés autrement (1 potelet, 1 corbeille, 5 bornes, déplacés de 2 m au plus) : vérifier qu'aucun ne tombe sur une voiture garée ou devant une vitrine.
 - **Deuxième vague**, budgets des lieux rebâtis : `pepiniere` 53 676 triangles au pire, 1 622 976 octets, 21,8 Mio ; `amsterdam` 49 490, 1 617 404 octets, 20,9 Mio.
 
-## T971 : paquet v26, 21 numéros redessinés d'après photos (30 déc. 2026)
+## T971 : paquet v27, 21 numéros redessinés d'après photos (30 déc. 2026)
 - **Dessinés** : 100, 101, 102, 104, 105, 107, 108-110, 109, 111, 113-115, 117 et 119 rue Saint-Lazare ; 2 rue d'Amsterdam (angle du 106) ; 1, 6, 9, 10, 11, 12 et 13 rue du Havre ; 43 rue Pasquier. Un fichier chacun dans `tools/lieux/commun/numeros/`. Avec lui : `pepiniere` v18, `amsterdam` v18, annexes `havre-pepiniere-v9` et `pepiniere-havre-v8`.
-- **Reste pour la suite** : 40 352 octets, 61 889 téléchargés, 1 928 triangles, 0,7 Mio de textures. Presque plus de textures : une devanture de plus réemploie des images.
+- **Reste pour la suite** : 40 368 octets, 61 982 téléchargés, 1 928 triangles, 0,7 Mio de textures. Presque plus de textures : une devanture de plus réemploie des images.
 - **Autocars du bout de rue Saint-Lazare, à l'est** : reculés de 30 m (x = 84 de la fiche). À x = 54 ils cachaient les 100, 101, 102 et 105. Une seconde boîte `style.caches.garde`, [-76, 1190, -10, 1265], garde ce que l'autocar masquait lors du relevé de `caches.txt`. La barrière basse reste au même endroit : à pied on s'arrête devant elle, les 100 et 101 se voient de biais, par-dessus.
-- **Solides déplacés par la reconstruction** (v25 contre v26) : quatre bornes et une corbeille, de 2,4 m au plus ; une borne, un potelet et deux corbeilles en moins ; la jardinière du 111 remplacée ; six solides neufs, les jardinières et terrasses des arcades. `vie-solides` : aucune voiture ni passant dedans.
+- **Stores bas et caméra** : ceux du 111 (saillie 1,45 et 1,75 m) et du 117 (2,1 m, caisson 1,5 m), à 2 m de haut, cachaient le joueur : la caméra à pied (2,4 m) longe le mur à 1 m devant le 111, 1,36 m devant le 117 (7 poses sur 2 448, `t425`). Ramenés à 0,95 et 1,15 m ; 1,25 et 1,1 m : 0 pose. Les autocars n'y étaient pour rien.
+- **Solides déplacés par la reconstruction** (v25 contre v27) : quatre bornes et une corbeille, de 2,4 m au plus ; une borne, un potelet et deux corbeilles en moins ; la jardinière du 111 remplacée ; six solides neufs, les jardinières et terrasses des arcades. `vie-solides` : aucune voiture ni passant dedans.
 - **Commerces ajoutés à la fiche** : `beykoz` et `otocos` seulement (26 en tout) ; les autres boutiques neuves sont posées par `LIGNES` dans leur fichier de numéro.
 - **À confirmer** : 102 (façade nouvelle non vue, couleurs supposées), 107 (aucune photo de face), 111 (photo de 2018), arcades de l'hôtel (pharmacie et boulangerie vues de loin). Pas dessinés : BRED au 1 et Proman au 9 rue du Havre.
 - **Limites** : B1451 (pierre nue du 43 rue Pasquier vue de `havre`). Aucun test de rendu, temps d'image non mesuré, rien vu sur iPhone, ni de nuit.

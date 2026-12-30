@@ -90,6 +90,7 @@ Puis ce qui la rend unique : enseigne qui dépasse sur la rue, poteaux blancs, s
 - Rebâtir (environ 25 s, relevé déjà là ; sinon `--releve`) ; hors de `vignon`, seulement `lieu.py <lieu>` : `python3 tools/lieux/commun/boutiques_vignon.py` (récrit `style.commerces` de la fiche, obligatoire après une ligne ajoutée, renommée ou élargie), puis `python3 tools/lieux/lieu.py vignon`. Voir les plaques seules : `python3 tools/lieux/commun/devantures_outils.py vignon planche.png`.
 - Une fonction de dessin par boutique, pas la devanture générique recolorée.
 - Lettres dessinées par nous, dans le genre de l'original, jamais le logo copié. Noms : `docs/lieux/enseignes.md` (petit indépendant : son vrai nom ; marque : une ou deux lettres d'écart).
+- Store à moins de 2,4 m de haut : pas plus de 1 m de saillie sur un trottoir où l'on marche ; au-delà il cache le joueur à la caméra. Lance `npx vitest run t425` après l'assemblage (T971).
 - Budget : pas un triangle de plus que l'ancienne devanture ; au plus 10 ko et 0,4 Mio de textures par boutique (l'essai : 14 triangles de moins, 19 ko et 0,7 Mio pour deux). Rends sur des détails de la devanture qu'on ne voit pas de la chaussée.
 
 **Juger, puis reprendre**
@@ -112,7 +113,7 @@ Puis ce qui la rend unique : enseigne qui dépasse sur la rue, poteaux blancs, s
 - `LOIN` : les mêmes clefs, avec `()` ; aucun voisin de ces lieux ne le lit.
 - Une clef HD (`paquet.pres`) est refusée.
 
-Essais : `t769-numeros-havre.test.mjs` (ces lieux), `t747-numeros.test.mjs` (`vignon`).
+Essais : `t769-numeros-havre.test.mjs` (ces lieux), `t747-numeros.test.mjs` (`vignon`). `t971-numeros-gare.test.mjs` : les numéros de la gare. GitHub n'a pas numpy : il relit la sortie figée (`client/test/lieu/python-fige.json`) ; fichier de numéro ou essai changé, refais-la par `FIGER=1 npx vitest run t971-numeros`, sinon l'essai tombe.
 
 ## Pourquoi : ce que l'essai a appris
 

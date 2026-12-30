@@ -1,10 +1,11 @@
 // T971 : les devantures de la gare Saint-Lazare, un bloc par numéro (`tools/lieux/commun/numeros/`), chacun avec sa façade de pacotille. Même règle que
 // `numeros-lieux.test.mjs` : un seul fichier, car un essai qui lance Python tourne à chaque PR. Un nouveau numéro de la gare s'ajoute ici.
-import { execFileSync, spawnSync } from 'node:child_process';
+// Sans numpy (GitHub), la sortie figée est relue : voir `lieu/python-fige.mjs`.
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { afterAll, describe, expect, it } from 'vitest';
+import { execFileSync, spawnSync } from './lieu/python-fige.mjs';
 
 // T971 : le 11, rue du Havre (`numeros/havre_011.py`). Ses plaques : noms à l'endroit, lisibles, ni étirées ni floues ; « PARIS » sous le nom ; l'enseigne en
 // potence sur deux lignes nettes (ses deux faces : `drapeau`).
@@ -87,7 +88,7 @@ describe('T971 : 105 rue Saint-Lazare', () => {
 }
 
 // T971 : la brasserie du 113-115, rue Saint-Lazare (`numeros/saint_lazare_113.py`) : le nom à l'endroit, non étiré, net, lisible des deux sens sur ses caissons,
-// et la part de textures de la première vague de la gare. Python ; sauté là où numpy et Pillow manquent.
+// et la part de textures de la première vague de la gare. Python.
 {
 const commun = path.resolve(import.meta.dirname, '../../tools/lieux/commun'), carte = path.resolve(import.meta.dirname, '../../tools/map');
 // un front de pacotille : il note chaque face texturée [nom, largeur, hauteur, normale vers la rue, bord gauche, image retournée]
@@ -141,7 +142,7 @@ describe.skipIf(spawnSync('python3', ['-c', 'import numpy, PIL']).status !== 0)(
 }
 
 // T971 : le 2, rue d'Amsterdam, angle 106 Saint-Lazare (`numeros/amsterdam_002.py`), un fichier pour `havre` et `amsterdam`. Le pan coupé porte le grand emblème. Le nom tient à l'endroit,
-// sans étirement et net ; aucune plaque n'est déformée ; l'emblème en potence se lit des deux sens. Le fichier seul ; sauté sans python3, numpy ou Pillow.
+// sans étirement et net ; aucune plaque n'est déformée ; l'emblème en potence se lit des deux sens. Le fichier seul.
 {
 const outils = path.resolve(import.meta.dirname, '../../tools/lieux');
 const present = spawnSync('python3', ['-c', 'import numpy, PIL']).status === 0;
@@ -282,7 +283,7 @@ describe('T971 : 13 rue et place du Havre', () => {
 }
 
 // T971 : le 6, rue du Havre (`numeros/havre_006.py`) : le nom est à l'endroit, non étiré, net, dans sa baie, et les triangles restent sous le plafond de la
-// boutique (docs/lieux/havre.md). Le fichier du numéro seul, sans paquet ; sauté sans python3, numpy ou Pillow.
+// boutique (docs/lieux/havre.md). Le fichier du numéro seul, sans paquet.
 {
 const outils = path.resolve(import.meta.dirname, '../../tools/lieux');
 const present = spawnSync('python3', ['-c', 'import numpy, PIL']).status === 0;
@@ -317,7 +318,7 @@ describe.skipIf(!present)('la devanture du 6, rue du Havre (T971)', () => {
 }
 
 // T971 : le 12, rue du Havre (`numeros/havre_012.py`) : le caisson est à l'endroit, non étiré, net, au-dessus de la vitre ; les beignets restent dans la
-// vitrine et les triangles restent bas. Le fichier du numéro seul, sans paquet ; sauté sans python3, numpy ou Pillow.
+// vitrine et les triangles restent bas. Le fichier du numéro seul, sans paquet.
 {
 const outils = path.resolve(import.meta.dirname, '../../tools/lieux');
 const present = spawnSync('python3', ['-c', 'import numpy, PIL']).status === 0;
@@ -359,7 +360,7 @@ describe.skipIf(!present)('la devanture du 12, rue du Havre (T971)', () => {
 }
 
 // T971 : 1, rue du Havre (`numeros/havre_001.py`) : les deux noms à l'endroit, non étirés, nets ; les potences lisibles des deux sens ; la part de textures.
-// Python ; sauté là où numpy et Pillow manquent.
+// Python.
 {
 const commun = path.resolve(import.meta.dirname, '../../tools/lieux/commun'), carte = path.resolve(import.meta.dirname, '../../tools/map');
 // un front de pacotille : il note les faces des plaques [nom, largeur, hauteur, image retournée] et les potences
@@ -404,7 +405,7 @@ describe.skipIf(spawnSync('python3', ['-c', 'import numpy, PIL']).status !== 0)(
 }
 
 // T971 : 10, rue du Havre (`numeros/havre_010.py`) : le nom une seule fois, à l'endroit, non étiré, net, au-dessus de l'entrée ; la part de textures.
-// Python ; sauté là où numpy et Pillow manquent.
+// Python.
 {
 const commun = path.resolve(import.meta.dirname, '../../tools/lieux/commun'), carte = path.resolve(import.meta.dirname, '../../tools/map');
 // un front de pacotille : il note les faces des plaques [nom, gauche, largeur, hauteur, image retournée]
@@ -443,7 +444,7 @@ describe.skipIf(spawnSync('python3', ['-c', 'import numpy, PIL']).status !== 0)(
 }
 
 // T971 : le 100, rue Saint-Lazare (`numeros/saint_lazare_100.py`). « BANQUE » est à l'endroit, dans la devanture, à peine étiré et net ;
-// la potence se lit des deux sens. Le fichier du numéro seul, sans paquet ; sauté sans python3, numpy ou Pillow.
+// la potence se lit des deux sens. Le fichier du numéro seul, sans paquet.
 {
 const outils = path.resolve(import.meta.dirname, '../../tools/lieux');
 const present = spawnSync('python3', ['-c', 'import numpy, PIL']).status === 0;
@@ -549,7 +550,7 @@ describe.skipIf(py('import numpy, PIL').status !== 0)('devantures du 101, rue Sa
 }
 
 // T971 : le 104, rue Saint-Lazare (`numeros/lazare_104.py`). Les noms sont à l'endroit, dans leur boutique, à peine étirés et nets ; la potence « DÖNER » se lit des deux sens.
-// Le fichier du numéro seul, sans paquet ; sauté sans python3, numpy ou Pillow.
+// Le fichier du numéro seul, sans paquet.
 {
 const outils = path.resolve(import.meta.dirname, '../../tools/lieux');
 const present = spawnSync('python3', ['-c', 'import numpy, PIL']).status === 0;
@@ -668,7 +669,7 @@ describe.skipIf(py('import numpy, PIL').status !== 0)('devantures du 107, rue Sa
 }
 
 // T971 : le 108-110, rue Saint-Lazare (`numeros/saint_lazare_108.py`) : les noms tiennent dans leur arcade, non étirés et nets, et les triangles restent sous
-// les plafonds par boutique (docs/lieux/havre.md). Le fichier du numéro seul, sans paquet ; sauté sans python3, numpy ou Pillow.
+// les plafonds par boutique (docs/lieux/havre.md). Le fichier du numéro seul, sans paquet.
 {
 const outils = path.resolve(import.meta.dirname, '../../tools/lieux');
 const present = spawnSync('python3', ['-c', 'import numpy, PIL']).status === 0;
@@ -709,7 +710,7 @@ describe.skipIf(!present)('les devantures du 108-110, rue Saint-Lazare (T971)', 
 
 // T971 : le 43, rue Pasquier (`numeros/pasquier_043.py`), un seul dessin de 15,2 m, le même mur dans `havre` et `pepiniere` :
 // le nom est à l'endroit, entier, non étiré, net, au même endroit du mur dans les deux lieux, sous l'entablement et au-dessus de la marquise.
-// Le fichier du numéro seul, sans paquet ; sauté sans python3, numpy ou Pillow.
+// Le fichier du numéro seul, sans paquet.
 {
 const outils = path.resolve(import.meta.dirname, '../../tools/lieux');
 const present = spawnSync('python3', ['-c', 'import numpy, PIL']).status === 0;
@@ -869,7 +870,7 @@ describe.skipIf(py('import numpy, PIL').status !== 0)('devantures du 109, rue Sa
 }
 
 // T971 : le 111, rue Saint-Lazare (`numeros/saint_lazare_111.py`, brasserie Garnier) : ses trois inscriptions à l'endroit, non étirées, nettes,
-// et la part de textures (0,05 Mio au plus : marge du lieu). Python ; sauté là où numpy et Pillow manquent.
+// et la part de textures (0,05 Mio au plus : marge du lieu). Python.
 {
 const commun = path.resolve(import.meta.dirname, '../../tools/lieux/commun'), carte = path.resolve(import.meta.dirname, '../../tools/map');
 // un front de pacotille : il note chaque face texturée [nom, largeur, hauteur, normale vers la rue, image retournée]
@@ -920,7 +921,7 @@ describe.skipIf(spawnSync('python3', ['-c', 'import numpy, PIL']).status !== 0)(
 }
 
 // T971 : le 117, rue Saint-Lazare (`numeros/saint_lazare_117.py`) : les deux noms à l'endroit, non étirés, nets, lisibles des deux côtés du caisson,
-// et la part de textures. Python ; sauté là où numpy et Pillow manquent.
+// et la part de textures. Python.
 {
 const commun = path.resolve(import.meta.dirname, '../../tools/lieux/commun'), carte = path.resolve(import.meta.dirname, '../../tools/map');
 // un front de pacotille : il note chaque face texturée [nom, largeur, hauteur, sens (vers la rue 1, sinon le côté du flanc), image retournée]
@@ -979,7 +980,7 @@ describe.skipIf(spawnSync('python3', ['-c', 'import numpy, PIL']).status !== 0)(
 }
 
 // T971 : le 119, rue Saint-Lazare (`numeros/saint_lazare_119.py`) : le nom à l'endroit, non étiré, net, le M aussi sur les deux faces de sa potence,
-// et la part de textures de la gare. Python ; sauté là où numpy et Pillow manquent.
+// et la part de textures de la gare. Python.
 {
 const commun = path.resolve(import.meta.dirname, '../../tools/lieux/commun'), carte = path.resolve(import.meta.dirname, '../../tools/map');
 // un front de pacotille : il note chaque face texturée [nom, largeur, hauteur, normale vers la rue, image retournée]

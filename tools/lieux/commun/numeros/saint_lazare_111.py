@@ -84,16 +84,16 @@ def facade(F, s0, s1, H):
     # la vitrine, sous la glace
     F.mur(a, b, VB, VH, -0.06, '111-salle'); F.pan(a, b, VH, zb0, -0.06, NOIR); F.pan(a, b, 0.0, VB, -0.06, NOIR); F.verre(a, b, 0.4, zb0, 0.0, False)
     # le store du haut
-    zh, d1 = zb0 - 0.31, 0.9
+    zh, d1 = zb0 - 0.31, 0.65
     pente(F, a, b, 0.08, zb0 + 0.04, d1, zh, '111-raies'); F.mur(a, b, zh - HF, zh, d1, '111-feston')
     for s, g in ((a, -1), (b, 1)): joue_store(F, s, g, zb0 + 0.04, d1, zh, 0.02, PRUNE)
     # en bas : le store rayé sur toute la largeur utile, le panneau blanc en son milieu
-    c = X(3.7); zt, z2, h, e = zb0 - 0.47, zb0 - 0.85, 0.3, 1.45
+    c = X(3.7); zt, z2, h, e = zb0 - 0.47, zb0 - 0.85, 0.3, 0.95                                     # pas plus : la caméra longe le mur à 1 m, 2,4 m de haut, et le store cachait le joueur (t425)
     pente(F, c, b, 0.08, zt, e, z2, '111-raies', (0.34, 1.0)); F.mur(c, b, z2 - h, z2, e, '111-feston', (0.34, 1.0))
     F.mur(m - LC / 2, m + LC / 2, z2 - HC + 0.01, z2 + 0.01, e + 0.012, '111-cartouche')
     joue_store(F, b, 1, zt, e, z2, h, CREME)
     # à gauche, la toile crème de l'angle, plus avancée
-    d = 1.75
+    d = 1.15
     pente(F, a, c, 0.08, zt, d, z2, '111-creme', (0.3, 0.7))
     for x in (a, c - 0.23): F.mur(x, x + 0.23, z2 - h, z2, d, '111-feston', (0, PAS / LR))
     aplat(F, a + 0.23, c - 0.23, z2 - h, z2, d, '111-creme'); x0 = (a + c - LS) / 2; F.mur(x0, x0 + LS, z2 - h + 0.04, z2 - h + 0.04 + HS, d + 0.012, '111-service')

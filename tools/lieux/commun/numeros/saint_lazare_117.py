@@ -143,13 +143,13 @@ def flanc(F, s, g, d0, d1, z0, z1, nom):
 def doner(F, s0, s1, H):
     """Caisson anthracite en saillie au nom rouge, plaque à la broche dessus, store vert à lambrequin rayé, entrée ouverte et panneau des plats."""
     L = s1 - s0; X = lambda m: s0 + m * L / 5.2
-    zt = H + 0.02; zb = zt - 1.25; D = 1.5; a, b = X(0.1), X(5.1); zs, zh = 0.3, 2.4; z1, h, d1 = zb - 0.3, 0.34, 2.1
+    zt = H + 0.02; zb = zt - 1.25; D = 1.1; a, b = X(0.1), X(5.1); zs, zh = 0.3, 2.4; z1, h, d1 = zb - 0.3, 0.34, 1.25   # pas plus : la caméra longe le mur à 1,36 m, et le store cachait le joueur (t425)
     aplat(F, a, b, zb, zt, D, '117-caisson')
     F.mur(X(0.85), X(4.35), zb + 0.36, zb + 1.07, D + 0.01, '117-beykoz')
     aplat(F, X(2.8), X(4.4), zb + 0.09, zb + 0.29, D + 0.01, '117-noir'); F.mur(X(2.85), X(4.35), zb + 0.105, zb + 0.275, D + 0.02, '117-doner')
     for s, g in ((a, -1), (b, 1)):
         F.E.rel([F.q(s, 0.0, zb), F.q(s, D, zb), F.q(s, D, zt), F.q(s, 0.0, zt)], (F.t[0] * g, F.t[1] * g, 0), CAISSON)
-        flanc(F, s + 0.01 * g, g, 0.04, D - 0.04, zb + 0.5, zb + 0.8, '117-beykoz')
+        flanc(F, s + 0.01 * g, g, 0.04, D - 0.04, zb + 0.54, zb + 0.755, '117-beykoz')
     F.plat(a, b, 0.0, D, zt, CAISSON); F.plat(a, b, 0.0, D, zb, CAISSON, False)
     F.mur(X(3.9), X(3.9) + 0.6, zt, zt + 0.6, D - 0.1, '117-broche')
     capote(F, a, b, 0.06, zb, d1, z1, h, '117-vert', VERT_F)

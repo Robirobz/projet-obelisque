@@ -10782,4 +10782,5 @@ Ex-T776 (numéro pris sur `main` entre-temps). Résultat, budgets et limites : `
 - Versions : `lieu.py` monte seul celle de `havre` et d'`amsterdam`, pas celle de `pepiniere` ni des annexes ; montées à la main dans les fiches.
 - `t769-numeros-havre` : son banc oublie les commerces de la fiche qui n'existent que par un fichier de numéro.
 - Essais, `t971-numeros-gare.test.mjs` : ceux des dessinateurs, réunis.
+- PR 390, deux échecs sur GitHub : `t425` (stores bas du 111 et du 117, raccourcis ; `docs/lieux/havre.md`) et `t971-numeros-gare` (pas de numpy : `client/test/lieu/python-fige.mjs` relit une sortie figée). Pour une version neuve, `lieu.py --tours` lit le paquet du même nom dès `amsterdam` : renommer d'abord l'ancien (`git mv`).
 - Non fait : essais de rendu, vitest entier, temps d'image, iPhone.
