@@ -259,6 +259,7 @@ Trouvé en route :
 - **B1234** (fait, 29 décembre) : le taxi, à 1,5 m de sa voiture, ne la retient plus tant qu'il se tient debout hors de sa carrosserie ; prise, elle revient comme les autres et il garde sa note. Reproduit avant de corriger (`caractere-taxi-place.test.ts`).
 - **B1238** : file des crêpes, défaut ancien vu à T856d : la tête et le second peuvent se croiser (le second debout entre la tête et le comptoir, à sa propre place) et se bloquer pour de bon ; vu avec le joueur tenu 2,8 m en retrait, 3 graines sur 80 (8, 20, 75) servent 15 crêpes ou moins en 10 min.
 - **B1343** : les conduites ne voient ni les joueurs des autres téléphones ni votre auto garée (`Entree` n'a que le joueur local) : le cycliste ne freine pas devant eux.
+- **B1366** : le trépied de l'influenceur se renverse devant vous, un promeneur ou une auto, mais la foule de fond et les joueurs des autres téléphones le traversent encore.
 
 ## 7. Sources sur Paris
 
