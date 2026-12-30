@@ -10200,7 +10200,7 @@ Dessin, mesures et limites : `docs/details-esplanade.md`, « Dessiné à l'étap
 - Face au soleil : le premier réglage cassait la traînée en plaques blanches ; l'éclat suit maintenant à 0,7 le reflet de l'eau plate, et la traînée est continue.
 - Essai `t824-eau` : huit essais, qui tombent tous les huit sur les sources d'avant (surtout parce que les fonctions n'y existent pas ; le témoin de la trame mesure, lui, l'ancienne eau elle-même).
 - L'eau de `quai` et de `galerie`, déjà en ligne, change aussi. Devant la place et la nuit : mêmes formules (tout est pondéré par `vEst.x`, nul là-bas).
-- Non mesuré : temps par image. Non vérifié : iPhone, regression, nappes voisines superposées (B1296).
+- Non mesuré : temps par image. Non vérifié : iPhone, regression.
 ## T825 : `orfevres`, étape 2, façades (29 décembre)
 
 - Nouveau : `commun/facade_cite.py`, bâti sur `facade_dauphine.py` (dont `raccorder` est sorti, sans autre changement) et sur `boutiques_dauphine.Numeros`. Clés facultatives ajoutées à `fleuve.py` et `pont_pierre.py` (`docs/lieux/fiche.md`) ; `cite.tourelles` ôtée, plus personne ne s'en servait.
@@ -11139,3 +11139,25 @@ Huit points de relecture repris d'un coup ; décisions et budget dans `docs/deta
 - **B445** : les pigeons s'arrêtent à 50 m et les trottinettes à 90 m, `moteur.md` disait le contraire. Restent ballons, camion, cabines, scène : quelques appels, laissés.
 - **B1472, laissé** : `maisons.py` arrête chaque corniche à son mitoyen et en ferme les deux bouts (`boite(…, 'bjx')`) ; quatre vues de `vignon` à la caméra du jeu : rien ne s'y remarque. Arthus même n'a pas été regardé (`tronchet` en travaux ailleurs).
 - **Laissés, avec ce qu'il faudrait** : B1471 (le ton des tables est dans `gueridon`, `tronchet/pres.py` : à la prochaine reconstruction de la rue) ; B1453 (`havre-pepiniere`, avec T972) ; B824 (convertir des maillages simples en instances d'une copie, pour le seul premier chargement).
+## T1022 : petites idées du backlog, rues et lieux (30 décembre)
+
+- **Faites** : B1262 (`invalides` v9), B1151 (`peletier` v16, `maubeuge1` v14, `maubeuge2` v13, `maubeuge3` v16, `maubeuge4` v13, et `fayette` v20 qui montre `peletier`), B676, B788 et B651 (`royale` v30, `madeleine` v11), B611 et B802 (page). Poids et triangles : le document de chaque lieu.
+- **B651** : la barrière du relevé, (-31,6 ; 630), n'est pas posée : elle serait seule sur la dalle, à 10 m de la voie dessinée.
+- **B611** : la clarté du sol change d'un lancement à l'autre du même jeu (87 puis 134 sur 255 au même endroit, l'ombre des nuages) : ne pas comparer deux captures de sol sans la caler.
+- **B789** : `haussmann` v22, (300 ; 1106) cap 284, le lieu seul : plus de points noirs sur la chaussée.
+- **B906** : toujours visible (deux trous de ciel entre les colonnes, en haut à gauche). `champs` est à 60 033 triangles : boucher demande d'en retirer autant, puis de refaire `caches.txt`.
+- **Piège** : reconstruire `madeleine` refait l'annexe `madeleine-malesherbes-v6.txt`, que les changements de `malesherbes` depuis font dériver sous le même nom : elle a été remise telle quelle, avec son empreinte.
+- **Relevé** : `royale.osm` retéléchargé par l'interface 0.6 d'OpenStreetMap (`releves.py`) ; les anciens paquets se rebâtissent à l'octet près. Aucun essai de rendu ; captures courtes seulement.
+
+## T1033 : petites idées du backlog, défauts de décor (30 décembre)
+
+- **Faites** : B1398 et B1481 (`docs/lieux/georgev.md`, « T1033 » ; `georgev` v16, `elysees` v18) ; B1460 : l'index de la dame aux pigeons monte à l'épaule et se tend sur le côté, `caracteres-allure-t870` rouge sur l'ancien geste.
+- **B1021, pas un défaut du décor** : hors de `garnier`, (415 ; 1055) est hors de l'aire, le jeu repousse le joueur à 57 m, contre la façade de (402 à 424 ; 1108 à 1117). La caméra passe derrière le mur : les faces de face disparaissent, les retours du relief restent (`opera-volumes`, `opera-est-ombre` ; les cacher ôte les pans). De l'aire de `garnier`, 6 816 rayons : aucun ne touche ces pièces.
+- **Closes sans rien changer** : B702 et B1473 (rien sur 6 et 5 vues), B1442 (T992), B1296 (0 m² d'eau en double entre les voisins de la chaîne), B1120 (`GEL.ailleurs` et `cycle.ts` ferment les zones la nuit).
+- **Laissées** : B1159 (pavillon à 98 m), B1113 (à 93 m, aucun scintillement), B1313 (`rondpoint` : 1 976 octets et 40 triangles libres), B1294 (`colonnade`, textures à 97 %), B1385 (panneau bleu : `dossiers` de la recette `cuvex`, `tools/lieux/tronchet/pres.py`).
+- Page : 4 896 119 → 4 896 310 octets avant la fusion de `main` (4 897 613 après). Ni temps d'image, ni iPhone.
+## T1027 : planches de contrôle et vérification des types plus rapides (30 décembre)
+- **Planches** (`client/test/lieu/images.mjs`, `lieu/voile.mjs`) : entre deux photos rien n'est dessiné, l'horloge est pressée, les voisins en chargement sont attendus. Effets et temps : `docs/lieux/controle.md`.
+- **Types** : `npm run types` (incrémental), pris par `check` ; `build` et GitHub restent complets. Erreur glissée dans `graine.ts` puis `shared/maths.ts` : même sortie que `tsc --noEmit` complet, code 2, puis 0 une fois retirée. 18 s à vide, 3,5 s ensuite.
+- **Mesuré** (4 cœurs) : `lieu.mjs esplanade --court` 56 s contre 77 s (`IMAGES=anciennes`), mêmes appels à un près, environ 4 500 triangles d'écart (le corps du joueur, tiré au hasard), aucune erreur. `raccord bourbon esplanade --sans-bati --images` 81 s contre 106 s, « RACCORD BON sur 13, 2 avis » des deux façons. Sans `--sans-bati`, ce dossier de travail n'a pas les relevés : la partie bâtie n'est pas essayée.
+- Douze vues de l'esplanade, nuit de fête comprise : 90 s, aucune erreur, aucune attente dépassée. `CLAUDE.md` et les consignes des agents demandent `npm run types`.

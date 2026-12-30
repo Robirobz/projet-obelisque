@@ -70,7 +70,6 @@ Closed rows, each with its reason: "Backlog clos" in `PLAN-archive.md`.
 | ID | Idea |
 |---|---|
 | B1464 | (T824) `pontneuf`: Monnaie, Mazarine, Institut, Palais and the prow of the Vert-Galant are plain shapes from the bridge | todo |
-| B1262 | (T789) `invalides`, galerie est : arrêt contre un angle (`docs/details-invalides.md`) |
 | B1157 | (T703) Rond-Point: background buildings (front near y -118) stand over the real gardens and hide the Grand Palais court and Palais d'Antin; open them, then give Antin its relief |
 | B1037 | Clichy: refuge signs, beacons, lights; small round west refuge (`details-clichy.md`) |
 | B1038 | Clichy: planted bed of the west esplanade |
@@ -105,11 +104,9 @@ Closed rows, each with its reason: "Backlog clos" in `PLAN-archive.md`.
 | B754 | Found in T397: the horses' far level (`LOIN`) loses the hind legs and floats; T397 only pushed it from 120 to 200 m. Decimate the near mesh instead | todo | builder-visual | |
 | B551 | T257: the south bank at night is a dark band: lit windows and quay lamps in `nuit-flaques`. Detail: `PLAN-archive.md` |
 | B553 | T258: baked self-shade missing on pack bodies at levels 2 and 3; refit colour bands at the 14 m swap (full text: `PLAN-archive.md`) |
-| B651 | (T302) Behind the Madeleine: the lane crosses the slab's kerb without a dropped kerb; the service way's boom is at its mouth, not at the surveyed lift gate (-31.6, 630.0) |
 | B652 | (T302) Flowers and road-side roofs done in pack 17. Left: the City kiosk set is not parsed into real stall and kiosk footprints |
 | B656 | (T302) Place de la Madeleine: the slab's north kerb is straight at y = 648 where the survey has it askew (y 642 in the west to 652 in the east); moving it moves the north road, its two crossings, lamps and the cycle track's end |
 | B657 | (T302) Flower cards: soft under 2 m, one-sided, no buckets on the ground; plain trough parapets. Detail: `PLAN-archive.md` |
-| B611 | (T293) Former lanes on the palace setts read as pale parallel bands; north raised area (58, 128) plain, 11 levels lighter. |
 | B616 | T288: nothing ties `ZoneCat.ecran` to the pack's real walls (pixel probe not in the suite). Regardée le 30 déc. (T1020) : un paquet seul n'est pas étanche (sauf `madeleine`), il faut ses voisins et les maillages de la place |
 | B613 | T287: tan pack block floats on the south gate pier's back (108.3, -15.6). Regardée le 30 déc. (T1021) : le bloc vient de `tools/map/zones_tuileries.py` (dos des deux piles) : paquet des Tuileries à refaire |
 | B504 | T233, T250: soft leaves within 11 m: 1024 px atlas or fine leaf grain, measured (full text: `PLAN-archive.md`) |
@@ -120,15 +117,11 @@ Closed rows, each with its reason: "Backlog clos" in `PLAN-archive.md`.
 | B654 | T320: garden figures: blank faces, mitten hands, marble grain too faint; the 34 m switch was not sampled frame by frame |
 | B655 | T320: far lawn beds east of x = 600 are our own rectangles, not the surveyed outlines; the look changes at x = 612 where the pack's flowers stop |
 | B673 | T326: selfie camera and emote gestures while riding (the camera can turn round a stopped rider with no phone); pedestrians do not ride | later |
-| B676 | No parked scooters nor motorbikes in the rue Royale itself (the Madeleine has three) |
 | B712 | Caméra à pied : dos à une façade ordinaire, elle entre dans le mur (terrasses, kiosques, palais faits, T573). Regardée le 30 déc. (T1024) : l'étendre aux façades de rue heurte la règle des immeubles qui s'ouvrent et demande une mesure dans chaque lieu |
 | B744 | Crowd bodies in the shade by day: dark tops about twice too light (linear) against the full person (T391). Regardée le 30 déc. (T1023) : teintes à raccorder dans le shader, avec images de comparaison |
 | B639 | T303: no truly fat body yet | later |
-| B802 | (T438) Far gables: one shared painting | todo |
-| B740 | T384 : Tronchet, bossages du n° 7 peu lisibles à l'ombre, branches hautes encore claires | todo |
-| B785 | T402 : aux portes des rues en chaîne, voitures garées, passants et passages peints de la rue voisine n'apparaissent qu'à l'ouverture (sauf le passage de la porte du Havre) | todo |
-| B788 | T442 : troncs à quatre pans dans la vue lointaine de `royale` et les vues de retour (`troncs_proches`) | todo |
-| B789 | Points noirs sur la chaussée à (300 ; 1106) cap 284 (rendu logiciel) | todo |
+| B740 | T384 : Tronchet, bossages du n° 7 peu lisibles à l'ombre, branches hautes encore claires. Regardée le 30 déc. (T1022) : à faire avec T995, `tronchet` en chantier |
+| B785 | T402 : aux portes des rues en chaîne, voitures garées, passants et passages peints de la rue voisine n'apparaissent qu'à l'ouverture (sauf le passage de la porte du Havre). Regardée le 30 déc. (T1022) : touche au mécanisme des portes entre lieux |
 | B748 | `haussmann` : 39 appels sur 40, textures 23,9 Mio sur 24 : réunir des feuilles de peinture avant tout ajout | todo |
 | B714 | Église, terrasses à massifs et semis de statues encore hors de la bibliothèque des lieux (T363) | todo |
 | B722 | T371: re-bake the 300-triangle crowd bodies: their switch shows (h4) | todo |
@@ -136,19 +129,16 @@ Closed rows, each with its reason: "Backlog clos" in `PLAN-archive.md`.
 | B824 | (T474) Eight programs differ only by one instance: share them (−5 % of shader code). Regardée le 30 déc. (T1028) : maillages à convertir en instances pour le seul premier chargement, gain non mesurable sans iPhone |
 | B856 | (T555) Notables to draw first: Assumption (`royale`) | todo |
 | B857 | Rank 2 notables still "à faire" in `tools/lieux/*/notables.json`: Invalides, Albert Ier, lions, Tuileries rivers and beasts, `augustin`, `haussmann` | todo |
-| B896 | (T568) Ferns round the bronze tree | todo |
 | B866 | (T563) Parent and child packs read each other: a new version needs a copy first | todo |
 | B865 | (T561) `champs`, then: four garden pavilions, Jean Moulin (1,000 triangles left) | todo |
 | B904 | (T572) `champs`: climb the palace steps (flat world: raised floor or gesture) | todo |
-| B906 | (T573) `champs`: Petit Palais porch, (-481 ; -140) heading 225: the raised camera sees sky through missing faces of the pack | todo |
+| B906 | (T573) `champs`: Petit Palais porch, (-481 ; -140) heading 225: the raised camera sees sky through missing faces of the pack. Regardée le 30 déc. (T1022) : le ciel se voit toujours entre les colonnes ; `champs` est plein, il faut y retirer autant qu'on ajoute puis refaire `caches.txt` |
 | B1062 | (T581) `havre`: mansards with round windows south of it; free 1,500 triangles first | todo |
 | B870 | (T490) notables marked B870 (`notables.json`): Olympic cauldron, Mort de Laïs, caryatids, pediments | todo |
-| B1151 | (B961) `rdc_sobre` "retours" in `peletier` and `maubeuge1` to `4`: their side-street returns still paint arcades and shops | todo |
 | B378 | Carried things in a hug or a hold (T158): they fade out for both people instead of being avoided; make the partner's hands land on the backpack (the hug's trunk template of `calin.ts` grown by the bag) so the bag can stay |
 | B627 | T316: reserve passers-by of a zone and seated people who saw a blow do not step away. Regardée le 30 déc. (T1026) : demande une mémoire par passant et un comportement pour se lever |
 | B691 | T350: listeners turn only the head, never step or turn the body to the new speaker. Regardée le 30 déc. (T1026) : un cap à part ferait sauter les mains : travail de pose à juger à l'œil |
 | B772 | T194: hide the rue Royale lane end from the crossing and the last 45 m of the street too (deeper cross street: move the separators, extend the area) | todo |
-| B702 | Leaf bits in the sky; rue Royale planes (blind gables done, T438) | later |
 | B786 | Rue du Havre is asked for only once the gate of rue Tronchet is out of sight: up to 7 s of wait at its barrier. Regardée le 30 déc. (T1026) : avancer le Havre impose de céder Tronchet plus tôt ou de dépasser la mémoire |
 | B380 | After T159: flat pediment tympana: try a relief in a small texture, no new draw call. Detail: `PLAN-archive.md` |
 | B574 | T260: rue Royale: frame time on its fullest views and a night look not done: ask the owner. Detail: `PLAN-archive.md` |
@@ -157,9 +147,7 @@ Closed rows, each with its reason: "Backlog clos" in `PLAN-archive.md`.
 | B900 | (T570) Shops left out: Café Grenat, rue Auber, works at s 110–165 | todo |
 | B908 | (T575) Sit on the six `Salon` seats. Regardée le 30 déc. (T1026) : paquet des Champs à regénérer, chaque pose à juger |
 | B923 | (T715) `fayette` first box must turn 31° from `opera`'s gate; Le Peletier photos missing | todo |
-| B1021 | T710: between `opera` and `garnier`, seen from (415 ; 1055) towards 40°, a dark façade slab whose foot is cut on the slant stands in front of the corner building (already there before the merge) | todo |
 | B1027 | T720b: 10 joins of 30 blocked (`PROGRESS.md`): `pepiniere` (-351 ; 1025) a car sticks; `haussmann`, `augustin`, `havre`, `opera`/`garnier`, `louvre` with `rohan`, `carrousel` | todo |
-| B1120 | (T580) Night at the Louvre: never looked at (courtyard, shop windows, quays) | todo |
 | B1121 | (T580) Cour Carrée: caryatids illegible, three identical pediments | todo |
 | B1122 | (T580) Louvre quays: lower walkers stand still; no bus stops or terraces | todo |
 | B1057 | Godot south of Sèze: nos. 1–4 out of reach, bare corner (`vignon.md`) | todo |
@@ -168,30 +156,25 @@ Closed rows, each with its reason: "Backlog clos" in `PLAN-archive.md`.
 | B1031 | T715: walls of a neighbour inside an open place, 28 pairs named in `t715-murs`; worst: `rohan`→`tuileries`, `royale`→`malesherbes`, `rivoli`→`carrousel`, `augustin`→`havre` | todo |
 | B1032 | T726: `havre`: 151 draw calls at (58 ; 659), rebuild, bare horizon, lamp-post (8.1 ; 889) hit in a tight turn. Detail: `PLAN-archive.md` |
 | B1112 | (B1101) Loose leaf tufts, small trees: shared model, 19 packs | todo |
-| B1113 | (B1101) Façade piece drawn twice, 8 cm apart, `maubeuge3` (-58; 417) | todo |
 | B1142 | (T767) Near HD fronts: skip objects out of view or behind the frontage | todo | ×0.89–0.91 at 3 m; needs a proven wall rectangle per street |
 | B1085 | (T738) Ouvrir `paix` : raccord avec `vendome` (`docs/lieux/paix.md`), bras Capucines/Casanova et hôtels d'angle | todo |
 | B1156 | (T702) `georgev` seen from the Étoile (`repli-*`): add lamps and car silhouettes (`silhouettes`) | todo |
-| B1159 | (T702) Étoile: low arcaded building with a flat brown roof panel seen from (-2035; -34) heading 341°, left of the hôtel | todo |
-| B1296 | (T824) neighbouring river sheets overlap, banks differ: flicker? | todo |
-| B1294 | (T823) `colonnade`: the car-park ramp in the square and its black railing (1.3 m) are not drawn | todo |
+| B1294 | (T823) `colonnade`: the car-park ramp in the square and its black railing (1.3 m) are not drawn. Regardée le 30 déc. (T1033) : demande un trou dans le sol et des collisions ; textures à 97 %, relevé manquant |
 | B1227 | (T823) `colonnade`: isolated bright, red or cyan pixels on façades at 2x, cause not found (full text: `PLAN-archive.md`) | todo |
 | B1288 | (T826) `caches.py`: relever un modèle ajouré. Regardée le 30 déc. (T1025) : matière ajourée comptée opaque au relevé : passe non occultante, relevé neuf et paquet `notredame` à refaire |
 | B1380 | T826 square: lawns, fountain rim | todo |
-| B1313 | (T891) `rondpoint`: large bare grey back wall (`rondpoint-murs-dos-b`) at the `elysees` gate, north side, seen from (-962; 30) heading 173° | todo |
+| B1313 | (T891) `rondpoint`: large bare grey back wall (`rondpoint-murs-dos-b`) at the `elysees` gate, north side, seen from (-962; 30) heading 173°. Regardée le 30 déc. (T1033) : toujours là ; `rondpoint` n'a plus que 40 triangles libres |
 | B1314 | (T892) `caches.py` with `vus_de` still culls walls hidden only by the place's own closed ends (`coupes`), undrawn once that gate is open: judge each gate state; recheck the other places with a `caches.txt` | todo |
-| B1398 | (review T891) `elysees`/`georgev` gate: passage at x -1464, y 33 and beyond, ends in open sky down to the ground, from (-1470; 20) headings 80° and 100°; older | todo |
-| B1473 | (T991) `fayette` open: its closing façades cross rue Halévy, (425;1059)–(456;1093) and (464;1102)–(476;1113), up to 26 m, over `opera`'s own; nothing wrong seen on captures: compare with `opera`'s own street end | todo |
 | B1320 | (T900) HD floors at z 0.10 mix with the street ground; fascia mirrors the sky: fixed in `tronchet` only | todo |
 | B1324, B1381, B1382, B1444 | `tronchet` HD, small finds: `docs/lieux/devantures-hd.md`, « Petits restes » | todo |
 | B1382 | (T934) Thin N in EDENNE and LAND&DONKEYS (HD): `francs='N'`. Regardée le 30 déc. (T1025) : paquet `tronchet` à refaire, lieu en travaux ailleurs |
-| B1385 | (T901) `bijoux` interior: plain blue panel (Pierre Cuvex) hides half the room | todo |
+| B1385 | (T901) `bijoux` interior: plain blue panel (Pierre Cuvex) hides half the room. Regardée le 30 déc. (T1033) : à faire avec T995 : écrans de 1,6 m derrière les seuls bustes (`dossiers`, recette `cuvex`) |
 | B1261 | (T855) Same trap, not checked: `elysees`, `georgev` and `pepiniere` removed hidden faces with their own eyes only, though their neighbours see them; redo their `caches.txt` with `vus_de` | todo |
-| B1460 | (T980) Dame aux pigeons : index tendu peu lisible (gant bas, à la hanche), `caracteres/pigeons.ts` | todo |
 | B1479 | (T995) `pierrot`, simple front: a strip of wall stone shows between the door and the right pile | todo |
-| B1481 | (T991) George V: nothing behind the doors of `lansquenet`, `jeandegand`, `louisvoyageur` (`PORTE_NUE` in `t553`) | todo |
-| B1442 | (T961) `georgev`: two one-storey bumps drawn 19.5 m high, (-1600; -33) and (-1713; 28), same defect as B1399 | todo |
 | B1453 | (T971 gare) `havre-pepiniere`: bare stone where the café of 43 rue Pasquier stands, seen from the forecourt towards (-281.5; 1103). Regardée le 30 déc. (T1028) : `havre-pepiniere` à refaire avec T972, gare en travaux ailleurs |
+| B1453 | (T971 gare) `havre-pepiniere`: bare stone where the café of 43 rue Pasquier stands, seen from the forecourt towards (-281.5; 1103) | todo |
+| B1454 | (T971 gare) `photo_devanture.py` does not find the 2025 photos that exist around the station: cause to find | todo |
+| B1485 | (T1027, vu) Raccord `bourbon`–`esplanade`, porte fermée de face à 72 m : une bande verticale en treillis, haute comme l'image, devant la vue ; la même avec `IMAGES=anciennes`. Cause à chercher | todo |
 
 ## For later: multiplayer and server deployment
 

@@ -12,6 +12,9 @@ dans nos T20 (coup de pied), T19 (riposte), T16 (détails) et T17 (conduite au j
 Dans le texte des rangées `-main`, les numéros sont ceux de `main` d'avant la fusion.
 
 ## Done (one line per merged task, newest first)
+- 30 déc. : T1022, petits défauts des rues : commerces peints ôtés des retours de `peletier` et `maubeuge1` à `4`, sept scooters rue Royale, bandes pâles devant le palais, bateau de la Madeleine, pignons et troncs lointains, angle de la galerie des Invalides. Vu en jeu, sauf les pignons ; aucun essai de rendu.
+- 30 déc. : T1033, petits défauts de décor : jour fermé à la porte de George V, fond des portes en retrait, geste de la dame aux pigeons. Vu en jeu ; aucun essai de rendu.
+- 30 déc. : T1027, outils de contrôle plus rapides : les planches de lieu et de raccord ne dessinent que les images photographiées, `npm run types` est incrémental (`IMAGES=anciennes` pour l'ancienne façon). Le jeu ne change pas. Reste : B1485.
 - 30 Dec: T996, no passer-by walks through a neighbouring place's furniture any more (opera's newsstand and ten other spots, eight places). Not seen in game; no rendering test.
 - 30 déc. : B1455 (ex-T971 ; PR #390, relue, puis reprises), 21 devantures autour de la gare Saint-Lazare : `havre` v28, `pepiniere` v19, `amsterdam` v18. Suite : T972. Reste : B1453, B1454. Non vérifiés : iPhone, nuit, temps d'image, essais de rendu.
 - **T873** (29 déc.) : `montmartre`, façades : une ligne par maison, 36 devantures ordinaires sans nom, `numeros/` branché, rue Vivienne ouverte jusqu’aux murs ; +12 011 triangles, +198 076 octets. Reste : B1261, B1262. Non vu sur iPhone.
@@ -2094,3 +2097,23 @@ Ses mots : garder ce qui demande beaucoup de travail, faire tout de suite ce qui
 | B717 | T363 : brouillon `rue` autour d'une place à monument : façades et voitures manquent derrière | Fermée sans suite (T1028, 30 déc.) : ne touche que le brouillon automatique, repris à la main |
 | B1332 | T826 shop sheet: 2 calls, 1.7 MiB | Fermée sans suite (T1028, 30 déc.) : feuille déjà serrée, le lieu tient ses budgets |
 | B1078 | (T710) `havre` and `haussmann` v21: unchanged tools give another pack: rebuild with `--tours`, compare. Detail: `PLAN-archive.md` | Déjà réglée (T1028, 30 déc.) : `havre` et `haussmann` ont été refaits depuis |
+| B1262 | (T789) `invalides`, galerie est : arrêt contre un angle (`docs/details-invalides.md`) | Faite (T1022, 30 déc.) : `invalides` v9, l'angle de la galerie est ne retient plus |
+| B1151 | (B961) `rdc_sobre` "retours" in `peletier` and `maubeuge1` to `4`: their side-street returns still paint arcades and shops | Faite (T1022, 30 déc.) : plus de commerces peints sur les retours de `peletier` et des quatre `maubeuge` |
+| B676 | No parked scooters nor motorbikes in the rue Royale itself (the Madeleine has three) | Faite (T1022, 30 déc.) : sept scooters garés rue Royale, qu'on peut prendre |
+| B788 | T442 : troncs à quatre pans dans la vue lointaine de `royale` et les vues de retour (`troncs_proches`) | Faite (T1022, 30 déc.) : troncs lointains à quatre pans dans `royale` v30 |
+| B651 | (T302) Behind the Madeleine: the lane crosses the slab's kerb without a dropped kerb; the service way's boom is at its mouth, not at the surveyed lift gate (-31.6, 630.0) | Faite (T1022, 30 déc.) : bateau de granit derrière la Madeleine ; la barrière reste, à sa place du relevé elle serait seule à 10 m de la voie |
+| B611 | (T293) Former lanes on the palace setts read as pale parallel bands; north raised area (58, 128) plain, 11 levels lighter. | Faite (T1022, 30 déc.) : les bandes pâles devant le palais ne se lisent plus |
+| B802 | (T438) Far gables: one shared painting | Faite (T1022, 30 déc.) : un pignon lointain sur deux est retourné et agrandi |
+| B789 | Points noirs sur la chaussée à (300 ; 1106) cap 284 (rendu logiciel) | Déjà réglée (T1022, 30 déc.) : plus de points noirs à cet endroit |
+| B896 | (T568) Ferns round the bronze tree | Fermée sans suite (T1022, 30 déc.) : déjà essayées en T568 : 432 triangles pour un effet de plantes en pot |
+| B702 | Leaf bits in the sky; rue Royale planes (blind gables done, T438) | Déjà réglée (T1033, 30 déc.) : aucun éclat de feuille dans le ciel sur six vues |
+| B1021 | T710: between `opera` and `garnier`, seen from (415 ; 1055) towards 40°, a dark façade slab whose foot is cut on the slant stands in front of the corner building (already there before the merge) | Déjà réglée (T1033, 30 déc.) : n'arrive que si l'on pose le joueur hors de l'aire marchable |
+| B1113 | (B1101) Façade piece drawn twice, 8 cm apart, `maubeuge3` (-58; 417) | Fermée sans suite (T1033, 30 déc.) : à 93 m, aucun scintillement vu |
+| B1159 | (T702) Étoile: low arcaded building with a flat brown roof panel seen from (-2035; -34) heading 341°, left of the hôtel | Fermée sans suite (T1033, 30 déc.) : pavillon bas à 98 m, 45 pixels de haut |
+| B1398 | (review T891) `elysees`/`georgev` gate: passage at x -1464, y 33 and beyond, ends in open sky down to the ground, from (-1470; 20) headings 80° and 100°; older | Faite (T1033, 30 déc.) : le jour de 1,4 m à la porte de George V est fermé |
+| B1442 | (T961) `georgev`: two one-storey bumps drawn 19.5 m high, (-1600; -33) and (-1713; 28), same defect as B1399 | Déjà réglée (T1033, 30 déc.) : réparé par T992 |
+| B1473 | (T991) `fayette` open: its closing façades cross rue Halévy, (425;1059)–(456;1093) and (464;1102)–(476;1113), up to 26 m, over `opera`'s own; nothing wrong seen on captures: compare with `opera`'s own street end | Déjà réglée (T1033, 30 déc.) : propre sur cinq vues |
+| B1481 | (T991) George V: nothing behind the doors of `lansquenet`, `jeandegand`, `louisvoyageur` (`PORTE_NUE` in `t553`) | Faite (T1033, 30 déc.) : la porte montre son fond, l'exemption de `t553` est retirée |
+| B1460 | (T980) Dame aux pigeons : index tendu peu lisible (gant bas, à la hanche), `caracteres/pigeons.ts` | Faite (T1033, 30 déc.) : la main de la dame aux pigeons monte à l'épaule |
+| B1296 | (T824) neighbouring river sheets overlap, banks differ: flicker? | Déjà réglée (T1033, 30 déc.) : aucune surface d'eau doublée entre lieux de la chaîne |
+| B1120 | (T580) Night at the Louvre: never looked at (courtyard, shop windows, quays) | Déjà réglée (T1033, 30 déc.) : les lieux ferment déjà la nuit |
