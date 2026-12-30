@@ -71,10 +71,7 @@ Closed rows, each with its reason: "Backlog clos" in `PLAN-archive.md`.
 |---|---|
 | B1464 | (T824) `pontneuf`: Monnaie, Mazarine, Institut, Palais and the prow of the Vert-Galant are plain shapes from the bridge | todo |
 | B1262 | (T789) `invalides`, galerie est : arrêt contre un angle (`docs/details-invalides.md`) |
-| B1272 | `limite.py` jette en silence le sol après la dernière marche de `sol` |
 | B1157 | (T703) Rond-Point: background buildings (front near y -118) stand over the real gardens and hide the Grand Palais court and Palais d'Antin; open them, then give Antin its relief |
-| B1110 | `#recharge` (index.html) gives the whole page 60 s: a slow but live network can never reload; count time without bytes, as T754 did for jumps |
-| B1094 | `t715` (sign contrast) reads `LISTE` only, not the `LIGNES` of `numeros/*.py` (T747) |
 | B1037 | Clichy: refuge signs, beacons, lights; small round west refuge (`details-clichy.md`) |
 | B1038 | Clichy: planted bed of the west esplanade |
 | B531 | Found in T250: the railing of the east garden gate (by the Tuileries terrace wall, another mesh than the west fence of `bords.ts`) still has fat matte-yellow pyramid tips; give it the slender gilded spearheads of T250 (`GRILLE`) |
@@ -94,7 +91,7 @@ Closed rows, each with its reason: "Backlog clos" in `PLAN-archive.md`.
 | B323 | T129: the river side of the south pavement is no quay spot: a walking zone on the promenade (full text: `PLAN-archive.md`) | todo |
 | B424 | T184: 47 players in view give 356,994 triangles (over 350,000); crowd body for far players, fewer name labels | todo |
 | B425 | T184: a detail-level change is still a pop per person: give it the screen-door dissolve. Detail: `PLAN-archive.md` |
-| B130 | `t5` needs ~20–25 min (renders every frame on purpose; cap 40 min): make it cheaper |
+| B130 | `t5` needs ~20–25 min (renders every frame on purpose; cap 40 min): make it cheaper. Regardée le 30 déc. (T1020) : l'essai rend chaque image exprès ; l'alléger demande de le lancer |
 | B172 | Shadows beyond the ground and kerbs (T81): lawns, gardens, far ground, cars, people and barriers do not receive the dynamic shadow; none is nearly free (T115). Whole text in `PLAN-archive.md` |
 | B644 | T313: no closed fist on the ten fallback profiles (their simplified fingers turn inside out); needs a hand with more rings baked in `tools/humans/` |
 | B775 | Triangles over 350,000 (T160, B543, B615, B713, B790): concert from the stage 460,000, inside the audience 368,000 to 408,000, night obelisk at 30 m 372,000, Tuileries near the limit; ideas: far shapes for `ornements`, fewer crowd details |
@@ -129,8 +126,7 @@ Closed rows, each with its reason: "Backlog clos" in `PLAN-archive.md`.
 | B656 | (T302) Place de la Madeleine: the slab's north kerb is straight at y = 648 where the survey has it askew (y 642 in the west to 652 in the east); moving it moves the north road, its two crossings, lamps and the cycle track's end |
 | B657 | (T302) Flower cards: soft under 2 m, one-sided, no buckets on the ground; plain trough parapets. Detail: `PLAN-archive.md` |
 | B611 | (T293) Former lanes on the palace setts read as pale parallel bands; north raised area (58, 128) plain, 11 levels lighter. |
-| B606 | T284: `inst[].large` and `teinte` of tree lots are used by no pack: remove them or use them |
-| B616 | T288: nothing ties `ZoneCat.ecran` to the pack's real walls (pixel probe not in the suite) |
+| B616 | T288: nothing ties `ZoneCat.ecran` to the pack's real walls (pixel probe not in the suite). Regardée le 30 déc. (T1020) : un paquet seul n'est pas étanche (sauf `madeleine`), il faut ses voisins et les maillages de la place |
 | B610 | T286: the camera rule reads an overhead-only solid as a column from the ground (`decor/devant.ts`), so a sight line under a canopy also dithers |
 | B617 | T294: `vcMetal` ties gloss to metalness: dark paint cannot shine; a glossy non-metal class |
 | B618 | T294: truck's baked ground shadow is its old box; awning and sign cast none |
@@ -150,7 +146,6 @@ Closed rows, each with its reason: "Backlog clos" in `PLAN-archive.md`.
 | B654 | T320: garden figures: blank faces, mitten hands, marble grain too faint; the 34 m switch was not sampled frame by frame |
 | B655 | T320: far lawn beds east of x = 600 are our own rectangles, not the surveyed outlines; the look changes at x = 612 where the pack's flowers stop |
 | B668 | Stairwell at Christmas: nobody walks down; snow to the bottom |
-| B648 | (T298) Second visit: the player's model files, read from the Cache API within 0.4 s (`ATTENTE_MS`), fell back to the network in a loaded emulated run (1.2 MB again): patient or earlier read, never holding the start. |
 | B673 | T326: selfie camera and emote gestures while riding (the camera can turn round a stopped rider with no phone); pedestrians do not ride | later |
 | B676 | No parked scooters nor motorbikes in the rue Royale itself (the Madeleine has three) |
 | B712 | Caméra à pied : dos à une façade ordinaire, elle entre dans le mur (terrasses, kiosques, palais faits, T573) | todo |
@@ -168,22 +163,18 @@ Closed rows, each with its reason: "Backlog clos" in `PLAN-archive.md`.
 | B714 | Église, terrasses à massifs et semis de statues encore hors de la bibliothèque des lieux (T363) | todo |
 | B717 | T363 : brouillon `rue` autour d'une place à monument : façades et voitures manquent derrière | todo |
 | B722 | T371: re-bake the 300-triangle crowd bodies: their switch shows (h4) | todo |
-| B816 | (T444) `hd.mjs` décrit encore l'ancien départ ; finesse au minimum, les photos lient 19 programmes en jeu | todo |
+| B816 | (T444) `hd.mjs` décrit encore l'ancien départ ; finesse au minimum, les photos lient 19 programmes en jeu. Regardée le 30 déc. (T1020) : les contrôles de `hd.mjs` sont à réécrire navigateur ouvert |
 | B824 | (T474) Eight programs differ only by one instance: share them (−5 % of shader code) | todo |
-| B839 | (T531) `lieu`: 1.2 s waits for a barrier nobody sees | todo |
-| B840 | (T531) Open the sound before JOUER's tap | todo |
 | B856 | (T555) Notables to draw first: Assumption (`royale`) | todo |
 | B857 | Rank 2 notables still "à faire" in `tools/lieux/*/notables.json`: Invalides, Albert Ier, lions, Tuileries rivers and beasts, `augustin`, `haussmann` | todo |
 | B896 | (T568) Ferns round the bronze tree | todo |
 | B866 | (T563) Parent and child packs read each other: a new version needs a copy first | todo |
-| B867 | (T563) Racks show before bikes behind a barrier | todo |
 | B865 | (T561) `champs`, then: four garden pavilions, Jean Moulin (1,000 triangles left) | todo |
 | B904 | (T572) `champs`: climb the palace steps (flat world: raised floor or gesture) | todo |
 | B906 | (T573) `champs`: Petit Palais porch, (-481 ; -140) heading 225: the raised camera sees sky through missing faces of the pack | todo |
 | B1062 | (T581) `havre`: mansards with round windows south of it; free 1,500 triangles first | todo |
 | B870 | (T490) notables marked B870 (`notables.json`): Olympic cauldron, Mort de Laïs, caryatids, pediments | todo |
 | B1151 | (B961) `rdc_sobre` "retours" in `peletier` and `maubeuge1` to `4`: their side-street returns still paint arcades and shops | todo |
-| B1187 | (T821) `brouillon.py` plante avec `style.aire` sans `repere` (AttributeError `porte`) et avec `repere` sans `etages_max` (KeyError) | todo | — | — |
 | B1318 | T822 : `raccord` ne juge pas en voiture `galerie`→`arts` (chemin trouvé : 42 m dans `galerie`) |
 | B466 | (T212) `test/t80.mjs` still checks the removed T88 fringes (line 221 throws): rewrite for the pictures. Detail: `PLAN-archive.md` |
 | B375 | Public-repo guard (T157): file contents of old commits read for `origin/main` only, not other branches. Detail: `PLAN-archive.md` |
