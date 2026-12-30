@@ -10844,9 +10844,11 @@ Repère local I : `RepereLieu(-200, -965, -68.6)`. Écart = part des pixels qui 
 
 - Cinq bouts (Cité, Arcole, Cloître, square, promenade) fermés par des rangées inventées : retirées. À la place, `style.fonds` (maisons de l'atlas), `style.fleuve.sols`, `masses`, `ponts_loin`, `rives`, `eau`, `grilles` et 76 arbres, sur les tracés du relevé OSM.
 - `cavalier.py` : `socle_pierre`, actif avec la clé `grave` de la fiche. `fleuve.py` : clé facultative `croisee` des masses. `notredame.py` : `caches.py` juge aussi `sculpture-nd`.
-- Triangles au contrôle : 55 898 (v10), 59 320 (v11). La cible de 57 000 du brief est dépassée de 2 320, la règle de 60 000 tenue. Coûts par ablation, avant les derniers réglages : masses 1 796, fonds environ 1 070, ponts 698, rives 544, grilles 201.
+- Triangles au contrôle : 55 898 (v10), 59 349 (v11). La cible de 57 000 du brief est dépassée de 2 349, la règle de 60 000 tenue. Coûts par ablation, avant les derniers réglages : masses 1 796, fonds environ 1 070, ponts 698, rives 544, grilles 201.
 - Coin nord de la porte ouest : une boîte d'aire en biais ; deux redans au raccord avant, aucun après.
 - Essai : `t826-notredame.test.mjs`, « aucun bout de rue n'est fermé par une façade », avec un mur témoin à 10 m qui le fait échouer.
+- Façades en double avec `orfevres` (B1471), mesurées sur les paquets : le mur arrière à y -236, à l'ouest de x 2255, passe de `notredame-murs-dos` à `repli-mur-dos` (`style.partage.ici`), éteint quand `orfevres` est montré : 120 m² doublés avant, 67 après. Restent aussi 29 m² à x 2273 et 19 m² à y -353 : ces murs portent le pavillon d'angle, plus haut (36,7 m) que le toit d'`orfevres` (25 m), et les ôter ouvrirait un trou.
+- La fontaine du square est un vrai bassin (`zone-bassin`) : `notredame` est rangé sous la clé `louvre` de `client/test/bassins.mjs` ; t1084 et b1091 passent, 40 essais.
 - Non lancé : suites de rendu, vitest entier, iPhone.
 ## T980 : relecture de T932 et T933 (30 décembre, branche `claude/eager-gates-3aswhi`)
 
