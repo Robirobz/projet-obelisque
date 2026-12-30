@@ -784,6 +784,7 @@ The owner asked (17 Dec) for one long autonomous night session to finish every t
 ## Backlog clos
 
 28 Dec (B886, room in `PLAN.md`): settled halves of three rows removed, what is left stays there under the same ID. Original text:
+- B1300 (T823, 29 déc.) : coin noir au-dessus du passage est de `carree` ; corrigé, `docs/details-colonnade.md`, étape 7.
 
 - B130: `t5` needs ~20–25 min (renders every frame on purpose; cap 40 min since T57): make it cheaper (the 30 s page-load limit was fixed by T85)
 - B547: Review of 24 Dec: the coach at the avenue closure is a box with painted windows, the Marly pedestals one-colour blocks (pedestals settled by T397; with B535).
