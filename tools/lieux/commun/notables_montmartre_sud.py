@@ -186,13 +186,13 @@ class Notables:
         if not self.fait: raise SystemExit('notables_montmartre_sud : le front des 5 à 13 est introuvable au relevé')
 
 
-def evider(FA, avant, g, a, b, haut):
-    """Ôte des mailles du front `g` tout ce qui est entre `a` et `b` (m depuis son début) sous `haut` ; une face à cheval est taillée au bord.
-    Les pignons que les voisins montrent au-dessus du vide restent. Rend le nombre de triangles ôtés."""
+def evider(FA, avant, g, a, b, haut, bas=0.0, fond=30.0, siens=False):
+    """Ôte des mailles du front `g` tout ce qui est entre `a` et `b` (m depuis son début) de `bas` à `haut` ; une face à cheval est taillée au bord.
+    Les pignons que les voisins montrent au-dessus du vide restent. `fond` : profondeur touchée ; `siens` : seulement les faces posées depuis `avant`. Rend le nombre de triangles ôtés."""
     import hauteurs as HA
     x0, y0, x1, y1 = g; l = math.dist(g[:2], g[2:4]); t = ((x1 - x0) / l, (y1 - y0) / l); n = (t[1], -t[0]); ote = 0
     for m, n0 in zip(HA.mailles(FA), avant):
-        T = {c: len(v) // m.n() for c, v in m.a.items()} if m.n() else {}; garde = []; seul = m in (FA.P, FA.F)
+        T = {c: len(v) // m.n() for c, v in m.a.items()} if m.n() else {}; garde = []; seul = siens or m in (FA.P, FA.F)
         def lire(i): return [x for c, k in T.items() for x in m.a[c][i * k:i * k + k]]
         rang = {}; o = 0
         for c, k in T.items(): rang[c] = o; o += k
@@ -202,14 +202,14 @@ def evider(FA, avant, g, a, b, haut):
             tri = m.idx[j:j + 3]
             if seul and min(tri) < n0: garde += tri; continue
             Q = [lire(i) for i in tri]; S = [sz(q)[0] for q in Q]; Z = [sz(q)[1] for q in Q]; d = [(q[ip] - x0) * n[0] + (-q[ip + 2] - y0) * n[1] for q in Q]
-            if max(S) < a + 0.005 or min(S) > b - 0.005 or min(Z) > haut - 0.005 or max(d) < -30 or min(d) > 3:
+            if max(S) < a + 0.005 or min(S) > b - 0.005 or min(Z) > haut - 0.005 or bas and max(Z) < bas + 0.005 or max(d) < -fond or min(d) > 3:
                 # au bord exact du vide, le pignon de la maison ôtée part, celui de la voisine reste
                 v = Q[0][iq] * t[0] - Q[0][iq + 2] * t[1]; bord = haut > 90 and max(S) - min(S) < 0.01 and -30 < max(d) < 3 and (abs(S[0] - a) < 0.01 and v < -0.9 or abs(S[0] - b) < 0.01 and v > 0.9)
                 if bord: ote += 1
                 else: garde += tri
                 continue
             ote += 1; reste = Q
-            for axe, bord, sens in ((0, a, 1), (0, b, -1), (1, haut, -1)):
+            for axe, bord, sens in ((0, a, 1), (0, b, -1), (1, haut, -1), (1, bas or -9.0, 1)):
                 dehors, dedans = [], []
                 for q, r in zip(reste, reste[1:] + reste[:1]):
                     e, f = ((sz(q)[axe] - bord) * sens, (sz(r)[axe] - bord) * sens); (dedans if e >= 0 else dehors).append(q)

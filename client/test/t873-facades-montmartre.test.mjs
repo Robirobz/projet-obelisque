@@ -22,9 +22,11 @@ const long = ([, , x0, y0, x1, y1]) => Math.hypot(x1 - x0, y1 - y0);
 
 describe('T873 : façades de montmartre', () => {
   it('en creux sur tout le long des boulevards : croisées du premier de 0,3 à 0,45 m, portes et baies du rez-de-chaussée de 0,3 m au moins', () => {
+    // T927 : les bureaux des 3-5 Italiens (52 à 92,4 m le long du front) ont de grandes vitres au lieu de croisées, donc moins d'arêtes, au même creux
+    const vitres = (q, s) => q[0] === 'Italiens, sud' && s + 8 > 52 && s < 92.4;
     for (const q of FRONTS) {
       const creux = [...murs, ...reste].map(p => [...vers(q, p), p[2]]).filter(p => p[1] > 0.3 && p[1] < 0.8), l = (s, h0, h1, fond) => creux.filter(p => p[0] > s && p[0] < s + 8 && p[2] > h0 && p[2] < h1 && p[1] < fond).length;
-      for (let s = 1; s + 8 < long(q); s += 8) { expect(l(s, 5, 8.6, 0.45), `${q[0]}, à ${s} m, premier étage`).toBeGreaterThanOrEqual(4); expect(l(s, 0.1, 3.7, 0.8), `${q[0]}, à ${s} m, rez-de-chaussée`).toBeGreaterThanOrEqual(3); }
+      for (let s = 1; s + 8 < long(q); s += 8) { expect(l(s, 5, 8.6, 0.45), `${q[0]}, à ${s} m, premier étage`).toBeGreaterThanOrEqual(vitres(q, s) ? 3 : 4); expect(l(s, 0.1, 3.7, 0.8), `${q[0]}, à ${s} m, rez-de-chaussée`).toBeGreaterThanOrEqual(3); }
     }
   });
   it('la pierre change de ton d\'un immeuble à l\'autre', () => {
