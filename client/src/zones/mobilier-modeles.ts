@@ -29,15 +29,15 @@ const finir = (parts: MP[], force: number, haut?: number) => mergeVertices(user(
 
 /** Borne de granit tournée à tête de fonte. */
 const borne = (): Modele => ({ metal: finir([
-  [lathe([[0.2, 0], [0.2, 0.14], [0.186, 0.17], [0.176, 0.44], [0.162, 0.485], [0.12, 0.505]], 12), 0x9c9382, stone],
-  [lathe([[0.125, 0.5], [0.13, 0.52], [0.105, 0.545], [0.115, 0.585], [0.09, 0.64], [0.045, 0.672], [0, 0.68]], 10), 0x35302a, 0.2],
+  [lathe([[0.2, 0], [0.2, 0.14], [0.176, 0.44], [0.162, 0.485], [0.12, 0.505]], 12), 0x9c9382, stone],
+  [lathe([[0.125, 0.5], [0.13, 0.52], [0.115, 0.585], [0.09, 0.64], [0.045, 0.672], [0, 0.68]], 10), 0x35302a, 0.2],
 ], 0.8, 0.25) });
 /** Potelet de fonte brune à bague et boule. */
-const potelet = (): Modele => ({ metal: finir([[lathe([[0.075, 0], [0.075, 0.17], [0.058, 0.21], [0.045, 0.82], [0.06, 0.845], [0.06, 0.875], [0.036, 0.9], [0.056, 0.945], [0.056, 0.99], [0.03, 1.04], [0, 1.06]], 9), 0x45352b, 0.3]], 0.6)});
+const potelet = (): Modele => ({ metal: finir([[lathe([[0.075, 0], [0.075, 0.17], [0.058, 0.21], [0.045, 0.82], [0.06, 0.845], [0.06, 0.875], [0.036, 0.9], [0.056, 0.96], [0.03, 1.04], [0, 1.06]], 9), 0x45352b, 0.3]], 0.6)});
 /** Mât moderne de 7 m : platine boulonnée, gaine à trappe, fût rond conique, crosse et tête plate à diodes vers +x. */
 function mat(): Modele {
   const gris = 0x4a4f53, sombre = 0x383c40, P: MP[] = [
-    [box(0.38, 0.03, 0.38, 0, DALLE + 0.012, 0), sombre, 0.3], [lathe([[0.16, 0.1], [0.155, 0.19], [0.135, 0.21], [0.13, 1.02], [0.105, 1.1], [0.1, 1.12], [0.08, 3.4], [0.06, 6.9], [0.066, 6.91], [0.066, 6.98], [0, 7]], 14), gris, 0.35],
+    [box(0.38, 0.03, 0.38, 0, DALLE + 0.012, 0), sombre, 0.3], [lathe([[0.16, 0.1], [0.155, 0.19], [0.135, 0.21], [0.13, 1.02], [0.105, 1.1], [0.1, 1.12], [0.08, 3.4], [0.06, 6.9], [0.066, 6.96], [0, 7]], 14), gris, 0.35],
     [box(0.02, 0.34, 0.11, -0.128, 0.68, 0), sombre, 0.3],
     [cyl(0.17, 0.12, 0.09, 14).scale(2.05, 1, 0.82).translate(0.4, 6.945, 0), sombre, 0.35], [box(0.44, 0.012, 0.17, 0.43, 6.894, 0), 0xf0ead2, glow],
   ];
@@ -76,7 +76,7 @@ function kiosque(): Modele {
   // dôme : entre deux arêtes la toiture se bombe
   const dome = lathe([[1.8, 2.58], [1.66, 2.72], [1.52, 2.9], [1.36, 3.05], [1.08, 3.26], [0.76, 3.42], [0.5, 3.5]], 48);
   deplacer(dome, p => { const m = Math.abs(sin((Math.atan2(p.x, p.z) - Q) * 4)), r = 0.93 + 0.07 * Math.sqrt(m); p.x *= r; p.z *= r; }); dome.computeVertexNormals(); P.push([dome, 0x4a7362, 0.34]);
-  P.push([lathe([[0.54, 3.48], [0.54, 3.54], [0.42, 3.6], [0.42, 3.72], [0.5, 3.76], [0.12, 3.92], [0.07, 3.98], [0.12, 4.07], [0.03, 4.17], [0, 4.3]], 14), V, F]);
+  P.push([lathe([[0.54, 3.48], [0.42, 3.6], [0.42, 3.72], [0.5, 3.76], [0.12, 3.92], [0.07, 3.98], [0.12, 4.07], [0, 4.3]], 14), V, F]);
   return { metal: finir(P, 0.75, 0.8), images: mergeGeometries(I)! };
 }
 /** Demi-longueur du modèle de métro des rues, et ce qu'il ouvre dans le sol : [x0, x1, demi-largeur], descente vers +x. */
@@ -99,7 +99,7 @@ function grille(): Modele {
     const a = pt(0.2, u0), b = pt(0.8, u0), c = pt(0.8, u0 + 0.28), d = pt(0.2, u0 + 0.28); p.push(...a, ...b, ...c, ...a, ...c, ...d);
   }
   const lames = new THREE.BufferGeometry().setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); lames.computeVertexNormals();
-  const P: MP[] = [[lames, 0x8a7c64, 0.1], [new THREE.PlaneGeometry(1.4, 1.4, 5, 5).rotateX(-PI / 2).translate(0, DALLE + 0.008, 0), 0x3a2a18, stone]];
+  const P: MP[] = [[lames, 0x8a7c64, 0.1], [new THREE.PlaneGeometry(1.4, 1.4).rotateX(-PI / 2).translate(0, DALLE + 0.008, 0), 0x3a2a18, stone]];
   for (let k = 0; k < 4; k++) P.push([box(1.44, 0.035, 0.06, 0.03, DALLE + 0.012, 0.72).rotateY(k * PI / 2), 0x94866c, 0.1]);
   return { metal: finir(P, 0.35, 0.1) };
 }
@@ -108,7 +108,7 @@ export type Genre = keyof typeof MODELES;
 
 // ---------- Platane proche ----------
 // Le fût et les charpentières de tools/map/zones_royale_platanes.py (`FUT`, `CHARP`, `_ton`, `vers_modele`) : mêmes chemins, plus de côtés et de rangs.
-const FUT = [[0, 0.4, 0, 0], [0.1, 0.35, 0, 0], [0.22, 0.3, 0, 0], [0.5, 0.275, 0.01, 0], [0.9, 0.262, 0.03, 0], [1.6, 0.25, 0.1, 0.02], [2.4, 0.238, 0.17, 0.07], [3.2, 0.235, 0.17, 0.13], [3.8, 0.27, 0.13, 0.16], [4.3, 0.23, 0.12, 0.16], [4.8, 0.02, 0.12, 0.16]];
+const FUT = [[0, 0.4, 0, 0], [0.22, 0.3, 0, 0], [0.5, 0.275, 0.01, 0], [0.9, 0.262, 0.03, 0], [1.6, 0.25, 0.1, 0.02], [2.4, 0.238, 0.17, 0.07], [3.2, 0.235, 0.17, 0.13], [3.8, 0.27, 0.13, 0.16], [4.3, 0.23, 0.12, 0.16], [4.8, 0.02, 0.12, 0.16]];
 const F0 = [0.12, 0.16, 3.9], CHARP: [number[][], number][] = [[[F0, [0.9, 0.5, 6.2], [1.3, 0.5, 8.8], [2, 0.8, 11.4]], 0.15], [[F0, [-0.6, 0.8, 6.5], [-1.2, 1.4, 9.2], [-1.3, 1.9, 12.3]], 0.14],
   [[F0, [-0.2, -0.7, 6], [-0.7, -1.6, 8.4], [-0.5, -2.2, 10.7]], 0.13], [[F0, [0.35, 0.1, 6.8], [0.1, -0.25, 10.5], [0.3, -0.2, 14.2]], 0.14]];
 const ECORCE = [[0.74, 0.68, 0.5], [0.12, 0.13, 0.075], [0.42, 0.3, 0.15]];

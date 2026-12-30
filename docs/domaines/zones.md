@@ -84,9 +84,9 @@ Champs (owner, 27 Dec): 69,000 triangles, 46 calls, 2,400,000 bytes; `etoile` (2
 - Statues like chess pieces, flowers like cones: 1,000 smooth triangles, a baked core for far off (`statues_carrousel.py`); flowers as cut-out cards.
 
 **Ground, colour, shade**
-- Stone in shade read slate blue: warm gain on a separate mesh (`RENVOI`; the wall material has no vertex colour), out at night (`renvoyer`).
+- Stone in shade read slate blue: warm gain on a separate mesh (`RENVOI`), out at night (`renvoyer`).
 - Wall grazed by the sun read black: `style.rasant`.
-- Asphalt in shade read navy: return light (`ROYALE_REBOND` 0.4). Flat colour reads lilac: add patches and grain.
+- Asphalt in shade read navy: `ROYALE_REBOND` 0.4. Flat colour reads lilac: add patches and grain.
 - Sand like pebbles or a blur: `GRAIN_SABLE`. A hard grey shade band: blur it 2.4 m and tint it warm.
 - A mesh of the ground with height needs `userData.devant = false`, or two more programs link; `plein: 1`: same.
 - Hub road or grass over or under the zone: pierce or stop what the hub lays there (a hole over the dodecagon's edge is lost).
