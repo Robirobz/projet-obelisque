@@ -153,3 +153,17 @@ export function spawnPoint(id: number): [number, number, number] {
   const c = det.cos(h), s = det.sin(h);
   return [x - c * r - s * g, y - s * r + c * g, h];
 }
+
+// Comptage anonyme des joueurs (T970, `POST /stats`) : ce que la page envoie et les bornes que le serveur vérifie. `PROTO` inchangé.
+/** À chaque départ : jamais venu, premier passage du jour, déjà passé aujourd'hui ; et le mode. */
+export type Venue = 'nouveau' | 'jour' | 'repasse';
+export type Mode = 'solo' | 'multi';
+export const VENUES: readonly Venue[] = ['nouveau', 'jour', 'repasse'], MODES: readonly Mode[] = ['solo', 'multi'];
+/** s : au plus, pour un envoi de durée comme pour toute une visite. */
+export const STATS_DUREE_MAX = 4 * 3600;
+const PARIS = new Intl.DateTimeFormat('en-US', { timeZone: 'Europe/Paris', year: 'numeric', month: '2-digit', day: '2-digit' });
+/** Le jour à Paris, `AAAA-MM-JJ`, à l'instant `ms`. */
+export function jourParis(ms: number): string {
+  const p = Object.fromEntries(PARIS.formatToParts(ms).map(x => [x.type, x.value]));
+  return `${p.year}-${p.month}-${p.day}`;
+}
