@@ -376,6 +376,8 @@ class Brouillon:
         propres = FP.batir(self, G, N) if 'facades_propres' in self.st else {}              # T739 : {front: maisons} dessinées d'après leur relevé
         for i, (x0, y0, x1, y1, nx, ny, genre, relief, M) in enumerate(G):
             if au_voisin(G[i]) or i in deco: continue
+            # T990 : `style.pieds` [[x, y, z], …], milieu d'un front (à 2 m près) qui monte derrière un toit bas : mur nu jusqu'à l'étage qui commence à z ou plus haut
+            FA.pied = next((z_ for x_, y_, z_ in self.st.get('pieds', []) if math.dist((x_, y_), j((x0 + x1) / 2, (y0 + y1) / 2)) < 2.0), 0.0)
             FA.vitrines = sorted(v for b in self.commerces for v in b.sur(*G[i][:6]))      # T553 : les commerces de la fiche sur ce front ; T569 : ceux de l'est, sur leur propre feuille
             FA.coin = bool(self.BO and self.BO.sur(*G[i][:6]))                         # T570 : un pan coupé de moins de 7 m à commerce est un vrai front (`Maisons.rangee`)
             toit = max(3.4, self.p.epaisseur(x0, y0, x1, y1, nx, ny)) if M else self.fonds_p[i] if i in self.fonds_e else 3.4; L = math.dist((x0, y0), (x1, y1)); coupe = lambda pt: int(any(j != i and k[6] != 'N' and genre != 'N' and k[4] * nx + k[5] * ny < 0.9 and min(math.dist(pt, k[:2]), math.dist(pt, k[2:4])) < 1.2 for j, k in enumerate(G)))
@@ -384,6 +386,8 @@ class Brouillon:
             elif genre != 'N': FA.rangee(x0, y0, x1, y1, nx, ny, 'S', relief, graine[i], (coupe((x0, y0)), coupe((x1, y1))), toit=toit)
             else:
                 m = N[i]; K = (onglet(i, 0), onglet(i, 1)); K = K if sum(K) * FA.comble[0] < L - 0.5 else (0, 0)
+                # T990 : `style.sans_pignon` [[x, y], …] du jeu, le bout d'un front dont le comble s'arrête sans pignon (contre un corps bas en retrait, il flottait devant l'étage) ; la façade et le brisis restent
+                K = tuple(k_ or (1e-6 if any(math.dist(q, j(*pt)) < 0.5 for q in self.st.get('sans_pignon', [])) else 0) for k_, pt in zip(K, ((x0, y0), (x1, y1))))
                 if i in self.cotes: m = [(*v[:3], v[3] or 1 + k % 2) for k, v in enumerate(m)]      # T660 : jamais le dessin à arcades (0) à l'amorce d'une rue de côté : c'était le même rez-de-chaussée partout
                 FA.isole = not M; tenu = FA.perces; FA.perces = 0 if i in self.cotes else min(tenu, self.st.get('perces', 2))      # T660 : les étages d'une rue de côté restent d'un seul panneau       # T557 : étages percés des rangées ; au-dessus, le dessin sculpté de l'atlas
                 plat = self.st.get('rdc_plat') and relief < 2                     # T570 : le front garde son dessin, percé aux seuls commerces

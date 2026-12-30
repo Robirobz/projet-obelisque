@@ -10848,6 +10848,16 @@ Repère local I : `RepereLieu(-200, -965, -68.6)`. Écart = part des pixels qui 
 
 - Défaut trouvé : jointures d'aire de 1 m = murs invisibles en voiture ; portées à 2,1 m (v9). Bout sud d'une rue de côté raccourci de 4,5 m (`t423`). `camera-coupe` à sa limite (503/503).
 - `raccord` à 0 (`--sans-bati`) ; aucune suite de rendu ; image d'un bout de rue regardée ; temps d'image et iPhone non vérifiés.
+## T990 : `elysees` v17 et `rondpoint` v18 (30 décembre)
+
+- La bande flottante de T961 : deux triangles de `pierre-a`, le pignon posé par `FA.comble` au bout (-1068,1 ; -36,9) du front. `sans_pignon` donne à ce bout un onglet de 1e-6 : le pignon tombe, le brisis garde sa longueur.
+- `rangees.json` de la v16 avait renuméroté sept fronts (87 à 93) après le retrait du front, et quatre au moins avaient changé de dessin. Repris de 336c05464, avec les pans 80, 81, 83 à 86 de T961.
+- Toit bas : 49 triangles de l'immeuble de derrière dépassaient dans sa pente en v16, 0 en v17.
+- Relevé de contrôle : un mur habillé (`murs-dos`) derrière chaque point du front, 754 manquants en v16, 0 en v15 et v17.
+- Constructions refaites : `elysees` v16 avant modification, identique à l'octet ; `rondpoint`, maillages propres identiques. `georgev` : relevé absent, pas rebâti.
+- Vues v15, v16 et v17 comparées : 21 poses autour de l'hôtel et des trois vérandas ; 6 de plus le long du côté nord. Triangle par triangle, v17 et v15 ne diffèrent que de 4 triangles hors de ces endroits.
+- Première v17 fautive, jamais poussée : `FA.pied` débordait sur les fronts suivants ; à x -1032 à -1002, 40 reliefs au premier étage au lieu de 226. Cas ajouté à l'essai, prouvé contre v15 et v16 (226).
+- Non fait : essais de rendu, temps d'image, vitest entier, iPhone.
 ## T971 : rue Tronchet, relecture du lot 4 (30 déc.)
 
 - **Sol** : `rogne` doublait `u`, donc le grain du dallage, compté en parts de la feuille, faisait 1,36 m en travers au lieu de 2,72 m (mesuré sur la v30, essai `t962`). `uGrainX` dans `sol.ts` (1 partout), ½ écrit par `rogner()` dans la matière du sol : 2,72 × 2,72 m en v31, même photo qu'en v29 à deux poses. La place gagnée reste : 1 820 256 octets (v30 : 1 820 228).

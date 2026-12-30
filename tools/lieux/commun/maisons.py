@@ -58,7 +58,7 @@ class Maisons(FC.Facades):
 
     propres = ()                                                                  # T739, `style.facades_propres` : les maisons du front en cours qu'une autre pièce dessine
 
-    def __init__(self, *a, **k): super().__init__(*a, **k); self.fronts = 0; self.perces = 2; self.second_ton = self.souche_fine = False; self.pignons = []; self.balcons = ((1, 4),); self.civils = set(); self.genres = {}; self.vitrines, self.vides, self.coin = [], [], False; self.variantes = self.sobre = False; self.flancs = False; self.creux = 0.27; self.cadres = False; self.fin = None; self.recente = None; self.rdc_haut = None; self.hotel = False      # T616 : `rdc_haut`, entablement du rez-de-chaussée (m) quel que soit le genre, `style.rdc` ; T651 : clefs `variantes`, `rdc_sobre`, `recente` de la fiche
+    def __init__(self, *a, **k): super().__init__(*a, **k); self.fronts = 0; self.perces = 2; self.second_ton = self.souche_fine = False; self.pignons = []; self.balcons = ((1, 4),); self.civils = set(); self.genres = {}; self.vitrines, self.vides, self.coin = [], [], False; self.variantes = self.sobre = False; self.flancs = False; self.pied = 0.0; self.creux = 0.27; self.cadres = False; self.fin = None; self.recente = None; self.rdc_haut = None; self.hotel = False      # T616 : `rdc_haut`, entablement du rez-de-chaussée (m) quel que soit le genre, `style.rdc` ; T651 : clefs `variantes`, `rdc_sobre`, `recente` de la fiche
 
     def mats(self):
         # le second ton reste au catalogue des matières : le repli d'un lieu voisin (raccord.py) le lit
@@ -353,8 +353,9 @@ class Maisons(FC.Facades):
                 for u, v in [(max(sa, u), min(sb, v)) for u, v, _ in prises] + [(sb, sb)]: entre(e, u, bois); e = v
             for a, b in socles: boite(relief_bas(), a, b, 0, 0.5, 0.06, tuple(int(v * 0.88) for v in pi), 'h')
             # --- étages percés, jusqu'au deuxième
-            lu = lambda k, dz: A.RDC + lus[k] * A.ETAGE + dz; filants = [k for k in range(ne) if lus[k] in FR.BALCON[d]][:1 if var == 1 else None]
+            lu = lambda k, dz: A.RDC + lus[k] * A.ETAGE + dz; filants = [k for k in range(ne) if lus[k] in FR.BALCON[d] and Z[k] >= self.pied][:1 if var == 1 else None]
             for k in range(bas):
+                if Z[k] < self.pied: q = math.ceil((Z[k + 1] - Z[k]) / 1.28); v = (Z[k + 1] - Z[k]) / q; [pan(sa, sb, Z[k] + v * i, Z[k] + v * (i + 1), 0.0, sb - sa, Z_REFEND + 0.01, Z_REFEND + 0.01 + v) for i in range(q)]; continue      # T990 : derrière un toit bas
                 z0, z1 = Z[k], Z[k + 1]; kz = (z1 - z0) / A.ETAGE; a_, e_ = fen[lus[k]]; zb, zt = z0 + a_ * kz, z0 + e_ * kz; bande(z0, zb, lu(k, 0), lu(k, a_)); bande(zt, z1, lu(k, e_), lu(k, A.ETAGE)); V0, V1 = lu(k, a_), lu(k, e_)
                 for g, a, b in groupes:
                     m = round((b - a) / w); bords = [a] + [q for j in range(m) for q in (a + (j + 0.5) * w - demi, a + (j + 0.5) * w + demi)] + [b]
