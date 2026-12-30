@@ -11016,6 +11016,18 @@ Ex-T776 (numéro pris sur `main` entre-temps). Résultat, budgets et limites : `
 - **Coût** (contrôle du lieu, avant puis après) : `montmartre` 47 950 → 47 988 triangles, 1 691 320 → 1 691 180 octets, 31 appels, `camera-coupe` 27,4 ‰ ; `capucines` 52 587 → 52 598, 1 864 056 → 1 864 164 octets, 33 appels, 39,1 ‰. Page du jeu : seuls deux catalogues changent, taille non mesurée.
 - **Contrôles** : `raccord` `capucines montmartre --images` et `garnier capucines --sans-bati` à 0 ; liste ciblée, 392 essais verts. Vues regardées : trois rue de Marivaux, deux rue de côté.
 - Non faits : suites de rendu, temps d'image, vitest entier (GitHub), iPhone, `relais*` (`ws` absent).
+## T945 : relecture de `montmartre` corrigée, v10 et `capucines` v13 (30 déc.)
+
+- **Bouts de rue (points 1 et 4)** : ni `bornes_liees` ni les murs effacés au bord de l'image ; l'aire finissait à la clôture, la caméra en sortait et `dehors()` ouvrait les façades (comme T944). `Brouillon.recul` prolonge l'aire de 5,5 m derrière chaque clôture et remplit la bande d'un solide de 0,9 m, sans quoi `marche-poches` compte 624,8 m² de poches. `t945-bouts` : huit bouts verts, huit échecs avec la v9.
+- **`t423`** : 5 poses sans sol restaient au nord du bd Haussmann, au bord ouest de la feuille ; `cadre` de -75 à -79 et `sols_plus` au-delà. Vert.
+- **`velos`** : engin de (1059,9 ; 1225,69) retiré (`sans_velos`) ; fichier entier vert, l'échec suivant en découlait.
+- **Bout est** : `commun/prolonge.py`. Des platanes en copies coûtaient 11 000 triangles et entraient dans la vue lointaine de `capucines` ; remplacés par des cartes légères et des troncs à deux faces. `t715` refusait ces murs dans l'aire de `poissonniere` et, au fond, de `bonnenouvelle` : longueur ramenée à 355 m et triangles rangés sous `poissonniere/voisin` (`prolonge.ceder`, mécanisme de T854), sans exception ajoutée.
+- **Notables** : 36 rue Saint-Marc et galerie des Panoramas ont leur ligne. `notables.py` écrit « immeuble de bureaux » pour une banque ou un assureur, donc la relance ne remet pas de vrai nom.
+- **Bancs** : trois ; `t939` attend maintenant cinq bancs au lieu de deux, toujours à l'unité près. Un banc mal placé supprimait un réverbère ou n'avait pas le devant libre : places choisies pour l'éviter.
+- **Coût, avant puis après** : `montmartre` 47 988 → 49 747 triangles, 1 691 180 → 1 728 568 octets, 31 → 32 appels, 22,1 → 22,5 Mio, `camera-coupe` 27,4 → 27,3 ‰ ; `capucines` 52 598 → 52 604 triangles, 1 864 164 → 1 863 948 octets.
+- **Pas corrigé** : (871 ; 1270) cap 131 (B1500), Favart et poteau (B1499). Les vues d'après des bouts de rue sont prises à quelques mètres de celles de la relecture, là où le joueur tient.
+- **Non faits** : suites de rendu, temps d'image, vitest entier, iPhone, `relais*`.
+
 ## T825 : `orfevres` v12, correction après relecture (30 décembre)
 
 Huit points de relecture repris d'un coup ; décisions et budget dans `docs/details-orfevres.md`, « Correction après relecture ». Les fonds sont des `masses` et des `rangees` de `style.fleuve`, coupés par `style.partage` (`repli` et `loin-notredame`), sans matière nouvelle. L'essai de la terrasse pousse le marcheur 4 s à 31 caps depuis cinq points et refuse moins de 2,5 m parcourus : 103 arrêts sur 155 dans la v11, aucun dans la v12. `README.md` cite désormais `orfevres` et `notredame`. Non fait : suites de rendu, mesure du temps par image, iPhone.

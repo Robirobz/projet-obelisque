@@ -13,31 +13,39 @@ Grands Boulevards, deuxième tronçon : fin du boulevard des Italiens, carrefour
 - T942 : traversées `capucines` ↔ `montmartre` et leurs essais (brief voisin).
 - T943 : voisins relus, catalogue, carte du jeu, crédits et documents à jour.
 - T944 : sol de la rue de côté de `capucines` refermé (B1479), façades de la rue de Marivaux entières au bout de la rue (B1475) ; v9, `capucines` v12.
+- T945 : relecture corrigée. Bout est prolongé par un boulevard de fond, façades entières au bout de sept rues de côté, 14 bd Montmartre vitré, trois bancs ; v10, `capucines` v13 (sa vue lointaine de `montmartre` seule).
 
 ## Dimensions et catalogue
 
 - Chaussée de 16,6 à 17,3 m, trottoirs d'environ 9 m, 35 m de façade à façade ; coude en (931 ; 1253). Détail et sources : `docs/details-montmartre.md`.
 - Rang 39, enfant de `capucines` ; porte (783 ; 1126), normale (0,76 ; 0,65), barrière, voitures admises ; `proto` 22, `aCote`, ni `prendA` ni `cedeA`. Bout est, en (1109 ; 1291) : fermé en attendant `poissonniere`. Sur la carte du joueur : « Boulevard Montmartre » seul (« Boulevard des Italiens » est écrit par `capucines` ; en double, les noms clignotaient au pincement).
 
-## Chiffres au raccord (contrôle du lieu, T944)
+## Chiffres au raccord (contrôle du lieu, T945)
 
-| | `montmartre` v9 | `capucines` v12 | Plafond |
+| | `montmartre` v10 | `capucines` v13 | Plafond |
 |---|---|---|---|
-| Triangles au pire point | 47 988 | 52 598 | 60 000 |
-| Fichier, octets | 1 691 180 | 1 864 164 | 2 097 152 |
-| Appels du lieu | 31 | 33 | 40 |
-| Textures, Mio | 22,1 | 22,4 | 24 |
+| Triangles au pire point | 49 747 | 52 604 | 60 000 |
+| Fichier, octets | 1 728 568 | 1 863 948 | 2 097 152 |
+| Appels du lieu | 32 | 33 | 40 |
+| Textures, Mio | 22,5 | 22,4 | 24 |
 
-Les deux lieux ensemble, au pire : 118 appels et 259 458 triangles (plafonds 150 et 350 000). `camera-coupe` : 27,4 pour mille (`capucines` 39,1, sur 40).
+Téléchargés : 1 288 693 et 1 391 003 octets sur 1 600 000. Les deux lieux ensemble, au pire (T944, non remesuré) : 118 appels et 259 458 triangles (plafonds 150 et 350 000). `camera-coupe` : 27,3 pour mille (`capucines` 39,1, sur 40).
 
 ## Limites connues
 
-- Un pan de la rue Favart manque vu de (856 ; 1094) : sans doute la cause trouvée rue de Marivaux (T944, l'aire finit au bout de la rue et la caméra en sort), non vérifié (B1482).
+- Fond de la rue Favart : la caméra peut entrer dans les murs, et un poteau passer devant elle (B1499).
 - Porte de `capucines` : ni arbre ni voiture garée à moins de 20 m (quatre arbres du relevé non plantés).
 - Rues latérales : rez-de-chaussée répétés, pas de lucarnes sur les boulevards ; 16-18 Italiens en maison ordinaire (B1262). Opéra-Comique : deux flancs seulement (B1420).
-- Hôtel des ventes de la rue Drouot non dessiné (droits). Le 14 est bouché exprès, le 16 non lu sur photo.
-- Marges minces : textures 22,1 Mio sur 24, appels 31 sur 40.
+- Hôtel des ventes de la rue Drouot non dessiné (droits). Le 14, fermé et sans nom, a des baies vitrées ordinaires (T945) ; le 16 n'est pas lu sur photo.
+- Marges minces : textures 22,5 Mio sur 24, appels 32 sur 40.
 - Temps d'image non mesuré ; jamais vu sur iPhone. En ligne, fermé tant que le serveur est sous le niveau 22.
+
+- Les trois bancs de T945, en (870,3 ; 1188,6), (881,4 ; 1223,3) et (949,7 ; 1247,8), ne viennent pas du relevé.
+- Angle arrondi du boulevard Haussmann, vu de (871 ; 1270) cap 131 : la caméra entre dans l'immeuble, qui s'ouvre sur du vide (B1500).
+
+## Bout est provisoire : l'ôter quand `poissonniere` ouvrira
+
+Derrière la barrière, `style.prolonge` (`commun/prolonge.py`) dessine le boulevard Poissonnière sur 355 m (au-delà, l'aire de `bonnenouvelle`) d'après le tracé de `docs/details-poissonniere.md` : façades de l'atlas, sol, arbres légers, fond bâti. Rien n'y est solide ni atteignable. Ses triangles portent la clé `poissonniere/voisin` : le moteur les cache dès que ce lieu est montré, même si l'on oublie la suite. Pour l'ôter du paquet : supprimer la clé `prolonge` de `tools/lieux/montmartre/fiche.json`, ouvrir le bout par la porte (la barrière et la bande de `recul` partent avec la fermeture), monter la version, rebâtir `montmartre` et `capucines`, puis retirer la ligne « bout est » de `t945-bouts`. Aucun autre fichier ne change ; `prolonge.py` peut servir au bout est du lieu suivant.
 
 ## À confirmer
 

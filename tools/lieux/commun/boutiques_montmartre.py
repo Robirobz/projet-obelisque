@@ -25,6 +25,7 @@ import notables_montmartre_nord as NO
 import notables_montmartre_sud as NS
 import numeros
 import pieces_vitrine as PV
+import prolonge as PG
 from boutiques import B
 from silhouettes import teinte
 from zones_outils import DOS, VERS_SOLEIL
@@ -58,7 +59,7 @@ LISTE = [
     ('MN', 180.2, 12.6, 'mhau2-bazar', '', 'bazar', 'T', 'pierre', dict(p=True, bas=0.3, porte=0.5, pieces=('piles1', 'papiers'))),
     ('MN', 213.5, 10.4, 'mon20-rapide1', '', 'tables', 'T', 'noir', dict(bas=0.14, pieces=('table2', 'comptoir'), fond='f-gris', porte=0.5)), ('MN', 226.4, 6.0, 'mon20-rapide2', '', 'grill', 'T', 'noir', dict(st=ROUGE, pieces=('hamburger',), fond='f-gris')),
     ('MN', 233.4, 5.4, 'mon18-rapide', '', 'tables', 'T', 'noir', dict(c=MARINE, st=(34, 58, 138), raye=(230, 230, 226), cadre=(210, 212, 220), pieces=('plateaux', 'comptoir'))), ('MN', 240.2, 6.6, 'mon18-cafe', '', 'cafe', 'T', 'noir', dict(c=(226, 214, 192), fond='f-sable', porte=0.5)),
-    ('MN', 288.0, 8.4, 'mon16-livres', '', 'culture', 'T', 'pierre', dict(p=True, st=(36, 54, 144), porte=0.5, pieces=('livres1',))), ('MN', 314.0, 17.0, 'mon14-ferme', '', 'vide', 'T', 'noir', dict(c=(66, 48, 38), bouche=(172, 146, 100), fond='f-gris')),
+    ('MN', 288.0, 8.4, 'mon16-livres', '', 'culture', 'T', 'pierre', dict(p=True, st=(36, 54, 144), porte=0.5, pieces=('livres1',))), ('MN', 314.0, 17.0, 'mon14-ferme', '', 'vide', 'T', 'noir', dict(c=(66, 48, 38), fond='f-gris')),
     ('MN', 331.0, 11.6, 'mon12-cafe', '', 'brasserie', 'T', 'noir', dict(c=(28, 42, 36), st=(218, 228, 216), cadre=(92, 112, 100), fond='f-sable', pieces=('comptoir', 'table1'), porte=0.5)), ('MN', 346.4, 7.0, 'mon10-vetements', '', 'vide', 'T', 'gris', dict(bouche=(204, 168, 120), fond='f-gris')),
     ('MN', 380.0, 13.0, 'mon8-bar', '', 'brasserie', 'T', 'noir', dict(st=(32, 32, 34), cadre=(206, 170, 50), fond='f-cave', porte=0.5)),
     # --- boulevard Montmartre, côté sud
@@ -215,6 +216,8 @@ RELEVE = [('abri', 104.7, -10.8), ('abri', 158.2, 9.7), ('abri', 250.6, -10.6), 
 TROTTOIRS = [[(8.2, -30.0), (8.2, 11.4), (8.8, 13.7), (10.4, 15.3), (12.5, 15.6), (13.0, 15.4), (20.4, 12.7), (35.1, 4.2), (35.1, -30.0)],
              [(8.2, 25.5), (8.2, 53.9), (9.1, 57.0), (11.3, 59.3), (13.9, 59.9), (16.8, 59.0), (60.5, 33.8), (31.1, 11.0), (24.1, 15.0), (15.2, 20.1), (9.3, 23.6), (8.6, 24.2)]]
 BANCS = [(258.6, -10.6), (375.0, 8.1)]
+# T945 : trois bancs que le relevé ne porte pas, là où il laisse 180 m de trottoir sans siège ; à 15 m près le long, au premier endroit libre
+BANCS_PLUS = [(107.0, 8.6), (138.0, -8.6), (212.0, 8.6)]
 
 
 def construire(nom, fiche):
@@ -301,6 +304,20 @@ def construire(nom, fiche):
             for v in range(avant[6], m.n()):
                 if dans(P[3 * v], -P[3 * v + 2]): C[k * v:k * v + 3] = [c * q for c, q in zip(C[k * v:k * v + 3], FC.TON_B)]
 
+        def immeubles_pierre(self):
+            """T945 : au bout est, le boulevard Poissonnière en façades plates, tant que son lieu est fermé (`style.prolonge`)."""
+            super().immeubles_pierre()
+            if 'prolonge' in self.st: PG.facades(self, self.st['prolonge'])
+
+        def nappe(self, sol, xs, rangs, eaux):
+            super().nappe(sol, xs, rangs, eaux)
+            if self.Fe.cote == 0:                                              # `sols_plus` [x0, y0, x1, y1, u, v] : du sol hors du cadre de la feuille, à la teinte du point (u, v)
+                for x0, y0, x1, y1, u, v in self.st.get('sols_plus', []): sol.face([(x0, y0, 0), (x1, y0, 0), (x1, y1, 0), (x0, y1, 0)], (0, 0, 1), uv=[self.Fe.uv(u, v)] * 4)
+
+        def arbres(self):
+            super().arbres()
+            if 'prolonge' in self.st: PG.sol(self, self.st['prolonge']); PG.arbres(self, self.st['prolonge'])
+
         def tenir_chaussee(self):
             """T939 : `TROTTOIRS` rendus à la marche."""
             super().tenir_chaussee(); self.p.chaussee = self.p.chaussee & ~self.p.masque(TROTTOIRS)
@@ -330,6 +347,14 @@ def construire(nom, fiche):
             for u, t in BANCS:
                 n = len(self.mobilier); x, y, _, h = replier(u, t); self.banc_simple(x, y, h + math.pi)
                 if len(self.mobilier) == n: raise SystemExit('banc sans place : (%.1f ; %.1f)' % (u, t))
+            for u, t in BANCS_PLUS:
+                n = len(self.mobilier)
+                for du in sorted((k / 2 for k in range(-30, 31)), key=abs):
+                    for dt in (0, 0.5, -0.5, 1.0, -1.0, 1.5, -1.5, 2.0, 2.5):
+                        x, y, _, h = replier(u + du, t + dt); self.banc_simple(x, y, h + math.pi)
+                        if len(self.mobilier) > n: break
+                    if len(self.mobilier) > n: print('  banc : (%.1f ; %.1f)' % self.rl.jeu(x, y)); break
+                else: raise SystemExit('banc sans place : (%.1f ; %.1f)' % (u, t))
             for nom, u, t in RELEVE:
                 pts, ray = ([-1.2, 0.0, 1.2], 0.75) if nom == 'abri' else ([0.0], {'kiosque': 1.6, 'colonne': 0.9}[nom])
                 libre = lambda a, b: all(self.ok(*replier(a + v, b)[:2], ray, bord=0.1) for v in pts) and self.p.lire(self.p.jouable, *replier(a, b)[:2])
@@ -356,6 +381,7 @@ def construire(nom, fiche):
             finally: BR.HA = garde
             self.nord.verifier(); self.sud.verifier(); self.est.verifier(); n = sum(map(len, NUS.values()))
             if len(self.faits) != n: raise SystemExit('%d fronts de boulevard dessinés sur %d : NUS ne suit plus le relevé' % (len(self.faits), n))
+            if 'prolonge' in self.st: PG.ceder(self, self.st['prolonge'], r[2])
             return r
 
         def _matieres(self, mailles, textures, mats, copies):

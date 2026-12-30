@@ -15,6 +15,7 @@ Grands Boulevards, premier tronçon (boulevard des Capucines, début du boulevar
 - T940 : reprise après relecture (v10). Crédit lyonnais de près : pierre à refends, croisées au fond d'un tableau, chambranles, grilles, chaînes de pierre aux deux bouts ; bandeau illisible du 26 et lettre isolée du 34 ôtés ; trois voitures garées ôtées avant `garnier` (`style.sans_garees`) ; « Le Centorial » et l'hôtel du nord jugés cachés sur vues.
 - T941 : raccord avec `montmartre`, géométrie et budgets (v11, `montmartre` v8) ; bout ouvert.
 - T944 : bande sans sol au bord de la rue de côté refermée (v12, `montmartre` v9).
+- T945 : rebâti pour la vue lointaine de `montmartre` v10 (v13), rien d'autre.
 
 ## Dimensions et catalogue
 

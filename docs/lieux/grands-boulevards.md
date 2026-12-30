@@ -5,7 +5,7 @@ Demande du propriétaire, 29 déc. 2026. Sept lieux chaînés après `garnier`, 
 | Tâche | Lieu | Tronçon | État |
 |---|---|---|---|
 | T800 | `capucines` | bd des Capucines, début du bd des Italiens | dessin 1 (volumes, ombres, sol : T828) ; commerces recoupés (T846, `capucines-commerces.md`) ; façades (T853 ; rue de Marivaux T865 ; paquet v4) ; toutes les devantures faites et lieu assemblé (T912, paquet v5, `capucines.md`) ; notables et arbres (T914, T921, v7) ; raccord avec `garnier`, géométrie et budgets (T924, v8, `garnier` v11) ; voisins, catalogue et documents (T929) ; reste : traversées et leurs essais (T928) |
-| T801 | `montmartre` | fin du bd des Italiens, carrefour Drouot, bd Montmartre | dessin 1 (T847) ; commerces recoupés (T866, `montmartre-commerces.md`) ; façades (T873) ; devantures faites et lieu assemblé (T923, v4) ; notables (T925, T926, T927, v5) ; 15, 18 et 23 bd Montmartre posés, mur du 16 fermé (T938, v6) ; arbres et vie (T939, v7) ; raccord avec `capucines`, géométrie et budgets (T941, v8) ; voisins, catalogue et documents (T943, `montmartre.md`) ; traversées et leurs essais : T942 |
+| T801 | `montmartre` | fin du bd des Italiens, carrefour Drouot, bd Montmartre | dessin 1 (T847) ; commerces recoupés (T866, `montmartre-commerces.md`) ; façades (T873) ; devantures faites et lieu assemblé (T923, v4) ; notables (T925, T926, T927, v5) ; 15, 18 et 23 bd Montmartre posés, mur du 16 fermé (T938, v6) ; arbres et vie (T939, v7) ; raccord avec `capucines`, géométrie et budgets (T941, v8) ; voisins, catalogue et documents (T943, `montmartre.md`) ; traversées et leurs essais : T942 ; relecture corrigée, bout est prolongé (T945, v10) |
 | T802 | `poissonniere` | fin du bd Montmartre, bd Poissonnière | brouillon |
 | T803 | `bonnenouvelle` | grand cinéma, bd de Bonne-Nouvelle | brouillon |
 | T804 | `saintdenis` | portes Saint-Denis et Saint-Martin | brouillon, deux arcs |
@@ -34,7 +34,9 @@ Ordre par lieu : volumes et sol, commerces recoupés, façades, devantures (un n
 | B1428 | `montmartre`, 23 bd Montmartre (T937): two Chinese characters of the band drawn by hand, to confirm |
 | B1475 | fait (T944, `montmartre` v9) : l'aire finissait aux bornes, la caméra du joueur en sortait et les façades s'ouvraient |
 | B1479 | fait (T944, `capucines` v12) : 5 m sans sol d'aucun des deux lieux ; `t423-rues` vert |
-| B1482 | autres bouts de rue fermés (rue Favart vers (856 ; 1094) d'abord, cause non vérifiée) : aire prolongée derrière les bornes et `bornes_liees`, comme rue de Marivaux (T944) |
+| B1482 | fait (T945, `montmartre` v10) : aire prolongée derrière chaque clôture (`style.recul`) |
+| B1499 | `montmartre`, fond de la rue Favart : la caméra entre dans les murs ; ailleurs, un poteau passe devant elle (relecture T945) |
+| B1500 | `montmartre`, (871 ; 1270) cap 131, bd Haussmann : la caméra entre dans l'angle arrondi, l'immeuble s'ouvre et l'on voit le vide (T945) |
 | B1225 | `_barrer` puts no barrier within 4.5 m of the gate line, even far from the gate (worked around with bollards in `montmartre`) |
 | B1227 | `capucines`: street lamps nearly black, side streets flat, painted windows above the first floor; `style.caches` once the place is finished |
 | B1218 | fait (T941): `capucines` opens on `montmartre` |
