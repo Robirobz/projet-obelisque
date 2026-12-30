@@ -17,7 +17,7 @@ Grands Boulevards, deuxième tronçon : fin du boulevard des Italiens, carrefour
 ## Dimensions et catalogue
 
 - Chaussée de 16,6 à 17,3 m, trottoirs d'environ 9 m, 35 m de façade à façade ; coude en (931 ; 1253). Détail et sources : `docs/details-montmartre.md`.
-- Rang 39, enfant de `capucines` ; porte (783 ; 1126), normale (0,76 ; 0,65), barrière, voitures admises ; `proto` 22, `aCote`, ni `prendA` ni `cedeA`. Bout est, en (1109 ; 1291) : fermé en attendant `poissonniere`. Sur la carte du joueur : « Bd des Italiens » et « Bd Montmartre ».
+- Rang 39, enfant de `capucines` ; porte (783 ; 1126), normale (0,76 ; 0,65), barrière, voitures admises ; `proto` 22, `aCote`, ni `prendA` ni `cedeA`. Bout est, en (1109 ; 1291) : fermé en attendant `poissonniere`. Sur la carte du joueur : « Boulevard Montmartre » seul (« Boulevard des Italiens » est écrit par `capucines` ; en double, les noms clignotaient au pincement).
 
 ## Chiffres au raccord (contrôle du lieu, T944)
 
