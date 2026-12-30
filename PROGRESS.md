@@ -11064,4 +11064,5 @@ Huit points de relecture repris d'un coup ; décisions et budget dans `docs/deta
 - **B646, faite pour la descente** : place prise devant, on glisse assis jusqu'au bout, puis `descente` droit devant (`descenteCote`, 1,15 s). L'étreinte assise, vue une fois, n'a pas été reproduite.
 - **Essais ajustés** : `t350.test.ts` jugeait l'écart en mètres (0,29 et 0,27 pour 33 cm voulus) ; les mêmes parts (0,29 / 0,33 et 0,27 / 0,33) se jugent maintenant sur l'écart voulu de chaque modèle (0,93 au moins mesuré).
 - **Laissées** : B744 (accord de teintes à refaire dans le shader, avec des images de comparaison), B634 (il faut couper l'abri en plusieurs solides, donc la grille des marcheurs), B662 (modèles bruts absents, paquet à refaire), B692 (boucle de danse à cuire pour les deux corps).
+- **Poids** : page 4 896 119 puis 4 896 362 octets (243 de plus, 102 en gzip). Aucun essai de rendu, rien vu à l'écran ; coût par image non mesuré.
 - **Sans suite** : B593, B449, B746, B557 (les deux corps dessinent le motif par pixel avec le même code, `motifPart`).
