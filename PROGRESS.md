@@ -11086,3 +11086,5 @@ Huit points de relecture repris d'un coup ; décisions et budget dans `docs/deta
 - **Consigne écrite, rien de construit** : B1323 (`voiles(…, fenetre=REFLET)`, `devantures-hd.md`), B901 (`caches.py` quand un lieu touche son plafond, `fiche.md`).
 - **Périmées** : B1221 (T783 calcule `aLocal` au chargement pour toute matière `local`), B1078 (`havre` v28 et `haussmann` v23 refaits depuis).
 - **B445** : les pigeons s'arrêtent à 50 m et les trottinettes à 90 m, `moteur.md` disait le contraire. Restent ballons, camion, cabines, scène : quelques appels, laissés.
+- **B1472, laissé** : `maisons.py` arrête chaque corniche à son mitoyen et en ferme les deux bouts (`boite(…, 'bjx')`) ; quatre vues de `vignon` à la caméra du jeu : rien ne s'y remarque. Arthus même n'a pas été regardé (`tronchet` en travaux ailleurs).
+- **Laissés, avec ce qu'il faudrait** : B1471 (le ton des tables est dans `gueridon`, `tronchet/pres.py` : à la prochaine reconstruction de la rue) ; B1453 (`havre-pepiniere`, avec T972) ; B824 (convertir des maillages simples en instances d'une copie, pour le seul premier chargement).
