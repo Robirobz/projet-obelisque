@@ -44,8 +44,8 @@ export function* monterFoire(): Generator<void, Foire, void> {
   const nacelles = troupe(nacelleGeo().avecLoin(nacelleGeo(0.22)), ROUE.n, 'nacelles', 13, i => [0xc8162c, 0x1a4ab8, 0xe8a010, 0x138a5a][i % 4]); yield;
   // le train : sa sphère le suit (jeu/foire.ts), hors du champ il ne coûte rien
   const train = pose(new THREE.InstancedMesh(wagonGeo(false).geo(), mL, TRAIN.wagons - 1), 'train', true); train.instanceMatrix.setUsage(THREE.DynamicDrawUsage); train.boundingSphere = new THREE.Sphere(new THREE.Vector3(), 14); for (let i = 0; i < TRAIN.wagons - 1; i++) train.setColorAt(i, new THREE.Color(0xffffff)); yield;
-  const tete = pose(seul(wagonGeo(true).geo(), mL), 'tete', true), passagers = troupe(mannequin(true, 0.8).avecLoin(mannequin(true, 0.42)), TRAIN.wagons * 2, 'passagers', 9); yield;
-  const caisses = troupe(autoGeo().avecLoin(autoGeo(0.22)), AUTO.n, 'caisses', 9, i => TEINTES[i]), pilotes = troupe(mannequin(false).avecLoin(mannequin(false, 0.42)), AUTO.n, 'pilotes', 9); yield;
+  const tete = pose(seul(wagonGeo(true).geo(), mL), 'tete', true), passagers = troupe(mannequin(true, 0.8).avecLoin(mannequin(true, 0.3)), TRAIN.wagons * 2, 'passagers', 9); yield;
+  const caisses = troupe(autoGeo().avecLoin(autoGeo(0.22)), AUTO.n, 'caisses', 9, i => TEINTES[i]), pilotes = troupe(mannequin(false).avecLoin(mannequin(false, 0.3)), AUTO.n, 'pilotes', 9); yield;
   const monstres: THREE.Mesh[] = []; for (const n of MONSTRES) { monstres.push(pose(new THREE.Mesh(monstre(n).geo(false), mBase), `monstre-${n}`, true)); yield; }
   const gerbe = pose(new THREE.Mesh(gerbeGeo(), mBase), 'gerbe', true);
   return { roue, ampoulesRoue, nacelles, train, tete, passagers, caisses, pilotes, monstres, gerbe, enseigne, ampoules, fixes, lueurs: halos, mailles, mobiles };

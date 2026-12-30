@@ -60,26 +60,26 @@ export function* voie(t: Moule, L: Lampions): Generator<void, void, void> {
     let d = 0; for (let k = 1; k <= l.length; k++) if (k === l.length || (v.genre[l[k]] === V_CHAINE) !== (v.genre[l[d]] === V_CHAINE)) { const c = v.genre[l[d]] === V_CHAINE; t.en(c ? OR : CREME, LAQUE).tube(P.slice(d, Math.min(l.length, k + 1)).map(r => sur(r, 0, -0.62)), 0.19, 4, false, true); d = k; }
   }
   yield;
-  for (let i = 2, n = 0; i < v.n - 2; i += 10, n++) {
+  for (let i = 2, n = 0; i < v.n - 2; i += 12, n++) {
     if (v.genre[i] === V_AIR) continue; const r = repere(i), pt = (s: number, h: number, f: number): V => sur(r, s, h, f);
     // éclisse : une tôle en V de l'épine aux rails, vue des deux côtés
     t.en(BLEU, LAQUE); { t.pan(pt(-0.55, -0.24, -0.05), pt(-0.1, -0.52, -0.09), pt(-0.1, -0.52, 0.09), pt(-0.55, -0.24, 0.05), null, true); t.pan(pt(0.1, -0.52, -0.09), pt(0.55, -0.24, -0.05), pt(0.55, -0.24, 0.05), pt(0.1, -0.52, 0.09), null, true); }
     if (v.genre[i] !== V_CHAINE && !(r.o[0] > NOIR.x0 && r.o[0] < NOIR.x1 && -r.o[2] > NOIR.y0)) for (const s of [-1, 1]) L.pose(pt(s * 0.2, -0.74, 0), 0.055, TEINTES_AMP[n % 6], (n % 6) / 6);
     // passerelle de service le long de la montée, et la chaîne
-    if (v.genre[i] === V_CHAINE && r.o[1] > 3) { t.en(0x5a616c, ACIER_M); t.pan(pt(0.75, -0.5, -0.7), pt(1.35, -0.5, -0.7), pt(1.35, -0.5, 0.7), pt(0.75, -0.5, 0.7), null, true); t.en(CREME, LAQUE).tube([pt(1.35, -0.5, 0), add(pt(1.35, -0.5, 0), Y, 0.95)], 0.025, 3); const q = v.genre[i + 10] === V_CHAINE ? repere(i + 10) : r; t.tube([add(pt(1.35, -0.5, 0), Y, 0.95), add(sur(q, 1.35, -0.5), Y, 0.95)], 0.025, 3); if (n % 2) L.pose(add(pt(1.35, -0.5, 0), Y, 1.02), 0.06, CHAUD, (n % 8) / 8); }
+    if (v.genre[i] === V_CHAINE && r.o[1] > 3) { t.en(0x5a616c, ACIER_M); t.pan(pt(0.75, -0.5, -0.7), pt(1.35, -0.5, -0.7), pt(1.35, -0.5, 0.7), pt(0.75, -0.5, 0.7), null, true); t.en(CREME, LAQUE).tube([pt(1.35, -0.5, 0), add(pt(1.35, -0.5, 0), Y, 0.95)], 0.025, 3); const q = v.genre[i + 12] === V_CHAINE ? repere(i + 12) : r; t.tube([add(pt(1.35, -0.5, 0), Y, 0.95), add(sur(q, 1.35, -0.5), Y, 0.95)], 0.025, 3); if (n % 2) L.pose(add(pt(1.35, -0.5, 0), Y, 1.02), 0.06, CHAUD, (n % 8) / 8); }
   }
   yield; const F = piedsVoie();
   for (const [x, y, z] of F) {
     t.en(BETON, MAT).bloc(x, y, 0, 0.3, 1.1, 1.1); t.en(ACIER, ACIER_M).tour(R(x, y, 0.3), [[0.42, 0], [0.42, 0.05], [0.26, 0.05], [0.24, 0.3]], 5); t.fin(() => { for (let k = 0; k < 4; k++) { const a = Math.PI * (k / 2 + 0.25); t.tour(R(x + Math.cos(a) * 0.34, y + Math.sin(a) * 0.34, 0.34), [[0.045, 0], [0, 0.07]], 4); } });
-    t.en(BLANC, LAQUE).tube([R(x, y, 0.3), R(x, y, z)], q => 0.23 - 0.05 * q, 5); t.spectral(() => t.tube([R(x, y, 0.3), R(x, y, z)], 0.21, 3)); { if (z > 3) { t.en(BLEU, LAQUE).tour(R(x, y, 0.3), [[0.25, 0], [0.245, 1.5]], 6); t.en(OR, DORE).tour(R(x, y, 1.8), [[0.25, -0.05], [0.32, 0], [0.25, 0.05]], 6); } t.en(BLANC, LAQUE); for (let k = 1; k < z / 7; k++) t.tour(R(x, y, k * 7), [[0.32, -0.06], [0.32, 0.06]], 6); }
-    t.en(ROUGE, LAQUE).tour(R(x, y, z - 0.2), [[0.27, -0.45], [0.32, 0], [0.32, 0.12], [0, 0.12]], 6);
+    t.en(BLANC, LAQUE).tube([R(x, y, 0.3), R(x, y, z)], q => 0.23 - 0.05 * q, 5); t.spectral(() => t.tube([R(x, y, 0.3), R(x, y, z)], 0.21, 3)); { if (z > 3) { t.en(BLEU, LAQUE).tour(R(x, y, 0.3), [[0.25, 0], [0.245, 1.5]], 5); t.en(OR, DORE).tour(R(x, y, 1.8), [[0.25, -0.05], [0.32, 0], [0.25, 0.05]], 5); } t.en(BLANC, LAQUE); for (let k = 1; k < z / 7; k++) t.tour(R(x, y, k * 7), [[0.32, -0.06], [0.32, 0.06]], 5); }
+    t.en(ROUGE, LAQUE).tour(R(x, y, z - 0.2), [[0.27, -0.45], [0.32, 0], [0.32, 0.12], [0, 0.12]], 5);
   }
   // croisillons entre les poteaux voisins de la montée, au-dessus des têtes
   { t.en(BLANC, LAQUE); for (let k = 1; k < F.length; k++) { const a = F[k - 1], b = F[k], h = Math.min(a[2], b[2]) - 1; if (Math.abs(a[1] - b[1]) > 0.1 || Math.abs(a[0] - b[0]) > 9 || a[0] > 458 || h < 6) continue; const n = Math.max(1, Math.round((h - 4) / 6)); for (let j = 0; j < n; j++) { const z0 = 4 + (h - 4) * j / n, z1 = 4 + (h - 4) * (j + 1) / n; t.tube([R(a[0], a[1], z0), R(b[0], b[1], z1)], 0.055, 3); t.tube([R(a[0], a[1], z1), R(b[0], b[1], z0)], 0.055, 3); t.tube([R(a[0], a[1], z1), R(b[0], b[1], z1)], 0.07, 3); } } }
   // au bord de chaque vol : butée rayée et grand cerceau d'ampoules que le train traverse
   for (const [s0, s1] of vols()) for (const s of [s0, s1]) {
     const r = repere(Math.round(s / PAS_VOIE)), n = 24; for (let k = 0; k < 6; k++) t.en(k % 2 ? OR : NOIRC, LAQUE).boite(sur(r, -0.6 + k * 0.24, -0.34), fois(r.d, 0.12), fois(r.u, 0.13), fois(r.f, 0.1));
-    const c = Array.from({ length: n }, (_, k): V => sur(r, Math.cos(k / n * 6.2832) * 2.5, 0.75 + Math.sin(k / n * 6.2832) * 2.5)); t.en(VIOLET, LAQUE).tube(c, 0.14, 5, true); t.en(OR, DORE).tube(c.map((_, k) => sur(r, Math.cos(k / n * 6.2832) * 2.66, 0.75 + Math.sin(k / n * 6.2832) * 2.66)), 0.055, 3, true);
+    const c = Array.from({ length: n }, (_, k): V => sur(r, Math.cos(k / n * 6.2832) * 2.5, 0.75 + Math.sin(k / n * 6.2832) * 2.5)); t.en(VIOLET, LAQUE).tube(c, 0.14, 4, true); t.en(OR, DORE).tube(c.map((_, k) => sur(r, Math.cos(k / n * 6.2832) * 2.66, 0.75 + Math.sin(k / n * 6.2832) * 2.66)), 0.055, 3, true);
     for (let k = 0; k < n; k++) L.pose(sur(r, Math.cos(k / n * 6.2832) * 2.34, 0.75 + Math.sin(k / n * 6.2832) * 2.34), 0.1, k % 2 ? CHAUD : 0xff4a3a, (k % 8) / 8); t.en(VIOLET, LAQUE).tube([sur(r, 0, -1.75), sur(r, 0, -0.75)], 0.12, 6);
   }
 }

@@ -15,6 +15,8 @@ const lieux = ZONES.filter(z => z.pres?.length), racine = new URL('../public/zon
 const sha = (...x) => { const h = crypto.createHash('sha256'); for (const v of x) h.update(v); return h.digest('hex'); };
 const etat = nom => { try { return JSON.parse(fs.readFileSync(new URL(`../../tools/lieux/${nom}/simple.json`, import.meta.url), 'utf8')); } catch { return null; } };
 const entre = (v, a, b) => v > Math.min(a, b) - 0.02 && v < Math.max(a, b) + 0.02;
+/** Les octets que la fiche d'un lieu accorde à ses photos (T962), 0 si elle n'en dit rien. */
+const enPlus = nom => JSON.parse(fs.readFileSync(new URL(`../../tools/lieux/${nom}/fiche.json`, import.meta.url), 'utf8')).paquet.pres_coupe?.octets_en_plus ?? 0;
 /** Le triangle (s, d, z par sommet) est-il dans cette photo ? Baie : [s0, s1, z0, z1, plan] ; joue : [s, côté qu'elle regarde, avant, plan, z0, z1]. */
 const dans = (b, q) => q.every(r => b.length === 6 ? Math.abs(r[0] - b[0]) < 0.03 && entre(r[1], b[2], b[3]) && entre(r[2], b[4], b[5]) : Math.abs(r[1] - b[4]) < 0.02 && entre(r[0], b[0], b[1]) && entre(r[2], b[2], b[3]));
 /** Un paquet de lieu décodé : son document et ses tableaux. */
@@ -88,10 +90,15 @@ describe('T758 : la devanture simple suit la HD', () => {
       expect(s.doc.simple).toBeUndefined(); expect([...s.gardes.keys()]).toContain('tex/boutiques');
     });
 
+    // T962 (propriétaire, 30 déc.) : 50 Ko de plus par lot de trois boutiques, rue Tronchet seulement, à partir de la dixième ; ailleurs, rien
+    it('le poids accordé en plus ne dépasse pas celui du propriétaire', () => {
+      expect(enPlus(z.nom)).toBeGreaterThanOrEqual(0); expect(enPlus(z.nom)).toBeLessThanOrEqual(z.nom === 'tronchet' ? 51200 * Math.max(0, Math.floor((z.pres.length - 9) / 3)) : 0);
+    });
+
     // B1163 : le lieu avec ses photos contre le même lieu sans elles ; un immeuble de plus compte des deux côtés
     it('les photos n\'alourdissent pas le lieu : octets, triangles, textures décodées', () => {
       const t = texte(z), livre = ouvrir(t), s = avantPhotos(z.nom, livre), a = e.avant;
-      expect(t.length).toBeLessThanOrEqual(a.octets); expect(triangles(livre.doc)).toBeLessThanOrEqual(a.triangles); expect(textures(livre.doc)).toBeLessThanOrEqual(a.textures);
+      expect(t.length).toBeLessThanOrEqual(a.octets + enPlus(z.nom)); expect(triangles(livre.doc)).toBeLessThanOrEqual(a.triangles); expect(textures(livre.doc)).toBeLessThanOrEqual(a.textures);
       // cette référence est bien le poids du lieu de la source, coupe comprise (Node ne compresse pas tout à fait comme Python : un centième)
       const long = Buffer.alloc(8, 'ZON1'); long.writeUInt32LE(s.texte.length, 4); const nu = Math.ceil((4 + deflateSync(Buffer.concat([long, s.texte, s.b]), { level: 9 }).length) / 3) * 4;
       expect(Math.abs(a.octets / nu - 1)).toBeLessThan(0.01); expect(a.textures).toBe(textures(s.doc));
@@ -126,7 +133,7 @@ for nom in sys.argv[1:]:
     fiche = fiches.fiches()[nom]; d, b = AN.lire(fiches.os.path.join(fiches.SORTIE, fiches.nom_paquet(nom, fiche))); f = SP.image(d, b, 'boutiques').astype(float).mean(-1)
     for q in json.load(open(SP.etat(nom)))['enseignes']:
         p = next(p for p in fiche['paquet']['pres'] if p['cle'] == q['cle']); x0, y0, x1, y1 = q['texels']; s0, s1, z0, z1, prof = q['place']
-        im = SP.photo(SP.lire_hd(nom, p), 2 * p['demi'], p['haut'] + 0.9, -prof, 126, -2.0); im[np.isnan(im[..., 0])] = np.nanmedian(im[int(z0 * 126):int(z1 * 126)].reshape(-1, 3), 0)
+        im = SP.photo(SP.lire_hd(nom, p), 2 * p['demi'], p['haut'] + 0.9, -prof, 126, -SP.recul(prof)); im[np.isnan(im[..., 0])] = np.nanmedian(im[int(z0 * 126):int(z1 * 126)].reshape(-1, 3), 0)
         im = SP.sans_moulure(SP.srgb(np.clip(SP.extrait(im, 126, s0, s1, z0, z1, x1 - x0, y1 - y0) / 2, 0, 1))).mean(-1)
         r[nom + '/' + q['cle']] = float(np.corrcoef(im.ravel(), f[y0:y1, x0:x1].ravel())[0, 1])
 print(json.dumps(r))`, ...lieux.map(l => l.nom)], { encoding: 'utf8', env: { ...env, LIEUX_RACINE: DEPOT, PYTHONPATH: ['tools/lieux/commun', 'tools/map'].map(d => path.join(DEPOT, d)).join(path.delimiter) } });

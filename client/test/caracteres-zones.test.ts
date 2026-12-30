@@ -71,13 +71,15 @@ describe('les postes', () => {
 const dedans = (p: number[][], x: number, y: number) => { let r = false; for (let i = 0, j = p.length - 1; i < p.length; j = i++) if ((p[i][1] > y) !== (p[j][1] > y) && x < (p[j][0] - p[i][0]) * (y - p[i][1]) / (p[j][1] - p[i][1]) + p[i][0]) r = !r; return r; };
 
 describe('il paraît et s\'en va', () => {
-  it.each(LIEUX)('%s : personne zone fermée ; posé au pas où elle s\'ouvre, à plus de 20 m ; à moins, il attend le dos du joueur', (_n, q) => {
-    const b = banc([...PLACE, q]); devant(b, q, DOS + 2); b.run(3); expect(b.corps()).toBeNull();
-    dans(q.lieu!, () => { b.pas(); expect(b.corps()!.st).toMatchObject({ x: q.x, y: q.y, h: q.h }); });
+  // T980 : à l'ouverture il paraît avec le décor, même près et en vue ; ensuite (`DOS`, `LOIN_VUE`) il ne surgit plus sous les yeux
+  it.each(LIEUX)('%s : personne zone fermée ; posé au pas où elle s\'ouvre, même en vue à 8 m ; manqué ce pas, il attend le dos du joueur à plus de 20 m', (_n, q) => {
+    const b = banc([...PLACE, q]); devant(b, q, 8); b.run(3); expect(b.corps()).toBeNull();
+    dans(q.lieu!, () => { b.pas(); expect(b.corps()!.st).toMatchObject({ x: q.x, y: q.y, h: q.h }); expect(b.s.c[PLACE.length].paru).toBe(1); });
     b.pas(); expect(b.corps(), 'sa zone fermée').toBeNull();
-    const f = banc([...PLACE, q]); devant(f, q, DOS - 2);
+    const f = banc([...PLACE, q]); devant(f, q, 1);
     dans(q.lieu!, () => {
-      f.run(3); expect(f.corps(), 'à 18 m, en vue').toBeNull(); devant(f, q, DOS + 3); f.run(3); expect(f.corps(), 'à 23 m, en vue').toBeNull();
+      f.run(3); expect(f.corps(), 'sur ses pieds').toBeNull(); devant(f, q, DOS - 2); f.run(3); expect(f.corps(), 'à 18 m, en vue').toBeNull();
+      devant(f, q, DOS - 2, true); f.run(1); expect(f.corps(), 'à 18 m, de dos').toBeNull(); devant(f, q, DOS + 3); f.run(3); expect(f.corps(), 'à 23 m, en vue').toBeNull();
       devant(f, q, DOS + 3, true); f.run(1); expect(f.corps()!.st).toMatchObject({ x: q.x, y: q.y }); expect(f.s.c[PLACE.length].paru).toBe(1);
     });
   });
@@ -91,13 +93,13 @@ describe('il paraît et s\'en va', () => {
       b.run(MONTEE + 0.1, () => { sauts = Math.max(sauts, c.paru - avant); avant = c.paru; }); expect(c.paru).toBe(1); expect(sauts).toBeLessThan(0.02);
     });
   });
-  it('les quatre à la fois, trois zones fermées : une seule place prise, les cinq autres restent à la place', () => {
+  it('les quatre à la fois, trois zones fermées : seul celui de la zone ouverte paraît, ceux de la place restent tenus', () => {
     const b = banc([...PLACE, ...QUATRE]); devant(b, ESSAIS.chaisiere, 30);
-    dans('tuileries', () => { b.run(2); const l = b.s.c.filter(c => c.rang >= 0); expect(l.length).toBe(6); expect(l.filter(c => c.poste.lieu).map(c => c.poste.nom)).toEqual(['chaisiere']); });
+    dans('tuileries', () => { b.run(2); const l = b.s.c.filter(c => c.rang >= 0); expect(l.length).toBe(PLACE.length + 1); expect(l.filter(c => c.poste.lieu).map(c => c.poste.nom)).toEqual(['chaisiere']); });
     b.run(0.1); expect(b.s.c.some(c => c.rang >= 0 && c.poste.lieu)).toBe(false);
-    // sa place est libre : chaque rang est tenu ou absent, jamais un corps sans personnage ; le sien revient à un de la place
+    // son rang reste le sien, absent : chaque rang est tenu ou absent, jamais un corps sans personnage
     b.run(10, () => { for (const r of RANGS) { const tenu = b.s.c.some(c => c.rang === r); expect(tenu).toBe(!b.peds[r].absent); } });
-    expect(b.s.c.filter(c => c.rang >= 0).length).toBe(6);
+    expect(b.s.c.filter(c => c.rang >= 0).length).toBe(PLACE.length);
   });
   it('une table de postes de zones seulement : les six corps sont absents, loin de tout, et ne bougent pas', () => {
     const b = banc(QUATRE); b.run(5); for (const r of RANGS) { expect(b.peds[r].absent).toBe(true); expect(b.peds[r].st.x).toBeGreaterThan(3500); }
@@ -114,7 +116,8 @@ describe('il paraît et s\'en va', () => {
   });
   it('les autres promeneurs, zones fermées ou ouvertes, vivent au millimètre la même vie que sans lui', () => {
     const a = banc([...POSTES]), b = banc([...PLACE, ...QUATRE]); a.place(0, 0, 0); b.place(0, 0, 0);
-    for (let n = 0; n < 1200; n++) { a.pas(); b.pas(); } expect(b.peds.map(p => p.st)).toEqual(a.peds.map(p => p.st));
+    for (let n = 0; n < 1200; n++) { a.pas(); b.pas(); } const autres = (l: typeof a.peds) => l.filter((_, i) => !RANGS.includes(i)).map(p => p.st);
+    expect(autres(b.peds)).toEqual(autres(a.peds));
   });
 });
 

@@ -10,13 +10,14 @@ import { staticGap } from '@shared/world';
 import type { Foire } from '../src/decor/foire';
 import { enseigneVue } from '../src/decor/foire-fixe';
 import { mot } from '../src/decor/foire-lettres';
+import { gerbeGeo, poserGerbe } from '../src/decor/foire-mobile';
 import { Moule, paliers } from '../src/decor/foire-moule';
 import { Troupe } from '../src/decor/foire-troupe';
 import { chauffer } from '../src/zones/chauffe';
 import { deBase64, decompresser, lirePaquet } from '../src/zones/paquet';
 
 /** Plafonds en triangles, 5 % au-dessus du compte du 30 déc. */
-const BUDGET = { reste: 44600, tout: 64200, ombre: 2000, loin: 20300 };
+const BUDGET = { reste: 41000, tout: 60000, ombre: 2000, loin: 15000 };
 let f: Foire; const parts = (o: THREE.Mesh) => (o.geometry.userData.parts as number[]).map(k => k / 3), piece = (n: string) => f.mailles.find(o => o.name === `zone-tuileries-foire-${n}`)!;
 beforeAll(async () => { const { monterFoire } = await import('../src/decor/foire'), g = monterFoire(); let r = g.next(); while (!r.done) r = g.next(); f = r.value; });
 /** (les marches de la gare, qu'on monte, mises à part) Sommets fixes à hauteur de corps (0,35 à 1,7 m) à plus de `m` d'un solide de la liste. */
@@ -78,6 +79,20 @@ describe('foire dessinée', () => {
     expect(mini).toBeGreaterThan(3); cam.rotation.y = 0; T.n = 1;
     const pres = (d: number): number => { T.poser(0, new THREE.Matrix4().makeTranslation(0, 0, -d)); T.pres.visible = true; T.trier(cam); return T.pres.count; }; expect(pres(5)).toBe(1); expect(pres(20)).toBe(0);
     for (const seuil of [8.75, 10, 11.25]) for (const depart of [5, 20]) { pres(depart); const q = Array.from({ length: 12 }, (_, k) => pres(seuil + (k % 2 ? 0.2 : -0.2))); expect(q.filter((x, k) => k > 0 && x !== q[k - 1]).length, `seuil ${seuil} depuis ${depart}`).toBeLessThan(2); }
+  });
+  it('au-delà du seuil, la version de loin remplace tout le reste, sinon les menus détails se taisent', () => {
+    for (const loin of [true, false]) {
+      const t = new Moule(), l = new Moule(0.5); for (const m of [t, l]) m.boule([0, 0, 0], 1, 1, 1, 12, 8); t.fin(() => t.boule([0, 2, 0], 0.1, 0.1, 0.1, 6, 4));
+      const g = (loin ? t.avecLoin(l) : t).geo(), o = new THREE.Mesh(g), cam = new THREE.PerspectiveCamera(), [reste, tout, n, s] = parts(o); paliers(o, 40, g.boundingBox!);
+      const vu = (x: number): number[] => { cam.position.set(x, 0, 0); cam.updateMatrixWorld(); (o.onBeforeRender as unknown as (r: null, s: null, c: THREE.Camera) => void)(null, null, cam); return [g.drawRange.start, g.drawRange.count]; };
+      expect(vu(10)).toEqual([3 * s, 3 * tout]); expect(vu(80)).toEqual(loin ? [3 * (s + tout), 3 * n] : [3 * s, 3 * reste]); expect(n > 0).toBe(loin); expect(n).toBeLessThan(reste);
+    }
+  });
+  it('la gerbe : près de la caméra un filet n’est qu’un trait, réglé sur la caméra de l’image', () => {
+    const o = new THREE.Mesh(gerbeGeo()), a = o.geometry.getAttribute('position').array, x = (BASSIN.x0 + BASSIN.x1) / 2, y = (BASSIN.y0 + BASSIN.y1) / 2, oeil = new THREE.Vector3(x, 2, -y - 2);
+    let pire = 0, proches = 0; const large = (e: THREE.Vector3): number => { let m = 0; expect(poserGerbe(o, 0.9, x, x, y, e)).toBe(true); for (let k = 0; k < a.length; k += 15) { if (a[k + 1] < 0) continue; const d = Math.hypot(a[k + 3] - oeil.x, a[k + 4] - oeil.y, a[k + 5] - oeil.z), l = Math.hypot(a[k + 3] - a[k + 6], a[k + 4] - a[k + 7], a[k + 5] - a[k + 8]); if (d < 3) proches++; m = Math.max(m, l / d); } return m; };
+    pire = large(oeil); expect(proches).toBeGreaterThan(20); expect(pire).toBeLessThan(0.012); expect(large(oeil.clone().setX(x - 20))).toBeGreaterThan(0.02);
+    const src = readFileSync(new URL('../src/jeu/foire.ts', import.meta.url), 'utf8') as string, corps = src.slice(src.indexOf('export function imageFoire'), src.indexOf('export function trierFoire')); expect(corps.slice(0, corps.indexOf('\n}'))).not.toContain('poserGerbe'); expect(src.slice(src.indexOf('export function trierFoire')).slice(0, 200)).toContain('gerbeVue(cam)');
   });
   it('l’enseigne des autos : vue de l’allée, jamais au volant ni de derrière, sans battre à ±0,2 m', () => {
     const y = PISTE.y - PISTE.hh - 0.95; expect(enseigneVue(122, false, false)).toBe(true); expect(enseigneVue(122, true, true)).toBe(false); expect(enseigneVue(PISTE.y, true, false)).toBe(false);
