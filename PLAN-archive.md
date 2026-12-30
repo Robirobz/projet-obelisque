@@ -12,6 +12,9 @@ dans nos T20 (coup de pied), T19 (riposte), T16 (détails) et T17 (conduite au j
 Dans le texte des rangées `-main`, les numéros sont ceux de `main` d'avant la fusion.
 
 ## Done (one line per merged task, newest first)
+- 30 déc. : T1028 (Colonnade ; ferme B1482), devant la Colonnade du Louvre, `carree` et `louvre` ne se dessinent plus que par ce que montre le porche, à image égale. Mesures : `PROGRESS.md`, « T1028 (Colonnade) ». Non vérifiés : iPhone, `regression`, `multi`, `perf`.
+- 30 déc. : T1027 (mesure de fluidité), temps par image d'`arts` à `notredame` contre des lieux jugés fluides, rien de corrigé. Suite : T1028 (Colonnade).
+- 30 déc. : T824, T825, T826 (PR 394), `pontneuf`, `orfevres` et `notredame`, du Pont Neuf à Notre-Dame. Reste : B1464, T993 (façades en double), iPhone.
 - 30 déc. : T1034, suites de la relecture de la PR #407 : les passants des lieux ne marchent plus ni ne restent dans les vélos et scooters garés, pignons lointains alternés selon le rang dans la rangée, B537 rouvert. Aucun essai de rendu.
 - 30 déc. : T1026, passants et trajets : une file ou une bagarre se contourne, un suiveur ne colle plus à son meneur, frappé ou étreint en trottinette on en descend, pas de MONTER au sprint. Vu en jeu ; aucun essai de rendu.
 - 30 déc. : T1023, personnages et foule : pieds de la foule, mêlée de plus de six, descente de la margelle des bassins, bancs de pierre. Vu en jeu ; aucun essai de rendu.
@@ -2120,3 +2123,11 @@ Ses mots : garder ce qui demande beaucoup de travail, faire tout de suite ce qui
 | B1460 | (T980) Dame aux pigeons : index tendu peu lisible (gant bas, à la hanche), `caracteres/pigeons.ts` | Faite (T1033, 30 déc.) : la main de la dame aux pigeons monte à l'épaule |
 | B1296 | (T824) neighbouring river sheets overlap, banks differ: flicker? | Déjà réglée (T1033, 30 déc.) : aucune surface d'eau doublée entre lieux de la chaîne |
 | B1120 | (T580) Night at the Louvre: never looked at (courtyard, shop windows, quays) | Déjà réglée (T1033, 30 déc.) : les lieux ferment déjà la nuit |
+
+## Tâches fusionnées (T824 à T826, PR 394 ; déplacées de `PLAN.md` le 30 déc.)
+
+| ID | Task | Status | Owner | Notes |
+|---|---|---|---|---|
+| T825 | `orfevres`: quai des Orfèvres, Palais, Sainte-Chapelle | done | builder | v13, niveau 21, corrigée après relecture ; raccords faits ; reste façades en double (T993), iPhone ; fluidité : comme T824 |
+| T826 | `notredame` | done | builder | v11, niveau 21, bouts ouverts, raccord (i) fait ; 59 349 triangles, au-dessus des 95 % visés (57 000), sous la règle de 60 000 ; reste commerces, raccord (ii), façades en double (T993), iPhone ; fluidité : comme T824 |
+| T824 | `pontneuf`: Pont Neuf, place Dauphine | done | builder | v11, niveau 21, corrigé ; reste B1464, iPhone : `lieux/pontneuf.md` ; fluidité (`arts` et `colonnade` aussi) mesurée après la fusion de la PR 394, un défaut donne une PR dédiée (propriétaire, 30 déc.) |
