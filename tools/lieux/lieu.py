@@ -77,6 +77,14 @@ def lancer(*args, journal=None, sortie=None):
     subprocess.run([sys.executable, os.path.join(CARTE, args[0]), *args[1:]], check=True, env=env, stdout=sortie, stderr=sortie and subprocess.STDOUT)
 
 
+def commande_releve(nom, tous):
+    """Quel script retélécharge le relevé d'un lieu : celui de l'extrait qu'il lit (`releve_de`, T556, B1311)."""
+    source = tous[nom]['paquet'].get('releve_de', nom)
+    # la rue Royale lit l'extrait OpenStreetMap brut ; les autres lieux, le relevé complet de releves.py
+    if 'osm_bbox' in tous[source]['paquet']: return ['zones.py', source, '--fetch']
+    return ['releves.py', source, '--dossier', os.path.join(CARTE, 'data'), '--fetch']
+
+
 def de_front():
     """Combien de constructions à la fois : les cœurs libres, et ce que tient la mémoire libre."""
     n = F.coeurs()
@@ -139,10 +147,7 @@ def main():
     for nom in o.noms:
         fiche = tous.get(nom) or a.error('lieu inconnu : %s' % nom)
         if o.releve:
-            # la rue Royale lit l'extrait OpenStreetMap brut ; les autres lieux, le relevé complet de releves.py
-            if 'osm_bbox' in fiche['paquet']: lancer('zones.py', nom, '--fetch')
-            elif 'releve_de' in fiche['paquet']: lancer('zones.py', fiche['paquet']['releve_de'], '--fetch')   # T556 : la Madeleine lit l'extrait de la rue
-            else: lancer('releves.py', nom, '--dossier', os.path.join(CARTE, 'data'), '--fetch')
+            lancer(*commande_releve(nom, tous))
     if o.nouveau:                                                                  # un premier jet laisse un quart des octets et des triangles aux passes de détail
         nom = o.noms[0]; lancer('zones.py', nom)
         for allege in range(1, 5):
