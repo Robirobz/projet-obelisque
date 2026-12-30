@@ -5,7 +5,7 @@ Demande du propriétaire, 29 déc. 2026. Sept lieux chaînés après `garnier`, 
 | Tâche | Lieu | Tronçon | État |
 |---|---|---|---|
 | T800 | `capucines` | bd des Capucines, début du bd des Italiens | dessin 1 (volumes, ombres, sol : T828) ; commerces recoupés (T846, `capucines-commerces.md`) ; façades (T853 ; rue de Marivaux T865 ; paquet v4) ; toutes les devantures faites et lieu assemblé (T912, paquet v5, `capucines.md`) ; notables et arbres (T914, T921, v7) ; raccord avec `garnier`, géométrie et budgets (T924, v8, `garnier` v11) ; voisins, catalogue et documents (T929) ; reste : traversées et leurs essais (T928) |
-| T801 | `montmartre` | fin du bd des Italiens, carrefour Drouot, bd Montmartre | dessin 1 (T847) ; commerces recoupés (T866, `montmartre-commerces.md`) ; façades (T873) ; devantures faites et lieu assemblé (T923, v4) ; notables (T925, T926, T927, v5) ; restent arbres et vie, raccord |
+| T801 | `montmartre` | fin du bd des Italiens, carrefour Drouot, bd Montmartre | dessin 1 (T847) ; commerces recoupés (T866, `montmartre-commerces.md`) ; façades (T873) ; devantures faites et lieu assemblé (T923, v4) ; notables (T925, T926, T927, v5) ; 15, 18 et 23 bd Montmartre posés, mur du 16 fermé (T938, v6) ; restent arbres et vie, raccord |
 | T802 | `poissonniere` | fin du bd Montmartre, bd Poissonnière | brouillon |
 | T803 | `bonnenouvelle` | grand cinéma, bd de Bonne-Nouvelle | brouillon |
 | T804 | `saintdenis` | portes Saint-Denis et Saint-Martin | brouillon, deux arcs |
@@ -26,8 +26,9 @@ Ordre par lieu : volumes et sol, commerces recoupés, façades, devantures (un n
 | B1262 | `montmartre`: side streets repeat their ground floors (about 7,000 triangles to vary them), no dormers on the boulevards (t847 should measure at the cornice); thin slit of sky between two houses at 8 bd Montmartre; 16-18 Italiens reads as an ordinary house, the real one is white with tall pilasters |
 | B1420 | `montmartre`: the Opéra-Comique has only its two side walls (T927), upper parts guessed: re-read them on better-lit photos; draw the front on place Boieldieu if that square ever becomes playable |
 | B1421 | `pignons.degager` pierces any bare wall triangle above 6 m² as if it were a gable: let a piece declare its walls instead of cutting them into small panels (T927) |
-| B1412 | `montmartre`: seven shops of 15, 18 and 23 bd Montmartre still have an ordinary front without a name (no `numeros/` file) |
-| B1423 | `montmartre` v5: a hole in the wall of the Hôtel de Mercy-Argenteau (16 bd Montmartre): sky and the building behind show between the blue awning of the bookshop and the wall above it; close it at the next assembly |
+| B1412 | fait (T935 to T938, `montmartre` v6): the shops of 15, 18 and 23 bd Montmartre have their own fronts |
+| B1423 | fait (T938, `montmartre` v6): the wall of 16 bd Montmartre now starts at the top of the shop front, no sky above the blue awning |
+| B1430 | `montmartre` v6 (already in v5): same hole at 2 bd Haussmann, 0.4 m of sky between the shop front `mhau2-bazar` (top at about 3.7 m) and the wall above (from 4.16 m). Same cause as B1423: `haussmann` in `notables_montmartre_est.py` takes `H_VIT` instead of the height of the shop in `FA.vides` |
 | B1225 | `_barrer` puts no barrier within 4.5 m of the gate line, even far from the gate (worked around with bollards in `montmartre`) |
 | B1227 | `capucines`: street lamps nearly black, side streets flat, painted windows above the first floor; `style.caches` once the place is finished |
 | B1218 | `capucines` → `montmartre`: closed for now by the façade at the frame edge, about 35 m behind the barrier (T924); goes with B1248 |
