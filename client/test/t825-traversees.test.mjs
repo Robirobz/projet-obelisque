@@ -139,6 +139,17 @@ describe('pontneuf – orfevres : les bords, la porte et le bout est (T825)', ()
     expect(invisibles).toEqual([]);
   }, 300_000);
 
+  it('la terrasse des Deux Palais, au coin de la rue de Lutèce : contre la barrière, on glisse vers le boulevard à chaque cap', async () => {
+    await ouverts();
+    const aire = dedans(), solides = sims.flatMap(s => s.solides), colle = [];
+    for (const [x, y] of [[2140.2, -234], [2141, -234], [2139.6, -234.2], [2140.6, -234.6], [2141.4, -235]]) for (let cap = 100; cap <= 250; cap += 5) {
+      const w = makeWalker(x, y, 0), h = cap * Math.PI / 180;
+      for (let i = 0; i < 240; i++) { stepWalker(w, Math.cos(h), Math.sin(h), DEFAULT_WALKER, [], DT); libreIci(aire, solides, w.x, w.y); }
+      if (Math.hypot(w.x - x, w.y - y) < 2.5) colle.push([x, y, cap, +w.x.toFixed(1), +w.y.toFixed(1)]);
+    }
+    expect(colle.map(q => q.join(' '))).toEqual([]);
+  }, 60_000);
+
   it('en voiture, lancé contre un bord à 8 et 14 m/s : rien de traversé, et l\'on s\'en dégage', async () => {
     await ouverts();
     const aire = dedans(), solides = sims.flatMap(s => s.solides);

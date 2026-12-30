@@ -10,7 +10,7 @@ const lot = nom => { const p = paquet.inst.find(i => i.nom === nom)?.poses ?? []
 const ARBRES = paquet.inst.filter(i => i.modele === 'arbre'), arbres = ARBRES.flatMap(i => lot(i.nom)), L = k.monde.peuple.liste, gens = paquet.vie.gens;
 const chaises = paquet.sim.solides.filter(s => s.tag === 'zone-chaise');
 /** Terrasses : le milieu, le nombre de chaises, et la direction de la rue vue du café. */
-const TERRASSES = { 'Le Soleil d’or': [2133.6, -347.3, 10, -93], 'L’Annexe': [2137, -257.3, 12, 169], 'Les Deux Palais': [2137.9, -236.1, 10, 169] };
+const TERRASSES = { 'Le Soleil d’or': [2133.6, -347.3, 10, -93], 'L’Annexe': [2137, -257.3, 12, 169], 'Les Deux Palais': [2137.9, -236.1, 8, 169] };
 const autour = (x, y, r) => chaises.filter(c => Math.hypot(c.x - x, c.y - y) < r);
 
 describe('orfevres, les arbres et la vie', () => {
