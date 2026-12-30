@@ -42,7 +42,7 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 | T457 | **Heavy bakes off the main thread** (ground, wall, clouds, hair), same pixels | todo | builder | After T444 |
 | T700, T704, T705 | **Champs-Élysées jusqu'à l'Étoile**, la suite : `docs/lieux/champs-reste.md` | todo | | T700: rendering run, ask the owner |
 | T72 | **Realistic people, then the square** (owner, 22 Dec: "pedestrians look really bad"; he likes cars, fluidity and gameplay) | doing | orchestrator | Stay on WebGL2. Limits: judged on a recent iPhone; same start, at most 25 MB loaded after play starts; crowd size stays, far detail gives way first; no character customisation; MIT files allowed if needed; reference shots never enter the repo. Now: T295 (daylight), independent look |
-| T995 | Intérieurs automatiques, essai rue Tronchet | review | builder-devanture | Neuf boutiques posées, cinq barrées (B1477), 14 sans métier ou garniture. À montrer au propriétaire. Non faits : rendu, iPhone |
+| T995 | Intérieurs automatiques, rue Tronchet | review | builder-devanture | `tronchet` v35, `vignon` v19, `haussmann` v23 : quatorze boutiques posées, murs cachés ouverts par l'outil (B1477), vitrine de Café Bouton refermée (B1484). Nouvelle rue : 30 à 45 min pour 15 boutiques posables, 45 min à 1 h 15 pour 30 (`devantures-hd.md`). Restent B1478, 14 sans métier ou garniture. Non faits : rendu, temps d'image, iPhone |
 
 ## Rues en cours
 
@@ -257,7 +257,6 @@ Closed rows, each with its reason: "Backlog clos" in `PLAN-archive.md`.
 | B1460 | (T980) Dame aux pigeons : index tendu peu lisible (gant bas, à la hanche), `caracteres/pigeons.ts` | todo |
 | B1471 | (T991) Café terraces, everywhere: simple tables blue-grey (72,77,97), HD cream (190,171,164), tint jumps; `commun/commerces.py` | todo |
 | B1472 | (T991) `tronchet`, above Arthus: a house's cornice stops dead at the next one; shared façade code, check elsewhere | todo |
-| B1477 | (T995) Blind walls of `vignon`, `haussmann`, `tronchet` cross the room of 5 shops of rue Tronchet (`pres_auto.py`, `intrus`): give them up by `coupes` | todo |
 | B1479 | (T995) `pierrot`, simple front: a strip of wall stone shows between the door and the right pile | todo |
 | B1481 | (T991) George V: nothing behind the doors of `lansquenet`, `jeandegand`, `louisvoyageur` (`PORTE_NUE` in `t553`) | todo |
 | B1442 | (T961) `georgev`: two one-storey bumps drawn 19.5 m high, (-1600; -33) and (-1713; 28), same defect as B1399 | todo |

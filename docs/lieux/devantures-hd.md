@@ -76,7 +76,7 @@ Précisions du contrat, posées par le moteur :
 | Étame, rue Tronchet (T991, T1010) | 5 813 | 167 284, plus le métier (370 892) | 3,84 Mio, dont métier 2,31 | 3 |
 | Aubaine, rue Tronchet (T991, T1010) | 4 098 | 153 468, plus le métier (370 892) | 3,97 Mio, dont métier 2,31 | 3 |
 | Sophie-flore, rue Tronchet (T991, T1010) | 5 940 | 194 252, plus le métier (370 892) | 3,84 Mio, dont métier 2,31 | 3 |
-| **Posées toutes seules** (T995), rue Tronchet, neuf | 1 331 à 5 897 | 13 880 à 26 428, plus le métier (370 892 ou 246 932) | celles du métier : 2,31 ou 1,95 Mio | 2 |
+| **Posées toutes seules** (T995), rue Tronchet, quatorze | 1 331 à 5 897 | 13 880 à 26 428, plus le métier (370 892 ou 246 932) | celles du métier : 2,31 ou 1,95 Mio | 2 |
 
 `havre` v22 : 2 017 708 octets (v21 : 2 015 724). **Éteintes, 80 triangles de plus qu'avant** (59 867 au pire endroit, 59 787 en v21) : les murs et la toile qui passent d'une boutique à l'autre sont partagés au bord de chaque pièce. L'image éteinte est celle de `origin/main` aux cinq poses : seuls passants, voitures, ombres et personnage diffèrent, comme entre deux photos de `main`.
 
@@ -889,7 +889,14 @@ Il relève place, largeur, baies, porte et teintes en rejouant le constructeur d
 **Ce qu'il refuse**, avec la raison écrite :
 - une place tenue par une devanture faite à la main ou à part ; `auto` et `aPart` ensemble arrêtent l'outil. Pour refaire à la main une boutique `auto` : ôter sa ligne de la fiche, puis la méthode d'avant ;
 - un commerce sans métier prêt (`TROC`), un local vide, un bout de rue voisine, une garniture à écrire (`SANS_GARNITURE`) ;
-- **un mur caché qui traverse la pièce** (`intrus`) : le mur aveugle d'un lieu voisin, que la simple cachait, devient une lame grise derrière la glace. La coupe d'un lieu n'ôte que chez lui (B1477).
+- une boutique d'angle déjà en HD dans la rue voisine (`croisee`) : les deux pièces se traverseraient.
+
+**Murs cachés (B1477, réglé dans l'outil).** Un mur aveugle, souvent d'un lieu voisin, que la simple cachait, devenait une lame grise derrière la glace. Il est taillé au bord de la pièce, jusqu'au plafond (`ouvrir_maille`) :
+- du lieu même : sous `pres/<clé>`, ôté quand la HD se montre ;
+- d'un voisin : sous `<lieu>/voisin`, ôté tant que ce lieu est ouvert, rendu sinon (`ouvrir_chez`). Le voisin rebâti seul le refait de lui-même, et monte d'une version s'il est en ligne ;
+- s'il en reste un, `--batir` s'arrête et le nomme.
+
+**Une boutique que rien ne garnit** (la sonde refuse tout) est laissée de côté, `LAISSÉE DE CÔTÉ` à l'écran, et la rue continue ; si elle était déjà livrée, l'outil s'arrête.
 
 **Deux voisines du même métier** : la variante décale mannequins, meubles du fond, teinte du mur, comptoir et côté du comptoir. Un mannequin ne revient qu'une fois tous les autres sortis.
 
@@ -903,9 +910,39 @@ Il relève place, largeur, baies, porte et teintes en rejouant le constructeur d
 | Textures à elle | 0 | 1,43 à 1,66 Mio |
 | Temps d'outil | 2,3 s par boutique, plus 18 s de relevé, 7 s de métiers et 13 s de coupe par lieu | un lot de trois par agent |
 
-Lieu (`tronchet` v34, v33 étant en ligne) : +892 octets, 34 mailles avant et après, textures égales. Les paquets faits à la main sortent identiques.
+Lieu (`tronchet` v35, contre v33 en ligne) : +2 040 octets, +124 triangles, 31 mailles avant et après, 39 appels, 23,6 Mio. `vignon` v19 : +812 octets, et ses photos passent de 34,0 à 33,1 texels/m (sa propre borne d'octets) ; `haussmann` v23 : +184. Les 18 paquets faits à la main sortent identiques.
 
-**Rue Tronchet** : 28 boutiques restaient. **Neuf posées** : Andies, Falconerie, Charles Cotonay, Colombine et Arlequin, Savon, Comptoir des Cantonniers, Éden Parc, Natalyse, Veille. **Cinq au métier prêt, barrées par un mur caché** : `celadon`, `marechal`, `christelle`, `marionnette`, `cafelin`. **Une au métier prêt, garniture à écrire** : `orchange` (bijoux). **Treize sans métier** : bas, lingerie, mariée, `vapeur`, bain (deux), meubles, cuisine, rideaux, sacs, thé, couteaux, coiffure.
+**Rue Tronchet** : 28 boutiques restaient. **Quatorze posées** : Andies, Falconerie, Charles Cotonay, Colombine et Arlequin, Savon, Comptoir des Cantonniers, Éden Parc, Natalyse, Veille, puis Hôtel Chavanel, Hôtel Masséna, Christine Faure, Marionneau, Café Bouton. **Une au métier prêt, garniture à écrire** : `orchange` (bijoux). **Treize sans métier** : bas, lingerie, mariée, `vapeur`, bain (deux), meubles, cuisine, rideaux, sacs, thé, couteaux, coiffure.
+
+### Une nouvelle rue : marche à suivre et temps
+
+**Avant de commencer** : les devantures simples posées (façades de `boutiques.py`) ; les métiers prêts et leur garniture (aujourd'hui vêtements, beauté, hôtel ; café, restaurant et bijoux ont leur métier, pas leur garniture) ; de la marge dans le budget du lieu.
+
+1. Relevé de la rue : `python3 tools/lieux/lieu.py <lieu> --releve`.
+2. Fiche, dans `paquet` : `"pres": []` et `"pres_coupe"` avec `entiers` (les mailles `<lieu>-boutiques-*` et le mobilier qui porte leur relief), `tailles` (vide), `fonds` (`<lieu>-sol`).
+3. `tools/lieux/<lieu>/pres.py` : `PROF, HAUT = 3.0, 2.95` et `RECETTES = {}`.
+4. `pres_auto.py <lieu>` : lire les refus. Puis `--poser --batir`.
+5. Regarder chaque boutique de face et de biais, HD coupée puis montrée ; corriger dans l'outil, jamais au cas par cas.
+6. `npm run check -- --lieu` du lieu et des voisins montés de version, essais ciblés, documents.
+
+**Mesuré le 30 déc.** (temps d'horloge)
+
+| Étape | Rue Tronchet | Rue neuve, à blanc (`mathurins`, 34 façades, 7 posées) |
+|---|---|---|
+| Relevé, tri, pose dans la fiche | 17 s | 19 s, plus 7 s de téléchargement |
+| Bâtir les boutiques | 2,4 s chacune, plus 10 s de métiers | 2,1 s chacune, plus 6 s |
+| Coupe du lieu et murs des voisins | 5 min 50 s avec les photos des 18 faites à la main, 16 s si elles n'ont pas changé | 5 s (aucune photo à prendre) |
+| Photos, quatre par boutique | 23 s par boutique | non fait |
+| Essais ciblés, puis `check` de trois lieux | 2 min 45 s, puis 2 min | non fait |
+
+**Coût unique, qui ne revient pas** : l'outil (environ 2 h le matin, d'après l'heure des commits), les murs cachés (30 min, dont 20 de machine), les cinq défauts que la rue neuve a montrés (environ 15 min : clés à tiret refusées, repère d'une rue en biais, aucune HD à la main, boutique d'angle, hôtel étroit).
+
+**Estimation, travail d'agent, métiers prêts** (le nombre compte les boutiques posables, pas les façades) :
+- **15 boutiques : 30 à 45 min**, dont environ 13 min de machine ;
+- **30 boutiques : 45 min à 1 h 15**, dont environ 21 min de machine.
+- Mesuré : la machine, par extrapolation des temps du tableau. Supposé : deux tours de correction, les documents, aucun défaut d'outil nouveau. La rue des Mathurins n'a été ni regardée en jeu ni passée aux essais.
+- En plus, non mesuré : une garniture à écrire (supposé 20 à 40 min), un métier entier (tâche à part, `builder-interieur`), une rue qui a déjà des boutiques à la main (7 min par reconstruction au lieu d'une).
+- **Le vrai frein est le métier** : aux Mathurins, 7 façades sur 34 sont posables ; 14 attendent une garniture (café, restaurant), 11 un métier, 2 sont déjà faites côté Tronchet.
 
 **Écart avec le fait main, sans fard** :
 - **L'échange se voit** : à 12 m la vitrine peinte (mannequins sur fond clair) devient la pièce d'un coup. Très net chez Savon, blanc puis brun ; enseigne, châssis et couleurs ne bougent pas. Suite : B1478.
