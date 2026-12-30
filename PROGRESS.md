@@ -11318,3 +11318,14 @@ Ferme B1482. Règle et raisons : `docs/lieux/moteur.md`, « What a façade with 
 - Non lancés : vitest entier, tout essai de rendu.
 
 - T1042 (30 déc.) : devanture du 8, rue d’Amsterdam (« okapi ») livrée, lieu `amsterdam` v19 (1 626 840 octets sur 2 097 152) ; vue au jeu bâti dans le conteneur, pas sur iPhone, aucun test de rendu.
+
+## T1060 : essai « heure dorée », cinq améliorations de la lumière du jour derrière un interrupteur (30 décembre)
+
+Essai sur la branche `t1060-heure-doree`, jamais fusionné sans l'accord du propriétaire. Détail, mesures et limites : `docs/domaines/lumiere.md` (« Golden hour »).
+
+- **Interrupteur** (`client/src/decor/doree.ts`) : `?doree=1` allume `lumiere`, `brume`, `ciel`, `gens`, `facades` ; une liste n'allume que ses noms ; rien sans paramètre. Lu une fois au chargement. Provisoire.
+- **Construction** : l'essai ne change que ce que le jour pose en direct (`LUMIERES_JOUR` pour les lumières de la scène, `OMBRE_DU_JOUR` et `SOL_SOLEIL_DU_JOUR` pour deux uniformes, `TONS.dore` au-dessus de l'exposition 1, branche de jour du voile, toile du ciel de jour, terme des gens × `uDoree`, toiles des palais du monde « jour »). Première version : `JOUR`, `TONS.froid` et `OMBRE_JOUR` changés eux-mêmes ; l'essai de nuit a montré que Noël (exposition 0,74) prenait 48 % de la nouvelle teinte et que la ville cuite et les ombres cuites des murs changeaient la nuit. Corrigé.
+- **Réglages essayés** : soleil `0xffdfb2` × 3,35 avec une teinte de granit neutre : rien ne se voyait (rouge − bleu des lumières −20 → −13 au départ). Livré : `0xffd9a2` × 3,55, granit à la cible 11 (15 donnait des dalles beiges vers l'est, 27 de rouge − bleu sur le bas de l'image). Voile vers le soleil : 0,75 puis 0,88. Nuages : crème 1 / 0,945 / 0,82 (blancs, pas crème) puis 1 / 0,92 / 0,74. Gens : liseré 0,2 puis 0,55, terne 0,32 puis 0,45 ; façades : traits et traînées renforcés une fois. Ces deux-là restent peu ou pas visibles à la caméra du jeu.
+- **Mesures** (puce du Mac, 844 × 390 à 2, deux paquets, même build sans et avec `?doree=1`) : dans `lumiere.md`. Temps d'image, `ab.mjs` 6 paires, rendu logiciel, sans paquet, A = parent ccb171ad3, B = `index.html?doree=1` : `oeil-ouest` 61,0 → 62,0 ms (+0,2 %), `depart` 98,2 → 96,3 (−0,5 %), `marine` 66,5 → 69,2 (+4,6 %) ; le bruit de l'outil à 6 paires est de ± 5 à 8 %. Page 4 995 148 → 5 000 509 octets.
+- **Planches** (hors dépôt, dossier de la session) : `planches/T1060/avant/` et `apres/` (16 vues), `2-avant-apres.jpg`, `3-une-par-une.jpg`, `4-lieux.jpg`.
+- **Non vérifié** : iPhone ; temps d'image avec les paquets ; jeu sans le paquet photo ; reflets des voitures sous le nouveau ciel ; tout test de rendu ; les lieux autres que la rue Royale et les Tuileries.
