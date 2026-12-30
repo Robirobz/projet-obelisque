@@ -27,8 +27,6 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 | T822 | `arts`: quai François-Mitterrand, pont des Arts | review | builder | ouvert depuis `galerie` ; `details-arts.md` |
 | T824 | `pontneuf`: quai du Louvre, Pont Neuf, Vert-Galant, place Dauphine | review | builder | v7, hors jeu ; reste raccords : `details-pontneuf.md` |
 | T826 | `notredame` | review | builder | v9, hors jeu, reste shops, raccord |
-| T823 | `colonnade`: survey and draft (Colonnade, place du Louvre) | review | builder | raccordée à `carree` ; reste relecture, temps par image |
-| T826 | `notredame` | review | builder | v8, hors jeu, reste shops, raccord, square |
 | T823 | `colonnade`: Colonnade, place du Louvre | review | builder | v10, en jeu ; relecture en cours ; reste porte sud ; image et iPhone non mesurés : `docs/lieux/colonnade.md` |
 | T825 | `orfevres`: quai des Orfèvres, Palais, Sainte-Chapelle | review | builder | étapes 1 à 3 faites, hors jeu ; reste boutiques, raccord |
 | T788 | Raccord 1, place et `bourbon` : ouvert et relu ; corrections faites (caméra aux grilles, bassin, haie ouest), paquet v10 | review | builder-visual | Reste : `esplanade`, `invalides`. iPhone et rendu non vérifiés. `docs/lieux/bourbon.md` |

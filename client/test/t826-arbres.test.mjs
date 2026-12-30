@@ -24,7 +24,8 @@ describe('notredame, les arbres et la vie', () => {
   });
   it('buis : pleins sur toute leur emprise, creux ouvert au sud', () => {
     const P = paquet.mailles.find(m => m.nom === 'buis')?.att.position, p = P?.a ?? P ?? []; expect(p.length).toBeGreaterThan(0);
-    let haut = 0; for (let i = 1; i < p.length; i += 3) haut = Math.max(haut, p[i]); expect(haut).toBeGreaterThan(0.8); expect(haut).toBeLessThan(0.95);
+    // les massifs du parvis seuls : la haie du chevet, plus haute, est dans le même maillage
+    let haut = 0; for (let i = 0; i < p.length; i += 3) if (p[i] < 2440) haut = Math.max(haut, p[i + 1]); expect(haut).toBeGreaterThan(0.8); expect(haut).toBeLessThan(0.95);
     for (const [x0, y0, x1, y1] of MASSIFS) for (let x = x0 + 0.3; x < x1; x += 0.8) for (let y = y0 + 0.3; y < y1; y += 0.8) expect(libre(x, y), `buis ${x} ${y}`).toBe(false);
     for (const [x, y] of CREUX) for (const d of [0, -2, -3.5]) expect(libre(x, y + d), `creux ${x} ${y + d}`).toBe(true);
   });
