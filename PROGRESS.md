@@ -10872,3 +10872,7 @@ Repère local I : `RepereLieu(-200, -965, -68.6)`. Écart = part des pixels qui 
 - **Façade** : `facade` accepte une porte contre le pilastre du bout (Rubber D) ; ourlet du store du Week-end assombri (pointillé blanc à 12 m).
 - **Contrôles** : tsc ; 584 essais ciblés sur 56 fichiers ; `check --lieu tronchet` (487 essais). Essais neufs mis en échec : sept par un paquet reconstruit sans montre géante, bracelets, deux caleçons, `a_lombre` ni `drapeau` ; deux par le paquet d'avant `devant` et les lampes. Les autres (plafonds, copies, tables, porte, densité) n'ont pas été mis en échec. Photos de face et à 45° des deux côtés à 3, 6 et 12 m, simple et HD, sur la version finale.
 - **Non fait** : essais de rendu, vitest entier, iPhone. Le dessous de la toile est un peu plus brun et l'appui des glaces plus gris dans la simple (défauts déjà connus). Drapeaux et terrasses des autres lieux non regardés : B1452.
+
+## T825 : `orfevres` v12, correction après relecture (30 décembre)
+
+Huit points de relecture repris d'un coup ; décisions et budget dans `docs/details-orfevres.md`, « Correction après relecture ». Les fonds sont des `masses` et des `rangees` de `style.fleuve`, coupés par `style.partage` (`repli` et `loin-notredame`), sans matière nouvelle. L'essai de la terrasse pousse le marcheur 4 s à 31 caps depuis cinq points et refuse moins de 2,5 m parcourus : 103 arrêts sur 155 dans la v11, aucun dans la v12. `README.md` cite désormais `orfevres` et `notredame`. Non fait : suites de rendu, mesure du temps par image, iPhone.

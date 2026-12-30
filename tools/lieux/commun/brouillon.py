@@ -1225,7 +1225,7 @@ class Brouillon:
                 q = self.fiche['catalogue']; B = ReliefRenvoi(self.O, (1, 1, 1), FC.RENVOI, 0.4); g = self.s['gorge']
                 RA.barriere(Repere(B, q['x'] - q['nx'] * 3.45, q['y'] - q['ny'] * 3.45, math.atan2(q['ny'], q['nx']) - math.pi / 2), *self.st.get('barriere', [-g, g]), 0.0); mailles.append(dict(nom='porte', mat='vcFlat', m=B))
         for q in self.st.get('fermees', []):                                      # T822 : la barrière d'une porte dont le lieu n'est pas encore en jeu
-            B = ReliefRenvoi(self.O, (1, 1, 1), FC.RENVOI, 0.4); RA.barriere(Repere(B, q['x'], q['y'], math.atan2(q['ny'], q['nx']) - math.pi / 2), *q['barriere'], 0.0); mailles.append(dict(nom=('porte-' if q.get('enfant') else 'fermee-') + q['nom'], mat='vcFlat', m=B))
+            B = ReliefRenvoi(self.O, (1, 1, 1), FC.RENVOI, 0.4); RA.barriere(Repere(B, q['x'], q['y'], math.atan2(q['ny'], q['nx']) - math.pi / 2), *q['barriere'], 0.0); d = next((e for e in mailles if e['nom'] == nom + '-' + q['dans']), None) if 'dans' in q else None; VS.joindre(d['m'], B, False) if d else mailles.append(dict(nom=('porte-' if q.get('enfant') else 'fermee-') + q['nom'], mat='vcFlat', m=B))
         lim = self.st.get('limite', []); lim = [lim] if isinstance(lim, dict) else lim                 # T789 : une liste, pour un lieu entre son parent et son enfant
         for l in lim: mailles = LM.partager(l, mailles, copies, self.solides, lambda: ReliefRenvoi(self.O, (1, 1, 1), FC.RENVOI, 0.4), *([self.rl.jeu] if self.rl else []))      # T625 : ce qui est chez l'autre, dans sa vue
         for l in lim:

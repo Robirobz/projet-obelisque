@@ -90,6 +90,17 @@ Pierre #736a5c, pavillon gris #626157, toit de la chapelle #808483, flèche #5c6
 - **Essai** `t825-traversees` (chemins : `lieu/route.mjs`, partagé avec `t824-traversees`) : trottoirs et voies d'`arts` au bout du parvis, bords, voitures garées, portes. Un arrêt au bord de l'aire doit avoir quelque chose de dessiné à 2,5 m au plus (baies en retrait : jusqu'à 1,85 m).
 - **Limite** : à pied, contre la barrière de `notredame` pas encore reçu, le marcheur qui pousse droit glisse vers l'angle nord.
 
+## Correction après relecture (T825, 30 déc., paquet v12)
+
+- **Boulevard du Palais vers le nord** (vue fermée) : tablier et parapets du Pont au Change, quai, tour de l'Horloge (fût, étage, comble, lanternon, cadran carré), Tribunal de commerce rehaussé, théâtres et colonne du Palmier, fond de pierre à y 20. La place du Châtelet est **ramenée au bord du quai**, elle est plus profonde en vrai.
+- **Rue de Lutèce vers l'est** : six kiosques du marché aux fleurs, aile ouest de l'Hôtel-Dieu et rue de la Cité, dans `loin-notredame-*`, éteints quand `notredame` est montré.
+- **Rue de Harlay** : le Palais y a ses vraies façades (`facade_cite`, `ouest`). Vers `pontneuf`, rangs lointains à baies et à combles au lieu des blocs beiges.
+- **Marché-Neuf** : pignon nu remplacé par une façade ocre à huit travées, boutiques au pied.
+- **Terrasse des Deux Palais** raccourcie de 5,8 à 3,9 m (8 chaises au lieu de 10) et une borne ôtée : le coin où l'on restait collé (2140,2 ; -234) est ouvert ; essai dans `t825-traversees`, rouge sur la v11.
+- **`style.fermees[].dans: "<suffixe>"`** (`brouillon.py`, facultatif) : la barrière est versée dans le maillage `<lieu>-<suffixe>` au lieu d'en faire un à elle ; deux appels rendus ici.
+- **Budget** : 51 690 triangles, 38 appels, 1 190 308 octets, 16,5 Mio de textures (v11 : 44 956, 40, 1 137 172).
+- **Faible** : tour de l'Horloge et théâtres à l'estime, sans photo vue ; kiosques simples ; rangs plats à l'ouest de x 2000 ; vers `pontneuf`, porte ouverte et fermée se ressemblent sans être pareilles ; de l'autre côté des barrières, sol vide.
+
 ## À dessiner à la main (vu du brouillon ; 1 à 5 faits, 6 en volume)
 1. Parapet, mur de quai, eau, berge : `tools/lieux/commun/quais.py` (matières `t111-quai`, `t38-seine`, candélabres, bouquinistes).
 2. Pont Saint-Michel.

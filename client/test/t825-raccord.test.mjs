@@ -33,7 +33,7 @@ describe('raccord pontneuf – orfevres (T825)', () => {
     expect(loin(P, 1)).toEqual([]); expect(loin(O, -1)).toEqual([]);
     const vues = (z, pre) => z.paquet.mailles.map(m => m.nom).filter(n => n.startsWith(pre));
     expect(vues(P, 'loin-orfevres-').length).toBe(2); for (const n of vues(P, 'loin-orfevres-')) expect(q.remplace).toContain(`zone-pontneuf-${n}`);
-    expect(vues(O, 'repli-').length).toBe(2); for (const n of vues(O, 'repli-')) expect(q.repli).toContain(n);
+    expect(vues(O, 'repli-').length).toBe(3); for (const n of vues(O, 'repli-')) expect(q.repli).toContain(n);
   });
   it('le bout est, vers `notredame` : une barrière entière, et aucun pied de meuble resté seul au-delà', () => {
     const p = O.paquet.mailles.find(m => /^(fermee|porte)-notredame$/.test(m.nom)).att.position.a, h = [], y = []; for (let i = 0; i < p.length; i += 3) { h.push(p[i + 1]); y.push(-p[i + 2]); }
