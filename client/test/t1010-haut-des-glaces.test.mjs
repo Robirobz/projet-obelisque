@@ -5,8 +5,12 @@ import { describe, expect, it } from 'vitest';
 import { nomPaquet, paquetPres, ZONES } from '@shared/zones';
 import { deBase64, decompresser, lirePaquet } from '../src/zones/paquet';
 import { aPart } from './apart-essai.mjs';
+import { autos } from './pres-auto.mjs';
 
 const zone = ZONES.find(z => z.nom === 'tronchet'), BAIES = JSON.parse(fs.readFileSync(new URL('../../tools/lieux/tronchet/simple.json', import.meta.url), 'utf8')).baies;
+// Une boutique posée par l'outil (T995) n'a pas de photo, donc pas de baie notée : ses glaces et sa porte sont celles du relevé du lieu.
+const RELEVE = JSON.parse(fs.readFileSync(new URL('../../tools/lieux/tronchet/devantures.json', import.meta.url), 'utf8')), SEULES = autos('tronchet');
+const baiesDe = cle => SEULES.has(cle) ? [...RELEVE[cle].baies, ...RELEVE[cle].porte ? [RELEVE[cle].porte] : []].map(([a, b]) => [a, b, 0, RELEVE[cle].zh]) : BAIES.filter(b => b.cle === cle).map(b => b.baie);
 const lire = async f => { const t = fs.readFileSync(new URL(`../public/zones/${nomPaquet(f)}`, import.meta.url), 'utf8'); return lirePaquet(await decompresser(deBase64(t)), f, t.length); };
 const vers = (p, a, i) => { const x = a[3 * i] - p.x, y = -a[3 * i + 2] - p.y; return [-x * p.ny + y * p.nx + p.demi, x * p.nx + y * p.ny, a[3 * i + 1]]; };
 /** L'œil : [distance au mur, hauteur, décalage le long de la rue]. De près le regard monte fort, de loin il file sous le plafond. */
@@ -34,7 +38,7 @@ function touche(T, o, r) {
 
 describe('T1010 : pas de ciel par le haut des glaces', () => {
   it.each(zone.pres.map(p => p.cle))('%s est fermée au-dessus de ses glaces et de sa porte', async cle => {
-    const p = zone.pres.find(x => x.cle === cle), q = await lire(paquetPres('tronchet', p)), baies = BAIES.filter(b => b.cle === cle).map(b => b.baie), jours = {}; let n = 0;
+    const p = zone.pres.find(x => x.cle === cle), q = await lire(paquetPres('tronchet', p)), baies = baiesDe(cle), jours = {}; let n = 0;
     expect(baies.length).toBeGreaterThan(1);
     for (const [a, b, , V] of baies) {
       const T = haut(q, p, V - 0.3);
