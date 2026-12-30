@@ -11055,3 +11055,9 @@ Huit points de relecture repris d'un coup ; décisions et budget dans `docs/deta
 - **Essai** : `t996-voisins.test.mjs`, ses deux cas rouges sur l'ancien état ; il échoue dès qu'une reconstruction fait repasser un passant dans un solide voisin (ajouter alors l'entrée à la fiche, puis `lieu.py --catalogue`).
 - Aucun essai de rendu, rien vu à l'écran.
 
+
+## T1024 — petites idées, lot voitures, caméra, sol (30 déc.)
+
+- B1145 : `collide` (`shared/car.ts`) ne prend que la case de chaque rond et la redemande après une poussée. Essai `b1145-grille-voiture` (40 parcours de 900 pas, au bit près, et une grande poussée qui rougit sans la nouvelle demande). Node, 30 parcours de 900 pas, 374 solides : 1,26 à 1,54 s avant, 0,14 à 0,22 s après.
+- B610 : `SolidShape.z0` (parasols, sommet − 0,45 m) lu par `obstrue` et `envahit`.
+- B321 (en partie) : tronc d'un joueur au volant en blouson sombre (partie `TRONC`, une condition au shader de sommets), manches à sa couleur. Pas regardé en jeu.
