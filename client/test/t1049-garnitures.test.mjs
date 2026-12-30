@@ -8,7 +8,7 @@ const python = spawnSync('python3', ['-c', 'import numpy, PIL']).status === 0, D
 const CODE = `import sys, json, importlib, functools; sys.path[:0] = ['tools/lieux/commun', 'tools/map']
 import pres_auto as PA, garnitures as G
 from devanture_pres import Atelier
-G.lire = functools.cache(G.lire); PA.ESSAIS = 1; ECLATS = type('E', (), {'eteindre': lambda s, l: l})()
+G.lire = functools.cache(G.lire); PA.ESSAIS = 1; ECLATS = type('E', (), {'eteindre': lambda s, l, *_: l})()
 FACADES = {'etroite': (3.0, [0.2, 1.3], [[1.4, 2.8]]), 'bout': (5.0, [0.2, 1.5], [[1.6, 4.8]]), 'large': (8.0, [3.3, 4.7], [[0.2, 3.2], [4.8, 7.8]]), 'pleine': (4.5, None, [[0.2, 4.3]])}
 def facade(nom, commerce):
     L, porte, baies = FACADES[nom]

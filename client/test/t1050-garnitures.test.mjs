@@ -12,7 +12,7 @@ import annexe as AN, fiches, garnitures as G, importlib, pres_auto as PA
 facade = lambda b, c, L, porte, zs: dict(boutique=b, commerce=c, a=[0.0, 0.0], b=[L, 0.0], porte=porte, baies=[q for q in ([[0.2, porte[0] - 0.1], [porte[1] + 0.1, L - 0.2]] if porte else [[0.2, L - 0.2]]) if q[1] - q[0] > 0.3], zs=zs, zh=2.8, av=0.1, piles=[0.2, L - 0.2], c=[90, 90, 90], cadre=[60, 60, 60], pierre=False, rang='E')
 FACADES = {'etroite': (3.6, [2.176, 3.4], 0.55), 'large': (10.8, [1.564, 2.864], 0.3), 'sans-porte': (6.5, None, 0.42)}
 class Mat:                                                                          # le soleil sur le laiton n'est pas l'affaire de cet essai
-    eteindre = staticmethod(lambda l: l)
+    eteindre = staticmethod(lambda l, *_: l)
 r = {}
 for boutique, commerce in (('x', 'pain'), ('x', 'chocolat'), ('am-pharma', 'beaute'), ('am-pharma2', 'beaute'), ('x', 'bio'), ('pouilles', 'bio'), ('francpanier', 'bio')):
     m, genre, non = G.ranger({'boutique': boutique, 'commerce': commerce}); l = r[boutique + ' ' + commerce] = {'metier': m, 'genre': genre, 'poses': {}}
