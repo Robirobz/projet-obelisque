@@ -11055,3 +11055,10 @@ Huit points de relecture repris d'un coup ; décisions et budget dans `docs/deta
 - **Essai** : `t996-voisins.test.mjs`, ses deux cas rouges sur l'ancien état ; il échoue dès qu'une reconstruction fait repasser un passant dans un solide voisin (ajouter alors l'entrée à la fiche, puis `lieu.py --catalogue`).
 - Aucun essai de rendu, rien vu à l'écran.
 
+## T1020 : petites idées du backlog, outils, essais et démarrage (30 déc., builder, branche `claude/t1020-outils`)
+
+- Faites : B1272 (sol au-delà de la dernière marche refusé, `limite.py`), B1187 (`brouillon.py` : aire sans repère, repère sans `etages_max`, ce dernier cas sans essai), B1094 (`t715` lit les `LIGNES` des numéros : aucune enseigne pâle de plus), B1110 (`#recharge` : 60 s de silence, plus de durée totale), B839 (barrière entre deux zones d'un coup sous l'écran : étape de 2,23 à 0,82 s dans l'essai Node ; l'annonce garde ses 1,2 s, donc un peu longue), B648 (copie locale des personnes : 0,4 s par étape de lecture, pas pour les cinq ; effet non mesuré en navigateur).
+- Close : B606 (`large` et `teinte` servent : 5 lots sur 232, paquets `orfevres` et `notredame`).
+- Abandonnées : B840 (42 ms une fois ; ouvrir le son hors du toucher ne s'éprouve que sur iPhone, au risque de le rendre muet), B867 (arceaux vides le temps du chantier d'une zone : chose ordinaire en ville).
+- Lourdes : B616 (un paquet seul n'est pas étanche, hors `madeleine` : 70 rayons sur 692 passent à `royale`, 530 sur 723 à `rondpoint` ; il faut les voisins et les maillages de la place), B816 (`hd.mjs` décrit l'ancien départ, à réécrire navigateur ouvert), B130 (`t5` rend chaque image exprès : l'alléger demande de le lancer).
+
