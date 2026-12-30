@@ -6,26 +6,34 @@ Demande du propriétaire, 28 déc. : « autoriser chaque devanture de magasin / 
 
 Pour un agent qui pose ou reprend une devanture : chaque métier ci-dessous a son intérieur (`metier_<clé>.py`) et sa garniture (`garnir_<clé>.py`, trouvée toute seule par `garnitures.py`). La liste à jour est sortie par `python3 tools/lieux/commun/garnitures.py` (« attendent encore » : les lieux relevés sans métier).
 
-| Clé (`metiers.json`) | Fichier intérieur + garniture | Variantes (genres, décors) | Largeurs admises | Commande |
-|---|---|---|---|---|
-| `cafe` | `metier_cafe.py`, `garnir_cafe.py` | `zinc`, `brun` (quartier), `chene`, `metro` (coffee shops) : 4 décors | 2,4 à 14 m | `lieu.py --metier cafe` |
-| `restaurant` | `metier_restaurant.py`, `garnir_restaurant.py` | `bistrot`, `brasserie`, `soignee`, `trattoria`, cantine ; 3 teintes par genre | 2,4 à 14 m | `lieu.py --metier restaurant` |
-| `bijoux` | `metier_bijoux.py`, `garnir_bijoux.py` | `bijoux`, `or`, `joyaux` (joaillier, orfèvre), `montres` : 6 variantes | 2,4 à 14 m | `lieu.py --metier bijoux` |
-| `chaussures` | `metier_chaussures.py`, `garnir_chaussures.py` | `ville`, `baskets`, `bottines` | 2,4 à 14 m | `lieu.py --metier chaussures` |
-| `opticien` | `metier_opticien.py`, `garnir_opticien.py` | `optique` | 2,4 à 14 m | `lieu.py --metier opticien` |
-| `epicerie` | `metier_epicerie.py`, `garnir_epicerie.py` | `primeur`, `fine`, `miel`, `vrac`, `superette` | 2,4 à 14 m (plus de 14 m refusé) | `lieu.py --metier epicerie` |
-| `chocolatier` | `metier_chocolatier.py`, `garnir_chocolatier.py` | `maison`, `confiserie` | 2,4 à 14 m | `lieu.py --metier chocolatier` |
-| `boulangerie` | `metier_boulangerie.py`, `garnir_boulangerie.py` | `pain` | 2,4 à 14 m | `lieu.py --metier boulangerie` |
-| `pharmacie` | `metier_pharmacie.py`, `garnir_pharmacie.py` | `moderne`, `ancien` | 2,4 à 14 m | `lieu.py --metier pharmacie` |
-| `agence` | `metier_agence.py`, `garnir_agence.py` | `agence` (banques), `guichets` (poste, courrier) | 2,4 à 14 m | `lieu.py --metier agence` |
-| `rapide` | `metier_rapide.py`, `garnir_rapide.py` | `grec`, `burger`, `roti` (menus) | 2,4 à 14 m | `lieu.py --metier rapide` |
-| `asiatique` | `metier_asiatique.py`, `garnir_asiatique.py` | `japon`, `chine`, `vietnam`, `grillades` : 4 décors (2 pour les grillades) | 2,4 à 14 m | `lieu.py --metier asiatique` |
-| `salonthe` | `metier_salonthe.py`, `garnir_salonthe.py` | `salon` (tables, gâteaux), `marchand` (boîtes, vrac, sans siège) : 4 décors chacun | 2,4 à 14 m | `lieu.py --metier salonthe` |
-| `vetements` | `metier_vetements.py`, `garnir_vetements.py` | `femme`, `maille`, `homme`, `enfant` | voir `metier_vetements.py` | `lieu.py --metier vetements` |
-| `beaute` | `metier_beaute.py`, `garnir_beaute.py` | `parfum`, `savon` (`ongles` à part) | voir `metier_beaute.py` | `lieu.py --metier beaute` |
-| `hotel` | `metier_hotel.py`, `garnir_hotel.py` | `salon` | voir `metier_hotel.py` | `lieu.py --metier hotel` |
+| Clé (`metiers.json`) | Fichier intérieur + garniture | Variantes (genres, décors) | Largeurs admises |
+|---|---|---|---|
+| `cafe` | `metier_cafe.py`, `garnir_cafe.py` | `zinc`, `brun` (quartier), `chene`, `metro` (coffee shops) : 4 décors | 2,4 à 14 m |
+| `restaurant` | `metier_restaurant.py`, `garnir_restaurant.py` | `bistrot`, `brasserie`, `soignee`, `trattoria`, cantine ; 3 teintes par genre | 2,4 à 14 m |
+| `bijoux` | `metier_bijoux.py`, `garnir_bijoux.py` | `bijoux`, `or`, `joyaux` (joaillier, orfèvre), `montres` : 6 variantes | 2,4 à 14 m |
+| `chaussures` | `metier_chaussures.py`, `garnir_chaussures.py` | `ville`, `baskets`, `bottines` | 2,4 à 14 m |
+| `opticien` | `metier_opticien.py`, `garnir_opticien.py` | `optique` | 2,4 à 14 m |
+| `epicerie` | `metier_epicerie.py`, `garnir_epicerie.py` | `primeur`, `fine`, `miel`, `vrac`, `superette` | 2,4 à 14 m (plus de 14 m refusé) |
+| `chocolatier` | `metier_chocolatier.py`, `garnir_chocolatier.py` | `maison`, `confiserie` | 2,4 à 14 m |
+| `boulangerie` | `metier_boulangerie.py`, `garnir_boulangerie.py` | `pain` | 2,4 à 14 m |
+| `pharmacie` | `metier_pharmacie.py`, `garnir_pharmacie.py` | `moderne`, `ancien` | 2,4 à 14 m |
+| `agence` | `metier_agence.py`, `garnir_agence.py` | `agence` (banques), `guichets` (poste, courrier) | 2,4 à 14 m |
+| `rapide` | `metier_rapide.py`, `garnir_rapide.py` | `grec`, `burger`, `roti` (menus) | 2,4 à 14 m |
+| `asiatique` | `metier_asiatique.py`, `garnir_asiatique.py` | `japon`, `chine`, `vietnam`, `grillades` : 4 décors (2 pour les grillades) | 2,4 à 14 m |
+| `salonthe` | `metier_salonthe.py`, `garnir_salonthe.py` | `salon` (tables, gâteaux), `marchand` (boîtes, vrac, sans siège) : 4 décors chacun | 2,4 à 14 m |
+| `vetements` | `metier_vetements.py`, `garnir_vetements.py` | `femme`, `maille`, `homme`, `enfant` | voir `metier_vetements.py` |
+| `beaute` | `metier_beaute.py`, `garnir_beaute.py` | `parfum`, `savon` (`ongles` à part) | voir `metier_beaute.py` |
+| `hotel` | `metier_hotel.py`, `garnir_hotel.py` | `salon` | voir `metier_hotel.py` |
 
-Largeurs : « 2,4 à 14 m » est la plage des façades relevées et essayées à blanc (sonde), hors de laquelle l'outil refuse. Essai d'une pose sur une adresse : `python3 tools/lieux/commun/banc_metier.py --adresse <lieu> <clé>`. Le paquet d'un métier ne s'inscrit dans aucun lieu : la pose vient après, rue par rue.
+Largeurs : « 2,4 à 14 m » est la plage des façades relevées et essayées à blanc (sonde), hors de laquelle l'outil refuse. **S'en servir**, depuis la racine du dépôt :
+
+```
+python3 tools/lieux/commun/pres_auto.py <lieu>                   # dit quel métier irait à chaque boutique, et les refus ; n'écrit rien
+python3 tools/lieux/commun/pres_auto.py <lieu> --poser <clé> …   # inscrit ces boutiques dans la fiche (sans clé : toutes les possibles)
+python3 tools/lieux/commun/pres_auto.py <lieu> --batir           # bâtit leurs paquets et refait la coupe du lieu
+```
+
+`lieu.py --metier <clé>` refait la pièce partagée elle-même : inutile pour poser. Essai d'une pose sur une adresse : `python3 tools/lieux/commun/banc_metier.py --adresse <lieu> <clé>`. Le paquet d'un métier ne s'inscrit dans aucun lieu : la pose vient après, rue par rue.
 
 **Avertissement, à lire avant de poser :** un mur d'un lieu voisin dans la vitrine n'est pas encore corrigé (B1512, ex-B1486, `pepiniere` ; et B1491, `intrus` saute les mailles de `entiers`). À regarder sur photo avant toute publication de rue.
 
