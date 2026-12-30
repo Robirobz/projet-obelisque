@@ -2,7 +2,7 @@
 Mètres depuis le bord gauche vu de la rue et depuis le trottoir.
 
 Banque, à l'angle (`banque`) : SG
-  police : capitales blanches demi-grasses, un emblème (le nôtre) puis deux petites lignes blanches, l'ensemble petit et centré
+  police : capitales blanches demi-grasses, puis un emblème (le nôtre), l'ensemble petit et centré
   couleurs : pierre beige à grands panneaux (bandeau et piles), baie presque noire
   forme en gros : bandeau long sur une grande baie noire, deux distributeurs sombres à fronton clair à droite
   enseigne sur la rue : un petit carré à notre emblème, en potence au bout droit du bandeau
@@ -27,9 +27,9 @@ LIEU = 'havre'
 # les petits aplats dans une seule plaque (teintes voisines proches : au loin elles bavent) ; les deux grands fonds ont chacun la leur
 COULEURS = dict(noir=(16, 16, 18), anthracite=(46, 46, 52), ecran=(68, 86, 100), joint=(122, 106, 88), pierre=(206, 188, 160), blanc=(226, 226, 222))
 BEIGE, CREME = (172, 150, 122), (212, 196, 172)                                    # bandeau et piles de la banque ; panneau du cachemire
-NOIR, BLANC, ROUGE, NUIT = COULEURS['noir'], (244, 244, 240), (196, 36, 44), (26, 26, 62)
-LB, HB = 1.8, 0.31                                                                  # le nom de la banque
-LE, HE = 2.04, 0.58                                                                 # les deux lignes du cachemire
+NOIR, BLANC, OR, NUIT = COULEURS['noir'], (244, 244, 240), (226, 176, 72), (26, 26, 62)
+LB, HB = 1.32, 0.31                                                                 # le nom de la banque
+LE, HE = 2.04, 0.7                                                                  # les deux lignes du cachemire
 
 
 def ligne(p, x0, x1, z, h, texte, c, e, esp):
@@ -41,9 +41,9 @@ def ligne(p, x0, x1, z, h, texte, c, e, esp):
 
 
 def embleme(p, x, z, c):
-    """Le nôtre : un dôme rouge posé sur une barre blanche."""
-    p.d.pieslice([*p.P(x, z + c * 1.22), *p.P(x + c, z - c * 0.22 + 0.0)], 180, 360, fill=ROUGE)
-    p.rect(x, z, x + c, z + c * 0.22, BLANC)
+    """Le nôtre : trois jetons dorés empilés en marches (ni carré ni barre rouge : ce serait celui de l'enseigne vue)."""
+    for k in range(3):
+        for j in range(k + 1): p.rect(x + c * 0.36 * k, z + c * 0.36 * j, x + c * (0.36 * k + 0.28), z + c * (0.36 * j + 0.28), OR)
 
 
 def images():
@@ -54,11 +54,10 @@ def images():
     p = Panneau(LB, HB, 56, BEIGE)
     ligne(p, 0.02, 1.0, 0.05, 0.21, 'BANQUE', BLANC, 0.16, 0.16)
     embleme(p, 1.08, 0.055, 0.21)
-    ligne(p, 1.37, 1.78, 0.17, 0.085, 'AGENCE', BLANC, 0.16, 0.2); ligne(p, 1.37, 1.78, 0.05, 0.085, 'HAVRE', BLANC, 0.16, 0.2)
     r['hav001-banque'] = p.fini()
     p = Panneau(0.5, 0.5, 32, BEIGE); embleme(p, 0.09, 0.1, 0.32); r['hav001-carre'] = p.fini()
     p = Panneau(LE, HE, 44, CREME)
-    ligne(p, 0.05, 1.99, 0.24, 0.255, 'ESTHÈTE', NUIT, 0.15, 0.55); ligne(p, 0.36, 1.68, 0.06, 0.112, 'CACHEMIRE', NUIT, 0.17, 0.6)
+    ligne(p, 0.05, 1.99, 0.34, 0.255, 'ESTHÈTE', NUIT, 0.15, 0.55); ligne(p, 0.36, 1.68, 0.06, 0.112, 'CACHEMIRE', NUIT, 0.17, 0.6)
     r['hav001-esthete'] = p.fini()
     p = Panneau(0.62, 0.66, 32, NOIR); ligne(p, 0.05, 0.57, 0.29, 0.11, 'ESTHÈTE', BLANC, 0.17, 0.3); r['hav001-potence'] = p.fini()
     return r

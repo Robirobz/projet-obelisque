@@ -15,7 +15,7 @@ from devantures_outils import Panneau, aplat, boite, uni
 LIEU = 'havre'
 LIGNES = {'sudexpres': dict(place=[[59.0, 137.45], 7.0], metier='mode', rang='T')}
 
-CREME, MONTANT, BRUN, PIERRE = (218, 224, 218), (228, 234, 230), (45, 30, 22), (206, 198, 180)
+CREME, MONTANT, BRUN, PIERRE = (208, 218, 224), (220, 229, 234), (45, 30, 22), (206, 198, 180)
 JOINT, BOIS, SOMBRE, LINGE = (150, 130, 104), (120, 80, 45), (60, 45, 35), (70, 80, 110)     # teintes de sommet : un relief sans image
 ZH, ZF = 2.85, 3.55                                                                 # haut des glaces et du bandeau, ceux du 107
 LN, HN, PN = 3.2, 0.7, 40                                                           # le nom : plaque et texels par mètre

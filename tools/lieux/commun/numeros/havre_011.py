@@ -19,7 +19,7 @@ from enseignes_rue import ecrire, large
 LIEU = 'havre'
 
 BLANC, OMBRE, NOIR, STORE = (242, 233, 210), (184, 173, 150), (12, 11, 11), (128, 140, 124)
-BRUN, VESTE, KAKI = (58, 40, 30), (120, 108, 100), (150, 158, 104)
+BRUN, VESTE, KAKI = (58, 40, 30), (120, 108, 100), (178, 150, 74)
 BEIGE = (255, 228, 190)                                                              # VESTE, KAKI, BEIGE : teintes de sommet, elles sortent bien plus sombres
 NOM, NOM_L, NOM_H, LARG = 'havre011-nom', 3.46, 0.7, 3.4                             # la plaque du nom, au mètre : jamais étirée ; largeur de l'encre
 POT, COTE = 'havre011-potence', 0.66

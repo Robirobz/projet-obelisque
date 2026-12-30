@@ -2,10 +2,10 @@
 Vu, regardé seulement, sur Panoramax : 15 octobre 2025 (de près, le soir), 13 août 2025 (de la chaussée), 18 mai 2018. Mètres depuis le bord gauche vu de la rue et depuis le trottoir.
 
 McDonard's (`mcdonard`)
-  police : bâton gras à bouts ronds, bas de casse, blanc lumineux, au tiers droit du bandeau ; à gauche un « M » jaune vif et fin (notre lettre droite, pas leur emblème) ; le même mot, crème et penché, à gauche sur le lambrequin
-  couleurs : bandeau vert-noir, store vert olive sombre, lettres blanches et crème, M jaune vif ; au-dessus le bois brun chaud de la maison
+  police : bâton gras à bouts ronds, bas de casse, blanc lumineux, au tiers droit du bandeau ; à gauche un « M » crème et fin (notre lettre droite, pas leur emblème) ; le même mot, crème et penché, à gauche sur le lambrequin
+  couleurs : bandeau vert-noir, store vert olive sombre, lettres blanches et crème, M crème (jaune, il rappelait trop l'emblème) ; au-dessus le bois brun chaud de la maison
   forme en gros : bandeau plein sur toute la largeur, grand store très avancé dessous, vitres à montants sombres, porte à droite du milieu
-  enseigne sur la rue : une potence carrée sombre au « M » jaune, au bout droit, au-dessus du bandeau
+  enseigne sur la rue : une potence carrée sombre au « M » crème, au bout droit, au-dessus du bandeau
   signes distinctifs : la balustrade de bois (main courante saillante, balustres sur le noir) juste au-dessus du bandeau"""
 import numpy as np
 
@@ -15,9 +15,9 @@ from enseignes_rue import ecrire, large
 
 LIEU = 'havre'
 NOM = "McDonard's"
-FOND, LAMBREQUIN, CADRE = (32, 40, 34), (62, 72, 34), (26, 30, 28)
-OLIVE_HAUT, OLIVE_BAS, OLIVE_JOUE, CREME = (58, 68, 30), (118, 130, 66), (66, 76, 36), (244, 228, 180)
-BLANC, JAUNE, BOIS, VIDE = (252, 252, 248), (255, 222, 0), (178, 122, 72), (14, 10, 8)
+FOND, LAMBREQUIN, CADRE = (32, 40, 34), (38, 46, 30), (26, 30, 28)
+OLIVE_HAUT, OLIVE_BAS, OLIVE_JOUE, CREME = (32, 40, 26), (60, 70, 42), (36, 44, 26), (244, 228, 180)
+BLANC, BOIS, VIDE = (252, 252, 248), (134, 102, 78), (14, 10, 8)
 LN, HN, PN = 3.0, 0.42, 90                                                          # le mot du bandeau : largeur, hauteur, texels par mètre
 LV, HV = 2.5, 0.36                                                                  # le mot du lambrequin
 C_M = 0.7                                                                           # le côté du M
@@ -35,8 +35,8 @@ def mot(l, h, px, fond, haut, e, c, pente=0.0):
 
 def lettre_m(p):                                                                    # un M droit, à nous : deux jambages et un V, au trait fin à bouts ronds
     Q = ((0.13, 0.12), (0.17, 0.59), (0.36, 0.3), (0.55, 0.59), (0.59, 0.12))
-    p.d.line([p.P(*q) for q in Q], fill=JAUNE, width=round(0.072 * p.k), joint='curve')
-    for q in Q: x, y = p.P(*q); r = 0.036 * p.k; p.d.ellipse([x - r, y - r, x + r, y + r], fill=JAUNE)
+    p.d.line([p.P(*q) for q in Q], fill=CREME, width=round(0.072 * p.k), joint='curve')
+    for q in Q: x, y = p.P(*q); r = 0.036 * p.k; p.d.ellipse([x - r, y - r, x + r, y + r], fill=CREME)
 
 
 def toile():                                                                        # le dégradé du store : sombre au mur (le haut), clair devant
@@ -63,7 +63,7 @@ def pente(F, a, b, d0, z0, d1, z1, nom):
 
 
 def facade(F, s0, s1, H):
-    """Balustrade de bois, bandeau vert-noir au M jaune et au nom blanc, grand store en pente, vitres à montants, porte, potence."""
+    """Balustrade de bois, bandeau vert-noir au M crème et au nom blanc, grand store en pente, vitres à montants, porte, potence."""
     L = s1 - s0; X = lambda m: s0 + m * L / 9.0
     zt = H - 0.04; zb1 = zt; zb0 = zb1 - 0.76; z1, h, d1 = 2.3, 0.36, 1.5; zs, zh = 0.42, 2.36
     F.mur(s0, s1, zb1, zb1 + HB, 0.14, '119-balustre'); F.bloc(s0, s1, 0.0, 0.3, zb1 + HB, zb1 + HB + 0.09, BOIS, 'fhb')   # la balustrade et sa main courante saillante
@@ -72,7 +72,7 @@ def facade(F, s0, s1, H):
     F.mur(X(4.7), X(4.7) + LN, zb0 + 0.18, zb0 + 0.18 + HN, 0.11, '119-mot')
     pente(F, s0, s1, 0.1, zb0, d1, z1, '119-toile')
     aplat(F, s0, X(0.45), z1 - h, z1, d1, '119-lambrequin'); F.mur(X(0.45), X(0.45) + LV, z1 - h, z1 - h + HV, d1, '119-store-mot'); aplat(F, X(0.45) + LV, s1, z1 - h, z1, d1, '119-lambrequin')
-    F.plat(s0, s1, d1 - 0.01, d1 + 0.01, z1 + 0.012, (176, 184, 130))                # la barre du store : une arête claire
+    F.plat(s0, s1, d1 - 0.01, d1 + 0.01, z1 + 0.012, (112, 122, 88))                # la barre du store : une arête claire
     for s, g in ((s0, -1), (s1, 1)): F.E.rel([F.q(s, 0.1, zb0), F.q(s, d1, z1), F.q(s, d1, z1 - h)], (F.t[0] * g, F.t[1] * g, 0), OLIVE_JOUE)
     F.E.couverts.append([F.q(*v, 0)[:2] for v in ((s0, 0), (s0, d1), (s1, d1), (s1, 0))])
     # sous le store : la salle de série derrière la glace, le soubassement, les montants, la porte

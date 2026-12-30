@@ -8,7 +8,7 @@ Carole (`carolombe`), habillement, à l'angle de la rue de l'Isly
   forme en gros : long bandeau noir plein jusqu'à la corniche, sans store ; de gauche à droite : entrée sombre, pile, grande glace, pile, porte, pile, grande
   glace, pile large, glace étroite
   enseigne sur la rue : aucune (les petits lambrequins noirs des fenêtres du premier étage ne sont pas refaits : immeuble)
-  signes distinctifs : le noir d'un bout à l'autre, le nom répété, une affichette « -35 » dans la première glace, un portant dans la deuxième
+  signes distinctifs : le noir d'un bout à l'autre, le nom répété, une affichette « -15 % » dans la première glace, un portant dans la deuxième
 
 Proman (OpenStreetMap seul : DESSINER) n'est pas dessiné : à confirmer. Aucune photo ne le montre, Carole tient tout le front de la rue du Havre, et son point
 est sur le retour de la rue de l'Isly, sans devanture dans le lieu : en ouvrir une ajoutait environ 2 200 triangles et 27 ko (mesuré), le plafond du lieu
@@ -25,7 +25,8 @@ PORTANT = ((232, 228, 218), (40, 40, 46), (228, 216, 190), (168, 196, 220), (36,
 
 def images():
     a = Panneau(LN, HN, 76, NOIR); a.baton(0.06, 1.82, 0.03, 0.3, 'CAROLE', BLANC, 0.165, 0.0, 0.38)
-    b = Panneau(0.62, 0.7, 40, BLANC); b.baton(0.07, 0.55, 0.2, 0.3, '-35', NOIR, 0.2, 0.0, 0.2)
+    b = Panneau(0.62, 0.7, 40, BLANC); b.baton(0.04, 0.4, 0.24, 0.24, '-15', NOIR, 0.18, 0.0, 0.2); b.d.line([b.P(0.46, 0.25), b.P(0.56, 0.47)], fill=NOIR, width=round(0.03 * b.k))
+    for x, z in ((0.455, 0.42), (0.565, 0.3)): b.d.ellipse([*b.P(x - 0.035, z + 0.035), *b.P(x + 0.035, z - 0.035)], outline=NOIR, width=round(0.022 * b.k))
     return {'hav009-nom': a.fini(), 'hav009-solde': b.fini(), 'hav009-noir': uni(NOIR), 'hav009-blanc': uni(BLANC), 'hav009-spot': uni((255, 240, 204))}
 
 

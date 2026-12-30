@@ -16,7 +16,7 @@ Fnak, rue Saint-Lazare (`frenac2`) : l'entrée
   signes distinctifs : le grand nom sur la façade
 
 Tamarin, au bout de la rue du Havre (`tamarin`, ajoutée), entre la pierre d'angle et le passage
-  police : « Tamarin » blanc, rond et gras, grand T à longue barre qui coiffe le a
+  police : « Tamarin » blanc, droit et gras, sans lien entre les lettres (à nous)
   couleurs : bandeau et cadre noirs, montants blancs derrière la glace non repris, imposte vert très pâle sur la porte
   forme en gros : bandeau sur toute la largeur ; glace, porte au milieu, glace
   enseigne sur la rue : petite, carrée, noire, à son bout gauche
@@ -28,7 +28,7 @@ Néox, rue Saint-Lazare (`geodix`), à côté du passage (photo Panoramax du 23 
   forme en gros : bandeau sur toute la largeur ; glace à gauche, porte, glace étroite
   enseigne sur la rue : aucune
   signes distinctifs : le coffre gris au-dessus de la porte"""
-from devantures_outils import Panneau, aplat, boite, creux, drapeau, souple, uni
+from devantures_outils import Panneau, aplat, boite, creux, drapeau, uni
 from enseignes import arc
 from zones_outils import SLAB_H
 
@@ -56,20 +56,8 @@ def images():
     g = Panneau(3.0, 2.4, 12, (52, 98, 96)); g.rect(0.25, 0.3, 1.35, 1.95, (196, 46, 52))
     for k, c in enumerate(((240, 236, 230), (240, 236, 230), (232, 190, 70))): g.rect(0.36, 1.55 - 0.32 * k, 1.22 - 0.1 * k, 1.72 - 0.32 * k, c)
     r['stl109-affiche-rouge'] = g.fini()
-    # Tamarin : au feutre, gras et lié ; la barre du T file à plat au-dessus du « a »
-    t = Panneau(2.8, 0.7, 60, NOIR); h = 0.29; z = 0.14; x = 0.75; G = 0.125
-
-    def trait(Q, e=G):
-        R = [t.P(*q) for q in Q]; w = e * t.k; t.d.line(R, fill=BLANC, width=round(w), joint='curve')
-        for X, Y in R: t.d.ellipse([X - w / 2, Y - w / 2, X + w / 2, Y + w / 2], fill=BLANC)
-
-    trait([(0.2, 0.54), (0.4, 0.57), (1.45, 0.57)], 0.11); trait([(0.57, 0.56), (0.55, 0.15)], 0.14)
-    for q in 'amarin':
-        if q == 'a': trait([(x + 0.12 + 0.11 * px, z + h / 2 + h / 2 * pz) for px, pz in ((0.707, 0.707), (0, 1), (-0.707, 0.707), (-1, 0), (-0.707, -0.707), (0, -1), (0.707, -0.707), (1, -0.25))]); trait([(x + 0.23, z + h), (x + 0.23, z + 0.05), (x + 0.3, z + 0.02)]); x += 0.33
-        elif q == 'm': trait([(x, z + h), (x, z)]); [trait(souple([(x + a, z + h * 0.6), (x + a + 0.05, z + h * 0.97), (x + a + 0.12, z + h * 0.93), (x + a + 0.15, z + h * 0.6), (x + a + 0.15, z)])) for a in (0.0, 0.15)]; trait([(x + 0.3, z), (x + 0.36, z + 0.05)]); x += 0.39
-        elif q == 'r': trait([(x, z + h), (x, z)]); trait(souple([(x, z + h * 0.6), (x + 0.06, z + h * 0.95), (x + 0.15, z + h * 0.95)])); x += 0.23
-        elif q == 'i': trait([(x, z + h), (x, z + 0.04), (x + 0.07, z + 0.03)]); trait([(x, z + h + 0.12), (x, z + h + 0.125)], 0.13); x += 0.14
-        else: trait([(x, z + h), (x, z)]); trait(souple([(x, z + h * 0.62), (x + 0.06, z + h * 0.97), (x + 0.15, z + h * 0.93), (x + 0.19, z + h * 0.6), (x + 0.19, z)])); x += 0.3
+    # Tamarin : lettres droites, posées sans lien (l'écriture liée au feutre copiait de trop près l'enseigne vue)
+    t = Panneau(2.8, 0.7, 60, NOIR); t.baton(0.2, 2.6, 0.15, 0.4, 'Tamarin', BLANC, 0.13, 0.0, 0.22)
     r['stl109-tamarin'] = t.fini()
     # Néox : capitales blanches larges et grasses, au milieu d'un bandeau noir
     n = Panneau(2.8, 0.7, 56, NOIR); n.baton(0.15, 2.65, 0.11, 0.42, 'NÉOX', BLANC, 0.21, 0.0, 0.22); r['stl109-neox'] = n.fini()

@@ -57,14 +57,8 @@ def pain(t, x, z, l, h):
 
 
 def embleme(l, h, px, fond):
-    """Notre emblème : le nom sur deux lignes entre deux pains."""
-    t = Panneau(l, h, px, fond); m = l / 2
-    t.d.pieslice([*t.P(0.08 * l, 0.97 * h), *t.P(0.92 * l, 0.47 * h)], 180, 360, fill=ORANGE)
-    for u, v in ((0.33, 0.85), (0.5, 0.9), (0.68, 0.84)): t.d.ellipse([*t.P(u * l - 0.02 * l, v * h + 0.018 * h), *t.P(u * l + 0.02 * l, v * h - 0.01 * h)], fill=CREME)
-    t.d.rounded_rectangle([*t.P(0.04 * l, 0.72 * h), *t.P(0.96 * l, 0.2 * h)], 0.05 * h * t.k, fill=CREME)
-    gras(t, m, 0.47 * h, 0.19 * h, 'BURGER', ROUGE, 0.78 * l, 0.23); gras(t, m, 0.22 * h, 0.22 * h, 'KINQ', ROUGE, 0.74 * l, 0.25)
-    t.d.rounded_rectangle([*t.P(0.08 * l, 0.17 * h), *t.P(0.92 * l, 0.04 * h)], 0.06 * h * t.k, fill=ORANGE)
-    return t.fini()
+    """Notre emblème : un burger seul, sans nom entre les pains (ce serait celui de l'enseigne vue)."""
+    t = Panneau(l, h, px, fond); pain(t, l / 2, 0.14 * h, 0.8 * l, 0.74 * h); return t.fini()
 
 
 def enseigne(l, h):

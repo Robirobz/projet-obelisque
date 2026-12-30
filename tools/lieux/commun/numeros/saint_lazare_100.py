@@ -14,7 +14,7 @@ from devantures_outils import Panneau, aplat, uni
 
 LIEU = 'havre'
 
-PIERRE, GRIS, ROUGE = (240, 232, 214), (184, 187, 190), (246, 100, 42)
+PIERRE, GRIS, ROUGE = (240, 232, 214), (184, 187, 190), (206, 62, 26)
 CADRE, ENCRE, BLANC_B, GLACE = (78, 80, 84), (62, 30, 30), (255, 255, 255), (176, 180, 170)
 
 

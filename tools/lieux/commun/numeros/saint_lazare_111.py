@@ -13,7 +13,7 @@ from enseignes_rue import ecrire, large
 LIEU = 'havre'
 NOM = 'GARNIER'
 SERVICE = 'SERVICE CONTINU - BRASSERIE'
-FOND, CREME, BLANC, PRUNE = (40, 42, 46), (232, 224, 204), (230, 230, 230), (52, 36, 40)      # le brun prune de la photo, assombri : le soleil du jeu le tire au rose
+FOND, CREME, BLANC, PRUNE = (40, 42, 46), (232, 224, 204), (218, 226, 230), (36, 34, 32)      # le brun prune de la photo, assombri : le soleil du jeu le tire au rose
 GRIS, FONCE, NOIR, HAIE = (206, 204, 196), (58, 54, 54), (22, 18, 18), (46, 62, 36)
 LN, HN = 3.4, 0.74                                                                  # le nom, sur toute la hauteur du bandeau
 LS, HS = 2.9, 0.22                                                                  # le lambrequin de la toile crème

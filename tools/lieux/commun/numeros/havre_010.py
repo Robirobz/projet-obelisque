@@ -2,8 +2,8 @@
 Vu sur les photos Panoramax du 15 octobre 2026, regardées seulement. Mètres depuis le bord gauche vu de la rue et depuis le trottoir.
 
 Frying Tiger (`lynx`) : bazar
-  police : minuscules épaisses et rondes, qui dansent (chaque lettre un peu penchée ou décalée), face claire cernée d'une ombre brun rouge ; « copenhagen » plus petit dessous, en brun plein
-  couleurs : pierre peinte crème partout, montants et soubassement bleu vert presque noirs, lettres claires cernées de brun
+  police : minuscules épaisses et rondes, qui dansent (chaque lettre un peu penchée ou décalée), en brun rouge plein (la face claire cernée de la photo ne se lisait pas à dix mètres, et recopiait l'enseigne vue) ; « copenhagen » plus petit dessous
+  couleurs : pierre peinte crème partout, montants et soubassement bleu vert presque noirs, lettres brun rouge
   forme en gros : large bandeau crème ; à gauche une grande vitrine, un large trumeau crème mouluré, puis la baie d'entrée (vitre, porte double, vitre) ; petit trumeau à droite
   enseigne sur la rue : aucune potence
   vitrines : étagères de petits produits colorés jusqu'à mi-hauteur sur fond sombre ; porte en retrait
@@ -21,8 +21,8 @@ LV, HV = 1.8, 1.32                                                              
 # une seule plaque de teintes : chaque aplat y lit sa case
 COULEURS = dict(creme=(220, 216, 208), moulure=(142, 137, 127), clair=(248, 246, 240), sombre=(34, 32, 32), vert=(18, 40, 54), jaune=(236, 204, 80), rose=(226, 120, 140), bleu=(36, 90, 190), blanc=(244, 244, 240))
 CREME, VERT = COULEURS['creme'], COULEURS['vert']
-BRUN, BORDEAUX, FACE, FONCE = (116, 50, 42), (70, 22, 22), (240, 222, 210), (92, 36, 32)
-LN, HN = 2.45, 0.74                                                                 # le nom sur ses deux lignes
+BORDEAUX, FONCE = (112, 28, 30), (70, 34, 30)
+LN, HN = 3.0, 0.74                                                                 # le nom sur ses deux lignes
 
 
 def rond(cx, cy, rx, ry, a0=0, a1=360): return [(cx + rx * math.cos(math.radians(a)), cy + ry * math.sin(math.radians(a))) for a in range(a0, a1 + 1, 20)]
@@ -32,7 +32,7 @@ def rond(cx, cy, rx, ry, a0=0, a1=360): return [(cx + rx * math.cos(math.radians
 LETTRES = {
     'f': (0.56, [[(0.52, 1.36), (0.34, 1.42), (0.2, 1.24), (0.2, 0.0)], [(0.0, 0.92), (0.48, 0.92)]]),
     'r': (0.56, [[(0.06, 0.95), (0.06, 0.0)], [(0.06, 0.55), (0.24, 0.92), (0.52, 0.9)]]),
-    'y': (0.76, [[(0.02, 0.96), (0.4, 0.18)], [(0.76, 0.96), (0.32, -0.06), (0.22, -0.28), (0.04, -0.3)]]),
+    'y': (0.7, [[(0.04, 0.95), (0.04, 0.4), (0.18, 0.1), (0.42, 0.08), (0.64, 0.3)], [(0.66, 0.95), (0.66, -0.06), (0.5, -0.32), (0.12, -0.3)]]),
     'i': (0.12, [[(0.06, 0.95), (0.06, 0.0)], [(0.06, 1.36), (0.07, 1.36)]]),
     'n': (0.68, [[(0.04, 0.95), (0.04, 0.0)], [(0.04, 0.62), (0.2, 0.92), (0.46, 0.96), (0.64, 0.74), (0.66, 0.0)]]),
     'h': (0.68, [[(0.04, 1.34), (0.04, 0.0)], [(0.04, 0.62), (0.2, 0.92), (0.46, 0.96), (0.64, 0.74), (0.66, 0.0)]]),
@@ -47,19 +47,17 @@ LETTRES = {
 }
 
 
-def mot(p, x0, x1, z, texte, gras, graine, couches, vif=1.0, air=0.04):
-    """`texte` de `x0` à `x1`, pied en `z` : traits ronds, chaque lettre penchée et décalée à sa façon. `couches` : (teinte, décalage, débord)."""
+def mot(p, x0, x1, z, texte, gras, graine, c, vif=1.0, air=0.04):
+    """`texte` de `x0` à `x1`, pied en `z` : traits ronds pleins, chaque lettre penchée et décalée à sa façon."""
     R = random.Random(graine); jeu = gras + air
-    u = (x1 - x0) / (sum(LETTRES[q][0] + jeu for q in texte) - air)
-    for c, dec, debord in couches:
-        r = (gras * u / 2 + debord) * p.k; x = x0 + gras * u / 2; R.seed(graine)
-        for q in texte:
-            av, T = LETTRES[q]; a = math.radians(R.uniform(-7, 7) * vif); saut = R.uniform(-0.07, 0.07) * vif; co, si = math.cos(a), math.sin(a)
-            for Q in T:
-                P = [p.P(x - dec + (av / 2 + (s - av / 2) * co - (v - 0.5) * si) * u, z - dec + (0.5 + saut + (s - av / 2) * si + (v - 0.5) * co) * u) for s, v in Q]
-                p.d.line(P, fill=c, width=round(2 * r), joint='curve')
-                for X, Y in P: p.d.ellipse([X - r, Y - r, X + r, Y + r], fill=c)
-            x += (av + jeu) * u
+    u = (x1 - x0) / (sum(LETTRES[q][0] + jeu for q in texte) - air); r = gras * u / 2 * p.k; x = x0 + gras * u / 2
+    for q in texte:
+        av, T = LETTRES[q]; a = math.radians(R.uniform(-7, 7) * vif); saut = R.uniform(-0.07, 0.07) * vif; co, si = math.cos(a), math.sin(a)
+        for Q in T:
+            P = [p.P(x + (av / 2 + (s - av / 2) * co - (v - 0.5) * si) * u, z + (0.5 + saut + (s - av / 2) * si + (v - 0.5) * co) * u) for s, v in Q]
+            p.d.line(P, fill=c, width=round(2 * r), joint='curve')
+            for X, Y in P: p.d.ellipse([X - r, Y - r, X + r, Y + r], fill=c)
+        x += (av + jeu) * u
 
 
 def rayons():
@@ -80,9 +78,9 @@ def rayons():
 def images():
     t = Panneau(0.2 * len(COULEURS), 0.2, 20, VERT)
     for k, c in enumerate(COULEURS.values()): t.rect(0.2 * k, 0, 0.2 * k + 0.2, 0.2, c)
-    p = Panneau(LN, HN, 70, CREME)
-    mot(p, 0.06, 2.41, 0.385, 'frying tiger', 0.27, 4, ((BORDEAUX, 0.022, 0.024), (BRUN, 0.0, 0.026), (FACE, 0.0, 0.0)), air=0.09)
-    mot(p, 0.34, 2.16, 0.075, 'copenhagen', 0.18, 9, ((FONCE, 0.0, 0.0),), vif=0.2, air=0.14)
+    p = Panneau(LN, HN, 62, CREME)
+    mot(p, 0.06, 2.94, 0.33, 'frying tiger', 0.23, 4, BORDEAUX, air=0.17)
+    mot(p, 0.66, 2.34, 0.05, 'copenhagen', 0.17, 9, FONCE, vif=0.0, air=0.24)
     return {'hav010-teintes': t.fini(), 'hav010-nom': p.fini(), 'hav010-rayons': rayons().fini()}
 
 

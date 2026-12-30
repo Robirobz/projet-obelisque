@@ -2,8 +2,8 @@
 De gauche à droite sur les photos entières : une baie étroite (enseigne, affiche blanche), un pilier, la vitrine, un pilier, la porte cochère de l'immeuble.
 
 croquignole (le jeu dit « Krispy Crème »)
-  police : écriture grasse et penchée, à bouts ronds, K et C capitales puis bas de casse liées, rouge ; « DOUGHNUTS » en petites capitales blanches espacées sur un bandeau vert ; texte de la vitre blanc, gras, à empattements
-  couleurs : caisson blanc et vert, lettres rouges, cadres noirs minces, pierre crème à joints, vitre brun noir ; anneaux orange, rose et chocolat, vermicelles de cinq teintes
+  police : notre bâton gras, droit, vert sombre (l'enseigne vue est une écriture rouge penchée dans un écusson vert : ne pas y revenir) ; texte de la vitre blanc, gras, à empattements
+  couleurs : caisson crème uni, lettres vert sombre, cadres noirs minces, pierre crème à joints, vitre brun noir ; anneaux orange, rose et chocolat, vermicelles de cinq teintes
   forme en gros : une grande vitre presque carrée et, à sa gauche, une baie étroite à affiche blanche ; pas de store
   enseigne sur la rue : aucune potence ; un caisson en saillie au-dessus de chacune des deux baies
   signes distinctifs : cinq grands beignets espacés sur la vitre, coupés par les bords, vermicelles semés, un texte blanc un peu à gauche
@@ -12,46 +12,21 @@ Le caisson, l'écriture et le texte de la vitre sont les nôtres : ni le contour
 import math
 import random
 
-from devantures_outils import Panneau, aplat, souple, uni
+from devantures_outils import Panneau, aplat, creux, uni
 from enseignes_rue import ecrire, large
 
 LIEU = 'havre'
 
 NOIR, PIERRE, TROU = (24, 25, 24), (214, 194, 160), (36, 31, 28)                   # TROU : la vitre, brun presque noir
 JOINT, OMBRE = (150, 130, 104), (84, 66, 50)
+BOIS, BOIS_CLAIR, BOIS_OMBRE = (104, 84, 66), (142, 118, 94), (48, 38, 30)         # la porte cochère, teintes de sommet
 PROF = 0.55                                                                          # la profondeur de la vitrine (t553 : 50 cm au moins)
-BLANC, VERT, ROUGE = (248, 248, 244), (0, 122, 72), (206, 34, 48)
+BLANC, VERT, CREME = (248, 248, 244), (14, 66, 46), (244, 234, 208)
 GRAINS = ((246, 204, 52), (222, 56, 52), (238, 236, 228), (76, 166, 84), (238, 128, 170))
 NOM, NOM_L, NOM_H = 'havre012-nom', 2.1, 0.76                                      # le caisson, au mètre : jamais étiré
 TXT, TXT_L, TXT_H = 'havre012-texte', 2.65, 0.52
 MUR = 'havre012-pierre'
-
-# ---------------------------------------------------------------- l'écriture : (avance, traits) ; capitale 1, bas de casse 0,66
-LETTRES = {
-    'K': (0.80, [[(0.14, 0.99), (0.09, 0.5), (0.04, 0.0)], [(0.70, 1.02), (0.44, 0.74), (0.11, 0.46)], [(0.28, 0.58), (0.44, 0.32), (0.56, 0.06), (0.74, 0.06)]]),
-    'C': (0.76, [[(0.70, 0.84), (0.56, 0.99), (0.32, 0.94), (0.12, 0.68), (0.06, 0.34), (0.18, 0.05), (0.42, 0.01), (0.68, 0.18)]]),
-    'r': (0.47, [[(0.07, 0.0), (0.11, 0.34), (0.13, 0.64)], [(0.11, 0.42), (0.24, 0.63), (0.43, 0.60)]]),
-    'i': (0.30, [[(0.14, 0.63), (0.09, 0.14), (0.16, 0.01), (0.28, 0.09)], [(0.165, 0.90), (0.17, 0.92)]]),
-    's': (0.52, [[(0.43, 0.56), (0.28, 0.66), (0.11, 0.53), (0.23, 0.36), (0.40, 0.23), (0.33, 0.03), (0.06, 0.07)]]),
-    'p': (0.64, [[(0.14, 0.64), (0.08, 0.14), (0.01, -0.34)], [(0.12, 0.47), (0.30, 0.66), (0.52, 0.56), (0.52, 0.26), (0.35, 0.02), (0.11, 0.09)]]),
-    'y': (0.60, [[(0.11, 0.64), (0.07, 0.24), (0.18, 0.04), (0.34, 0.12), (0.45, 0.34)], [(0.50, 0.64), (0.43, 0.14), (0.32, -0.26), (0.13, -0.36), (0.04, -0.24)]]),
-    'è': (0.60, [[(0.11, 0.30), (0.46, 0.36), (0.45, 0.60), (0.28, 0.66), (0.11, 0.48), (0.07, 0.19), (0.23, 0.01), (0.51, 0.10)], [(0.22, 0.95), (0.36, 0.83)]]),
-    'e': (0.58, [[(0.11, 0.30), (0.46, 0.36), (0.45, 0.60), (0.28, 0.66), (0.11, 0.48), (0.07, 0.19), (0.23, 0.01), (0.51, 0.10)]]),
-    'm': (0.90, [[(0.11, 0.65), (0.08, 0.32), (0.05, 0.0)], [(0.09, 0.43), (0.25, 0.64), (0.42, 0.58), (0.40, 0.28), (0.37, 0.0)], [(0.41, 0.43), (0.57, 0.64), (0.74, 0.58), (0.72, 0.24), (0.74, 0.03), (0.88, 0.08)]]),
-    ' ': (0.22, []),
-}
-MOT, PENTE = 'Krispy Crème', 0.2
-
-
-def ecrire_nom(t, x0, x1, z, h, c, e=0.165):
-    kx = (x1 - x0) / sum(LETTRES[q][0] for q in MOT); x, r = x0, e * h / 2 * t.k
-    for q in MOT:
-        for Q in LETTRES[q][1]:
-            R = [t.P(x + u * kx + PENTE * v * h, z + v * h) for u, v in souple(Q)]
-            t.d.line(R, fill=c, width=round(2 * r), joint='curve')
-            for X, Y in R: t.d.ellipse([X - r, Y - r, X + r, Y + r], fill=c)
-        x += LETTRES[q][0] * kx
-
+MOT = 'Krispy Crème'
 
 def _beignet(pate, nappe, clair, grains):
     """Un anneau vu de face, qui remplit son carreau ; le trou a la teinte de la vitre."""
@@ -71,9 +46,7 @@ def images():
          'havre012-rose': _beignet((214, 150, 84), (244, 164, 188), (255, 214, 226), (BLANC, (222, 56, 92), (246, 204, 52))),
          'havre012-choco': _beignet((204, 136, 68), (106, 46, 30), (172, 100, 70), GRAINS)}
 
-    t = Panneau(NOM_L, NOM_H, 64, VERT); t.rect(0.045, 0.27, NOM_L - 0.045, NOM_H - 0.045, BLANC)
-    ecrire_nom(t, 0.09, NOM_L - 0.17, 0.39, 0.3, ROUGE)
-    h = 0.16; w = large('DOUGHNUTS', 0.5, 0.2) * h; ecrire(t.d, *t.P((NOM_L - w) / 2, 0.06), h * t.k, 'DOUGHNUTS', BLANC, 0.2, 0.5); r[NOM] = t.fini()
+    t = Panneau(NOM_L, NOM_H, 64, CREME); t.baton(0.1, NOM_L - 0.1, 0.22, 0.3, MOT, VERT, 0.19, 0.0, 0.26); r[NOM] = t.fini()
 
     t = Panneau(TXT_L, TXT_H, 44, TROU)                                              # à même la vitre : le fond a sa teinte ; un filet de chaque côté
     h = min(0.32, (TXT_L - 0.46) / large('Beignets glacés', 0.14, 0.22)); w = large('Beignets glacés', 0.14, 0.22) * h
@@ -124,7 +97,13 @@ def croquignole(F, s0, s1, H):
     aplat(F, s0, s1, zf, H, 0.05, MUR)
     for a, b in piliers:
         for i in range(1, 7): F.pan(a, b, 0.5 * i, 0.5 * i + 0.025, 0.055, JOINT)
-    _noir(F, c0, c1, 0.0, zf, 0.02)
+    # la porte cochère : l'arche en retrait, deux vantaux à panneaux moulurés, leurs boutons, la pierre de seuil
+    creux(F, c0, c1, 0.0, zf, 0.3, (150, 136, 112), BOIS_OMBRE); m = (c0 + c1) / 2
+    F.pan(c0, c1, 2.72, 2.84, -0.26, BOIS_CLAIR); F.pan(c0, c1, 0.0, 0.14, -0.26, JOINT)
+    for a, b in ((c0 + 0.05, m - 0.02), (m + 0.02, c1 - 0.05)):
+        F.pan(a, b, 0.14, 2.72, -0.28, BOIS)
+        for z0, z1 in ((0.3, 1.0), (1.14, 2.56)): F.pan(a + 0.1, b - 0.1, z0, z1, -0.27, BOIS_CLAIR); F.pan(a + 0.14, b - 0.1, z0, z1 - 0.04, -0.265, BOIS_OMBRE); F.pan(a + 0.14, b - 0.14, z0 + 0.04, z1 - 0.04, -0.26, BOIS)
+    for x in (m - 0.12, m + 0.07): F.pan(x, x + 0.05, 1.04, 1.1, -0.25, (190, 160, 90))
     for a, b in ((p0, p1), (v0, v1)):
         _noir(F, a, b, ZV, zf, 0.06); _noir(F, a, b, 0.0, ZS, 0.04)
         for x in (a + 0.04, b - 0.04): _noir(F, x - 0.04, x + 0.04, ZS, ZV, 0.055)
@@ -148,7 +127,7 @@ def croquignole(F, s0, s1, H):
     for x, z, dia, sorte in ((-0.28, 1.58, 0.56, 'glace'), (0.3, 1.5, 0.56, 'choco')): _beignet_colle(F, m + x, z, dia, sorte, p0, p1, 0.03)
     e = 0.0125; h = NOM_H - 2 * e; z = ZV + 0.01                                       # rogné d'un texel en haut et en bas : 75 cm au plus (t553)
     for m in ((v0 + v1) / 2, (p0 + p1) / 2):
-        F.bloc(m - NOM_L / 2, m + NOM_L / 2, 0.06, 0.15, z, z + h, VERT, 'gdb'); F.mur(m - NOM_L / 2, m + NOM_L / 2, z, z + h, 0.15, NOM, (0, 1), (e / NOM_H, 1 - e / NOM_H))
+        F.bloc(m - NOM_L / 2, m + NOM_L / 2, 0.06, 0.15, z, z + h, CREME, 'gdb'); F.mur(m - NOM_L / 2, m + NOM_L / 2, z, z + h, 0.15, NOM, (0, 1), (e / NOM_H, 1 - e / NOM_H))
 
 
 FACADES = {'croquignole': croquignole}

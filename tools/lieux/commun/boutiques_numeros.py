@@ -23,8 +23,8 @@ def inscrire(NU, connues, pres=()):
     for cle, f in qui.items():
         de, _, q = lignes.get(cle, (cle, f, {}))
         if {cle, de} & set(pres): numeros.stop('%s : %s a une devanture HD, sa devanture simple en est la photo (docs/lieux/devantures-hd.md) : c’est la HD qu’on change' % (f, de))
-        if de not in connues and not ('metier' in q and 'rang' in q and ('place' in q or 'arcades' in q)): numeros.stop('%s : %s n’est pas une boutique du lieu ; une boutique ajoutée donne dans LIGNES `place` ou `arcades`, `metier` et `rang`' % (f, de))
-        b = {**(BO.BOUTIQUES[de] if de in connues else BO.B(None, 'T', (128, 128, 128))), **{k: v for k, v in q.items() if k in ('metier', 'rang', 'rang0', 'fond', 'pieces', 'terrasse')}}
+        if not (de in connues and de in BO.BOUTIQUES) and not ('metier' in q and 'rang' in q and ('place' in q or 'arcades' in q)): numeros.stop('%s : %s n’est pas une boutique du lieu ; une boutique ajoutée donne dans LIGNES `place` ou `arcades`, `metier` et `rang`' % (f, de))
+        b = {**(BO.BOUTIQUES[de] if de in connues and de in BO.BOUTIQUES else BO.B(None, 'T', (128, 128, 128))), **{k: v for k, v in q.items() if k in ('metier', 'rang', 'rang0', 'fond', 'pieces', 'terrasse')}}
         # un autre métier reprend le décor du sien, pas celui du disparu
         if 'metier' in q: b.update({k: q.get(k) for k in ('fond', 'pieces')})
         if b['metier'] not in BO.PV.METIERS or b['rang'] not in BO.PROF: numeros.stop('%s : %s : métier « %s » ou rang « %s » inconnu (`METIERS`, `PROF`)' % (f, cle, b['metier'], b['rang']))

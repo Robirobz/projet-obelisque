@@ -1,6 +1,6 @@
 {
  "paquet": {
-  "version": 25,
+  "version": 26,
   "constructeur": "croisee",
   "releve": {
    "bbox": [
@@ -1209,10 +1209,10 @@
     ],
     [
      [
-      -66,
+      -64.3,
       131.69
      ],
-     8,
+     5.8,
      "crousti"
     ],
     [
@@ -1222,6 +1222,86 @@
      ],
      15.2,
      "starbrick"
+    ],
+    [
+     [
+      -71.0,
+      131.45
+     ],
+     5,
+     "beykoz"
+    ],
+    [
+     [
+      60.1,
+      157.8
+     ],
+     3.4,
+     "otocos"
+    ],
+    [
+     [
+      94.3,
+      138.8
+     ],
+     6.4,
+     "libre"
+    ],
+    [
+     [
+      59.0,
+      137.45
+     ],
+     7.0,
+     "sudexpres"
+    ],
+    [
+     [
+      52.3,
+      137.1
+     ],
+     6.0,
+     "bradier"
+    ],
+    [
+     [
+      8.98,
+      112.55
+     ],
+     4.1,
+     "tamarin"
+    ],
+    [
+     [
+      -39.5,
+      133.2
+     ],
+     11,
+     "garnier"
+    ],
+    [
+     [
+      -78,
+      131
+     ],
+     9,
+     "mcdonard"
+    ],
+    [
+     [
+      27.63,
+      157.85
+     ],
+     2.8,
+     "marquisangle"
+    ],
+    [
+     [
+      26.96,
+      160.95
+     ],
+     4.0,
+     "marquisretour"
     ]
    ],
    "caches": {
@@ -1729,9 +1809,9 @@
    "cede": "magasins"
   }
  },
- "sha256": "490aeec8a162a2c44bc4b9992295b3c84c8e511ab2e9ddd2b5bfad3c99ae3ee3",
+ "sha256": "79d5d78acf3333ccff159840d605e8dc12f55693ffedb91500e8674180bea14a",
  "annexes": {
-  "havre-pepiniere-v8.txt": "3b9aa67fbb801ab6db5a982519ce55839912c374c3e89bd2b814e536faf83216"
+  "havre-pepiniere-v8.txt": "2da86a9a8c57f8d27053585423480c076435efa1969e62b8f29e2270edbb6f7b"
  },
  "pres": {
   "havre-pres-helmia-v1.txt": "d8efd74a0387461ea8b60a9b824dcb440595b9ce878c5631ad5f415ddb07d9b5",

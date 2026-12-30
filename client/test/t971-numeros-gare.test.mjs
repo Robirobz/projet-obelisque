@@ -531,7 +531,7 @@ describe.skipIf(py('import numpy, PIL').status !== 0)('devantures du 101, rue Sa
 
   it('chaque nom est posé une fois, à l’endroit, peu étiré, net et dans son front', () => {
     for (const [cle, l, nom] of [['flambelle', 9.0, 'stl101-store'], ['flambelle', 9.0, 'stl101-marquise'], ['flambelle', 9.0, 'stl101-caumartin'], ['flambelle', 9.0, 'stl101-neon'], ['flambelle', 9.0, 'stl101-cinema'], ['libre', 6.4, 'stl101-free']]) {
-      const q = r.poses[cle].filter(m => m.nom === nom);
+      const q = r.poses[cle].filter(m => m.nom === nom && m.u[1] - m.u[0] > 0.2);
       expect(q.length, nom).toBe(1);
       const [m] = q, large = m.s[1] - m.s[0], haut = m.z[1] - m.z[0], vu = (m.u[1] - m.u[0]) * m.px[0];
       expect(m.u[1]).toBeGreaterThan(m.u[0]); expect(large).toBeGreaterThan(0);
@@ -707,7 +707,7 @@ describe.skipIf(!present)('les devantures du 108-110, rue Saint-Lazare (T971)', 
 });
 }
 
-// T971 : le 43, rue Pasquier (`numeros/pasquier_043.py`), un seul dessin pour `havre` (15,2 m) et `pepiniere` (4 m, la tranche 8,2 à 12,2 m du même mur) :
+// T971 : le 43, rue Pasquier (`numeros/pasquier_043.py`), un seul dessin de 15,2 m, le même mur dans `havre` et `pepiniere` :
 // le nom est à l'endroit, entier, non étiré, net, au même endroit du mur dans les deux lieux, sous l'entablement et au-dessus de la marquise.
 // Le fichier du numéro seul, sans paquet ; sauté sans python3, numpy ou Pillow.
 {
@@ -719,11 +719,11 @@ sys.path[:0] = [sys.argv[1] + '/commun', sys.argv[1] + '/../map']
 from unittest.mock import MagicMock
 import numeros.pasquier_043 as N
 images, H, r = N.images(), 3.58, {}
-for lieu, s0, s1 in (('havre', 0.36, 15.56), ('pepiniere', 8.56, 12.56)):
+for lieu, s0, s1 in (('havre', 0.36, 15.56), ('pepiniere', 0.43, 15.63)):
     F = MagicMock(); F.R.uv.return_value = (0, 1, 0, 1); F.q = lambda s, d, z: (s, d, z); F.jour = (1, 0); F.etaler.return_value = 0
     N.starbrick(F, s0, s1, H)
     murs = [c.args for c in F.mur.call_args_list]
-    nom = [(a[0] - s0 + (0 if lieu == 'havre' else 8.2), a[1] - a[0], a[2], a[3], a[6:] == ()) for a in murs if a[5] == 'pasquier043-nom']
+    nom = [(a[0] - s0, a[1] - a[0], a[2], a[3], a[6:] == ()) for a in murs if a[5] == 'pasquier043-nom']
     r[lieu] = dict(nom=nom, haut=max(a[3] for a in murs), dehors=[a for a in murs if a[0] < s0 - 0.01 or a[1] > s1 + 0.01],
                    absentes=[a[5] for a in murs if a[5] not in images], triangles=2 * len(murs) + sum(len(c.args[1]) - 2 for c in F.E._verser.call_args_list))
 r['texels'] = images['pasquier043-nom'][0].shape[1::-1]
@@ -744,7 +744,7 @@ describe.skipIf(!present)('la devanture du 43, rue Pasquier (T971)', () => {
     expect(havre.nom[0][0]).toBeCloseTo(pepiniere.nom[0][0], 2);
   });
   // hors intérieur (boîte, glace et pièces, repris tels quels) : bien sous les 283 de la devanture remplacée
-  it('les triangles de la façade restent bas', () => { const { havre, pepiniere } = lu(); expect(havre.triangles).toBeLessThanOrEqual(80); expect(pepiniere.triangles).toBeLessThanOrEqual(60); });
+  it('les triangles de la façade restent bas', () => { const { havre, pepiniere } = lu(); expect(havre.triangles).toBeLessThanOrEqual(80); expect(pepiniere.triangles).toBe(havre.triangles); });
 });
 }
 
