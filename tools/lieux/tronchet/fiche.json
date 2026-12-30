@@ -1789,6 +1789,40 @@
         "ny": 0.0025,
         "demi": 3.4,
         "haut": 3.85
+      },
+      {
+        "cle": "kuiten",
+        "metier": "vetements",
+        "version": 1,
+        "x": -14.3,
+        "y": 689.4,
+        "nx": 1.0,
+        "ny": 0.0,
+        "demi": 2.5,
+        "haut": 3.39
+      },
+      {
+        "cle": "cosy",
+        "metier": "vetements",
+        "version": 1,
+        "x": -14.3,
+        "y": 748.5,
+        "nx": 1.0,
+        "ny": 0.0,
+        "demi": 5.3,
+        "haut": 3.78
+      },
+      {
+        "cle": "village",
+        "metier": "cafe",
+        "version": 1,
+        "x": 14.4491,
+        "y": 794.95,
+        "nx": -0.999996,
+        "ny": 0.00285,
+        "demi": 3.75,
+        "haut": 3.37,
+        "devant": 2.9
       }
     ],
     "pres_coupe": {
@@ -1802,7 +1836,13 @@
       "fonds": [
         "tronchet-sol"
       ],
-      "cede": ["eglise", "magasins", "facade", "sol"], "bords": "glace"
+      "cede": [
+        "eglise",
+        "magasins",
+        "facade",
+        "sol"
+      ],
+      "bords": "glace"
     }
   },
   "catalogue": {
