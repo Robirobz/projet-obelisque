@@ -4,7 +4,6 @@
 // Le fichier de numéro peut être dans un autre arbre de travail : son dépôt donne alors la fiche, le relevé et le paquet du lieu.
 // Code de sortie : 0 tout va, 1 un défaut ou un plafond dépassé (l'image est écrite quand même), 2 l'aperçu n'a pas pu se faire.
 import { execFile, spawn } from 'node:child_process'; import crypto from 'node:crypto'; import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path'; import { fileURLToPath, pathToFileURL } from 'node:url'; import { promisify } from 'node:util';
-import { build } from 'esbuild';
 
 const CLIENT = path.dirname(path.dirname(fileURLToPath(import.meta.url))), DEPOT = path.dirname(CLIENT), CACHE = process.env.APERCU_CACHE || path.join(os.tmpdir(), 'obelisque-apercu'), t0 = Date.now();
 const stop = t => { console.error('aperçu : ' + t); process.exit(2); }, arg = process.argv.slice(2), O = { vue: [], photo: [], avant: [] }, libres = [];
@@ -15,6 +14,7 @@ for (let i = 0; i < arg.length; i++) {
   else if (['planche', 'sans-image', 'fermer'].includes(n)) O[n] = true;
   else stop(`option inconnue : --${n}`);
 }
+const { build } = await import('esbuild').catch(() => stop('rien n’est installé dans cet arbre : `npm run arbre -- <lieu>` depuis client/'));
 fs.mkdirSync(CACHE, { recursive: true, mode: 0o700 });
 const lister = d => fs.readdirSync(d, { withFileTypes: true }).sort((a, b) => (a.name < b.name ? -1 : 1)).flatMap(e => (e.isDirectory() ? lister(path.join(d, e.name)) : /\.(ts|mjs)$/.test(e.name) ? [path.join(d, e.name)] : []));
 /** Le serveur appartient à une version du code du jeu : deux arbres qui ne diffèrent que par leurs numéros partagent le même. */

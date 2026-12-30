@@ -39,6 +39,9 @@ describe('T1040 : la place dans le lieu bâti', () => {
     const etroite = de(10, 14); expect(etroite.mur).toBe(0); expect(etroite.reste).toBeGreaterThan(1.7); expect(etroite.reste).toBeLessThan(2.1);
     expect(de(10, 14, [[...BOITE.slice(0, 6), 14, 16, 4, 0]]).reste).toBe(0); expect(de(20, 26).mur).toBeGreaterThan(5);
   });
+  it('T1043 : la corniche qui court sur tout le front reste, le relief de l’ancienne devanture part', () => {
+    const r = preparer(maille('x-mobilier1', [[0, 30, 3.8, 4.1, 0.3], [9.9, 16.1, 3.6, 3.8, 0.2]]), [BOITE]); expect(r.otes).toBe(2); expect([...r.idx]).toEqual([0, 1, 2, 0, 2, 3]);
+  });
   it('l’ancienne devanture part, celle d’à côté et le mur restent ; une place neuve est ouverte au mètre près', () => {
     const b = maille('x-boutiques-soleil', [[10, 16, 0, 4, 0.05], [16.2, 20, 0, 4, 0.05]]), r = preparer(b, [BOITE]); expect(r.otes).toBe(2); expect(r.idx.length).toBe(6); expect(preparer(lieu.mailles[0], [BOITE])).toBeNull();
     const q = preparer(lieu.mailles[0], [BOITE], [[...BOITE.slice(0, 6), 20, 26, 4, 0]]), P = q.att.position.a; let aire = 0, dedans = 0;
