@@ -31,12 +31,14 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 | T823 | `colonnade`: Colonnade, place du Louvre | review | builder | v10, en jeu ; relecture en cours ; reste porte sud ; image et iPhone non mesurés : `docs/lieux/colonnade.md` |
 | T788 | Raccord 1, place et `bourbon` : ouvert et relu ; corrections faites (caméra aux grilles, bassin, haie ouest), paquet v10 | review | builder-visual | Reste : `esplanade`, `invalides`. iPhone et rendu non vérifiés. `docs/lieux/bourbon.md` |
 | T783, T785, T787 | **Concorde → Invalides** : `docs/details-{bourbon,esplanade,invalides}.md` | review | builder-visual | |
-| T856–T860, T865–T872 | **Treize piétons mémorables** (propriétaire, 29 déc.) ; état, ordre, réserves : `docs/personnages-memorables.md` | doing | | |
 | T800–T806 | **Grands Boulevards, Opéra to République** (owner, 29 Dec): seven chained places, drafts done; state, order and backlog (B1200–B1218): `docs/lieux/grands-boulevards.md` | doing | | |
 | T900 | **Rue Tronchet en haute définition** (propriétaire, 29 déc.), lot 1 : Café Madeleine, Michel Croizel, Saint Jamais | review | builder-devanture | `tronchet` v26. Non faits : rendu, temps d'image, iPhone. `devantures-hd.md` |
 | T901 | Rue Tronchet HD, lot 2 : Centrale d'Optique, Pierre Cuvex, Caramel | doing | builder-devanture | Après T900. Réserve B1324–B1327 ; puis lots suivants par trois |
 | T846, T847 | `capucines` shops check; `montmartre` drawing 1 | doing | builder | B1222–B1225 |
 | B1160 | Grand Prix, review of PR #349 | review | builder | Merged; not seen on iPhone; detail: `PLAN-archive.md`, `PROGRESS.md` |
+| T891 | B1261: `elysees` and `georgev` removed hidden faces with their own eyes only; redone with the neighbours' eyes | review | builder-visual | Both had the defect, small at the game camera: a full-height slit (6–7 px of 633) from `rondpoint`, a slit of sky (4 px) from `elysees`. `style.caches.vus_de` + `epreuve`: packs v15 and v14, 0 missing triangle over 8 px from the neighbours (30, 8, 7, 7 before). 58,643 and 54,364 triangles, calls unchanged. Test `t891-voisins`. `rondpoint`, `etoile` not rebuilt (+1, +7 far triangles). Not checked: iPhone, night, rendering suites |
+| T890 | B1260: `opera`'s far view of rue La Fayette dates from `fayette` v16: rebuild to follow v17, compare | review | builder-visual | `opera` v16: only that view changes, +1,316 triangles, +7,680 bytes, still 40 calls. Also removed: a stray wall through the shop front at the corner of rue Halévy (`fayette` closed). Elsewhere almost no visible change; from place de l'Opéra itself the view is not drawn. Not verified: frame time, night, iPhone. Left: B1310, B1311 |
+| T892 | B1261: same check for `pepiniere` | review | builder-visual | Defect confirmed, small: sky through a barracks wall seen from `augustin` and roof sides seen from `havre`. v17 draws all but 4 of the 1,914 culled triangles: 50,530 in the pack (48,642), 55,405 at worst of 60,000, 38 calls of 40, 1,628,940 bytes. `havre-pepiniere` v8 rebuilt. Test `t892-pepiniere`, red on v16. Not done: frame time, night, iPhone |
 | T740 | `paix`: the other façades | todo | builder-visual | Textures full (`docs/lieux/paix.md`) |
 | B912 | (T594) Basin rims block three faces | todo | | Owner's choice |
 | B1005 | Place Vendôme, what is left: `docs/lieux/vendome.md` | todo | | Owner decides |
@@ -336,8 +338,13 @@ Owner, 23 Dec: everything about multiplayer and the server deployment is for lat
 | B1294 | (T823) `colonnade`: the car-park ramp in the square and its black railing (1.3 m) are not drawn | todo |
 | B1227 | (T823) `colonnade`: isolated bright, red or cyan pixels on façades at 2x, cause not found (full text: `PLAN-archive.md`) | todo |
 | B1288 | (T826) `caches.py`: relever un modèle ajouré | todo |
-| B1320 | (T900) HD floors at z 0.10 can mix with the street ground, fascias under awnings mirror the sky: `tronchet` fixed, other HD addresses to check (full text: `PLAN-archive.md`) | todo |
 | B1332 | T826 shop sheet: 2 calls, 1.7 MiB | todo |
 | B1380 | T826 square: lawns, fountain rim | todo |
+| B1312 | (T891) `elysees`: two beige plates hang in the sky between the buildings at (-1017; -48) and (-999; -53), z 13 (`elysees-pierre-a`), seen from (-980; -61) heading 162° | todo |
+| B1313 | (T891) `rondpoint`: large bare grey back wall (`rondpoint-murs-dos-b`) at the `elysees` gate, north side, seen from (-962; 30) heading 173° | todo |
+| B1314 | (T892) `caches.py` with `vus_de` still culls walls hidden only by the place's own closed ends (`coupes`), undrawn once that gate is open: judge each gate state; recheck the other places with a `caches.txt` | todo |
+| B1310 | (T890) `opera`'s far view of rue La Fayette still runs within 1.2 m of `opera`'s own fronts north of the crossroads (408–472 ; 1160–1208): duplicate to drop with `ecarter`? | todo |
+| B1311 | (T890) `lieu.py opera --releve` fails (`releve_de: haussmann` has no `osm_bbox`); `tools/map/releves.py haussmann --dossier tools/map/data --fetch` works | todo |
+| B1320 | (T900) HD floors at z 0.10 can mix with the street ground that runs under the buildings: fixed in `tronchet` (floor raised 12 mm), not checked at the other HD addresses; also the varnished fascia under an awning mirrors the sky (matt in `tronchet`), other awning shops not looked at | todo |
 | B1261 | (T855) Same trap, not checked: `elysees`, `georgev` and `pepiniere` removed hidden faces with their own eyes only, though their neighbours see them; redo their `caches.txt` with `vus_de` | todo |
 | B1260 | (T854) `opera`'s far view of rue La Fayette dates from `fayette` v16: rebuild `opera` to follow v17 (+1,808 triangles, +10 KB) and compare | todo |
