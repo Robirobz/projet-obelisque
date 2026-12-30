@@ -1,6 +1,6 @@
 {
  "paquet": {
-  "version": 7,
+  "version": 8,
   "constructeur": "brouillon",
   "releve": {
    "bbox": [
@@ -2479,16 +2479,6 @@
      ]
     ],
     "lignes": {
-     "z-seine": [
-      [
-       1070.0,
-       -178.0
-      ],
-      [
-       1083.0,
-       -300.0
-      ]
-     ],
      "z-sol": [
       [
        1137,
@@ -2514,7 +2504,13 @@
      "z-peinture",
      "z-verre",
      "z-institut"
-    ]
+    ],
+    "colonnes": {
+     "z-seine": 1076.0
+    },
+    "eau": {
+     "z-seine": "t38-seine"
+    }
    },
    "barriere": [
     -18.4,
@@ -2532,8 +2528,30 @@
       13.0
      ]
     }
+   ],
+   "sans_potelets": [
+    [
+     -6.8,
+     261.7,
+     0.8
+    ],
+    [
+     -7.7,
+     269.3,
+     0.8
+    ],
+    [
+     -8.7,
+     277.0,
+     0.8
+    ],
+    [
+     -9.6,
+     284.6,
+     0.8
+    ]
    ]
   }
  },
- "sha256": "df7f8913abef257f3e87ca93ec3cb32a631623c174f73a6392b456e94c3bc0d7"
+ "sha256": "6e06df69130b9cc031f7c7cdcdd5752e2669dd63d4c9bf57fab85974dd648c2b"
 }

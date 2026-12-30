@@ -18,7 +18,7 @@ import { look } from '../input';
 import { cadreAuto, suivreVite, cadrePied, cam, car as carCfg, foot } from '../tuning';
 import { net } from '../net';
 import { conducteurCirculation, conducteurPartagee } from '../cars-conducteur';
-import { COIN_MAX_S } from '@shared/traffic';
+import { COIN_MAX_S, voieDe } from '@shared/traffic';
 import { fonduBout } from '../cars-bouts';
 import { ai, AI_N, aiColor, aiModel, allCarStates, balloonFx, balloons, camera, cars, carSrc, coins, concertView, crepes, crepeView, fleet, fleetColors, fleetModels, fx, goals, meBody, minds, parked, PED_N, peds, pedSt, people, renderer, scene, shown, SLOT_ME, SLOT_PED, tagMarker, vie, walker, world, wPrev, pedVus, specShown, ambShown, me, myProfile } from './monde';
 import { peindreGarees } from './garees';
@@ -46,6 +46,8 @@ import { remotes } from './reseau';
 import { posee } from './poses';
 import { eclaircirPromeneurs, concertClock, someoneNear } from './foule';
 import { mainsSelfie, poseEmote, renderEmotes } from './emoticones';
+import { poseCaractere, renderAllures } from './allures';
+import { noteCamera, sortie } from './caracteres';
 import { cameraSelfie, oublierSelfie } from './selfie';
 import { cameraLecture, oublierLecture } from './feuilles';
 import { poseActions } from './actions';
@@ -279,7 +281,7 @@ export function render(alpha: number, dt: number): void {
     const o = c.pose, z0 = o.z0 ?? o.z, p0 = o.p0 ?? o.p; fleet.tour(i, z0 + (o.z - z0) * alpha, p0 + (o.p - p0) * alpha, o.l, o.r ?? 0);
   });
   for (let i = 0; i < parked.length; i++) { const k = cars.length + AI_N + i; fleet.set(k, parked[i].x, parked[i].y, parked[i].h, 0); fleet.fond(k, partAuto(parked[i].x, parked[i].y)); if (parked[i].vide) fleet.fond(k, 0); }
-  for (let i = 0; i < AI_N; i++) { fleet.set(cars.length + i, ai[i].st.x, ai[i].st.y, ai[i].st.h); fleet.fond(cars.length + i, fonduBout(ai[i].lane, ai[i].s, ai[i].wait < COIN_MAX_S ? ai[i].v : Infinity) * partAuto(ai[i].st.x, ai[i].st.y)); if (enGp()) fleet.fond(cars.length + i, 1); fleetColors[cars.length + i] = aiColor(i, ai[i].gen);
+  for (let i = 0; i < AI_N; i++) { fleet.set(cars.length + i, ai[i].st.x, ai[i].st.y, ai[i].st.h); fleet.fond(cars.length + i, fonduBout(ai[i].lane, ai[i].s, ai[i].wait < COIN_MAX_S ? ai[i].v : Infinity, voieDe(ai[i])) * partAuto(ai[i].st.x, ai[i].st.y)); if (enGp()) fleet.fond(cars.length + i, 1); fleetColors[cars.length + i] = aiColor(i, ai[i].gen);
     fleet.conduit(cars.length + i, conducteurCirculation(i, ai[i], chocsDe(cars.length + i), battue(cars.length + i))); }
   for (let j = CAR_SPAWNS.length; j < cars.length; j++) if (carSrc[j] >= 0) { const k = Math.floor(carSrc[j] / 1000); fleetModels[j] = aiModel(k); fleetColors[j] = aiColor(k, carSrc[j] % 1000); }
   peindreGarees();
@@ -294,7 +296,7 @@ export function render(alpha: number, dt: number): void {
   eclaircirPromeneurs(dt);
   for (let i = 0; i < PED_N; i++) {
     // T193 : vu d'une zone, le promeneur trop loin pour être lu s'enfonce puis n'est plus dessiné (zones/recul.ts)
-    const p = peds[i], kl = shown(i) ? fonduPersonne(hypot(p.st.x - camera.position.x, p.st.y + camera.position.z)) : 0; if (kl <= 0 || (truckFloor(p.st.x, p.st.y) > 0 && emporte(p.st.x, p.st.y, truckFloor(p.st.x, p.st.y)))) { people.hide(SLOT_PED + i); continue; }
+    const p = peds[i], kl = shown(i) ? fonduPersonne(hypot(p.st.x - camera.position.x, p.st.y + camera.position.z)) * sortie(i) : 0; if (kl <= 0 || (truckFloor(p.st.x, p.st.y) > 0 && emporte(p.st.x, p.st.y, truckFloor(p.st.x, p.st.y)))) { people.hide(SLOT_PED + i); continue; }
     const an = pedAct[i] >= 0 ? actOf(pedAct[i], pedActT[i]) : null; if (!an) pedAct[i] = -1;
     // file du camion (T26) : ceux qui attendent et le vendeur forment un groupe dont seuls les plus proches sont détaillés (people.ts, CROWD_NEAR)
     const queued = i === VENDOR || (crepes.arr[i] >= 0 && crepes.line.includes(i));
@@ -311,6 +313,7 @@ export function render(alpha: number, dt: number): void {
     q.angry = angry(minds[i]); q.smile = (minds[i].fr > 0 || sf === 2 || hd !== 0) && !angry(minds[i]); q.crowd = queued; q.hold = crepes.hold[i] > 0;
     q.sert = i === pren || (i === VENDOR && serviceTendu(crepes) > 0); q.selfie = sf; q.huddle = hd; q.parle = parle;
     if (danse) { const t = concertClock() / BAR + (i % 3 === 0 ? i * 0.37 : i % 3 === 1 ? (i % 4) / 4 : (i % 2) / 2); q.loop = i % 3; q.loopT = t - Math.floor(t); }
+    poseCaractere(i, q);
     people.pose(SLOT_PED + i, poseRasseoir(i, poseLever(i, poseEmote(PEDK(i), SLOT_PED + i, poseGlisse(i, duoPose(i, q))))), nowMs / 1000);
   }
   if (mode === 'car') { if (enNoel()) poseScooter(vueS.x, vueS.y, vueS.h, cars[driving].roll); else people.hide(SLOT_ME); }
@@ -395,9 +398,10 @@ export function render(alpha: number, dt: number): void {
   imageVieZone(camera, dt);
   { const a = mode === 'foot' ? alpha : 1; renderTrotts(wPrev.x + (walker.x - wPrev.x) * a, wPrev.y + (walker.y - wPrev.y) * a, lerpAngle(wPrev.h, walker.h, a)); }
   concertView.update(concertClock(), camera, specShown, nowMs / 1000, ambShown); vie.update(nowMs / 1000, camera, mode === 'car' ? cars[driving].s : walker, ai, someoneNear, mode === 'car');
-  renderBattes(); renderNoel(mode === 'car'); mainsSelfie.length = 0; void top; renderEmotes(); people.commit(camera.position.x, camera.position.z, camera);   // bulles placées avec la caméra de cette image
+  renderAllures(dt); renderBattes(); renderNoel(mode === 'car'); mainsSelfie.length = 0; void top; renderEmotes(); people.commit(camera.position.x, camera.position.z, camera);   // bulles placées avec la caméra de cette image
   if (enNoel()) { imagePatinoire(nowMs / 1000); majNoel(nowMs / 1000, camera); }
   cadrerZones();   // T706 : après la caméra, avant le tracé
+  noteCamera(camera.matrixWorld.elements);
   // T263 : rien ne cache le joueur (decor/devant.ts) ; caméra posée et tournée, juste avant le tracé
   regarderDevant(camera, dt, renderer.domElement.width, renderer.domElement.height); jumeler(renderer, camera, scene);
   renderer.render(scene, camera);

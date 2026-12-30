@@ -51,6 +51,7 @@ Relevé du 26 décembre 2026. Bâtis : rue Tronchet (T553, `tronchet.md`), rue d
 | Kangourou Kids | Kangourous Kids | Pointcode | Pontcode | City-Locker | City-Looker |
 | Paris Story | Paris Storia | Vivre Mobile | Vivre Immobile | René Pierre | René Pierrot |
 | Bulles en tête | Billes en tête |   |   |   |   |
+| Relay | Relai |   |   |   |   |
 
 ### Mode et lingerie
 | Réel | Jeu | Réel | Jeu | Réel | Jeu |
@@ -907,6 +908,22 @@ OpenStreetMap par OpenCities (dates du 13 mai 2025 au 6 novembre 2026, plusieurs
 | rue du Cloître (2599 ; -283) | souvenirs | AMR Souvenirs | AMR Souvenirs (réel) |
 | rue du Cloître (2623 ; -283) | souvenirs | Paris Forever | Paris Forever (réel) |
 | rue du Cloître (2632 ; -283) | pâtisserie | Flan de Notre-Dame | Flan de Notre-Dame (réel) |
+
+## Esplanade des Invalides (`esplanade`, T784, 29 déc.) : trois devantures ordinaires (T785), sans nom
+
+OpenStreetMap (ODbL), aspects vus sur Panoramax ; rue de Constantine sans commerce relevé. Divellec (18 rue Fabert, photo de 2021) est noté fermé ou vacant : ne pas le dessiner.
+
+| Nom réel | Nom du jeu | Où (u ; v) | Source |
+|---|---|---|---|
+| Le Nusa | Le Nusa (réel) | 370 ; −137, 36 rue Fabert, clef `nusa` | OSM 2026-09, confirmé par `qui_est_la.py` ; dessiné |
+| Sandwicherie | Sandwicherie (métier) | 424 ; −137, 40 bis rue Fabert, clef `sandwicherie` | OSM 2026-08, confirmé par `qui_est_la.py` ; dessinée |
+| La calèche dorée | La calèche dorée (réel) | 214 ; 84, kiosque | OSM 2026-11 ; dessiné (`esplanade_decor.py`) |
+| Le Transit | Le Transit (réel) | 123 ; 100, aérogare | OSM sans date |
+| Bonne journée | Bonne journée (réel) | 10 ; 44, gare | OSM sans date |
+| Relay | Relai | 32 ; 58 et 158 ; 49, gare | OSM sans date |
+| Guichet Transilien | Guichet (métier) | 43 à 49 ; 51 à 73, gare | OSM sans date |
+
+À confirmer avant de dessiner : les quatre noms sans date (peut-être en sous-sol, dans la gare). Speedy (368 ; 98, OSM) : garage sans devanture attendue, non dessiné.
 
 ## montmartre (T801, premier brouillon) : relevé seul, rien de dessiné
 
