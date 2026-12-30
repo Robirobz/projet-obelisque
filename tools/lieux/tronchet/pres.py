@@ -240,7 +240,7 @@ def madeleine(a, b):
     for s, k in ((0.35, 3), (11.65, 8)): haie(A, s, 0.12, 1.28, k)
     CA.poser(A, [('flat-white', RANGS[1] - 0.12, 0.8, SOL + 0.755, 20), ('journal', RANGS[1] + 0.12, 0.72, SOL + 0.755, 12), ('journal', RANGS[3] - 0.08, 0.78, SOL + 0.755, -20)])
     A.part = 'papiers'; E.affiche(A, 'carte', 4.78, 1.3, 0.36, 0.396); E.pied(A, 0, A.L)
-    return A
+    return a_lombre(A)
 
 
 # ---------------------------------------------------------------- Michel Croizel
@@ -263,7 +263,7 @@ def croizel(a, b):
     facade(A, ((0.2, 3.65), (5.15, 8.6)), (3.75, 5.05), 0.42, 2.55, (3.21, 3.3), imposte=2.12)
     store(A, 1.2, 3.31, 3.19, 0.44, (0.1, 1.95, 3.7, 5.1, 6.9, 8.7), 18, l)
     A.part = 'papiers'; E.affiche(A, 'maison', 4.42, 1.22, 0.42, 0.385, -0.035); E.pied(A, 0, A.L)
-    return A
+    return a_lombre(A)
 
 
 # ---------------------------------------------------------------- Saint Jamais
@@ -302,7 +302,7 @@ def jamais(a, b):
     facade(A, ((0.2, 3.75), (5.25, 8.8)), (3.85, 5.15), 0.42, 3.04, (3.72, 3.81))
     store(A, 1.2, 3.68, 3.232, 0.442, (0.1, 2.0, 3.8, 5.2, 7.0, 8.9), 18, l)
     A.part = 'papiers'; E.affiche(A, 'papier', 4.6, 1.22, 0.36, 0.396, -0.035); E.pied(A, 0, A.L)
-    return A
+    return a_lombre(A)
 
 
 
@@ -325,7 +325,7 @@ def centrale(a, b):
     salle(A, OP.salle, etals=baies, style='lunetier', depart=0.6); OP.poser(A, debout(GARNI_CENTRALE))
     facade(A, baies, porte, 0.42, 3.04, (3.72, 3.81), caissons=1, meneaux=1); enseigne(A, 'belleroche', 0.19, 3.04); drapeau(A, 'dr-besicles', 0.32)
     A.part = 'papiers'; E.affiche(A, 'papier', 2.18, 1.22, 0.4, 0.4, -0.035); E.pied(A, 0, A.L)
-    return A
+    return a_lombre(A)
 
 
 # ---------------------------------------------------------------- Pierre Cuvex
@@ -409,7 +409,7 @@ def kuiten(a, b):
     salle(A, VE.salle, ('chemises', 'niches'), sol='chene', mur='c-sable', meuble='chene'); [estrade(A, x - 0.28 * (x < 1), y + 0.28 * (y > 4), ZK, 'chene') for x, y in baies]; teintes(A, TEINTES_KUITEN); VE.poser(A, debout(GARNI_KUITEN))
     facade_pierre(A, baies, porte, ZK, 2.54, (3.22, 3.31)); enseigne(A, 'kujtali', 0.435, 2.54, francs='N')
     A.part = 'papiers'; E.affiche(A, 'papier', 2.52, 1.2, 0.36, 0.396, -0.035); E.pied(A, 0, A.L)
-    return A
+    return a_lombre(A)
 
 
 # ---------------------------------------------------------------- Cosy
@@ -435,7 +435,7 @@ def cosy(a, b):
     salle(A, VE.salle, (None, None, 'costumes', None, 'robes'), sol='c-sable', mur='c-laque', meuble='c-laque'); [estrade(A, x - 0.28 * (x < 1), y + 0.28 * (y > 9), ZC, 'c-gris') for x, y in baies]; teintes(A, TEINTES_COSY); VE.poser(A, debout(GARNI_COSY))
     facade_pierre(A, baies, porte, ZC, 2.94, (3.62, 3.71), meneaux=2, imposte=2.2); enseigne(A, 'kozeme', 0.408, 2.94)
     A.part = 'papiers'; E.affiche(A, 'papier', 5.32, 1.2, 0.32, 0.352, -0.035); E.pied(A, 0, A.L)
-    return A
+    return a_lombre(A)
 
 
 # ---------------------------------------------------------------- Village Madeleine

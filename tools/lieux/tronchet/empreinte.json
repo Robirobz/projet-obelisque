@@ -1737,7 +1737,7 @@
    {
     "cle": "croizel",
     "metier": "chocolatier",
-    "version": 2,
+    "version": 3,
     "x": -14.3,
     "y": 696.8,
     "nx": 1,
@@ -1748,7 +1748,7 @@
    {
     "cle": "jamais",
     "metier": "vetements",
-    "version": 2,
+    "version": 3,
     "x": -14.3,
     "y": 706.3,
     "nx": 1,
@@ -1759,7 +1759,7 @@
    {
     "cle": "centrale",
     "metier": "opticien",
-    "version": 1,
+    "version": 2,
     "x": -14.3,
     "y": 713.35,
     "nx": 1,
@@ -1951,17 +1951,17 @@
    "octets_en_plus": 51200
   }
  },
- "sha256": "9e982d32c72865b6e52f7a3d45c40c72ae8e53430b0de63bc168c71bbc47b8d1",
+ "sha256": "694358978efd665ad20ecd14a31562de19199c3848c57af4fa3e7f70addacafe",
  "annexes": {
   "tronchet-mathurins-v4.txt": "a005358026d32158302187372011ecd0f1135f5953665ed281364e29538d2d04",
   "tronchet-vignon-v5.txt": "551863c963a35ca00b53958326a61e3e9b7c9713e2331bf5c95ee4ebc86152a0",
   "tronchet-vignon-vignon-v3.txt": "171c70321e05226860da3758cd09125064f4fc1abca81c05a7fd74808bc27c03"
  },
  "pres": {
-  "tronchet-pres-madeleine-v3.txt": "a145b8db8198f278e8ac4b090d5d1dd05b32febf3d9785b56952b6b6ab224329",
-  "tronchet-pres-croizel-v2.txt": "46857a3e75aa6f382147988dc3015c2f45074a8355a4e3b8030404f9c449c8b8",
-  "tronchet-pres-jamais-v2.txt": "602d31eb9dea7f110e3abaad9212ef62d00b908146d84f0ead4120dc03c0818b",
-  "tronchet-pres-centrale-v1.txt": "28cc6572ef7d3f9de3c40d6435c390e47c45b365765abd6fbfb9b3a8c027ce65",
+  "tronchet-pres-madeleine-v3.txt": "40391555933d181ec0877673483ba4f18ad6f98fd069a20646e34fa04ac00aeb",
+  "tronchet-pres-croizel-v3.txt": "46a86abca2d297fb30353b31a6736f3e7622d147472d69367214b3c5fa23fa9d",
+  "tronchet-pres-jamais-v3.txt": "6097867de22f99c5f56ebfa0800758bf6c3247b06636754846786d482b71b3b6",
+  "tronchet-pres-centrale-v2.txt": "71499d7d9be8478ed4e7952408c48307e955abc610f134646740f215ff17dab8",
   "tronchet-pres-cuvex-v1.txt": "3c6cd330d7e36913c926b7455d84f37afc0dc7f3ef142959a89e68fddac9339f",
   "tronchet-pres-caramel-v1.txt": "906a431a524ab612446edd100f89dcf5fef0b79d8ca6fae58e0f4dd723b6ad74",
   "tronchet-pres-kuiten-v2.txt": "14a11c7e232cae22ed0d892d5e9b825f3d00c9d81fa8871b39bfa2007d1c325c",

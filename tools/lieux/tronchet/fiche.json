@@ -1739,7 +1739,7 @@
       {
         "cle": "croizel",
         "metier": "chocolatier",
-        "version": 2,
+        "version": 3,
         "x": -14.3,
         "y": 696.8,
         "nx": 1,
@@ -1750,7 +1750,7 @@
       {
         "cle": "jamais",
         "metier": "vetements",
-        "version": 2,
+        "version": 3,
         "x": -14.3,
         "y": 706.3,
         "nx": 1,
@@ -1761,7 +1761,7 @@
       {
         "cle": "centrale",
         "metier": "opticien",
-        "version": 1,
+        "version": 2,
         "x": -14.3,
         "y": 713.35,
         "nx": 1,

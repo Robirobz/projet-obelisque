@@ -40,9 +40,9 @@ describe('T971 : Le Week-end, Rubber D, Arthus', () => {
   it.skipIf(special('tourmaline'))('Rubber D : quatre tringles de bracelets à changer, de part et d\'autre de la montre', () => {
     for (const s of [0.42, 1.2]) for (const z of [1.52, 2.02]) expect(dans('tourmaline', s - 0.2, s + 0.2, -0.6, -0.36, z - 0.24, z + 0.03).length, `${s} ${z}`).toBeGreaterThan(120);
   });
-  it('côté ombre, rien du paquet n\'est tourné vers le soleil', () => {
+  it('côté ombre, rien du paquet n\'est tourné vers le soleil, ni ici ni chez les six premières du même trottoir (B1451)', () => {
     const VERS = [-0.793, 0.507, 0.336];
-    for (const cle of CLES) { let max = -1, n = 0; for (const m of ici[cle].q.mailles) { const a = m.att.normal?.a; if (!a) continue; for (let i = 0; i < a.length; i += 3) { n++; max = Math.max(max, (a[i] * VERS[0] + a[i + 1] * VERS[1] + a[i + 2] * VERS[2]) / Math.hypot(a[i], a[i + 1], a[i + 2])); } } expect(n, cle).toBeGreaterThan(1000); expect(max, cle).toBeLessThan(0.02); }
+    for (const cle of [...CLES, 'madeleine', 'croizel', 'jamais', 'centrale', 'kuiten', 'cosy']) { let max = -1, n = 0; for (const m of ici[cle].q.mailles) { const a = m.att.normal?.a; if (!a) continue; for (let i = 0; i < a.length; i += 3) { n++; max = Math.max(max, (a[i] * VERS[0] + a[i + 1] * VERS[1] + a[i + 2] * VERS[2]) / Math.hypot(a[i], a[i + 1], a[i + 2])); } } expect(n, cle).toBeGreaterThan(1000); expect(max, cle).toBeLessThan(0.02); }
   });
   it.skipIf(special('artus'))('Arthus : neuf caleçons sur la corde de la grande glace, un dans la petite', () => {
     const L = dans('artus', 2.6, 7.5, -0.8, -0.45, 1.55, 2.2), pris = new Set(L.flat().map(x => Math.floor((x[0] - 2.72) / 0.512))); expect(L.length).toBeGreaterThan(850); for (let i = 0; i < 9; i++) expect(pris.has(i), `${i}`).toBe(true);
