@@ -27,7 +27,7 @@ Ordre par lieu : volumes et sol, commerces recoupés, façades, devantures (un n
 | B1420 | `montmartre`: the Opéra-Comique has only its two side walls (T927), upper parts guessed: re-read them on better-lit photos; draw the front on place Boieldieu if that square ever becomes playable |
 | B1421 | `pignons.degager` pierces any bare wall triangle above 6 m² as if it were a gable: let a piece declare its walls instead of cutting them into small panels (T927) |
 | B1412 | fait (T935 to T938, `montmartre` v6): the shops of 15, 18 and 23 bd Montmartre have their own fronts |
-| B1422 | `capucines`: near the gate with `garnier`, surveyed plane trees stand at the edge of the outer lane (d = -8.4); the three parked cars there are gone since v10 (T940) |
+| B1422 | `capucines`: three parked cars removed near the gate with `garnier` (T940); surveyed plane trees still stand at the edge of the outer lane (d = -8.4) |
 | B1423 | fait (T938, `montmartre` v6): the wall of 16 bd Montmartre now starts at the top of the shop front, no sky above the blue awning |
 | B1430 | `montmartre` v6 (already in v5): same hole at 2 bd Haussmann, 0.4 m of sky between the shop front `mhau2-bazar` (top at about 3.7 m) and the wall above (from 4.16 m). Same cause as B1423: `haussmann` in `notables_montmartre_est.py` takes `H_VIT` instead of the height of the shop in `FA.vides` |
 | B1225 | `_barrer` puts no barrier within 4.5 m of the gate line, even far from the gate (worked around with bollards in `montmartre`) |
