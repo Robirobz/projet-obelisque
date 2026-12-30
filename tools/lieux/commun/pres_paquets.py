@@ -141,8 +141,11 @@ def couper(nom, fiche, doc, binaire, chemin):
     """Range à la fin des maillages du lieu, sous `pres/<cle>`, ce que chaque devanture proche remplace. Garde les coupes des annexes ; relancer refait la même. Écrit `chemin`, laisse `doc`."""
     regle = fiche['paquet']['pres_coupe']; prof = charger(nom).PROF; autos = pres_auto.releve(nom) if any(p.get('auto') for p in fiche['paquet']['pres']) else {}; doc = json.loads(json.dumps(doc))
     neufs, avant = {}, sum(m['tri'] for m in doc['mailles'])
+    salles = [('pres/' + c, r) for c, r in pres_auto.pieces(nom, {p['cle']: autos[p['cle']] for p in fiche['paquet']['pres'] if p.get('auto')}).items()]
     for m in doc['mailles']:
-        if m['nom'] not in regle['entiers'] + regle['tailles'] + regle['fonds']: continue
+        if m['nom'] not in regle['entiers'] + regle['tailles'] + regle['fonds']:
+            if autos and m in pres_auto.dessinees(doc) and (x := pres_auto.ouvrir_maille(m, binaire, salles)): neufs[m['nom']] = x      # B1477 : un lointain du lieu, qui traverse une pièce posée toute seule
+            continue
         pl, size = bool(m.get('plans')), 4 if m['u32'] else 2
         A = {k: AN.tableau(binaire, o, n, '<f4', 4 * c if pl else 0).reshape(-1, c) for k, (o, n, c) in m['att'].items()}; idx = AN.tableau(binaire, *m['idx'], '<u%d' % size, size if pl else 0).astype(int).reshape(-1, 3)
         bouts, o = [], len(idx) - sum(n for _, n in m.get('coupes', [])); tete = [idx[:o]]
@@ -184,6 +187,7 @@ def construire(nom, paquets=True, refaire=(), accepter=False):
         for n in noms: fiches.verifier_versions(n)                                # avant d'écrire quoi que ce soit
         m = {n: metier(n) for n in noms}; [paquet(nom, p, recettes, m) for p in l]
     f = fiches.nom_paquet(nom, fiche); ici = paquet_du_lieu(nom, fiche); doc, b = avant_photos.lire(nom, ici)      # T758 : toujours depuis le lieu d'avant ses photos (B1161)
+    doc, b, _ = pres_auto.ouvrir_chez(nom, doc, b)      # B1477 : ses murs cachés qui traversent une boutique d'un voisin
     with tempfile.TemporaryDirectory() as d:
         coupe, neuf = (os.path.join(d, x) for x in ('coupe.txt', 'neuf.txt')); couper(nom, fiche, doc, b, coupe)
         if simple_pres.peindre(nom, fiche, coupe, ici, neuf, sum(m['tri'] for m in doc['mailles'])): octets = avant_photos.noter(nom, doc, b, neuf); print('%s : lieu d\'avant les photos gardé, %d octets' % (nom, octets))

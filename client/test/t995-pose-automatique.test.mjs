@@ -44,6 +44,30 @@ describe('T995 : pose automatique des intérieurs', () => {
       }
     }
   });
+  it('B1477 : aucun mur caché, d\'ici ou d\'un voisin, ne traverse une pièce posée ; le voisin le reprend quand le lieu est fermé', async () => {
+    // Des segments tirés dans la pièce, de la vitrine au fond et d'un bout à l'autre, contre tout ce que les lieux dessinent encore quand la boutique est montrée.
+    const S = CAS.flatMap(([nom, z, p]) => { const L = 2 * p.demi, h = Math.min(2.95, p.haut) - 0.1, l = []; for (const e of [0.5, 1.4, h - 0.01]) { for (let s = 0.35; s < L - 0.3; s += 0.4) l.push([[s, -0.35, e], [0, -2.35, 0], true]); for (const d of [-0.45, -1, -1.7, -2.4]) l.push([[0.35, d, e], [L - 0.7, 0, 0], false]); } return [{ nom, z, p, L, l }]; });
+    const croix = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], point = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], moins = (a, b) => a.map((x, i) => x - b[i]), gris = [], rendus = [];
+    for (const z of ZONES) {
+      if (!fs.existsSync(new URL(`../public/zones/${nomPaquet(z)}`, import.meta.url))) continue;
+      const paq = await lire(z), sols = new Set(paq.mats.filter(m => m.base === 'sol').map(m => m.nom));
+      for (const c of S) {
+        const regle = z === c.z ? Object.values(JSON.parse(fs.readFileSync(new URL(`../../tools/lieux/${z.nom}/fiche.json`, import.meta.url), 'utf8')).paquet.pres_coupe).flat() : [];
+        for (const m of paq.mailles) {
+          if (m.modele || sols.has(m.mat) || regle.includes(m.nom) || !(m.att.position?.a.length >= 9)) continue;
+          const P = m.att.position.a, cles = []; let o = m.idx.length / 3 - (m.coupes ?? []).reduce((k, b) => k + b[1], 0); for (const [k, q] of m.coupes ?? []) { cles.push([o, o + q, k]); o += q; }
+          for (let i = 0; i < m.idx.length; i += 3) {
+            const q = [0, 1, 2].map(k => { const v = 3 * m.idx[i + k], [s, d] = vers(c.p, P[v], -P[v + 2]); return [s + c.p.demi, d, P[v + 1]]; });
+            if (q.every(x => x[0] < 0.3) || q.every(x => x[0] > c.L - 0.3) || q.every(x => x[1] > -0.35) || q.every(x => x[1] < -2.7)) continue;
+            const e = moins(q[1], q[0]), f = moins(q[2], q[0]);
+            const vu = c.l.some(([a, D, face]) => { const h = croix(D, f), k = point(e, h); if (face ? k > -1e-9 : Math.abs(k) < 1e-9) return false; const w = moins(a, q[0]), u = point(w, h) / k, g = croix(w, e), x = point(g, D) / k, y = point(f, g) / k; return u >= 0 && x >= 0 && u + x <= 1 && y > 0 && y < 1; });
+            if (!vu) continue; const cle = cles.find(([a, b]) => i / 3 >= a && i / 3 < b)?.[2]; (cle === `pres/${c.p.cle}` || cle === `${c.z.nom}/voisin` && z !== c.z ? rendus : gris).push(`${c.nom} : ${m.nom}`);
+          }
+        }
+      }
+    }
+    expect([...new Set(gris)]).toEqual([]); for (const c of ['celadon', 'marechal', 'christelle', 'marionnette', 'cafelin']) expect(rendus.some(r => r.startsWith(`tronchet ${c} `)), c).toBe(true);
+  }, 60000);
   it('deux boutiques posées du même métier ne portent pas la même garniture', async () => {
     const vues = new Map(); for (const [nom, z, p] of CAS) { const q = await lire(paquetPres(z.nom, p)), g = `${p.metier} ${q.pieces.map(e => e[0]).sort()}`; expect(vues.get(g), nom).toBeUndefined(); vues.set(g, nom); }
   });
@@ -53,7 +77,6 @@ describe('T995 : pose automatique des intérieurs', () => {
     const s = execFileSync('python3', ['-c', `
 import sys, json; sys.path[:0] = ['tools/lieux/commun', 'tools/map']
 import pres_auto as PA, fiches
-PA.intrus = lambda *a: {}                      # la recherche des murs voisins lit tous les lieux : trop long ici
 ecrits = []; fiches.ecrire = lambda f, t: ecrits.append(t)
 def essai(cles):
     try: PA.poser('tronchet', cles); return 'pose'

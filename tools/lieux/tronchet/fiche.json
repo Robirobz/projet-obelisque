@@ -2044,6 +2044,71 @@
         "ny": -0.282522,
         "demi": 2.606,
         "haut": 2.78
+      },
+      {
+        "cle": "celadon",
+        "metier": "hotel",
+        "auto": true,
+        "variante": 0,
+        "version": 1,
+        "x": 14.57,
+        "y": 837.45,
+        "nx": -0.999996,
+        "ny": 0.002846,
+        "demi": 3.25,
+        "haut": 3.044
+      },
+      {
+        "cle": "marechal",
+        "metier": "hotel",
+        "auto": true,
+        "variante": 1,
+        "version": 1,
+        "x": 14.485,
+        "y": 807.45,
+        "nx": -0.999996,
+        "ny": 0.002859,
+        "demi": 4.25,
+        "haut": 2.826
+      },
+      {
+        "cle": "christelle",
+        "metier": "vetements",
+        "auto": true,
+        "variante": 18,
+        "version": 1,
+        "x": 14.366,
+        "y": 765.6,
+        "nx": -0.999996,
+        "ny": 0.002853,
+        "demi": 5.1,
+        "haut": 2.812
+      },
+      {
+        "cle": "marionnette",
+        "metier": "beaute",
+        "auto": true,
+        "variante": 1,
+        "version": 1,
+        "x": -14.408,
+        "y": 949.95,
+        "nx": 0.999973,
+        "ny": 0.007311,
+        "demi": 3.05,
+        "haut": 2.695
+      },
+      {
+        "cle": "cafelin",
+        "metier": "vetements",
+        "auto": true,
+        "variante": 19,
+        "version": 1,
+        "x": 14.328,
+        "y": 942.3,
+        "nx": -0.999972,
+        "ny": 0.007461,
+        "demi": 3.9,
+        "haut": 2.825
       }
     ],
     "pres_coupe": {

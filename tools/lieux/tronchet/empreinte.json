@@ -2042,6 +2042,71 @@
     "ny": -0.282522,
     "demi": 2.606,
     "haut": 2.78
+   },
+   {
+    "cle": "celadon",
+    "metier": "hotel",
+    "auto": true,
+    "variante": 0,
+    "version": 1,
+    "x": 14.57,
+    "y": 837.45,
+    "nx": -0.999996,
+    "ny": 0.002846,
+    "demi": 3.25,
+    "haut": 3.044
+   },
+   {
+    "cle": "marechal",
+    "metier": "hotel",
+    "auto": true,
+    "variante": 1,
+    "version": 1,
+    "x": 14.485,
+    "y": 807.45,
+    "nx": -0.999996,
+    "ny": 0.002859,
+    "demi": 4.25,
+    "haut": 2.826
+   },
+   {
+    "cle": "christelle",
+    "metier": "vetements",
+    "auto": true,
+    "variante": 18,
+    "version": 1,
+    "x": 14.366,
+    "y": 765.6,
+    "nx": -0.999996,
+    "ny": 0.002853,
+    "demi": 5.1,
+    "haut": 2.812
+   },
+   {
+    "cle": "marionnette",
+    "metier": "beaute",
+    "auto": true,
+    "variante": 1,
+    "version": 1,
+    "x": -14.408,
+    "y": 949.95,
+    "nx": 0.999973,
+    "ny": 0.007311,
+    "demi": 3.05,
+    "haut": 2.695
+   },
+   {
+    "cle": "cafelin",
+    "metier": "vetements",
+    "auto": true,
+    "variante": 19,
+    "version": 1,
+    "x": 14.328,
+    "y": 942.3,
+    "nx": -0.999972,
+    "ny": 0.007461,
+    "demi": 3.9,
+    "haut": 2.825
    }
   ],
   "pres_coupe": {
@@ -2071,7 +2136,7 @@
    "octets_en_plus": 51200
   }
  },
- "sha256": "e324007a390703b1177e97793ed45c59619fe4df80f15320d076711926c4ee96",
+ "sha256": "465f125a9f7e28a943f3a50ea4f9adb8d29016bd15bc9e7bd366ff2d66b435fb",
  "annexes": {
   "tronchet-mathurins-v4.txt": "a005358026d32158302187372011ecd0f1135f5953665ed281364e29538d2d04",
   "tronchet-vignon-v5.txt": "551863c963a35ca00b53958326a61e3e9b7c9713e2331bf5c95ee4ebc86152a0",
@@ -2104,6 +2169,11 @@
   "tronchet-pres-lainiers-v1.txt": "df64fbcc89efec700a499dd2f06c2c13b2fd39eee100a96c1fff2f52abe0fc2a",
   "tronchet-pres-edensquare-v1.txt": "723b51f0727156396447d816445ebdbc78bf1f421a6d4408c1069d25d3de2333",
   "tronchet-pres-natalune-v1.txt": "9b0ab52958001f6dea6db114fd43485caae090ff31b777a7b6a7eff0bfa397d1",
-  "tronchet-pres-welline-v1.txt": "21b61072d1e68bf131f021f6035008455f1234f98496e9da8e15518848bbc19f"
+  "tronchet-pres-welline-v1.txt": "21b61072d1e68bf131f021f6035008455f1234f98496e9da8e15518848bbc19f",
+  "tronchet-pres-celadon-v1.txt": "f838fd7c67e627b634badfc8421be43bf10db8ef7bad4e3cd8478e4adb29beb5",
+  "tronchet-pres-marechal-v1.txt": "3f80af12cff536ace407a52c45d9bc16f9c374193399e0065fb09629384b85b8",
+  "tronchet-pres-christelle-v1.txt": "88ce858b62bd8d9f57dbb123b8b501184b887ffa84d380c1aeb9a5c71cdb2d49",
+  "tronchet-pres-marionnette-v1.txt": "d866ea6dab55dcdc877243295676fe9ef4ae765e9ddc90a926af9c7c4692a0c4",
+  "tronchet-pres-cafelin-v1.txt": "5a1085949f9cbe47571e4c8c53e35d57c68c0792297d7431365f9b588ca7b69e"
  }
 }
