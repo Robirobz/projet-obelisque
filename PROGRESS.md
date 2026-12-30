@@ -11370,3 +11370,12 @@ Ferme B1482. Règle et raisons : `docs/lieux/moteur.md`, « What a façade with 
 - **Pièces poussées** : `pres_auto` écarte ce qui étincelle au soleil, jusqu'à 24 cm, sans regarder la voisine ; la vitrine à crudités entrait dans la broche. Métal et eau rendus plus mats (inox 0,3 à 0,5 de rugosité).
 - **Essai à blanc** : une copie jetable du dépôt, rues Vignon et Malesherbes ; `pres_coupe.entiers` doit nommer TOUTES les mailles `-boutiques-` et `-mobilier`, sinon le fond des boutiques simples reste devant la salle. À `poste`, un mur brun reste même ainsi (B1493).
 - **Pas fait** : rien vu sur un iPhone, aucun essai de rendu.
+
+## T1080 : les voitures garées aux distances de la circulation (30 décembre)
+
+- **Demande** : même logique que les voitures en mouvement (modèle proche à 32 m), dix voitures proches au plus. Décision, coûts et limites : `docs/domaines/voitures.md`.
+- **Affectation** (`cars.ts`, `assign`) : deux passes. La première donne les niveaux et compte, par modèle, les voitures proches qui passent dans la carte d'ombre ; la seconde écrit les instances, celles-là d'abord, les « muettes » ensuite. `onBeforeShadow` retire les muettes du compte, `onAfterShadow` le rend ; `prechauffe.ts` les remet à zéro pour que le programme d'ombre soit lié au départ.
+- **Tri** par distance, moins 5 m pour une voiture déjà proche, la suivie en tête. L'ancien tri ne rendait jamais une place prise.
+- **Essai** `garees-t1080.test.ts` : 6 cas, tous en échec sur l'ancien `cars.ts` (celui de Noël par son dernier contrôle, le retour à 32 m une fois la glace partie).
+- **Sonde** (une seule, deux pages servies en HTTP avec leurs `zones/`, puce graphique du Mac) : les totaux comprennent les gens et la circulation, qui bougent un peu d'une page à l'autre ; la flotte seule passe de 36 014 à 95 408 triangles à l'écran rue Royale. Trois voitures partagées ajoutées devant la caméra : 168 642 → 222 246.
+- **Pas fait** : mesure du temps d'image, essais de rendu, iPhone.
