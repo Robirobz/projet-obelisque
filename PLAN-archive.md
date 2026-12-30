@@ -12,6 +12,8 @@ dans nos T20 (coup de pied), T19 (riposte), T16 (détails) et T17 (conduite au j
 Dans le texte des rangées `-main`, les numéros sont ceux de `main` d'avant la fusion.
 
 ## Done (one line per merged task, newest first)
+- 29 déc. : T788 (PR #358, relue), raccord de la place et de `bourbon` (pont de la Concorde, palais, quai). iPhone et rendu non vérifiés ; serveur à redéployer.
+- 30 Dec: T900 (PR #373, relue), T901 : rue Tronchet en HD, six boutiques (Café Madeleine, Croizel, Saint Jamais, Centrale d'Optique, Cuvex, Caramel).
 - 30 Dec: T900 (PR #373, relue), T901 (PR #376), T931 (PR #380, relue), T934 : rue Tronchet en HD, neuf boutiques (Café Madeleine, Croizel, Saint Jamais, Centrale d'Optique, Cuvex, Caramel, Kuiten, Cosy, Village Madeleine).
 - 30 déc. : T856–T860, T865–T872, treize piétons mémorables, sur la place et dans quatre rues ou jardins (PR #368 et #372).
 - 29 Dec: T854, T855 (PR #370, images looked at by the orchestrator, no fresh-eyes review), place Diaghilev cleared of the far wall, Marigny theatre whole from the Rond-Point gardens. Open: B1260, B1261.
@@ -1855,3 +1857,4 @@ Raison, puis ancien texte.
 | T775 | Records top 3 on a paper taped to the back of the Grand Prix and Christmas cabins (owner, 29 Dec) | review | builder | `decor.md`, `jeu.md`. Real board, repainted when it changes, empty lines left blank. Behind the cabin, REGARDER (two eyes) glides the camera to the sheet, DÉZOOMER back; stick, blow, hug, car or passage end it. No frame-time measurement; marker font and reading move to see on his iPhone. |
 | B1160 | Grand Prix, review of PR #349. Done: « ASPIRATION » sign above the DRS button, with hysteresis; slipstream and DRS in `gp-enligne` (limits unchanged, 250 ms: p99 5.29/6 m, worst step 1.14/1.2 m); wording fixed, value not smoothed. Limits: not seen on an iPhone; no rendering test. | review | builder | `PROGRESS.md` B1160 |
 | T776 | Banc d'essai d'un dedans de métier sans adresse | review | builder-gameplay | Fait : `lieu.py --metier` sans adresse, `node test/banc-metier.mjs <métier>` (deux boutiques de `DEMOS`, planche, chiffres), essai `t776-metiers`. Limites : banc sur une façade à l'ombre, démonstrations et outil non essayés sur GitHub (pas de numpy). `devantures-hd.md`, « Un métier sans adresse » |
+| T788 | Raccord 1, place et `bourbon` : ouvert et relu ; corrections faites (caméra aux grilles, bassin, haie ouest), paquet v10 | review | builder-visual | Reste : `esplanade`, `invalides`. iPhone et rendu non vérifiés. `docs/lieux/bourbon.md` |
