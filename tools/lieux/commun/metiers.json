@@ -1,5 +1,5 @@
 {
- "agence": {"version": 1, "sha256": "ad1da4477fd82aa11c229c29bda8320ae9cfcb475e9483e192843d11cb1133f3"},
+ "agence": {"version": 1, "sha256": "3e7552f0e5af3a49610aab1a956df9814c92dcb6badb2881c142cfb1b1ee59a1"},
  "beaute": {"version": 1, "sha256": "ca196e99a9eec7d88c20e3cb76b9e7acb75c0fd26969a89941cc1b8797467884"},
  "bijoux": {"version": 2, "sha256": "9fafc980c23cbdbb11c6492eb93b8677e5024a87da51a329a959d76512d2570d"},
  "boulangerie": {"version": 1, "sha256": "d5270eb3cfe92b58ba96580e34966d62119b9ee09ce31e6ace59685097561080"},

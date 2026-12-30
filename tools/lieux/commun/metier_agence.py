@@ -149,9 +149,9 @@ def _chemise(A, s, d, z, a, m, e=0.014):
 def dossiers(A):
     """Une pile de chemises, un contrat ouvert et son stylo, un pot à crayons."""
     R = random.Random(3); z = 0.0
-    for m in ('c-corail', 'c-canard', 'c-miel', 'c-ciel'): e = R.uniform(0.01, 0.02); _chemise(A, -0.02 + R.uniform(-0.012, 0.012), -0.12 + R.uniform(-0.01, 0.01), z, R.uniform(-0.16, 0.16), m, e); z += e
-    _papier(A, 0.02, 0.16, 0.003, 0.21, 0.29, 0.2); _papier(A, -0.1, 0.17, 0.002, 0.21, 0.29, 0.08); A.fuseau((0.08, 0.08, 0.009), (0.02, 0.2, 0.009), 0.006, 'c-encre', 4, 2, 1, 0.5)
-    A.tour(0.17, -0.02, 0, [(0.036, 0), (0.038, 0.1), (0.03, 0.09)], 'c-ardoise', 9); [A.fuseau((0.17, -0.02, 0.05), (0.17 + x, -0.02 + y, 0.17), 0.005, m, 4, 2, 1, 0.8) for x, y, m in ((0.03, 0.01, 'c-corail'), (-0.02, 0.02, 'c-miel'), (0.0, -0.03, 'c-encre'))]
+    for m in ('c-corail', 'c-canard', 'c-miel', 'c-ciel'): e = R.uniform(0.01, 0.02); _chemise(A, 0.0 + R.uniform(-0.012, 0.012), -0.05 + R.uniform(-0.01, 0.01), z, R.uniform(-0.16, 0.16), m, e); z += e
+    _papier(A, -0.19, 0.12, 0.003, 0.21, 0.29, 0.12); _papier(A, -0.21, 0.11, 0.002, 0.21, 0.29, -0.1); A.fuseau((-0.13, 0.05, 0.009), (-0.19, 0.17, 0.009), 0.006, 'c-encre', 4, 2, 1, 0.5)
+    A.tour(-0.27, -0.14, 0, [(0.036, 0), (0.038, 0.1), (0.03, 0.09)], 'c-ardoise', 9); [A.fuseau((-0.27, -0.14, 0.05), (-0.27 + x, -0.14 + y, 0.17), 0.005, m, 4, 2, 1, 0.8) for x, y, m in ((0.03, 0.01, 'c-corail'), (-0.02, 0.02, 'c-miel'), (0.0, -0.03, 'c-encre'))]
 def lampe_banquier(A):
     """La lampe à verre vert des bureaux de notaire, sur son pied de laiton."""
     A.tour(0, 0, 0, [(0.09, 0), (0.09, 0.012), (0.03, 0.03), (0.011, 0.05), (0.011, 0.31)], 'laiton', 12); n = 7; r = 0.075
@@ -277,7 +277,7 @@ def poste(s, d, table='table-chene', siege='siege-gris', chaises=('chaise-tissu'
     """Un poste de conseil en poses de `poser` : le conseiller dos au fond, ses visiteurs dos à la rue ; `a` (degrés) tourne le tout d'un bloc."""
     c, q = math.cos(math.radians(a)), math.sin(math.radians(a)); P = lambda x, y: (s + x * c + y * q, d + y * c - x * q); G = [(table, s, d, SOL, a), ('ordinateur', *P(0.02, -0.02), T, a), (siege, *P(-0.12, -0.66), SOL, a + 7)]
     for n, x in zip(chaises, (-0.36, 0.36) if len(chaises) > 1 else (-0.05,)): G.append((n, *P(x, visiteurs), SOL, a + 180 + (9 if x < 0 else -12)))
-    return G + [(n, *P(x, y), T, a) for n, (x, y) in zip(dessus, ((0.36, 0.08), (0.62, 0.17)))]
+    return G + [(n, *P(x, y), T, a) for n, (x, y) in zip(dessus, ((0.36, 0.08), (0.64, 0.18)))]
 
 
 SIEGES = {**{n: (0, 1) for n in ('chaise-tissu', 'chaise-laine', 'chaise-cuir', 'siege-gris', 'siege-cuir', 'fauteuil-tissu', 'fauteuil-cuir', 'banc-attente')}}  # la sonde : de quel côté on s'y assoit, à 0°
