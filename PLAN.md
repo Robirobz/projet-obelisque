@@ -226,3 +226,5 @@ Owner, 23 Dec: everything about multiplayer and the server deployment is for lat
 | B630 | T300: the server should keep which parked place a spare slot holds (snapshot `src`, its own return rule), so late joiners never see a duplicate and abandoned square cars go home online; needs a republished server |
 | B631 | T300: only 4 spare slots for taken AI and parked cars; raising it changes `CAR_SLOTS`, so server and page together |
 | B672 | T326: the relay should hold the scooters' places (late joiners, two phones disagreeing) and take a rider's hit on another player | later |
+| B1515 | (T1060) Bouts d'immeubles minces : deux façades dos à dos de moins de 12 m de haut ont chacune un comble profond de toute l'épaisseur, leurs pignons se croisent et dépassent (`facades.py`, `comble`). Trouvé sur plan, pas regardé : `elysees` (-1352 ; -35), `etoile` (-1880 ; -103), `rondpoint` (-719 ; -91) et (-860 ; 111), `maubeuge4` (1346 ; 2736) |
+| B1516 | (T1060) `esplanade` : le port des Invalides, en contrebas du quai, n'est pas dessiné (sol plat jusqu'à la Seine) ; le creuser et y amarrer les deux péniches du relevé (`berge_gauche.py` en a le modèle) |
