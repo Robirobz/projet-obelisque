@@ -11093,6 +11093,8 @@ Huit points de relecture repris d'un coup ; décisions et budget dans `docs/deta
 
 - **B792.** `voitureProposee` (`shared/sprint.ts`) : MONTER caché dès 0,25 d'élan de sprint.
 - **B780, B771.** `PedGo.lien` et `contourneBlocs` (`shared/peds.ts`) : deux personnes liées (file du camion, bagarre) se contournent par le bout qui allonge le moins. Une simple répulsion laissait un marcheur osciller devant la file.
+- **File au comptoir (à l'assemblage).** Un bout de file sans 1 m de libre au-delà (tête contre le camion) n'est pas un passage : le marcheur restait coincé à la porte (`blocs.test.ts`, échoue sans la règle).
+- **Essais touchés par l'assemblage.** `camion-sortie` : le promeneur sorti du camion refaisait la queue et se trouvait au comptoir à 120 s ; la file lui est fermée après sa sortie, seuils inchangés. `grimpe` : empreintes refaites, dues à B697 seul. `sosies` : plus aucune paire de même modèle et coiffure à moins de 2 m avec la place = rang ; comptées à moins de 15 m (71 avant, 0 après, plancher 20).
 - **B770.** `Ped.enSelle` : `reachable` accepte le joueur en trottinette.
 - **B697.** `suitMeneur` : autre côté si la place est dans le décor, place derrière si elle sort de la zone. Empreintes de `comportements.test.ts` relevées exprès (la règle retirée, les anciennes reviennent).
 - **Laissées.** B786 : la place de la seconde zone est tenue par Tronchet tant qu'elle se voit ; il faudrait la faire céder plus tôt ou dépasser la mémoire. B627 : les places de réserve des zones changent de personne, sans mémoire (T315). B691 : `crowd.h` est lu à la sortie de la foule. B908 : les six sièges ne sont pas des sièges du paquet des Champs. B773, B690, B784 : voir le rapport, sans suite.
