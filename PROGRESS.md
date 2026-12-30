@@ -11042,6 +11042,16 @@ Huit points de relecture repris d'un coup ; décisions et budget dans `docs/deta
 - **B1470** : la tranche isolée était le kiosque à journaux du relevé (12 m²), monté comme un immeuble. `style.kiosques_releve` (nouvelle clef de `brouillon.py`) l'ôte du bâti et pose le kiosque du jeu ; `ilots` rend le nez de trottoir.
 - **B1310** : deux contours d'`ecarter` ôtent 22 murs nus de `loin-fayette-volumes` ; 18 228 rayons tirés du sol sans une différence.
 - **B1440** : la maison du coin passe en `volumes` `voisin` dans `fayette`. Première version : `opera` rendu, 212 rayons sur 848 passaient au travers du coin de la vue de remplacement, dont `pixels` ôtait les petites pièces ; `repli.garder` les tient toutes.
-- **`haussmann` rebâti** : sa feuille de sol doit rester celle d'`opera` (942 octets d'écart sinon, 15 admis). Les comptes exacts de `t559-raccord` suivent : un kiosque de plus, deux potelets de moins. Ces deux potelets et huit déplacements viennent des outils, à l'identique sans T991.
+- **`haussmann` rebâti** : sa feuille de sol doit rester celle d'`opera` (942 octets d'écart sinon, 15 admis). Les comptes exacts de `t559-raccord` suivent : un kiosque de plus, deux potelets de moins. Ces deux potelets et huit déplacements (cinq d'environ 0,8 m ; 1,6 m en (12,85 ; 1032,87), 1,2 m en (103,12 ; 1056,06), 0,4 m en (130,71 ; 1048,12)) viennent des outils, à l'identique sans T991.
 - **Poids** : `opera` 1 856 464 puis 1 859 976 octets, `fayette` 1 582 116 puis 1 601 288, `haussmann` 1 935 080 puis 1 937 564 ; plafonds inchangés.
 - **Essai** : `t991-carrefour.test.mjs`, 7 cas sur 8 rouges sur les anciens paquets (le huitième garde les façades pleines). Aucune suite de rendu lancée.
+
+## T996 : les passants contournent ce que dresse un lieu voisin (30 décembre)
+
+- **Cause confirmée** : `peuplerPas` ne lit que les solides du paquet du lieu. Le passant de `fayette` est le numéro 7 de sa liste, en (447,4 ; 1152,3).
+- **Balayage des lieux deux à deux** (passants contre solides des autres, à moins de 0,19 m, la marge la plus courte d'un lieu avec les siens) : d'autres cas dans `augustin`, `galerie`, `havre`, `malesherbes`, `tronchet`, `vendome`, `vignon`.
+- **Règle** : `catalogue.solidesVoisins` de la fiche, sans toucher aux paquets ni aux versions ; 14 boîtes dans 8 lieux. Seuls les passants de ces 8 lieux sont retirés au sort, toujours de façon déterministe. Les voitures garées ne changent pas, et aucune ne touche un solide voisin (balayé aussi).
+- **Joueur** : seul le kiosque est `plein` (dessiné par la vue de remplacement de `fayette`). Les potelets, bornes et bancs des autres lieux ne sont pas dessinés chez celui qui les contourne : les rendre solides y aurait mis des arrêts invisibles (vu au contrôle des lieux).
+- **Essai** : `t996-voisins.test.mjs`, ses deux cas rouges sur l'ancien état ; il échoue dès qu'une reconstruction fait repasser un passant dans un solide voisin (ajouter alors l'entrée à la fiche, puis `lieu.py --catalogue`).
+- Aucun essai de rendu, rien vu à l'écran.
+
