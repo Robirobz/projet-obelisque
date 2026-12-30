@@ -51,6 +51,7 @@ Relevé du 26 décembre 2026. Bâtis : rue Tronchet (T553, `tronchet.md`), rue d
 | Kangourou Kids | Kangourous Kids | Pointcode | Pontcode | City-Locker | City-Looker |
 | Paris Story | Paris Storia | Vivre Mobile | Vivre Immobile | René Pierre | René Pierrot |
 | Bulles en tête | Billes en tête |   |   |   |   |
+| Relay | Relai |   |   |   |   |
 
 ### Mode et lingerie
 | Réel | Jeu | Réel | Jeu | Réel | Jeu |
@@ -886,13 +887,13 @@ OSM, Sirene et terrasses de la Ville (`qui_est_la.py`), 29 décembre 2026 ; faç
 
 Non retenus : la buvette du Palais (dans la cour), le bureau de tabac du 5 (fermé, Sirene 2026), l'accueil de jour du 1 (social, sans enseigne), les commerces de la rive gauche et de la place Dauphine (hors du lieu).
 
-## notredame (T826, 29 déc.) : devantures ordinaires posées, aucune vraie
+## notredame (T826, 29 déc.) : quatre vraies devantures (✓), douze ordinaires
 OpenStreetMap par OpenCities (dates du 13 mai 2025 au 6 novembre 2026, plusieurs sans date), places recoupées par photo rue d'Arcole seulement. Teintes des stores vues sur photo : les huit de la rue d'Arcole, La Rosace, Au Jongleur ; les six autres supposées ; enseignes non relevées. Clefs : `docs/details-notredame.md`. Aucune marque reconnue : noms réels de petits indépendants (supposés tels). « L'anal Souvenirs » est à lire sur photo (faute de saisie probable) : nom inventé d'ici là.
 
 | Où | Métier | Nom réel | Nom du jeu |
 |---|---|---|---|
-| rue d'Arcole (2443 ; -282), n° 23 | café | Aux Tours de Notre-Dame | Aux Tours de Notre-Dame (réel) |
-| rue d'Arcole (2442 ; -274) | souvenirs | Galerie Notre Dame | Galerie Notre Dame (réel) |
+| rue d'Arcole (2443 ; -282), n° 23 | café | Aux Tours de Notre-Dame | Aux Tours de Notre-Dame (réel) ✓ |
+| rue d'Arcole (2442 ; -274), n° 23 | souvenirs | Galerie Notre Dame | Galerie Notre Dame (réel) ✓ |
 | rue d'Arcole (2441 ; -268) | souvenirs | L'anal Souvenirs | Souvenirs de la Cité |
 | rue d'Arcole (2441 ; -257) | souvenirs | Manal Souvenirs | Souvenirs de la Cité |
 | rue d'Arcole (2441 ; -252) | souvenirs | Notre-Dame Cadeaux | Notre-Dame Cadeaux (réel) |
@@ -902,11 +903,27 @@ OpenStreetMap par OpenCities (dates du 13 mai 2025 au 6 novembre 2026, plusieurs
 | rue du Cloître (2460 ; -284) | café | L'ombre de Notre-Dame | L'ombre de Notre-Dame (réel) |
 | rue du Cloître (2466 ; -284) | souvenirs | Aux chimères de Notre-Dame | Aux chimères de Notre-Dame (réel) |
 | rue du Cloître (2480 ; -284) | restaurant | Crêperie du Cloître | Crêperie du Cloître (réel) |
-| rue du Cloître (2522 ; -283), n° 8 | restaurant | La Rosace | La Rosace (réel) |
-| rue du Cloître (2533 ; -283), n° 8 | souvenirs | Au Jongleur de Notre Dame | Au Jongleur de Notre Dame (réel) |
+| rue du Cloître (2522 ; -283), n° 8 | restaurant | La Rosace | La Rosace (réel) ✓ |
+| rue du Cloître (2533 ; -283), n° 8 | souvenirs | Au Jongleur de Notre Dame | Au Jongleur de Notre Dame (réel) ✓ |
 | rue du Cloître (2599 ; -283) | souvenirs | AMR Souvenirs | AMR Souvenirs (réel) |
 | rue du Cloître (2623 ; -283) | souvenirs | Paris Forever | Paris Forever (réel) |
 | rue du Cloître (2632 ; -283) | pâtisserie | Flan de Notre-Dame | Flan de Notre-Dame (réel) |
+
+## Esplanade des Invalides (`esplanade`, T784, 29 déc.) : trois devantures ordinaires (T785), sans nom
+
+OpenStreetMap (ODbL), aspects vus sur Panoramax ; rue de Constantine sans commerce relevé. Divellec (18 rue Fabert, photo de 2021) est noté fermé ou vacant : ne pas le dessiner.
+
+| Nom réel | Nom du jeu | Où (u ; v) | Source |
+|---|---|---|---|
+| Le Nusa | Le Nusa (réel) | 370 ; −137, 36 rue Fabert, clef `nusa` | OSM 2026-09, confirmé par `qui_est_la.py` ; dessiné |
+| Sandwicherie | Sandwicherie (métier) | 424 ; −137, 40 bis rue Fabert, clef `sandwicherie` | OSM 2026-08, confirmé par `qui_est_la.py` ; dessinée |
+| La calèche dorée | La calèche dorée (réel) | 214 ; 84, kiosque | OSM 2026-11 ; dessiné (`esplanade_decor.py`) |
+| Le Transit | Le Transit (réel) | 123 ; 100, aérogare | OSM sans date |
+| Bonne journée | Bonne journée (réel) | 10 ; 44, gare | OSM sans date |
+| Relay | Relai | 32 ; 58 et 158 ; 49, gare | OSM sans date |
+| Guichet Transilien | Guichet (métier) | 43 à 49 ; 51 à 73, gare | OSM sans date |
+
+À confirmer avant de dessiner : les quatre noms sans date (peut-être en sous-sol, dans la gare). Speedy (368 ; 98, OSM) : garage sans devanture attendue, non dessiné.
 
 ## montmartre (T801, premier brouillon) : relevé seul, rien de dessiné
 

@@ -23,24 +23,26 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 
 | ID | Task | Status | Owner | Notes |
 |---|---|---|---|---|
-| T821 | Louvre to Notre-Dame (owner, 29 Dec: "mapper depuis le Louvre jusqu'à l'église Notre-Dame de Paris"): five chained places, by car along the quay, on foot from the cour Carrée. One PR per place, west to east | doing | orchestrator | Rows `rue:` below. Notre-Dame is 2,490 m from the obelisk (limit 3,500); `ZONES_PROTO` 16 needed, so closed online until the server is redeployed by hand ; raccord : `galerie-mur` à couper (arts rétrécie), porte et `carrefour` de `colonnade` à poser |
-| T822 | `arts`: quai François-Mitterrand, pont des Arts | review | builder | étapes 1 à 5 faites, ouvert depuis `galerie`, voisins vus, traversées en essais ; `details-arts.md` |
-| T824 | `pontneuf`: quai du Louvre, Pont Neuf, Vert-Galant, place Dauphine | review | builder | étapes 1 à 4 faites (volumes, façades, pont et statue, arbres et vie), hors jeu ; square non praticable (option B, owner, 29 Dec) ; eau refaite côté client (`lumiere.md`) ; restent 58 devantures et les raccords : `details-pontneuf.md` |
-| T826 | `notredame`: parvis, cathédrale | review | builder | étapes 1-4 faites, v6, `horsJeu` ; reste arbres, vraies boutiques, raccord |
-| T823 | `colonnade`: survey and draft (Colonnade, place du Louvre) | review | builder | étapes 1 à 7 faites, raccordée à `carree` (v9 ; 78 % des octets, 97 % des textures) ; reste traversées complètes, voisins éloignés, autres boutiques ; temps par image non mesuré |
-| T825 | `orfevres`: quai des Orfèvres, Palais, Sainte-Chapelle | review | builder | étapes 1 à 3 (façades, chapelle, grille) faites, hors jeu ; reste boutiques, raccord |
-| T856–T860 | **Cinq piétons mémorables** (propriétaire, 29 déc. : « Lance les cinq ») ; état, ordre, réserve B1228–B1239 : `docs/personnages-memorables.md` | doing | | |
+| T821 | Louvre to Notre-Dame (owner, 29 Dec: "mapper depuis le Louvre jusqu'à l'église Notre-Dame de Paris"): five chained places, by car along the quay, on foot from the cour Carrée | doing | orchestrator | Rows `rue:` below. `ZONES_PROTO` 17 needed, so closed online until the server is redeployed by hand |
+| T822 | `arts`: quai François-Mitterrand, pont des Arts | review | builder | ouvert depuis `galerie` ; `details-arts.md` |
+| T824 | `pontneuf`: quai du Louvre, Pont Neuf, Vert-Galant, place Dauphine | review | builder | étapes 1 à 4 et 4 vraies devantures faites (v7), hors jeu ; square non praticable ; restent 54 devantures, raccords : `details-pontneuf.md` |
+| T826 | `notredame` | review | builder | v7, hors jeu, reste arbres, shops, raccord |
+| T823 | `colonnade`: survey and draft (Colonnade, place du Louvre) | review | builder | étapes 1 à 7 faites, raccordée à `carree` (v9) ; reste traversées complètes, voisins éloignés, boutiques, temps par image |
+| T825 | `orfevres`: quai des Orfèvres, Palais, Sainte-Chapelle | review | builder | étapes 1 à 3 faites, hors jeu ; reste boutiques, raccord |
+| T788 | Raccord 1, place et `bourbon` : ouvert et relu ; corrections faites (caméra aux grilles, bassin, haie ouest), paquet v10 | review | builder-visual | Reste : `esplanade`, `invalides`. iPhone et rendu non vérifiés. `docs/lieux/bourbon.md` |
+| T783, T785, T787 | **Concorde → Invalides** : `docs/details-{bourbon,esplanade,invalides}.md` | review | builder-visual | |
+| T856–T860, T865–T872 | **Treize piétons mémorables** (propriétaire, 29 déc.) ; état, ordre, réserves : `docs/personnages-memorables.md` | doing | | |
 | T800–T806 | **Grands Boulevards, Opéra to République** (owner, 29 Dec): seven chained places, drafts done; state, order and backlog (B1200–B1218): `docs/lieux/grands-boulevards.md` | doing | | |
+| T900 | **Rue Tronchet en haute définition** (propriétaire, 29 déc.), lot 1 : Café Madeleine, Michel Croizel, Saint Jamais | review | builder-devanture | `tronchet` v26. Non faits : rendu, temps d'image, iPhone. `devantures-hd.md` |
+| T901 | Rue Tronchet HD, lot 2 : Centrale d'Optique, Pierre Cuvex, Caramel | doing | builder-devanture | Après T900. Réserve B1324–B1327 ; puis lots suivants par trois |
 | T846, T847 | `capucines` shops check; `montmartre` drawing 1 | doing | builder | B1222–B1225 |
 | B1160 | Grand Prix, review of PR #349 | review | builder | Merged; not seen on iPhone; detail: `PLAN-archive.md`, `PROGRESS.md` |
 | T740 | `paix`: the other façades | todo | builder-visual | Textures full (`docs/lieux/paix.md`) |
 | B912 | (T594) Basin rims block three faces | todo | | Owner's choice |
 | B1005 | Place Vendôme, what is left: `docs/lieux/vendome.md` | todo | | Owner decides |
 | T457 | **Heavy bakes off the main thread** (ground, wall, clouds, hair), same pixels | todo | builder | After T444 |
-| T72 | **Realistic people, then the square** (owner, 22 Dec: "pedestrians look really bad"; he likes cars, fluidity and gameplay) | doing | orchestrator | Stay on WebGL2. Limits: judged on a recent iPhone; same start, at most 25 MB loaded after play starts; crowd size stays, far detail gives way first; no character customisation; MIT files allowed if needed; reference shots never enter the repo. Now: T295 (daylight), independent look |
 | T700, T704, T705 | **Champs-Élysées jusqu'à l'Étoile**, la suite : `docs/lieux/champs-reste.md` | todo | | T700: rendering run, ask the owner |
-| B1230 | Sonde des intérieurs partagés, suites de la relecture | review | builder-interieur | Fusionné. Texte entier : `PLAN-archive.md` |
-| B1231 | Poses intérieures de `vignon` et `amsterdam` | review | builder-devanture | Fusionné (v18, v17) ; iPhone non vérifié. Texte entier : `PLAN-archive.md` |
+| T72 | **Realistic people, then the square** (owner, 22 Dec: "pedestrians look really bad"; he likes cars, fluidity and gameplay) | doing | orchestrator | Stay on WebGL2. Limits: judged on a recent iPhone; same start, at most 25 MB loaded after play starts; crowd size stays, far detail gives way first; no character customisation; MIT files allowed if needed; reference shots never enter the repo. Now: T295 (daylight), independent look |
 
 ## Rues en cours
 
@@ -49,10 +51,11 @@ One row per street being built, kept by its own branch (owner, 28 Dec). Read eve
 | Rue | Branche | Fait | Portes (x ; y) et raccord | Touche aussi |
 |---|---|---|---|---|
 | rue:arts (quai François-Mitterrand, pont des Arts) | `claude/brave-brown-jrwdkw` | en jeu (v7) | `galerie` → `arts` (1110,5 ; -145,7) n (0,994 ; 0,11), voitures ; `arts` → `pontneuf` (1500 ; -63,6) n (0,967 ; 0,254) | `galerie`, `louvre` |
-| rue:colonnade (Colonnade, place du Louvre) | `claude/brave-brown-jrwdkw` | relevé et brouillon, hors jeu | `carree` → `colonnade` (1464,6 ; 53,19) n (0,99305 ; 0,11771), à pied ; `colonnade`, sud vers `pontneuf` (1549,1 ; -36,4) n (0,118 ; -0,993) | `carree` |
+| rue:colonnade (Colonnade, place du Louvre) | `claude/brave-brown-jrwdkw` | en jeu (v9) | `carree` → `colonnade` (1464,6 ; 53,19) n (0,99305 ; 0,11771), à pied ; `colonnade`, sud vers `pontneuf` (1549,1 ; -36,4) n (0,118 ; -0,993) | `carree` |
 | rue:pontneuf (quai du Louvre, Pont Neuf, Vert-Galant, place Dauphine) | `claude/brave-brown-jrwdkw` | relevé et brouillon, hors jeu | `pontneuf` → `orfevres` (1850 ; -271) n (0,886 ; -0,463) |  |
 | rue:orfevres (quai des Orfèvres, Palais, Sainte-Chapelle) | `claude/brave-brown-jrwdkw` | relevé et brouillon, hors jeu | `orfevres` → `notredame` à aligner (2270 ; -360,4 d'un côté, 2262 ; -360,2 de l'autre) |  |
 | rue:notredame (parvis et cathédrale) | `claude/brave-brown-jrwdkw` | relevé et brouillon, hors jeu | `orfevres` → `notredame` : voir `rue:orfevres` |  |
+| rue:bourbon, esplanade, invalides | `claude/eloquent-hopper-iaxbkq` | T783 | sud | `rive-loin` |
 | rue:capucines | `claude/peaceful-carson-rl6lf8` | dessin 1 fait | `garnier` → `capucines` (507 ; 893), n (0,76 ; 0,65), voitures | `garnier` |
 | rue:montmartre | `claude/peaceful-carson-rl6lf8` | relevé et brouillon | `capucines` → `montmartre` (783 ; 1126), n (0,76 ; 0,65), voitures |  |
 | rue:poissonniere | `claude/peaceful-carson-rl6lf8` | relevé et brouillon | `montmartre` → `poissonniere` (1109 ; 1291), n (0,977 ; 0,211), voitures |  |
@@ -218,7 +221,6 @@ Closed rows, each with its reason: "Backlog clos" in `PLAN-archive.md`.
 | B790 | (T432) Inside the concert audience, (72, −72) at 90° and 135°: 368,000 to 408,000 triangles, some 175,000 of them people. Idea: far shapes for `ornements` |
 | B748 | `haussmann` : 39 appels sur 40, textures 23,9 Mio sur 24 : réunir des feuilles de peinture avant tout ajout | todo |
 | B714 | Église, terrasses à massifs et semis de statues encore hors de la bibliothèque des lieux (T363) | todo |
-| B716 | Avant un lieu au sud : découper le reste de `lointain-ville` et `t210-massifs` (rive gauche faite, `rive-loin`, T503) | todo |
 | B717 | T363 : brouillon `rue` autour d'une place à monument : façades et voitures manquent derrière | todo |
 | B722 | T371: re-bake the 300-triangle crowd bodies: their switch shows (h4) | todo |
 | B816 | (T444) `hd.mjs` décrit encore l'ancien départ ; finesse au minimum, les photos lient 19 programmes en jeu | todo |
@@ -253,7 +255,6 @@ Owner, 23 Dec: everything about multiplayer and the server deployment is for lat
 | B7 | Install as a home-screen app (manifest, icons) once hosted on a real URL | later |
 | B13 | After T2: `Pose.phase` (and `phase` in `shared/peds.ts`, `walkPhase` in `client/src/jeu/rendu.ts`) is no longer read by the animation, which measures distance itself; remove it when the protocol is next touched | later |
 | B1318 | T822 : `raccord` ne juge pas en voiture `galerie`→`arts` (chemin trouvé : 42 m dans `galerie`) |
-| B1319 | T822 : devant l'Infante, voiture garée (1369,7 ; -91,4) et borne serrent le bord de la grille |
 | B41 | T24: spectators taken out of the concert crowd are local to each phone; relay if the owner wants it (full text: `PLAN-archive.md`) | later |
 | B74 | Shared crowd: pedestrians are simulated on each phone, so in multiplayer nobody sees the same pedestrian at the same place (punch, takedown and hug on a … (suite: PLAN-archive.md) | later |
 | B81 | After T28: a player taking down a pedestrian online (or a pedestrian taking down a player) is not shown as a ground takedown on the other phones: they see the old standing gesture (`npc` relay). Relay the duo for pedestrians too | later |
@@ -329,10 +330,13 @@ Owner, 23 Dec: everything about multiplayer and the server deployment is for lat
 | B1156 | (T702) `georgev` seen from the Étoile (`repli-*`): add lamps and car silhouettes (`silhouettes`) | todo |
 | B1159 | (T702) Étoile: low arcaded building with a flat brown roof panel seen from (-2035; -34) heading 341°, left of the hôtel | todo |
 | B1221 | (T822) quais de `galerie`, `quai` sans joints (`aLocal`) | todo |
+| B1322 | (T824) `qui_est_la.py`: 13 place du Pont-Neuf → rue du Pont Neuf; « … Christo et Jeanne-Claude »: no Sirene, Ville | todo |
 | B1296 | (T824) neighbouring river sheets overlap, banks differ: flicker? | todo |
 | B1300 | (T823) `carree`: black sliver above the right side of the east passage, seen from the court (older than T823) | todo |
 | B1294 | (T823) `colonnade`: the car-park ramp in the square and its black railing (1.3 m) are not drawn | todo |
-| B1227 | (T823) `colonnade`: isolated bright, red or cyan pixels on façades at 2x, already in v3 (15 and 39 pixels in two views, 12 and 1 in v4); not cracks (a backing wall changed nothing), cause not found | todo |
+| B1227 | (T823) `colonnade`: isolated bright, red or cyan pixels on façades at 2x, cause not found (full text: `PLAN-archive.md`) | todo |
 | B1288 | (T826) `caches.py`: relever un modèle ajouré | todo |
+| B1320 | (T900) HD floors at z 0.10 can mix with the street ground, fascias under awnings mirror the sky: `tronchet` fixed, other HD addresses to check (full text: `PLAN-archive.md`) | todo |
+| B1332 | T826 shop sheet: 2 calls, 1.7 MiB | todo |
 | B1261 | (T855) Same trap, not checked: `elysees`, `georgev` and `pepiniere` removed hidden faces with their own eyes only, though their neighbours see them; redo their `caches.txt` with `vus_de` | todo |
 | B1260 | (T854) `opera`'s far view of rue La Fayette dates from `fayette` v16: rebuild `opera` to follow v17 (+1,808 triangles, +10 KB) and compare | todo |

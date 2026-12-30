@@ -1,6 +1,6 @@
 {
  "paquet": {
-  "version": 10,
+  "version": 11,
   "constructeur": "quais",
   "releve": {
    "bbox": [
@@ -243,18 +243,6 @@
       -301.5
      ]
     ],
-    "lignes": {
-     "t38-seine": [
-      [
-       1070.0,
-       -178.0
-      ],
-      [
-       1083.0,
-       -300.0
-      ]
-     ]
-    },
     "entiers": [
      "z-sol",
      "z-bordure",
@@ -269,9 +257,12 @@
       120,
       108
      ]
+    },
+    "colonnes": {
+     "t38-seine": 1076.0
     }
    }
   }
  },
- "sha256": "2e093cc35b3d4b679e3b5cda62aa7b671e45355158ffd8b794ce04d2d1b8247d"
+ "sha256": "fecc8d6a21b0296a18fe2bb84a4f7eb8cd787e1cbdbfe25a29b3789c40ed9051"
 }
