@@ -30,7 +30,7 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 | T825 | `orfevres`: quai des Orfèvres, Palais, Sainte-Chapelle | review | builder | arbres et vie faits (v7), hors jeu ; reste raccord |
 | T826 | `notredame` | review | builder | v9, hors jeu, reste shops, raccord |
 | T823 | `colonnade`: Colonnade, place du Louvre | review | builder | v11, en jeu, relue, corrigée ; reste porte sud ; image et iPhone non mesurés : `docs/lieux/colonnade.md` |
-| T789 | Raccord 2, `esplanade` (ouverte, relue) → `invalides` | review | builder | Serveur niveau 17 à redéployer. Reste `invalides` (niveau 19) |
+| T789 | Raccord 2, `esplanade` (ouverte, relue) → `invalides` | review | builder | Serveur niveau 17 à redéployer ; `invalides` demande 19. Deuxième relecture reprise (30 déc.) : silhouettes cuites sur le vrai (pixels changés à l'ouverture 2,06 → 1,22 % à l'aller, 2,19 → 1,55 % au retour), pans nus repris ; `esplanade` v12, `invalides` v8 (142 triangles libres), `bourbon` v14. Reste : pilastres lisses du flanc du Dôme. Non vérifié : suites de rendu, iPhone, temps d'image |
 | T783, T785, T787 | **Concorde → Invalides** : `docs/details-{bourbon,esplanade,invalides}.md` | review | builder-visual | `invalides` dessiné, fermé |
 | T800–T806 | **Grands Boulevards, Opéra to République** (owner, 29 Dec): seven chained places, drafts done; state, order and backlog (B1200–B1218): `docs/lieux/grands-boulevards.md` | doing | | |
 | T874–T883, T886, T893–T899, T902–T929, T935–T939 | `capucines`, `montmartre` | doing | builders | B1240–B1433 (parts) |
@@ -349,9 +349,12 @@ Owner, 23 Dec: everything about multiplayer and the server deployment is for lat
 | B1325 | (T901) `havre`, `marceau`: about 1 cm between the top of the HD front (3.45) and the wall above (3.461) (computed) | todo |
 | B1385 | (T901) `bijoux` interior: plain blue panel (Pierre Cuvex) hides half the room; for `builder-interieur` | todo |
 | B1382 | (T934) Thin N in EDENNE and LAND&DONKEYS (HD): `francs='N'` | todo |
+| B1383 | (T934) Open cornice ends show sky in other places: `style.flancs` at next rebuild | todo |
 | B1383 | (T934) Open cornice ends elsewhere: `style.flancs` at next rebuild | todo |
 | B1381 | (T931) `tronchet`: doubled wood faces at the doors of the first six HD shops, to check | todo |
 | B1444 | (T962) `tronchet`: `clair` for the older wood fascias | todo |
+| B1452 | (T971) HD shops of the other places: a simple blade sign above `haut`, or a deep awning without `devant`, may stay drawn under the HD; count as in `t971`, fix with `drapeau` or `devant` | todo |
+| B1451 | (T971) `tronchet`, six older west HD shops (Madeleine, Croizel, Jamais, Centrale, Kuiten, Cosy): lacquer still takes the full sun on its sides; put `a_lombre`, compare | todo |
 | B1323 | (T901) `voiles`: dark square patches on light walls at 3 m; `tronchet` passes `fenetre=REFLET`, other HD places do not | todo |
 | B1324 | (T901) One-pixel hole, top corner of the simple Saint Jamais, Centrale, Croizel (`tronchet`) | todo |
 | B1261 | (T855) Same trap, not checked: `elysees`, `georgev` and `pepiniere` removed hidden faces with their own eyes only, though their neighbours see them; redo their `caches.txt` with `vus_de` | todo |

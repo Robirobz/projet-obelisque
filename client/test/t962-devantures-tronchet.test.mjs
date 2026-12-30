@@ -2,6 +2,11 @@
 // T749 : chacune peut devenir un intérieur à part ; on la cherche par sa clé, et les essais du métier sont alors passés. Appui, corniche et dessous de store : essai t901, qui prend toute la rue.
 import fs from 'node:fs';
 import { beforeAll, describe, expect, it } from 'vitest';
+import { spawnSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+import { WORLD } from '@shared/world';
+import { DETAIL_TILE } from '../src/decor/sol-texture';
+import { SOL_CARTE_GLSL } from '../src/decor/sol';
 import { nomPaquet, paquetMetier, paquetPres, PRES, ZONES } from '@shared/zones';
 import { deBase64, decompresser, lirePaquet } from '../src/zones/paquet';
 import { refusPres } from '../src/zones/pres';
@@ -53,5 +58,33 @@ describe('T962 : Petit Gâteau, Kikks Junior, Jacadit', () => {
     const l = lieu.tex.find(t => t.nom === 'sol').l, mats = lieu.mats.filter(m => m.tex?.map === 'sol').map(m => m.nom); let max = 0;
     for (const m of lieu.mailles.filter(x => mats.includes(x.mat))) for (const i of m.idx) max = Math.max(max, m.att.uv.a[2 * i] * l);
     expect(l).toBe(320); expect(max).toBeGreaterThan(l / 2); expect(max).toBeLessThanOrEqual(l - 32); for (const n of ['sol-c', 'sol-m']) expect(lieu.tex.find(t => t.nom === n).l).toBe(160);
+  });
+  it('rogner la feuille ne change pas la taille des dalles : une répétition du grain couvre 2,72 m dans les deux sens (T971)', () => {
+    const sols = lieu.mailles.filter(m => /-sol$/.test(m.nom) && lieu.mats.find(q => q.nom === m.mat).tex?.map === 'sol'); expect(sols.length).toBeGreaterThan(2);
+    for (const m of sols) {
+      const g = lieu.mats.find(q => q.nom === m.mat).uni?.uGrainX ?? 1, p = m.att.position.a, uv = m.att.uv.a, L = [[], []];
+      for (let i = 0; i < m.idx.length; i += 3) {   // la pente de u selon x, de v selon z, triangle par triangle, pesée par sa surface ; un triangle qui lit un seul texel ne compte pas
+        const [a, b, c] = [0, 1, 2].map(k => m.idx[i + k]), d = (t, n, k, v) => t[n * v + k] - t[n * a + k], D = d(p, 3, 0, b) * d(p, 3, 2, c) - d(p, 3, 0, c) * d(p, 3, 2, b); if (Math.abs(D) < 1) continue;
+        L[0].push([Math.abs((d(uv, 2, 0, b) * d(p, 3, 2, c) - d(uv, 2, 0, c) * d(p, 3, 2, b)) / D), Math.abs(D)]); L[1].push([Math.abs((d(uv, 2, 1, c) * d(p, 3, 0, b) - d(uv, 2, 1, b) * d(p, 3, 0, c)) / D), Math.abs(D)]);
+      }
+      const [x, z] = L.map(q => q.filter(t => t[0] > 1e-5)).map(l => { expect(l.length).toBeGreaterThan(0); l.sort((a, b) => a[0] - b[0]); let r = l.reduce((n, q) => n + q[1], 0) / 2; return l.find(q => (r -= q[1]) <= 0)[0]; });
+      expect(DETAIL_TILE / (x * WORLD.halfW * 2 * g), `${m.nom} en travers`).toBeCloseTo(2.72, 1); expect(DETAIL_TILE / (z * WORLD.halfH * 2), `${m.nom} en long`).toBeCloseTo(2.72, 1);
+    }
+    expect(SOL_CARTE_GLSL).toContain('dUv.x *= uGrainX'); for (const f of ['uniform float uGrainX;', 'sh.uniforms.uGrainX = { value: 1 }']) expect(fs.readFileSync(new URL('../src/decor/sol.ts', import.meta.url), 'utf8')).toContain(f);
+  });
+  it('côté ombre, rien du paquet n\'est tourné vers le soleil : pas de montant crème sous un store (T971)', () => {
+    const VERS = [-0.793, 0.507, 0.336];   // le soleil du jeu, comme dans t743
+    for (const cle of CLES) { let max = -1, n = 0; for (const m of ici[cle].q.mailles) { const a = m.att.normal?.a; if (!a) continue; for (let i = 0; i < a.length; i += 3) { n++; max = Math.max(max, (a[i] * VERS[0] + a[i + 1] * VERS[1] + a[i + 2] * VERS[2]) / Math.hypot(a[i], a[i + 1], a[i + 2])); } } expect(n, cle).toBeGreaterThan(1000); expect(max, cle).toBeLessThan(0.02); }
+  });
+  it.skipIf(spawnSync('python3', ['-c', 'import numpy, PIL']).status !== 0)('l\'outil sait repartir du paquet publié : le grain rogné ne lui fait pas croire à une retouche (T971)', () => {
+    const d = p => fileURLToPath(new URL(`../../${p}`, import.meta.url)), q = spawnSync('python3', ['-c', 'import sys, avant_photos as A\nd, b = A.lire("tronchet", sys.argv[1]); print(sum("uGrainX" in str(m) for m in d["mats"]), [t["l"] for t in d["tex"] if t["nom"] == "sol"])', d(`client/public/zones/${nomPaquet(zone)}`)], { encoding: 'utf8', env: { ...process.env, PYTHONDONTWRITEBYTECODE: '1', PYTHONPATH: [d('tools/lieux/commun'), d('tools/map')].join(':') } });
+    expect(q.stderr).toBe(''); expect(q.stdout.trim()).toBe('0 [640]');
+  });
+  it.skipIf(spawnSync('python3', ['-c', 'import numpy, PIL']).status !== 0)('une feuille qu\'on rogne sans la resserrer est aussi refusée quand une annexe la lit (T971)', () => {
+    const commun = fileURLToPath(new URL('../../tools/lieux/commun', import.meta.url)), q = spawnSync('python3', ['-c', `import simple_pres as SP
+SP.fiches.noms_annexes = lambda *a: ['x']; SP.os.path.exists = lambda f: True; SP.AN.lire = lambda f: ({'mailles': [{'mat': 'z-sol'}]}, b'')
+D = {'mats': [{'nom': 'z-sol', 'tex': {'map': 'sol'}}]}; SP.libres_d_annexes('x', {}, D, ['autre']); print('libre'); SP.libres_d_annexes('x', {}, D, ['sol'])`], { encoding: 'utf8', env: { ...process.env, PYTHONDONTWRITEBYTECODE: '1', PYTHONPATH: [commun, fileURLToPath(new URL('../../tools/map', import.meta.url))].join(':') } });
+    expect(q.stdout).toContain('libre'); expect(q.status).toBe(1); expect(q.stderr).toContain('annexe x lit sol');
+    expect(fs.readFileSync(`${commun}/simple_pres.py`, 'utf8')).toContain("libres_d_annexes(nom, fiche, doc, [*cedes, *regle.get('rogne', ())])");
   });
 });
