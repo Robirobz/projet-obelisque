@@ -19,8 +19,8 @@ const est = ([x, y]) => x - (2280.2 + (y + 60) * (2280.2 - 2265.9) / (480 - 60))
 const vues = (z, pre) => z.paquet.mailles.map(m => m.nom).filter(n => n.startsWith(pre));
 
 describe('raccord orfevres – notredame (T826)', () => {
-  it('une porte de normale unitaire, enfant d\'`orfevres`, au niveau 17', () => {
-    expect([q.parent, q.proto, q.x, q.y]).toEqual(['orfevres', 17, 2270, -360.4]); expect(Math.hypot(q.nx, q.ny)).toBeCloseTo(1, 6);
+  it('une porte de normale unitaire, enfant d\'`orfevres`, au niveau 19', () => {
+    expect([q.parent, q.proto, q.x, q.y]).toEqual(['orfevres', 19, 2270, -360.4]); expect(Math.hypot(q.nx, q.ny)).toBeCloseTo(1, 6);
   });
   it('la barrière se dresse 1,2 m après la porte, en travers du quai', () => {
     const p = maille(O, 'porte-notredame').att.position.a, U = [], V = [];

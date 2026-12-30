@@ -239,10 +239,17 @@ describe('arts : traversées (T822)', () => {
   }, 240_000);
 
   it('la porte est mène à `pontneuf` : à pied et en voiture ; son paquet pas encore reçu, on reste à la barrière qui se voit', async () => {
-    const q = ZONES.find(z => z.nom === 'pontneuf'); expect([q.parent, q.proto]).toEqual(['arts', 17]);
+    const q = ZONES.find(z => z.nom === 'pontneuf'); expect([q.parent, q.proto]).toEqual(['arts', 19]);
     const P = [[-80, 0], [-40, 0], [-10, 0], [20, 0], [40, 0]], aller = (vers, points, o) => passer({ nom: 'pontneuf', vers, chaine: [...chaine('arts'), ...(vers === 'arts' ? ['pontneuf'] : [])].flatMap((n, i, l) => (vers === 'arts' && i === l.length - 2 ? [[...depuis('arts', 20, 0), 'arts'], [...bout(ZONES.find(z => z.nom === 'arts')), 'arts', 26]] : [n])), points, ...o });
     const modes = [{ pied: true, v: 6, allure: SPRINT.v }, { v: 8 }, { v: 14 }];
-    // `arts` demande le même niveau 17 : sous lui on n'arrive pas ici ; la porte reste fermée tant que le paquet n'est pas arrivé (jamais, ici)
+    // un serveur de niveau 18 connaît `arts` mais pas `pontneuf` : la porte reste fermée ; au niveau 19 elle s'ouvre
+    try {
+      for (const niveau of [18, 19]) for (const o of modes) {
+        H.niveau = niveau; const t = await aller('pontneuf', P.map(k => [...k, o.v]), o);
+        expect([t.arrive, t.ouverte !== null], `niveau ${niveau}, ${o.v} m/s`).toEqual([niveau >= 19, niveau >= 19]);
+      }
+    } finally { H.niveau = Infinity; }
+    // bon serveur : la porte reste fermée tant que le paquet n'est pas arrivé (jamais, ici)
     const reseau = globalThis.fetch; let attendu = 0;
     vi.stubGlobal('fetch', u => (String(u).includes('pontneuf-v') ? (attendu++, new Promise(() => {})) : reseau(u)));
     try {
@@ -262,18 +269,18 @@ describe('arts : traversées (T822)', () => {
     for (const o of modes) { const t = await aller('arts', [...P].reverse().map(([s, d]) => [s, d, o.v]), o); expect(t.arrive, `retour, ${o.v} m/s`).toBe(true); expect(t.chocs).toEqual([]); }
   }, 240_000);
 
-  it(`serveur d'avant le niveau ${17} : la porte ouest reste fermée, à pied et en voiture ; au niveau ${17}, elle s'ouvre`, async () => {
-    expect(ZONES_PROTO).toBeGreaterThanOrEqual(17);
+  it(`serveur d'avant le niveau ${18} : la porte ouest reste fermée, à pied et en voiture ; au niveau ${18}, elle s'ouvre`, async () => {
+    expect(ZONES_PROTO).toBeGreaterThanOrEqual(18);
     const P = [...GALERIE, ...ouest.slice(ouest.porte, ouest.porte + 31)];
     try {
-      for (const niveau of [15, 16, 17]) {
+      for (const niveau of [15, 16, 17, 18]) {
         H.niveau = niveau;
         for (const o of [{ pied: true, v: 6, allure: SPRINT.v }, { v: 14 }]) {
           const t = await trajet(enSD(P, o.v), 'galerie', o);
-          expect(t.arrive, `niveau ${niveau}`).toBe(niveau >= 17);
-          expect(t.ouverte !== null, `niveau ${niveau}`).toBe(niveau >= 17);
+          expect(t.arrive, `niveau ${niveau}`).toBe(niveau >= 18);
+          expect(t.ouverte !== null, `niveau ${niveau}`).toBe(niveau >= 18);
           // fermée : on reste devant la porte
-          if (niveau < 17) expect(versPorte(p, ...t.fin)[0]).toBeLessThan(1);
+          if (niveau < 18) expect(versPorte(p, ...t.fin)[0]).toBeLessThan(1);
         }
       }
     } finally { H.niveau = Infinity; }

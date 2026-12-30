@@ -1,6 +1,6 @@
 # Orfèvres : de la sortie du Pont Neuf au parvis (T825, en jeu depuis la v8)
 
-29 déc. 2026. Lieu `orfevres`, en jeu, parent `pontneuf`, serveur 17. Repère du jeu en mètres (obélisque, x est, y nord, tourné de 25,8°). « OSM » : OpenStreetMap ; « Ville » : données de la Ville de Paris ; « (s) » : supposé ; le reste mesuré sur ces données.
+29 déc. 2026. Lieu `orfevres`, en jeu, parent `pontneuf`, serveur de niveau 19. Repère du jeu en mètres (obélisque, x est, y nord, tourné de 25,8°). « OSM » : OpenStreetMap ; « Ville » : données de la Ville de Paris ; « (s) » : supposé ; le reste mesuré sur ces données.
 
 ## Portes (milieu de chaussée)
 - **Ouest**, quai des Orfèvres : (1850 ; -271), normale (0,8863 ; -0,4631), la même des deux côtés. Le quai commence au Pont Neuf, (1748 ; -218,6) : jusqu'à la porte, il est à `pontneuf`.
@@ -72,16 +72,16 @@ Pierre #736a5c, pavillon gris #626157, toit de la chapelle #808483, flèche #5c6
 - Piège : le solide `zone-table` veut dire « table sous parasol », la caméra efface ce qui est dessus ; une table nue est un `zone-gueridon`.
 - Faible : à contre-jour, les couronnes vues du boulevard sont sombres.
 
-## Raccord (i) avec `pontneuf` (30 déc., paquet v8, en jeu)
+## Raccord (i) avec `pontneuf` (30 déc., paquets v8 et v9)
 - **Ligne commune** [1910 ; -145,5] à [1848,9 ; -400] : au-delà, tout va dans des vues (`repli-volumes`, `repli-seine`, `repli-arbres`) éteintes quand `pontneuf` est montré. L'eau est coupée à x 1874, une nappe par côté. Le Palais entier reste ici (`labas` limité à y > -60).
 - **Maisons 13 à 17** du quai (ouest de la rue de Harlay) : à `pontneuf` ; ici ni murs de côté ni solide. Trois arceaux et un cycliste adossé qui gênaient à la jonction : ôtés ou déplacés.
-- **Budget** : 40 171 triangles au pire (43 402), 36 appels (33), 1 084 416 octets (1 132 788).
+- **Budget** : 40 245 triangles au pire (43 402), 37 appels (33), 1 085 912 octets (1 132 788).
 - **Faible à l'image** : un grand pignon pâle et nu à gauche de la rue, vu de la porte.
 
-## Raccord avec `notredame` (T826, 30 déc., paquet v9)
+## Raccord avec `notredame` (T826, 30 déc., paquet v10)
 - **Ligne commune** [2280,2 ; -60] à [2265,9 ; -480], eau coupée à x 2270 (`style.partage`). Au-delà, tout va dans `loin-notredame-volumes`, `-seine` et `-dos`, éteintes quand `notredame` est montré. Les deux pavillons d'angle que la ligne coupait restent entiers d'un seul côté (`ici`). Celui de la préfecture (2274 ; -347) n'a plus sa face du parvis : `notredame` la dessine, ses chaînes et son balcon la perçaient.
 - **Cathédrale vue du quai** : `style.monuments_loin` (`tools/lieux/commun/monument_loin.py`) prend dans le paquet de `notredame` les triangles qui se voient depuis cinq points du quai et du pont (4 px au moins). Même place, même taille ; versée dans la vue, sans appel de plus. Bâtir `notredame` avant.
-- **Budget** : 43 348 triangles, 38 appels, 1 124 896 octets, 16,5 Mio de textures (v8 : 40 171 triangles, 36 appels, 1 084 416 octets).
+- **Budget** : 43 052 triangles, 38 appels, 1 123 804 octets, 16,5 Mio de textures (v8 : 40 171 triangles, 36 appels, 1 084 416 octets).
 - **Faible** : vue fermée, un grand pignon beige et nu ferme la rive gauche à x 2313-2330 ; 38 appels sur 38, plus rien à ajouter sans fondre.
 
 ## À dessiner à la main (vu du brouillon ; 1 à 5 faits, 6 en volume)

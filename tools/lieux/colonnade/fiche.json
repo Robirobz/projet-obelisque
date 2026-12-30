@@ -294,7 +294,7 @@
     "octetsMax": 2097152,
     "fermeture": "barriere",
     "porte": -2,
-    "proto": 17,
+    "proto": 18,
     "pietons": true,
     "parent": "carree",
     "carrefour": [

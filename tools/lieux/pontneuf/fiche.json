@@ -2,7 +2,7 @@
   "//": "T824 (docs/details-pontneuf.md). Porte ouest (1500 ; -63,6), normale (0,967 ; 0,254), celle d'`arts` ; les deux lieux sont taillés à la même ligne en travers du fleuve (`style.partage`). Porte est vers `orfevres` : (1850 ; -271), normale (0,8863 ; -0,4631), voitures ; écrite dans la fiche d'`orfevres`. `repere` à cap 90 : simple décalage de (1500 ; -63), pour tenir l'aire à la main (`style.aire`).",
   "rang": 62,
   "paquet": {
-    "version": 9,
+    "version": 10,
     "constructeur": "brouillon",
     "releve": {
       "bbox": [
@@ -9717,7 +9717,7 @@
     "octetsMax": 2097152,
     "fermeture": "barriere",
     "porte": -2,
-    "proto": 17,
+    "proto": 19,
     "x": 1500.0,
     "y": -63.6,
     "nx": 0.9672,

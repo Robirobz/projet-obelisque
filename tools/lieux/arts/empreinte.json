@@ -1,6 +1,6 @@
 {
  "paquet": {
-  "version": 11,
+  "version": 12,
   "constructeur": "brouillon",
   "releve": {
    "bbox": [
@@ -157,6 +157,15 @@
    ],
    "enrobe_lisse": true,
    "route_neutre": 0.6,
+   "paves_vers": {
+    "x": 1514.6,
+    "y": -74,
+    "nx": 0.9858,
+    "ny": 0.1675,
+    "long": 60,
+    "clarte": 0.8,
+    "couleur": 0.45
+   },
    "fleuve": {
     "terre": {
      "bord": [
@@ -2548,6 +2557,10 @@
         [
          14.6,
          16.4
+        ],
+        [
+         17.5,
+         18.8
         ]
        ]
       ],
@@ -3391,5 +3404,5 @@
    ]
   }
  },
- "sha256": "d4f169f66a38dd410e3b9a5a67cf9a8c772c6d7cb71f898cd990d885b44df246"
+ "sha256": "90582b00cb447495853bd20f64c90449d7f3590b82948cf8cf04e572b539a83e"
 }
