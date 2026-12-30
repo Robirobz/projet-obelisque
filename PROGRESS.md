@@ -9888,6 +9888,7 @@ Relevé, portes, dimensions et reste à dessiner : `docs/details-orfevres.md`. L
 - Trois tours ratés, à ne pas refaire : barrière droite à x 1106 (la porte est en biais : l'aire finit par une boîte posée dans le repère de la porte) ; sol des deux lieux coupé à 3 m d'écart (bande blanche) ; recouvrement de deux boîtes d'aire de 0,7 m, sous le diamètre du joueur (arrêt à x 1099,6).
 - Agrandir l'aire déplace le coin de la grille des places (`peupler`) : des `style.gens` posés à 0,6 m d'un solide sautent sans rien dire. `t822.test.mjs` l'a vu.
 - Essais corrigés pour la nouvelle vérité : `t827` (95 % des plafonds au lieu de la place réservée), `t503` (coupole de l'Institut chez `arts` et dans `loin-arts*`), `t504-boucle` (trois lieux dessinés, seulement `louvre`, `galerie`, `arts`), `t822` (clôture absente jusqu'à x 1395), `b1066` (copie de `louvre` comparée aussi à `loin-arts*`), `t494` et `t695-niveau` (niveau 16).
+- `t423-rues` rouge (3 302 points sur 1 154 poses) : le banc n'acceptait que la base `sol`, et environ 150 points ne gardaient vraiment rien (trottoir sud, pied des parapets). `arts` v9 : `commun/sol_tenu.py` ; il reste 0 point. Le banc suit le rayon jusqu'aux mailles réelles. Témoins, points vides une fois retirés : l'eau 449, le sol tenu 697, un morceau de tablier 163, de trottoir 105. `t455-raccord` : `repli` devient `repli-murs`.
 
 ## T824 : `pontneuf`, étape 1, volumes, lumière et sol (29 décembre)
 
@@ -10429,6 +10430,13 @@ Essais : `client/test/t788-traversee.test.mjs` (échoue avec le paquet v7 pour l
 - Vues avant et après : `lieu.mjs --vue`, six poses ; appels 41 à 48 contre 40 à 47 ; triangles 76 092 à 95 129 contre 75 914 à 94 951. Sur la dernière prise, le pavillon est sous l'ombre d'un nuage du jeu (vérifié : d'une prise à l'autre, seule la feuille des devantures a changé dans le paquet).
 - Non fait : tests de rendu, temps d'image, vitest entier, iPhone.
 
+## T825 : `orfevres`, étape 4, assemblage des boutiques (30 décembre)
+
+- `palais_003`, `palais_005`, `palais_015` et `marche_neuf_006` entrent dans le paquet v6 ; seul lettrage et teintes repris, le 6 n'est pas touché.
+- Budgets au pire, avant puis après : triangles 43 967 / 44 067, appels 25 / 27, octets 1 120 828 / 1 236 692, textures 13,9 / 17,3 Mio. Poids propre du 6 : 22 160 octets (1 214 532 sans, 1 236 692 avec).
+- 3 : store du bas prolongé jusqu'à la tente d'angle, nom fin sur le lambrequin rose (150 texels/m), glace en dégradé. Bosc : cadres et nom assourdis ; ses deux lignes du haut, illisibles sur photo, portent des mots supposés.
+- Piège : une anglaise de 0,17 m sur 23 lettres ne se lit pas à 8 m ; deux mots de moins et 0,20 m. Un bordeaux (138, 36, 36) sort prune à l'écran : il faut (156, 58, 38) ; un bois presque noir sort bleu nuit : (54, 40, 20).
+- Non fait : tests de rendu, temps d'image, vitest entier, iPhone.
 ## T823 : `colonnade`, étape 7, voisins, catalogue et docs (30 décembre)
 
 - **Voisins** : `louvre` v12 → v13, rebâti avec la cour Carrée d'aujourd'hui. Quatre éléments changent sur 75 : `loin-carree-carree` (337 → 333 triangles, plus de grille fermée), `loin-carree-sol`, leur atlas, et dans l'atlas `palais` l'image du fond de la cour. Sa voûte est, ouverte, y devenait noire (rayons perdus) : `passage_horloge.py` y met la place au soleil. `caches.txt` recalculé (770 triangles jamais vus sur 43 060) : identique. `galerie` et `arts` non rebâtis.

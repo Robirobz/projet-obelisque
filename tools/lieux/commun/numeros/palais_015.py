@@ -4,8 +4,8 @@ au nord. Vu sur les photos Panoramax des 11 et 25 octobre 2025 (boulevard, angle
 Stratto (clef `palais-2`)
   police : « Stratto » en anglaise blanche sur la toile, précédé d'un damier blanc ; rappel en petit sur le lambrequin
   couleurs : bordeaux, lettres blanches, boiseries et vitre très sombres
-  forme en gros : un store bordeaux en pente sur une seule travée, lambrequin, glace sur soubassement plein
-  enseigne sur la rue : aucune potence
+  forme en gros : un store bordeaux en pente sur une seule travée, lambrequin, glace sur soubassement plein, dans une devanture sombre plus large que le store
+  enseigne sur la rue : aucune potence ; une lanterne allumée de chaque côté
   signes distinctifs : le damier et l'anglaise sur la toile rouge sombre
 
 Le Soleil d'or (clefs `palais-3`, `palais-4`, `palais-5`, et `marche-1`, `marche-2` sur le quai)
@@ -21,9 +21,9 @@ from devantures_outils import Panneau
 LIEU = 'orfevres'
 
 NOIR, NOIR2, VITRE, OR, BLANC = (22, 24, 22), (44, 44, 40), (34, 40, 44), (226, 184, 96), (240, 238, 228)
-TOILE, RAIE, BORDEAUX, BORDEAUX2, VERT = (206, 202, 190), (150, 148, 144), (104, 18, 30), (80, 14, 24), (30, 62, 46)
+TOILE, RAIE, BORDEAUX, BORDEAUX2, VERT = (206, 202, 190), (150, 148, 144), (156, 58, 38), (104, 32, 20), (30, 62, 46)
 NUIT, OR_VIF, SOMBRE = (16, 17, 16), (255, 200, 60), (30, 22, 20)
-CLAIR, AMBRE, MOTS = (226, 222, 208), (150, 92, 40), (('PIZZE', 2.0), ('PASTA', 2.1), ('TRATTORIA', 3.4))
+CLAIR, AMBRE, MOTS = (226, 222, 208), (150, 92, 40), (('PIZZE', 1.5), ('PASTA', 1.58), ('TRATTORIA', 2.55))
 
 # capitales à empattements étroites (pleins épais), capitales hautes et fines, anglaise : (avance, chemins), capitales de 1 de haut
 def _s(*x): return [((a, 0.0), (b, 0.0)) for a, b in x[0]] + [((a, 1.0), (b, 1.0)) for a, b in x[1]]
@@ -50,7 +50,7 @@ DECO = {' ': (0.45, []),
 ANGLAISE = {
     'S': (0.62, [((0.56, 0.86), (0.42, 1.0), (0.2, 0.96), (0.12, 0.76), (0.26, 0.6), (0.46, 0.46), (0.54, 0.24), (0.38, 0.04), (0.14, 0.02), (0.02, 0.18))]),
     't': (0.34, [((0.04, 0.3), (0.2, 0.8), (0.1, 0.25), (0.11, 0.03), (0.3, 0.13)), ((0.04, 0.54), (0.32, 0.56))]),
-    'r': (0.44, [((0.0, 0.1), (0.12, 0.54), (0.16, 0.46), (0.34, 0.52), (0.3, 0.3), (0.28, 0.08), (0.34, 0.02), (0.46, 0.12))]),
+    'r': (0.42, [((0.14, 0.54), (0.07, 0.02)), ((0.09, 0.28), (0.2, 0.48), (0.38, 0.5))]),
     'a': (0.52, [((0.4, 0.45), (0.28, 0.55), (0.1, 0.45), (0.04, 0.2), (0.12, 0.02), (0.26, 0.08), (0.38, 0.3), (0.42, 0.53)), ((0.42, 0.53), (0.37, 0.2), (0.39, 0.03), (0.52, 0.12))]),
     'o': (0.42, [((0.24, 0.54), (0.08, 0.42), (0.04, 0.18), (0.14, 0.02), (0.3, 0.1), (0.36, 0.34), (0.24, 0.54), (0.42, 0.46))])}
 
@@ -105,13 +105,16 @@ def images():
     r['palais015-feuilles'] = f.fini()
     # le quai : le nom en bâtons d'or, court et à gauche sur fond presque noir ; le lambrequin clair à la petite marque ; les glaces chaudes d'un seul tenant
     q = Panneau(4.1, 0.46, 81, NUIT); q.baton(0.1, 4.0, 0.07, 0.32, "LE SOLEIL D'OR", OR_VIF, 0.2, 0.0, 0.3); r['palais015-quai'] = q.fini()
-    for nom, c in (('nuit', NUIT), ('vert', VERT), ('sombre', SOMBRE), ('clair', CLAIR)): u = Panneau(0.2, 0.2, 80, c); r['palais015-' + nom] = u.fini()
-    t = Panneau(1.7, 0.24, 84, CLAIR); t.rect(0.02, 0.01, 1.68, 0.23, NUIT); t.baton(0.1, 1.6, 0.045, 0.15, "SOLEIL D'OR", BLANC, 0.18, 0.0, 0.3); r['palais015-frange'] = t.fini()
+    for nom, c in (('nuit', NUIT), ('vert', VERT), ('bois', (54, 40, 20)), ('clair', CLAIR)): u = Panneau(0.2, 0.2, 80, c); r['palais015-' + nom] = u.fini()
+    t = Panneau(2.0, 0.34, 100, NUIT); t.baton(0.14, 1.86, 0.06, 0.22, "SOLEIL D'OR", BLANC, 0.17, 0.0, 0.34); r['palais015-frange'] = t.fini()
     g = Panneau(0.72, 2.42, 24, NUIT); chaud(g, 0.0, 0.72, 0.45, 2.34, 0.72); r['palais015-travee'] = g.fini()
     for mot, l in MOTS:
-        g = Panneau(l, 0.62, 81, AMBRE); g.baton(0.05, l - 0.05, 0.035, 0.55, mot, BLANC, 0.18, 0.0, 0.25); r['palais015-' + mot.lower()] = g.fini()
+        g = Panneau(l, 0.465, 100, AMBRE); g.baton(0.04, l - 0.04, 0.026, 0.4125, mot, BLANC, 0.18, 0.0, 0.25); r['palais015-' + mot.lower()] = g.fini()
     # Stratto : la toile bordeaux, damier et nom à l'anglaise en bas à droite ; le lambrequin ; la vitrine éclairée
-    c = Panneau(3.5, 1.6, 81, BORDEAUX); n = large('Stratto', 0.4, ANGLAISE); x = 3.5 - n - 0.42 - 0.2
+    c = Panneau(3.5, 1.6, 81, BORDEAUX)
+    for k in range(32): f = 0.72 + 0.5 * k / 31; c.rect(0, 0.05 * k, 3.5, 0.05 * k + 0.05, tuple(round(q * f) for q in BORDEAUX))         # la toile s'éclaire en montant
+    for k in range(1, 5): c.rect(0.7 * k - 0.012, 0, 0.7 * k + 0.012, 1.6, BORDEAUX2); c.rect(0.7 * k + 0.012, 0, 0.7 * k + 0.05, 1.6, (186, 82, 58))      # les laizes
+    n = large('Stratto', 0.4, ANGLAISE); x = 3.5 - n - 0.42 - 0.2
     for i in range(4):
         for j in range(4):
             if (i + j) % 2 == 0: c.rect(x + i * 0.08, 0.22 + j * 0.09, x + (i + 1) * 0.08, 0.22 + (j + 1) * 0.09, BLANC)
@@ -121,7 +124,8 @@ def images():
     v.rect(0.1, 0.55, 3.1, 0.74, (255, 250, 226))                                                                          # la bande blanche du comptoir
     for k in range(9): x = 0.3 + k * 0.32; v.d.ellipse([*v.P(x, 2.3), *v.P(x + 0.12, 2.18)], fill=(255, 92, 76) if k % 2 else (255, 236, 190))
     v.d.ellipse([*v.P(2.3, 1.95), *v.P(2.85, 1.4)], outline=(255, 176, 40), width=6); r['palais015-comptoir'] = v.fini()
-    b = Panneau(0.2, 0.2, 80, BORDEAUX); r['palais015-bordeaux'] = b.fini()
+    g = Panneau(0.26, 0.62, 48, SOMBRE); g.rect(0.03, 0.05, 0.23, 0.5, (236, 128, 44)); g.rect(0.07, 0.1, 0.19, 0.44, (255, 224, 160)); g.rect(0.12, 0.05, 0.14, 0.5, SOMBRE); r['palais015-lanterne'] = g.fini()
+    b = Panneau(0.2, 0.2, 80, (120, 42, 28)); r['palais015-bordeaux'] = b.fini()
     return r
 
 
@@ -190,17 +194,18 @@ def quai(F, s0, s1, H):
     a, b = 0.0, s0 + 8.55
     n = round((b - a) / 0.72); k = (b - a) / n
     for i in range(n): plat(F, a + i * k, a + (i + 1) * k, 0.0, 2.42, 0.025, 'palais015-travee')
-    x = 0.3
-    for mot, l in MOTS: plat(F, x, x + l, 0.98, 1.6, 0.035, 'palais015-' + mot.lower()); x += l + 0.6
-    plat(F, a, b, 3.02, 3.8, 0.08, 'palais015-nuit'); plat(F, 0.5, 4.6, 3.18, 3.64, 0.09, 'palais015-quai')
+    # PIZZE au bord gauche, PASTA un peu avant le milieu, TRATTORIA rentré depuis le bord droit
+    for (mot, l), x in zip(MOTS, (a + 0.08, a + 0.42 * (b - a) - 0.79, b - 0.11 * (b - a) - 2.55)): plat(F, x, x + l, 1.05, 1.515, 0.035, 'palais015-' + mot.lower())
+    plat(F, a, b, 3.02, 3.8, 0.08, 'palais015-nuit'); plat(F, 1.0, 5.1, 3.28, 3.74, 0.09, 'palais015-quai')
     F.plat(a, b, 0.0, 0.9, 3.02, VERT, True)
-    plat(F, a, b, 2.66, 3.02, 0.9, 'palais015-vert'); plat(F, a, b, 2.3, 2.66, 0.9, 'palais015-clair'); plat(F, 3.75, 5.45, 2.36, 2.6, 0.91, 'palais015-frange')
+    plat(F, a, b, 2.66, 3.02, 0.9, 'palais015-vert'); plat(F, a, b, 2.3, 2.66, 0.9, 'palais015-clair'); plat(F, 2.85, 4.85, 2.31, 2.65, 0.91, 'palais015-frange')
     for k in range(6): plat(F, a + k * (b - a) / 6, a + (k + 1) * (b - a) / 6, 2.96, 3.16, 0.92, 'palais015-feuilles', 0.0, 0.98)
 
 
 def stratto(F, s0, s1, H):
     a, b = s0 - 0.15, s1 + 0.15
-    plat(F, s0 - 0.3, s1 + 0.3, 0.0, 2.6, 0.015, 'palais015-sombre')                                                        # le tour sombre
+    plat(F, s0 - 0.72, s1 + 1.15, 0.0, H + 0.1, 0.015, 'palais015-bois')                                                    # la devanture sombre, plus large que le store
+    for x in (s0 - 0.58, s1 + 0.52): plat(F, x, x + 0.26, 1.72, 2.34, 0.06, 'palais015-lanterne')
     plat(F, s0, s1, 0.0, 2.5, 0.03, 'palais015-comptoir')
     pente(F, a, b, 2.5, H + 0.1, 1.2, 0.04, 'palais015-stratto'); plat(F, a, b, 2.24, 2.5, 1.2, 'palais015-rappel')
     for x, sens in ((a, -1), (b, 1)):
