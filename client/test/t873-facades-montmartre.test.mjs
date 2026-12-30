@@ -38,7 +38,7 @@ describe('T873 : façades de montmartre', () => {
   });
   it('une devanture par commerce, au nu d\'une façade, sans que deux se recouvrent', () => {
     expect(constructeur).toBe('boutiques_montmartre');
-    const c = style.commerces; expect(new Set(c.map(q => q[2])).size).toBe(c.length); expect(c.length).toBe(36);
+    const c = style.commerces; expect(new Set(c.map(q => q[2])).size).toBe(c.length); expect(c.length).toBe(37);
     c.forEach(([[x, y], w, cle], i) => c.slice(i + 1).forEach(([[u, v], l, autre]) => expect(Math.hypot(u - x, v - y), `${cle} et ${autre}`).toBeGreaterThanOrEqual((w + l) / 2 - 0.02)));
   });
   it('aucune barrière basse le long des façades de la rue Vivienne', () => {
