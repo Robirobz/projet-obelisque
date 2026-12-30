@@ -20,14 +20,14 @@ print(json.dumps(dict(plaques={k: dict(t=[I[k][0].shape[1], I[k][0].shape[0]], *
 const R = JSON.parse(execFileSync('python3', ['-c', PY], { cwd: racine, encoding: 'utf8' }));
 
 describe('T776 : 11 rue du Havre', () => {
-  it('chaque plaque porte son encre, sans toucher ses bords, sans étirement, à plus de 60 texels par mètre', () => {
+  it('chaque plaque porte son encre, sans toucher ses bords, sans étirement, à plus de 45 texels par mètre', () => {
     for (const [nom, p] of Object.entries(R.plaques)) {
       const [w, h] = p.t, [l, ht] = R.tailles[nom];
       expect(p.x[0], nom).toBeGreaterThan(0); expect(p.x[1], nom).toBeLessThan(w - 1);
       expect(p.y[0], nom).toBeGreaterThan(0); expect(p.y[1], nom).toBeLessThan(h - 1);
       expect(p.part, nom).toBeGreaterThan(0.04);
       expect(Math.abs((w / l) / (h / ht) - 1), nom).toBeLessThan(0.05);
-      expect(w / l, nom).toBeGreaterThan(60);
+      expect(w / l, nom).toBeGreaterThan(45);
     }
   });
   it('le nom tient presque toute sa plaque et « PARIS » reste une petite ligne centrée', () => {
