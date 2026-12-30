@@ -1,4 +1,4 @@
-"""T1031 (docs/lieux/devantures-hd.md, « L'agence ») : le dedans des banques, assurances, agences d'intérim et bureaux de poste, sans nom ni logo.
+"""T1051 (docs/lieux/devantures-hd.md, « L'agence ») : le dedans des banques, assurances, agences d'intérim et bureaux de poste, sans nom ni logo.
 
 Même contrat que `metier_boulangerie.py` : un atlas (matières, mur du fond, images), des pièces à taille réelle dans leur repère (`PIECES`), une salle
 dessinée à l'adresse (`salle`), une boutique modèle où la lumière des pièces est cuite (`modele`). Deux styles sortent du même atlas : 'clair' (chêne

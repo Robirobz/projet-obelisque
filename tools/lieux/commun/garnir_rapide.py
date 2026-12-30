@@ -1,4 +1,4 @@
-"""Le comptoir rapide posé tout seul (T1031) : kebab, burger, rôtisserie. Contrat : `garnitures.py`. L'enseigne décide quand elle le dit ; sinon un voisin sur deux est un kebab, l'autre un burger."""
+"""Le comptoir rapide posé tout seul (T1051) : kebab, burger, rôtisserie. Contrat : `garnitures.py`. L'enseigne décide quand elle le dit ; sinon un voisin sur deux est un kebab, l'autre un burger."""
 from garnitures import SOL, file, rampes, salle
 
 COMMERCES = {'grill': 'grill', 'rotisserie': 'roti'}
@@ -19,7 +19,7 @@ TITRES = {'grec': 'menu-grec', 'burger': 'menu-burger', 'roti': 'menu-roti'}
 
 def garnir(P):
     import metier_rapide as M
-    L, v, C, K, B = P.L, P.v, M.C, M.K, M.B; q = v // 2 if P.genre == 'grill' else v; style = ('grec', 'burger')[v % 2] if P.genre == 'grill' else P.genre
+    L, v, C, K, B = P.L, P.v, M.C, M.K, M.B + 0.012; q = v // 2 if P.genre == 'grill' else v; style = ('grec', 'burger')[v % 2] if P.genre == 'grill' else P.genre
     S = STYLES[style]; tabouret, chaise, cloche, ton = S['teintes'][q % 2]; p0, p1 = P.porte or (-1, -1); milieu = P.axe
     # le comptoir part du bout le plus loin de la porte ; le frigo et le passage sont à l'autre bout. `X` : de ce bout vers la porte, à gauche comme à droite.
     gauche = milieu > L / 2 if abs(milieu - L / 2) > 0.4 else q // 2 % 2 == 0; X = (lambda s: s) if gauche else (lambda s: L - s); g = 1 if gauche else -1

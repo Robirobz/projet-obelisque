@@ -1,4 +1,4 @@
-"""T1031 (docs/lieux/devantures-hd.md, « Le comptoir rapide ») : le dedans des kebabs, des burgers et des rôtisseries, sans marque ni prix.
+"""T1051 (docs/lieux/devantures-hd.md, « Le comptoir rapide ») : le dedans des kebabs, des burgers et des rôtisseries, sans marque ni prix.
 
 Même contrat que `metier_boulangerie.py`. Trois styles sortent du même atlas : 'grec' (carreaux turquoise, broche, crudités), 'burger' (mur anthracite,
 passe-plat, plaque et frites) et 'roti' (carreaux crème à frise verte, rôtissoire). Le comptoir est au milieu de la salle, le plan de cuisine contre le mur."""
