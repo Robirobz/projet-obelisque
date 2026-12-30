@@ -8,7 +8,7 @@ Le dehors reste celui de la devanture simple : piles, enseigne, store, corniche 
 châssis, un soubassement et une porte en relief, à ses couleurs (`vcFlat`, aucune texture), et à la pièce du métier. Rien n'est dessiné par boutique : la place, la
 largeur, les baies, la porte et les teintes viennent du constructeur du lieu (`relever`), la garniture de `garnir_<métier>.py` (`garnitures.py`), sur des pièces à leur vraie taille.
 Une boutique faite à la main, ou à part, n'est jamais touchée : une place déjà prise par une entrée sans `auto` est refusée (`prise`)."""
-import importlib, json, math, os, re, sys
+import functools, importlib, json, math, os, re, sys
 
 ICI = os.path.dirname(os.path.abspath(__file__))
 sys.path[:0] = [ICI, os.path.join(ICI, '..', '..', 'map')]
@@ -20,16 +20,25 @@ from devanture_pres import Atelier
 from garnitures import BORDS, HAUT, PROF, SOL, Plan, Refus, garnitures, ranger
 from zones_outils import lin
 
-RETRAIT, TRI_MAX, ESSAIS = 0.3, 5900, 6                                                         # sous la borne du moteur (6 000) ; garnitures essayées avant de renoncer
+DECOR = re.compile('[a-z0-9]+-(boutiques|mobilier)')
+RETRAIT, BAS, TRI_MAX, ESSAIS = 0.3, 0.01, 5900, 6                                                         # sous la borne du moteur (6 000) ; garnitures essayées avant de renoncer
 
 
 # ---------------------------------------------------------------- le relevé
 def fichier(nom): return os.path.join(fiches.LIEUX, nom, 'devantures.json')
+def constructeur(nom, f):
+    """Le constructeur du lieu, prêt à tourner. Ceux de `tools/map/zones.py` (`royale`, `madeleine`, `tuileries`) partent de leur relevé OSM, jamais versionné ; ils ne prennent pas (nom, fiche) comme les autres (T1056)."""
+    import zones
+    if not callable(faire := getattr(zones, nom, None)): module = importlib.import_module(f['paquet'].get('constructeur', 'brouillon')); return lambda: module.construire(nom, f)
+    source = f['paquet'].get('releve_de', nom); src = os.path.join(zones.HERE, 'data', source + '.osm')
+    if not os.path.exists(src) or not os.path.getsize(src): raise SystemExit('%s : relevé absent, tools/map/data/%s.osm : le télécharger d\'abord (`python3 tools/map/zones.py %s --fetch`)' % (nom, source, source))
+    return lambda: faire(src, zones.projection())
 def relever(nom):
     """Fait tourner le constructeur du lieu et note chaque devanture qu'il pose : place, baies, teintes, et la lumière qu'il donne à une face blanche dans cinq directions. N'écrit que `devantures.json`."""
     import boutiques, zones_outils
-    f = fiches.fiches()[nom]; style = f['paquet'].get('style', {}); vues = {}; origine = boutiques.Devanture.boutique
+    f = fiches.fiches()[nom]; style = f['paquet'].get('style', {}); vues = {}; origine = boutiques.Devanture.boutique; faire = constructeur(nom, f); siennes = {tuple(q) for q in style.get('commerces', [])}
     def boutique(self, s0, s1, H, cle, pierre):
+        if (l := getattr(self.R, 'liste', None)) and not {*map(tuple, l)} <= siennes: return origine(self, s0, s1, H, cle, pierre)      # `royale` et `madeleine` se bâtissent d'un seul tenant : à chacune les siennes
         b = boutiques.BOUTIQUES[cle]; glace = getattr(self.R, 'glace', 3.1); zh, hf, zf, av, lp, i0, i1, p0, vides = boutiques.partage(b, s0, s1, H, glace); a, c = (np.array(self.q(s, 0, 0)[:2]) for s in (s0, s1)); t = (c - a) / np.linalg.norm(c - a); n = np.array([t[1], -t[0]])
         lum = {}; verser = self.E._verser; m = np.array([*((a + c) / 2 + n * 0.05), 1.4])
         for d, v in (('n', (*n, 0)), ('g', (*-t, 0)), ('d', (*t, 0)), ('h', (0, 0, 1)), ('b', (0, 0, -1))):
@@ -47,7 +56,7 @@ def relever(nom):
     if rep: zones_outils.tourner_soleil(rep.a)
     if 'rasant' in style: zones_outils.raser(style['rasant'])
     boutiques.Devanture.boutique = boutique; chemin = os.path.join(fiches.LIEUX, nom, 'fiche.json'); texte = open(chemin, encoding='utf-8').read()
-    try: importlib.import_module(f['paquet'].get('constructeur', 'brouillon')).construire(nom, f)
+    try: faire()
     finally:
         boutiques.Devanture.boutique = origine
         if open(chemin, encoding='utf-8').read() != texte: fiches.ecrire(chemin, texte)      # un constructeur remet sa fiche en page
@@ -81,13 +90,13 @@ def rogner(q, bornes):
             if len(l) < 3: return 0.0
             q = np.array(l)
     return float(np.linalg.norm(sum(np.cross(a - q[0], b - q[0]) for a, b in zip(q[1:], q[2:]))) / 2)
-def baie(v): return ((0, v['piles'][0] + 0.02, v['piles'][1] - 0.02), (1, -0.06, 0.13), (2, 0.2, v['zh'] - 0.02))
+def baie(v): return ((0, v['piles'][0] + 0.02, v['piles'][1] - 0.02), (1, -0.06, 0.13), (2, BAS, v['zh'] - 0.02))
 def perces(q, r, B=None):
     """Les triangles `q` (n, 3, [long du mur, rue, haut]) qui entrent dans la pièce, d'une cloison à l'autre et du dos de la glace au fond : on mesure ce qui y dépasse.
     T1053 : des rayons s'arrêtaient à 0,30 m des bouts, et un mur y restait debout derrière la vitre (Hôtel Chavanel, Café Bouton).
-    `B` : ailleurs que dans la pièce ; l'ouverture (`baie`), entre les piles, où un jambage de la maison mordait de 10 cm sur la porte (Colombine et Arlequin)."""
-    L, haut, (g, h) = r[3:6]; B = B or ((0, g + 0.01, L - h - 0.01), (1, 0.02 - PROF, -0.05), (2, 0.02, haut)); lo, hi = q.min(1), q.max(1); n = np.cross(q[:, 1] - q[:, 0], q[:, 2] - q[:, 0]); n /= np.maximum(np.linalg.norm(n, axis=1, keepdims=True), 1e-12)      # repère inversé : une face tournée vers la rue a n[1] < 0
-    vu = np.all([(lo[:, k] < h) & (hi[:, k] > b) for k, b, h in B], 0) & (hi[:, 2] > 0.3) & (n[:, 1] < 0.999); vu[np.nonzero(vu)[0]] = [rogner(x, B) > 0.002 for x in q[vu]]; return vu      # le dos d'un mur parallèle à la rue n'est pas dessiné
+    `B` : ailleurs que dans la pièce ; l'ouverture (`baie`), entre les piles, où un jambage de la maison mordait de 10 cm sur la porte (Colombine et Arlequin) ; depuis le sol (`BAS`) : à partir de 0,20 m, le pied du même jambage restait (T1056)."""
+    L, haut, (g, h) = r[3:6]; pied, aire = (0.3, 0.002) if B is None else (0.04, 0.001); B = B or ((0, g + 0.01, L - h - 0.01), (1, 0.02 - PROF, -0.05), (2, 0.02, haut)); lo, hi = q.min(1), q.max(1); n = np.cross(q[:, 1] - q[:, 0], q[:, 2] - q[:, 0]); n /= np.maximum(np.linalg.norm(n, axis=1, keepdims=True), 1e-12)      # repère inversé : une face tournée vers la rue a n[1] < 0
+    vu = np.all([(lo[:, k] < h) & (hi[:, k] > b) for k, b, h in B], 0) & (hi[:, 2] > pied) & (n[:, 1] < 0.999); vu[np.nonzero(vu)[0]] = [rogner(x, B) > aire for x in q[vu]]; return vu      # le dos d'un mur parallèle à la rue n'est pas dessiné
 def dessinees(doc):
     """Les mailles qui peuvent dresser un mur ; les écrans dressés d'une feuille de sol ne sont pas dessinés (`solPlat`)."""
     bases = {m['nom']: m.get('base') for m in doc.get('mats', [])}
@@ -103,23 +112,42 @@ def bouts(m, I):
     for k, n in m.get('coupes', []): l.append([k, I[o:o + n]]); o += n
     return tete, l
 def au_mur(P, r): a, t, w, *_ = r; d = np.stack([P[..., 0], -P[..., 2]], -1) - a; return np.stack([d @ t, d @ w, P[..., 1]], -1)
-def intrus(nom, vues):
-    """{clé: [lieux]} : les boutiques dont la pièce est traversée par un mur aveugle d'un lieu voisin, ou d'un lointain, et que rien n'ôte encore."""
+def parti(nom, k):
+    """Un bout coupé qu'on ne voit pas quand le lieu `nom` est ouvert, une boutique montrée : `pres/<clé>`, `<nom>/voisin`, `<nom>-<porte>/voisin`, et la barrière d'une rue fermée (`<lieu>-<porte>`), sur le trottoir.
+    `<autre>/voisin`, ou la clé nue d'un autre lieu, reste dessiné tant que cet autre-là est fermé (T1056)."""
+    lieu, *fin = k.split('/'); return lieu == 'pres' or lieu.split('-')[0] == nom or '-' in lieu and not fin
+def effacee(nom, autre, m):
+    """La maille `m` du lieu `autre` qu'on ne voit pas quand `nom` est ouvert : une vue lointaine de cette rue (`catalogue.remplace`), ou le repli d'un lieu qui en descend (`catalogue.repli`). Sa façade peinte, au nu du mur, barre toutes les ouvertures sans jamais se voir (T1056)."""
+    F = fiches.fiches(); c = F[autre].get('catalogue', {}); p = c.get('parent')
+    if 'zone-%s-%s' % (autre, m) in F[nom].get('catalogue', {}).get('remplace', []): return True
+    if m not in (c.get('repli') or []): return False
+    while p and p != nom: p = F[p].get('catalogue', {}).get('parent')
+    return bool(p)
+def regle_de(fiche, mailles):
+    """`paquet.pres_coupe`, et `decor` : les maillages de devantures simples du lieu (`<nom>-boutiques…`, `<nom>-mobilier…`) que sa fiche ne nomme pas. Une boutique `auto` les coupe d'office (T1056) ;
+    une faite à la main ne les touche pas : sa coupe reste celle de la fiche."""
+    regle = {'entiers': [], 'tailles': [], 'fonds': [], **fiche['paquet'].get('pres_coupe', {})}; nommes = {*regle['entiers'], *regle['tailles'], *regle['fonds']}
+    return {**regle, 'decor': [m['nom'] for m in mailles if DECOR.match(m['nom']) and not m.get('modele') and m['nom'] not in nommes] if any(p.get('auto') for p in fiche['paquet'].get('pres', [])) else []}
+def intrus(nom, vues, ranges=False):
+    """{clé: [lieux]} : les boutiques dont la pièce, ou l'ouverture, est traversée par un mur d'ici, d'un voisin ou d'un lointain, et que rien n'ôte encore.
+    `ranges` : seulement par un mur déjà rangé sous la clé d'un troisième lieu ; un triangle n'a qu'une clé, la coupe ne peut pas l'ôter (`trier` refuse la boutique)."""
     import annexe as AN
-    fiche = fiches.fiches()[nom]; regle = fiche['paquet']['pres_coupe']; siens = {*regle['tailles'], *regle['fonds']}; R, trouves = pieces(nom, vues), {}
+    fiche = fiches.fiches()[nom]; R, trouves = pieces(nom, vues), {}
     C = np.array([a + t * L / 2 for a, t, _, L, *_ in R.values()])
     for autre, f in fiches.fiches().items():
         ici = os.path.join(fiches.SORTIE, fiches.nom_paquet(autre, f)) if f.get('paquet') else ''
         if not os.path.exists(ici): continue
         doc, b = AN.lire(ici)
         for m in dessinees(doc):
-            if autre == nom and (m['nom'] in siens or verre(doc, m) and m['nom'] in regle['entiers']): continue      # la glace reste ; ce que `cede` a oublié d'une devanture simple se voit ici (T1053, Christine Faure)
+            if ranges and (not m.get('coupes') or autre == nom and DECOR.match(m['nom'])): continue      # le décor des boutiques d'ici, la coupe du lieu le reprend (B1484)
+            if autre == nom and ((regle := regle_de(fiche, doc['mailles'])) and m['nom'] in regle['tailles'] + regle['fonds'] or verre(doc, m) and m['nom'] in regle['entiers'] + regle['decor']): continue      # la glace reste ; ce que `cede` a oublié d'une devanture simple se voit ici (T1053, Christine Faure)
             A, I = tableaux(m, b); P = A['position'][:, :3]
             if not ((C[:, 0] > P[:, 0].min() - 12) & (C[:, 0] < P[:, 0].max() + 12) & (C[:, 1] > -P[:, 2].max() - 12) & (C[:, 1] < -P[:, 2].min() + 12)).any(): continue
-            tete, l = bouts(m, I); T = P[np.concatenate([tete, *(i for k, i in l if not k.startswith(('pres/', nom + '/')) and '-' not in k)])]      # ce qui s'en va quand ce lieu est ouvert ne gêne pas, ni la barrière d'une rue voisine fermée (`<lieu>-<porte>`), sur le trottoir
+            tete, l = bouts(m, I); T = P[np.concatenate([tete[:0] if ranges else tete, *(i for k, i in l if not parti(nom, k))])]
+            cachee = autre != nom and effacee(nom, autre, m['nom'])
             for cle, r in R.items():
                 q = au_mur(T, r)
-                if (perces(q, r).any() or autre == nom and perces(q, r, baie(vues[cle])).any()) and autre not in trouves.setdefault(cle, []): trouves[cle].append(autre)
+                if (perces(q, r).any() or not cachee and perces(q, r, baie(vues[cle])).any()) and autre not in trouves.setdefault(cle, []): trouves[cle].append(autre)
     return {c: l for c, l in trouves.items() if l}
 def retraits(nom):
     """Où une boutique `auto` rentre ses cloisons. Au coin d'une rue, la vitrine du lieu voisin mord de quelques centimètres sur la pièce : la tailler ouvrirait cette vitrine, vue de l'autre rue ; c'est la cloison qui passe
@@ -131,7 +159,7 @@ def retraits(nom):
         if autre == nom or not os.path.exists(ici): continue
         doc, b = AN.lire(ici)
         for m in dessinees(doc):
-            A, I = tableaux(m, b); P = A['position'][:, :3]; tete, bout = bouts(m, I); T = P[np.concatenate([tete, *(i for k, i in bout if not k.startswith('pres/') and '-' not in k and k != nom + '/voisin')])]
+            A, I = tableaux(m, b); P = A['position'][:, :3]; tete, bout = bouts(m, I); T = P[np.concatenate([tete, *(i for k, i in bout if not parti(nom, k))])]
             for cle, r in R.items():
                 if len(P) < 3 or abs(P[:, 0] - r[0][0]).min() > 15 or abs(-P[:, 2] - r[0][1]).min() > 15: continue
                 q = au_mur(T, r); q = q[perces(q, r)]; g = G.setdefault(cle, [BORDS, BORDS])
@@ -152,18 +180,23 @@ def oubliees_du_lieu(nom, vues):
     import annexe as AN
     fiche = fiches.fiches()[nom]; doc, b = AN.lire(os.path.join(fiches.SORTIE, fiches.nom_paquet(nom, fiche))); l = []
     for m in dessinees(doc): A, I = tableaux(m, b); l.append((m['nom'], A['position'][:, :3], *bouts(m, I)))
-    return oubliees(l, pieces(nom, vues), {*fiche['paquet']['pres_coupe']['entiers']})
-def ouvrir_maille(m, b, salles):
-    """Taille au bord de chaque pièce les murs qui la traversent, et range ce qui est dedans sous la clé de `salles` [(clé, pièce)] ; un bout déjà rangé le reste. Rend (attributs, indices), ou None si rien ne traverse."""
+    regle = regle_de(fiche, doc['mailles']); return oubliees(l, pieces(nom, vues), {*regle['entiers'], *regle['decor']})
+def percer(A, reste, salles):
+    """Taille au bord de chaque pièce les faces `reste` qui la traversent : (attributs, ce qui reste, {clé: ce qui est dedans}). `salles` : [(clé, pièce)], ou [(clé, pièce, relevé)] pour l'ouverture entre les piles."""
     import pres_paquets as PP
-    A, I = tableaux(m, b); tete, l = bouts(m, I); reste, pris = [list(f) for f in tete], {}
+    pris = {}
     for cle, r, *v in salles:
-        L, haut, (g, h) = r[3:6]; vus = perces(au_mur(A['position'][:, :3][np.array([f[:3] for f in reste])], r), r, baie(v[0]) if v else None) if reste else np.zeros(0, bool)      # une face taillée est convexe et plate : ses trois premiers sommets la situent
+        L, haut, (g, h) = r[3:6]; vus = np.zeros(len(reste), bool); T = [(i, f[0], a, c) for i, f in enumerate(reste) for a, c in zip(f[1:], f[2:])]      # une face déjà taillée a plus de trois coins : ses trois premiers ne suffisent pas à la situer (T1056, `parche`)
+        if T: T = np.array(T); vus[T[perces(au_mur(A['position'][:, :3][T[:, 1:]], r), r, baie(v[0]) if v else None), 0]] = True
         if not vus.any(): continue
         plans = lambda q: np.stack([q[..., 2] - haut - 0.06, g - BORDS - q[..., 0], q[..., 0] - L + h - BORDS, q[..., 1] + 0.02, -PROF - 0.02 - q[..., 1]], -1)      # jusqu'au plafond de la salle : arrêté au haut de la glace, le mur pendait dessous en lame grise
-        if v: plans = lambda q: np.stack([q[..., 2] - v[0]['zh'], v[0]['piles'][0] - q[..., 0], q[..., 0] - v[0]['piles'][1], q[..., 1] - 0.14, -0.05 - q[..., 1]], -1)
-        A, dedans, dehors_ = PP.tailler(A, [f for f, v in zip(reste, vus) if v], lambda P: au_mur(P[:, :3], r), plans); reste = [f for f, v in zip(reste, vus) if not v] + dehors_; pris.setdefault(cle, []).extend(dedans)
-    if not any(pris.values()): return None
+        if v: plans = lambda q: np.stack([q[..., 2] - v[0]['zh'], v[0]['piles'][0] - q[..., 0], q[..., 0] - v[0]['piles'][1], q[..., 1] - 0.14, -0.07 - q[..., 1]], -1)
+        A, dedans, dehors_ = PP.tailler(A, [f for f, v in zip(reste, vus) if v], lambda P: au_mur(P[:, :3], r), plans, 0.04 if v else 0.3); reste = [f for f, v in zip(reste, vus) if not v] + dehors_; pris.setdefault(cle, []).extend(dedans)
+    return A, reste, {k: f for k, f in pris.items() if f}
+def ouvrir_maille(m, b, salles):
+    """`percer` sur un maillage entier : range ce qui est dedans sous la clé de sa salle ; un bout déjà rangé le reste. Rend (attributs, indices), ou None si rien ne traverse."""
+    A, I = tableaux(m, b); tete, l = bouts(m, I); A, reste, pris = percer(A, [list(f) for f in tete], salles)
+    if not pris: return None
     eventail = lambda l: np.array([(f[0], a, c) for f in l for a, c in zip(f[1:], f[2:])], int).reshape(-1, 3)
     for cle, f in pris.items():
         ici = next((q for q in l if q[0] == cle), None)
@@ -174,11 +207,14 @@ def ouvrir_maille(m, b, salles):
 def ouvrir_chez(nom, doc, b):
     """Dans le paquet du lieu `nom` : les murs qui traversent une boutique `auto` d'un AUTRE lieu passent sous `<autre>/voisin`, ôtés tant que cet autre lieu est ouvert, là sinon. Lu dans les fiches des autres lieux : un voisin rebâti seul le refait de lui-même. Rend (doc, tableaux, triangles rangés)."""
     import tempfile, annexe as AN
-    salles = [(n + '/voisin', r) for n, f in fiches.fiches().items() if n != nom and os.path.exists(fichier(n)) and (l := {p['cle'] for p in f['paquet'].get('pres', []) if p.get('auto')}) for r in pieces(n, {c: v for c, v in releve(n).items() if c in l}).values()]
+    salles = []
+    for n, f in fiches.fiches().items():
+        l = {p['cle'] for p in f.get('paquet', {}).get('pres', []) if p.get('auto')} if n != nom and os.path.exists(fichier(n)) else ()
+        if l: vues = {c: v for c, v in releve(n).items() if c in l}; salles += [(n + '/voisin', r, *o) for c, r in pieces(n, vues).items() for o in ((), (vues[c],))]      # la pièce, puis l'ouverture
     if not salles: return doc, b, 0
     neuf, neufs, avant = json.loads(json.dumps(doc)), {}, sum(n for m in doc['mailles'] for _, n in m.get('coupes', []))
     for m in dessinees(neuf):
-        if (x := ouvrir_maille(m, b, salles)): neufs[m['nom']] = x
+        if (x := ouvrir_maille(m, b, [s for s in salles if len(s) < 3 or not effacee(s[0].split('/')[0], nom, m['nom'])])): neufs[m['nom']] = x
     if not neufs: return doc, b, 0
     with tempfile.TemporaryDirectory() as d: AN.ecrire(neuf, b, neufs, os.path.join(d, 'x')); doc, b = AN.lire(os.path.join(d, 'x'))
     n = sum(n for m in doc['mailles'] for _, n in m.get('coupes', [])) - avant; print('%s : %d triangles de murs cachés rangés pour les boutiques d\'un voisin (%s)' % (nom, n, ', '.join(neufs))); return doc, bytes(b), n
@@ -198,13 +234,22 @@ def croisee(nom, v):
         for p in f['paquet'].get('pres', []) if n != nom and f.get('paquet') else ():
             q = G - (p['x'], p['y']); m = np.array((p['nx'], p['ny'])); d = q @ m
             if ((abs(q @ (m[1], -m[0])) < p['demi'] - 0.1) & (d < -0.1) & (d > 0.1 - PROF)).any(): return '%s, %s' % (p['cle'], n)
+def fond_libre(v):
+    """La profondeur (m) que l'immeuble laisse à cette salle avant l'autre rue. À un angle aigu, le fond sort par la façade d'à côté (T1056, `finchley`, `europe`). Mesuré aux aires de jeu de tous les lieux : leurs bords sont les murs des immeubles."""
+    a, t, w, L, *_ = pieces('', {'v': v})['v']; S = np.append(np.arange(BORDS, L - BORDS, 0.25), L - BORDS); aires = [q for f in fiches.fiches().values() for q in f.get('catalogue', {}).get('aire', []) if math.hypot(q[0] - a[0], q[1] - a[1]) < L + PROF + math.hypot(*q[2:4])]
+    for d in np.arange(0.5, PROF + 0.01, 0.1):                                      # plus près de la rue, c'est la sienne
+        for x, y, l, h, *g in aires:
+            q = a + S[:, None] * t - w * d - (x, y); c, s = (f(math.radians(g[0] if g else 0)) for f in (math.cos, math.sin))
+            if (np.maximum(abs(q @ (c, s)) - l, abs(q @ (-s, c)) - h) < 0.1).any(): return round(float(d) - 0.1, 1)
+    return PROF
 def trier(nom, vues, l):
     """[(clé, métier ou None, ce qu'il vend, pourquoi pas)] ; ne force aucun métier."""
-    pris = {p['cle'] for p in l if not p.get('auto')}; prets = fiches.metiers(); sortie = []
+    pris = {p['cle'] for p in l if not p.get('auto')}; prets = fiches.metiers(); sortie = []; bouches = functools.lru_cache(None)(lambda: intrus(nom, {c: {**v, 'retrait': (RETRAIT, RETRAIT)} for c, v in vues.items() if ranger(v)[0] in prets}, True))      # à moins de `RETRAIT` d'un bout, c'est la cloison qui rentre
     for cle, v in vues.items():
         p = prise(v, l); m, genre, sans = ranger(v); L = math.dist(v['a'], v['b'])
         non = 'faite à la main (%s)' % p['cle'] if p else 'bout de la rue voisine : à poser dans son lieu' if cle.startswith('bout-') else 'clé prise par une devanture faite à la main' if cle in pris else 'local vide' if v['commerce'] == 'vide' and not m else \
-            sans if not m else 'garniture écrite, métier « %s » pas encore prêt' % m if m not in prets else 'trop étroite ou trop large (%.1f m)' % L if not 2.4 < L < 14 else 'sa salle croise celle d\'une boutique déjà en HD (%s)' % x if (x := croisee(nom, v)) else None
+            sans if not m else 'garniture écrite, métier « %s » pas encore prêt' % m if m not in prets else 'trop étroite ou trop large (%.1f m)' % L if not 2.4 < L < 14.001 else 'sa salle croise celle d\'une boutique déjà en HD (%s)' % x if (x := croisee(nom, v)) else \
+            'sa salle sort de l\'immeuble dans la rue d\'à côté : %.1f m de fond à cet angle, il en faut %.1f' % (x, PROF) if (x := fond_libre(v)) < PROF else 'un mur qu\'on ne peut pas ôter traverse sa salle (%s) : il est déjà rangé pour une troisième rue' % ', '.join(x) if (x := bouches().get(cle)) else None
         sortie.append((cle, None if non else m, genre, non))
     return sortie
 def entree(cle, metier, v, variante):
@@ -265,11 +310,12 @@ def clair(c, k): return tuple(min(255, round(x * k)) for x in c)
 def teintes(v):
     pierre = (206, 196, 174); c = pierre if v['pierre'] else tuple(v['c']); return {'bois': c, 'cadre': tuple(v['cadre']), 'use': clair(c, 0.9), 'metal': (196, 150, 84), 'seuil': (150, 144, 136)}
 def chassis(A, v):
-    """Soubassement, châssis moulurés, embrasure, porte en relief entre les piles de la boutique simple, sous son bandeau : aux mêmes lignes qu'elle. 4 mm au-dessus du dessous de son bandeau, qui reste et le cache : dans le même plan, les deux clignoteraient ; 6 mm dessous, un jour courait en haut des glaces (T1053)."""
-    V, av, Z = v['zh'] + 0.004, v['av'], v['zs']; i0, i1 = v['piles']; A.part = 'menuiserie'; relief = not v['pierre'] and v['rang'] != 'T' and Z > 0.3
+    """Soubassement, châssis moulurés, embrasure, porte en relief entre les piles de la boutique simple, sous son bandeau : aux mêmes lignes qu'elle. Il monte 9 mm derrière son bandeau, qui reste et le cache : dans le même plan, les deux clignoteraient ; plus bas, un jour court en haut des glaces (T1053).
+    Les 9 mm partent du bandeau tel qu'il est dessiné, au 1/128 m : comptés depuis `zh`, il n'en restait parfois que 0,1 (T1056)."""
+    V, av, Z = round(v['zh'] * 128) / 128 + 0.009, v['av'], v['zs']; i0, i1 = v['piles']; A.part = 'menuiserie'; relief = not v['pierre'] and v['rang'] != 'T' and Z > 0.3
     for a, b in v['baies']:
         E.soubassement(A, a, b, Z, 'bois', av - 0.02 if av > 0.05 else av + 0.03, max(1, round((b - a) / 0.95)) if relief else 0, 'cadre', 'use'); E.cadre(A, a, b, Z, V, 'cadre', max(1, math.ceil((b - a) / 3.2)), d1=min(0.05, av + 0.02))
-    for x, g in ((i0, 1), (i1, -1)): A.joue(x, -0.09, av, SOL - 0.02, V + 0.006, 'bois', g, 0.9)
+    for x, g in ((i0, 1), (i1, -1)): A.joue(x, -0.09, av, SOL - 0.02, V + 0.006, 'bois', g, 0.9); A.pan(*sorted((x, x - g * 0.02)), SOL - 0.02, V + 0.006, -0.02, 'bois')      # une patte derrière la pile : son bord dessiné s'écarte de la joue de 1 à 3 mm (T1056)
     if v['porte']:
         p0, p1 = v['porte']; mat = 'cadre' if v['pierre'] else 'bois'
         for a, b in ((p0 - 0.1, p0), (p1, p1 + 0.1)):
@@ -335,23 +381,31 @@ def cede(q, v, verre):
     return ((q[..., 0] > v['piles'][0] - 0.005) & (q[..., 0] < v['piles'][1] + 0.005) & (q[..., 2] < v['zh'] + 0.005) & (q[..., 1] > -2.6) & (q[..., 1] < (-0.5 if verre else max(v['av'], 0.1) + 0.04))).all(1)
 
 
+def paquet_de(nom, p): return os.path.join(fiches.SORTIE, fiches.nom_paquet('%s-pres-%s' % (nom, p['cle']), {'paquet': p}))
+def degager(nom, l):
+    """Coupe le lieu, puis les murs des voisins qui traversent ces boutiques ; rend leurs relevés."""
+    import pres_paquets as PP
+    PP.construire(nom, paquets=False); vues = {c: v for c, v in releve(nom).items() if c in {p['cle'] for p in l}}
+    for n in sorted({n for q in intrus(nom, vues).values() for n in q} - {nom}): PP.construire(n, paquets=False) if fiches.fiches()[n]['paquet'].get('pres') else ouvrir_lieu(n)
+    return vues
 def batir(nom):
     """Refait les seuls paquets `auto`, puis la coupe du lieu : les faites à la main ne sont ni rebâties ni relues."""
     import time, pres_paquets as PP
     l = [p for p in fiches.fiches()[nom]['paquet']['pres'] if p.get('auto')]; noms = sorted({p['metier'] for p in l})
     for n in noms: fiches.verifier_versions(n)
-    retraits(nom); debut = time.time(); m = {n: PP.metier(n) for n in noms}; milieu = time.time()
+    retraits(nom); debut = time.time(); m = {n: PP.metier(n) for n in noms}; milieu = time.time(); neuves = {p['cle'] for p in l if not os.path.exists(paquet_de(nom, p))}
     for p in list(l):
         try: PP.paquet(nom, p, None, m)
         except Refus as e:                                                          # neuve : laissée de côté, la rue continue ; déjà livrée : on s'arrête
-            if os.path.exists(os.path.join(fiches.SORTIE, fiches.nom_paquet('%s-pres-%s' % (nom, p['cle']), {'paquet': p}))): raise
+            if p['cle'] not in neuves: raise
             print('LAISSÉE DE CÔTÉ : %s' % e); l.remove(p); retirer(nom, p['cle'])
-    fin = time.time(); PP.construire(nom, paquets=False)
-    lieu = time.time(); vues = {c: v for c, v in releve(nom).items() if c in {p['cle'] for p in l}}
-    for n in sorted({n for q in intrus(nom, vues).values() for n in q} - {nom}): PP.construire(n, paquets=False) if fiches.fiches()[n]['paquet'].get('pres') else ouvrir_lieu(n)
-    fiches.generer(); fiches.empreinte(nom, fiches.fiches()[nom]); print('%s : %d boutiques auto en %.0f s (métiers %.0f s, coupe du lieu %.0f s, murs des voisins %.0f s)' % (nom, len(l), fin - milieu, milieu - debut, lieu - fin, time.time() - lieu))
+    fin = time.time(); vues = degager(nom, l); lieu = time.time()
+    for c in (reste := intrus(nom, vues)):                                          # T1056 : jamais livrée bouchée
+        if c not in neuves: raise SystemExit('un mur caché traverse encore : %s' % reste)
+        print('LAISSÉE DE CÔTÉ : %s : un mur traverse encore sa salle (%s)' % (c, ', '.join(reste[c]))); p = next(p for p in l if p['cle'] == c); l.remove(p); retirer(nom, c); os.remove(paquet_de(nom, p))
+    if reste: vues = degager(nom, l)
+    fiches.generer(); fiches.empreinte(nom, fiches.fiches()[nom]); print('%s : %d boutiques auto en %.0f s (métiers %.0f s, coupe du lieu et des voisins %.0f s)' % (nom, len(l), fin - milieu, milieu - debut, lieu - fin))
     for n, c in oubliees_du_lieu(nom, vues).items(): print('ATTENTION : « %s » garde du décor de la devanture simple dans %s : à ajouter à `pres_coupe.entiers`' % (n, ', '.join(c)))
-    if (reste := intrus(nom, vues)): raise SystemExit('un mur caché traverse encore : %s' % reste)
 
 
 if __name__ == '__main__':
