@@ -12,7 +12,7 @@ dans nos T20 (coup de pied), T19 (riposte), T16 (détails) et T17 (conduite au j
 Dans le texte des rangées `-main`, les numéros sont ceux de `main` d'avant la fusion.
 
 ## Done (one line per merged task, newest first)
-- 30 Dec: T890, T891, T892 (PR #377, images looked at by the orchestrator, no fresh-eyes review), missing walls of `elysees`, `georgev`, `pepiniere` back, `opera`'s far view of rue La Fayette up to date. Open: B1310 to B1314.
+- 30 Dec: T890, T891, T892 (PR #377, images looked at by the orchestrator; no regression in the fresh-eyes review after the merge), missing walls of `elysees`, `georgev`, `pepiniere` back, `opera`'s far view of rue La Fayette up to date. Open: B1310 to B1314, B1396 to B1399.
 - 29 Dec: T854, T855 (PR #370, images looked at by the orchestrator, no fresh-eyes review), place Diaghilev cleared of the far wall, Marigny theatre whole from the Rond-Point gardens. Open: B1260, B1261.
 - 29 Dec: B1230, B1231 (PR #371) : sonde des intérieurs partagés après relecture, poses de `vignon` et `amsterdam` corrigées.
 - 29 déc. : T781, T782, T784, T786, de la Concorde aux Invalides : relevés et brouillons fermés de `bourbon`, `esplanade` et `invalides`, lointain du sud en six pièces nommées. Restent T783, T785, T787, T788 (raccords) et T789 (relecture). Sur la branche `claude/eloquent-hopper-iaxbkq`, pas encore sur `main`.
