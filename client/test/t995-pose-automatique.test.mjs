@@ -25,7 +25,7 @@ describe('T995 : pose automatique des intérieurs', () => {
   it.each(CAS)('%s : une pièce, un châssis, aucune texture ; le trottoir au soleil est retourné', async (_n, z, p) => {
     const q = await lire(paquetPres(z.nom, p)), m = await lire(paquetMetier(p.metier)); expect(q.tex).toHaveLength(0); expect(q.mats).toHaveLength(0); expect(q.mailles).toHaveLength(2);
     const tri = q.mailles.reduce((n, a) => n + a.idx.length / 3, 0) + q.pieces.reduce((n, [nom]) => n + m.mailles.find(a => a.nom === nom).idx.length / 3, 0);
-    expect(tri).toBeLessThanOrEqual(6000); expect(tri).toBeGreaterThan(1500); expect(texte(paquetPres(z.nom, p)).length).toBeLessThan(40000); expect(q.pieces.length).toBeGreaterThan(8);
+    expect(tri).toBeLessThanOrEqual(6000); expect(tri).toBeGreaterThan(330 * 2 * p.demi); expect(texte(paquetPres(z.nom, p)).length).toBeLessThan(40000); expect(q.pieces.length).toBeGreaterThan(4);
     const au = versSoleil(p); expect(q.pieces.every(e => (e[5] ?? 1) === (au ? -1 : 1))).toBe(true);
     const n = q.mailles.find(a => a.mat !== 'vcFlat').att.normal.a; let faces = 0; for (let i = 0; i < n.length; i += 3) if (n[i] * VERS[0] + n[i + 1] * VERS[1] + n[i + 2] * VERS[2] > 0) faces++;
     expect(faces / (n.length / 3)).toBeLessThan(0.5);

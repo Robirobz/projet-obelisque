@@ -76,6 +76,7 @@ Précisions du contrat, posées par le moteur :
 | Étame, rue Tronchet (T991) | 5 799 | 166 764, plus le métier (370 892) | 3,84 Mio, dont métier 2,31 | 3 |
 | Aubaine, rue Tronchet (T991) | 4 068 | 152 704, plus le métier (370 892) | 3,97 Mio, dont métier 2,31 | 3 |
 | Sophie-flore, rue Tronchet (T991) | 5 920 | 193 776, plus le métier (370 892) | 3,84 Mio, dont métier 2,31 | 3 |
+| **Posées toutes seules** (T995), rue Tronchet, neuf | 1 329 à 5 897 | 13 740 à 26 428, plus le métier (370 892 ou 246 932) | celles du métier : 2,31 ou 1,95 Mio | 2 |
 
 `havre` v22 : 2 017 708 octets (v21 : 2 015 724). **Éteintes, 80 triangles de plus qu'avant** (59 867 au pire endroit, 59 787 en v21) : les murs et la toile qui passent d'une boutique à l'autre sont partagés au bord de chaque pièce. L'image éteinte est celle de `origin/main` aux cinq poses : seuls passants, voitures, ombres et personnage diffèrent, comme entre deux photos de `main`.
 
@@ -863,6 +864,50 @@ Partager des photos **entre lieux** ne gagne rien ici : aucune boutique n'est de
 
 **Conseil : A d'abord** (neuf boutiques, sans changement visible attendu, même image à prouver aux mêmes poses), avec des boutiques au métier prêt ; **puis B** seulement si le propriétaire veut les dix-neuf dernières. À vérifier avant B : le nombre d'appels au pire endroit de chaque moitié, porte ouverte.
 
+## Pose automatique (T995, 30 déc.)
+
+**Demande du propriétaire** : une première version des intérieurs partout, sans dessin par boutique. Essai sur la rue Tronchet, à étendre rue par rue s'il lui plaît.
+
+**Principe.** La devanture simple garde piles, bandeau, enseigne, store, retours et glace. Entre les piles, ses cartes peintes cèdent à un châssis, un soubassement et une porte en relief, à ses couleurs (`vcFlat`), puis à la pièce du métier déjà partagée.
+- Pourquoi un châssis : glaces ouvertes derrière la façade telle quelle, la porte restait une carte peinte, plate à 3 m.
+- Pourquoi aucune photo de la pièce dans la simple : la mémoire d'images du lieu est pleine (0,284 Mio libre). Tout tient dans le paquet de près, sans texture ni matière à lui ; les 16 feuilles du lieu sont les mêmes à l'octet près.
+
+**Usage** (`tools/lieux/commun/pres_auto.py`, tout lieu dont les façades passent par `boutiques.py`) :
+
+```
+python3 tools/lieux/commun/pres_auto.py <lieu>                  # dit ce qu'il ferait de chaque boutique
+python3 tools/lieux/commun/pres_auto.py <lieu> --poser [clé …]  # inscrit les possibles dans la fiche, « auto »
+python3 tools/lieux/commun/pres_auto.py <lieu> --batir          # bâtit celles-là seules, refait la coupe du lieu
+```
+
+Il relève place, largeur, baies, porte et teintes en rejouant le constructeur du lieu (`devantures.json`) ; la garniture vient du commerce et d'une `variante`.
+
+**Ce qu'il refuse**, avec la raison écrite :
+- une place tenue par une devanture faite à la main ou à part ; `auto` et `aPart` ensemble arrêtent l'outil. Pour refaire à la main une boutique `auto` : ôter sa ligne de la fiche, puis la méthode d'avant ;
+- un commerce sans métier prêt (`TROC`), un local vide, un bout de rue voisine, une garniture à écrire (`SANS_GARNITURE`) ;
+- **un mur caché qui traverse la pièce** (`intrus`) : le mur aveugle d'un lieu voisin, que la simple cachait, devient une lame grise derrière la glace. La coupe d'un lieu n'ôte que chez lui (B1477).
+
+**Deux voisines du même métier** : la variante décale mannequins, meubles du fond, teinte du mur, comptoir et côté du comptoir. Un mannequin ne revient qu'une fois tous les autres sortis.
+
+**Lumière.** Au soleil, la pièce resterait éclairée par la rue : un sixième nombre, `-1`, dans la pose d'une pièce retourne ses normales (`assembler`). Page : 21 octets de plus. L'éclat du laiton est calculé avant de bâtir (`Eclats`) : la pièce fautive est poussée de 4 à 24 cm.
+
+| Mesuré rue Tronchet | Posée toute seule | Faite à la main |
+|---|---|---|
+| Octets, sans le métier | 13 740 à 26 428 | 62 948 à 193 776 |
+| Triangles, métier compris | 1 329 à 5 897 | 4 068 à 5 999 |
+| Appels | 2 | 3 |
+| Textures à elle | 0 | 1,43 à 1,66 Mio |
+| Temps d'outil | 2,3 s par boutique, plus 18 s de relevé, 7 s de métiers et 13 s de coupe par lieu | un lot de trois par agent |
+
+Lieu : +892 octets, 34 mailles avant et après, textures égales. Les paquets faits à la main sortent identiques.
+
+**Rue Tronchet** : 28 boutiques restaient. **Neuf posées** : Andies, Falconerie, Charles Cotonay, Colombine et Arlequin, Savon, Comptoir des Cantonniers, Éden Parc, Natalyse, Veille. **Cinq au métier prêt, barrées par un mur caché** : `celadon`, `marechal`, `christelle`, `marionnette`, `cafelin`. **Une au métier prêt, garniture à écrire** : `orchange` (bijoux). **Treize sans métier** : bas, lingerie, mariée, `vapeur`, bain (deux), meubles, cuisine, rideaux, sacs, thé, couteaux, coiffure.
+
+**Écart avec le fait main, sans fard** :
+- **L'échange se voit** : à 12 m la vitrine peinte (mannequins sur fond clair) devient la pièce d'un coup. Très net chez Savon, blanc puis brun ; enseigne, châssis et couleurs ne bougent pas. Suite : B1478.
+- Porte et châssis génériques, en aplats sans usure ; enseigne plate ; aucune affiche ni objet propre à la maison.
+- Les mêmes mannequins reviennent d'une boutique à l'autre ; la boutique d'enfants a les étagères des adultes ; les petites (Andies, Colombine) n'ont qu'un mannequin.
+
 ## Reste à faire
 
 En ligne depuis la PR #322 (29 déc.). Relue à froid après la fusion : rien à annuler ; ses points sur le réseau, le téléphone qui peine et le joueur qui court sont faits (T744). Dix allers-retours sans fuite, collisions inchangées. Rien vu sur iPhone.
@@ -886,3 +931,4 @@ Défauts vus sur les photos : marchandises lisses, un peu jouet ; ardoise « PAI
 - B1444 : (T962) `tronchet`: `clair` for the older wood fascias
 - B1324 : (T901) One-pixel hole, top corner of the simple Saint Jamais, Centrale, Croizel (`tronchet`)
 - B1382 : (T934) Thin N in EDENNE and LAND&DONKEYS (HD): `francs='N'`
+- B1478 : (T995) auto shops: at 12 m the painted goods become a room at once (Savon: white to brown); photograph the room into the simple front once the place has texture room ("Finir la rue")

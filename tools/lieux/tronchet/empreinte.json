@@ -1961,7 +1961,7 @@
     "x": -14.3,
     "y": 873.85,
     "nx": 1.0,
-    "ny": -0.0,
+    "ny": 0.0,
     "demi": 2.85,
     "haut": 3.1
    },
@@ -1974,7 +1974,7 @@
     "x": -14.3,
     "y": 885.0,
     "nx": 1.0,
-    "ny": -0.0,
+    "ny": 0.0,
     "demi": 1.9,
     "haut": 3.1
    },
@@ -1987,7 +1987,7 @@
     "x": -14.3,
     "y": 889.6,
     "nx": 1.0,
-    "ny": -0.0,
+    "ny": 0.0,
     "demi": 2.4,
     "haut": 2.918
    },
@@ -2000,7 +2000,7 @@
     "x": -14.3,
     "y": 927.15,
     "nx": 1.0,
-    "ny": -0.0,
+    "ny": 0.0,
     "demi": 6.15,
     "haut": 2.942
    },
@@ -2097,7 +2097,7 @@
   "tronchet-pres-falconetta-v1.txt": "93179a6736ab3587a16813399172ce841ce6eac884a58105a0f8b757c6744025",
   "tronchet-pres-coronel-v1.txt": "b3c36d84f5afc60fa77beb71b202978eb8075db9587a85dec6008332a9ddabd2",
   "tronchet-pres-pierrot-v1.txt": "65c77e16d905dfcddf8c40088285a0716e3235bd9aeb923b7670e25d607894db",
-  "tronchet-pres-savonine-v1.txt": "5815ed4a5e65f63a54034dea4c830b28f2d338d74d2ce1739ab9521078965b53",
+  "tronchet-pres-savonine-v1.txt": "60bdc1549d8f1931c25e30cef52dc2cc18fd142057ad320780bd75aaf490c377",
   "tronchet-pres-lainiers-v1.txt": "df64fbcc89efec700a499dd2f06c2c13b2fd39eee100a96c1fff2f52abe0fc2a",
   "tronchet-pres-edensquare-v1.txt": "723b51f0727156396447d816445ebdbc78bf1f421a6d4408c1069d25d3de2333",
   "tronchet-pres-natalune-v1.txt": "9b0ab52958001f6dea6db114fd43485caae090ff31b777a7b6a7eff0bfa397d1",
