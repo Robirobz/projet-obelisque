@@ -10687,3 +10687,11 @@ Trois personnages dont seule la bulle se lisait (relecture de `docs/personnages-
 
 - Les deux branches avaient pris le niveau 17. `main` le garde pour `esplanade` (et `invalides`, fermé) ; `arts` et `colonnade` passent à 18, `ZONES_PROTO` 18. Un serveur de niveau 17 ouvre `esplanade` et garde `arts` et `colonnade` fermés (`t822`, `t823-traversees`, `t789-traversee`). `invalides` demandera 19.
 - `brouillon.py` : `fermees`, `partage`, `sol_tenu` (T822) et `limite.vue`, repère facultatif (T789) ensemble.
+## T962 : rue Tronchet en HD, lot 4 : Petit Gâteau, Kikks Junior, Jacadit (30 déc.)
+
+- Recettes `gateau` (`baleine`), `kikks` (`iksolo`), `jacadit` (`jacadabra`), métier `vetements`. Petit Gâteau 5 976 triangles, 144 232 octets ; Kikks 5 958, 142 392 ; Jacadit 5 353, 139 004. Les neuf paquets HD en ligne ne changent pas.
+- `tronchet` v30 : 1 820 228 octets (1 830 356 sans photos), 53 250 triangles, 22,716 Mio de textures, 39 appels, photos à 42,0 texels/m. Les 50 Ko accordés par le propriétaire (`octets_en_plus`, tenus par `t758`) n'ont pas servi : ce qui manquait était la place dans la feuille `boutiques` (35,9 texels/m au premier essai). `rogne` ôte la moitié jamais lue de la feuille du sol et la rend.
+- Vus en photo et corrigés : bandeau de Petit Gâteau grisé par l'ombre de la corniche, carte du nom de Kikks plus claire que son store, lune du drapeau à l'envers, vagues en dents de scie. Trouvés par `t743` : deux éclats de soleil chez Jacadit.
+- `havre`, `vignon`, `malesherbes`, `amsterdam` rephotographiés de force avec le code commun : fichiers identiques.
+- `t553` : le fond d'une vitrine se mesure sur la réunion de ses morceaux de photo (seuils inchangés, 1,50 m et 0,50 m) ; la photo de Cuvex, rangée en plus petits morceaux, n'avait plus de triangle de 1,50 m. Essai `t962`, 15 contrôles ; sans les trois boutiques, il échoue.
+- Non fait : essais de rendu, temps d'image, vitest entier, iPhone, écart ΔE.
