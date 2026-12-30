@@ -19,8 +19,8 @@ const centres = m => { const p = m.att.position.a, L = []; for (let i = 0; i < m
 const est = ([x, y]) => x - (1910 + (y + 145.5) * (1910 - 1848.9) / (400 - 145.5));
 
 describe('raccord pontneuf – orfevres (T825)', () => {
-  it('une porte de normale unitaire, enfant de `pontneuf`, au niveau 19', () => {
-    expect([q.parent, q.proto, q.x, q.y]).toEqual(['pontneuf', 19, 1850, -271]); expect(Math.hypot(q.nx, q.ny)).toBeCloseTo(1, 4);
+  it('une porte de normale unitaire, enfant de `pontneuf`, au niveau 20', () => {
+    expect([q.parent, q.proto, q.x, q.y]).toEqual(['pontneuf', 20, 1850, -271]); expect(Math.hypot(q.nx, q.ny)).toBeCloseTo(1, 4);
   });
   it('la barrière se dresse 1,2 m après la porte, en travers du quai', () => {
     const p = maille(P, 'porte-orfevres').att.position.a, U = [], V = [];
@@ -33,7 +33,7 @@ describe('raccord pontneuf – orfevres (T825)', () => {
     expect(loin(P, 1)).toEqual([]); expect(loin(O, -1)).toEqual([]);
     const vues = (z, pre) => z.paquet.mailles.map(m => m.nom).filter(n => n.startsWith(pre));
     expect(vues(P, 'loin-orfevres-').length).toBe(2); for (const n of vues(P, 'loin-orfevres-')) expect(q.remplace).toContain(`zone-pontneuf-${n}`);
-    expect(vues(O, 'repli-').length).toBe(2); for (const n of vues(O, 'repli-')) expect(q.repli).toContain(n);
+    expect(vues(O, 'repli-').length).toBe(3); for (const n of vues(O, 'repli-')) expect(q.repli).toContain(n);
   });
   it('le bout est, vers `notredame` : une barrière entière, et aucun pied de meuble resté seul au-delà', () => {
     const p = O.paquet.mailles.find(m => /^(fermee|porte)-notredame$/.test(m.nom)).att.position.a, h = [], y = []; for (let i = 0; i < p.length; i += 3) { h.push(p[i + 1]); y.push(-p[i + 2]); }
@@ -64,13 +64,13 @@ describe('raccord pontneuf – orfevres : traversées', () => {
     } finally { vi.stubGlobal('fetch', reseau); }
     for (const vers of ['orfevres', 'pontneuf']) for (const o of modes) { const t = await aller(vers, o); expect(t.arrive, `vers ${vers}, ${o.v} m/s, arrêt ${t.fin.map(Math.round)}`).toBe(true); expect(t.chocs).toEqual([]); }
   }, 240_000);
-  it('un serveur de niveau 18 laisse `orfevres` fermé, à pied et en voiture ; au niveau 19, il s\'ouvre', async () => {
-    for (const niveau of [18, 19]) for (const o of modes) {
+  it('un serveur de niveau 19 laisse `orfevres` fermé, à pied et en voiture ; au niveau 20, il s\'ouvre', async () => {
+    for (const niveau of [19, 20]) for (const o of modes) {
       const t = await aller('orfevres', { ...o, niveau }), u = (t.fin[0] - q.x) * q.nx + (t.fin[1] - q.y) * q.ny;
       H.niveau = Infinity;
-      expect(t.arrive, `niveau ${niveau}, ${o.v} m/s, arrêt ${t.fin.map(Math.round)}`).toBe(niveau >= 19);
-      // au niveau 18, on reste à la porte, même si les données du lieu sont déjà là
-      if (niveau < 19) expect(Math.abs(u)).toBeLessThan(8);
+      expect(t.arrive, `niveau ${niveau}, ${o.v} m/s, arrêt ${t.fin.map(Math.round)}`).toBe(niveau >= 20);
+      // au niveau 19, on reste à la porte, même si les données du lieu sont déjà là
+      if (niveau < 20) expect(Math.abs(u)).toBeLessThan(8);
     }
   }, 240_000);
 });

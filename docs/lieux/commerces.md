@@ -34,7 +34,7 @@ Relevé du 26 décembre 2026. Bâtis : rue Tronchet (T553, `tronchet.md`), rue d
 |---|---|---|---|---|---|
 | Galeries Lafayette | Galeries Lafayotte | Galeries Lafayette Gourmet | Galeries Lafayotte Gourmet | Galeries Lafayette Maison | Galeries Lafayotte Maison |
 | Le Printemps | Le Primetemps | Benlux | Benluxe | Le 66 | Le 67 |
-| 86 Champs | 68 Champs |   |   |   |   |
+| 86 Champs | 68 Champs | (La) Samaritaine | Samaritune |   |   |
 
 ### Équipement, culture, services de rue
 | Réel | Jeu | Réel | Jeu | Réel | Jeu |

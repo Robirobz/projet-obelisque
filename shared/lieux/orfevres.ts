@@ -3,11 +3,11 @@ import type { ZoneCat } from '../zones';
 
 export const lieu: { rang: number; zone: ZoneCat } = { rang: 63, zone: {
   nom: "orfevres",
-  version: 11,
+  version: 12,
   octetsMax: 2097152,
   fermeture: "barriere",
   porte: -2,
-  proto: 19,
+  proto: 20,
   x: 1850.0,
   y: -271.0,
   nx: 0.8863,
@@ -19,6 +19,6 @@ export const lieu: { rang: number; zone: ZoneCat } = { rang: 63, zone: {
   ecran: {"haut": 17, "baies": [[2.2, 5.0]]},
   coiffes: [{"sur": "zone-table", "demi": 1.2, "z": 2.55}],
   parent: "pontneuf",
-  repli: ["repli-volumes", "repli-seine", "repli-arbres"],
+  repli: ["repli-volumes", "repli-dos", "repli-seine", "repli-arbres"],
   velos: [[1868.09, -275.46, -2.06], [1865.43, -274.07, -2.06], [2130.0, -276.29, -3.3], [2130.95, -269.5, -3.3], [2131.1, -268.5, -3.3], [2131.42, -266.53, -3.3], [2134.98, -243.1, -3.22], [2115.75, -255.79, -3.29], [2116.05, -253.82, -3.29], [2116.2, -252.82, -3.29]],
 } };

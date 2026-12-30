@@ -239,14 +239,14 @@ describe('arts : traversées (T822)', () => {
   }, 240_000);
 
   it('la porte est mène à `pontneuf` : à pied et en voiture ; son paquet pas encore reçu, on reste à la barrière qui se voit', async () => {
-    const q = ZONES.find(z => z.nom === 'pontneuf'); expect([q.parent, q.proto]).toEqual(['arts', 19]);
+    const q = ZONES.find(z => z.nom === 'pontneuf'); expect([q.parent, q.proto]).toEqual(['arts', 20]);
     const P = [[-80, 0], [-40, 0], [-10, 0], [20, 0], [40, 0]], aller = (vers, points, o) => passer({ nom: 'pontneuf', vers, chaine: [...chaine('arts'), ...(vers === 'arts' ? ['pontneuf'] : [])].flatMap((n, i, l) => (vers === 'arts' && i === l.length - 2 ? [[...depuis('arts', 20, 0), 'arts'], [...bout(ZONES.find(z => z.nom === 'arts')), 'arts', 26]] : [n])), points, ...o });
     const modes = [{ pied: true, v: 6, allure: SPRINT.v }, { v: 8 }, { v: 14 }];
-    // un serveur de niveau 18 connaît `arts` mais pas `pontneuf` : la porte reste fermée ; au niveau 19 elle s'ouvre
+    // un serveur de niveau 19 connaît `arts` mais pas `pontneuf` : la porte reste fermée ; au niveau 20 elle s'ouvre
     try {
-      for (const niveau of [18, 19]) for (const o of modes) {
+      for (const niveau of [19, 20]) for (const o of modes) {
         H.niveau = niveau; const t = await aller('pontneuf', P.map(k => [...k, o.v]), o);
-        expect([t.arrive, t.ouverte !== null], `niveau ${niveau}, ${o.v} m/s`).toEqual([niveau >= 19, niveau >= 19]);
+        expect([t.arrive, t.ouverte !== null], `niveau ${niveau}, ${o.v} m/s`).toEqual([niveau >= 20, niveau >= 20]);
       }
     } finally { H.niveau = Infinity; }
     // bon serveur : la porte reste fermée tant que le paquet n'est pas arrivé (jamais, ici)
