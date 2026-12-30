@@ -261,6 +261,7 @@ Même commerce, même nom partout. Noms déjà pris par un vrai commerce, à ne 
 | Nocibé | Nocibay | Vorwerk | Vorwerc | Hippopotamus | Hippopotamos |
 | Boggi | Bogi | Calzedonia | Calzédonio | UGC | UGS |
 | Noura | Nourra | Le Paradis du Fruit | Le Parady du Fruit | Paradox Museum | Paradoxe Museum |
+| Thermomix | Thermomik | Kobold | Koboll |  |  |
 | Hanoï Cà Phê | Hanoï Cà Pho | La Brigade (maison à viande) | La Brigande | Shu Yuan | Shu Yan |
 | Red Noodle | Red Noddle |  |  |  |  |
 
