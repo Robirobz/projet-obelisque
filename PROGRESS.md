@@ -11435,3 +11435,10 @@ Règles et limites : `docs/lieux/moteur.md`, « Mobilier commun ». Fichiers : `
 - **`asiatique` v2** : la v1 est partie en ligne avec la PR 417 et la lanterne a changé depuis. `metiers.json` et `metiers.ts` suivent l'ordre écrit par l'outil, gardé par un essai.
 - **`amsterdam`** : 61 façades relevées au lieu de 62, `am-okiliam` étant redessinée à son numéro (T1042).
 - **Non faits** : essais de rendu, temps d'image, vitest entier, iPhone.
+
+## T1101 : murs d'un lieu voisin dans l'aire d'un lieu ouvert (B1031, 30 déc. 2026)
+
+- **Diagnostic.** `zones.ts` (`dessiner`) ne dessine un lieu en plus du mien que s'il partage une porte avec le mien, s'il est du même carrefour, ou si les deux sont des sorties de la place. `rohan`→`tuileries`, `rivoli`→`carrousel`, `pepiniere`→`malesherbes` ne remplissent aucune condition : jamais à l'image là où l'on marche, rien changé. `royale`→`malesherbes` : seulement au carrefour `madeleine`, qui ôte alors le mur. `t715-murs` vérifie ces raisons.
+- **Corrigé** par `catalogue.rendus` (`zones/rendus.ts`, au décodage, paquets inchangés) : `louvre`→`galerie` 244 points → 0 (quatre triangles, deux pans de 18 m) ; `augustin`→`havre` 728 → 541, tous sur des bouts que le carrefour `pepiniere` ôtait déjà en jeu (187 réels → 0).
+- **Vu** (SwiftShader, `?zones=1`, saut par le lieu retenu) : le pan barrait la vue du quai depuis `galerie`, plus de trou après ; à `havre`, un pan de façade d'`augustin` disparaît, la façade de `havre` et le ciel sont derrière. Appels de dessin inchangés (même maillages).
+- **Contrôles** : tsc, `t715-murs`, `louvre`, `augustin`, `zones*`, `b1091-louvre`, `t1084-louvre`, `t892`, `t194-bout`, `t499-chaine` (14 fichiers, 166 tests avant l'ajout au document), `docs.mjs`. Non faits : essais de rendu, temps d'image, vitest entier, iPhone.
