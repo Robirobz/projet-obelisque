@@ -1220,7 +1220,7 @@ class Brouillon:
         for l in lim: mailles = LM.partager(l, mailles, copies, self.solides, lambda: ReliefRenvoi(self.O, (1, 1, 1), FC.RENVOI, 0.4), *([self.rl.jeu] if self.rl else []))      # T625 : ce qui est chez l'autre, dans sa vue
         for l in lim:
             if 'vue' in l: LM.vue(self, l, mailles, copies, textures, mats)      # T789 : ce que l'autre dessine vraiment
-        if 'partage' in self.st: mailles = PQ.partager(self.st['partage'], mailles)      # T822 : la rive du parent, dans la vue de retour
+        if 'ligne' in self.st.get('partage', {}): mailles = PQ.partager(self.st['partage'], mailles)      # T822 : la rive du parent, dans la vue de retour ; le `partage` de la T559 (`opera`) n'a pas de ligne
         if 'sol_tenu' in self.st: mailles, a = STN.tenir(self.nom, self.st['sol_tenu'], self.st['fleuve']['rives'], mailles); mats += a      # T822 : le sol qui reste quand le parapet s'ouvre
         if 'parent' in self.fiche['catalogue']: VS.elaguer(nom, mailles); mailles = [e for e in mailles if e['m'].tri()]
         for e in mailles:
