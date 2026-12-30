@@ -20,8 +20,8 @@ def tenir(nom, c, rives, mailles):
         for k in range(0, len(m.idx), 3):
             t = m.idx[k:k + 3]; X = [P[3 * i] for i in t]
             sol = all(0.008 < P[3 * i + 1] < HAUT and N[3 * i + 1] > 0.99 for i in t) and max(X) > x0 and min(X) < x1
-            # le cordon d'un parapet n'est pas un sol : plus étroit que 20 cm
-            if sol:
+            # le cordon d'un parapet, à 6 cm, n'est pas un sol : plus étroit que 20 cm ; à 10 cm, c'est une écaille du trottoir, et son absence une fente
+            if sol and max(P[3 * i + 1] for i in t) < 0.08:
                 A, B, D = ((P[3 * i], P[3 * i + 2]) for i in t); aire = abs((B[0] - A[0]) * (D[1] - A[1]) - (D[0] - A[0]) * (B[1] - A[1])); L = max(((p[0] - q[0]) ** 2 + (p[1] - q[1]) ** 2) ** 0.5 for p, q in ((A, B), (B, D), (D, A)))
                 sol = aire / max(L, 1e-6) > 0.2
             if sol:
@@ -39,7 +39,8 @@ def tenir(nom, c, rives, mailles):
             V.face([(*a, FOND), (*b, FOND), (*b, 0.0), (*a, 0.0)], nor, color=[lin(PIED)] * 4)
         for mur in r['murs']:
             if not mur.get('garde', True): continue
-            L = mur['ligne']; a, b = decale(L, -0.05), decale(L, 0.45)
+            # vers le trottoir, la bande passe 30 cm dessous, en pente : d'une caméra basse, le rayon se glissait sous son chant de 10 cm
+            L = mur['ligne']; a, b = decale(L, -0.3), decale(L, 0.45)
             for i in range(len(L) - 1):
-                if max(L[i][0], L[i + 1][0]) > x0 and min(L[i][0], L[i + 1][0]) < x1: S.face([(*q, 0.0) for q in (a[i], a[i + 1], b[i + 1], b[i])], (0, 0, 1), color=[lin(PIED)] * 4)
+                if max(L[i][0], L[i + 1][0]) > x0 and min(L[i][0], L[i + 1][0]) < x1: S.face([(*a[i], -0.04), (*a[i + 1], -0.04), (*b[i + 1], 0.0), (*b[i], 0.0)], (0, 0, 1), color=[lin(PIED)] * 4)
     return [e for e in mailles if e['m'].tri()] + [dict(nom=nom + '-sol-tenu', mat='z-sol-tenu', m=S)], [dict(nom='z-sol-tenu', base='vcFlat', tex={})]

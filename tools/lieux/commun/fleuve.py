@@ -201,6 +201,11 @@ class Fleuve:
                 for y0, y1 in niv:
                     for j in range(m): s = o + pas * (j + 0.5); f(s - large / 2, s + large / 2, 0.16 if 'rez' in g and z0 + y0 < bas else 0.06, z0 + y0, z0 + y1, BAIE)
                     if m: f(0.3, L - 0.3, 0.1, z0 + y0 - 0.45, z0 + y0 - 0.2, teinte(t, 1.05))
+            if 'colonnes' in g and np.dot(vers[0], N[:2]) > 0.9:                    # T822 : avant-corps, `colonnes` [nombre, pied, tête], et une figure sur l'attique au-dessus de chacune
+                m, y0, y1 = g['colonnes']
+                for j in range(m):
+                    s = 0.8 + (L - 1.6) * j / (m - 1); x, y = (a[c] + u[c] * s + N[c] * 0.55 for c in (0, 1)); M.prisme(x, y, 0.5, 0.42, z0 + y0, z0 + y1, 6, teinte(t, 1.08)); M.prisme(x, y, 0.42, 0.2, som, som + 2.3, 5, teinte(t, 0.95))
+                f(0, L, 1.1, z0 + y1, z0 + y1 + 0.8, teinte(t, 1.06)); M.plan([(a[0], a[1], z0 + y1), (b[0], b[1], z0 + y1), (b[0] + N[0] * 1.1, b[1] + N[1] * 1.1, z0 + y1), (a[0] + N[0] * 1.1, a[1] + N[1] * 1.1, z0 + y1)], teinte(t, 0.6), (0, 0, -1))
             if g.get('solide') and self.pres_aire(a, b, 1.0): q = (N[0] * 0.3, N[1] * 0.3); self.cloison((a[0] - q[0], a[1] - q[1]), (b[0] - q[0], b[1] - q[1]), 0.3, 'zone-facade', e)
         if h:
             for i in range(n): a, b, c, d = P[i], P[(i + 1) % n], T[(i + 1) % n], T[i]; L = math.dist(a, b); M.plan([(*a, som), (*b, som), (*c, som + h), (*d, som + h)], toit, ((b[1] - a[1]) / L, -(b[0] - a[0]) / L, 0.5)) if L > 0.05 and i not in faits else None

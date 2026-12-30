@@ -865,8 +865,9 @@ class Brouillon:
             cap = w[1]
             for q in arceaux(b, cap):
                 if not ici(*q) or not self.ok(*q, 0.42): continue
-                F, s, m = self.boite(cap if abs(math.sin(2 * cap)) > 0.03 else round(cap / (math.pi / 2)) * math.pi / 2)(*q); D2 = deux_roues(F); D2.arceau(0.0, 0.0, True); DR += 1
-                s(0.0, 0.0, 0.1, 0.4, 'zone-borne', 0.9)
+                F, s, m = self.boite(cap if abs(math.sin(2 * cap)) > 0.03 else round(cap / (math.pi / 2)) * math.pi / 2)(*q); D2 = deux_roues(F); DR += 1
+                # T822 : `sans_arceaux` [[x, y, rayon]] (mètres du jeu) : ôtés là où deux arceaux à 1 m retiennent un passant ; les vélos ne bougent pas
+                if not any(math.dist(self.rl.jeu(*q) if self.rl else q, o[:2]) < o[2] for o in self.st.get('sans_arceaux', [])): D2.arceau(0.0, 0.0, True); s(0.0, 0.0, 0.1, 0.4, 'zone-borne', 0.9)
                 if self.r.rand() >= 0.45: self.prendre(*q, 0.3); continue
                 self.r.rand()                                                      # l'ancienne teinte du vélo : le tirage reste, le reste du lieu ne bouge pas
                 # T563 : à mi-chemin de l'arceau suivant, parallèle à celui-ci, à 0,4 m de chacun (un conducteur y tient)
@@ -1273,7 +1274,9 @@ class Brouillon:
         L = [g for g in L if not any(g[1] * X > 0 and y0 <= g[2] <= y1 for X, y0, y1 in self.st.get('debouches', []))]      # T709 : aucune en travers d'une rue qui débouche de ce côté
         if not L: return []
         L.sort(); n = min(self.st.get('garees_max', 44), len(L)); L = [L[int((i + 0.5) * len(L) / n)] for i in range(n)]
-        return [[round(x, 2), round(y, 2), round(h, 4), int(i * 7 % 2), GARE[(i * 5) % len(GARE)]] for i, (_, x, y, h) in enumerate(L)]
+        # T822 : `sans_garees` [[x, y, rayon]] (mètres du jeu) : places ôtées après le tirage, là où une voiture ferme le passage ; les autres gardent la leur
+        otee = lambda x, y: any(math.dist(self.rl.jeu(x, y) if self.rl else (x, y), q[:2]) < q[2] for q in self.st.get('sans_garees', []))
+        return [[round(x, 2), round(y, 2), round(h, 4), int(i * 7 % 2), GARE[(i * 5) % len(GARE)]] for i, (_, x, y, h) in enumerate(L) if not otee(x, y)]
 
     def plaques(self):
         """Plaques de fonte sur la chaussée, une tous les 35 m environ."""
