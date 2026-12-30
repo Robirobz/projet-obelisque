@@ -11079,3 +11079,14 @@ Huit points de relecture repris d'un coup ; décisions et budget dans `docs/deta
 - **Essai** : `t996-voisins.test.mjs`, ses deux cas rouges sur l'ancien état ; il échoue dès qu'une reconstruction fait repasser un passant dans un solide voisin (ajouter alors l'entrée à la fiche, puis `lieu.py --catalogue`).
 - Aucun essai de rendu, rien vu à l'écran.
 
+
+## T1050 — quatre garnitures automatiques (30 déc., builder-devanture, branche locale `t1030-garnitures` ; la tâche s'appelait T1030)
+
+- **Fait** : `garnir_epicerie.py`, `garnir_chocolatier.py`, `garnir_boulangerie.py`, `garnir_pharmacie.py`, sur les métiers prêts, sans toucher aux métiers ni à `pres_auto.py`. Aucun lieu inscrit ni publié.
+- **À blanc, sur les façades relevées** (sonde et compte de triangles) : boulangerie 6 sur 6 en quatre variantes (1 816 à 5 519 triangles) ; chocolatier 9 sur 9 en quatre variantes (1 058 à 5 702) ; pharmacie 5 sur 6 en quatre variantes (1 210 à 5 650) ; épicerie 11 sur 12, une variante chacune (2 358 à 5 832). Refusées par la limite de 14 m de l'outil : `vieverte` (14,0001 m) et `pharmacie-s` (14,8 m). Façade sans porte : éprouvée dans l'essai seulement, aucune boutique relevée de ces métiers n'en a.
+- **Bâties dans une copie d'essai et photographiées** : 11 boutiques de la rue Vignon, 5 de la rue d'Amsterdam, deux tours.
+- **Corrigé au deuxième tour** : vitrines de boulangerie trop vides (deux à trois rangs) ; tableaux noirs vides peints dans le mur ; croisement dans une variante du chocolatier ; nombre de travées de la pharmacie.
+- **B1490, boucle sans fin** : `salle` de `metier_cafe.py` et de `metier_boulangerie.py` ne finit pas sur 675 murs plausibles sur 4 446 rejoués ; `graine` y restait bloquée. Contourné par `franc`, à corriger dans les deux métiers.
+- **B1491, mur aveugle** : `intrus` ne regarde pas les mailles citées dans `entiers` ; un flanc de `vignon-mobilier2` traverse `eglantine` et `francpanier`.
+- **Lenteur** : chaque boutique d'épicerie repeint les fruits de l'atlas, 13 à 26 s par essai à blanc, machine partagée.
+- **Non vérifié** : iPhone, bascule à 12,5 m, budget des lieux une fois posés, temps d'image.
