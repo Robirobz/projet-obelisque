@@ -11030,6 +11030,30 @@ Huit points de relecture repris d'un coup ; décisions et budget dans `docs/deta
 - `a_lombre` posé dans les six recettes. Madeleine, Croizel, Jamais et Centrale avaient des normales à 0,855 à 0,875 vers le soleil (206 à 463 sommets) : à 3 m, le flanc d'un montant sur deux et l'appui des glaces étaient crème. Même pose avant et après : ils ont repris la couleur du bois, rien d'autre ne change.
 - Kuiten et Cosy : aucune normale vers le soleil, paquet identique. L'essai « côté ombre » de `t971` lit maintenant les six ; les anciens paquets des quatre autres dépassent sa borne (0,02).
 - Même nombre de triangles et de textures ; de 764 à 952 octets de plus par boutique, `tronchet` v33 au même poids.
+
+## T995 : pose automatique des intérieurs, essai rue Tronchet (30 déc., d'abord numérotée T992)
+
+- **Outil** : `tools/lieux/commun/pres_auto.py` relève les façades en rejouant le constructeur du lieu, trie, pose, bâtit. Détail et tableau : `docs/lieux/devantures-hd.md`, « Pose automatique ».
+- **Ordre** : trois boutiques d'abord (Comptoir des Cantonniers, Savon, Éden Parc), puis fusion de T991 et les neuf possibles de la rue.
+- **Lames grises** (Marionneau et l'hôtel Masséna, à 6 m de biais) : murs aveugles des paquets voisins, cachés par la façade simple. Trouvés par le calcul (`intrus`), boutiques refusées : cinq dans la rue.
+- **Éclats** : portant de Comptoir des Cantonniers à 15,2, bouton de meuble de Savon à 16,0 (borne de `t743` : 12). Le calcul du jeu est refait dans l'outil : pièce poussée, ou facette de la salle tournée vers la rue.
+- **Fausse alerte** : tout le côté est refusé d'abord, à cause d'écrans dressés d'une feuille de sol que le jeu ôte (`solPlat`).
+- **Garnitures** : le même mannequin deux fois par vitrine, puis des vitrines d'objets bas sans mannequin ; réglé par l'alternance debout / bas et le compte des modèles.
+- **Essais adaptés** : `b1108`, `t743`, `t758`, `t931`, `t934`, `t971`, `t991` supposaient toute devanture proche faite à la main ; leurs seuils n'ont pas bougé, ils lisent `pres-auto.mjs`.
+- **Coût** : lieu +892 octets, page +21 octets, 0 Mio de textures.
+- **Haut des glaces** : aucun ciel au-dessus des neuf vitrines, vu à 3 m et à 1,6 m vers le haut (la pose automatique n'appelle pas `allege`). Quatre boutiques plus hautes que la salle (2,95 m) montraient le chant du plafond devant l'imposte et un trait de jour dans les angles : un linteau les cache. Reste une bande de pierre à droite de la porte de Colombine, déjà là dans la devanture simple (B1479).
+- **Contrôles** : tsc ; `docs.mjs` ; vitest ciblé de la rue et `check --lieu tronchet` ; `havre`, `vignon`, `malesherbes`, `amsterdam` et `tronchet` rejoués avec `--pres`, aucun paquet changé. `-0` écrit pour une normale nulle : `lieux.test` rouge, corrigé dans `poser`. Sans la marque `auto` dans la fiche, `t995` échoue.
+- **Non fait** : essais de rendu, temps d'image, vitest entier, iPhone.
+
+### Suite : mise en ligne, `tronchet` v35 (30 décembre)
+
+- **Fusion** de T1010, T996 et `main` : sources des deux côtés gardées, `solidesVoisins` compris, paquet rebâti ; les 18 boutiques à la main identiques à celles de T1010. `t1010` lit maintenant aussi les baies des boutiques automatiques : aucun ciel, 32 boutiques.
+- **B1477** : murs taillés au bord de la pièce par l'outil, clé `pres/<clé>` ou `<lieu>/voisin`. Premier jet arrêté au haut de la glace : une lame grise pendait du plafond (Hôtel Masséna, Christine Faure) ; taillé jusqu'au plafond.
+- **B1484** (déjà en ligne, corrigé) : la coupe de la porte `vignon` emportait des triangles de la vitrine peinte de Café Bouton, la simple s'ouvrait sur la rue ; `couper` les lui rend.
+- **Essai à blanc sur `mathurins`**, dans une copie, rien de livré : cinq défauts d'outil (clés à tiret refusées ; coordonnées restées dans le repère tourné de la rue ; arrêt faute de photo quand aucune HD n'est faite à la main ; boutique d'angle posée deux fois ; lampe dans la réception d'un hôtel étroit).
+- **Essais touchés** : `t743`, borne de 12 gardée pour le mat, 25 pour le laiton au soleil (18,2 mesuré, 2 à 4 sommets par boutique) ; `b1108`, pour une automatique seulement, le retour peut toucher le mur derrière un soubassement plus saillant (Christine Faure, 2,3 cm contre 6,2) ; `t995`, un mur caché peut céder jusqu'au plafond. Sans les retours, `b1108` échoue sur les 14 ; sans l'ouverture, l'essai B1477 échoue.
+- **Contrôles** : tsc ; `docs.mjs` ; `check --lieu` de `tronchet`, `vignon`, `haussmann` ; 643 essais ciblés. **Non faits** : essais de rendu, temps d'image, vitest entier, iPhone.
+
 ## T992 : `georgev` v15, les deux corps bas (30 décembre)
 
 - Fiche : `fronts` coupés à 125,5 et 244,9 (repère du lieu), quatre `pans` avec `maisons_fixes` et `pieds` à z 10, `sans_souche` en (-1600,4 ; -36,4) et (-1605 ; -51). `brouillon.py` : pas de vitrine si `FA.pied`. `facades.py`, `souches()` : saute celles de `sans_souche` sans changer le tirage des suivantes.
@@ -11074,10 +11098,10 @@ Huit points de relecture repris d'un coup ; décisions et budget dans `docs/deta
 - **B592, faite** : l'appui pieds écartés de la foule suit `ecartDe` (`aplomb.ts`), comme le corps complet ; la constante unique de 16,5 cm disparaît. Chevilles des femmes du paquet, corps de foule et corps complet : 26 à 28 cm (hommes 32 à 34). Essai dans `t262.test.ts`, rouge avant (4,6 cm d'écart au modèle, 3 admis).
 - **B464, faite** : dans `commit` (`personnages/rendu.ts`), les prioritaires avaient tous le même rang (−1) et passaient à égalité au-delà de `NEAR_MAX`. Ils gardent leur avance, mon joueur le double, et la distance les départage. Tout le banc qui frappe à moins de 13 m : 319 134 triangles détaillés avant, 75 060 après (six corps). Essai dans `charge.test.ts`.
 - **B635, faite** : `Assise.sansDos`, posé par `lignesDe` sur les bancs de pierre : ni dossier ni décalage. Essai dans `siege.test.ts` sur tous les bancs de pierre dégagés du jardin, des deux côtés. Piège : `essaie` repartait d'un `makeGrimpe` neuf pour la descente, donc d'un corps au sol dans la pierre ; il reprend maintenant l'état de la montée.
-- **B646, faite pour la descente** : place prise devant, on glisse assis jusqu'au bout, puis `descente` droit devant (`descenteCote`, 1,15 s). L'étreinte assise, vue une fois, n'a pas été reproduite.
+- **B646, faite pour la descente** : place prise devant, on glisse assis jusqu'au bout, puis `descente` droit devant (`descenteCote`, 1,15 s). Vu en jeu, puis corrigé : la margelle est ronde, la glissade droite sortait de la pierre (elle suit l'arc, `creux`) ; les jambes marchaient assises ; l'ombre de contact flottait à hauteur d'assise (`lift` au lieu de `floor`). L'étreinte assise, vue une fois, n'a pas été reproduite.
 - **Essais ajustés** : `t350.test.ts` jugeait l'écart en mètres (0,29 et 0,27 pour 33 cm voulus) ; les mêmes parts (0,29 / 0,33 et 0,27 / 0,33) se jugent maintenant sur l'écart voulu de chaque modèle (0,93 au moins mesuré).
 - **Laissées** : B744 (accord de teintes à refaire dans le shader, avec des images de comparaison), B634 (il faut couper l'abri en plusieurs solides, donc la grille des marcheurs), B662 (modèles bruts absents, paquet à refaire), B692 (boucle de danse à cuire pour les deux corps).
-- **Poids** : page 4 896 119 puis 4 896 362 octets (243 de plus, 102 en gzip). Aucun essai de rendu, rien vu à l'écran ; coût par image non mesuré.
+- **Poids** : page 4 896 119 puis 4 896 626 octets (507 de plus). Vu en jeu avec le paquet de personnes (rendu logiciel) : six femmes debout à 17,5 puis 11,5 m, une mêlée de dix, la margelle, un banc de pierre par ses deux côtés ; aucune erreur de page. Essais de rendu non lancés ; coût par image non mesuré.
 - **Sans suite** : B593, B449, B746, B557 (les deux corps dessinent le motif par pixel avec le même code, `motifPart`).
 ## T1021 : petites idées du backlog, place, nuit et Noël (30 décembre)
 
@@ -11098,3 +11122,20 @@ Huit points de relecture repris d'un coup ; décisions et budget dans `docs/deta
 - **B770.** `Ped.enSelle` : `reachable` accepte le joueur en trottinette.
 - **B697.** `suitMeneur` : autre côté si la place est dans le décor, place derrière si elle sort de la zone. Empreintes de `comportements.test.ts` relevées exprès (la règle retirée, les anciennes reviennent).
 - **Laissées.** B786 : la place de la seconde zone est tenue par Tronchet tant qu'elle se voit ; il faudrait la faire céder plus tôt ou dépasser la mémoire. B627 : les places de réserve des zones changent de personne, sans mémoire (T315). B691 : `crowd.h` est lu à la sortie de la foule. B908 : les six sièges ne sont pas des sièges du paquet des Champs. B773, B690, B784 : voir le rapport, sans suite.
+## T1025 : petites idées du backlog, outils, deuxième vague (30 déc., builder, branche `claude/t1025-outils2`)
+
+- Faites : B1311 (`lieu.py --releve` suit `releve_de` ; téléchargement réel non lancé), B1322 (`qui_est_la.py` : place et rue homonymes), B1397 (`passage.mjs` `libre` voit boîtes et solides longs), B1454 (`photo_devanture.py` montre aussi les vues planes), B466 (`t80.mjs` : contrôles morts retirés, essai non lancé), B375 (`--historique --branches` : 71 branches, 26 260 versions, une seule alerte, fausse, des caractères de la carte codée).
+- Closes : B898 (boutiques d'angle et BE déjà traitées, T569 et T570), B541 (limite des essais à 180 s depuis la PR #278, cas le plus long 34,7 s sous charge), B1155 (les lieux tournés nommés sont de genre « rue » avec repère : ni hôtels de la Concorde, ni reconstruction du plan).
+- Abandonnée : B1318 (`galerie`→`arts` en voiture déjà joué par `t822.test.mjs` ; le trou de `raccord` n'a aucun effet en jeu).
+- Lourdes : B1288 (`sculpture-nd`, matière ajourée, compte comme opaque au relevé : il faut une passe non occultante dans `caches_dessin.h`, un relevé neuf et le paquet `notredame` reconstruit), B1324, B1444, B1382 (paquet `tronchet` à reconstruire, lieu en travaux ailleurs).
+- Sous charge, deux cas de `t822` ont dépassé leur temps à la première passe ; rejoués seuls, verts.
+- B321 (en partie) : tronc d'un joueur au volant en blouson sombre (partie `TRONC`, une condition au shader de sommets), manches à sa couleur. Regardé en jeu (rendu logiciel, vu par le pare-brise, avec un conducteur IA, et la visée sous un parasol de café) : aucune erreur de page ni de shader.
+
+## T1028 : restes de boutiques et de façades, treize lignes du backlog (30 décembre)
+- **B1452, fait** : dans les six boutiques HD hors de `tronchet` (`havre` ×3, `amsterdam`, `malesherbes`, `vignon`), aucun triangle des devantures simples ne reste entre 0,20 et 3,20 m devant la HD ; les drapeaux cèdent (4 triangles à Helmia, 6 aux deux Paulino et à la Marmite). Nouvel essai `t1028-drapeaux`, rouge si l'on compte ce qui cède comme restant.
+- **B1383, fait pour la suite** : `lieu.py --nouveau` écrit `style.flancs` ; les anciens lieux le prennent à leur prochaine reconstruction (`fiche.md`). Aucun paquet refait ici.
+- **Consigne écrite, rien de construit** : B1323 (`voiles(…, fenetre=REFLET)`, `devantures-hd.md`), B901 (`caches.py` quand un lieu touche son plafond, `fiche.md`).
+- **Périmées** : B1221 (T783 calcule `aLocal` au chargement pour toute matière `local`), B1078 (`havre` v28 et `haussmann` v23 refaits depuis).
+- **B445** : les pigeons s'arrêtent à 50 m et les trottinettes à 90 m, `moteur.md` disait le contraire. Restent ballons, camion, cabines, scène : quelques appels, laissés.
+- **B1472, laissé** : `maisons.py` arrête chaque corniche à son mitoyen et en ferme les deux bouts (`boite(…, 'bjx')`) ; quatre vues de `vignon` à la caméra du jeu : rien ne s'y remarque. Arthus même n'a pas été regardé (`tronchet` en travaux ailleurs).
+- **Laissés, avec ce qu'il faudrait** : B1471 (le ton des tables est dans `gueridon`, `tronchet/pres.py` : à la prochaine reconstruction de la rue) ; B1453 (`havre-pepiniere`, avec T972) ; B824 (convertir des maillages simples en instances d'une copie, pour le seul premier chargement).

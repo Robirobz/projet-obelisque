@@ -33,8 +33,8 @@ export function entrelacer(p: Uint8Array, c: number): Uint8Array {
   for (let k = 0; k < c; k++) for (let i = 0, j = k, o = k * n; i < n; i++, j += c) r[j] = p[o + i];
   return r;
 }
-/** T741 : une pièce du métier posée dans une devanture : son nom, le long de la façade depuis la gauche, vers la rue, hauteur (m), angle vers la gauche (degrés). */
-export type PosePiece = [string, number, number, number, number];
+/** T741 : une pièce du métier posée dans une devanture : son nom, le long de la façade depuis la gauche, vers la rue, hauteur (m), angle vers la gauche (degrés) ; T995 : -1, ses normales tournent le dos à la rue (trottoir au soleil, B1087 : sa lumière est déjà cuite). */
+export type PosePiece = [string, number, number, number, number, number?];
 export interface PaquetZone { /** T741 : devanture proche dont le dedans est au métier. */ metier?: { nom: string; version: number }; pieces?: PosePiece[]; inst: InstZone[]; nom: string; version: number; source: string; sim: ZoneSim; vie: VieZone; tex: TexZone[]; mats: MatZone[]; mailles: MailleZone[]; octets: number;
   /** Mémoire graphique des textures, mipmaps compris (octets, calculée). */ gpu: number }
 
