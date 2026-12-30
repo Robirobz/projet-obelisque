@@ -298,13 +298,16 @@ def gpu(doc): return sum(t['l'] * t['h'] * (t['c'] or 4) for t in doc['tex'])
 def peindre(nom, fiche, chemin, livre, neuf, bati):
     """Pose les photos sur `chemin`, le lieu coupé et sans photo, et écrit `neuf`. Ce lieu-là est la référence : ni octet (sauf `octets_en_plus` de sa coupe, accordé par le propriétaire, T962), ni triangle (`bati` : les siens avant la coupe), ni texture de plus ;
     s'il s'alourdit, on recommence avec moins de texels par mètre, en partant toujours de `DENSITE`. Si `livre`, le paquet en place, porte déjà ces photos-là, `neuf` est lui, et rend False."""
-    regle, l = fiche['paquet']['pres_coupe'], fiche['paquet']['pres']
+    regle, l = fiche['paquet']['pres_coupe'], [p for p in fiche['paquet']['pres'] if not p.get('auto')]
     cedes = [regle['cede']] if isinstance(regle.get('cede'), str) else regle.get('cede', [])
     for c, qui, regle_ in fiches.prises(nom, cedes): raise SystemExit('%s : la feuille %s ne peut pas céder, %s la prend dans ce paquet (`%s` de sa fiche)' % (nom, c, qui, regle_))
     hd = {p['cle']: {f: sha(f) for f in fichiers_hd(nom, p)} for p in l}; doc, b = AN.lire(chemin); places = [{k: p[k] for k in ('cle', 'x', 'y', 'nx', 'ny', 'demi', 'haut')} for p in l]
     marque = hashlib.sha256(json.dumps([(TRACE, TRACE_GLACE, *([TRACE_CIEL] if regle.get('ciel') else [])) if regle.get('bords') == 'glace' else TRACE, hd, regle, places, {k: v for k, v in doc.items() if k != 'version'}]).encode() + b).hexdigest()[:12]
     d2, b2 = AN.lire(livre)
     if d2.get('simple') == marque and os.path.exists(etat(nom)): AN.ecrire(d2, b2, {}, neuf, serre=regle.get('bords') == 'glace'); print('%s : devantures simples à jour (%s)' % (nom, marque)); return False
+    if not l:                                                                       # aucune faite à la main : rien à photographier, la feuille ne bouge pas
+        n = AN.ecrire({**doc, 'simple': marque}, b, {}, neuf, serre=regle.get('bords') == 'glace'); tri = sum(m['tri'] for m in doc['mailles'])
+        fiches.ecrire(etat(nom), json.dumps({'marque': marque, 'hd': {}, 'avant': {'octets': n, 'triangles': tri, 'coupe': tri - bati, 'textures': gpu(doc)}, 'densite': DENSITE, 'baies': [], 'joues': [], 'tuiles': [], 'enseignes': [], 'apres': {'octets': n, 'triangles': tri, 'textures': gpu(doc)}}, ensure_ascii=False) + '\n'); print('%s : aucune photo à prendre' % nom); return True
     vues, trop, essai = {}, None, lambda densite: poser_photos(nom, fiche, chemin, neuf, bati, densite, cedes, hd, marque, vues)
     pris = essai(DENSITE)
     while pris['surplus'] > 0 and pris['densite'] > DENSITE_MINI: trop = pris['densite']; pris = essai(max(DENSITE_MINI, trop * 0.95))
@@ -315,7 +318,7 @@ def peindre(nom, fiche, chemin, livre, neuf, bati):
 
 def poser_photos(nom, fiche, chemin, neuf, bati, densite, cedes, hd, marque, tenues):
     """Un essai à cette densité : son paquet (`octets`), son `simple.json` (`etat`), la densité trouvée et ce qui dépasse. `tenues` garde d'un essai à l'autre ce qui ne dépend pas de la densité."""
-    regle, l = fiche['paquet']['pres_coupe'], fiche['paquet']['pres']; doc, b = AN.lire(chemin); accorde = regle.get('octets_en_plus', 0)
+    regle, l = fiche['paquet']['pres_coupe'], [p for p in fiche['paquet']['pres'] if not p.get('auto')]; doc, b = AN.lire(chemin); accorde = regle.get('octets_en_plus', 0)
     avant = dict(octets=os.path.getsize(chemin), tri=sum(m['tri'] for m in doc['mailles']), gpu=gpu(doc)); M = {}; neuves = set(); bouts = {}
     noms_cartes, noms_verre = ([m['nom'] for m in doc['mailles'] if m['nom'] in regle['entiers'] and next((q for q in doc['mats'] if q['nom'] == m['mat']), {}).get('tex', {}).get('map') == t] for t in (FEUILLE, 'vitrine'))
     for m in doc['mailles']:
