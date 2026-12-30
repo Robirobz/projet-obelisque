@@ -12,6 +12,9 @@ dans nos T20 (coup de pied), T19 (riposte), T16 (détails) et T17 (conduite au j
 Dans le texte des rangées `-main`, les numéros sont ceux de `main` d'avant la fusion.
 
 ## Done (one line per merged task, newest first)
+- 30 déc. : T1026, passants et trajets : une file ou une bagarre se contourne, un suiveur ne colle plus à son meneur, frappé ou étreint en trottinette on en descend, pas de MONTER au sprint. Vu en jeu ; aucun essai de rendu.
+- 30 déc. : T1023, personnages et foule : pieds de la foule, mêlée de plus de six, descente de la margelle des bassins, bancs de pierre. Vu en jeu ; aucun essai de rendu.
+- 30 déc. : T1020, T1021, T1024, T1025, T1028, petites idées du backlog (outils, place et nuit, voitures et caméra, boutiques) : détail ligne par ligne au tableau « Backlog fermé le 30 déc. ». Aucun essai de rendu.
 - 30 déc. : T1022, petits défauts des rues : commerces peints ôtés des retours de `peletier` et `maubeuge1` à `4`, sept scooters rue Royale, bandes pâles devant le palais, bateau de la Madeleine, pignons et troncs lointains, angle de la galerie des Invalides. Vu en jeu, sauf les pignons ; aucun essai de rendu.
 - 30 déc. : T1033, petits défauts de décor : jour fermé à la porte de George V, fond des portes en retrait, geste de la dame aux pigeons. Vu en jeu ; aucun essai de rendu.
 - 30 déc. : T1027, outils de contrôle plus rapides : les planches de lieu et de raccord ne dessinent que les images photographiées, `npm run types` est incrémental (`IMAGES=anciennes` pour l'ancienne façon). Le jeu ne change pas. Reste : B1485.

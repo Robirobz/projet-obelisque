@@ -172,8 +172,6 @@ Closed rows, each with its reason: "Backlog clos" in `PLAN-archive.md`.
 | B1261 | (T855) Same trap, not checked: `elysees`, `georgev` and `pepiniere` removed hidden faces with their own eyes only, though their neighbours see them; redo their `caches.txt` with `vus_de` | todo |
 | B1479 | (T995) `pierrot`, simple front: a strip of wall stone shows between the door and the right pile | todo |
 | B1453 | (T971 gare) `havre-pepiniere`: bare stone where the café of 43 rue Pasquier stands, seen from the forecourt towards (-281.5; 1103). Regardée le 30 déc. (T1028) : `havre-pepiniere` à refaire avec T972, gare en travaux ailleurs |
-| B1453 | (T971 gare) `havre-pepiniere`: bare stone where the café of 43 rue Pasquier stands, seen from the forecourt towards (-281.5; 1103) | todo |
-| B1454 | (T971 gare) `photo_devanture.py` does not find the 2025 photos that exist around the station: cause to find | todo |
 | B1485 | (T1027, vu) Raccord `bourbon`–`esplanade`, porte fermée de face à 72 m : une bande verticale en treillis, haute comme l'image, devant la vue ; la même avec `IMAGES=anciennes`. Cause à chercher | todo |
 
 ## For later: multiplayer and server deployment
