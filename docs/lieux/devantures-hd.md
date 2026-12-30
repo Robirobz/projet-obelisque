@@ -2,6 +2,33 @@
 
 Demande du propriétaire, 28 déc. : « autoriser chaque devanture de magasin / rez-de-chaussée à se charger en haute définition indépendamment si le joueur s'en approche », pour contourner le plafond par quartier (19 lieux sur 35 à 95 % ou plus d'au moins un plafond). Essai accepté le 28 déc. sur trois boutiques, avec photos avant et après.
 
+## Métiers disponibles : où les trouver (T1048 à T1052, 30 déc.)
+
+Pour un agent qui pose ou reprend une devanture : chaque métier ci-dessous a son intérieur (`metier_<clé>.py`) et sa garniture (`garnir_<clé>.py`, trouvée toute seule par `garnitures.py`). La liste à jour est sortie par `python3 tools/lieux/commun/garnitures.py` (« attendent encore » : les lieux relevés sans métier).
+
+| Clé (`metiers.json`) | Fichier intérieur + garniture | Variantes (genres, décors) | Largeurs admises | Commande |
+|---|---|---|---|---|
+| `cafe` | `metier_cafe.py`, `garnir_cafe.py` | `zinc`, `brun` (quartier), `chene`, `metro` (coffee shops) : 4 décors | 2,4 à 14 m | `lieu.py --metier cafe` |
+| `restaurant` | `metier_restaurant.py`, `garnir_restaurant.py` | `bistrot`, `brasserie`, `soignee`, `trattoria`, cantine ; 3 teintes par genre | 2,4 à 14 m | `lieu.py --metier restaurant` |
+| `bijoux` | `metier_bijoux.py`, `garnir_bijoux.py` | `bijoux`, `or`, `joyaux` (joaillier, orfèvre), `montres` : 6 variantes | 2,4 à 14 m | `lieu.py --metier bijoux` |
+| `chaussures` | `metier_chaussures.py`, `garnir_chaussures.py` | `ville`, `baskets`, `bottines` | 2,4 à 14 m | `lieu.py --metier chaussures` |
+| `opticien` | `metier_opticien.py`, `garnir_opticien.py` | `optique` | 2,4 à 14 m | `lieu.py --metier opticien` |
+| `epicerie` | `metier_epicerie.py`, `garnir_epicerie.py` | `primeur`, `fine`, `miel`, `vrac`, `superette` | 2,4 à 14 m (plus de 14 m refusé) | `lieu.py --metier epicerie` |
+| `chocolatier` | `metier_chocolatier.py`, `garnir_chocolatier.py` | `maison`, `confiserie` | 2,4 à 14 m | `lieu.py --metier chocolatier` |
+| `boulangerie` | `metier_boulangerie.py`, `garnir_boulangerie.py` | `pain` | 2,4 à 14 m | `lieu.py --metier boulangerie` |
+| `pharmacie` | `metier_pharmacie.py`, `garnir_pharmacie.py` | `moderne`, `ancien` | 2,4 à 14 m | `lieu.py --metier pharmacie` |
+| `agence` | `metier_agence.py`, `garnir_agence.py` | `agence` (banques), `guichets` (poste, courrier) | 2,4 à 14 m | `lieu.py --metier agence` |
+| `rapide` | `metier_rapide.py`, `garnir_rapide.py` | `grec`, `burger`, `roti` (menus) | 2,4 à 14 m | `lieu.py --metier rapide` |
+| `asiatique` | `metier_asiatique.py`, `garnir_asiatique.py` | `japon`, `chine`, `vietnam`, `grillades` : 4 décors (2 pour les grillades) | 2,4 à 14 m | `lieu.py --metier asiatique` |
+| `salonthe` | `metier_salonthe.py`, `garnir_salonthe.py` | `salon` (tables, gâteaux), `marchand` (boîtes, vrac, sans siège) : 4 décors chacun | 2,4 à 14 m | `lieu.py --metier salonthe` |
+| `vetements` | `metier_vetements.py`, `garnir_vetements.py` | `femme`, `maille`, `homme`, `enfant` | voir `metier_vetements.py` | `lieu.py --metier vetements` |
+| `beaute` | `metier_beaute.py`, `garnir_beaute.py` | `parfum`, `savon` (`ongles` à part) | voir `metier_beaute.py` | `lieu.py --metier beaute` |
+| `hotel` | `metier_hotel.py`, `garnir_hotel.py` | `salon` | voir `metier_hotel.py` | `lieu.py --metier hotel` |
+
+Largeurs : « 2,4 à 14 m » est la plage des façades relevées et essayées à blanc (sonde), hors de laquelle l'outil refuse. Essai d'une pose sur une adresse : `python3 tools/lieux/commun/banc_metier.py --adresse <lieu> <clé>`. Le paquet d'un métier ne s'inscrit dans aucun lieu : la pose vient après, rue par rue.
+
+**Avertissement, à lire avant de poser :** un mur d'un lieu voisin dans la vitrine n'est pas encore corrigé (B1512, ex-B1486, `pepiniere` ; et B1491, `intrus` saute les mailles de `entiers`). À regarder sur photo avant toute publication de rue.
+
 ## Décisions de l'essai
 - **Où** : lieu `havre`, trottoir s, trois devantures qui se suivent : Théma (`helmia`, 18,2 à 30,9), Edenne (`marceau`, 31,2 à 40), Paulo (`paulino`, 42 à 50,4).
 - **Quand** : téléchargée et bâtie à 30 m : à pied à toute allure (T744), dans ou sur un véhicule à moins de 15 km/h (4,2 m/s) ; montrée à 12 m ; retirée au-delà de 15 m. La vitesse décide seulement de lancer le chargement, jamais de retirer une devanture montrée. Mémoire rendue au-delà de 45 m ou quand le lieu se ferme.
@@ -992,7 +1019,7 @@ Un métier = un fichier `tools/lieux/commun/garnir_<métier>.py`, trouvé tout s
 - **Café** (`garnir_cafe.py`) : quatre décors, `zinc`, `brun` (cafés de quartier), `chene`, `metro` (coffee shops). **Restaurant** (`garnir_restaurant.py`) : bistrot (vichy, ardoise, carafe), brasserie (nappe et marbre, tireuse, long comptoir), table soignée (nappes blanches, bougies, aucune suspension), trattoria, cantine ; trois teintes de bois et de banquette par genre.
 - **Mesuré à blanc, reflets compris, trois variantes par façade (30 déc.)** : café, 30 boutiques de 2,6 à 12,4 m, 90 essais sur 90 dans les bornes ; restaurant, 48 boutiques de 2,6 à 13,2 m, 144 sur 144. Au plus 5 898 triangles, 52 044 octets, 2,19 Mio. Refusées : cinq par la largeur (admis : 2,4 à 14 m), les cantines asiatiques par le tri. Façade sans porte relevée (`mthako2`, 6,2 m) : admise.
 - Une cantine asiatique n'est ni un café ni un bistrot : `SAUF` dans les deux, son métier est T1052.
-- **Défauts ouverts d'une rue collée à une autre** (B1486, vus à `pepiniere`) : le mur d'un lieu voisin dans le plan même de la glace n'est pas vu par `intrus` et bouche la vitrine ; une boutique dessinée aussi par le lieu voisin garde sa devanture simple par-dessus la HD. À regarder sur photo avant de publier.
+- **Défauts ouverts d'une rue collée à une autre** (B1512, vus à `pepiniere`) : le mur d'un lieu voisin dans le plan même de la glace n'est pas vu par `intrus` et bouche la vitrine ; une boutique dessinée aussi par le lieu voisin garde sa devanture simple par-dessus la HD. À regarder sur photo avant de publier.
 - **Un seul commerce à plusieurs façades** (`mtgreville`, `mtgreville2`, `mtgreville3`, même enseigne) : l'outil compte trois boutiques, donc trois décors. Mettre à la main la même `variante` dans la fiche.
 - `garnir_asiatique.py` (T1052) : quatre cuisines (`japon` par défaut ; `BOUTIQUES` range les chinois, vietnamiens et grillades), quatre décors chacune (deux aux grillades) ; le comptoir d'abord, puis les tables avec les triangles qui restent, cinq au plus.
 - `garnir_salonthe.py` (T1052) : `salon` (tables, gâteaux, papier peint et sa banquette) ou `marchand` (mur de boîtes, vrac en vitrine, aucun siège), quatre décors chacun ; `civette`, une cave à cigares sous le commerce `the`, n'est pas garnie.
