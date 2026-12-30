@@ -32,7 +32,6 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 | T788 | Raccord 1, place et `bourbon` : ouvert et relu ; corrections faites (caméra aux grilles, bassin, haie ouest), paquet v10 | review | builder-visual | Reste : `esplanade`, `invalides`. iPhone et rendu non vérifiés. `docs/lieux/bourbon.md` |
 | T783, T785, T787 | **Concorde → Invalides** : `docs/details-{bourbon,esplanade,invalides}.md` | review | builder-visual | |
 | T800–T806 | **Grands Boulevards, Opéra to République** (owner, 29 Dec): seven chained places, drafts done; state, order and backlog (B1200–B1218): `docs/lieux/grands-boulevards.md` | doing | | |
-| T931 | Rue Tronchet HD, lot 3 : Kuiten et Cosy (mode), Village Madeleine (café) | doing | builder-devanture | « ship toutes les 3 boutiques fini ». Réserve B1381–B1384 ; puis lots suivants par trois |
 | T846, T847 | `capucines` shops check; `montmartre` drawing 1 | doing | builder | B1222–B1225 |
 | B1160 | Grand Prix, review of PR #349 | review | builder | Merged; not seen on iPhone; detail: `PLAN-archive.md`, `PROGRESS.md` |
 | T891 | B1261: `elysees` and `georgev` removed hidden faces with their own eyes only; redone with the neighbours' eyes | review | builder-visual | Both had the defect, small at the game camera: a full-height slit (6–7 px of 633) from `rondpoint`, a slit of sky (4 px) from `elysees`. `style.caches.vus_de` + `epreuve`: packs v15 and v14, 0 missing triangle over 8 px from the neighbours (30, 8, 7, 7 before). 58,643 and 54,364 triangles, calls unchanged. Test `t891-voisins`. `rondpoint`, `etoile` not rebuilt (+1, +7 far triangles). Not checked: iPhone, night, rendering suites |
@@ -347,6 +346,9 @@ Owner, 23 Dec: everything about multiplayer and the server deployment is for lat
 | B1320 | (T900) HD floors at z 0.10 can mix with the street ground under the buildings; varnished fascia under an awning mirrors the sky: both fixed in `tronchet`, other HD addresses not checked | todo |
 | B1325 | (T901) `havre`, `marceau`: about 1 cm between the top of the HD front (3.45) and the wall above (3.461) (computed) | todo |
 | B1385 | (T901) `bijoux` interior: large plain blue panel (Pierre Cuvex) hides half the room; for `builder-interieur` | todo |
+| B1382 | (T934) Thin N in EDENNE and LAND&DONKEYS (HD): `francs='N'` | todo |
+| B1383 | (T934) Open cornice ends show sky in other places: `style.flancs` at next rebuild | todo |
+| B1381 | (T931) rue Tronchet: doubled wood faces around the doors of the first six HD shops, to check on a picture | todo |
 | B1323 | (T901) `voiles` (`etalages_pres.py`) paints dark windows as a glass reflection: square dark patches on light walls at 3 m. `tronchet` passes `fenetre=REFLET`; the other HD places keep the dark ones | todo |
 | B1324 | (T901) One-pixel hole at the top corner of the simple fronts of Saint Jamais, Centrale and Croizel (`tronchet`), already there in v25 (place recipe) | todo |
 | B1261 | (T855) Same trap, not checked: `elysees`, `georgev` and `pepiniere` removed hidden faces with their own eyes only, though their neighbours see them; redo their `caches.txt` with `vus_de` | todo |
