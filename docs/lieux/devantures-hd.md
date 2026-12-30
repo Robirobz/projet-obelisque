@@ -1102,7 +1102,7 @@ Un métier = un fichier `tools/lieux/commun/garnir_<métier>.py`, trouvé tout s
 | `chaussures` : `chaussures`, `baskets`, `bottines` | cinq accords de murs et de bois (quatre pour les baskets), rayon et vitrine du genre, coin d'essayage | aucune |
 | `opticien` : `optique` | lunetier à tiroirs (paire) ou boutique claire (impaire), lunettes géantes, table ou bureau, douze groupes de vitrine | le tableau de lettres revient deux ou trois fois dans la version à tiroirs : il est peint dans le mur du métier |
 
-Un local de moins de 2,4 m reste refusé par l'outil (`amcarats`, `amcordonnier`, 2,36 m). **Boutique d'angle** : si l'immeuble est moins profond que la salle (3 m) sous la rue d'à côté, l'outil refuse et dit le fond mesuré (`fond_libre`, T1056 ; `finchley`, 1,2 m). Pas de salle moins profonde : aucune des façades relevées ne laissait un fond entre les deux qui la rende utile. Essai : `t1049-garnitures.test.mjs`, quatre façades inventées par métier, première garniture acceptée.
+Un local de moins de 2,4 m reste refusé par l'outil (`amcarats`, `amcordonnier`, 2,36 m). **Boutique d'angle** : si l'immeuble est moins profond que la salle (3 m) sous la rue d'à côté, l'outil refuse et dit le fond mesuré (`fond_libre`, T1056 ; `finchley`, 1,2 m). Pas de salle moins profonde : aucune des façades relevées ne laissait un fond entre les deux qui la rende utile. Essai : `garnitures-metiers.test.mjs`, quatre façades inventées par métier, première garniture acceptée.
 
 **Épicerie, chocolatier, boulangerie, pharmacie (T1050)**
 
@@ -1114,7 +1114,7 @@ Un local de moins de 2,4 m reste refusé par l'outil (`amcarats`, `amcordonnier`
 | `garnir_pharmacie.py` | par leur clé seulement : elles sont rangées sous `beaute` ou `vide`. Une pharmacie qui n'y est pas inscrite devient une parfumerie | officine claire (postes séparés, écrans) ou ancienne (boiseries, bocaux), ordre des rayons, affiche |
 
 - **Un mur peint porte ses propres tableaux vides.** Celui de la boulangerie en a deux : `mur` choisit le départ et le sens pour qu'un seul se voie, sous l'ardoise écrite ; au-delà de 9,9 m il en vient un second, écrit aussi, comme dans la boutique modèle. Un autre mur peint : regarder d'abord ce qui y est dessiné.
-- **Boucle sans fin (B1487, B1490, B1492, fermées).** `salle` avance le long du mur par pas flottants ; un pas qui tombe un cheveu avant la fin du motif n'avançait plus. Les sept métiers qui déplient leur mur ainsi (`agence`, `bijoux`, `boulangerie`, `cafe`, `hotel`, `rapide`, `restaurant`) passent au motif suivant quand le reste est nul (`k + 1, 0.0`). **Un métier neuf le fait aussi** ; `t1050` rejoue des départs qui bloquaient.
+- **Boucle sans fin (B1487, B1490, B1492, fermées).** `salle` avance le long du mur par pas flottants ; un pas qui tombe un cheveu avant la fin du motif n'avançait plus. Les sept métiers qui déplient leur mur ainsi (`agence`, `bijoux`, `boulangerie`, `cafe`, `hotel`, `rapide`, `restaurant`) passent au motif suivant quand le reste est nul (`k + 1, 0.0`). **Un métier neuf le fait aussi** ; `garnitures-metiers.test.mjs` rejoue des départs qui bloquaient.
 - **Largeurs refusées par la pharmacie** : 2,52 à 3,07 m, 3,72 à 4,06 m, 4,91 à 5,04 m (aucun nombre de travées ne tombe à 12 % près). Aucune pharmacie relevée n'y est.
 
 ### Une nouvelle rue : marche à suivre et temps
