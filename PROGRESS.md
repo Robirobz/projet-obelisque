@@ -10267,3 +10267,11 @@ Demande : « améliore les graphismes de la fête foraine, que ça ressemble à 
 - La liste complète des essais a trouvé quatre défauts que `t900`, `t901` et `t931` ne voyaient pas : bouts de joints ouverts (`b1108`, Kuiten et Cosy), un éclat de soleil hors borne sur la pointe d'une suspension (`t743`, Kuiten), arrêt sans rien de dessiné devant Cosy (contrôle du lieu) ; réparés dans les boutiques. `t758` photographiait encore la HD depuis 2 m : il prend le recul de l'outil.
 - Vu en photo de biais, par aucun essai : pierre et acier dans le même plan autour des portes de Kuiten et Cosy (triangles sombres) ; réparé, et tenu par `t931`.
 - Non fait : essais de rendu, temps d'image, vitest entier, iPhone.
+
+## T961 : Champs-Élysées, morceaux suspendus dans le ciel (B1312, B1399 ; 30 déc.)
+
+- `elysees` v16, `rondpoint` v17 ; `tools/lieux/commun/` inchangé, donc aucun autre paquet ne bouge. Causes, réglages et coûts : `docs/lieux/elysees.md` et `rondpoint.md`, « T961 ».
+- B1399 : trois vérandas d'un niveau montées à la corniche de l'immeuble derrière elles. B1312 : pignons justes, vus à travers un immeuble du Rond-Point sans mur sur deux retours. En plus : une bande de comble au-dessus de l'hôtel bas.
+- Recherche par calcul : hauteur de chaque front contre celle des murs qui le touchent, puis, hors du jeu, le ciel sous un plein dans chaque colonne de l'image (84 poses autour du passage du Rond-Point : 322 cas avant, 140 après ; les plus gros, regardés, sont des corniches et des souches).
+- `georgev` a le même défaut à deux endroits, (-1590,8 ; -32,7) à (-1608,3 ; -32,6) et (-1716,1 ; 28,1) à (-1709,9 ; 28,1) : 19,5 m pour des côtés de 7,5 m (B1442).
+- Non fait : essais de rendu, temps d'image, vitest entier, iPhone.

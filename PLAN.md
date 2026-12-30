@@ -27,7 +27,7 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 | T783, T785, T787 | **Concorde → Invalides** : `docs/details-{bourbon,esplanade,invalides}.md` | review | builder-visual | |
 | T800–T806 | **Grands Boulevards, Opéra to République** (owner, 29 Dec): seven chained places, drafts done; state, order and backlog (B1200–B1218): `docs/lieux/grands-boulevards.md` | doing | | |
 | T960 | `opera`: B1396 (rue La Fayette torn when closed) and B1397 (slit in the bank's wall) | doing | builder-visual | B1440, B1441 |
-| T961 | `elysees`: B1312, B1399 (pieces floating in the sky) | doing | builder-visual | B1442, B1443 |
+| T961 | `elysees` v16, `rondpoint` v17: B1312, B1399 (pieces floating in the sky) fixed, plus a loose roof strip; `docs/lieux/elysees.md` | review | builder-visual | B1442 (B1443 unused) |
 | T846, T847 | `capucines` shops check; `montmartre` drawing 1 | doing | builder | B1222–B1225 |
 | B1160 | Grand Prix, review of PR #349 | review | builder | Merged; not seen on iPhone; detail: `PLAN-archive.md`, `PROGRESS.md` |
 | T740 | `paix`: the other façades | todo | builder-visual | Textures full (`docs/lieux/paix.md`) |
@@ -316,13 +316,11 @@ Owner, 23 Dec: everything about multiplayer and the server deployment is for lat
 | B1155 | (T702) `Brouillon` rebuilds the plan with Concorde's two hôtels and drops the kerb-based roadway: check the other rotated boulevard places (augustin, elysees, georgev, haussmann, malesherbes, vignon), not verified | todo |
 | B1156 | (T702) `georgev` seen from the Étoile (`repli-*`): add lamps and car silhouettes (`silhouettes`) | todo |
 | B1159 | (T702) Étoile: low arcaded building with a flat brown roof panel seen from (-2035; -34) heading 341°, left of the hôtel | todo |
-| B1312 | (T891) `elysees`: two beige plates hang in the sky between the buildings at (-1017; -48) and (-999; -53), z 13 (`elysees-pierre-a`), seen from (-980; -61) heading 162° | todo |
 | B1313 | (T891) `rondpoint`: large bare grey back wall (`rondpoint-murs-dos-b`) at the `elysees` gate, north side, seen from (-962; 30) heading 173° | todo |
 | B1314 | (T892) `caches.py` with `vus_de` still culls walls hidden only by the place's own closed ends (`coupes`), undrawn once that gate is open: judge each gate state; recheck the other places with a `caches.txt` | todo |
 | B1396 | (review T890) `opera`, `fayette` gate closed: far view of rue La Fayette torn, floating façade bits, pale horizon down to the ground; from (398.7; 1122.3) headings 355° and 30°, (405; 1118) heading 60°. Clean once open; same in v15 | todo |
 | B1397 | (review T890) `opera`: slit 0.7 m wide, nearly full height, in the bank's wall at (346; 1096.5), from (341.1; 1105) heading 6°; same in v15 | todo |
 | B1398 | (review T891) `elysees`/`georgev` gate: passage at x -1464, y 33 and beyond, ends in open sky down to the ground, from (-1470; 20) headings 80° and 100°; older | todo |
-| B1399 | (review T891) `elysees`: thin slice of building and chimney alone in the sky at (-1180; -34), z 22–27, from (-1233; 11.8) heading 306°; older | todo |
 | B1310 | (T890) `opera`'s far view of rue La Fayette still runs within 1.2 m of `opera`'s own fronts north of the crossroads (408–472 ; 1160–1208): duplicate to drop with `ecarter`? | todo |
 | B1311 | (T890) `lieu.py opera --releve` fails (`releve_de: haussmann` has no `osm_bbox`); `tools/map/releves.py haussmann --dossier tools/map/data --fetch` works | todo |
 | B1320 | (T900) HD floors at z 0.10 can mix with the street ground under the buildings; varnished fascia under an awning mirrors the sky: both fixed in `tronchet`, other HD addresses not checked | todo |
@@ -333,3 +331,4 @@ Owner, 23 Dec: everything about multiplayer and the server deployment is for lat
 | B1324 | (T901) One-pixel hole at the top corner of the simple fronts of Saint Jamais, Centrale and Croizel (`tronchet`), already there in v25 (place recipe) | todo |
 | B1261 | (T855) Same trap, not checked: `elysees`, `georgev` and `pepiniere` removed hidden faces with their own eyes only, though their neighbours see them; redo their `caches.txt` with `vus_de` | todo |
 | B1260 | (T854) `opera`'s far view of rue La Fayette dates from `fayette` v16: rebuild `opera` to follow v17 (+1,808 triangles, +10 KB) and compare | todo |
+| B1442 | (T961) `georgev`: two one-storey bumps drawn 19.5 m high, (-1600; -33) and (-1713; 28), same defect as B1399 | todo |
