@@ -21,7 +21,7 @@ from garnitures import BORDS, HAUT, PROF, SOL, Plan, Refus, garnitures, ranger
 from zones_outils import lin
 
 DECOR = re.compile('[a-z0-9]+-(boutiques|mobilier)')
-RETRAIT, BAS, TRI_MAX, ESSAIS = 0.3, 0.01, 5900, 6                                                         # sous la borne du moteur (6 000) ; garnitures essayées avant de renoncer
+RETRAIT, BAS, TRI_MAX, ESSAIS = 0.3, 0.01, 5912, 6                                                         # sous la borne du moteur (6 000) ; 12 pour les pattes de `chassis`, qui coûtaient une lampe à la plus large (T1056) ; garnitures essayées avant de renoncer
 
 
 # ---------------------------------------------------------------- le relevé
