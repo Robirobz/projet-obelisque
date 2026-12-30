@@ -4,7 +4,7 @@ Demande du propriétaire, 29 déc. 2026. Sept lieux chaînés après `garnier`, 
 
 | Tâche | Lieu | Tronçon | État |
 |---|---|---|---|
-| T800 | `capucines` | bd des Capucines, début du bd des Italiens | dessin 1 (volumes, ombres, sol : T828) ; commerces recoupés (T846, `capucines-commerces.md`) ; façades (T853 ; rue de Marivaux T865 ; paquet v4) ; toutes les devantures faites et lieu assemblé (T912, paquet v5, `capucines.md`) ; notables et arbres (T914, T921, v7) ; raccord avec `garnier`, géométrie et budgets (T924, v8, `garnier` v11) ; reste : traversées et leurs essais, voisins, catalogue |
+| T800 | `capucines` | bd des Capucines, début du bd des Italiens | dessin 1 (volumes, ombres, sol : T828) ; commerces recoupés (T846, `capucines-commerces.md`) ; façades (T853 ; rue de Marivaux T865 ; paquet v4) ; toutes les devantures faites et lieu assemblé (T912, paquet v5, `capucines.md`) ; notables et arbres (T914, T921, v7) ; raccord avec `garnier`, géométrie et budgets (T924, v8, `garnier` v11) ; voisins, catalogue et documents (T929) ; reste : traversées et leurs essais (T928) |
 | T801 | `montmartre` | fin du bd des Italiens, carrefour Drouot, bd Montmartre | dessin 1 (T847) ; commerces recoupés (T866, `montmartre-commerces.md`) ; façades (T873) ; devantures faites et lieu assemblé (T923, v4) ; restent notables, arbres et vie, raccord |
 | T802 | `poissonniere` | fin du bd Montmartre, bd Poissonnière | brouillon |
 | T803 | `bonnenouvelle` | grand cinéma, bd de Bonne-Nouvelle | brouillon |

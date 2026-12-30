@@ -10,4 +10,25 @@ Grands Boulevards, premier tronçon (boulevard des Capucines, début du boulevar
 - T914 : ancien siège du Crédit lyonnais et Palais Berlitz dessinés d'après photos (v6) ; café du 4 et cinéma du 32 reconnus faits.
 - T921 : deux essences d'arbres, troncs écartés des noms, terrasses, abris et kiosques (v7, avec le cinéma du 2 de T922).
 - T924 : raccord avec `garnier` (v8, `garnier` v11), lieu ouvert ; bout est fermé en attendant `montmartre`.
-- Ensuite : traversées et leurs essais, puis raccord avec `montmartre`.
+- T929 : voisins relus, catalogue, carte du jeu, crédits et documents à jour.
+- Ensuite : traversées et leurs essais (T928), puis raccord avec `montmartre`.
+
+## Dimensions et catalogue
+
+- Boulevard de 362 m, cap 40,17° ; chaussée d'environ 17 m, trottoirs d'environ 9 m, 35 m de façade à façade ; égouts de 19 à 34,5 m. Détail et sources : `docs/details-capucines.md`.
+- Rang 39, enfant de `garnier` ; porte (507 ; 893), normale (0,764 ; 0,645), barrière, voitures admises ; `proto` 18, `aCote`, `prendA` 130 (`moteur.md`). Sur la carte du joueur : « Boulevard des Capucines » et « Boulevard des Italiens ».
+
+## Limites connues
+
+- Bout fermé : sol jusqu'à 32 m derrière la barrière, puis une façade au bord du cadre (B1218).
+- Les neuf rues latérales ne s'ouvrent que sur 25 à 40 m environ (B1201).
+- Des platanes du relevé se dressent dans la file de stationnement près de la porte ; un tronc passe devant l'une ou l'autre enseigne en marchant.
+- Le grand magasin de l'angle reste une rangée ordinaire ; les terrasses vitrées basses manquent (B1217).
+- Marges minces : `camera-coupe` 39,8 pour mille (40 permis), textures 22,3 Mio sur 24.
+- Temps d'image non mesuré ; jamais vu sur iPhone. En ligne, fermé tant que le serveur est sous le niveau 18.
+
+## Au raccord avec `montmartre`
+
+- B1248 : ôter le `fonds` de la rue de Marivaux, remettre `style.cadre` de 396 à 364 (le sol ajouté et la façade de fermeture partent), ôter `capucines > montmartre` (352) de `CONNUS` dans `t715-murs` ; B1218 se ferme avec.
+- `montmartre` est encore à `proto` 16 : le monter.
+- Restent sous les plafonds (T924) : 9 649 triangles, 307 316 octets, 264 520 téléchargés, 13 appels, 1,7 Mio de textures.
