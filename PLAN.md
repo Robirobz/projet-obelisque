@@ -24,14 +24,12 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 | ID | Task | Status | Owner | Notes |
 |---|---|---|---|---|
 | T993 | `notredame`, points faibles : sol nu derrière les potelets (square, promenade) ; arrière de l'Hôtel-Dieu et son grand mur aveugle ; brume blanche à l'horizon depuis la promenade ; façades en double avec `orfevres` : 67 m² (y -236), 29 m² (x 2273), 19 m² (y -353), les ôter ouvre un trou, pavillon d'angle à 36,7 m contre 25 m pour le toit d'`orfevres` | todo | builder-visual | Après la mesure de fluidité et sa PR éventuelle. Propriétaire, 30 déc. : exception, ce seul lieu peut monter à 80 000 triangles, les autres restent à 60 000 ; limite du contrôle à changer dans cette tâche |
-| T821 | Louvre to Notre-Dame (owner, 29 Dec): five chained places, by car along the quay, on foot from the cour Carrée | doing | orchestrator | Rows `rue:` below. `ZONES_PROTO` 21 needed, so closed online until the server is redeployed by hand |
+| T821 | Louvre to Notre-Dame (owner, 29 Dec): five chained places, by car along the quay, on foot from the cour Carrée | doing | orchestrator | In the game; `rue:` rows in `PLAN-archive.md`. `ZONES_PROTO` 21 needed, so closed online until the server is redeployed by hand |
 | T822 | `arts`: quai, pont des Arts | review | builder | v13, porte est ouverte (T824) ; `details-arts.md` |
 | T972 | **Devantures de la gare, seconde vague (`pepiniere`, `amsterdam`)** : rues et relevé T770 (`docs/details-havre.md`) | todo | builder-devanture-simple | 8 rue d'Amsterdam fait (T1042). Le reste, 25 devantures, est arrêté par le propriétaire (30 déc.) : ne rien lancer sans son accord. Un dessinateur par numéro, `devantures.md` |
 | T970 | Compteur de joueurs `/stats` | review | builder | `STATS_CLE` |
 | T823 | `colonnade`: Colonnade, place du Louvre | review | builder | v11, en jeu, relue, corrigée ; reste porte sud ; image et iPhone non mesurés : `docs/lieux/colonnade.md` |
-| T800–T806 | **Grands Boulevards, Opéra to République** (owner, 29 Dec): seven chained places, drafts done; state, order and backlog (B1200–B1218): `docs/lieux/grands-boulevards.md` | doing | | |
-| T874–T883, T886, T893–T899, T902–T929, T935–T939 | `capucines`, `montmartre` | doing | builders | B1240–B1433 (parts) |
-| T846, T847 | `capucines` shops check; `montmartre` drawing 1 | doing | builder | B1222–B1225 |
+| T800–T806 | **Grands Boulevards, Opéra to République** (owner, 29 Dec): seven chained places; state, order and backlog (B1200–B1218): `docs/lieux/grands-boulevards.md` | blocked | | `capucines` et `montmartre` en jeu ; les cinq autres, brouillons, en pause (propriétaire, 30 déc.) |
 | B1160 | Grand Prix, review of PR #349 | review | builder | Merged; not seen on iPhone; detail: `PLAN-archive.md`, `PROGRESS.md` |
 | T740 | `paix`: the other façades | todo | builder-visual | Textures full (`docs/lieux/paix.md`) |
 | B912 | (T594) Basin rims block three faces | todo | | Owner's choice |
@@ -51,18 +49,26 @@ One row per street being built, kept by its own branch (owner, 28 Dec). Read eve
 
 | Rue | Branche | Fait | Portes (x ; y) et raccord | Touche aussi |
 |---|---|---|---|---|
-| rue:orfevres (quai des Orfèvres, Palais, Sainte-Chapelle) | `claude/brave-brown-jrwdkw` | en jeu (v13) | `orfevres` → `notredame` (2270 ; -360,4) n (0,999 ; -0,034) |  |
-| rue:notredame (parvis et cathédrale) | `claude/brave-brown-jrwdkw` | en jeu (v11) | à pied |  |
-| rue:arts (quai François-Mitterrand, pont des Arts) | `claude/brave-brown-jrwdkw` | en jeu (v13) | `galerie` → `arts` (1110,5 ; -145,7) n (0,994 ; 0,11), voitures ; `arts` → `pontneuf` (1500 ; -63,6) n (0,9672 ; 0,2541) | `galerie`, `louvre` |
-| rue:colonnade (Colonnade, place du Louvre) | `claude/brave-brown-jrwdkw` | en jeu (v11) | `carree` → `colonnade` (1464,6 ; 53,19) n (0,99305 ; 0,11771), à pied ; `colonnade`, sud vers `pontneuf` (1549,1 ; -36,4) n (0,118 ; -0,993) | `carree` |
-| rue:pontneuf (quai du Louvre, Pont Neuf, Vert-Galant, place Dauphine) | `claude/brave-brown-jrwdkw` | en jeu (v11) | `pontneuf` → `orfevres` (1850 ; -271) n (0,886 ; -0,463) | `arts` |
-| rue:capucines | `claude/peaceful-carson-rl6lf8` | raccordé (T924) | `garnier` → `capucines` (507 ; 893), n (0,76 ; 0,65), voitures | `garnier` |
-| rue:montmartre | `claude/peaceful-carson-rl6lf8` | raccordé (T941 à T944), relu, corrigé (T945) | `capucines` → `montmartre` (783 ; 1126), n (0,76 ; 0,65), voitures | `capucines` |
-| rue:poissonniere | `claude/peaceful-carson-rl6lf8` | brouillon, en pause (propriétaire, 30 déc.) | `montmartre` → `poissonniere` (1109 ; 1291), n (0,977 ; 0,211) |  |
-| rue:bonnenouvelle | `claude/peaceful-carson-rl6lf8` | brouillon, en pause (propriétaire, 30 déc.) | `poissonniere` → `bonnenouvelle` (1466 ; 1366), n (0,979 ; 0,203) |  |
-| rue:saintdenis | `claude/peaceful-carson-rl6lf8` | brouillon, en pause (propriétaire, 30 déc.) | `bonnenouvelle` → `saintdenis` (1797 ; 1416,5), n (0,996 ; 0,091) |  |
-| rue:saintmartin | `claude/peaceful-carson-rl6lf8` | brouillon, en pause (propriétaire, 30 déc.) | `saintdenis` → `saintmartin` (2128,6 ; 1458), n (0,993 ; 0,121) |  |
-| rue:republique | `claude/peaceful-carson-rl6lf8` | brouillon, en pause (propriétaire, 30 déc.) | `saintmartin` → `republique` (2550 ; 1553,5), n (0,977 ; 0,215) |  |
+| rue:poissonniere | `claude/peaceful-carson-rl6lf8` (fusionnée) | brouillon, en pause (propriétaire, 30 déc.) | `montmartre` → `poissonniere` (1109 ; 1291), n (0,977 ; 0,211) |  |
+| rue:bonnenouvelle | `claude/peaceful-carson-rl6lf8` (fusionnée) | brouillon, en pause (propriétaire, 30 déc.) | `poissonniere` → `bonnenouvelle` (1466 ; 1366), n (0,979 ; 0,203) |  |
+| rue:saintdenis | `claude/peaceful-carson-rl6lf8` (fusionnée) | brouillon, en pause (propriétaire, 30 déc.) | `bonnenouvelle` → `saintdenis` (1797 ; 1416,5), n (0,996 ; 0,091) |  |
+| rue:saintmartin | `claude/peaceful-carson-rl6lf8` (fusionnée) | brouillon, en pause (propriétaire, 30 déc.) | `saintdenis` → `saintmartin` (2128,6 ; 1458), n (0,993 ; 0,121) |  |
+| rue:republique | `claude/peaceful-carson-rl6lf8` (fusionnée) | brouillon, en pause (propriétaire, 30 déc.) | `saintmartin` → `republique` (2550 ; 1553,5), n (0,977 ; 0,215) |  |
+
+## Pris ailleurs (relevé du 30 déc.)
+
+Sujets tenus par une autre branche ou une autre session. Avant d'en prendre un, ou de toucher ces fichiers : `gh api repos/guillim/projet-obelisque/pulls`. Une ligne s'ôte quand sa PR est fusionnée ou fermée.
+
+| Qui | Sujet | À ne pas toucher en parallèle |
+|---|---|---|
+| PR 418 | T1080, voitures garées. **Attend le propriétaire** : +13 à +16 % rue Royale (limite 5 %) | `cars.ts`, `porteurs.ts`, `prechauffe.ts`, `decor/fusion.ts` ; B77, B284 |
+| PR 424 | T1100, page de mesure de charge sur iPhone | `client/charge/` ; ses chiffres d'abord, puis la fluidité (B370, B424, B775) |
+| PR 425 | T1070, corrections du mobilier commun | `zones/mobilier.ts`, `haussmann`, `garnier` ; B748, B1112 |
+| Session « intérieurs magasin » | T1061 à T1063, intérieurs des boutiques | `tools/lieux/commun/metier_*`, `mathurins`, `tronchet`, `vignon` ; B740, B1057 à B1059, B1320, B1324, B1381, B1382, B1385, B1444, B1488, B1493 |
+| PR 395 (Straussette) | T880, `batignolles`, de `clichy` au métro Rome ; cinq morceaux suivent vers l'Étoile | `clichy`, `amsterdam`, `shared/proto.ts` ; B1037, B1038 |
+| PR 419, 420 (Robirobz) | Train Saint-Lazare – Pont-Cardinet | `shared/train.ts`, `jeu/train.ts` |
+| PR 279, 310, 379, 401, 410, 412 (OrqueStoique21) | Nuit du festival : sapin, papillon, manège, gong, tenue à vélo, Envol | `decor/festival.ts`, `decor/nuit.ts`, `jeu/passage.ts`, `jeu/rendu.ts`, `shared/festival.ts` ; B537, B542, B551 |
+| PR 308 (OrqueStoique21) | Butte Montmartre : relief par zone, métro | `zones/zones.ts`, `zones/paquet.ts`, `zones/cycle.ts`, `shared/world.ts`, `relief.ts`, `walker.ts` ; B443, B904 |
 
 ## Backlog (not ordered, not started)
 
