@@ -11197,3 +11197,14 @@ Huit points de relecture repris d'un coup ; décisions et budget dans `docs/deta
 - **Lenteur** : chaque boutique d'épicerie repeint les fruits de l'atlas, 13 à 26 s par essai à blanc, machine partagée.
 - **Essais** : `tsc`, `docs.mjs`, `t1050` (5 sur 5), `t1028 t995 t736 t737 t758 commerces` (157 sur 158 : le cas B1477 de `t995` a dépassé ses 60 s, machine chargée ; relancé seul, il passe, 20,7 s pour toute la commande).
 - **Non vérifié** : iPhone, bascule à 12,5 m, budget des lieux une fois posés, temps d'image.
+## T1049 : garnitures automatiques, bijoux, chaussures, opticien (30 décembre)
+
+- **Trois fichiers**, aucune ligne commune touchée, aucun métier ni lieu modifié. Limites et pièges : `docs/lieux/devantures-hd.md`, « Ajouter une garniture ».
+- **À blanc**, façades relevées de `vignon`, `malesherbes`, `mathurins`, `amsterdam`, `tronchet`, variantes 0 à 5 : 14 en bijoux, 8 en chaussures, 10 chez l'opticien. Refusées : `amcarats` et `amcordonnier` (2,36 m, sous la borne de 2,4 m de l'outil).
+- Aucune horlogerie, boutique de baskets ou de bottines libre dans ces rues : essayées en changeant le commerce de vraies façades, dans la copie seulement (`caprice` en horlogerie, `mbrogan` en baskets pour les photos).
+- **Premiers jets refusés par la sonde** : plante de l'opticien dans le mur du fond, socles qui se touchaient (montres, lunettes), objet posé dans le plateau du bureau, deux affiches de course superposées. Vu en photo : vitrines du chausseur trop vides, resserrées, une paire de plus au pied des gradins, un cadre sur le second mur.
+- **Photographiées en jeu dans une copie** : quatre bijouteries (`caprice` en horlogerie, `facettes`, `galeriedoree`, `lisandre`), quatre opticiens (`lafontaine`, `jonas`, `faubourgs`, `amnika`), quatre chausseurs (`parabotte`, `finchley`, `mroddys`, `mbrogan` en baskets), de face à 3,6 m et de biais. Leurs paquets font 17 924 à 30 012 octets.
+- **Essais** : `t1049-garnitures.test.mjs` (trois cas, 45 s ; il avait trouvé la faute du bureau). `t995` : sa liste des boutiques ôtées comptait celles que `poser` ajoute, donc rougissait à toute garniture nouvelle ; elle ne regarde plus que la fiche. Son cas B1477 a dépassé ses 60 s une fois, machine chargée, et passe seul.
+- **Faute de l'outil, `finchley`** (angle de rue en biais) : la salle est un rectangle de 5 m sur 3, le mur de l'autre rue rentre en biais (de 4,9 à 4,3 m du bord sur cette profondeur). La salle sort donc d'environ 0,6 m et se voit ouverte depuis le trottoir d'à côté. La sonde à blanc ne le voit pas. À refuser ou à tailler dans `pres_auto.py` (B1489).
+- **À juger** : `lisandre` (`bijoux`, variante impaire) prend le mur de montres ; ses bijoux ne sont qu'en vitrine.
+- **Non faits** : essais de rendu, temps d'image, vitest entier, iPhone, bascule HD à 11,5 et 12,5 m, comparaison HD ôtée (la photo gardait la HD).

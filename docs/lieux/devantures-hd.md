@@ -939,6 +939,18 @@ Un métier = un fichier `tools/lieux/commun/garnir_<métier>.py`, trouvé tout s
 - **Défauts ouverts d'une rue collée à une autre** (B1486, vus à `pepiniere`) : le mur d'un lieu voisin dans le plan même de la glace n'est pas vu par `intrus` et bouche la vitrine ; une boutique dessinée aussi par le lieu voisin garde sa devanture simple par-dessus la HD. À regarder sur photo avant de publier.
 - **Un seul commerce à plusieurs façades** (`mtgreville`, `mtgreville2`, `mtgreville3`, même enseigne) : l'outil compte trois boutiques, donc trois décors. Mettre à la main la même `variante` dans la fiche.
 - Changer une garniture refait toutes les boutiques déjà posées de ce métier : toucher aux trois premières change la rue Tronchet.
+- Piège : la sonde refuse un objet posé sur un autre déjà porté par le meuble ; le `bureau` de `bijoux` a son plateau au milieu, à ±0,15 m : poser à 0,33.
+- Piège : à la pose, l'ancien étalage de la simple reste devant la pièce si sa maille manque à `pres_coupe.entiers`. `vignon` n'y a ni `vignon-boutiques-ombre1` ni `vignon-mobilier1`, `malesherbes` ni `malesherbes-mobilier1` ni `mobilier2` : les ajouter avant d'y poser (les paquets faits à la main sont à revoir après).
+
+**Prêtes au T1049** (éprouvées à blanc sur les façades relevées, rien de posé) :
+
+| Garniture | Ce qui change d'une variante à l'autre | Limites |
+|---|---|---|
+| `bijoux` : `bijoux`, `or`, `joaillerie`, `orfevre` ; `horlogerie`, `montres` | boutique verte à niches ou claire à rayons, écran, bureau ou colonne vitrée, lustre ou suspensions, ordre des groupes ; l'horloger : montres, pendules au mur, aucun buste | `orfevre` est habillé en joaillier : le métier n'a ni couverts, ni coupes, ni plats |
+| `chaussures` : `chaussures`, `baskets`, `bottines` | cinq accords de murs et de bois (quatre pour les baskets), rayon et vitrine du genre, coin d'essayage | aucune |
+| `opticien` : `optique` | lunetier à tiroirs (paire) ou boutique claire (impaire), lunettes géantes, table ou bureau, douze groupes de vitrine | le tableau de lettres revient deux ou trois fois dans la version à tiroirs : il est peint dans le mur du métier |
+
+Un local de moins de 2,4 m reste refusé par l'outil (`amcarats`, `amcordonnier`, 2,36 m). **Boutique d'angle : à regarder depuis l'autre rue avant de poser**, la salle d'équerre sort du mur en biais (`finchley`, B1489) et la sonde ne le dit pas. Essai : `t1049-garnitures.test.mjs`, quatre façades inventées par métier, première garniture acceptée.
 
 **Épicerie, chocolatier, boulangerie, pharmacie (T1050)**
 
