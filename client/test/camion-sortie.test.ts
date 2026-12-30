@@ -36,7 +36,8 @@ function pas(i = -1, ordre: PedGo | null = null): void {
   majEntour(true); stepNpcs(); if (i >= 0) M.pedGo[i] = ordre;
   stepPeds(M.peds, [], M.DT, M.pedGo, M.world.props, M.PED_AMB, [], grimpeurs);
 }
-beforeEach(() => { for (const p of M.peds) p.wait = 0; });
+// file vidée entre les essais (T932 : un servi revient dès 30 s, le promeneur replacé pouvait y être resté)
+beforeEach(() => { for (const p of M.peds) p.wait = 0; M.crepes.line.length = 0; });
 
 describe('le camion à crêpes, dans l\'ordre du jeu', () => {
   it('jeu/pas.ts décide d\'abord (majEntour, stepNpcs), puis fait marcher', () => {
