@@ -31,6 +31,22 @@ describe('T914 : Crédit lyonnais', () => {
   });
 });
 
+describe('T940 : le Crédit lyonnais de près', () => {
+  const murs = d.mailles.filter(m => /^capucines-murs/.test(m.nom)).flatMap(m => attribut(m, 'position')).map(lieu);
+  it('chaque travée du boulevard a sa pierre appareillée et ses croisées au rez-de-chaussée, le vitrage au fond d\'un tableau de 30 cm', () => {
+    for (const [y0, y1] of [[254.5, 272.5], [286.5, 304.5]]) for (let y = y0; y < y1; y += 3.6) {
+      const q = murs.filter(p => p[1] > y && p[1] < y + 3.6 && p[0] > 17 && p[0] < 19 && p[2] > 0.45 && p[2] < 2.6);
+      expect(q.length, `pierre et vitres, y ${y}`).toBeGreaterThan(12);
+      expect(Math.max(...q.map(p => p[0])) - Math.min(...q.map(p => p[0])), `creux des fenêtres, y ${y}`).toBeGreaterThan(0.3);
+    }
+  });
+  it('au retour vers `garnier`, aucune voiture garée au nord dans les 25 derniers mètres', () => {
+    const autos = d.vie.garees.map(([X, Y]) => lieu([X, 0, -Y])).filter(([x]) => x < 0);
+    expect(autos.filter(([, y]) => y > 25).length).toBeGreaterThan(8);
+    expect(autos.filter(([, y]) => y > -5 && y < 25)).toHaveLength(0);
+  });
+});
+
 describe('T914 : Palais Berlitz', () => {
   it('quatre bandeaux de fenêtres au même pas de 3,35 m sur toute la rue', () => {
     for (const z of [6.05, 9.4, 12.75, 16.1]) for (const y of [z, z + 1.65]) for (let s = 2; s < 42; s += 7)

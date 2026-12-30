@@ -8,7 +8,7 @@ Café vietnamien (`ita26-restaurant`)
   couleurs : store gris taupe à liseré rouge, front rouge sombre, retombant rouge-orangé vif, pan beige chaud, panneaux clairs, globes orange
   forme en gros : long store incliné ; à gauche des panneaux clairs, l'entrée sombre sous le nom, un pan beige à cadres, une glace sombre
   enseigne sur la rue : aucune
-  signes distinctifs : le nom lumineux, les globes orange sous le store, les grandes lettres grises sur la pierre (illisibles : dessinées floues)
+  signes distinctifs : le nom lumineux, les globes orange sous le store ; les lettres grises de la pierre, illisibles sur les photos, ne sont pas dessinées (T940)
   nom d'origine : « Cà Phê » (OSM) ; la dernière lettre ne se lit pas sur les photos, à confirmer. « PHO » est le nom proche du jeu
 
 Restaurant italien, l'angle (`ita26-cafe`), suite du 28
@@ -47,16 +47,6 @@ def images():
     halo = g.filter(ImageFilter.GaussianBlur(0.035 * p.k)).point(lambda v: min(255, v * 2))
     p.im.paste((244, 150, 60), xy, halo); p.im.paste(LETTRE, xy, g)
     r['italiens026-nom'] = p.fini()
-    # le bandeau de pierre au-dessus du store : un rond et de grandes lettres grises floues, qui ne disent rien
-    p = Panneau(1.9, 0.38, 100, (178, 170, 156)); k = p.k; gris = (82, 80, 80)
-    p.d.ellipse([0.06 * k, 0.07 * k, 0.3 * k, 0.31 * k], outline=gris, width=round(0.05 * k))
-    x = 0.4
-    for i, lg in enumerate((0.16, 0.12, 0.17, 0.1, 0.15, 0.13, 0.16, 0.11)):
-        p.d.rectangle([x * k, 0.08 * k, (x + 0.045) * k, 0.3 * k], fill=gris)
-        for y in ((0.08, 0.17), (0.17, 0.26), (0.08, 0.26))[i % 3]: p.d.rectangle([x * k, y * k, (x + lg) * k, (y + 0.04) * k], fill=gris)
-        x += lg + 0.04
-    p.im = p.im.filter(ImageFilter.GaussianBlur(0.018 * k))
-    r['italiens026-cartouche'] = p.fini()
     return r
 
 
@@ -108,8 +98,6 @@ def cafe(F, s0, s1, H):
     for f, g, z0, z1 in ((0.69, 0.76, 0.85, 1.45), (0.79, 0.835, 1.25, 1.65)):
         a(F, X(f), X(g), z0, z1, 0.085, 'brun')
         a(F, X(f) + 0.05, X(g) - 0.05, z0 + 0.06, z1 - 0.06, 0.09, 'clair')
-    # le bandeau à grandes lettres grises, floues
-    c = X(0.5); F.mur(c - 0.95, c + 0.95, ZM + 0.14, ZM + 0.52, 0.07, 'italiens026-cartouche')
     store(F, s0 + 0.03, s1 - 0.03, 'gris', 'rouge', 2.45)
     # retombant rouge-orangé vif, au bord irrégulier
     for i, (z, l) in enumerate(((2.42, 0.13), (2.47, 0.19), (2.4, 0.11), (2.45, 0.2), (2.41, 0.14), (2.48, 0.11), (2.43, 0.12))):
@@ -119,6 +107,7 @@ def cafe(F, s0, s1, H):
     for f, z in ((0.185, 2.04), (0.82, 1.96), (0.928, 1.9)):
         globe(F, X(f), z, 0.45)
     # le nom lumineux, pendu en avant de l'entrée, sous le bord du store, un peu à droite
+    c = X(0.5)
     F.mur(c - 1.15, c + 1.15, 2.02, 2.44, 0.75, 'italiens026-nom')
 
 

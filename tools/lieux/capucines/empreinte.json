@@ -1,6 +1,6 @@
 {
  "paquet": {
-  "version": 9,
+  "version": 10,
   "constructeur": "boutiques_capucines",
   "releve": {
    "bbox": [
@@ -18,6 +18,23 @@
    "opencities": true
   },
   "style": {
+   "sans_garees": [
+    [
+     502.81,
+     906.1,
+     1.5
+    ],
+    [
+     508.45,
+     910.89,
+     1.5
+    ],
+    [
+     514.1,
+     915.68,
+     1.5
+    ]
+   ],
    "genre": "rue",
    "gorge": 10.5,
    "hauteur": 20.0,
@@ -104,7 +121,7 @@
    },
    "aire": [
     [
-     -16.0,
+     -15.75,
      -3,
      17.6,
      71
@@ -1691,5 +1708,5 @@
    }
   }
  },
- "sha256": "99fac33420c2aeda0e9b1aad82e6ae0d04879315547d16ed92bd93f35b07dfd3"
+ "sha256": "2e6571a1a5fdaab9ce45035a73bfba954f77c7377133dc50ebeade47236545a7"
 }
