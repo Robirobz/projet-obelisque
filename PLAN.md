@@ -345,7 +345,6 @@ Owner, 23 Dec: everything about multiplayer and the server deployment is for lat
 | B1325 | (T901) `havre`, `marceau`: about 1 cm between the top of the HD front (3.45) and the wall above (3.461) (computed) | todo |
 | B1385 | (T901) `bijoux` interior: plain blue panel (Pierre Cuvex) hides half the room; for `builder-interieur` | todo |
 | B1382 | (T934) Thin N in EDENNE and LAND&DONKEYS (HD): `francs='N'` | todo |
-| B1383 | (T934) Open cornice ends show sky in other places: `style.flancs` at next rebuild | todo |
 | B1383 | (T934) Open cornice ends elsewhere: `style.flancs` at next rebuild | todo |
 | B1381 | (T931) `tronchet`: doubled wood faces at the doors of the first six HD shops, to check | todo |
 | B1444 | (T962) `tronchet`: `clair` for the older wood fascias | todo |
@@ -357,3 +356,4 @@ Owner, 23 Dec: everything about multiplayer and the server deployment is for lat
 | B1260 | (T854) `opera`'s far view of rue La Fayette dates from `fayette` v16: rebuild `opera` to follow v17 (+1,808 triangles, +10 KB) and compare | todo |
 | B1460 | (T980) Dame aux pigeons : index tendu peu lisible (gant bas, à la hanche), `caracteres/pigeons.ts` | todo |
 | B1442 | (T961) `georgev`: two one-storey bumps drawn 19.5 m high, (-1600; -33) and (-1713; 28), same defect as B1399 | todo |
+| B1470 | (review of T960) `opera`: lone slice of façade, one window wide, with a roof plate beside it, near (448; 1152) up to 24 m; seen from place Diaghilev, (436; 1100) heading 50. Older than v17 | todo |

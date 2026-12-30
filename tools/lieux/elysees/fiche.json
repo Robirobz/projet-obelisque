@@ -2,7 +2,7 @@
   "//": "Champs-Élysées, avenue basse (T613, docs/details-elysees.md). Tenu à la main dans son repère : y le long de l'avenue vers l'Étoile (ouest), x vers le nord.",
   "rang": 21,
   "paquet": {
-    "version": 16,
+    "version": 17,
     "constructeur": "brouillon",
     "releve": {
       "bbox": [
@@ -868,12 +868,17 @@
           -39.9
         ]
       ],
-      "fronts_au_voisin": [
+      "sans_pignon": [
         [
-          -1068.6,
-          -45.0,
-          -1067.4,
-          -41.0
+          -1068.1,
+          -36.9
+        ]
+      ],
+      "pieds": [
+        [
+          -1173.0,
+          -43.5,
+          10.0
         ]
       ],
       "maisons_fixes": [
@@ -1059,6 +1064,14 @@
         "vus_de": [
           "rondpoint",
           "georgev"
+        ],
+        "tenus": [
+          [
+            -54.2,
+            -1.5,
+            -52.2,
+            6.0
+          ]
         ],
         "epreuve": [
           80000,
