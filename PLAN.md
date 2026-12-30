@@ -24,7 +24,7 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 | ID | Task | Status | Owner | Notes |
 |---|---|---|---|---|
 | T991 | `opera` and `fayette`: B1470 (lone façade slice), B1310 (far view doubling rue La Fayette), B1440 (rue Halévy corner over the red shop front) | doing | builder-visual | B1473, B1474 |
-| T992 | `georgev`: B1442 (two one-storey bumps drawn 19.5 m high) | doing | builder-visual | B1475, B1476 |
+| T992 | `georgev`: B1442 (two one-storey bumps drawn 19.5 m high) | review | builder-visual | v15: both bumps now one storey (roof 10.8 m), the building behind has its façade back. Whole pack compared with v14, each change explained in `docs/lieux/georgev.md`; collisions identical; +2,480 bytes, +369 triangles, 39 calls. Far view of the Champs refreshed. `elysees` and `etoile` not rebuilt: under 400 px of 518,400 from the pavement. Not run: rendering suites, frame time, iPhone. |
 | T970 | Compteur de joueurs `/stats` | review | builder | `STATS_CLE` |
 | T821 | Louvre to Notre-Dame (owner, 29 Dec): five chained places, by car along the quay, on foot from the cour Carrée | doing | orchestrator | Rows `rue:` below. `ZONES_PROTO` 18 needed, so closed online until the server is redeployed by hand |
 | T822 | `arts`: quai, pont des Arts | review | builder | v10, relecture corrigée ; `details-arts.md` |
@@ -357,5 +357,5 @@ Owner, 23 Dec: everything about multiplayer and the server deployment is for lat
 | B1261 | (T855) Same trap, not checked: `elysees`, `georgev` and `pepiniere` removed hidden faces with their own eyes only, though their neighbours see them; redo their `caches.txt` with `vus_de` | todo |
 | B1260 | (T854) `opera`'s far view of rue La Fayette dates from `fayette` v16: rebuild `opera` to follow v17 (+1,808 triangles, +10 KB) and compare | todo |
 | B1460 | (T980) Dame aux pigeons : index tendu peu lisible (gant bas, à la hanche), `caracteres/pigeons.ts` | todo |
-| B1442 | (T961) `georgev`: two one-storey bumps drawn 19.5 m high, (-1600; -33) and (-1713; 28), same defect as B1399 | doing (T992) |
+| B1442 | (T961) `georgev`: two one-storey bumps drawn 19.5 m high, (-1600; -33) and (-1713; 28), same defect as B1399 | done (T992) |
 | B1470 | (review of T960) `opera`: lone slice of façade, one window wide, with a roof plate beside it, near (448; 1152) up to 24 m; seen from place Diaghilev, (436; 1100) heading 50. Older than v17 | doing (T991) |

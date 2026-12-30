@@ -250,6 +250,7 @@ class Brouillon:
     def immeubles_pierre(self):
         FA, p, rue_ = self.FA, self.p, self.genre == 'rue'; ici_ = (lambda x, y: any(PLN.dans_boite(a, x, y) for a in self.st['aire'])) if 'aire' in self.st else (lambda x, y: p.lire(p.jouable, x, y))
         FA.pignons = self.st.get('pignons', [])
+        FA.sans_souche = [self.rl.lieu(*q) if self.rl else q for q in self.st.get('sans_souche', [])]      # T992 : [[x, y], …] du jeu : la souche à moins de 1,5 m du point n'est pas bâtie (toit bas devant les fenêtres de l'immeuble de derrière)
         FA.creux, FA.cadres = self.st.get('creux_baies', 0.27), self.st.get('cadres_rdc', False)      # T783 : profondeur des baies percées (m) ; T785 : encadrements de pierre au rez-de-chaussée, portes cochères plus larges et creuses, pas de baies de bureaux
         FA.flancs = self.st.get('flancs', False)                                   # T934 : les bouts des devantures en applique et de leurs corniches, fermés
         FA.variantes, FA.sobre, FA.recente = self.st.get('variantes', False), self.st.get('rdc_sobre', False), self.st.get('recente'); FA.rez_plat = FA.poser_rez_plat if FA.sobre == 'retours' else None; self.recents = {k for k, (c, _) in enumerate(p.immeubles) if any(dedans(c, *q) for q in self.st.get('recents', []))}      # T651 : hauts variés, rez-de-chaussée sans boutique inventée, immeubles récents
@@ -374,7 +375,7 @@ class Brouillon:
             if au_voisin(G[i]) or i in deco: continue
             # T990 : `style.pieds` [[x, y, z], …], milieu d'un front (à 2 m près) qui monte derrière un toit bas : mur nu jusqu'à l'étage qui commence à z ou plus haut
             FA.pied = next((z_ for x_, y_, z_ in self.st.get('pieds', []) if math.dist((x_, y_), j((x0 + x1) / 2, (y0 + y1) / 2)) < 2.0), 0.0)
-            FA.vitrines = sorted(v for b in self.commerces for v in b.sur(*G[i][:6]))      # T553 : les commerces de la fiche sur ce front ; T569 : ceux de l'est, sur leur propre feuille
+            FA.vitrines = [] if FA.pied else sorted(v for b in self.commerces for v in b.sur(*G[i][:6]))      # T992 : ni commerce derrière un toit bas (celui du corps bas y venait une seconde fois) ; T553 : les commerces de la fiche sur ce front ; T569 : ceux de l'est, sur leur propre feuille
             FA.coin = bool(self.BO and self.BO.sur(*G[i][:6]))                         # T570 : un pan coupé de moins de 7 m à commerce est un vrai front (`Maisons.rangee`)
             toit = max(3.4, self.p.epaisseur(x0, y0, x1, y1, nx, ny)) if M else self.fonds_p[i] if i in self.fonds_e else 3.4; L = math.dist((x0, y0), (x1, y1)); coupe = lambda pt: int(any(j != i and k[6] != 'N' and genre != 'N' and k[4] * nx + k[5] * ny < 0.9 and min(math.dist(pt, k[:2]), math.dist(pt, k[2:4])) < 1.2 for j, k in enumerate(G)))
             if i in self.fronts:
