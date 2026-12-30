@@ -28,6 +28,7 @@ Pour un agent qui pose ou reprend une devanture : chaque métier ci-dessous a so
 Largeurs : « 2,4 à 14 m » est la plage des façades relevées et essayées à blanc (sonde), hors de laquelle l'outil refuse. **S'en servir**, depuis la racine du dépôt :
 
 ```
+python3 tools/lieux/lieu.py <lieu> --releve                     # une fois : relève les façades du lieu
 python3 tools/lieux/commun/pres_auto.py <lieu>                   # dit quel métier irait à chaque boutique, et les refus ; n'écrit rien
 python3 tools/lieux/commun/pres_auto.py <lieu> --poser <clé> …   # inscrit ces boutiques dans la fiche (sans clé : toutes les possibles)
 python3 tools/lieux/commun/pres_auto.py <lieu> --batir           # bâtit leurs paquets et refait la coupe du lieu
