@@ -9,10 +9,10 @@
 // T364 : `--court` ne garde que cinq vues, sans la nuit ; `--vue x,y,cap` remplace les vues par les siennes (planche <nom>-vues.jpg).
 import fs from 'node:fs';
 import http from 'node:http';
-import os from 'node:os';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { lancer } from '../navigateur.mjs';
+import { messageEchec } from './noms.mjs';
 import { horloge, voile } from './voile.mjs';
 
 /** Les vues : [nom, x, y, cap]. Chaque pose est la case atteinte la plus proche du point voulu (profondeur, travers). */
@@ -47,21 +47,6 @@ const COURT = ['porte, de la place', 'axe, 15 %', 'axe, 50 %', 'fond', 'regard v
 const FENETRE = { width: 844, height: 390 }, PETITE = { width: 104, height: 48 };
 /** Délai d'une attente (s) : le départ prend 20 à 110 s sur une machine libre, plus de 180 s à quatre dessinateurs. */
 const DELAI = 600;
-
-/** T1041 : ce qu'un dessinateur lit quand la capture échoue. `charge` : la file d'attente des processeurs, sur `coeurs`. */
-export function messageEchec({ etape, secondes, raison, page = '', erreurs = [], prises = [], charge = os.loadavg()[0], coeurs = os.cpus().length }) {
-  const lente = /Timeout|exceeded|délai/i.test(raison), chargee = charge > coeurs * 1.5;
-  const faire = erreurs.length ? 'le jeu a une erreur : la corriger, relancer ne sert à rien'
-    : /crash|closed/i.test(raison) ? 'la page a été coupée, souvent faute de mémoire : relancer seul, sans autre capture en cours'
-      : lente && chargee ? 'la machine est surchargée : attendre que les autres captures finissent, puis relancer la même commande'
-        : lente ? 'machine libre et page bloquée : relancer une fois ; si cela recommence, le paquet ou le jeu est en cause'
-          : 'lire la raison ci-dessus';
-  return [`ÉCHEC de la capture, étape « ${etape} », après ${secondes} s : ${raison.split('\n')[0]}`,
-    `  machine : charge ${charge.toFixed(1)} pour ${coeurs} cœurs${page ? ` ; chargement : ${page}` : ''}`,
-    ...(erreurs.length ? [`  erreurs de page : ${erreurs.slice(0, 3).join(' | ')}`] : []),
-    ...(prises.length ? [`  vues déjà prises, gardées : ${prises.join(', ')}`] : []),
-    `  à faire : ${faire}`].join('\n');
-}
 
 /** T720b : `fermees` ([nom, x, y, cap en radians]) : vues prises avant d'ouvrir le dernier lieu de `chemin`, par sa porte `porte` si ce n'est pas celle du catalogue ;
  *  un quatrième champ d'une vue libre est son nom ; `seuls` : le catalogue

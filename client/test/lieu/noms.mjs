@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 
 // T506 : les lieux demandés à `check.mjs --lieu a b` (ou `--lieu=a,b`, plusieurs fois). Un seul était contrôlé, sans le dire.
@@ -29,4 +30,19 @@ export function optionsImages(argv) {
 export function sansServeur(serveur = path.resolve(import.meta.dirname, '../../../server')) {
   if (fs.existsSync(path.join(serveur, 'node_modules/ws/package.json'))) return null;
   return `ÉCHEC avant de commencer : la bibliothèque « ws » du serveur manque, l'essai « relais » tomberait.\n  à faire (quelques secondes) : npm ci --prefix ../server   puis relancer la même commande\n  une devanture seule n'en a pas besoin : npm run check -- --devanture <lieu>`;
+}
+
+/** T1041 : ce qu'un dessinateur lit quand la capture échoue. `charge` : la file d'attente des processeurs, sur `coeurs`. */
+export function messageEchec({ etape, secondes, raison, page = '', erreurs = [], prises = [], charge = os.loadavg()[0], coeurs = os.cpus().length }) {
+  const lente = /Timeout|exceeded|délai/i.test(raison), chargee = charge > coeurs * 1.5;
+  const faire = erreurs.length ? 'le jeu a une erreur : la corriger, relancer ne sert à rien'
+    : /crash|closed/i.test(raison) ? 'la page a été coupée, souvent faute de mémoire : relancer seul, sans autre capture en cours'
+      : lente && chargee ? 'la machine est surchargée : attendre que les autres captures finissent, puis relancer la même commande'
+        : lente ? 'machine libre et page bloquée : relancer une fois ; si cela recommence, le paquet ou le jeu est en cause'
+          : 'lire la raison ci-dessus';
+  return [`ÉCHEC de la capture, étape « ${etape} », après ${secondes} s : ${raison.split('\n')[0]}`,
+    `  machine : charge ${charge.toFixed(1)} pour ${coeurs} cœurs${page ? ` ; chargement : ${page}` : ''}`,
+    ...(erreurs.length ? [`  erreurs de page : ${erreurs.slice(0, 3).join(' | ')}`] : []),
+    ...(prises.length ? [`  vues déjà prises, gardées : ${prises.join(', ')}`] : []),
+    `  à faire : ${faire}`].join('\n');
 }
