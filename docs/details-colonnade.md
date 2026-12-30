@@ -1,12 +1,12 @@
 # La Colonnade et la place du Louvre (`colonnade`, T823)
 
-Relevé du 29 décembre 2026. Raccordée à `carree` (étape 7, paquet v9), étapes 1 à 7 faites ( palais, église et mairie, arbres, grille et mobilier, horizon sud, arcs-boutants, barrières des pelouses). `[O]` mesuré sur OpenStreetMap, `[P]` vu sur photo, `[S]` supposé, non vérifié.
+Relevé du 29 décembre 2026. Raccordée à `carree` (étape 7, paquet v10), étapes 1 à 7 faites (palais, église et mairie, arbres, grille et mobilier, horizon sud, arcs-boutants, barrières des pelouses). `[O]` mesuré sur OpenStreetMap, `[P]` vu sur photo, `[S]` supposé, non vérifié.
 
 ## Repère et ouvertures
 
 - Repère local de la fiche : origine jeu (1541,5 ; 53), axe nord local à 6,76° ; u vers l'est local, v vers le nord. Cadre du relevé : x 1455 à 1680, y -80 à 175.
 - Porte vers `carree` : (1464,6 ; 53,19), normale (0,99305 ; 0,11771). Avancée de 1,6 m vers l'est depuis (1463 ; 53) : l'aire de `carree` finit vers x 1464,9.
-- Raccordée depuis l'étape 7 (paquet v9) : `parent` `carree`, `porte` -2, `barriere` de 4,6 m, `carrefour` croisés avec `carree`. La vraie porte est à 146 m de la porte ouest de `carree` : les deux se chargent ensemble, trois lieux au plus en mémoire.
+- Raccordée depuis l'étape 7 (paquet v10) : `parent` `carree`, `porte` -2, `barriere` de 4,6 m, `carrefour` croisés avec `carree`. La vraie porte est à 146 m de la porte ouest de `carree` : les deux se chargent ensemble, trois lieux au plus en mémoire.
 - Ouverture sud proposée, non posée : (1549,1 ; -36,4), normale (0,118 ; -0,993), rue de l'Amiral-de-Coligny sur le quai du Louvre ; x > 1500, elle mène à `pontneuf`.
 
 ## Dimensions
@@ -143,6 +143,8 @@ Boutiques (le 6, rue de l'Amiral-de-Coligny est fait), trémie du parking (B1294
 - **Doublures** : `loin-colonnade-*` dans le paquet de `carree` (`colonnade_au_loin`), `repli-*` de la cour dans celui de `colonnade` (`cour_au_loin`). Sans les pièces qu'on ne voit pas par la voûte : avec elles, `carree` passait à 102 % des appels.
 - **Murs `-fond`** derrière la voûte : sans eux on voyait le ciel par les murs que la caméra ouvre.
 - Le mur `loin-carree-carree` de `louvre` tombe dans la voûte, mais part quand `carree` est montré : cas noté dans `t715-murs` (12 points).
-- Budgets de `npm run raccord` : `carree` octets 77 %, triangles 88 %, appels 93 %, textures 96 % ; `colonnade` 78, 82, 85 et 97 %. Paquets : 1 611 524 et 1 634 484 octets.
+- Budgets de `npm run raccord` : `carree` octets 77 %, triangles 88 %, appels 93 %, textures 96 % ; `colonnade` 78, 82, 85 et 97 %. Paquets : 1 611 220 et 1 634 488 octets.
 - Essai : `client/test/t823-raccord.test.mjs`, deux (sol sans trou, doublon ni marche ; voûte dégagée et fermée sur les côtés).
-- Limites : le mur lointain de la cour vu du `louvre` montre encore la grille est fermée ; l'ouverture d'un lieu par l'autre n'est pas jugée par l'outil (déjà ouverts au départ) ; temps par image non mesuré ; coin noir au-dessus du passage côté cour, d'avant l'étape (B1300).
+- Limites : l'ouverture d'un lieu par l'autre n'est pas jugée par l'outil (déjà ouverts au départ) ; temps par image non mesuré.
+- **Coin noir** au-dessus du passage, côté cour (B1300, corrigé) : le mur d'où part la voûte va jusqu'à 2,42 m de l'axe et son image de pierre était calée sur 2 m ; à droite il lisait donc 10 % au-delà de son morceau d'atlas, là où l'atlas est noir. Image calée sur 2,6 m, et `Front.brut` refuse désormais, à la construction, une face qui sort de son morceau de plus de 4 %.
+- **Colonnes coupées en pointes** sous la voûte : ce n'était pas le plan proche. La caméra se plaçait entre les colonnes, leurs solides remplissaient l'image, le décor s'ouvrait (`devant.ts`) et tout était coupé net à la profondeur du joueur, en biais puisqu'elle regarde vers le bas. Les piles, murs et colonnes des quatre passages portent la marque `zone-pile`, qui tient la caméra (`TAGS_MUR`, `client/src/zones/camera-mur.ts`). Au banc, 2 232 poses du passage : décor ouvert de 51,7 % à 0, caméra dans un solide de 8,3 % à 0. Essai : `client/test/t823-voisins.test.mjs`.

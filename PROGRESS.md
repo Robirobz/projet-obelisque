@@ -9783,6 +9783,15 @@ Relevé, portes, dimensions et reste à dessiner : `docs/details-orfevres.md`. L
 - **Surcoût de la première planche** : B1332 (le numéro B1310 annoncé est pris par T890, sur une autre branche).
 - **Pas mesuré** : temps par image, iPhone, suites de rendu, vitest entier.
 
+### T826, étape 5 : arbres et vie (v8, 30 déc. 2026)
+
+- **Arbres** : copies du modèle du hub (`fleuve.arbres`, 6 lots) au lieu du kit platane ; 137 dans le paquet, dont 33 tilleuls (largeur 0,78) et 12 cerisiers (1,22, teinte plus claire). Terre stabilisée sous les rangs du parvis (`terres`).
+- **Buis, bancs, gens** (`commun/vie_notredame.py`) : massifs pleins en tuile de feuilles ajourée, lumière cuite aux sommets ; 8 blocs de pierre et 15 bancs à dossier ; file de 11 rangs sur 2, groupes, curieux. `gens` se pose dans une copie de `self.st` : écrit dans la fiche chargée, il passait dans l'empreinte et `lieux.test` tombait.
+- **Coût**, v7 puis v8 (`lieu.mjs`, au pire) : triangles 54 316 puis 52 904 ; appels 25 puis 30 ; octets 1 640 296 puis 1 592 860 ; textures 21,1 puis 20,7 Mio.
+- **Essais** : `t826-arbres` (6 cas ; 5 échouent sur le paquet v7).
+- **Piège de capture** : juste après une téléportation, les passants manquent à l'image ; prendre d'abord la vue opposée au même point.
+- **Pas mesuré** : temps par image, iPhone, suites de rendu, vitest entier.
+
 ## T823 : `colonnade`, étape 1, volumes, lumière et sol (29 décembre)
 
 - Constructeur `commun/colonnade.py` sur `Brouillon` : faces rangées en trois lumières (soleil, ombre, creux) d'après le soleil du lieu et les ombres portées ; façade est entièrement à l'ombre l'après-midi, d'où des gains chauds. Un dessus de pierre à l'ombre prend la normale du mur : sinon il vire au bleu du ciel.
@@ -10409,3 +10418,33 @@ Essais : `client/test/t788-traversee.test.mjs` (échoue avec le paquet v7 pour l
 - **Pierre** : `facade_dauphine.pierre_rez` repeint les cases `z_refend` et `z_enduit` pour ce lieu seul, puis rend les teintes d'origine, que `orfevres` partage. Premier ton trop jaune au soleil sur le pavillon, adouci.
 - Vues avant et après : `lieu.mjs --vue`, six poses ; appels 41 à 48 contre 40 à 47 ; triangles 76 092 à 95 129 contre 75 914 à 94 951. Sur la dernière prise, le pavillon est sous l'ombre d'un nuage du jeu (vérifié : d'une prise à l'autre, seule la feuille des devantures a changé dans le paquet).
 - Non fait : tests de rendu, temps d'image, vitest entier, iPhone.
+
+## T825 : `orfevres`, étape 4, assemblage des boutiques (30 décembre)
+
+- `palais_003`, `palais_005`, `palais_015` et `marche_neuf_006` entrent dans le paquet v6 ; seul lettrage et teintes repris, le 6 n'est pas touché.
+- Budgets au pire, avant puis après : triangles 43 967 / 44 067, appels 25 / 27, octets 1 120 828 / 1 236 692, textures 13,9 / 17,3 Mio. Poids propre du 6 : 22 160 octets (1 214 532 sans, 1 236 692 avec).
+- 3 : store du bas prolongé jusqu'à la tente d'angle, nom fin sur le lambrequin rose (150 texels/m), glace en dégradé. Bosc : cadres et nom assourdis ; ses deux lignes du haut, illisibles sur photo, portent des mots supposés.
+- Piège : une anglaise de 0,17 m sur 23 lettres ne se lit pas à 8 m ; deux mots de moins et 0,20 m. Un bordeaux (138, 36, 36) sort prune à l'écran : il faut (156, 58, 38) ; un bois presque noir sort bleu nuit : (54, 40, 20).
+- Non fait : tests de rendu, temps d'image, vitest entier, iPhone.
+## T823 : `colonnade`, étape 7, voisins, catalogue et docs (30 décembre)
+
+- **Voisins** : `louvre` v12 → v13, rebâti avec la cour Carrée d'aujourd'hui. Quatre éléments changent sur 75 : `loin-carree-carree` (337 → 333 triangles, plus de grille fermée), `loin-carree-sol`, leur atlas, et dans l'atlas `palais` l'image du fond de la cour. Sa voûte est, ouverte, y devenait noire (rayons perdus) : `passage_horloge.py` y met la place au soleil. `caches.txt` recalculé (770 triangles jamais vus sur 43 060) : identique. `galerie` et `arts` non rebâtis.
+- **Coin noir** : le mur autour de la voûte lisait l'atlas 10 % hors du morceau « pierre », sur le noir. `cour_carree.py` refuse maintenant toute lecture hors du morceau.
+- **Colonnes coupées** : pas le plan de coupe proche. La caméra se tenait entre les colonnes, le décor s'ouvrait devant elle (`devant.ts`). Piles marquées `zone-pile`, qui arrêtent la caméra (`camera-mur.ts`) : sur 2 232 poses du passage, décor ouvert 51,7 % → 0, caméra dans une pile 8,3 % → 0. Essai `t823-voisins.test.mjs`, avec son témoin.
+- **Paquets** : `carree` v7 1 611 220 octets, `colonnade` v10 1 634 488, `louvre` v13 1 918 428 (v12 : 1 919 344). Budgets inchangés.
+- **Carte** : le nom « Colonnade » (1500 ; 70) tombait hors de l'aire, déplacé sur l'axe du passage (1494 ; 57).
+- **Catalogue** : 38 lieux en jeu, 51 fiches moins 13 `HORS_JEU`. `t715-murs` : le cas connu `louvre > colonnade` a disparu, retiré de la liste.
+- `t499-chaine` : 5 délais de 60 s dépassés sous une charge de 30, 13 essais bons sur 13 relancé seul avec un délai plus long.
+- Non vérifié : iPhone, temps d'image, nuit, neige, jeu en ligne ; aucune suite de rendu, pas de vitest entier.
+## T930 : la foire des Tuileries redessinée (29 déc.)
+
+Demande : « améliore les graphismes de la fête foraine, que ça ressemble à une vraie fête foraine et pas à un truc de pixels moche », sans toucher à la logique.
+
+- **Dessin.** `decor/foire.ts` n'assemble plus que des morceaux : `foire-fixe.ts` (voie, gare, bassin, piste, pied de roue, tunnel, stands, arche, guirlandes, lueurs), `foire-mobile.ts` (roue, nacelles, wagons, dragon de tête, mannequins, autos, monstres, gerbe), `foire-moule.ts` (`Moule`, laque, ampoules, `paliers`, `FETE`), `foire-atlas.ts` (planche peinte 2048 × 1024), `foire-lettres.ts` (alphabet de cirque). `foire-geo.ts` garde `Tas` pour le train et les montures, sans ses ampoules ni sa police.
+- **Solides ajoutés** (`solidesFoire`) : stands, arche, mâts, rochers du bassin, poteaux du fond de la gare, gencives et arche du tunnel. Voie, manèges, commandes, durées et réseau inchangés.
+- **Triangles par l'index.** Première version à 499 000 sur la gueule. Remèdes : parts d'index (ombre, toujours, menus détails, loin), pièces fines sans ombre, facettes réduites. Les pièces qu'on voit toujours de près en manège (voie, nacelles) ne gagnent rien aux paliers : là, seules les facettes comptent.
+- **Coût, de jour, avant → après** (appels / triangles, rendu logiciel) : allée 54/152 635 → 60/184 023 ; roue 44/131 613 → 48/149 975 ; autos 43/127 620 → 48/176 382 ; gare 45/129 102 → 51/154 445 ; tunnel 43/120 145 → 49/141 167 ; est 110/246 960 → 117/276 622 ; stands 45/120 659 → 50/158 783 ; gueule 111/268 447 → 119/298 589. Tours complets : roue 112/315 185 → 113/343 928 ; autos 68/155 177 → 72/215 198 ; grand huit 110/312 014 → 120/348 638.
+- **Programmes** : 131 → 137. Les deux jumeaux de `foire-laque` naissent dans la seconde qui suit l'ouverture, à pied, sans monter ; aucun ne naît à l'embarquement ensuite.
+- **Page** : 4721884 → 4788255 octets, même base.
+- **Test** : `test/foire-dessin.test.ts`. Il a trouvé des poteaux de gare, des rochers et la gueule sans solide, et le crâne et les tours qui dépassaient dans le tunnel noir.
+- **Non mesuré** : temps d'image, iPhone. Suites de rendu non lancées.

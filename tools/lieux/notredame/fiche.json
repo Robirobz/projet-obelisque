@@ -1,12 +1,12 @@
 {
   "//": {
-    "etat": "T826, hors jeu : volumes, lumière et sol, cathédrale sculptée, bord sud (parapet, petit bras, rive gauche, Charlemagne, point zéro), façades, devantures ordinaires et quatre vraies (v7) ; restent arbres, douze boutiques, raccord (docs/details-notredame.md)",
+    "etat": "T826, hors jeu : volumes, lumière et sol, cathédrale sculptée, bord sud (parapet, petit bras, rive gauche, Charlemagne, point zéro), façades, devantures ordinaires et quatre vraies, arbres du relevé, buis, bancs et gens du parvis (v8) ; restent douze boutiques, raccord (docs/details-notredame.md)",
     "porte": "bout est du quai du Marché-Neuf, au milieu de la chaussée : celle d'`orfevres`, (2270 ; -360,4), n (0,999 ; -0,034), 3 m de recouvrement. Sans `parent` tant qu'`orfevres` n'est pas en jeu",
     "cadre": "y0 -402 ; au-delà, le petit bras et la rive gauche sont dessinés par style.fleuve et style.fonds"
   },
   "rang": 64,
   "paquet": {
-    "version": 7,
+    "version": 8,
     "constructeur": "notredame",
     "releve": {
       "bbox": [
@@ -634,6 +634,99 @@
       ],
       "fleuve": {
         "bati": true,
+        "arbres": {
+          "x": [
+            0,
+            0
+          ],
+          "pleins": 1,
+          "lots": [
+            {
+              "x": [
+                2296,
+                2420
+              ],
+              "y": [
+                -348,
+                -290
+              ],
+              "echelles": [
+                0.75,
+                1.35
+              ]
+            },
+            {
+              "x": [
+                2262,
+                2420
+              ],
+              "y": [
+                -400,
+                -365
+              ],
+              "echelles": [
+                0.7,
+                1.45
+              ]
+            },
+            {
+              "x": [
+                2420,
+                2435
+              ],
+              "y": [
+                -288,
+                -228
+              ],
+              "echelles": [
+                0.72,
+                0.9
+              ]
+            },
+            {
+              "x": [
+                2440,
+                2490
+              ],
+              "y": [
+                -294,
+                -286
+              ],
+              "echelles": [
+                0.72,
+                0.8
+              ]
+            },
+            {
+              "x": [
+                2470,
+                2592
+              ],
+              "y": [
+                -400,
+                -380
+              ],
+              "echelles": [
+                0.6,
+                0.9
+              ]
+            },
+            {
+              "x": [
+                2592,
+                2645
+              ],
+              "y": [
+                -380,
+                -300
+              ],
+              "echelles": [
+                0.8,
+                1.4
+              ]
+            }
+          ]
+        },
         "terre": {
           "bord": [
             [

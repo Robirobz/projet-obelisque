@@ -1,4 +1,4 @@
-# Orfèvres : de la sortie du Pont Neuf au parvis (T825, étapes 1 à 3 faites)
+# Orfèvres : de la sortie du Pont Neuf au parvis (T825, étapes 1 à 4 faites)
 
 29 déc. 2026. Lieu `orfevres`, `horsJeu` : ni `parent` (`pontneuf` sans fiche) ni barrière. Repère du jeu en mètres (obélisque, x est, y nord, tourné de 25,8°). « OSM » : OpenStreetMap ; « Ville » : données de la Ville de Paris ; « (s) » : supposé ; le reste mesuré sur ces données.
 
@@ -55,6 +55,12 @@ Pierre #736a5c, pavillon gris #626157, toit de la chapelle #808483, flèche #5c6
 - Supposé (s) : largeur et saillie des contreforts, dessin des remplages et des verrières, taille des statues, tout le décor des piliers et des volutes de la grille (aucune cote).
 - Faible : verrières sombres (vues à l'ombre, sans reflet), statues et crochets en découpes plates, flèche fine de loin (165 m), pignons nus des ailes du Palais visibles à côté de la chapelle.
 - Corrigé au passage : les souches des petits côtés du Palais, posées au-delà du bout du mur, flottaient devant la flèche.
+
+## État après l'étape 4 (boutiques, paquet v6)
+- Quatre fichiers de `tools/lieux/commun/numeros/`, assemblés en une fois : `palais_003.py` (Les Deux Palais, Maison Bosc), `palais_005.py` (L'Annexe, tabac au rideau baissé), `palais_015.py` (Stratto, Le Soleil d'or sur le boulevard et le quai), `marche_neuf_006.py` (Souvenir's Factory . Paris). Relief compté une seule fois (B1326).
+- Budgets au pire : 44 067 triangles, 27 appels, 1 236 692 octets, 17,3 Mio de textures (avant : 43 967, 25, 1 120 828, 13,9). Le 6, quai du Marché-Neuf compte pour 22 160 de ces octets (paquet bâti sans lui, puis avec).
+- **À confirmer** : numéro de Stratto (11 ou 15) ; largeur de la devanture et des lettres du Soleil d'or côté quai (photo de 2022) ; numéro de Maison Bosc ; ses deux lignes du haut, illisibles sur les photos (« Costumes Robes », « sur mesure » : mots supposés) ; tabac du 5, fermé au registre en mai 2026 ; nom du 6, lu sur une photo d'avril 2025.
+- Faible : à 8 m, « Les Deux Palais » et les lignes de Bosc restent fins et un peu flous ; vitrines peintes à plat ; ni terrasses ni tables.
 
 ## À dessiner à la main (vu du brouillon ; 1 à 5 faits, 6 en volume)
 1. Parapet, mur de quai, eau, berge : `tools/lieux/commun/quais.py` (matières `t111-quai`, `t38-seine`, candélabres, bouquinistes).

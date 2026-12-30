@@ -367,7 +367,7 @@ from unittest.mock import MagicMock
 import numeros.palais_003 as N
 N.aplat = MagicMock()
 images, r = N.images(), {}
-for cle, l, nom in (('palais-6', 4.8, 'palais003-guerite'), ('palais-7', 3.2, 'palais003-nom')):
+for cle, l, nom in (('palais-6', 4.8, 'palais003-enseigne'), ('palais-7', 3.2, 'palais003-nom')):
     F = MagicMock(); F.t, F.n = (1.0, 0.0), (0.0, -1.0); F.q = lambda s, d, z: (s, d, z); F.R.uv.side_effect = lambda n, u0, u1, v0, v1: (u0, u1, v0, v1)
     N.FACADES[cle](F, 10.0, 10.0 + l, 3.45)
     r[cle] = dict(l=l, noms=[c.args[:4] for c in F.mur.call_args_list if c.args[5] == nom], px=images[nom][0].shape[1::-1], loin=cle in N.LOIN)
@@ -377,9 +377,46 @@ print(json.dumps(r))`;
     for (const { l, noms, px: [w, h], loin } of Object.values(lu(python(code, outils)))) {
       expect(loin).toBe(true); expect(noms.length).toBe(1);
       const [a, b, z0, z1] = noms[0];
-      // La guérite du café dépasse du tronçon de 0,72 m au plus.
+      // Le café dépasse du tronçon de 0,7 m de chaque côté.
       expect(a).toBeGreaterThanOrEqual(10 - 0.7); expect(b).toBeLessThanOrEqual(10 + l + 0.75); expect(z0).toBeGreaterThan(1.9);
       expect(w / (b - a)).toBeGreaterThan(80); expect((w / (b - a)) / (h / (z1 - z0))).toBeCloseTo(1, 1);
+    }
+  });
+});
+
+// T825 : le 5, boulevard du Palais (`numeros/palais_005.py`) : « L'ANNEXE » non étiré et net ; carotte et oriflamme à l'endroit des deux côtés.
+describe.skipIf(!present)('les deux devantures du 5, boulevard du Palais (T825)', () => {
+const code = `
+import json, sys
+sys.path[:0] = [sys.argv[1] + '/commun', sys.argv[1] + '/../map']
+from unittest.mock import MagicMock
+import numeros.palais_005 as N
+N.aplat = MagicMock()
+images, r = N.images(), {}
+for cle, nom in (('palais-9', 'palais005-annexe'), ('palais-8', 'palais005-rideau')):
+    F = MagicMock(); F.t, F.jour = (1.0, 0.0), (0.0, -1.0); F.q = lambda s, d, z: (s, d, z); F.R.uv.side_effect = lambda n, u0, u1, v0, v1: (u0, u1, v0, v1)
+    N.FACADES[cle](F, 10.0, 13.2, 3.45)
+    cotes = [dict(vers=c.args[2][0], p=c.args[1], uv=c.kwargs['uv']) for c in F.E._verser.call_args_list if len({p[0] for p in c.args[1]}) == 1]
+    r[cle] = dict(noms=[c.args[:4] for c in F.mur.call_args_list if c.args[5] == nom], px=images[nom][0].shape[1::-1], cotes=cotes, loin=cle in N.LOIN)
+print(json.dumps(r))`;
+const lancer = () => lu(python(code, outils));
+
+  it('le nom et le rideau tiennent dans leur boutique, sans étirement, à 80 texels par mètre au moins pour le nom, 60 pour le rideau', () => {
+    for (const [cle, { noms, px: [w, h], loin }] of Object.entries(lancer())) {
+      expect(loin).toBe(true); expect(noms.length).toBe(1);
+      const [a, b, z0, z1] = noms[0];
+      // le restaurant déborde de 0,7 m de chaque côté de son jour
+      expect(a).toBeGreaterThanOrEqual(9.3 - 1e-9); expect(b).toBeLessThanOrEqual(13.9 + 1e-9);
+      expect(w / (b - a)).toBeGreaterThanOrEqual(cle === 'palais-9' ? 80 : 59.9); expect((w / (b - a)) / (h / (z1 - z0))).toBeCloseTo(1, 1);
+    }
+  });
+  it('les enseignes en drapeau se lisent à l’endroit de leurs deux côtés', () => {
+    // les consoles sont d'une teinte unie (coin 0,3 à 0,7 de la plaque) : seules la carotte et l'oriflamme portent des mots
+    const cotes = lancer()['palais-8'].cotes.filter(c => !c.uv.every(([u]) => Math.abs(Math.abs(u - 0.5) - 0.2) < 1e-9));
+    expect(cotes.length).toBe(8);
+    for (const { vers, p, uv } of cotes) {
+      // qui regarde la face tournée vers +s a la rue à sa gauche : u décroît quand on s'éloigne du mur ; l'inverse de l'autre côté
+      for (let i = 0; i < p.length; i++) for (let j = i + 1; j < p.length; j++) expect((p[j][1] - p[i][1]) * (uv[j][0] - uv[i][0]) * vers).toBeLessThanOrEqual(1e-9);
     }
   });
 });
@@ -398,21 +435,25 @@ for cle in N.FACADES:
     N.FACADES[cle](F, s0, s0 + 3.2, 3.45)
     for n, v in zip(F.R.uv.call_args_list, F.E._verser.call_args_list):
         nom, P, uv = n.args[0][10:], v.args[1], v.kwargs['uv']
-        if nom in ('stratto', 'service', 'nom', 'aperitivo', 'angle', 'quai', 'pizze', 'pasta'):
+        if nom in ('stratto', 'service', 'nom', 'aperitivo', 'angle', 'quai', 'pizze', 'pasta', 'trattoria', 'frange'):
             h, w = images['palais015-' + nom][0].shape[:2]
             r['plaques'][nom] = dict(s=[P[0][0], P[1][0]], z=[P[0][2], P[3][2]], uv=uv, travee=[s0, s0 + 3.2, F.L], texels=[w / math.dist(P[0], P[1]), h / math.dist(P[0], P[3])])
 print(json.dumps(r))`;
 
-  it('les huit inscriptions se lisent à l\'endroit, sur leur devanture, nettes (80 texels par mètre) et sans étirement', () => {
+  it('les dix inscriptions se lisent à l\'endroit, sur leur devanture, nettes (80 texels par mètre) et sans étirement', () => {
     const { loin, plaques } = lu(python(code, outils));
     expect(loin).toBe(true);
-    expect(Object.keys(plaques).sort()).toEqual(['angle', 'aperitivo', 'nom', 'pasta', 'pizze', 'quai', 'service', 'stratto']);
+    expect(Object.keys(plaques).sort()).toEqual(['angle', 'aperitivo', 'frange', 'nom', 'pasta', 'pizze', 'quai', 'service', 'stratto', 'trattoria']);
     for (const [nom, { s, z, uv, travee: [s0, s1, L], texels: [h, v] }] of Object.entries(plaques)) {
       expect(s[1], nom).toBeGreaterThan(s[0]); expect(z[1], nom).toBeGreaterThan(z[0]);
       expect(uv[1][0], nom).toBeGreaterThan(uv[0][0]); expect(uv[3][1], nom).toBeGreaterThan(uv[0][1]);
       // Le nom du quai court sur les deux travées ; les autres restent sur la leur, à l'auvent près.
-      expect(s[0], nom).toBeGreaterThanOrEqual(nom === 'quai' ? 0 : s0 - 0.8); expect(s[1], nom).toBeLessThanOrEqual(nom === 'quai' ? s0 + 8.6 : Math.max(s1 + 0.8, L));
+      expect(s[0], nom).toBeGreaterThanOrEqual(['quai', 'pizze', 'pasta', 'trattoria', 'frange'].includes(nom) ? 0 : s0 - 0.8); expect(s[1], nom).toBeLessThanOrEqual(['quai', 'pizze', 'pasta', 'trattoria', 'frange'].includes(nom) ? s0 + 8.6 : Math.max(s1 + 0.8, L));
       expect(Math.min(h, v), nom).toBeGreaterThanOrEqual(80); expect(h / v, nom).toBeGreaterThan(0.8); expect(h / v, nom).toBeLessThan(1.25);
     }
+    // Sur le quai (photo) : PIZZE contre le bord gauche, PASTA un peu avant le milieu, TRATTORIA rentré depuis le bord droit.
+    const { pizze, pasta, trattoria } = plaques, droite = pizze.travee[0] + 8.55, milieu = (pasta.s[0] + pasta.s[1]) / 2 / droite;
+    expect(pizze.s[0]).toBeLessThan(0.2); expect(milieu).toBeGreaterThan(0.38); expect(milieu).toBeLessThan(0.48);
+    expect(droite - trattoria.s[1]).toBeGreaterThan(0.8); expect(trattoria.s[0]).toBeGreaterThan(pasta.s[1] + 0.5);
   });
 });
