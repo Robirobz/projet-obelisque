@@ -31,6 +31,7 @@ import {
   type EtatMarcheRame,
   type GareTrain,
 } from '@shared/train';
+import { hypot } from '@shared/maths';
 import { poserRonds, type SolidShape } from '@shared/world';
 import { zoneOuverte } from '@shared/zones';
 import { ambianceRame, bipPortes, croisementTrain, glissePortes, tractionTrain } from '../audio-train';
@@ -529,7 +530,7 @@ export function poseTrain(o: Pose): void {
   W_POSE.makeRotationY(h).setPosition(p.x, zPlancher, -p.y);
   o.wagon = W_POSE;
   o.assise = 0;
-  o.speed = Math.hypot(marcheBord.vx, marcheBord.vy);
+  o.speed = hypot(marcheBord.vx, marcheBord.vy);
   o.tilt = 0;
   o.near = true;
   o.bras = 0;

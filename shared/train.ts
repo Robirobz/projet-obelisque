@@ -1,5 +1,6 @@
 // Rame banlieue visitable à pied et trajet cadencé Saint-Lazare ↔ Pont-Cardinet (PR 2 & PR 3).
 // Géométrie locale, solides fixes/mobiles, aire marchable, cinématique douce et cycle horaire déterministe partagé.
+import { atan2, hypot } from './maths';
 import type { BoxShape, SolidShape } from './world';
 
 export interface RepereGare {
@@ -183,19 +184,19 @@ export interface EtatMarcheRame {
 
 /** Convertit un cap local dans la rame en cap monde pour le repère de gare donné. */
 export function capMondeRame(o: RepereGare, capLocal: number): number {
-  return Math.atan2(o.sa, o.ca) + capLocal;
+  return atan2(o.sa, o.ca) + capLocal;
 }
 
 /** Fait avancer le joueur d'un pas dans le repère local de la rame en mouvement, borné au couloir entre banquettes et cloisons. */
 export function pasMarcheRame(e: EtatMarcheRame, localMx: number, localMy: number, dt: number): void {
-  const norm = Math.hypot(localMx, localMy);
+  const norm = hypot(localMx, localMy);
   const scale = norm > 1 ? 1 / norm : 1;
   const tx = localMx * scale * MARCHE_RAME.vitesse;
   const ty = localMy * scale * MARCHE_RAME.vitesse;
   const k = Math.min(1, MARCHE_RAME.accel * dt);
   e.vx += (tx - e.vx) * k;
   e.vy += (ty - e.vy) * k;
-  if (norm < 0.01 && Math.hypot(e.vx, e.vy) < 0.04) {
+  if (norm < 0.01 && hypot(e.vx, e.vy) < 0.04) {
     e.vx = 0;
     e.vy = 0;
   }
@@ -209,8 +210,8 @@ export function pasMarcheRame(e: EtatMarcheRame, localMx: number, localMy: numbe
   e.dx = nx;
   e.dy = ny;
 
-  if (Math.hypot(e.vx, e.vy) > 0.15) {
-    const cible = Math.atan2(e.vy, e.vx);
+  if (hypot(e.vx, e.vy) > 0.15) {
+    const cible = atan2(e.vy, e.vx);
     let diff = cible - e.capLocal;
     while (diff > Math.PI) diff -= Math.PI * 2;
     while (diff < -Math.PI) diff += Math.PI * 2;
