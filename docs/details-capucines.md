@@ -79,7 +79,7 @@ Dates et auteurs ci-dessous : de mémoire, non vérifiés.
 - **Coût** (contrôle du lieu, v3 puis v4) : 1 483 020 puis 1 483 372 octets ; 1 105 291 puis 1 105 637 téléchargés ; 38 458 puis 38 492 triangles au pire ; 20 appels et 19,2 Mio de textures, inchangés.
 
 ### Lieu assemblé (T912, paquet v5)
-- Toutes les devantures de `numeros/` montées d'un coup : 38 clefs, 33 dessinées ; peintes exprès : `cap2-cinema`, `cap3-cafe`, `ita19-banque`, `ita22-banque`, `ita31-banque` (le 19 et le 31 sont depuis T914 dans le dessin de leur édifice). Coffre d'angle remis au coin de la rue des Italiens (`italiens_026.py` ; il était 11 m plus loin, au 28).
+- Toutes les devantures de `numeros/` montées d'un coup : 38 clefs, 33 dessinées (34 avec `cap2-cinema`, T922) ; peintes exprès : `cap3-cafe`, `ita19-banque`, `ita22-banque`, `ita31-banque` (le 19 et le 31 sont depuis T914 dans le dessin de leur édifice). Coffre d'angle remis au coin de la rue des Italiens (`italiens_026.py` ; il était 11 m plus loin, au 28).
 - **Budgets** (contrôle du lieu, v4 puis v5) : fichier 1 483 372 puis 1 626 616 octets sur 2 097 152 ; téléchargés 1 105 637 puis 1 213 663 sur 1 600 000 ; triangles au pire 38 492 puis 35 938 sur 60 000 ; appels 20 puis 20 sur 40 ; textures 19,2 puis 22,0 Mio sur 24 ; matériaux 15, 0 écart avec la place.
 - **Quel compte de triangles** : le plafond porte sur « au pire » (règle `budget-triangles` : le pire point de vue, chaque copie à son niveau de détail), ici 35 938. Le total du paquet, toutes les copies additionnées à plein (49 312 à la construction ; 51 327 à l'essai de T876), n'est jamais dessiné ainsi et n'est pas jugé.
 - **Reste** : 470 536 octets, 386 337 téléchargés, 24 062 triangles, 20 appels, 2,0 Mio de textures. Partage proposé (non mesuré) :
@@ -113,13 +113,13 @@ Mesures sur des vues Panoramax redressées (Etalab 2.0 : 5 nov. 2017, nov. 2024,
 
 ### Arbres et vie (T921, paquet v7 ; bloc « T921 » de `boutiques_capucines.py`)
 - **Deux essences** : le modèle du jeu, teinté (`style.essences`). Platanes des Capucines : trois tons un peu jaunis, tirés arbre par arbre. Italiens : ptérocaryas et micocouliers verts plus sombres. Chacun à la hauteur du relevé, de 0,64 à 1,2 fois le modèle (14 m) : 9 à 17 m ; les arbres relevés à moins de 9 m sont donc un peu grandis.
-- **Troncs** : 34 décalés le long du trottoir (`DECALES`), 2 m au plus ; un seul retiré, le platane nord en y 82,2, devant l'entrée du 4 Capucines : décalé de 2 m, il passait sur un autre nom. Huit réverbères glissés (`LAMPES`, 7,5 m au plus) quittent les lettres.
+- **Troncs** : 35 décalés le long du trottoir (`DECALES`), 2 m au plus ; un seul retiré, le platane nord en y 82,2, devant l'entrée du 4 Capucines : décalé de 2 m, il passait sur un autre nom. Huit réverbères glissés (`LAMPES`, 7,5 m au plus) quittent les lettres.
 - **Ce que ça vaut** : de face, depuis l'axe ou la file opposée, plus aucun tronc devant les noms cités par la tâche. En marchant, un tronc repasse devant l'un ou l'autre : c'est la rue. Les houppiers (panneau haut du 32) ne sont pas comptés.
 - **Palais Berlitz vu du sud (y 50)** : proue toujours cachée par le rang sud, y 72 à 94, dans son axe ; 2 m n'y font rien, il faudrait ôter environ cinq platanes du relevé. Laissé.
 - **Terrasses** (`TERRASSES`) : 4 et 1 Capucines ; 36, 34, 30, 28, 25, 24 et 15 Italiens ; 67 chaises où l'on s'assied. Celles du 11 et du 1 Italiens, comme les noms du 13, du 11, du 5 et du 1, sont dans `montmartre`.
 - **Mobilier du relevé** (`RELEVE`, `BANCS`) : deux abris sans affiche, un poteau d'arrêt, deux kiosques, deux colonnes, un banc. Kiosque relevé en (-10 ; 15) laissé : il se dresse devant une devanture nommée (y 13 à 16). Toit d'abri à 2,72 m : à 2,4 m, il coupait la caméra (2,35 m).
-- **Coût** (contrôle du lieu, v6 puis v7) : au pire point de vue 44 023 → 46 485 triangles sur 60 000 ; fichier 1 699 888 → 1 720 848 octets ; téléchargés 1 268 286 → 1 283 767 ; appels 20 → 22 (chaises) ; textures 22,0 Mio et matériaux 15, inchangés. Temps d'image non mesuré.
-- **Marge mince** : `camera-coupe` à 39,8 pour mille (plafond 40 ; 37,7 en v6) : avant tout nouvel objet haut sur le trottoir, en ôter un.
+- **Coût** (contrôle du lieu, v6 puis v7) : au pire point de vue 44 023 → 46 485 triangles sur 60 000 ; fichier 1 699 888 → 1 720 848 octets ; téléchargés 1 268 286 → 1 283 767 ; appels 20 → 22 (chaises) ; textures 22,0 Mio et matériaux 15, inchangés. Rebâti avec le cinéma du 2 (T922), platane 93,7 écarté de sa baie : 46 443 triangles, 1 724 952 octets, 1 286 667 téléchargés, 22 appels, 22,1 Mio. Temps d'image non mesuré.
+- **Marge mince** : `camera-coupe` à 39,9 pour mille (503 poses, 504 permises ; 37,7 en v6) : avant tout nouvel objet haut sur le trottoir, en ôter un.
 - **Essai** : `t921-arbres-capucines` (places, noms, essences, terrasses, mobilier, sortie des voitures) ; cinq cas sur six échouent sur la v6, le sixième porte son contre-exemple.
 
 ### Ce qui se réemploie pour les six autres lieux
