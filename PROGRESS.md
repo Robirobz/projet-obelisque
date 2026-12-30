@@ -10900,3 +10900,19 @@ Ex-T776 (numéro pris sur `main` entre-temps). Résultat, budgets et limites : `
 - **Façade** : `facade` accepte une porte contre le pilastre du bout (Rubber D) ; ourlet du store du Week-end assombri (pointillé blanc à 12 m).
 - **Contrôles** : tsc ; 584 essais ciblés sur 56 fichiers ; `check --lieu tronchet` (487 essais). Essais neufs mis en échec : sept par un paquet reconstruit sans montre géante, bracelets, deux caleçons, `a_lombre` ni `drapeau` ; deux par le paquet d'avant `devant` et les lampes. Les autres (plafonds, copies, tables, porte, densité) n'ont pas été mis en échec. Photos de face et à 45° des deux côtés à 3, 6 et 12 m, simple et HD, sur la version finale.
 - **Non fait** : essais de rendu, vitest entier, iPhone. Le dessous de la toile est un peu plus brun et l'appui des glaces plus gris dans la simple (défauts déjà connus). Drapeaux et terrasses des autres lieux non regardés : B1452.
+
+## T992 : `georgev` v15, les deux corps bas (30 décembre)
+
+- Fiche : `fronts` coupés à 125,5 et 244,9 (repère du lieu), quatre `pans` avec `maisons_fixes` et `pieds` à z 10, `sans_souche` en (-1600,4 ; -36,4) et (-1605 ; -51). `brouillon.py` : pas de vitrine si `FA.pied`. `facades.py`, `souches()` : saute celles de `sans_souche` sans changer le tirage des suivantes.
+- Essai T992 lancé sur d'autres paquets : v14 6 échecs sur 10 ; premier jet 3 (boutiques en double, souches) ; sans les souches ôtées 2 ; sans `pieds` 3 ; v15 0.
+- `caches.txt` refait : 1 002 triangles jamais vus sur 40 229, les voisins en gardent 50, la contre-épreuve 117. Deux constructions de suite donnent le même fichier.
+- Piège : `octets()` rend déjà les plans remis en ordre pour la texture `sol` ; la relire par plans place une fausse bande d'ombre au nord. Lue en (1408, 576, 2), elle s'accorde avec le masque d'ombre pris dans la construction.
+
+## T991 : `opera`, `fayette` et `haussmann`, trois restes du carrefour La Fayette (30 décembre)
+
+- **B1470** : la tranche isolée était le kiosque à journaux du relevé (12 m²), monté comme un immeuble. `style.kiosques_releve` (nouvelle clef de `brouillon.py`) l'ôte du bâti et pose le kiosque du jeu ; `ilots` rend le nez de trottoir.
+- **B1310** : deux contours d'`ecarter` ôtent 22 murs nus de `loin-fayette-volumes` ; 18 228 rayons tirés du sol sans une différence.
+- **B1440** : la maison du coin passe en `volumes` `voisin` dans `fayette`. Première version : `opera` rendu, 212 rayons sur 848 passaient au travers du coin de la vue de remplacement, dont `pixels` ôtait les petites pièces ; `repli.garder` les tient toutes.
+- **`haussmann` rebâti** : sa feuille de sol doit rester celle d'`opera` (942 octets d'écart sinon, 15 admis). Les comptes exacts de `t559-raccord` suivent : un kiosque de plus, deux potelets de moins. Ces deux potelets et huit déplacements viennent des outils, à l'identique sans T991.
+- **Poids** : `opera` 1 856 464 puis 1 859 976 octets, `fayette` 1 582 116 puis 1 601 288, `haussmann` 1 935 080 puis 1 937 564 ; plafonds inchangés.
+- **Essai** : `t991-carrefour.test.mjs`, 7 cas sur 8 rouges sur les anciens paquets (le huitième garde les façades pleines). Aucune suite de rendu lancée.
