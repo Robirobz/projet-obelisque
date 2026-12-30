@@ -888,7 +888,7 @@ Il relève place, largeur, baies, porte et teintes en rejouant le constructeur d
 
 **Ce qu'il refuse**, avec la raison écrite :
 - une place tenue par une devanture faite à la main ou à part ; `auto` et `aPart` ensemble arrêtent l'outil. Pour refaire à la main une boutique `auto` : ôter sa ligne de la fiche, puis la méthode d'avant ;
-- un commerce sans métier prêt (`TROC`), un local vide, un bout de rue voisine, une garniture à écrire (`SANS_GARNITURE`) ;
+- un commerce qu'aucune garniture ne réclame, un métier pas encore prêt, un local vide, un bout de rue voisine ;
 - une boutique d'angle déjà en HD dans la rue voisine (`croisee`) : les deux pièces se traverseraient.
 
 **Murs cachés (B1477, réglé dans l'outil).** Un mur aveugle, souvent d'un lieu voisin, que la simple cachait, devenait une lame grise derrière la glace. Il est taillé au bord de la pièce, jusqu'au plafond (`ouvrir_maille`) :
@@ -920,12 +920,59 @@ Lieu (`tronchet` v35, contre v33 en ligne) : +2 040 octets, +124 triangles, 31 m
 
 **Rue Tronchet** : 28 boutiques restaient. **Quatorze posées** : Andies, Falconerie, Charles Cotonay, Colombine et Arlequin, Savon, Comptoir des Cantonniers, Éden Parc, Natalyse, Veille, puis Hôtel Chavanel, Hôtel Masséna, Christine Faure, Marionneau, Café Bouton. **Une au métier prêt, garniture à écrire** : `orchange` (bijoux). **Treize sans métier** : bas, lingerie, mariée, `vapeur`, bain (deux), meubles, cuisine, rideaux, sacs, thé, couteaux, coiffure.
 
+### Ajouter une garniture (T1048)
+
+Un métier = un fichier `tools/lieux/commun/garnir_<métier>.py`, trouvé tout seul : aucune ligne commune à modifier. Le contrat est en tête de `garnitures.py` (registre, `Plan`, `file`, `rampes`, `salle`) ; modèles : `garnir_vetements.py`, `garnir_beaute.py`, `garnir_hotel.py`.
+
+- `COMMERCES = {commerce: genre}` : ce qu'il garnit ; le genre arrive dans `P.genre`.
+- `BOUTIQUES = {clé: genre}`, facultatif : une boutique précise rangée sous un autre commerce (une pharmacie sous `beaute`) ; passe avant son commerce.
+- `SAUF = {clé: ce qu'elle est}`, facultatif : une boutique de ses commerces qu'il ne garnit pas (`ongles` sous `beaute`) ; un autre fichier peut la prendre par `BOUTIQUES`.
+- `garnir(P)` pose les pièces et rend `(module du métier, fonction qui bâtit la salle, lampes, matière des estrades ou None)`.
+- Deux fichiers qui réclament la même place : l'outil s'arrête et nomme les deux. `python3 tools/lieux/commun/garnitures.py` dit qui garnit quoi et ce qui attend.
+- `P.doser(places)` partage les triangles : chaque place est une liste [le plus garni … le plus simple] de pièces `(nom, s, d, z, angle)` ; toutes reçoivent d'abord le plus simple, puis montent d'un cran à tour de rôle. Lampes et comptoir en premier : dans une grande salle, ce qui vient à la fin peut manquer.
+- `MURALES`, dans le métier : les pièces accrochées. Contre l'étoile d'un reflet, l'outil pousse la pièce fautive ; un cadre glisse alors le long de son mur, sans le quitter. Si la poussée fait entrer une pièce dans sa voisine et que les six garnitures échouent, l'outil les reprend en cherchant une autre place (12 tours au plus).
+- La variante (`P.v`) est le rang de la boutique parmi celles de son métier dans la rue : faire changer d'abord ce qui se voit de loin (bois, banquette, table, lampe, côté du comptoir), ensuite la vaisselle.
+- **Marche à suivre** : 1. lire dans le métier `MODELE`, les cotes, `salle` et ses options ; 2. écrire les genres et leurs tables ; 3. essayer à blanc sur toutes les façades relevées, trois variantes chacune, **reflets compris** (`assembler`, pas la géométrie seule : la pièce qui brille est déplacée au dernier moment) ; 4. photographier six boutiques de largeurs différentes dans une copie de travail jetable, de face et de biais.
+- **Café** (`garnir_cafe.py`) : quatre décors, `zinc`, `brun` (cafés de quartier), `chene`, `metro` (coffee shops). **Restaurant** (`garnir_restaurant.py`) : bistrot (vichy, ardoise, carafe), brasserie (nappe et marbre, tireuse, long comptoir), table soignée (nappes blanches, bougies, aucune suspension), trattoria, cantine ; trois teintes de bois et de banquette par genre.
+- **Mesuré à blanc, reflets compris, trois variantes par façade (30 déc.)** : café, 30 boutiques de 2,6 à 12,4 m, 90 essais sur 90 dans les bornes ; restaurant, 48 boutiques de 2,6 à 13,2 m, 144 sur 144. Au plus 5 898 triangles, 52 044 octets, 2,19 Mio. Refusées : cinq par la largeur (admis : 2,4 à 14 m), les cantines asiatiques par le tri. Façade sans porte relevée (`mthako2`, 6,2 m) : admise.
+- Une cantine asiatique n'est ni un café ni un bistrot : `SAUF` dans les deux, son métier est T1052.
+- **Défauts ouverts d'une rue collée à une autre** (B1486, vus à `pepiniere`) : le mur d'un lieu voisin dans le plan même de la glace n'est pas vu par `intrus` et bouche la vitrine ; une boutique dessinée aussi par le lieu voisin garde sa devanture simple par-dessus la HD. À regarder sur photo avant de publier.
+- **Un seul commerce à plusieurs façades** (`mtgreville`, `mtgreville2`, `mtgreville3`, même enseigne) : l'outil compte trois boutiques, donc trois décors. Mettre à la main la même `variante` dans la fiche.
+- Changer une garniture refait toutes les boutiques déjà posées de ce métier : toucher aux trois premières change la rue Tronchet.
+- Piège : la sonde refuse un objet posé sur un autre déjà porté par le meuble ; le `bureau` de `bijoux` a son plateau au milieu, à ±0,15 m : poser à 0,33.
+- Piège : à la pose, l'ancien étalage de la simple reste devant la pièce si sa maille manque à `pres_coupe.entiers`. `vignon` n'y a ni `vignon-boutiques-ombre1` ni `vignon-mobilier1`, `malesherbes` ni `malesherbes-mobilier1` ni `mobilier2` : les ajouter avant d'y poser (les paquets faits à la main sont à revoir après).
+
+**Prêtes au T1049** (éprouvées à blanc sur les façades relevées, rien de posé) :
+
+| Garniture | Ce qui change d'une variante à l'autre | Limites |
+|---|---|---|
+| `bijoux` : `bijoux`, `or`, `joaillerie`, `orfevre` ; `horlogerie`, `montres` | boutique verte à niches ou claire à rayons, écran, bureau ou colonne vitrée, lustre ou suspensions, ordre des groupes ; l'horloger : montres, pendules au mur, aucun buste | `orfevre` est habillé en joaillier : le métier n'a ni couverts, ni coupes, ni plats |
+| `chaussures` : `chaussures`, `baskets`, `bottines` | cinq accords de murs et de bois (quatre pour les baskets), rayon et vitrine du genre, coin d'essayage | aucune |
+| `opticien` : `optique` | lunetier à tiroirs (paire) ou boutique claire (impaire), lunettes géantes, table ou bureau, douze groupes de vitrine | le tableau de lettres revient deux ou trois fois dans la version à tiroirs : il est peint dans le mur du métier |
+
+Un local de moins de 2,4 m reste refusé par l'outil (`amcarats`, `amcordonnier`, 2,36 m). **Boutique d'angle : à regarder depuis l'autre rue avant de poser**, la salle d'équerre sort du mur en biais (`finchley`, B1489) et la sonde ne le dit pas. Essai : `t1049-garnitures.test.mjs`, quatre façades inventées par métier, première garniture acceptée.
+
+**Épicerie, chocolatier, boulangerie, pharmacie (T1050)**
+
+| Fichier | Prend | Ce que la variante change |
+|---|---|---|
+| `garnir_epicerie.py` | `bio` ; par leur clé : épicerie fine (`pouilles`, `nonna`), miel, vrac, supérettes | étal de cageots ou vitrine à la coupe, tables, gondoles, ordre des rayonnages, sol, lampes |
+| `garnir_chocolatier.py` | `chocolat` ; `am-berlingot` en confiserie. Pas `beignets` : le métier n'a ni beignet ni présentoir à beignets | maison brune ou confiserie menthe et rose, deux listes de vitrine chacune |
+| `garnir_boulangerie.py` | `pain` | pain, pâtisserie, viennoiserie ou goûter en vitrine, comptoir, globes, sens du mur peint |
+| `garnir_pharmacie.py` | par leur clé seulement : elles sont rangées sous `beaute` ou `vide`. Une pharmacie qui n'y est pas inscrite devient une parfumerie | officine claire (postes séparés, écrans) ou ancienne (boiseries, bocaux), ordre des rayons, affiche |
+
+- **Un mur peint porte ses propres tableaux vides.** Celui de la boulangerie en a deux : `mur` choisit le départ et le sens pour qu'un seul se voie, sous l'ardoise écrite ; au-delà de 9,9 m il en vient un second, écrit aussi, comme dans la boutique modèle. Un autre mur peint : regarder d'abord ce qui y est dessiné.
+- **Boucle sans fin (B1490).** `salle` de `metier_cafe.py` (donc de l'épicerie) et de `metier_boulangerie.py` avance le long du mur par pas flottants ; un pas qui tombe un cheveu avant la fin du motif n'avance plus (675 murs sur 4 446 rejoués). `franc`, dans les deux garnitures, décale le départ d'un centième de millimètre. Le remède de fond est celui de `metier_chocolatier.py` : `+ 1e-9` dans le reste.
+- **Fiche du lieu, `pres_coupe.entiers`.** Y mettre toutes les mailles des boutiques et du mobilier (`<lieu>-boutiques-*`, `<lieu>-mobilier*`) : à l'essai, Vignon et Amsterdam en oubliaient une, et les anciens objets flous de la vitrine simple restaient au milieu de la pièce.
+- **Mur aveugle du lieu même (B1491).** `intrus` saute les mailles de `entiers` : un flanc d'immeuble rangé dans `vignon-mobilier2` traverse encore cinq pièces : `eglantine`, `francpanier`, `pouilles` (pan gris uni sur les photos), `chemins` et `jambon` (bord seulement). À corriger dans `pres_auto.py` avant de poser Vignon.
+- **Largeurs refusées par la pharmacie** : 2,52 à 3,07 m, 3,72 à 4,06 m, 4,91 à 5,04 m (aucun nombre de travées ne tombe à 12 % près). Aucune pharmacie relevée n'y est.
+
 ### Une nouvelle rue : marche à suivre et temps
 
-**Avant de commencer** : les devantures simples posées (façades de `boutiques.py`) ; les métiers prêts et leur garniture (aujourd'hui vêtements, beauté, hôtel ; café, restaurant et bijoux ont leur métier, pas leur garniture) ; de la marge dans le budget du lieu.
+**Avant de commencer** : les devantures simples posées (façades de `boutiques.py`) ; les métiers prêts et leur garniture (`python3 tools/lieux/commun/garnitures.py` donne la liste) ; de la marge dans le budget du lieu.
 
 1. Relevé de la rue : `python3 tools/lieux/lieu.py <lieu> --releve`.
-2. Fiche, dans `paquet` : `"pres": []` et `"pres_coupe"` avec `entiers` (les mailles `<lieu>-boutiques-*` et le mobilier qui porte leur relief), `tailles` (vide), `fonds` (`<lieu>-sol`).
+2. Fiche, dans `paquet` : `"pres": []` et `"pres_coupe"` avec `entiers` (**toutes** les mailles `<lieu>-boutiques-*`, `-soleil` comprise, et le mobilier qui porte leur relief : une oubliée laisse les fausses marchandises de la devanture simple debout dans la salle ; `--batir` la nomme : « ATTENTION … à ajouter à `pres_coupe.entiers` ». La fiche de `vignon` oublie `vignon-boutiques-ombre1` et `vignon-mobilier1`), `tailles` (vide), `fonds` (`<lieu>-sol`).
 3. `tools/lieux/<lieu>/pres.py` : `PROF, HAUT = 3.0, 2.95` et `RECETTES = {}`.
 4. `pres_auto.py <lieu>` : lire les refus. Puis `--poser --batir`.
 5. Regarder chaque boutique de face et des deux biais, HD coupée puis montrée, **les rues voisines affichées** (`__game.zones()` : état `ouverte`) : un mur voisin ne se voit que de biais, et si sa rue est là. Corriger dans l'outil, jamais au cas par cas.
@@ -948,7 +995,8 @@ Lieu (`tronchet` v35, contre v33 en ligne) : +2 040 octets, +124 triangles, 31 m
 - **30 boutiques : 45 min à 1 h 15**, dont environ 21 min de machine.
 - **S'y ajoute le contrôle à l'image, de face et des deux biais, rues voisines affichées** : 7 min 40 s de machine pour 14 boutiques et trois images chacune (T1053, machine chargée), plus le temps de les lire. La première version l'a sauté pour les voisins ; la relecture y a trouvé deux murs debout. Quand on corrige l'outil après coup, tout refaire a pris 13 min 24 s, dont 10 min 49 s pour les photos des 18 faites à la main.
 - Mesuré : la machine, par extrapolation des temps du tableau. Supposé : deux tours de correction, les documents, aucun défaut d'outil nouveau. La rue des Mathurins n'a été ni regardée en jeu ni passée aux essais.
-- En plus, non mesuré : une garniture à écrire (supposé 20 à 40 min), un métier entier (tâche à part, `builder-interieur`), une rue qui a déjà des boutiques à la main (7 min par reconstruction au lieu d'une).
+- **Garniture à écrire, mesuré (T1048)** : 4 min pour la première version, 55 min avec les essais, les photos et les corrections (café et restaurant ensemble : 1 h 50, sur une machine partagée à cinq, dont cinq défauts de l'outil commun qui ne reviendront pas).
+- En plus, non mesuré : un métier entier (tâche à part, `builder-interieur`), une rue qui a déjà des boutiques à la main (7 min par reconstruction au lieu d'une).
 - **Le vrai frein est le métier** : aux Mathurins, 7 façades sur 34 sont posables ; 14 attendent une garniture (café, restaurant), 11 un métier, 2 sont déjà faites côté Tronchet.
 
 **Écart avec le fait main, sans fard** :

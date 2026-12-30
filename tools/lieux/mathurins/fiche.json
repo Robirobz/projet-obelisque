@@ -2,7 +2,7 @@
   "//": "Rue des Mathurins (T587 brouillon, T588 dessin, T598 d'après photos, T710 rue Pasquier, T714 ouverture ; docs/details-mathurins.md) : tenu à la main.",
   "rang": 28,
   "paquet": {
-    "version": 9,
+    "version": 10,
     "constructeur": "boutiques_mathurins",
     "releve": {
       "bbox": [
@@ -841,7 +841,8 @@
               1100
             ]
           ]
-        ]
+        ],
+        "garder": [[[-14.808, 947.828], [-17.911, 946.705], [-16.856, 943.79], [-13.753, 944.913]]]
       },
       {
         "voisin": "augustin",

@@ -11250,3 +11250,33 @@ Huit points de relecture repris d'un coup ; décisions et budget dans `docs/deta
 - Non lancés : vitest entier, tout essai de rendu.
 
 - T1042 (30 déc.) : devanture du 8, rue d’Amsterdam (« okapi ») livrée, lieu `amsterdam` v19 (1 626 840 octets sur 2 097 152) ; vue au jeu bâti dans le conteneur, pas sur iPhone, aucun test de rendu.
+## T1048 : garnitures des cafés et des restaurants (30 décembre, commencée sous le numéro T1028)
+- **Registre** : `garnitures.py` charge chaque `garnir_<métier>.py` ; deux fichiers qui réclament la même place arrêtent l'outil. Les 14 boutiques posées rue Tronchet sortent identiques à l'octet, avant et après toutes les corrections.
+- **À blanc, reflets compris** : café 30 boutiques, restaurant 48, trois variantes chacune. Premier passage : 87 essais sur 90 et 137 sur 144 ; les dix refus venaient de la pièce poussée contre l'éclat (`gauloise`, `pasta`, `toque`, `mbel`) et d'une vitrine de gâteaux devant la porte (`amcitadin`). Corrigés, puis ces cinq boutiques repassées, toutes admises ; les autres n'ont pas été relancées.
+- **Bâties pour de vrai dans une copie jetable** : `mathurins` 9, `vignon` 9, `pepiniere` 5 ; 1 955 à 5 898 triangles. Rien n'est publié, aucune fiche du dépôt n'a changé.
+- **Outil** (`pres_auto.py`) : une pièce accrochée glisse le long de son mur ; une poussée refusée par la sonde est interdite et la suivante essayée, seulement après l'échec des six garnitures ; une boutique neuve refusée n'arrête plus la rue ; `oubliees` nomme le décor simple qui resterait dans une pièce.
+- **Métiers** : garde contre la boucle sans fin du mur du fond ; restaurant : teintes de boiserie et de banquette, appliques justes sur le mur retourné.
+- **Non fait** : aucun test de rendu, vitest entier laissé à GitHub, rien vu sur un iPhone.
+
+## T1050 — quatre garnitures automatiques (30 déc., builder-devanture, branche locale `t1030-garnitures` ; la tâche s'appelait T1030)
+
+- **Fait** : `garnir_epicerie.py`, `garnir_chocolatier.py`, `garnir_boulangerie.py`, `garnir_pharmacie.py`, sur les métiers prêts, sans toucher aux métiers ni à `pres_auto.py`. Aucun lieu inscrit ni publié.
+- **À blanc, sur les façades relevées** (sonde et compte de triangles) : boulangerie 6 sur 6 en quatre variantes (1 816 à 5 519 triangles) ; chocolatier 9 sur 9 en quatre variantes (1 058 à 5 702) ; pharmacie 5 sur 6 en quatre variantes (1 210 à 5 650) ; épicerie 11 sur 12, une variante chacune (2 358 à 5 832). Refusées par la limite de 14 m de l'outil : `vieverte` (14,0001 m) et `pharmacie-s` (14,8 m). Façade sans porte : éprouvée dans le test seulement, aucune des boutiques essayées n'en a.
+- **Bâties dans une copie d'essai et photographiées** : 11 boutiques de la rue Vignon, 5 de la rue d'Amsterdam, deux tours.
+- **Corrigé au deuxième tour** : vitrines de boulangerie trop vides (deux à trois rangs) ; tableaux noirs vides peints dans le mur ; croisement dans une variante du chocolatier ; nombre de travées de la pharmacie.
+- **B1490, boucle sans fin** : `salle` de `metier_cafe.py` et de `metier_boulangerie.py` ne finit pas sur 675 murs plausibles sur 4 446 rejoués ; `graine` y restait bloquée. Contourné par `franc`, à corriger dans les deux métiers.
+- **B1491, mur aveugle** : `intrus` ne regarde pas les mailles citées dans `entiers` ; `vignon-mobilier2`, toujours dessinée, traverse `eglantine`, `francpanier`, `pouilles` (pan gris sur les photos), `chemins` et `jambon` (bord).
+- **Lenteur** : chaque boutique d'épicerie repeint les fruits de l'atlas, 13 à 26 s par essai à blanc, machine partagée.
+- **Essais** : `tsc`, `docs.mjs`, `t1050` (5 sur 5), `t1028 t995 t736 t737 t758 commerces` (157 sur 158 : le cas B1477 de `t995` a dépassé ses 60 s, machine chargée ; relancé seul, il passe, 20,7 s pour toute la commande).
+- **Non vérifié** : iPhone, bascule à 12,5 m, budget des lieux une fois posés, temps d'image.
+## T1049 : garnitures automatiques, bijoux, chaussures, opticien (30 décembre)
+
+- **Trois fichiers**, aucune ligne commune touchée, aucun métier ni lieu modifié. Limites et pièges : `docs/lieux/devantures-hd.md`, « Ajouter une garniture ».
+- **À blanc**, façades relevées de `vignon`, `malesherbes`, `mathurins`, `amsterdam`, `tronchet`, variantes 0 à 5 : 14 en bijoux, 8 en chaussures, 10 chez l'opticien. Refusées : `amcarats` et `amcordonnier` (2,36 m, sous la borne de 2,4 m de l'outil).
+- Aucune horlogerie, boutique de baskets ou de bottines libre dans ces rues : essayées en changeant le commerce de vraies façades, dans la copie seulement (`caprice` en horlogerie, `mbrogan` en baskets pour les photos).
+- **Premiers jets refusés par la sonde** : plante de l'opticien dans le mur du fond, socles qui se touchaient (montres, lunettes), objet posé dans le plateau du bureau, deux affiches de course superposées. Vu en photo : vitrines du chausseur trop vides, resserrées, une paire de plus au pied des gradins, un cadre sur le second mur.
+- **Photographiées en jeu dans une copie** : quatre bijouteries (`caprice` en horlogerie, `facettes`, `galeriedoree`, `lisandre`), quatre opticiens (`lafontaine`, `jonas`, `faubourgs`, `amnika`), quatre chausseurs (`parabotte`, `finchley`, `mroddys`, `mbrogan` en baskets), de face à 3,6 m et de biais. Leurs paquets font 17 924 à 30 012 octets.
+- **Essais** : `t1049-garnitures.test.mjs` (trois cas, 45 s ; il avait trouvé la faute du bureau). `t995` : sa liste des boutiques ôtées comptait celles que `poser` ajoute, donc rougissait à toute garniture nouvelle ; elle ne regarde plus que la fiche. Son cas B1477 a dépassé ses 60 s une fois, machine chargée, et passe seul.
+- **Faute de l'outil, `finchley`** (angle de rue en biais) : la salle est un rectangle de 5 m sur 3, le mur de l'autre rue rentre en biais (de 4,9 à 4,3 m du bord sur cette profondeur). La salle sort donc d'environ 0,6 m et se voit ouverte depuis le trottoir d'à côté. La sonde à blanc ne le voit pas. À refuser ou à tailler dans `pres_auto.py` (B1489).
+- **À juger** : `lisandre` (`bijoux`, variante impaire) prend le mur de montres ; ses bijoux ne sont qu'en vitrine.
+- **Non faits** : essais de rendu, temps d'image, vitest entier, iPhone, bascule HD à 11,5 et 12,5 m, comparaison HD ôtée (la photo gardait la HD).
