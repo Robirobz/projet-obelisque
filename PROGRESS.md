@@ -11070,9 +11070,9 @@ Huit points de relecture repris d'un coup ; décisions et budget dans `docs/deta
 - **Poids** : `opera` 1 856 464 puis 1 859 976 octets, `fayette` 1 582 116 puis 1 601 288, `haussmann` 1 935 080 puis 1 937 564 ; plafonds inchangés.
 - **Essai** : `t991-carrefour.test.mjs`, 7 cas sur 8 rouges sur les anciens paquets (le huitième garde les façades pleines). Aucune suite de rendu lancée.
 
-## T1027 (mesure de fluidité) : temps par image du Louvre à Notre-Dame, sans rien corriger (30 déc.)
+## T1054 (mesure de fluidité) : temps par image du Louvre à Notre-Dame, sans rien corriger (30 déc.)
 
-D'abord écrite sous T996, pris sur `main` pendant la mesure (passants et lieux voisins). À ne pas confondre avec « T1027 : planches de contrôle », plus bas.
+D'abord écrite sous T996, pris sur `main` pendant la mesure (passants et lieux voisins).
 
 **Méthode.** `test/ab-zones.mjs ... 6 --ref royale:nord,tuileries:axe,place:depart`, construction de `origin/main` 6ee9266e0, rendu logiciel (SwiftShader, 844 × 390, ratio 1, `hd=0`, `proches=0`), machine au repos, 4 cœurs, une mesure à la fois sous `flock`. Chaque vue est rendue entre les trois références, chacune dans sa page : seul le rapport compte. Quartiles à moins de 5 points de la médiane, presque toujours à 1 ou 2. **Aucun « avant »** : au parent de la fusion de la PR 359 (`65617f6ea`), ni `arts` ni `colonnade` n'existent ; les cinq lieux sont donc comparés à des lieux jugés fluides. Références : `royale:nord` (0 ; 200, cap 90) 82 appels, 137 070 triangles ; `tuileries:axe` (160 ; 0, cap 0, foire au loin) 78, 153 056 ; `place:depart` 113, 200 522. L'axe des Tuileries est la plus légère (environ -23 % sur `royale`), le départ de la place la plus lourde (environ +8 %) et la seule mesurée à 60 i/s sur l'iPhone (23 déc., version d'alors). La règle des +5 % vaut pour un avant/après : entre deux lieux différents elle ne dit que « plus lourd que », pas « trop lourd ».
 
@@ -11112,9 +11112,9 @@ Reprises à 16 paires (contre `royale` ; départ), autre séance : parvis +11,8 
 - `notredame`, parvis et flanc sud : sol, bordures et peinture du lieu **-54 % et -53 %** (part du sol qui couvre le bas de l'écran ; non comparée au sol des références) ; cathédrale, sculpture, verre et voûte -13 et -16 % ; `orfevres` derrière : 0 ; arbres : 0 ; personnages -5 %.
 - `pontneuf`, place Dauphine : le lieu lui-même -68 % ; `orfevres` derrière -8 % ; arbres -1 % ; personnages -6 %. Pas découpé plus loin.
 
-**Proposition, B1482 (faite autrement par « T1028 (Colonnade) »).** Côté place du Louvre (x au-delà de ~1515, avec 3 m de marge), ne pas montrer `carree` ni `louvre`, mais la vue de remplacement `repli-carree` que `colonnade` a déjà. Gain attendu : au plus les -30 / -27 % mesurés, moins le coût du remplacement (non mesuré), soit environ +2 % et +7 % sur le départ au lieu de +46 et +47 %. Prix à l'image : la cour vue par le porche devient simplifiée (aspect non vérifié). Variante à image identique : dessiner la Colonnade avant ce qu'elle cache ; gain non mesuré.
+**Proposition, B1482 (faite autrement par « T1055 (Colonnade) »).** Côté place du Louvre (x au-delà de ~1515, avec 3 m de marge), ne pas montrer `carree` ni `louvre`, mais la vue de remplacement `repli-carree` que `colonnade` a déjà. Gain attendu : au plus les -30 / -27 % mesurés, moins le coût du remplacement (non mesuré), soit environ +2 % et +7 % sur le départ au lieu de +46 et +47 %. Prix à l'image : la cour vue par le porche devient simplifiée (aspect non vérifié). Variante à image identique : dessiner la Colonnade avant ce qu'elle cache ; gain non mesuré.
 
-**Limites.** Rendu logiciel : il paie chaque pixel recouvert, alors qu'une puce d'iPhone en écarte une bonne part des surfaces opaques cachées ; le gain réel de B1482 sur les pixels serait plus faible, celui des appels et triangles reste. Ni iPhone, ni paquet de photos, ni gens détaillés, ni nuit, ni conduite, ni temps de chargement. Une caméra par vue, jeu arrêté (ni mouvement ni ouverture de zone). `place-nord` et le reste de Dauphine : cause non isolée. Planches : `planches/T1027/` (hors Git).
+**Limites.** Rendu logiciel : il paie chaque pixel recouvert, alors qu'une puce d'iPhone en écarte une bonne part des surfaces opaques cachées ; le gain réel de B1482 sur les pixels serait plus faible, celui des appels et triangles reste. Ni iPhone, ni paquet de photos, ni gens détaillés, ni nuit, ni conduite, ni temps de chargement. Une caméra par vue, jeu arrêté (ni mouvement ni ouverture de zone). `place-nord` et le reste de Dauphine : cause non isolée. Planches : `planches/T1054/` (hors Git).
 ## T996 : les passants contournent ce que dresse un lieu voisin (30 décembre)
 
 - **Cause confirmée** : `peuplerPas` ne lit que les solides du paquet du lieu. Le passant de `fayette` est le numéro 7 de sa liste, en (447,4 ; 1152,3).
@@ -11223,13 +11223,13 @@ Reprises à 16 paires (contre `royale` ; départ), autre séance : parvis +11,8 
 - **Vu en jeu** : les 14 de face et des deux biais. Non mesuré : temps d'image. Reste : B1497.
 - **Fusion du 30 décembre** (branche de T1028, T1033 et suivantes) : aucune entrée de `tronchet` n'a changé (fiche, recettes, atelier ; les ajouts de `brouillon.py`, `boutiques.py` et `voisin.py` ne servent qu'avec un `repere`, `dos_porte` ou `net_sauf` qu'il n'a pas) : gardé en v36, lu dans le code, non rebâti. B1452 (T1028) n'a ajouté qu'un essai, hors de `tronchet` ; `cede` reste la seule règle des boutiques posées.
 
-## T1028 (Colonnade) : la place du Louvre plus fluide, à image égale (30 décembre)
+## T1055 (Colonnade) : la place du Louvre plus fluide, à image égale (30 décembre)
 
-À ne pas confondre avec « T1028 : restes de boutiques et de façades », plus haut : même numéro pris sur `main` entre-temps. Ferme B1482. Règle et raisons : `docs/lieux/moteur.md`, « What a façade with a porch hides » ; cotes : `docs/details-colonnade.md`.
+Ferme B1482. Règle et raisons : `docs/lieux/moteur.md`, « What a façade with a porch hides » ; cotes : `docs/details-colonnade.md`.
 
 **Fait.** De la place, `carree` et `louvre` restent ouverts et en scène, mais seuls partent au dessin les triangles que le porche peut montrer à la caméra du moment. Trois pas : parts vues calculées au chantier (`drawRange`), dessin de ces parts après la façade, tranches de gauche à droite et copies cachées. La piste de la mesure (montrer `repli-carree`) a été écartée : elle change ce qu'on voit dans l'arcade.
 
-**Mini-mesure** (rendu logiciel, 844x390, 6 paires sous le verrou ; A = `main` avant la tâche, B = la tâche). Médiane ; écart de `place:depart` (113 appels, 201 446 triangles) mesuré avant par T1027, après sur B.
+**Mini-mesure** (rendu logiciel, 844x390, 6 paires sous le verrou ; A = `main` avant la tâche, B = la tâche). Médiane ; écart de `place:depart` (113 appels, 201 446 triangles) mesuré avant par T1054, après sur B.
 
 | Vue | B/A | contre `place:depart`, avant | après | appels | triangles |
 |---|---|---|---|---|---|
@@ -11243,6 +11243,6 @@ Reprises à 16 paires (contre `royale` ; départ), autre séance : parvis +11,8 
 
 **Page** : 4 902 786 > 4 907 072 octets (+4 286). Aucun paquet changé.
 
-**Essais.** `t1028-porche.test.mjs` (règle pure, paquets réels : regards tirés au hasard, chaque triangle caché l'est vraiment, tranches complètes) ; `t1028-moteur.test.mjs` (moteur réel : moins de la moitié des triangles devant la façade, tout revient quand le mur s'ouvre ou la règle coupée, bords de la région à ± 0,2 m, rien de créé au passage) : rouge si la règle n'agit jamais, si elle ignore le mur ouvert ou si elle ne rend rien.
+**Essais.** `t1055-porche.test.mjs` (règle pure, paquets réels : regards tirés au hasard, chaque triangle caché l'est vraiment, tranches complètes) ; `t1055-moteur.test.mjs` (moteur réel : moins de la moitié des triangles devant la façade, tout revient quand le mur s'ouvre ou la règle coupée, bords de la région à ± 0,2 m, rien de créé au passage) : rouge si la règle n'agit jamais, si elle ignore le mur ouvert ou si elle ne rend rien.
 
 **Non vérifié** : iPhone ; `regression`, `multi`, `perf` et le vitest entier non lancés.

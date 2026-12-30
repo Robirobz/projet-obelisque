@@ -258,7 +258,7 @@ function mailleDe(m: MailleZone, nom: string, g: THREE.BufferGeometry, mat: THRE
 }
 /** T425 : une feuille de sol y perd ses écrans dressés (`solPlat`), hors des lieux à pied. */
 const traiteur = (a: Active, m: MailleZone, mats: MatZone[]) => { const plat = !a.cat.pietons && mats.find(d => d.nom === m.mat)?.base === 'sol'; return <T extends Uint16Array | Uint32Array>(i: T): T => (plat ? solPlat(m.att.position.a, i) : i); };
-/** T1028 : ce qu'on voit d'un maillage par le porche d'une façade d'en face (`porche.ts`) : le nombre de ses indices entiers, les tranches vues qui les suivent, son rang de tracé. */
+/** T1055 : ce qu'on voit d'un maillage par le porche d'une façade d'en face (`porche.ts`) : le nombre de ses indices entiers, les tranches vues qui les suivent, son rang de tracé. */
 interface Vus { tout: number; tranches: Tranche[]; ordre: number }
 function partVue(a: Active, g: THREE.BufferGeometry, ordre: number, transparent: boolean): Vus | null {
   const c = ZONES.find(z => z.porche?.lieux.includes(a.cat.nom)); if (!c) return null;
@@ -973,7 +973,7 @@ export function portesFermees(): readonly PorteBarree[] {
 function desaxer(a: Active): void {
   const p = hote!.camera.position, c = zones[ici] !== a && horsAxe(a.cat, p.x, -p.z, a.desaxe); if (c !== a.desaxe) { a.desaxe = c; accorder(); }
 }
-/** T1028 : la façade à porche devant laquelle est la caméra, et l'œil dans son repère ; aucune tant que la trame ouvre les murs (`ouvert`). `region` : l'œil est dans la région pour laquelle la part vue de chaque maillage a été triée. */
+/** T1055 : la façade à porche devant laquelle est la caméra, et l'œil dans son repère ; aucune tant que la trame ouvre les murs (`ouvert`). `region` : l'œil est dans la région pour laquelle la part vue de chaque maillage a été triée. */
 const AU_PORCHE = { de: null as ZoneCat | null, s: 0, t: 0, z: 0, region: false }, COINS = new Array<number>(24);
 function situerPorche(x: number, y: number, z: number): void {
   const q = AU_PORCHE; q.de = null; if (!ecranOn || murOuvert()) return;

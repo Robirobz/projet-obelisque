@@ -1,4 +1,4 @@
-// T1028 (docs/lieux/moteur.md, « What a façade with a porch hides ») : ce qu'une longue façade percée d'un seul passage cache des lieux
+// T1055 (docs/lieux/moteur.md, « What a façade with a porch hides ») : ce qu'une longue façade percée d'un seul passage cache des lieux
 // d'en face. Règle pure, sans rendu. Deux questions, une seule géométrie : au chantier, quels triangles aucun œil de la région `yeux` ne
 // peut voir (ils sortent du dessin tant que la caméra y est) ; à chaque image, quelle boîte la caméra du moment ne peut pas voir. Le doute
 // garde toujours : l'image ne change pas (au plus quelques dizaines de pixels d'arête isolés), rien n'apparaît donc au passage d'un seuil.

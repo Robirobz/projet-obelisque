@@ -4,7 +4,7 @@
 // Usage : node test/ab-zones.mjs <dist A> <dist B> <lieu | place> [paires = 16] [--vues nom,nom] [--images <dossier>]
 //   [--liste] (maillages à l'écran de B, triangles et appels) [--masque <regex>[;<regex>…]] (A devient B : ces maillages masqués contre
 //     B entier ; plusieurs masques sont essayés l'un après l'autre sans recharger les lieux)
-//   [--ref lieu:vue,…] (T1027, lieu sans état « avant » : <dist A> est ignoré, chaque vue du lieu est rendue sur <dist B> entre des vues
+//   [--ref lieu:vue,…] (T1054, lieu sans état « avant » : <dist A> est ignoré, chaque vue du lieu est rendue sur <dist B> entre des vues
 //     de référence d'autres lieux, chacune dans sa page ; le rapport est vue / référence)
 // Rendu logiciel : seul le rapport B/A compte, pas la cadence d'un téléphone. Lancer sous `flock /tmp/obelisque-mesure.lock`.
 import fs from 'node:fs';
@@ -15,7 +15,7 @@ import { lancer } from './navigateur.mjs';
 // [x, y, cap en degrés (0 = est)] : caméra du jeu derrière le joueur posé là
 const VUES = {
   place: { 'oeil-ile': [-6, -34, 69], depart: [24.5, -45, 132] },
-  // T1027 : références jugées fluides (rue Royale ; grand axe des Tuileries, loin de la foire) et lieux du Louvre à Notre-Dame
+  // T1054 : références jugées fluides (rue Royale ; grand axe des Tuileries, loin de la foire) et lieux du Louvre à Notre-Dame
   royale: { nord: [0, 200, 90], sud: [0, 330, 270] },
   arts: { 'quai-est': [1200, -143, 6], 'quai-ouest': [1320, -120, 190], pont: [1427, -178, 97], institut: [1428, -190, 277] },
   colonnade: { facade: [1560, 57, 180], eglise: [1530, 55, 0], pire: [1573, 66.4, 150], 'place-nord': [1548, 135, 280] },
@@ -107,7 +107,7 @@ const jouer = (p, v) => p.evaluate(v => {
 // appels, triangles et état des zones de la vue
 const voir = (p, masquer) => p.evaluate(([masquer]) => { const g = window.__game, re = masquer && new RegExp(masquer);
   g.render(); const s = window.__scene;
-  // le masque précédent est d'abord rendu (T1027 : plusieurs masques sur la même page)
+  // le masque précédent est d'abord rendu (T1054 : plusieurs masques sur la même page)
   s.traverse(o => { if (o.userData.avantMasque !== undefined) { o.layers.mask = o.userData.avantMasque; delete o.userData.avantMasque; } });
   if (re) { s.traverse(o => { if ((o.isMesh || o.isPoints || o.isLine) && re.test(o.name)) { o.userData.avantMasque = o.layers.mask; o.layers.set(31); } }); g.render(); }
   const i = g.renderer.info.render, c = g.renderer.domElement;

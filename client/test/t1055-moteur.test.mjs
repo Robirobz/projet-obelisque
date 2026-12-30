@@ -1,5 +1,5 @@
-// T1028 : ce que le vrai moteur dessine de la cour Carrée et du Louvre, avec les vrais paquets : par le porche seulement, tant que l'œil est sur la
-// place ; tout dès qu'il s'approche, que la trame ouvre les murs ou que la règle est coupée. Le tri lui-même : `t1028-porche.test.mjs`.
+// T1055 : ce que le vrai moteur dessine de la cour Carrée et du Louvre, avec les vrais paquets : par le porche seulement, tant que l'œil est sur la
+// place ; tout dès qu'il s'approche, que la trame ouvre les murs ou que la règle est coupée. Le tri lui-même : `t1055-porche.test.mjs`.
 import { readFileSync } from 'node:fs';
 import { afterAll, beforeAll, expect, it, vi } from 'vitest';
 import * as THREE from 'three';

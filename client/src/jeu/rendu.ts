@@ -404,7 +404,7 @@ export function render(alpha: number, dt: number): void {
   trierFoire(camera);
   noteCamera(camera.matrixWorld.elements);
   // T263 : rien ne cache le joueur (decor/devant.ts) ; caméra posée et tournée, juste avant le tracé
-  regarderDevant(camera, dt, renderer.domElement.width, renderer.domElement.height); cadrerZones();   // T706, T1028 : la caméra posée, la trame décidée, avant le tracé
+  regarderDevant(camera, dt, renderer.domElement.width, renderer.domElement.height); cadrerZones();   // T706, T1055 : la caméra posée, la trame décidée, avant le tracé
   jumeler(renderer, camera, scene);
   renderer.render(scene, camera);
 }

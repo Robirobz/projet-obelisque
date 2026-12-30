@@ -1,4 +1,4 @@
-// T1028 : de la place devant la Colonnade, ce que sa façade cache de la cour Carrée et du Louvre n'est plus dessiné, et rien de ce qu'on voit par le
+// T1055 : de la place devant la Colonnade, ce que sa façade cache de la cour Carrée et du Louvre n'est plus dessiné, et rien de ce qu'on voit par le
 // porche n'est retiré. Les vrais paquets et le vrai catalogue ; chaque regard est suivi jusqu'au mur qui l'arrête.
 import { beforeAll, expect, it } from 'vitest';
 import { charger } from './lieu/index.mjs';

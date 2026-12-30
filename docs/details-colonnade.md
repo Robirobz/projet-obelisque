@@ -164,9 +164,9 @@ Boutiques (le 6, rue de l'Amiral-de-Coligny est fait), trémie du parking (B1294
 - Essai : `client/test/t823-correction.test.mjs`, cinq ; quatre rouges sur la v10, le cinquième garde le relief unique.
 - Limites : le nom du métro se lit de près ou du trottoir sud ; au nord, la barrière de Rivoli laisse peu de recul et la caméra se place au-dessus du joueur.
 
-## Le porche et ce qu'il cache (T1028, 30 décembre)
+## Le porche et ce qu'il cache (T1055, 30 décembre)
 
 - De la place, `carree` et `louvre` ne se dessinent plus que par ce que le porche peut montrer : `porche` de la fiche, règle et raisons dans `docs/lieux/moteur.md` (« What a façade with a porch hides »). Aucun paquet changé.
 - Cotes de la règle, repère de la porte : caméra de s 19 à 126, t -79 à 81, 1 à 5 m de haut ; façade à s 14,45, passage de ± 2,35 m et 7,05 m de haut, crête prise à 25,7 m ; second mur, l'aile ouest de la cour, à s -133,6 (± 3,2 m, 7,8 m, crête 28 m).
-- Qui change la façade, le passage ou l'aile ouest revoit ces cotes : `t1028-porche.test.mjs` tire des regards au travers des paquets réels.
+- Qui change la façade, le passage ou l'aile ouest revoit ces cotes : `t1055-porche.test.mjs` tire des regards au travers des paquets réels.
 - Hors de ces bornes (plus près que 19 m, sous le porche, dans la cour), tout est dessiné comme avant.
