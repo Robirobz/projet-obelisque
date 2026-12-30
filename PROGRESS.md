@@ -10682,3 +10682,16 @@ Trois personnages dont seule la bulle se lisait (relecture de `docs/personnages-
 
 - Les deux branches avaient pris le niveau 17. `main` le garde pour `esplanade` (et `invalides`, fermé) ; `arts` et `colonnade` passent à 18, `ZONES_PROTO` 18. Un serveur de niveau 17 ouvre `esplanade` et garde `arts` et `colonnade` fermés (`t822`, `t823-traversees`, `t789-traversee`). `invalides` demandera 19.
 - `brouillon.py` : `fermees`, `partage`, `sol_tenu` (T822) et `limite.vue`, repère facultatif (T789) ensemble.
+
+## T789, correction groupée après la relecture à pied des Invalides (30 déc.)
+
+Repère local I : `RepereLieu(-200, -965, -68.6)`. Écart = part des pixels qui changent de plus de 24 sur 255 en une image, joueur immobile.
+
+- **Aller (vue de l'hôtel, porte fermée).** `elevation.py` cuit la façade nord du vrai paquet en une image de 512 × 256 (15 186 octets, 278 triangles) : fenêtres, lucarnes, pavillons vitrés, tambour et lanterne. I(0 ; -44,7) : 2,06 → 1,22 % ; caméra à gauche 2,58 → 1,35 %, à droite 2,74 → 1,44 %.
+- **Retour (vue de l'esplanade).** Troncs et lampadaires en copies réduites (`simples`), sol pris au vrai. La bande pâle sous les arbres était le ciel : le tri par pixels ôtait le rez-de-chaussée des immeubles ; douze pans `fonds` de 4,2 m, rues laissées ouvertes. I(0 ; 66) : 2,19 → 1,55 % ; 1,25 → 0,92 et 1,07 → 0,87 % de côté. I(0 ; -150) : 0,72 → 0,24 %.
+- **Pans nus.** Porche et socles du Dôme en pierre à joints. Au-delà des murs du jardin, `invalides_abords.py` : bandes de sol, mur, 96 arbres (407 triangles). Le pignon en deux tons était le noyau d'un immeuble de l'esplanade, 6 m plus long que sa rangée : `style.pignons` le coupe et fenêtre le pignon.
+- **Pièges.** Rugosité tirée de la pierre claire : étincelles blanches et cyan, d'où une carte constante. `fonds` est dans le repère du jeu, pas celui du lieu.
+- **`t785-notables`, « postes du sud »** : il compte aussi le mur dans `loin-invalides-facade`, le pavillon y étant passé ; seuils inchangés.
+- **Coûts** : `esplanade` v12 2 052 148 octets (45 004 libres), 58 691 triangles, 39 appels ; `invalides` v7 1 472 964 octets, 59 862 triangles (138 libres), 33 appels ; `bourbon` v14 1 550 364 octets, 40 938 triangles, 36 appels. Aucun nouveau programme de shader écrit ; matériaux dérivés de ceux de la place, 0 écart.
+- **Contrôles** : `raccord` bon sur 14 et 1 avis connu (angle du parapet), tsc, 246 essais ciblés.
+- **Limites** : grands pilastres lisses du flanc du Dôme ; un reste d'écart sur les troncs et les toits lointains. Non lancés : suites de rendu, vitest entier. Non vérifié : iPhone, temps d'image.

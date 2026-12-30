@@ -11,6 +11,7 @@ import brouillon as B
 import facades as FC
 import gare as GA
 import esplanade_decor as DE
+import invalides_abords as AB
 import invalides_atlas as AT
 import invalides_decor as DI
 import zones_outils as ZO
@@ -369,7 +370,7 @@ class Invalides(Dome, Notables, Facades, B.Brouillon):
             if all(math.dist(a['p'], b['p']) >= 6.0 for b in gardes): gardes.append(a)
         self.d = {**self.d, 'ville': {**self.d['ville'], 'arbres': gardes}}
         super().arbres_releve(x0, x1, y0, y1); DE.mails(self, sorted(mail, key=lambda a: (a['p'][1], a['p'][0])))
-        P = PELOUSES + [miroir(P) for P in PELOUSES]; self.vertes = P; DI.meubler(self, P, DI.planter_ifs(self, P))
+        P = PELOUSES + [miroir(P) for P in PELOUSES]; self.vertes = P; DI.meubler(self, P, DI.planter_ifs(self, P)); AB.dresser(self)
 
     def fond_sud(self):
         """Le parterre sud et, derrière lui, les immeubles de l'avenue de Tourville : un seul front du relevé, hauteur commune, fenêtres posées (il portait à lui seul la feuille de façades)."""

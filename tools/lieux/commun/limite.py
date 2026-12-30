@@ -11,7 +11,8 @@ chez l'enfant), que le moteur cache quand l'autre lieu est montré : rien n'est 
 qu'on voit des `yeux` : à l'ouverture, rien ne change de place ni de hauteur. `garde` : les morceaux d'ici conservés (le sol, déjà commun) ; `cuits` :
 matériaux de l'autre versés dans les volumes à leur teinte (un appel de moins) ; `siens` : ceux dont la feuille est la même ici ; `propres` : versés à la
 teinte de leur propre matériau ; `tour` : voir `tourner` ; `fonds` [[x0, y0, x1, y1, hauteur, couleur], …] : un pan plein derrière une façade dont les plus
-petits triangles ne passent pas le tri (sans lui, le ciel au travers), vu en ayant (x0 ; y0) à gauche. Construire l'autre d'abord.
+petits triangles ne passent pas le tri (sans lui, le ciel au travers), vu en ayant (x0 ; y0) à gauche, dans le repère du jeu ;
+`photo` : les façades de l'autre cuites en une image sur quelques pans (`elevation.py`), et ce qu'elles cachent s'en va ; `simples` { `repere`, `copies` } : des rangs entiers d'ifs, de troncs, de lampadaires (même fichier) ; `pieds`, `fins` : ceux de `VL.poser`, dans le repère de la ligne. Construire l'autre d'abord.
 """
 import io, math
 
@@ -19,6 +20,7 @@ import numpy as np
 from PIL import Image
 
 import vue_lointaine as VL
+from elevation import Elevation, simples
 from repere import RepereLieu
 from voisin import K7, Paquet, cuire, joindre
 from zones_madeleine import morceau
@@ -127,9 +129,9 @@ def vue(B, l, mailles, copies, textures, mats):
     mailles[:] = [e for e in mailles if not e['nom'].startswith(pre + '-') or e['nom'] in garde]; poses = []
     for d, t in u['yeux']:
         x, y = r.jeu(sens * d, t); g = math.degrees(math.atan2(r.y - y, r.x - x)); poses += [(x, y, g + c) for c in u['caps']]
-    px = u['pixels']
+    px = u['pixels']; photo = Elevation(Paquet(u['nom']), u['photo']) if 'photo' in u else None; murs = photo.ecrans() if photo else (); pieds = [r.jeu(*q) for q in u.get('pieds', ())]; fins = [(*r.jeu(x, y), a, b) for x, y, a, b in u.get('fins', ())]
     while True:
-        M, T, K = [], [], []; VL.poser(M, T, K, u['nom'], pre, [(*p, px) for p in poses], k=u.get('k', 4), k_sol=u.get('k_sol', 4), sans=tuple(u.get('sans', ())), zone=u.get('zone'), entiers=tuple(u.get('entiers', ())), sol=u.get('sol'), modeles=[tuple(m) for m in u.get('modeles', ())])
+        M, T, K = [], [], []; VL.poser(M, T, K, u['nom'], pre, [(*p, px) for p in poses], k=u.get('k', 4), k_sol=u.get('k_sol', 4), sans=tuple(u.get('sans', ())), zone=u.get('zone'), entiers=tuple(u.get('entiers', ())), sol=u.get('sol'), modeles=[tuple(m) for m in u.get('modeles', ())], murs=murs, pieds=pieds, fins=fins)
         if sum(e['m'].tri() for e in M if not e['nom'].endswith('-sol')) <= u['plafond']: break
         px *= 1.15
     P = Paquet(u['nom']); V = next(e for e in M if e['mat'] == 'vcFlat')
@@ -155,5 +157,7 @@ def vue(B, l, mailles, copies, textures, mats):
             if len(i): s, q = np.unique(i.reshape(-1), return_inverse=True); m = Maille(hote['m'].attrs); m.a = {k: A[k][s].reshape(-1).tolist() for k in m.a}; m.idx = q.reshape(-1).tolist(); joindre(hote['m'], m)
         c = np.asarray(V['m'].a['position'], float).reshape(-1, 3)[np.array(V['m'].idx).reshape(-1, 3)].mean(1); V['m'] = morceau(V['m'], ~((c[:, 0] > x0) & (c[:, 0] < x1) & (-c[:, 2] > y0) & (-c[:, 2] < y1)))      # pas deux fois
     pris = {e['mat'] for e in M}; K = [m for m in K if m['nom'] in pris]; lues = {t for m in K for t in m['tex'].values()}
+    if 'simples' in u: simples(V['m'], P, RepereLieu(*u['simples']['repere']), u['simples']['copies'])
+    if photo: photo.poser(mailles, textures, mats, pre)
     mailles += M; mats += K; textures += [t for t in T if t['nom'] in lues]
     print('limite, %s : pris à %s à %.1f pixels, %s' % (pre, u['nom'], px, ', '.join('%s %d' % (e['nom'], e['m'].tri()) for e in M)))

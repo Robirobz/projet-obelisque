@@ -15,5 +15,5 @@ Esplanade des Invalides : relevé (T784), dessiné en cinq étapes (T785, 29 dé
 ## Raccord 3, `esplanade` → `invalides` (T789, 30 déc.)
 
 - **Ouvert** : porte au bout sud (−196 ; −975,2). Détail : `docs/details-esplanade.md`, « Ouverture vers `invalides` » ; limites : `docs/lieux/invalides.md`.
-- **Paquets** : `esplanade` v11 (2 095 024 octets, 57 213 triangles, 38 appels), `bourbon` v13 (sa vue de l'esplanade reprise). Les mesures du raccord 2 ci-dessus sont d'avant.
+- **Paquets** : `esplanade` v12 (2 052 148 octets, 58 691 triangles, 39 appels), `bourbon` v14 (sa vue de l'esplanade reprise). Les mesures du raccord 2 ci-dessus sont d'avant.
 - **Carte** : nom « Invalides » ; crédits dans `README.md`.
