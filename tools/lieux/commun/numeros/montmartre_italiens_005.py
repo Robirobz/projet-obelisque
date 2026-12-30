@@ -14,14 +14,14 @@ from devantures_outils import Panneau, aplat
 from enseignes_rue import ecrire, large
 
 LIEU = 'montmartre'
-PIERRE, OMBRE, GRIS, NOIR = (198, 199, 205), (146, 150, 160), (150, 156, 166), (16, 20, 22)
+PIERRE, OMBRE, GRIS, NOIR = (198, 199, 205), (146, 150, 160), (150, 156, 166), (46, 24, 8)
 CANARD, PALE, BRIQUE, VERT = (122, 172, 178), (170, 202, 190), (184, 100, 72), (132, 190, 164)
 CREME, ENCRE, BRUN, BLEU = (230, 224, 208), (44, 34, 30), (132, 62, 44), (34, 68, 158)
 TEINTES = (PIERRE, OMBRE, GRIS, NOIR, CANARD, PALE, BRIQUE, VERT)
 REF, LARGE = 3.73, 13.6
 
 # capitales à empattements, à nous : hauteur 1, (avance, traits) ; un trait : (points, épaisseur)
-G_, F_ = 0.19, 0.11
+G_, F_ = 0.165, 0.085
 
 
 def _pied(x, z): return (((x - 0.1, z), (x + 0.1, z)), 0.09)
@@ -40,16 +40,16 @@ LETTRES = {
     'N': (0.7, [(((0.12, 0.03), (0.12, 0.97)), F_), (((0.13, 0.96), (0.56, 0.04)), G_), (((0.57, 0.03), (0.57, 0.97)), F_), _pied(0.12, 0.05), _pied(0.12, 0.95), _pied(0.57, 0.95)]),
     'C': (0.62, [(((0.53, 0.8), (0.42, 0.95), (0.27, 0.94), (0.13, 0.8), (0.1, 0.5), (0.14, 0.2), (0.28, 0.05), (0.43, 0.05), (0.54, 0.2)), F_ * 1.35), (((0.12, 0.66), (0.12, 0.34)), G_)])}
 
-NOM, NOM_L, NOM_H, CAP = 'LE PASSAGE DES PRINCES', 3.7, 0.84, 0.29
+NOM, NOM_L, NOM_H, CAP, BRONZE = 'LE PASSAGE DES PRINCES', 4.45, 1.0, 0.24, (98, 56, 22)
 
 
 def caisson():
-    """Le nom dans la moitié basse du caisson crème (86 % de sa largeur), sans liseré ni emblème."""
-    t = Panneau(NOM_L, NOM_H, 40, CREME); A = [LETTRES[q][0] if q != ' ' else 0.36 for q in NOM]; k = 0.9 * NOM_L / (sum(A) * CAP); x = 0.05 * NOM_L
+    """Le nom en capitales fines et espacées, brun bronze, dans la moitié basse du caisson crème (86 % de sa largeur), sans liseré ni emblème."""
+    t = Panneau(NOM_L, NOM_H, 54, CREME); A = [LETTRES[q][0] if q != ' ' else 0.36 for q in NOM]; e_ = (0.86 * NOM_L / CAP - sum(A)) / (len(A) - 1); x = 0.07 * NOM_L
     for q, a in zip(NOM, A):
         if q != ' ':
-            for P, e in LETTRES[q][1]: t.d.line([t.P(x + u * CAP * k, 0.18 + v * CAP) for u, v in P], fill=ENCRE, width=round(e * CAP * t.k * 0.9), joint='curve')
-        x += a * CAP * k
+            for P, e in LETTRES[q][1]: t.d.line([t.P(x + u * CAP, 0.2 + v * CAP) for u, v in P], fill=BRONZE, width=max(1, round(e * CAP * t.k)), joint='curve')
+        x += (a + e_) * CAP
     return t.fini()
 
 
@@ -115,17 +115,17 @@ def passage(F, s0, s1, H):
     for s, g in ((s0, -1), (s1, 1)): F.joue(s, -0.03, 0.14, 0.0, H - 0.02, PIERRE, g)
     # le passage : creux profond et noir
     teinte(PA, PB, 0.0, HAUT, -0.7, NOIR)
-    for s, g in ((X(PA), 1), (X(PB), -1)): F.joue(s, -0.7, 0.14, 0.0, Z(HAUT), OMBRE, g)
-    F.plat(X(PA), X(PB), -0.7, 0.14, Z(HAUT), OMBRE, False)
+    for s, g in ((X(PA), 1), (X(PB), -1)): F.joue(s, -0.7, 0.14, 0.0, Z(HAUT), (56, 40, 30), g)
+    F.plat(X(PA), X(PB), -0.7, 0.14, Z(HAUT), (56, 40, 30), False)
     # deux portillons de verre à mi-hauteur, leurs lisses et poteaux
     for a, b, u in ((PA + 0.2, 3.6, (0.0, 1.0)), (4.6, PB - 0.04, (0.35, 1.0))):
         F.mur(X(a), X(b), Z(0.08), Z(1.45), -0.2, 'mon005it-portillon', u); F.bloc(X(a), X(b), -0.22, -0.15, Z(1.45), Z(1.52), GRIS, 'fh')
         for x in (a, b - 0.08): teinte(x, x + 0.08, 0.0, 1.52, -0.17, GRIS)
     teinte(3.95, 4.08, 0.0, 2.2, -0.3, GRIS)
     # auvent gris et caisson au nom
-    F.bloc(X(0.1), X(4.65), 0.14, 0.46, Z(2.22), Z(3.12), GRIS, 'hbd')
-    teinte(0.1 + NOM_L, 4.65, 2.22, 3.12, 0.46, GRIS); teinte(0.1, 0.1 + NOM_L, 3.08, 3.12, 0.46, GRIS)
-    F.mur(X(0.1), X(0.1 + NOM_L), Z(2.22), Z(2.22 + NOM_H + 0.02), 0.465, 'mon005it-nom')
+    F.bloc(X(0.1), X(4.75), 0.14, 0.46, Z(2.1), Z(3.12), GRIS, 'hbd')
+    teinte(0.1 + NOM_L, 4.75, 2.1, 3.12, 0.46, GRIS)
+    F.mur(X(0.1), X(0.1 + NOM_L), Z(2.1), Z(2.1 + NOM_H + 0.02), 0.465, 'mon005it-nom')
     F.mur(X(0.35), X(0.69), Z(1.55), Z(1.85), 0.15, 'mon005it-cinq')
     # la baie : deux étages de verre en léger retrait, meneaux et traverse en relief
     for s, g in ((X(BA), 1), (X(BB), -1)): F.joue(s, -0.08, 0.14, 0.0, Z(HAUT), OMBRE, g)
