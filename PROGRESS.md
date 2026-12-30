@@ -10278,3 +10278,11 @@ Demande : « améliore les graphismes de la fête foraine, que ça ressemble à 
 - Autres lieux rephotographiés de force, ancien et nouveau code : paquets identiques.
 - Essai `t934` : 8 sur 8 ; les 8 échouent sur les paquets de v28. Celui qui compare les clartés demande numpy : il ne tourne pas sur GitHub.
 - Non fait : essais de rendu, temps d'image, vitest entier, iPhone.
+
+## T970 — compteur de joueurs anonyme
+
+- Demande : suivre combien de joueurs jouent. Fait maison, sans identifiant : totaux par jour dans `stats_jours` (table ajoutée à `server/schema.ts`, accord du propriétaire), page privée `/stats`. Décision et limites : `docs/domaines/reseau.md` ; étapes : `livraison.md`.
+- Page construite : 4 872 709 → 4 874 923 octets (+2 214). Rien dans la boucle de rendu, aucun objet de scène.
+- Essais : `stats` et `comptage` (6 sur 17 échouent quand la branche du serveur, le report des fractions et la mémoire du jour sont retirés) ; Postgres 16 jetable, requête Neon comprise ; 180 essais ciblés voisins.
+- Vu à 844×390 et 568×320 (accueil, script du jeu retiré : le jeu ne démarrait pas assez vite en rendu logiciel) et 390×844 / 844×390 (page de stats).
+- Non fait : vitest entier, essais de rendu, iPhone, Render et Neon.
