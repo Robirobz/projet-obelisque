@@ -38,36 +38,70 @@ describe('T995 : pose automatique des intérieurs', () => {
         for (const m of paq.mailles) {
           let o = m.idx.length - 3 * (m.coupes ?? []).reduce((n, c) => n + c[1], 0); const place = i => [0, 1, 2].map(k => { const v = 3 * m.idx[i + k], P = m.att.position.a; return [...vers(p, P[v], -P[v + 2]), P[v + 1]]; });
           if (/verre/.test(m.nom)) for (let i = 0; i < o; i += 3) if (place(i).every(([s, d, h]) => Math.abs(s) < p.demi && Math.abs(d) < 0.05 && h < p.haut + 0.05)) glace++;
-          for (const [cle, n] of m.coupes ?? []) { if (cle === `pres/${p.cle}`) for (let i = o; i < o + 3 * n; i += 3) if (!/-sol$/.test(m.nom)) { cedes++; for (const [, , h] of place(i)) expect(h, p.cle).toBeLessThan(/-boutiques-|-mobilier/.test(m.nom) ? p.haut + 0.01 : 2.97); } o += 3 * n; }
+          for (const [cle, n] of m.coupes ?? []) { if (cle === `pres/${p.cle}`) for (let i = o; i < o + 3 * n; i += 3) if (!/-sol$/.test(m.nom)) { cedes++; for (const [, d, h] of place(i)) expect(h, p.cle).toBeLessThan(/-boutiques-|-mobilier/.test(m.nom) ? p.haut + 0.01 : d > -0.055 ? releve(z, p).zh + 0.01 : 2.97); } o += 3 * n; }
         }
         expect(cedes, p.cle).toBeGreaterThan(20); expect(glace, p.cle).toBeGreaterThanOrEqual(2);
       }
     }
   });
-  it('B1477 : aucun mur caché, d\'ici ou d\'un voisin, ne traverse une pièce posée ; le voisin le reprend quand le lieu est fermé', async () => {
-    // Des segments tirés dans la pièce, de la vitrine au fond et d'un bout à l'autre, contre tout ce que les lieux dessinent encore quand la boutique est montrée.
-    const S = CAS.flatMap(([nom, z, p]) => { const L = 2 * p.demi, l = []; for (const e of [0.5, 1.4, 2.85, 2.93]) { for (let s = 0.35; s < L - 0.3; s += 0.4) l.push([[s, -0.35, e], [0, -2.35, 0], true]); for (const d of [-0.45, -1, -1.7, -2.4]) l.push([[0.35, d, e], [L - 0.7, 0, 0], false]); } return [{ nom, z, p, L, l }]; });
-    const croix = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], point = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], moins = (a, b) => a.map((x, i) => x - b[i]), gris = [], rendus = [];
+  /** Aire d'un triangle entre des bornes [(axe, bas, haut)], repère (long du mur, rue, haut). */
+  const rogner = (q, bornes) => {
+    for (const [k, bas, haut] of bornes) for (const [e, b] of [[1, bas], [-1, -haut]]) {
+      const l = []; q.forEach((x, i) => { const y = q[(i + 1) % q.length], d = x[k] * e - b, f = y[k] * e - b; if (d >= 0) l.push(x); if (d * f < 0) l.push(x.map((c, n) => c + (y[n] - c) * d / (d - f))); });
+      if (l.length < 3) return 0; q = l;
+    }
+    const N = [0, 0, 0]; for (let i = 2; i < q.length; i++) { const n = croix(moins(q[i - 1], q[0]), moins(q[i], q[0])); for (const k of [0, 1, 2]) N[k] += n[k] / 2; } return Math.hypot(...N);
+  };
+  const croix = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], moins = (a, b) => a.map((x, i) => x - b[i]);
+  const BARRIERE = /^[a-z]+-[a-z]+$/;      // `<lieu>-<porte>` : la barrière d'une rue voisine fermée, posée sur le trottoir devant la pièce, absente quand les deux rues sont montrées
+  const releve = (z, p) => JSON.parse(fs.readFileSync(new URL(`../../tools/lieux/${z.nom}/devantures.json`, import.meta.url), 'utf8'))[p.cle];
+  const vitre = paq => new Set(paq.mats.filter(m => m.tex?.map === 'vitrine').map(m => m.nom));
+  /** Les triangles d'un lieu près d'une boutique, dans son repère, avec le bout coupé qui les ôte. */
+  const pres = function* (paq, p, sauf) {
+    for (const m of paq.mailles) {
+      if (m.modele || sauf.has(m.mat) || !(m.att.position?.a.length >= 9)) continue;
+      const P = m.att.position.a, cles = []; let o = m.idx.length / 3 - (m.coupes ?? []).reduce((k, b) => k + b[1], 0); for (const [k, q] of m.coupes ?? []) { cles.push([o, o + q, k]); o += q; }
+      for (let i = 0; i < m.idx.length; i += 3) {
+        const q = [0, 1, 2].map(k => { const v = 3 * m.idx[i + k], [s, d] = vers(p, P[v], -P[v + 2]); return [s + p.demi, d, P[v + 1]]; });
+        if (q.every(x => x[0] < 0) || q.every(x => x[0] > 2 * p.demi) || q.every(x => x[1] > 0.5) || q.every(x => x[1] < -3)) continue;
+        yield [q, m, cles.find(([a, b]) => i / 3 >= a && i / 3 < b)?.[2]];
+      }
+    }
+  };
+  it('B1477, T1033 : aucun mur caché, d\'ici ou d\'un voisin, n\'entre dans une pièce posée, jusqu\'à ses bouts ; le voisin le reprend quand le lieu est fermé', async () => {
+    // Ce que chaque lieu dessine encore quand la boutique est montrée est rogné à la pièce : rien ne doit y dépasser, à 6 cm des bouts comme au milieu (des rayons s'arrêtaient à 35 cm : Hôtel Chavanel, Café Bouton).
+    const gris = [], rendus = [];
     for (const z of ZONES) {
       if (!fs.existsSync(new URL(`../public/zones/${nomPaquet(z)}`, import.meta.url))) continue;
-      const paq = await lire(z), sols = new Set(paq.mats.filter(m => m.base === 'sol').map(m => m.nom));
-      for (const c of S) {
-        const regle = z === c.z ? Object.values(JSON.parse(fs.readFileSync(new URL(`../../tools/lieux/${z.nom}/fiche.json`, import.meta.url), 'utf8')).paquet.pres_coupe).flat() : [];
-        for (const m of paq.mailles) {
-          if (m.modele || sols.has(m.mat) || regle.includes(m.nom) || !(m.att.position?.a.length >= 9)) continue;
-          const P = m.att.position.a, cles = []; let o = m.idx.length / 3 - (m.coupes ?? []).reduce((k, b) => k + b[1], 0); for (const [k, q] of m.coupes ?? []) { cles.push([o, o + q, k]); o += q; }
-          for (let i = 0; i < m.idx.length; i += 3) {
-            const q = [0, 1, 2].map(k => { const v = 3 * m.idx[i + k], [s, d] = vers(c.p, P[v], -P[v + 2]); return [s + c.p.demi, d, P[v + 1]]; });
-            if (q.every(x => x[0] < 0.3) || q.every(x => x[0] > c.L - 0.3) || q.every(x => x[1] > -0.35) || q.every(x => x[1] < -2.7)) continue;
-            const e = moins(q[1], q[0]), f = moins(q[2], q[0]);
-            const vu = c.l.some(([a, D, face]) => { const h = croix(D, f), k = point(e, h); if (face ? k > -1e-9 : Math.abs(k) < 1e-9) return false; const w = moins(a, q[0]), u = point(w, h) / k, g = croix(w, e), x = point(g, D) / k, y = point(f, g) / k; return u >= 0 && x >= 0 && u + x <= 1 && y > 0 && y < 1; });
-            if (!vu) continue; const cle = cles.find(([a, b]) => i / 3 >= a && i / 3 < b)?.[2]; (cle === `pres/${c.p.cle}` || cle === `${c.z.nom}/voisin` && z !== c.z ? rendus : gris).push(`${c.nom} : ${m.nom}`);
-          }
-        }
+      const paq = await lire(z), sols = paq.mats.filter(m => m.base === 'sol').map(m => m.nom);
+      for (const [nom, zp, p] of CAS) for (const [q, m, cle] of pres(paq, p, new Set([...sols, ...z === zp ? vitre(paq) : []]))) {
+        if (BARRIERE.test(cle)) continue;
+        const n = croix(moins(q[1], q[0]), moins(q[2], q[0])); if (n[1] > 0.999 * Math.hypot(...n) || Math.max(...q.map(x => x[2])) < 0.3) continue;      // le dos d'un mur parallèle à la rue n'est pas dessiné
+        const [g, h] = releve(zp, p).retrait ?? [0.05, 0.05];                       // où sont ses cloisons : au coin d'une rue, elles passent devant la vitrine du voisin (`retraits`)
+        if (rogner(q, [[0, g + 0.02, 2 * p.demi - h - 0.02], [1, -2.95, -0.06], [2, 0.03, 2.89]]) < 0.004) continue;
+        (cle === `pres/${p.cle}` || cle === `${zp.nom}/voisin` && z !== zp ? rendus : gris).push(`${nom} : ${m.nom}`);
       }
     }
     expect([...new Set(gris)]).toEqual([]); for (const c of ['celadon', 'marechal', 'christelle', 'marionnette', 'cafelin']) expect(rendus.some(r => r.startsWith(`tronchet ${c} `)), c).toBe(true);
   }, 60000);
+  it('T1033 : rien de l\'ancienne devanture ne reste devant la pièce, entre ses piles et sous son bandeau', async () => {
+    for (const z of LIEUX) {
+      const paq = await lire(z), sauf = new Set([...paq.mats.filter(m => m.base === 'sol').map(m => m.nom), ...vitre(paq)]), reste = [];
+      for (const [nom, zp, p] of CAS) if (zp === z) {
+        const { baies, porte, zh } = releve(z, p), bords = [...baies, ...porte ? [porte] : []].flatMap(b => [b[0], b[1]]), trou = [[0, Math.min(...bords) + 0.02, Math.max(...bords) - 0.02], [1, -0.06, 0.13], [2, 0.2, zh - 0.02]];
+        for (const [q, m, cle] of pres(paq, p, sauf)) if (cle !== `pres/${p.cle}` && !BARRIERE.test(cle) && rogner(q, trou) > 0.004) reste.push(`${nom} : ${m.nom}`);
+      }
+      expect([...new Set(reste)]).toEqual([]);
+    }
+  });
+  it.each(CAS)('T1033 : %s, le châssis monte jusque derrière le bandeau, sans jour en haut des glaces', async (_n, z, p) => {
+    const { zh } = releve(z, p), haut = Math.max(...[...pres(await lire(paquetPres(z.nom, p)), p, new Set())].filter(([q, m]) => { const n = croix(moins(q[1], q[0]), moins(q[2], q[0])); return m.mat === 'vcFlat' && q.every(x => x[1] > 0 && x[1] < 0.1) && n[1] < -0.999 * Math.hypot(...n); }).flatMap(([q]) => q.map(x => x[2])));
+    expect(haut).toBeGreaterThan(zh + 0.002); expect(haut).toBeLessThan(zh + 0.02);
+  });
+  it.each(CAS)('T1033 : %s, ses cloisons sont là où le relevé les dit', async (_n, z, p) => {
+    const [g, h] = releve(z, p).retrait ?? [0.05, 0.05], murs = [...pres(await lire(paquetPres(z.nom, p)), p, new Set())].map(([q]) => q).filter(q => Math.max(...q.map(x => x[1])) > -0.2 && Math.max(...q.map(x => x[2])) > 2.4 && Math.max(...q.map(x => x[0])) - Math.min(...q.map(x => x[0])) < 0.002 && Math.min(...q.map(x => x[1])) < -0.25).map(q => q[0][0]);
+    expect(Math.min(...murs)).toBeCloseTo(g + 0.01, 2); expect(Math.max(...murs)).toBeCloseTo(2 * p.demi - h - 0.01, 2);
+  });
   it('deux boutiques posées du même métier ne portent pas la même garniture', async () => {
     const vues = new Map(); for (const [nom, z, p] of CAS) { const q = await lire(paquetPres(z.nom, p)), g = `${p.metier} ${q.pieces.map(e => e[0]).sort()}`; expect(vues.get(g), nom).toBeUndefined(); vues.set(g, nom); }
   });
