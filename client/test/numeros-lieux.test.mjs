@@ -435,7 +435,7 @@ for cle in N.FACADES:
     N.FACADES[cle](F, s0, s0 + 3.2, 3.45)
     for n, v in zip(F.R.uv.call_args_list, F.E._verser.call_args_list):
         nom, P, uv = n.args[0][10:], v.args[1], v.kwargs['uv']
-        if nom in ('stratto', 'service', 'nom', 'aperitivo', 'angle', 'quai', 'pizze', 'pasta'):
+        if nom in ('stratto', 'service', 'nom', 'aperitivo', 'angle', 'quai', 'pizze', 'pasta', 'trattoria', 'frange'):
             h, w = images['palais015-' + nom][0].shape[:2]
             r['plaques'][nom] = dict(s=[P[0][0], P[1][0]], z=[P[0][2], P[3][2]], uv=uv, travee=[s0, s0 + 3.2, F.L], texels=[w / math.dist(P[0], P[1]), h / math.dist(P[0], P[3])])
 print(json.dumps(r))`;
@@ -443,12 +443,12 @@ print(json.dumps(r))`;
   it('les huit inscriptions se lisent à l\'endroit, sur leur devanture, nettes (80 texels par mètre) et sans étirement', () => {
     const { loin, plaques } = lu(python(code, outils));
     expect(loin).toBe(true);
-    expect(Object.keys(plaques).sort()).toEqual(['angle', 'aperitivo', 'nom', 'pasta', 'pizze', 'quai', 'service', 'stratto']);
+    expect(Object.keys(plaques).sort()).toEqual(['angle', 'aperitivo', 'frange', 'nom', 'pasta', 'pizze', 'quai', 'service', 'stratto', 'trattoria']);
     for (const [nom, { s, z, uv, travee: [s0, s1, L], texels: [h, v] }] of Object.entries(plaques)) {
       expect(s[1], nom).toBeGreaterThan(s[0]); expect(z[1], nom).toBeGreaterThan(z[0]);
       expect(uv[1][0], nom).toBeGreaterThan(uv[0][0]); expect(uv[3][1], nom).toBeGreaterThan(uv[0][1]);
       // Le nom du quai court sur les deux travées ; les autres restent sur la leur, à l'auvent près.
-      expect(s[0], nom).toBeGreaterThanOrEqual(nom === 'quai' ? 0 : s0 - 0.8); expect(s[1], nom).toBeLessThanOrEqual(nom === 'quai' ? s0 + 8.6 : Math.max(s1 + 0.8, L));
+      expect(s[0], nom).toBeGreaterThanOrEqual(['quai', 'pizze', 'pasta', 'trattoria', 'frange'].includes(nom) ? 0 : s0 - 0.8); expect(s[1], nom).toBeLessThanOrEqual(['quai', 'pizze', 'pasta', 'trattoria', 'frange'].includes(nom) ? s0 + 8.6 : Math.max(s1 + 0.8, L));
       expect(Math.min(h, v), nom).toBeGreaterThanOrEqual(80); expect(h / v, nom).toBeGreaterThan(0.8); expect(h / v, nom).toBeLessThan(1.25);
     }
   });

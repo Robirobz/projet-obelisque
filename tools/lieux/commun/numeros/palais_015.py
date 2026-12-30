@@ -21,7 +21,9 @@ from devantures_outils import Panneau
 LIEU = 'orfevres'
 
 NOIR, NOIR2, VITRE, OR, BLANC = (22, 24, 22), (44, 44, 40), (34, 40, 44), (226, 184, 96), (240, 238, 228)
-TOILE, RAIE, BORDEAUX, BORDEAUX2, VERT = (206, 202, 190), (150, 148, 144), (122, 32, 50), (92, 24, 38), (30, 62, 46)
+TOILE, RAIE, BORDEAUX, BORDEAUX2, VERT = (206, 202, 190), (150, 148, 144), (104, 18, 30), (80, 14, 24), (30, 62, 46)
+NUIT, OR_VIF, SOMBRE = (16, 17, 16), (255, 200, 60), (30, 22, 20)
+CLAIR, AMBRE, MOTS = (226, 222, 208), (150, 92, 40), (('PIZZE', 2.0), ('PASTA', 2.1), ('TRATTORIA', 3.4))
 
 # capitales à empattements étroites (pleins épais), capitales hautes et fines, anglaise : (avance, chemins), capitales de 1 de haut
 def _s(*x): return [((a, 0.0), (b, 0.0)) for a, b in x[0]] + [((a, 1.0), (b, 1.0)) for a, b in x[1]]
@@ -82,45 +84,57 @@ def images():
     s = Panneau(2.4, 0.5, 40, TOILE)
     for k in range(6): s.rect(k * 0.4, 0, k * 0.4 + 0.17, 0.5, RAIE)
     r['palais015-raies'] = s.fini()
-    g = Panneau(2.4, 0.2, 80, (30, 30, 28))
+    g = Panneau(2.4, 0.2, 56, (30, 30, 28))
     for k in range(12): g.d.ellipse([*g.P(k * 0.2 + 0.06, 0.16), *g.P(k * 0.2 + 0.15, 0.05)], fill=(255, 92, 76) if k % 2 else (255, 226, 160))
     r['palais015-ampoules'] = g.fini()
     # le petit panneau du nom, devant le store
-    n = Panneau(2.1, 0.5, 130, (62, 16, 18)); n.rect(0.03, 0.03, 2.07, 0.47, (38, 12, 14))
+    n = Panneau(2.1, 0.5, 72, (62, 16, 18)); n.rect(0.03, 0.03, 2.07, 0.47, (38, 12, 14))
     ecrit(n, 1.05, 0.1, 0.31, "SOLEIL D'OR", (214, 40, 40), SERIF, 0.25, 1.88); ecrit(n, 1.05, 0.1, 0.31, "SOLEIL D'OR", (255, 244, 226), SERIF, 0.15, 1.88); r['palais015-nom'] = n.fini()
     # les glaces : nue, à pilier de pierre, à « SERVICE NON STOP »
-    for nom, mont, mots in (('nue', (1.1, 2.1), False), ('pilier', (1.55, 2.4), False), ('service', (), True)):
-        v = Panneau(3.2, 2.75, 80 if mots else 24, NOIR); glaces(v, 3.2, mont)
+    for nom, mont in (('nue', (1.1, 2.1)), ('pilier', (1.55, 2.4))):
+        v = Panneau(3.2, 2.75, 20, NOIR); glaces(v, 3.2, mont)
         if nom == 'pilier': v.rect(0.04, 0.0, 0.62, 2.7, (176, 164, 140))
-        if mots:
-            v.baton(0.45, 2.75, 1.85, 0.34, 'SERVICE', OR, 0.2, 0.0, 0.3); v.baton(0.22, 2.98, 1.34, 0.4, 'NON STOP', OR, 0.2, 0.0, 0.3)
         r['palais015-' + nom] = v.fini()
+    v = Panneau(2.9, 0.95, 80, NOIR); v.baton(0.3, 2.6, 0.54, 0.34, 'SERVICE', OR, 0.2, 0.0, 0.3); v.baton(0.07, 2.83, 0.03, 0.4, 'NON STOP', OR, 0.2, 0.0, 0.3); r['palais015-service'] = v.fini()
     # l'angle : l'auvent noir au nom, et la glace aux petites capitales blanches
-    a = Panneau(3.9, 0.62, 110, NOIR); ecrit(a, 1.95, 0.12, 0.4, 'APERITIVO TRATTORIA', BLANC, DECO, 0.085, 3.6); r['palais015-aperitivo'] = a.fini()
-    w = Panneau(3.2, 2.75, 81, NOIR); glaces(w, 3.2, (0.55, 2.65))
-    w.baton(0.66, 2.54, 1.93, 0.14, 'BREAKFAST · TEA TIME'.replace('·', '-'), BLANC, 0.17, 0.0, 0.3); w.baton(0.66, 2.54, 1.66, 0.14, 'FOOD AND DRINKS', BLANC, 0.17, 0.0, 0.3)
-    w.rect(0.14, 0.05, 3.06, 0.14, (138, 138, 132)); r['palais015-angle'] = w.fini()
+    a = Panneau(3.9, 0.62, 104, NOIR); ecrit(a, 1.95, 0.12, 0.4, 'APERITIVO TRATTORIA', BLANC, DECO, 0.085, 3.6); r['palais015-aperitivo'] = a.fini()
+    w = Panneau(2.0, 0.5, 80, NOIR)
+    w.baton(0.05, 1.95, 0.31, 0.14, 'BREAKFAST - TEA TIME', BLANC, 0.17, 0.0, 0.3); w.baton(0.05, 1.95, 0.04, 0.14, 'FOOD AND DRINKS', BLANC, 0.17, 0.0, 0.3); r['palais015-angle'] = w.fini()
     f = Panneau(1.6, 0.4, 24, NOIR)
     for k in range(34): x, z = (k * 0.618) % 1.0 * 1.56, (k * 0.377) % 1.0 * 0.26; f.d.ellipse([*f.P(x, z + 0.16), *f.P(x + 0.17, z)], fill=((52, 90, 46), (72, 114, 56), (38, 70, 38))[k % 3])
     r['palais015-feuilles'] = f.fini()
-    # le quai : le nom doré sur vert (les deux travées), le store vert au lambrequin blanc, ses glaces
-    q = Panneau(7.9, 0.66, 97, VERT); q.rect(0.05, 0.05, 7.85, 0.09, (150, 120, 60)); ecrit(q, 3.95, 0.15, 0.4, "LE SOLEIL D'OR", OR, SERIF, 0.2, 5.6); r['palais015-quai'] = q.fini()
-    u = Panneau(0.2, 0.2, 80, VERT); r['palais015-vert'] = u.fini()
-    t = Panneau(8.5, 0.3, 40, (226, 224, 214))
-    for k in range(42): t.d.ellipse([*t.P(k * 0.2 + 0.01, 0.05), *t.P(k * 0.2 + 0.19, -0.05)], fill=VERT)
-    r['palais015-frange'] = t.fini()
-    for nom, mot in (('pizze', 'PIZZE'), ('pasta', 'PASTA')):
-        v = Panneau(3.2, 2.75, 81, NOIR); glaces(v, 3.2, (0.95, 2.25)); v.baton(1.02, 2.18, 1.5, 0.3, mot, BLANC, 0.19, 0.0, 0.3); r['palais015-' + nom] = v.fini()
-    # Stratto : la toile bordeaux au damier et à l'anglaise, le lambrequin, la vitrine
-    c = Panneau(3.5, 1.1, 96, BORDEAUX); n = large('Stratto', 0.56, ANGLAISE); x = (3.5 - n - 0.55) / 2
+    # le quai : le nom en bâtons d'or, court et à gauche sur fond presque noir ; le lambrequin clair à la petite marque ; les glaces chaudes d'un seul tenant
+    q = Panneau(4.1, 0.46, 81, NUIT); q.baton(0.1, 4.0, 0.07, 0.32, "LE SOLEIL D'OR", OR_VIF, 0.2, 0.0, 0.3); r['palais015-quai'] = q.fini()
+    for nom, c in (('nuit', NUIT), ('vert', VERT), ('sombre', SOMBRE), ('clair', CLAIR)): u = Panneau(0.2, 0.2, 80, c); r['palais015-' + nom] = u.fini()
+    t = Panneau(1.7, 0.24, 84, CLAIR); t.rect(0.02, 0.01, 1.68, 0.23, NUIT); t.baton(0.1, 1.6, 0.045, 0.15, "SOLEIL D'OR", BLANC, 0.18, 0.0, 0.3); r['palais015-frange'] = t.fini()
+    g = Panneau(0.72, 2.42, 24, NUIT); chaud(g, 0.0, 0.72, 0.45, 2.34, 0.72); r['palais015-travee'] = g.fini()
+    for mot, l in MOTS:
+        g = Panneau(l, 0.62, 81, AMBRE); g.baton(0.05, l - 0.05, 0.035, 0.55, mot, BLANC, 0.18, 0.0, 0.25); r['palais015-' + mot.lower()] = g.fini()
+    # Stratto : la toile bordeaux, damier et nom à l'anglaise en bas à droite ; le lambrequin ; la vitrine éclairée
+    c = Panneau(3.5, 1.6, 81, BORDEAUX); n = large('Stratto', 0.4, ANGLAISE); x = 3.5 - n - 0.42 - 0.2
     for i in range(4):
         for j in range(4):
-            if (i + j) % 2 == 0: c.rect(x + i * 0.1, 0.34 + j * 0.1, x + i * 0.1 + 0.1, 0.44 + j * 0.1, BLANC)
-    ecrit(c, x + 0.55 + n / 2, 0.3, 0.56, 'Stratto', BLANC, ANGLAISE, 0.11, n, 0.16); r['palais015-stratto'] = c.fini()
-    d = Panneau(3.5, 0.26, 110, BORDEAUX2); d.rect(0, 0.23, 3.5, 0.26, (196, 190, 186)); ecrit(d, 1.75, 0.05, 0.16, 'Stratto', BLANC, ANGLAISE, 0.13, None, 0.16); r['palais015-rappel'] = d.fini()
-    v = Panneau(3.2, 2.75, 28, (58, 26, 30)); glaces(v, 3.2, (1.0,), 0.95, 2.6, (58, 26, 30)); v.rect(0.14, 0.12, 3.06, 0.8, (40, 36, 34)); v.rect(0.07, 0.95, 3.13, 1.02, (190, 190, 186)); r['palais015-comptoir'] = v.fini()
-    u = Panneau(0.2, 0.2, 80, BORDEAUX2); r['palais015-bordeaux'] = u.fini()
+            if (i + j) % 2 == 0: c.rect(x + i * 0.08, 0.22 + j * 0.09, x + (i + 1) * 0.08, 0.22 + (j + 1) * 0.09, BLANC)
+    ecrit(c, x + 0.42 + n / 2, 0.22, 0.4, 'Stratto', BLANC, ANGLAISE, 0.09, n); r['palais015-stratto'] = c.fini()
+    d = Panneau(3.5, 0.26, 72, BORDEAUX2); n = large('Stratto', 0.15, ANGLAISE); ecrit(d, 1.75, 0.05, 0.15, 'Stratto', BLANC, ANGLAISE, 0.1, n); d.rect(0.0, 0.235, 3.5, 0.26, BLANC); r['palais015-rappel'] = d.fini()
+    v = Panneau(3.2, 2.5, 24, SOMBRE); chaud(v, 0.1, 3.1, 0.75, 2.38, 1.0)
+    v.rect(0.1, 0.55, 3.1, 0.74, (255, 250, 226))                                                                          # la bande blanche du comptoir
+    for k in range(9): x = 0.3 + k * 0.32; v.d.ellipse([*v.P(x, 2.3), *v.P(x + 0.12, 2.18)], fill=(255, 92, 76) if k % 2 else (255, 236, 190))
+    v.d.ellipse([*v.P(2.3, 1.95), *v.P(2.85, 1.4)], outline=(255, 176, 40), width=6); r['palais015-comptoir'] = v.fini()
+    b = Panneau(0.2, 0.2, 80, BORDEAUX); r['palais015-bordeaux'] = b.fini()
     return r
+
+
+def chaud(t, x0, x1, z0, z1, pas):
+    """Une glace éclairée du dedans : travées étroites, ambre, étagères et lampes."""
+    t.rect(x0, z0, x1, z1, (150, 92, 40)); t.rect(x0, z1 - 0.5, x1, z1, (196, 128, 52))
+    for z in (z0 + 0.35, z0 + 0.8): t.rect(x0, z, x1, z + 0.05, (84, 50, 26))
+    k = 0
+    while x0 + 0.12 + k * 0.27 < x1 - 0.2:
+        x = x0 + 0.12 + k * 0.27; z = z0 + (0.4 if k % 3 else 0.85); t.rect(x, z, x + 0.11, z + 0.2 + 0.08 * (k % 2), ((216, 176, 110), (110, 60, 34), (232, 200, 140))[k % 3])
+        if k % 2: t.d.ellipse([*t.P(x, z1 - 0.18), *t.P(x + 0.14, z1 - 0.32)], fill=(255, 214, 130))
+        k += 1
+    for k in range(int((x1 - x0) / pas) + 1): t.rect(x0 + k * pas - 0.035, z0, x0 + k * pas + 0.035, z1, SOMBRE)
 
 
 def quad(F, Q, nom, u0=0.0, u1=1.0, v0=0.0, v1=1.0):
@@ -156,44 +170,46 @@ def p3(F, s0, s1, H): raye(F, s0, s1, H, 0.55, 0.75, 'palais015-pilier')
 
 
 def p4(F, s0, s1, H):
-    raye(F, s0, s1, H, 0.75, 0.75, 'palais015-service')
-    m = (s0 + s1) / 2; plat(F, m - 0.92, m + 0.92, 2.6, 3.04, 1.04, 'palais015-nom')
+    raye(F, s0, s1, H, 0.75, 0.75, 'palais015-nue')
+    m = (s0 + s1) / 2; plat(F, m - 1.45, m + 1.45, 1.3, 2.25, 0.035, 'palais015-service'); plat(F, m - 0.92, m + 0.92, 2.6, 3.04, 1.04, 'palais015-nom')
 
 
 def p5(F, s0, s1, H):
     """L'angle : auvent noir au nom, feuillages dessus, glace aux petites capitales."""
     a, b = s0 - 0.75, F.L
-    vitrine(F, s0, s1, 'palais015-angle'); bandeau(F, a, b, H)
+    vitrine(F, s0, s1, 'palais015-nue'); bandeau(F, a, b, H)
+    plat(F, s0 + 0.6, s0 + 2.6, 1.62, 2.12, 0.035, 'palais015-angle')
     for x, y in ((a, s0), (s1, b)): plat(F, x, y, 0.0, 2.75, 0.02, 'palais015-nue', 0.01, 0.03)
     plat(F, a, b, 2.58, 3.3, 0.75, 'palais015-aperitivo'); F.plat(a, b, 0.0, 0.75, 3.3, NOIR, True); F.plat(a, b, 0.0, 0.75, 2.58, NOIR, False)
     F.joue(a, 0.0, 0.75, 2.58, 3.3, NOIR, -1); F.joue(b, 0.0, 0.75, 2.58, 3.3, NOIR, 1)
     plat(F, a, b, 3.3, 3.68, 0.72, 'palais015-feuilles')
 
 
-def quai(glace, enseigne=False):
-    """Le quai : la première travée porte le nom et le store vert d'un seul tenant sur les deux, sans couture au milieu des lettres."""
-    def dessin(F, s0, s1, H):
-        vitrine(F, s0, s1, glace)
-        for x, y in ((max(0.0, s0 - 0.83), s0), (s1, s1 + 0.75)): plat(F, x, y, 0.0, 2.75, 0.02, 'palais015-nue', 0.01, 0.34)
-        if not enseigne: return
-        a, b = 0.0, s0 + 8.55
-        plat(F, a, b, 3.02, 3.8, 0.08, 'palais015-quai')
-        F.plat(a, b, 0.0, 0.9, 3.02, VERT, True)
-        plat(F, a, b, 2.66, 3.02, 0.9, 'palais015-vert'); plat(F, a, b, 2.42, 2.66, 0.9, 'palais015-frange')
-    return dessin
+def quai(F, s0, s1, H):
+    """Le quai : la première travée porte le tout d'un seul tenant sur les deux, sans couture au milieu des lettres."""
+    a, b = 0.0, s0 + 8.55
+    n = round((b - a) / 0.72); k = (b - a) / n
+    for i in range(n): plat(F, a + i * k, a + (i + 1) * k, 0.0, 2.42, 0.025, 'palais015-travee')
+    x = 0.3
+    for mot, l in MOTS: plat(F, x, x + l, 0.98, 1.6, 0.035, 'palais015-' + mot.lower()); x += l + 0.6
+    plat(F, a, b, 3.02, 3.8, 0.08, 'palais015-nuit'); plat(F, 0.5, 4.6, 3.18, 3.64, 0.09, 'palais015-quai')
+    F.plat(a, b, 0.0, 0.9, 3.02, VERT, True)
+    plat(F, a, b, 2.66, 3.02, 0.9, 'palais015-vert'); plat(F, a, b, 2.3, 2.66, 0.9, 'palais015-clair'); plat(F, 3.75, 5.45, 2.36, 2.6, 0.91, 'palais015-frange')
+    for k in range(6): plat(F, a + k * (b - a) / 6, a + (k + 1) * (b - a) / 6, 2.96, 3.16, 0.92, 'palais015-feuilles', 0.0, 0.98)
 
 
 def stratto(F, s0, s1, H):
     a, b = s0 - 0.15, s1 + 0.15
-    vitrine(F, s0, s1, 'palais015-comptoir')
-    pente(F, a, b, 2.62, H + 0.1, 0.95, 0.04, 'palais015-stratto'); plat(F, a, b, 2.36, 2.62, 0.95, 'palais015-rappel')
+    plat(F, s0 - 0.3, s1 + 0.3, 0.0, 2.6, 0.015, 'palais015-sombre')                                                        # le tour sombre
+    plat(F, s0, s1, 0.0, 2.5, 0.03, 'palais015-comptoir')
+    pente(F, a, b, 2.5, H + 0.1, 1.2, 0.04, 'palais015-stratto'); plat(F, a, b, 2.24, 2.5, 1.2, 'palais015-rappel')
     for x, sens in ((a, -1), (b, 1)):
-        P = [(x, 0.04, 2.62), (x, 0.95, 2.62), (x, 0.04, H + 0.1), (x, 0.04, H + 0.1)]
+        P = [(x, 0.04, 2.5), (x, 1.2, 2.5), (x, 0.04, H + 0.1), (x, 0.04, H + 0.1)]
         quad(F, P if sens < 0 else [P[1], P[0], P[3], P[2]], 'palais015-bordeaux')
 
 
 FACADES = {'palais-2': stratto, 'palais-3': p3, 'palais-4': p4, 'palais-5': p5,
-           'marche-1': quai('palais015-pizze', True), 'marche-2': quai('palais015-pasta')}
+           'marche-1': quai, 'marche-2': lambda *_: None}
 # vue d'un lieu voisin : (bas, haut, saillie, teinte) ; haut `None` : l'entablement
 _STORE = ((0.0, 2.5, 0.03, NOIR), (2.5, None, 0.03, TOILE))
 LOIN = {'palais-2': ((0.0, 2.4, 0.03, (58, 26, 30)), (2.4, None, 0.03, BORDEAUX)), 'palais-3': _STORE, 'palais-4': _STORE,
