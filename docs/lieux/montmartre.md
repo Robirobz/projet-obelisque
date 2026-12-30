@@ -17,7 +17,7 @@ Grands Boulevards, deuxième tronçon : fin du boulevard des Italiens, carrefour
 ## Dimensions et catalogue
 
 - Chaussée de 16,6 à 17,3 m, trottoirs d'environ 9 m, 35 m de façade à façade ; coude en (931 ; 1253). Détail et sources : `docs/details-montmartre.md`.
-- Rang 39, enfant de `capucines` ; porte (783 ; 1126), normale (0,76 ; 0,65), barrière, voitures admises ; `proto` 20, `aCote`, ni `prendA` ni `cedeA`. Bout est, en (1109 ; 1291) : fermé en attendant `poissonniere`. Sur la carte du joueur : « Bd des Italiens » et « Bd Montmartre ».
+- Rang 39, enfant de `capucines` ; porte (783 ; 1126), normale (0,76 ; 0,65), barrière, voitures admises ; `proto` 22, `aCote`, ni `prendA` ni `cedeA`. Bout est, en (1109 ; 1291) : fermé en attendant `poissonniere`. Sur la carte du joueur : « Bd des Italiens » et « Bd Montmartre ».
 
 ## Chiffres au raccord (contrôle du lieu, T944)
 
@@ -37,7 +37,7 @@ Les deux lieux ensemble, au pire : 118 appels et 259 458 triangles (plafonds 150
 - Rues latérales : rez-de-chaussée répétés, pas de lucarnes sur les boulevards ; 16-18 Italiens en maison ordinaire (B1262). Opéra-Comique : deux flancs seulement (B1420).
 - Hôtel des ventes de la rue Drouot non dessiné (droits). Le 14 est bouché exprès, le 16 non lu sur photo.
 - Marges minces : textures 22,1 Mio sur 24, appels 31 sur 40.
-- Temps d'image non mesuré ; jamais vu sur iPhone. En ligne, fermé tant que le serveur est sous le niveau 20.
+- Temps d'image non mesuré ; jamais vu sur iPhone. En ligne, fermé tant que le serveur est sous le niveau 22.
 
 ## À confirmer
 

@@ -6,6 +6,7 @@ import { lieu as augustin } from './augustin';
 import { lieu as bonnenouvelle } from './bonnenouvelle';
 import { lieu as bourbon } from './bourbon';
 import { lieu as capucines } from './capucines';
+import { lieu as cardinet } from './cardinet';
 import { lieu as carree } from './carree';
 import { lieu as carrousel } from './carrousel';
 import { lieu as champs } from './champs';
@@ -58,6 +59,7 @@ export const LIEUX: ZoneCat[] = [
   augustin,
   bourbon,
   capucines,
+  cardinet,
   carree,
   carrousel,
   champs,
@@ -83,9 +85,12 @@ export const LIEUX: ZoneCat[] = [
   maubeuge3,
   maubeuge4,
   montmartre,
+  notredame,
   opera,
+  orfevres,
   peletier,
   pepiniere,
+  pontneuf,
   quai,
   rivoli,
   rohan,
@@ -99,11 +104,8 @@ export const LIEUX: ZoneCat[] = [
 
 export const HORS_JEU: ZoneCat[] = [
   bonnenouvelle,
-  notredame,
-  orfevres,
   paix,
   poissonniere,
-  pontneuf,
   republique,
   saintdenis,
   saintmartin,

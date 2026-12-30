@@ -10,10 +10,22 @@ const MUETS = ['ferme2',
   // T696 : `trouville` est à cheval sur la porte x -1465 ; la coupe de T686 n'en garde que 4,2 m de devanture, sans enseigne : en jeu, une petite boutique sans nom (à réécrire, `champs-reste.md`)
   'trouville'];
 /** Lieu : [commerces, dont ceux à enseigne]. */
-const LIEUX = { tronchet: [50, 49], havre: [26, 26], haussmann: [25, 25], augustin: [36, 36], georgev: [42, 41] };
+const LIEUX = { tronchet: [50, 49], havre: [34, 34], haussmann: [25, 25], augustin: [36, 36], georgev: [42, 41] };
 /** Un mur à commerces hors de `rangees.json`, repère du lieu [x0, y0, x1, y1] : le pied des maisons du grand magasin de l'est du boulevard. */
 const AUSSI = { haussmann: [[-15.2, 207.3, -15.4, 296]] };
 const FICHES = Object.fromEntries(Object.keys(LIEUX).map(nom => [nom, JSON.parse(lire(`tools/lieux/${nom}/fiche.json`)).paquet.style]));
+
+/** B1455 : les façades qu'un numéro ajoute lui-même (sa table `LIGNES`), que la fiche ne connaît pas : sans elles, une affiche collée à la glace passait. Lues dans le texte des fichiers : GitHub n'a pas numpy. */
+function ajoutees(nom) {
+  const dir = new URL('../../tools/lieux/commun/numeros/', import.meta.url), r = [];
+  for (const f of fs.readdirSync(dir).filter(q => q.endsWith('.py')).sort()) {
+    const s = fs.readFileSync(new URL(f, dir), 'utf8'), lieu = /^LIEU = (.+)$/m.exec(s)?.[1] ?? '', table = /^LIGNES = \{[^]*?\}$/m.exec(s)?.[0]; if (!table || !lieu.includes(`'${nom}'`)) continue;
+    const L = [...table.matchAll(/'([\w-]+)': dict\(place=\[\[(-?[\d.]+), (-?[\d.]+)\], ([\d.]+)\]/g)].map(m => [[+m[2], +m[3]], +m[4], m[1]]);
+    if (L.length !== table.split('dict(').length - 1) throw Error(`${f} : une ligne de LIGNES n'est pas lue`);
+    const siens = lieu.startsWith('{') ? new RegExp(`'${nom}': \\(([^)]*)\\)`).exec(lieu)[1] : null; r.push(...L.filter(q => !siens || siens.includes(`'${q[2]}'`)));
+  }
+  return r;
+}
 
 /** Les commerces d'un lieu, chacun dans le repère de son mur : `m` son milieu, `t` le long du mur, `n` vers la rue (repère du jeu), `l` sa longueur. */
 function commerces(nom) {
@@ -21,7 +33,8 @@ function commerces(nom) {
   const jeu = (x, y) => [ox + x * c - y * s, oy + x * s + y * c], lieu = (x, y) => [(x - ox) * c + (y - oy) * s, (y - oy) * c - (x - ox) * s];
   const murs = JSON.parse(lire(`tools/lieux/${nom}/rangees.json`)).rangees.map(r => ({ a: r.slice(0, 2), b: r.slice(2, 4), n: r.slice(4, 6), A: lieu(...r.slice(0, 2)), B: lieu(...r.slice(2, 4)), N: [r[4] * c + r[5] * s, r[5] * c - r[4] * s] }));
   for (const [x0, y0, x1, y1] of AUSSI[nom] ?? []) murs.push({ a: jeu(x0, y0), b: jeu(x1, y1), n: [c, s], A: [x0, y0], B: [x1, y1], N: [1, 0] });
-  return st.commerces.map(q => {
+  // une ligne déjà dans la fiche y est seulement déplacée par son numéro : la sienne l'emporte
+  const plus = ajoutees(nom); return [...st.commerces.filter(q => !plus.some(r => r.at(-1) === q.at(-1))), ...plus].map(q => {
     const cle = q.at(-1); let mur, p, l;
     if (q.length === 4) {
       const [g, y0, y1] = q, y = (y0 + y1) / 2, x = w => w.A[0] + (w.B[0] - w.A[0]) * (y - w.A[1]) / (w.B[1] - w.A[1]);

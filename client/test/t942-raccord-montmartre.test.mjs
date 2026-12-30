@@ -82,7 +82,7 @@ describe('T942 : la porte de Montmartre à pied', () => {
   }, 200_000);
 
   it('serveur : un niveau trop bas, `montmartre` reste fermé ; au sien il s\'ouvre', async () => {
-    expect(M.proto).toBe(20); expect(ZONES_PROTO).toBeGreaterThanOrEqual(M.proto);
+    expect(M.proto).toBe(22); expect(ZONES_PROTO).toBeGreaterThanOrEqual(M.proto);
     H.roule = false; H.niveau = Infinity;
     // `capucines` est au même niveau : ouverte avant, on abaisse le serveur loin de la porte de `montmartre`
     await poser(...porte(-90), 0, 0, [...CHAINE.slice(0, -1), [...porte(-90), 'capucines', 26]]);
