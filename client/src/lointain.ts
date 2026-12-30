@@ -267,14 +267,15 @@ function voute(m: Maille, cx: number, cy: number, len: number, rad: number, rot:
  *  hauteur, répétitions de la tuile, haut de la mansarde au-dessus de a et de b]. Lues par la nuit pour y allumer des fenêtres (`decor/fenetres-nuit.ts`). */
 export const FACADES_LOIN: [V3, V3, number, number, V3, V3][] = [];
 export function bloc(m: Maille, r: () => number, cx: number, cy: number, w: number, d: number, rot: number, h: number,
-  o: { croupe?: boolean; toit?: V3; pierre?: V3; souches?: number; comble?: number; bout?: number; pignon?: number } = {}): void {
+  o: { croupe?: boolean; toit?: V3; pierre?: V3; souches?: number; comble?: number; bout?: number; pignon?: number; rang?: number } = {}): void {
   const P = repere(cx, cy, rot), hw = w / 2, hd = d / 2, ms = 2.2, rise = o.comble ?? 4.5, croupe = o.croupe ?? true, toit = o.toit ?? [1, 1, 1], pierre = o.pierre ?? PIERRES[Math.floor(r() * PIERRES.length)];
   const cn = coins(hw, hd), ci = coins(hw - (croupe ? ms : 0), hd - ms), ht = h + rise, u0 = Math.floor(r() * 4) / 4; m.objet(cx, cy);
   for (let k = 0; k < 4; k++) {
     const a = cn[k], b = cn[(k + 1) % 4], ia = ci[k], ib = ci[(k + 1) % 4], n = Math.max(1, Math.round((k % 2 ? d : w) / BAIE));
     if (!croupe && k % 2) {   // pignon aveugle : en bout de rang jusqu'au sol, sinon les 6 m du haut
       // T1022 (B802) : un pignon sur deux est peint à l'envers et 22 % plus grand, pour que deux voisins ne montrent pas la même maison démolie
-      const envers = (Math.round(cx) + Math.round(cy) + (k >> 1)) % 2 !== 0;
+      // T1034 : `rang`, la place dans la rangée (les coordonnées seules, de parité quelconque, laissaient des voisins pareils)
+      const envers = ((o.rang ?? Math.round(cx) + Math.round(cy)) + (k >> 1)) % 2 !== 0;
       const pied = o.bout === (k === 1 ? 1 : -1) ? 0 : h - (o.pignon ?? 6);
       m.quad(P(a[0], a[1], pied), P(b[0], b[1], pied), P(b[0], b[1], h), P(a[0], a[1], h), BLANC, PIGNON, pied ? 1 : 0.8, 1, true);
       const uvs = (q: [number, number][]) => m.u.splice(-8, 8, ...q.flatMap(([s, e]) => uvPignon(envers ? 1 - s : s, e / ht * (envers ? 0.82 : 1)))), t = ms / d;   // T438 (`pignon.ts`)
@@ -300,19 +301,19 @@ export function bloc(m: Maille, r: () => number, cx: number, cy: number, w: numb
 /** Rangs d'arbres du quai d'en face : de x0 à x1, hauteur. */
 const RIVE_ARBRES = [[82, 128, 15], [150, 236, 18], [262, 330, 14.5], [352, 420, 17]] as const;
 export const RIVE_RANG = { haut: [-6.5, 5], comble: [3.6, 7.5], ciel: [0.1, 0.3], pierre: [[1.02, 0.95, 0.84], [0.86, 0.84, 0.82], [1.12, 1.07, 0.98], [0.94, 0.84, 0.7], [1.06, 1.03, 1]], toit: [[0.5, 0.58, 0.74], [1.12, 1.16, 1.22], [0.72, 0.78, 0.88]] } as const;
-function immeubleRive(m: Maille, r: () => number, rr: () => number, c: number, y: number, f: number, dp: number, h: number, bout: number): void {
+function immeubleRive(m: Maille, r: () => number, rr: () => number, c: number, y: number, f: number, dp: number, h: number, bout: number, rang: number): void {
   const e = (a: readonly number[]) => a[0] + (a[1] - a[0]) * rr(), R = RIVE_RANG, l = e(R.ciel), ap = m.appoint;
   r(); m.appoint = [0, -1, l * 1.02, l, l * 0.96];
-  bloc(m, r, c, y, f, dp, 0, h + e(R.haut), { croupe: false, souches: 1 + Math.floor(rr() * 1.99), bout, pignon: 14, comble: e(R.comble), pierre: [...R.pierre[Math.floor(rr() * R.pierre.length)]] as V3, toit: [...R.toit[Math.floor(rr() * R.toit.length)]] as V3 });
+  bloc(m, r, c, y, f, dp, 0, h + e(R.haut), { croupe: false, souches: 1 + Math.floor(rr() * 1.99), bout, rang, pignon: 14, comble: e(R.comble), pierre: [...R.pierre[Math.floor(rr() * R.pierre.length)]] as V3, toit: [...R.toit[Math.floor(rr() * R.toit.length)]] as V3 });
   m.appoint = ap;
 }
 function ilot(m: Maille, r: () => number, x0: number, y0: number, x1: number, y1: number, h: number, rive?: () => number): void {
-  const dp = Math.min(13, (y1 - y0) / 2, (x1 - x0) / 2), rang = (a0: number, a1: number, place: (c: number, f: number, bout: number) => void) => {
-    for (let a = a0; a < a1 - 0.5;) { let f = 14 + r() * 12; if (a1 - a - f < 12) f = a1 - a; place(a + f / 2, f, a === a0 ? -1 : a + f > a1 - 0.5 ? 1 : 0); a += f; } };
+  const dp = Math.min(13, (y1 - y0) / 2, (x1 - x0) / 2), rang = (a0: number, a1: number, place: (c: number, f: number, bout: number, rang: number) => void) => {
+    for (let a = a0, n = 0; a < a1 - 0.5; n++) { let f = 14 + r() * 12; if (a1 - a - f < 12) f = a1 - a; place(a + f / 2, f, a === a0 ? -1 : a + f > a1 - 0.5 ? 1 : 0, n); a += f; } };
   for (const ya of y1 - y0 > 2 * dp + 1 ? [y0 + dp / 2, y1 - dp / 2] : [(y0 + y1) / 2])
-    rang(x0, x1, (c, f, bout) => { const hb = h + (r() - 0.5) * 3.6; if (rive && ya > (y0 + y1) / 2) immeubleRive(m, r, rive, c, ya, f, dp, h, bout); else bloc(m, r, c, ya, f, dp, 0, hb, { croupe: false, souches: 1, bout }); });
+    rang(x0, x1, (c, f, bout, n) => { const hb = h + (r() - 0.5) * 3.6; if (rive && ya > (y0 + y1) / 2) immeubleRive(m, r, rive, c, ya, f, dp, h, bout, n); else bloc(m, r, c, ya, f, dp, 0, hb, { croupe: false, souches: 1, bout, rang: n }); });
   if (y1 - y0 > 2 * dp + 12) for (const xa of [x0 + dp / 2, x1 - dp / 2])
-    rang(y0 + dp, y1 - dp, (c, f) => bloc(m, r, xa, c, f, dp, Math.PI / 2, h + (r() - 0.5) * 3.6, { croupe: false, souches: 1 }));
+    rang(y0 + dp, y1 - dp, (c, f, _, n) => bloc(m, r, xa, c, f, dp, Math.PI / 2, h + (r() - 0.5) * 3.6, { croupe: false, souches: 1, rang: n }));
 }
 /** Houppier : dôme à n pans irréguliers, feuillage texturé, plus sombre vers le bas. `niveau` 0 : calotte seule (arbre au cœur
  *  d'un massif, n triangles) ; 1 : calotte et flanc (3 n) ; 2 : calotte, épaule et flanc (5 n, près du bord de la carte). */
