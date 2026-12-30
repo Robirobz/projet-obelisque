@@ -36,8 +36,8 @@ describe.skipIf(spawnSync('python3', ['-c', 'import numpy, PIL']).status !== 0)(
   it('le fichier se dessine', () => expect(r.stderr).toBe(''));
 
   it('chaque nom est là, jamais en miroir', () => {
-    expect(faces('117-kfd').length).toBe(3);                      // le bandeau et les deux plaques du premier
-    expect(faces('117-kfd-store').length).toBe(3);
+    expect(faces('117-kfd').length).toBe(3);                      // le bandeau et les deux caissons du premier
+    expect(faces('117-kfd-store').length).toBe(2); // deux des trois stores
     expect(faces('117-beykoz').map(v => v[3]).sort()).toEqual([-1, 0, 1]); // la face et les deux flancs
     expect(Object.values(vus).flat().filter(v => v[4]).map(v => v[0]).filter(n => /kfd|beykoz|doner/.test(n))).toEqual([]);
   });
