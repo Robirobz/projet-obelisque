@@ -12,6 +12,7 @@ dans nos T20 (coup de pied), T19 (riposte), T16 (détails) et T17 (conduite au j
 Dans le texte des rangées `-main`, les numéros sont ceux de `main` d'avant la fusion.
 
 ## Done (one line per merged task, newest first)
+- 30 Dec: T930 (PR #375 reviewed with fresh eyes, then PR #387: images looked at by the orchestrator, not reviewed again), the Tuileries funfair redrawn, then made cheap again. Not verified: iPhone, `regression`, `multi`, `perf`.
 - 30 Dec: T960, T961 (images looked at by the orchestrator; fresh-eyes review after the merge), `opera`'s closed rue La Fayette whole again, slit in the bank's wall closed, floating pieces of `elysees` and `rondpoint` gone. Closed: B1312, B1396, B1397, B1399. Open: B1440, B1442.
 - 30 Dec: T890, T891, T892 (PR #377, images looked at by the orchestrator; no regression in the fresh-eyes review after the merge), missing walls of `elysees`, `georgev`, `pepiniere` back, `opera`'s far view of rue La Fayette up to date. Open: B1310 to B1314, B1396 to B1399.
 - 30 Dec: T900 (PR #373, relue), T901 (PR #376), T931 : rue Tronchet en HD, neuf boutiques (Café Madeleine, Croizel, Saint Jamais, Centrale d'Optique, Cuvex, Caramel, Kuiten, Cosy, Village Madeleine).
@@ -548,6 +549,7 @@ The owner asked (17 Dec) for one long autonomous night session to finish every t
 - T26 « camion » view stays ≈ +8 % frame time after the fixes: accepted. The truck itself costs ~0; the extra is 4–5 far-detail people gathered in that one view (same crowd size; the island view got 6 % cheaper). The perf guard still thins the crowd if needed.
 
 ## Tâches terminées
+| T930 | **La foire des Tuileries ressemble à une vraie fête foraine** (propriétaire, 29 déc. : « pas un truc de pixels moche ») | done | builder-visual | Redessinée, puis allégée le 30 déc. à dessin égal : +7,2 % au pire sur les manèges (toléré : 30 %), +4,6 % au pire à 20 m (toléré : 5 %), place inchangée. Pire vue : 297438 triangles de jour, 367385 de nuit. 135 programmes (131 avant). Enseignes lisibles de l'allée. Reste : iPhone. `docs/lieux/tuileries-foire.md` |
 | T827 | `galerie`: free 3,675 triangles and 4 draw calls, no visible loss, so that `arts` can join | done (branche `claude/brave-brown-jrwdkw`) | builder-visual | `node test/lieu.mjs --raccord galerie --porte 1108,-146,0.994,0.11` must return 0 on both ; fait : pire endroit 54 382 triangles, 34 appels, il reste juste 6 appels pour `arts` |
 | T733 | Grand Prix on the Champs-Élysées (owner, 28–29 Dec; with T734, T735, T736b, T737b, T756) | done | builder | PR #335. Left: B1063, B1064 |
 | T759 | Grand Prix: DRS button, 232 spectators, two waving flags, « Quitter » (owner, 29 Dec) | done | builder-gameplay | PR #335 |
