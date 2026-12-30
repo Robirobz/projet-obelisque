@@ -95,7 +95,6 @@ Closed rows, each with its reason: "Backlog clos" in `PLAN-archive.md`.
 | B775 | Triangles over 350,000 (T160, B543, B615, B713, B790): concert from the stage 460,000, inside the audience 368,000 to 408,000, night obelisk at 30 m 372,000, Tuileries near the limit; ideas: far shapes for `ornements`, fewer crowd details |
 | B779 | T425: ground under an opened building is one flat colour; zone generators still write the T284 screens; church gate posts (±5, 492) have no solid |
 | B237 | Crowd hair still a helmet beyond the 40 nearest people (T371, T398 done). T97 dropped by the owner; its code: 562efb25 |
-| B464 | T211: in a crowd where all strike, every gesture is a top priority for the detailed bodies and ties among them go past `NEAR_MAX` and the charge ceiling (`personnages/rendu.ts`, `lim` = -1 with `<=`; read in the code, not measured) |
 | B370 | After T155: concert spectators are 110-triangle skinned bodies at any distance (16,500 triangles from across the square); far ones could take the far silhouettes of `personnages/silhouettes.ts` if raised arms and dance can be hinted. Detail: `PLAN-archive.md` |
 | B422 | T183: paint wear on asphalt is a soft speckle; real paint cracks in plates of 5 to 20 cm. Detail: `PLAN-archive.md` |
 | B445 | T288, T381 done. From a zone, still drawn at any distance: pigeons, scooters, balloons, truck, booths; street throat (y < 200) at 134 to 137 calls (`moteur.md`) |
@@ -105,9 +104,6 @@ Closed rows, each with its reason: "Backlog clos" in `PLAN-archive.md`.
 | B572 | (T192) Painted horizon following the camera: look at it from rue Royale, the Madeleine and the balloon. Detail: `PLAN-archive.md` |
 | B590 | (T272) Fallback profiles: no painted volume, wash nor sneakers |
 | B591 | (T272) Stance: asymmetric feet, a step at each leg change; bake in `retarget.py` |
-| B592 | (T272) Women of the crowd stand at 33 cm between 14 and 30 m (`attitudes.ts`) and at 27 cm on the pack bodies inside 14 m: give the crowd the per-body spacing (`ecartDe`) and look at the swap |
-| B593 | (T272) After a hug both people take two small steps back to their spread: sample every frame in a browser, and look at standing pedestrians close under several profiles (one seen) |
-| B449 | (T195) Forced closing (passage, bench) leaves a pedestrian in the street to the square's clamp (found at the gate, out of view); the walkers' grid does not cover a zone west or south of the square |
 | B496 | (T230) Winged groups of the garden gate: rider hidden, wing reads as a blade; remodel both. Detail: `PLAN-archive.md` |
 | B497 | (T230) Seen from outside a pair at about 35° off its pedestal's axis, a horse group is head-on and reads as a narrow column; give the head-on view a silhouette (forelegs spread sideways, croup and shoulders at different yaws) |
 | B490 | T220: the crowd body's coarse level starts at 16 m and shows on people who stand (full text: `PLAN-archive.md`) |
@@ -116,7 +112,6 @@ Closed rows, each with its reason: "Backlog clos" in `PLAN-archive.md`.
 | B754 | Found in T397: the horses' far level (`LOIN`) loses the hind legs and floats; T397 only pushed it from 120 to 200 m. Decimate the near mesh instead | todo | builder-visual | |
 | B551 | T257: the south bank at night is a dark band: lit windows and quay lamps in `nuit-flaques`. Detail: `PLAN-archive.md` |
 | B553 | T258: baked self-shade missing on pack bodies at levels 2 and 3; refit colour bands at the 14 m swap (full text: `PLAN-archive.md`) |
-| B557 | After T262: at the 14 m swap a plain top becomes checked in one image (older); the far contrast is 32 % in at the 16 m give-back, not measured (`t83`) |
 | B651 | (T302) Behind the Madeleine: the lane crosses the slab's kerb without a dropped kerb; the service way's boom is at its mouth, not at the surveyed lift gate (-31.6, 630.0) |
 | B652 | (T302) Flowers and road-side roofs done in pack 17. Left: the City kiosk set is not parsed into real stall and kiosk footprints |
 | B656 | (T302) Place de la Madeleine: the slab's north kerb is straight at y = 648 where the survey has it askew (y 642 in the west to 652 in the east); moving it moves the north road, its two crossings, lamps and the cycle track's end |
@@ -130,11 +125,9 @@ Closed rows, each with its reason: "Backlog clos" in `PLAN-archive.md`.
 | B504 | T233, T250: soft leaves within 11 m: 1024 px atlas or fine leaf grain, measured (full text: `PLAN-archive.md`) |
 | B537 | Found in T253: Christmas world, game camera at (36, 14) facing north: a flat dark green triangle fills mid-frame, before and after T253 (`planches/T253/4-nuit-noel-avant-apres.jpg`, last row). | todo | builder-visual | |
 | B554 | T263: the plain grey strip behind the Tuileries wall when the camera is in the garden (gravel or planted border, nearly free), and the wall's top floating like a slab seen from a balloon at (118, 45), 12 m up | later |
-| B646 | T341: a rim sitter who cannot get down straight ahead still drifts down; a rim pair seemed to hug while seated (seen once, not reproduced) |
-| B692 | T351 : la foule ambiante ne danse pas au concert ; il faut une boucle de danse sur l'horloge musicale dans `concert.ts` (corps de foule et personnes entières, téléphones, attitudes, sortie de foule) |
-| B634 | No sitting on the bus shelter benches of the square (`SIEGES_PLACE`); garden armchairs: B653 |
-| B635 | Stone benches (marked in the pack) still climbed as if they had a back (`shared/escalade.ts`) |
-| B662 | T303: h4's sleeves, f3's top hem: one tint too few (`pack.py`) |
+| B692 | T351 : la foule ambiante ne danse pas au concert ; il faut une boucle de danse sur l'horloge musicale dans `concert.ts` (corps de foule et personnes entières, téléphones, attitudes, sortie de foule). Regardée le 30 déc. (T1023) : boucle de danse à créer pour les deux corps, calée sur la musique |
+| B634 | No sitting on the bus shelter benches of the square (`SIEGES_PLACE`); garden armchairs: B653. Regardée le 30 déc. (T1023) : l'abri est un seul solide : le couper, donc revoir la grille des marcheurs |
+| B662 | T303: h4's sleeves, f3's top hem: one tint too few (`pack.py`). Regardée le 30 déc. (T1023) : modèles bruts à retélécharger, paquet des gens à refaire |
 | B653 | T320: the garden's low armchairs are in the pack (`fauteuil` rows) but not offered: the upright sitting pose hovers above their tilted seat; they need a reclined pose |
 | B654 | T320: garden figures: blank faces, mitten hands, marble grain too faint; the 34 m switch was not sampled frame by frame |
 | B655 | T320: far lawn beds east of x = 600 are our own rectangles, not the surveyed outlines; the look changes at x = 612 where the pack's flowers stop |
@@ -142,9 +135,8 @@ Closed rows, each with its reason: "Backlog clos" in `PLAN-archive.md`.
 | B673 | T326: selfie camera and emote gestures while riding (the camera can turn round a stopped rider with no phone); pedestrians do not ride | later |
 | B676 | No parked scooters nor motorbikes in the rue Royale itself (the Madeleine has three) |
 | B712 | Caméra à pied : dos à une façade ordinaire, elle entre dans le mur (terrasses, kiosques, palais faits, T573). Regardée le 30 déc. (T1024) : l'étendre aux façades de rue heurte la règle des immeubles qui s'ouvrent et demande une mesure dans chaque lieu |
-| B744 | Crowd bodies in the shade by day: dark tops about twice too light (linear) against the full person (T391) | todo |
+| B744 | Crowd bodies in the shade by day: dark tops about twice too light (linear) against the full person (T391). Regardée le 30 déc. (T1023) : teintes à raccorder dans le shader, avec images de comparaison |
 | B639 | T303: no truly fat body yet | later |
-| B746 | Christmas without the people pack: the ten fallback bodies keep bare arms and legs (T393) | todo |
 | B798 | T436: at Christmas the chequered lap start line (`casesDepart`) shows through the ice by the fir like a paving fault: frost it over | todo |
 | B802 | (T438) Far gables: one shared painting | todo |
 | B803 | (T438) Lit palace doors dim at night (`fenetres-nuit.ts`) | todo |
