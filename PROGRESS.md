@@ -10636,3 +10636,15 @@ Essais repris : `t824-eau` (au plus une nappe par vue de voisin, au lieu de deux
 - Autres lieux rephotographiés de force, ancien et nouveau code : paquets identiques.
 - Essai `t934` : 8 sur 8 ; les 8 échouent sur les paquets de v28. Celui qui compare les clartés demande numpy : il ne tourne pas sur GitHub.
 - Non fait : essais de rendu, temps d'image, vitest entier, iPhone.
+
+## T826 : `orfevres` – `notredame`, raccord (i), géométrie et budgets (30 décembre)
+
+`notredame` v10 en jeu, `orfevres` v9 ; détail et budgets dans `docs/details-orfevres.md` et `docs/details-notredame.md`. Nouveau : `monument_loin.py` (`style.monuments_loin`), `style.clarte_porte`. Ôté : la silhouette de Notre-Dame de `palais_cite.py` et ses deux aides. Bâtir `notredame`, `orfevres`, puis recommencer jusqu'à octets stables.
+
+Défauts vus sur les planches et corrigés : relief de la préfecture resté devant le quai (vue absente du `repli`) ; pavillons d'angle coupés par la ligne ; marche de clarté du sol à la porte (140 contre 168, sur 255 ; 139 contre 142 après) ; vue de la rive gauche laissée allumée sur la vraie, un nom mal écrit dans `remplace` que `npm run raccord` ne signalait pas. `t826-raccord` compare donc `remplace` et `repli` aux noms des paquets, dans les deux sens.
+
+Parapet : `chez_voisin` ôtait celui d'`orfevres` dès x 2265, `notredame` ne commence qu'à la ligne, donc 4,6 m sans mur (vu par `t423-rues`) ; `partage[].garde` le rend. Le `socle` de 55 cm qui le remplaçait est ôté de `fleuve.py` ; `assise` ferme le dessous du parapet, où trois poses dos au quai voyaient le vide par l'ouverture de la caméra. `notables.json` de `notredame` : 49 défauts à l'entrée en jeu, corrigés (rang 3 pour ce qui ne se voit pas, pièces nommées) ; restent à faire Jean-Paul II et Goldoni.
+
+Vu sur la dernière planche : le relief est du pavillon d'angle de la préfecture (`orfevres`) perçait la façade que `notredame` dessine au même plan ; cette face est ôtée d'`orfevres`, et `t826-raccord` compte zéro triangle devant elle (43 avant).
+
+B1386 : cinq bancs du parvis remis ; `t826-arbres` exige leur place, leur siège et leur devant libre. Non lancés : suites de rendu, vitest entier, temps d'image, iPhone.

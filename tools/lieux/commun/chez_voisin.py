@@ -19,15 +19,16 @@ def dans(boites, P):
     return r
 
 
-def oter(lieux, mailles, solides, aire, parent=None):
+def oter(lieux, mailles, solides, aire, parent=None, tenus=()):
     """(maillages, solides) sans ce qui est chez `lieux` ; `aire` : celle du brouillon, repère du jeu.
-    T824 : une vue qu'un voisin éteint (`loin-<voisin>…`, `repli…` pour le parent) garde ce qu'elle montre chez lui."""
+    T824 : une vue qu'un voisin éteint (`loin-<voisin>…`, `repli…` pour le parent) garde ce qu'elle montre chez lui.
+    T826, `partage[].garde` : un voisin taillé à la même ligne ne dessine rien de notre côté ; nos maillages, déjà coupés là, restent (le parapet y manquait)."""
     F = fiches.fiches()
     u = np.linspace(0, 1, 17); W = np.array([(a, b, 1 - a - b) for a in u for b in u if a + b <= 1 + 1e-9])
     for e in mailles:
         m = e['m']
         if e.get('modele') or not m.idx or e['nom'] in [k + n for n in lieux for k in ('fermee-', 'porte-')]: continue      # la barrière qui ferme leur porte est à nous
-        nom = e['nom']; B = [b for n in lieux for b in F[n]['catalogue']['aire'] if not (nom.startswith('loin-' + n) or n == parent and nom.startswith('repli'))]
+        nom = e['nom']; B = [b for n in lieux if n not in tenus for b in F[n]['catalogue']['aire'] if not (nom.startswith('loin-' + n) or n == parent and nom.startswith('repli'))]
         P = np.asarray(m.a['position'], float).reshape(-1, 3); T = np.asarray(m.idx).reshape(-1, 3); Q = P[T]
         sol = np.stack([Q[:, :, 0], -Q[:, :, 2]], 2)
         chez = dans(B, np.einsum('pk,tkc->tpc', W, sol).reshape(-1, 2)).reshape(len(T), len(W)).any(1)

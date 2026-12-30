@@ -4,7 +4,7 @@
 
 ## Portes (milieu de chaussée)
 - **Ouest**, quai des Orfèvres : (1850 ; -271), normale (0,8863 ; -0,4631), la même des deux côtés. Le quai commence au Pont Neuf, (1748 ; -218,6) : jusqu'à la porte, il est à `pontneuf`.
-- **Est**, vers `notredame` : (2270 ; -360,4), normale (0,999 ; -0,034). Le quai du Marché-Neuf finit à la rue de la Cité (x 2292), laissée à `notredame`.
+- **Est**, vers `notredame` : (2270 ; -360,4), normale (0,999 ; -0,034). Le quai du Marché-Neuf finit à la rue de la Cité (x 2292), laissée à `notredame`. Passage à pied : sept bornes en travers de la chaussée (x 2269,4, tous les 1,5 m) arrêtent la voiture, qui a la place de faire demi-tour.
 
 ## Sol et eau
 - **Quai des Orfèvres** : sens unique, chaussée environ 9 m (bordures y -353,1 et -344,0 à x 2060), trottoirs environ 2 m. Parapet côté Seine (x ; y) : 1855 ; -281, 1900 ; -304, 1950 ; -333, 2000 ; -346, 2060 ; -355.
@@ -28,11 +28,11 @@
 Pierre #736a5c, pavillon gris #626157, toit de la chapelle #808483, flèche #5c626b, dôme #767e82, or #81653c (jeu : plus vif), fer #555650 ; Ville : toit chapelle #B3B2B8, flèche #4F4F4F.
 
 ## État après l'étape 1 (volumes, lumière, sol)
-- Bâti : Seine, quais, parapets solides, berge basse hors d'atteinte ; pont à trois arches où l'on marche et roule, son bout sud fermé ; Palais, place Dauphine, caserne et tribunal en masses à baies plates ; tourelle d'angle ; grille et piliers de la cour du Mai ; Sainte-Chapelle à ses cotes ; Notre-Dame en silhouette ; dalles, bordures, enrobé.
+- Bâti : Seine, quais, parapets solides, berge basse hors d'atteinte ; pont à trois arches où l'on marche et roule, son bout sud fermé ; Palais, place Dauphine, caserne et tribunal en masses à baies plates ; tourelle d'angle ; grille et piliers de la cour du Mai ; Sainte-Chapelle à ses cotes ; dalles, bordures, enrobé.
 - Budgets au pire : 30 851 triangles, 20 appels, 627 260 octets, 4,2 Mio de textures (brouillon : 33 170, 26, 1 227 576, 17,8).
 - Supposé : hauteur de la plupart des masses, bâtiment de la fontaine Saint-Michel (place et volume), rampe vers la berge à x 1943 à 1952, fermée par le parapet. « Dôme » du boulevard : fait en pavillon central à comble carré, sans coupole.
 - Vues : la chapelle se voit du boulevard par-dessus la grille, sa flèche sort du haut de l'image ; du quai des Orfèvres les façades du Palais la cachent (calcul). Notre-Dame se voit du pont et de la moitié est du Marché-Neuf, pas de son entrée ouest, où la caserne la cache.
-- Notre-Dame touche l'aire de `notredame` : un relief de plus de 0,5 m sur sa façade serait ôté par `chez_voisin`. À ôter d'ici quand ce lieu montrera la sienne au loin.
+- La silhouette de Notre-Dame dessinée ici est ôtée (v9) : celle qu'on voit du quai vient du paquet de `notredame` (« Raccord avec `notredame` »).
 
 ## État après l'étape 2 (façades, paquet v4)
 - `style.facade_cite` (`tools/lieux/commun/facade_cite.py`) : travées entières peintes (feuille de 1024 x 1280), baies découpées et reculées de 0,38 m, encadrements en saillie de 7 cm aux étages nobles, bandeaux et corniches en relief.
@@ -40,7 +40,7 @@ Pierre #736a5c, pavillon gris #626157, toit de la chapelle #808483, flèche #5c6
 - Caserne, tribunal, annexe : mêmes outils. Huit modèles de maisons, deux voisines jamais du même modèle ni de la même teinte.
 - **Boutiques** : 29 devantures ordinaires à clef, `orfevres-5` à `-15`, `palais-1` à `-10`, `marche-1` à `-8` ; un fichier de `tools/lieux/commun/numeros/` avec `LIEU = "orfevres"` prend leur place. Place, métier et teinte (s), à caler sur le tableau des commerces.
 - Rive gauche : immeubles peints, combles tirés au sort, aucun relief. Pont : refends, corniche à modillons, médaillons à N couronné devant les piles.
-- Le parapet du Marché-Neuf, de x 2265 à la porte, est à `notredame` (v5) : il n'en reste ici qu'une assise de 55 cm et le solide. Trou de l'étape 1 fermé dans le mur de la rive gauche, au bout du pont.
+- Le parapet du Marché-Neuf est entier ici jusqu'à la ligne commune (v9 ; `partage[].garde`, `terre.contour[].assise`), et à `notredame` au-delà. Trou de l'étape 1 fermé dans le mur de la rive gauche, au bout du pont.
 - Budgets au pire : 40 334 triangles, 24 appels, 990 016 octets, 11,4 Mio de textures (avant : 30 851 triangles, 20 appels, 627 260 octets, 4,2 Mio).
 - Supposé : hauteurs d'étage, nombre de travées, ailes et fond de la cour du Mai, dôme (forme et hauteur), rez-de-chaussée des maisons.
 - Faible : tourelles du pan coupé peu lisibles de la rue, pilastres et frontons peints à plat, étages hauts des ailes de la cour sans relief, sol à l'usure peu marquée (`grain_vrai` seul).
@@ -75,9 +75,14 @@ Pierre #736a5c, pavillon gris #626157, toit de la chapelle #808483, flèche #5c6
 ## Raccord (i) avec `pontneuf` (30 déc., paquet v8, en jeu)
 - **Ligne commune** [1910 ; -145,5] à [1848,9 ; -400] : au-delà, tout va dans des vues (`repli-volumes`, `repli-seine`, `repli-arbres`) éteintes quand `pontneuf` est montré. L'eau est coupée à x 1874, une nappe par côté. Le Palais entier reste ici (`labas` limité à y > -60).
 - **Maisons 13 à 17** du quai (ouest de la rue de Harlay) : à `pontneuf` ; ici ni murs de côté ni solide. Trois arceaux et un cycliste adossé qui gênaient à la jonction : ôtés ou déplacés.
-- **Porte est** : (2270 ; -360,4), normale (0,999 ; -0,034), laissée libre. `notredame` a déjà cette porte dans son `catalogue` ; (2262 ; -360,2) y est seulement l'origine de son dessin (`style.repere`). Garder 2270.
 - **Budget** : 40 171 triangles au pire (43 402), 36 appels (33), 1 084 416 octets (1 132 788).
 - **Faible à l'image** : un grand pignon pâle et nu à gauche de la rue, vu de la porte.
+
+## Raccord avec `notredame` (T826, 30 déc., paquet v9)
+- **Ligne commune** [2280,2 ; -60] à [2265,9 ; -480], eau coupée à x 2270 (`style.partage`). Au-delà, tout va dans `loin-notredame-volumes`, `-seine` et `-dos`, éteintes quand `notredame` est montré. Les deux pavillons d'angle que la ligne coupait restent entiers d'un seul côté (`ici`). Celui de la préfecture (2274 ; -347) n'a plus sa face du parvis : `notredame` la dessine, ses chaînes et son balcon la perçaient.
+- **Cathédrale vue du quai** : `style.monuments_loin` (`tools/lieux/commun/monument_loin.py`) prend dans le paquet de `notredame` les triangles qui se voient depuis cinq points du quai et du pont (4 px au moins). Même place, même taille ; versée dans la vue, sans appel de plus. Bâtir `notredame` avant.
+- **Budget** : 43 348 triangles, 38 appels, 1 124 896 octets, 16,5 Mio de textures (v8 : 40 171 triangles, 36 appels, 1 084 416 octets).
+- **Faible** : vue fermée, un grand pignon beige et nu ferme la rive gauche à x 2313-2330 ; 38 appels sur 38, plus rien à ajouter sans fondre.
 
 ## À dessiner à la main (vu du brouillon ; 1 à 5 faits, 6 en volume)
 1. Parapet, mur de quai, eau, berge : `tools/lieux/commun/quais.py` (matières `t111-quai`, `t38-seine`, candélabres, bouquinistes).
@@ -85,7 +90,7 @@ Pierre #736a5c, pavillon gris #626157, toit de la chapelle #808483, flèche #5c6
 3. Grille dorée et cour du Mai.
 4. Sainte-Chapelle et flèche, visibles par-dessus la grille.
 5. Façades du Palais (sud, tourelle, boulevard, dôme) à la place des immeubles générés.
-6. Tours de Notre-Dame et rose au bout du Marché-Neuf (décor lointain, avec `notredame`).
+6. Tours de Notre-Dame au bout du Marché-Neuf : faites (v9).
 
 Non repris : palissades et bâche publicitaire de chantier vues côté quai, barrières de police, personnes. Places de stationnement posées à la main (`style.garees_main`, nouveau champ de `brouillon.py`).
 

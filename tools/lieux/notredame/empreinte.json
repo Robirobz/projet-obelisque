@@ -1,6 +1,6 @@
 {
  "paquet": {
-  "version": 9,
+  "version": 10,
   "constructeur": "notredame",
   "releve": {
    "bbox": [
@@ -234,6 +234,12 @@
      38.43,
      377.47,
      6.73
+    ],
+    [
+     5.8,
+     5,
+     11.8,
+     22
     ]
    ],
    "volumes": [
@@ -651,7 +657,7 @@
       },
       {
        "x": [
-        2262,
+        2272,
         2420
        ],
        "y": [
@@ -1328,17 +1334,17 @@
    },
    "fonds": [
     [
-     75.8,
+     69.8,
      -23,
-     74.3,
+     72.5,
      -62,
      6,
      8
     ],
     [
-     85.8,
+     66.1,
      29,
-     75.8,
+     69.8,
      -23,
      6,
      8
@@ -1528,8 +1534,82 @@
      4.6,
      "flan"
     ]
-   ]
+   ],
+   "barriere": [
+    -6.9,
+    11.9
+   ],
+   "partage": [
+    {
+     "pre": "repli",
+     "cote": 1,
+     "ligne": [
+      [
+       2280.2,
+       -60
+      ],
+      [
+       2265.9,
+       -480
+      ]
+     ],
+     "colonnes": {
+      "z-seine": 2270.0
+     },
+     "plat": {
+      "t111-quai": null,
+      "vcFlatP": null,
+      "z-bordure": [
+       150,
+       146,
+       136
+      ],
+      "z-sol": [
+       150,
+       147,
+       139
+      ],
+      "z-cathedrale": null
+     },
+     "sans": [
+      "z-peinture",
+      "z-boutique",
+      "z-vitrine",
+      "z-mur-ombre"
+     ],
+     "ici": [
+      [
+       2200,
+       2290,
+       -341.4,
+       -225
+      ],
+      [
+       2266.9,
+       2284,
+       -356,
+       -341.3
+      ]
+     ]
+    }
+   ],
+   "fondre": [
+    [
+     "notredame-mobilier3",
+     "notredame-mobilier2"
+    ],
+    [
+     "notredame-mobilier1",
+     "notredame-mobilier2"
+    ]
+   ],
+   "route_neutre": 0.6,
+   "enrobe_lisse": true,
+   "clarte_porte": {
+    "clarte": 0.83,
+    "clarte_trottoir": 0.98
+   }
   }
  },
- "sha256": "c7ea1f4a57dc0fb946915c183dccef55411530dd0843214835e9bcfb95f879ed"
+ "sha256": "76e7eca25de4b4ce0e5a76b3b814e1aa4d0c48ecc623300001c2d15068ca3948"
 }

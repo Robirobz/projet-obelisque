@@ -59,9 +59,11 @@ Teintes : pierre nettoyée (214, 201, 176) (supposé ; médiane mesurée sur la 
 - **Étape 6 (square Jean-XXIII, v9), dessinée** : `commun/square_notredame.py`. Pelouse centrale de 24,5 m sur 16,7 à coins coupés, clôture de fer de 50 cm, un mètre d'herbe, une ceinture de massifs, puis l'herbe jusqu'à la fontaine ; allées de stabilisé ; neuf bancs sous les tilleuls ; grille et haie du jardin privé du chevet (x 2587), qui ferment l'aire ; grille du nord, ouverte à x 2593 ; pelouses du flanc sud derrière leur grille (y -383).
 - Fontaine de la Vierge (1845) : bassin en hexagone du relevé (10 m sur 11), second bassin, piédestal triangulaire à arcatures et trois anges, trois faisceaux de colonnettes autour de la Vierge, gâbles, pinacles, flèche à crochets, 13,4 m en tout. Margelle pleine, en plus de la clôture : on s'en approche à 4 m, comme au vrai square.
 - Supposé : hauteur de la fontaine (les panoramas donnent de 10 à 17 m selon la vue, positions GPS incertaines) et son plan en triangle ; limites de la pelouse et des massifs, à un mètre près ; places des bancs ; stabilisé de la promenade du flanc sud, aucune photo lue ; état de 2016, pas de 2025.
-- Bancs du parvis : le relevé en met cinq à y -312,8, à découvert ; ôtés en v9 par une consigne mal lue, à remettre au raccord (B1386).
+- Bancs du parvis : les cinq du relevé, à y -312,8, à découvert, sont remis (v10, B1386) ; ce sont des sièges, devant libre. Leur sens, tourné vers le sud, est supposé.
+- **Raccord avec `orfevres` (v10, en jeu)** : porte (2270 ; -360,4), enfant à pied, niveau serveur 17. Ligne de partage, vues et cathédrale vue du quai : `details-orfevres.md`. Vues d'ici vers le quai : `repli-volumes`, `-seine`, `-mur`, `-mur-dos`. Clarté du sol ramenée à celle du quai à la porte, rendue à la sienne 30 m plus loin (`style.clarte_porte`). Les deux premières files de la rive gauche (`fonds`) sont avancées de 9 à 16 m pour prolonger celle du quai (supposé : le relevé de la Ville s'arrête avant).
+- Budget v10 : 55 898 triangles, 35 appels, 1 637 208 octets, 20,7 Mio de textures (v9 : 55 091 triangles, 32 appels, 1 654 680 octets, 20,7 Mio).
 - Faible : massifs en pavés de feuilles, tilleuls ronds et non taillés en rideau, anges et Vierge en silhouettes, eau plus sombre que sur les photos.
-- Reste : douze vraies boutiques, monument à Jean-Paul II, raccord.
+- Reste : douze vraies boutiques, monument à Jean-Paul II.
 
 ## Sources
 Panoramax (instance OpenStreetMap France, photos de 2025) : 0ca5d80e, 174b5861, 9f84e93c, 8cf17a79, 35db8e7c, 7e4a7e2c, dcab37ce, bc3059b1, aef7fa2b ; square, 26 mai 2016 : d1b2002e, b9b7a6b6, 7baf7b65, cd854c18, 05d152d4, 4452c59c. © les contributeurs d'OpenStreetMap (ODbL), Ville de Paris (ODbL), OpenCities.
