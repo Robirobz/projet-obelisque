@@ -11079,3 +11079,12 @@ Huit points de relecture repris d'un coup ; décisions et budget dans `docs/deta
 - **Essai** : `t996-voisins.test.mjs`, ses deux cas rouges sur l'ancien état ; il échoue dès qu'une reconstruction fait repasser un passant dans un solide voisin (ajouter alors l'entrée à la fiche, puis `lieu.py --catalogue`).
 - Aucun essai de rendu, rien vu à l'écran.
 
+## T1022 : petites idées du backlog, rues et lieux (30 décembre)
+
+- **Faites** : B1262 (`invalides` v9), B1151 (`peletier` v16, `maubeuge1` v14, `maubeuge2` v13, `maubeuge3` v16, `maubeuge4` v13, et `fayette` v20 qui montre `peletier`), B676, B788 et B651 (`royale` v30, `madeleine` v11), B611 et B802 (page). Poids et triangles : le document de chaque lieu.
+- **B651** : la barrière du relevé, (-31,6 ; 630), n'est pas posée : elle serait seule sur la dalle, à 10 m de la voie dessinée.
+- **B611** : la clarté du sol change d'un lancement à l'autre du même jeu (87 puis 134 sur 255 au même endroit, l'ombre des nuages) : ne pas comparer deux captures de sol sans la caler.
+- **B789** : `haussmann` v22, (300 ; 1106) cap 284, le lieu seul : plus de points noirs sur la chaussée.
+- **B906** : toujours visible (deux trous de ciel entre les colonnes, en haut à gauche). `champs` est à 60 033 triangles : boucher demande d'en retirer autant, puis de refaire `caches.txt`.
+- **Piège** : reconstruire `madeleine` refait l'annexe `madeleine-malesherbes-v6.txt`, que les changements de `malesherbes` depuis font dériver sous le même nom : elle a été remise telle quelle, avec son empreinte.
+- **Relevé** : `royale.osm` retéléchargé par l'interface 0.6 d'OpenStreetMap (`releves.py`) ; les anciens paquets se rebâtissent à l'octet près. Aucun essai de rendu ; captures courtes seulement.
