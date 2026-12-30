@@ -10772,3 +10772,19 @@ Trois personnages dont seule la bulle se lisait (relecture de `docs/personnages-
 - Vues v15, v16 et v17 comparées : 21 poses autour de l'hôtel et des trois vérandas ; 6 de plus le long du côté nord. Triangle par triangle, v17 et v15 ne diffèrent que de 4 triangles hors de ces endroits.
 - Première v17 fautive, jamais poussée : `FA.pied` débordait sur les fronts suivants ; à x -1032 à -1002, 40 reliefs au premier étage au lieu de 226. Cas ajouté à l'essai, prouvé contre v15 et v16 (226).
 - Non fait : essais de rendu, temps d'image, vitest entier, iPhone.
+## T971 : rue Tronchet, relecture du lot 4 (30 déc.)
+
+- **Sol** : `rogne` doublait `u`, donc le grain du dallage, compté en parts de la feuille, faisait 1,36 m en travers au lieu de 2,72 m (mesuré sur la v30, essai `t962`). `uGrainX` dans `sol.ts` (1 partout), ½ écrit par `rogner()` dans la matière du sol : 2,72 × 2,72 m en v31, même photo qu'en v29 à deux poses. La place gagnée reste : 1 820 256 octets (v30 : 1 820 228).
+- **Montants crème** : cause vérifiée, `max(normale · soleil)` valait 0,85 dans le paquet v1 de Petit Gâteau ; `a_lombre` le ramène sous 0,02 dans les trois (paquets v2). Les neuf autres paquets HD ne changent pas.
+- **`t553`** : le fond se mesure par tranches de 10 cm, sur les 177 commerces ; 90 % des tranches au moins doivent avoir 1,50 m de fond. Le mur lointain de la salle éclairée est dans la maille des glaces, que l'essai ne lisait pas : c'est lui que les treize commerces « à 3 % » avaient. Trois portes de l'avenue George V n'ont rien derrière leur panneau (`lansquenet`, `jeandegand`, `louisvoyageur`) : nommées dans l'essai, laissées telles quelles.
+- **Annexes** : `libres_d_annexes()` contrôle aussi les feuilles rognées.
+
+## T971 : rue Tronchet HD, lot 5 (30 déc.)
+
+- **Choix** : Le Week-end (`cafe`), Rubber D (`bijoux`), Arthus (`vetements`) : trois voisines à la suite de Jacadit, trois métiers. Rubber D n'était pas dans les candidates : elle vend des montres, son métier est prêt et elle ferme le trou entre les deux autres. Vinchi est dans `haussmann`.
+- **Coût** : 5 996, 4 801 et 5 376 triangles ; 119 064, 107 108 et 141 476 octets, sans leur métier. `tronchet` v32 : 1 847 716 octets (v31 : 1 820 256), 55 005 triangles au pire, 39 appels, 23,216 Mio de textures ; 42,0 texels/m.
+- **Deux enseignes en drapeau** : la simple d'Arthus dépassait son plafond et restait derrière la HD ; chez Petit Gâteau, les deux étaient dans le même plan depuis la v30. `drapeau` dans `paquet.pres` (`couper`). Avec le champ retiré, l'essai échoue sur `baleine`.
+- **Terrasse du Week-end** : `devant` manquait, la seconde rangée simple restait sous la HD (126 triangles comptés, 0 maintenant). Cinq lampes ajoutées sous la toile, comme la simple ; 20 triangles payés par 22 du lambris, cachés par la banquette (lancer de rayons, 516 points de vue).
+- **Façade** : `facade` accepte une porte contre le pilastre du bout (Rubber D) ; ourlet du store du Week-end assombri (pointillé blanc à 12 m).
+- **Contrôles** : tsc ; 584 essais ciblés sur 56 fichiers ; `check --lieu tronchet` (487 essais). Essais neufs mis en échec : sept par un paquet reconstruit sans montre géante, bracelets, deux caleçons, `a_lombre` ni `drapeau` ; deux par le paquet d'avant `devant` et les lampes. Les autres (plafonds, copies, tables, porte, densité) n'ont pas été mis en échec. Photos de face et à 45° des deux côtés à 3, 6 et 12 m, simple et HD, sur la version finale.
+- **Non fait** : essais de rendu, vitest entier, iPhone. Le dessous de la toile est un peu plus brun et l'appui des glaces plus gris dans la simple (défauts déjà connus). Drapeaux et terrasses des autres lieux non regardés : B1452.
