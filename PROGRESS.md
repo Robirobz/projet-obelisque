@@ -9995,3 +9995,10 @@ Depuis le socle des huit (T865), les essais qui montent la boucle avec un monde 
 - Triangles : 1 390 et 1 098 (1 000 visés), 14 566 dans le maillage commun, à douze. Page : 4 769 305 octets, +19 585 ; compressée +8 074 (parent 4 749 720). Appels dans les scènes : 129 au plus.
 - Vues en émulation, avec le paquet : chaque geste posé à 3 m et des gestes à 12 m, puis la conduite réelle à la caméra du jeu, de jour et de nuit (trois passages sur le mouillé, trois chaises). « Merci » après avoir contourné : vu posé seulement.
 - Pas fait : temps d'image, essais de rendu, vitest entier, iPhone, écoute des trois bruits.
+
+## T865d : conduite des personnages, quatre gags qu'on voit (30 déc.)
+
+- Trépied de l'influenceur : renversé par le joueur, un promeneur ou une voiture, relevé par lui quand la place est libre ; porté, il ne touche personne. Banc (600 s, 5 graines, joueur à côté) : des promeneurs le font tomber 3 fois sur la graine 77 (25 s à terre au total), 0 sur les quatre autres. La foule ambiante et les autres téléphones ne sont pas vus.
+- Agent : à la troisième faute il vient à 4 ou 5 m et verbalise tourné vers vous ; il recule toujours sur la chaussée hors passage, c'est la chute du gag.
+- Cycliste et gardienne : arrêt et seau décalés de 1,5 m en travers de la caméra.
+- Regardé à la caméra du jeu (jour, rendu logiciel). Les six premiers essais nouveaux échouent avec l'ancienne conduite des trois premiers, celui de la gardienne avec la sienne. L'essai de l'influenceur « à portée de bras » compte désormais la prise (`PORTE`) et non la chute.

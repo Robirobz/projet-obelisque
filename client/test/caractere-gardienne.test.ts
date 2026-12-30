@@ -1,7 +1,7 @@
 // La gardienne qui vient de laver (T865a) : ses traces, son trottoir, ses trois temps, le tour qu'on fait.
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { CALME, V_PIED, V_TROTT } from '@shared/comportements/caracteres/etat';
-import { APAISE, conduiteGardienne, EFFACE, MOUILLE, SEAU, SECHE, traces, TROTTOIR, VEILLE } from '@shared/comportements/caracteres/gardienne';
+import { APAISE, conduiteGardienne, EFFACE, MOUILLE, SEAU, SEAU_COTE, SECHE, traces, TROTTOIR, VEILLE } from '@shared/comportements/caracteres/gardienne';
 import { GARDIENNE, POSTES } from '@shared/comportements/caracteres/postes';
 import { CONDUITES } from '@shared/comportements/caracteres/registre';
 import { G, P } from '@shared/comportements/caracteres/textes';
@@ -85,6 +85,15 @@ describe('la gardienne', () => {
     b.run(22); expect(b.c.e).toBe(APAISE);
     const w = suivi(b); b.marche(12, 234, 1.5, w.note); traverse(b, w.note); b.run(20, w.note); expect(w.phrases.size).toBe(0); expect(b.c.e).toBe(APAISE);
     b.run(CALME); expect(b.c.e).toBe(VEILLE); expect(b.c.temps).toBe(0);
+  });
+  it('à la troisième, assise à côté de vous à la caméra, pas derrière votre dos ni devant la porte', () => {
+    for (const [cdx, cdy] of [[0, 1], [0, -1]]) {
+      const b = nouvelle(); traverse(b); b.run(10); traverse(b); b.run(10);
+      Object.assign(b.e, { cdx, cdy }); b.marche(12, 230.4, 1.5); b.jusqua(() => b.c.phrase === P.A_VOUS, 15, 'à vous');
+      const travers = Math.abs((b.p.st.y - b.e.y) * cdx - (b.p.st.x - b.e.x) * cdy);
+      expect(travers).toBeGreaterThan(SEAU_COTE - 0.4);
+      expect(b.p.st.x).toBeGreaterThan(TROTTOIR.x0 - 0.2); expect(b.p.st.x < 12.9 || Math.abs(b.p.st.y - Q.y) > 1.2).toBe(true);
+    }
   });
   it('qui fait le tour est remercié ; qui passe au travers ne l\'est pas', () => {
     const b = nouvelle(), v = suivi(b);
