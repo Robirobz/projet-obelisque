@@ -107,6 +107,10 @@ Paquet v19. Le front est de la placette de la rue Vignon et ses cinq commerces r
 
 Paquet v23, annexe `tronchet-vignon` v3 : rebâti sur `vignon` v9 et `haussmann` v20. `voisin.sous` (nouveau) : un coin de sol posé 6 cm dessous, là où ni `haussmann` ouvert ni `tronchet` n'en mettait (25 à 40 ; 960 à 964). `voisin.ecarter` ôte aussi un fond debout de l'aire en x 40,25. Vu en jeu, `vignon` refusé puis ouvert : `vignon.md`, « T715 ».
 
+## T900 (29 déc.)
+
+Paquet v26 : Café Madeleine, Michel Croizel et Saint Jamais en haute définition (`devantures-hd.md`, « Rue Tronchet »). `eglise` et `magasins` cèdent des rangées à `boutiques`. 55 521 triangles au pire (v25 : 55 813), 39 appels, 1 823 768 octets, 23,8 Mio.
+
 ## T668 (27 déc.)
 
 Paquet v18 : `loin-haussmann-mur-ombre` et `loin-haussmann-volumes` changent de quelques triangles (383 → 381, 1 828 → 1 833 à la première reconstruction) parce que `haussmann` v17 montre un `havre` différent ; les 37 autres maillages, les textures, la simulation et la vie sont identiques à v17.
