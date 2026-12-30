@@ -36,7 +36,7 @@ def constructeur(nom, f):
 def relever(nom):
     """Fait tourner le constructeur du lieu et note chaque devanture qu'il pose : place, baies, teintes, et la lumière qu'il donne à une face blanche dans cinq directions. N'écrit que `devantures.json`."""
     import boutiques, zones_outils
-    f = fiches.fiches()[nom]; style = f['paquet'].get('style', {}); vues = {}; origine = boutiques.Devanture.boutique; faire = constructeur(nom, f); siennes = {tuple(q) for q in style.get('commerces', [])}
+    f = fiches.fiches()[nom]; style = f['paquet'].get('style', {}); vues = {}; origine = boutiques.Devanture.boutique; faire = constructeur(nom, f); siennes = {tuple(q) for q in style.get('commerces', []) if len(q) == 4}
     def boutique(self, s0, s1, H, cle, pierre):
         if (l := getattr(self.R, 'liste', None)) and not {*map(tuple, l)} <= siennes: return origine(self, s0, s1, H, cle, pierre)      # `royale` et `madeleine` se bâtissent d'un seul tenant : à chacune les siennes
         b = boutiques.BOUTIQUES[cle]; glace = getattr(self.R, 'glace', 3.1); zh, hf, zf, av, lp, i0, i1, p0, vides = boutiques.partage(b, s0, s1, H, glace); a, c = (np.array(self.q(s, 0, 0)[:2]) for s in (s0, s1)); t = (c - a) / np.linalg.norm(c - a); n = np.array([t[1], -t[0]])
@@ -57,10 +57,15 @@ def relever(nom):
     if 'rasant' in style: zones_outils.raser(style['rasant'])
     boutiques.Devanture.boutique = boutique; chemin = os.path.join(fiches.LIEUX, nom, 'fiche.json'); texte = open(chemin, encoding='utf-8').read()
     try: faire()
+    except (FileNotFoundError, SystemExit) as e:                                    # les constructeurs conseillent `lieu.py --releve`, qui rebâtit aussi le lieu publié
+        if not (os.path.join('map', 'data') in os.path.realpath(e.filename or '') if isinstance(e, FileNotFoundError) else '--releve' in str(e)): raise
+        raise SystemExit('%s : relevé absent : le télécharger d\'abord (`python3 tools/map/releves.py %s --dossier tools/map/data --fetch`)' % (nom, f['paquet'].get('releve_de', nom))) from None
     finally:
         boutiques.Devanture.boutique = origine
         if open(chemin, encoding='utf-8').read() != texte: fiches.ecrire(chemin, texte)      # un constructeur remet sa fiche en page
     if not vues: raise SystemExit('%s : aucune devanture simple relevée' % nom)
+    for k, v in releve(nom).items() if os.path.exists(fichier(nom)) else ():           # `retraits` les écrit au bâti : relever à blanc ne les perd pas
+        if 'retrait' in v and k in vues and (v['a'], v['b']) == (vues[k]['a'], vues[k]['b']): vues[k]['retrait'] = v['retrait']
     fiches.ecrire(fichier(nom), '{\n' + ',\n'.join(' %s: %s' % (json.dumps(k), json.dumps(v, ensure_ascii=False)) for k, v in vues.items()) + '\n}\n'); return vues
 
 
@@ -255,9 +260,19 @@ def trier(nom, vues, l):
 def entree(cle, metier, v, variante):
     a, b = np.array(v['a']), np.array(v['b']); L = math.dist(a, b); t = (b - a) / L; m = (a + b) / 2
     return dict(cle=cle, metier=metier, auto=True, variante=variante, version=1, x=round(float(m[0]), 3), y=round(float(m[1]), 3), nx=round(float(t[1]), 6), ny=round(float(-t[0]), 6) + 0.0, demi=round(L / 2, 3), haut=v['zh'])
+def preparer(nom):
+    """T1056 : ce qu'il faut à une rue qui n'a encore aucune boutique HD : `paquet.pres` vide et `paquet.pres_coupe` (l'outil trouve lui-même les murs et le décor à couper), et une recette sans devanture faite à la main. Ce qui est déjà là ne bouge pas."""
+    f = os.path.join(fiches.LIEUX, nom, 'fiche.json'); t = open(f, encoding='utf-8').read(); d = json.loads(t); manque = {k: v for k, v in (('pres', []), ('pres_coupe', {'entiers': [], 'tailles': [], 'fonds': [nom + '-sol']})) if k not in d['paquet']}
+    if manque:
+        i = t.index('{', re.search(r'\n  "paquet"\s*:', t).end()); _, j = json.JSONDecoder().raw_decode(t, i); fin = t[:j - 1].rstrip()      # après le dernier champ de `paquet`
+        neuf = fin + ',\n    ' + json.dumps(manque, ensure_ascii=False, indent=2)[1:-1].strip().replace('\n', '\n  ') + '\n  ' + t[j - 1:]; d['paquet'].update(manque)
+        if json.loads(neuf) != d: raise SystemExit('%s : fiche illisible, y écrire `"pres": []` et `"pres_coupe"` dans `paquet`' % nom)
+        fiches.ecrire(f, neuf); print('%s : fiche préparée (%s)' % (nom, ', '.join('`%s`' % k for k in manque)))
+    if not os.path.exists(r := os.path.join(fiches.LIEUX, nom, 'pres.py')):
+        fiches.ecrire(r, '"""Les devantures en haute définition de `%s` (docs/lieux/devantures-hd.md) : toutes posées par `pres_auto.py`, aucune faite à la main."""\nPROF, HAUT = %s, %s\nRECETTES = {}\n' % (nom, PROF, HAUT)); print('%s : `pres.py` écrit' % nom)
 def poser(nom, cles=()):
     """Inscrit les boutiques possibles dans la fiche ; une entrée faite à la main ne bouge pas d'un caractère. Une `auto` qui n'est plus possible (place prise depuis à la main) s'en va."""
-    f = os.path.join(fiches.LIEUX, nom, 'fiche.json'); t = open(f, encoding='utf-8').read(); l = json.loads(t)['paquet']['pres']; vues = releve(nom); neuves = [p for p in l if not p.get('auto') or (p['cle'] in vues and not prise(vues[p['cle']], l))]
+    f = os.path.join(fiches.LIEUX, nom, 'fiche.json'); t = open(f, encoding='utf-8').read(); l = json.loads(t)['paquet'].get('pres', []); vues = releve(nom); neuves = [p for p in l if not p.get('auto') or (p['cle'] in vues and not prise(vues[p['cle']], l))]
     choix = trier(nom, vues, neuves); connus = {c for c, *_ in choix}; hors = {c: non for c, m, g, non in choix if non}
     for p in [p for p in neuves if p.get('auto') and p['cle'] in hors]: neuves.remove(p); print('%s : retirée, %s' % (p['cle'], hors[p['cle']]))
     refus = [(c, non) for c, m, g, non in choix if c in cles and non] + [(c, 'inconnue du lieu') for c in cles if c not in connus]
@@ -265,11 +280,16 @@ def poser(nom, cles=()):
     for cle, m, g, non in choix:
         if non or (cles and cle not in cles) or any(p['cle'] == cle for p in neuves): continue
         rang = sum(p.get('metier') == m for p in neuves); neuves.append(entree(cle, m, vues[cle], rang)); print('%s : %s (%s), variante %d' % (cle, m, g, rang))
+    if neuves == l: return
+    preparer(nom); t = open(f, encoding='utf-8').read()
     inscrire(nom, f, t, neuves)
 def retirer(nom, cle): f = os.path.join(fiches.LIEUX, nom, 'fiche.json'); t = open(f, encoding='utf-8').read(); inscrire(nom, f, t, [p for p in json.loads(t)['paquet']['pres'] if p['cle'] != cle])
 def inscrire(nom, f, t, neuves):
-    i = t.index('[', t.index('"pres": [')); _, j = json.JSONDecoder().raw_decode(t, i); marge = ' ' * (len(t[:i]) - 1 - t[:i].rfind('\n') - len('"pres": ')); neuf = t[:i] + json.dumps(neuves, ensure_ascii=False, indent=2).replace('\n', '\n' + marge) + t[j:]
-    if json.loads(neuf)['paquet']['pres'] != neuves: raise SystemExit('%s : fiche illisible' % nom)
+    voulu = json.loads(t); voulu['paquet']['pres'] = neuves
+    for u in re.finditer(r'"pres": (?=\[)', t):                                      # un `style` a parfois ses propres listes `pres` (`notredame`) : la bonne est celle qui ne change que `paquet.pres`
+        i = u.end(); _, j = json.JSONDecoder().raw_decode(t, i); neuf = t[:i] + json.dumps(neuves, ensure_ascii=False, indent=2).replace('\n', '\n' + ' ' * (u.start() - 1 - t[:i].rfind('\n'))) + t[j:]
+        if json.loads(neuf) == voulu: break
+    else: raise SystemExit('%s : fiche illisible' % nom)
     fiches.verifier_pres({nom: json.loads(neuf)}); fiches.ecrire(f, neuf)
 
 
@@ -391,7 +411,9 @@ def degager(nom, l):
 def batir(nom):
     """Refait les seuls paquets `auto`, puis la coupe du lieu : les faites à la main ne sont ni rebâties ni relues."""
     import time, pres_paquets as PP
-    l = [p for p in fiches.fiches()[nom]['paquet']['pres'] if p.get('auto')]; noms = sorted({p['metier'] for p in l})
+    l = [p for p in fiches.fiches()[nom]['paquet'].get('pres', []) if p.get('auto')]
+    if not l: raise SystemExit('%s : aucune boutique posée par l\'outil : `--poser` d\'abord' % nom)
+    noms = sorted({p['metier'] for p in l})
     for n in noms: fiches.verifier_versions(n)
     retraits(nom); debut = time.time(); m = {n: PP.metier(n) for n in noms}; milieu = time.time(); neuves = {p['cle'] for p in l if not os.path.exists(paquet_de(nom, p))}
     for p in list(l):

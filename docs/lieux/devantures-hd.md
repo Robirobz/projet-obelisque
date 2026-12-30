@@ -25,18 +25,47 @@ Pour un agent qui pose ou reprend une devanture : chaque métier ci-dessous a so
 | `beaute` | `metier_beaute.py`, `garnir_beaute.py` | `parfum`, `savon` (`ongles` à part) | voir `metier_beaute.py` |
 | `hotel` | `metier_hotel.py`, `garnir_hotel.py` | `salon` | voir `metier_hotel.py` |
 
-Largeurs : « 2,4 à 14 m » est la plage des façades relevées et essayées à blanc (sonde), hors de laquelle l'outil refuse. **S'en servir**, depuis la racine du dépôt :
+Largeurs : « 2,4 à 14 m » est la plage des façades relevées et essayées à blanc (sonde), hors de laquelle l'outil refuse. La pharmacie refuse aussi 2,52 à 3,07 m, 3,72 à 4,06 m et 4,91 à 5,04 m (aucun nombre de travées ne tombe à 12 % près).
+
+### Garnir une rue : tout ce qu'il faut
+
+Cette section suffit à garnir une rue avec les métiers du tableau. Toutes les commandes partent de la racine du dépôt.
+
+**Avant de commencer**
+- La rue a ses devantures simples (bâties par `Devanture.boutique`). Une façade redessinée à son numéro (`commun/numeros/`) n'est pas relevée : elle se fait à la main.
+- `git fetch origin` (l'outil monte de lui-même les versions déjà en ligne) et `npm ci` dans `client/` (pour les photos des vitrines).
+- De la marge dans le budget du lieu : l'outil imprime les triangles ajoutés (`+70` aux Mathurins pour deux boutiques) ; `npm run check -- --lieu` refuse un lieu au-dessus de ses bornes. `ATTENTION` à l'écran se lit et se traite.
+- Rien à écrire dans la fiche : `--poser` ajoute lui-même `pres`, `pres_coupe` et `tools/lieux/<lieu>/pres.py` s'ils manquent.
+
+**Les commandes**
 
 ```
-python3 tools/lieux/lieu.py <lieu> --releve                     # une fois : relève les façades du lieu
-python3 tools/lieux/commun/pres_auto.py <lieu>                   # dit quel métier irait à chaque boutique, et les refus ; n'écrit rien
-python3 tools/lieux/commun/pres_auto.py <lieu> --poser <clé> …   # inscrit ces boutiques dans la fiche (sans clé : toutes les possibles)
-python3 tools/lieux/commun/pres_auto.py <lieu> --batir           # bâtit leurs paquets et refait la coupe du lieu
+python3 tools/map/releves.py <lieu> --dossier tools/map/data --fetch   # 1. une fois par copie de travail : la carte brute, hors dépôt ; rien de publié ne change
+python3 tools/lieux/commun/pres_auto.py <lieu>                         # 2. relève les façades et dit, pour chacune, le métier ou le motif du refus
+python3 tools/lieux/commun/pres_auto.py <lieu> --poser <clé> …         # 3. inscrit ces boutiques dans la fiche (sans clé : toutes les possibles)
+python3 tools/lieux/commun/pres_auto.py <lieu> --batir                 # 4. bâtit leurs paquets, coupe le lieu et ses voisins, refait les vitrines simples
 ```
 
-`lieu.py --metier <clé>` refait la pièce partagée elle-même : inutile pour poser. Essai d'une pose sur une adresse : `python3 tools/lieux/commun/banc_metier.py --adresse <lieu> <clé>`. Le paquet d'un métier ne s'inscrit dans aucun lieu : la pose vient après, rue par rue.
+- **La 2 écrit un fichier**, `tools/lieux/<lieu>/devantures.json` (le relevé), et rien d'autre : à valider avec la pose, à effacer si l'on ne pose rien.
+- **Jamais `lieu.py <lieu> --releve` pour cela** : il retélécharge la carte et rebâtit le lieu publié, parfois sans changer sa version.
+- `madeleine` et `opera` se servent du relevé d'un autre lieu (`releve_de`) : télécharger `royale` et `haussmann`. `royale` a sa propre commande : `cd tools/map && python3 zones.py royale --fetch` (non essayée ici). Sans relevé, l'outil s'arrête et dit lequel manque.
+- `lieu.py --metier <clé>` refait la pièce partagée : inutile pour poser.
 
-**Murs et décor cachés (T1056) :** l'outil ôte lui-même ce qui traverse une salle posée, chez le lieu et chez ses voisins, et refuse (`LAISSÉE DE CÔTÉ`, le motif suit) la boutique qu'il ne peut pas dégager. La regarder en photo, rues voisines affichées, reste à faire avant de publier.
+**Ce que l'outil refuse, et quoi faire**
+- *Aucune garniture pour « … »* : le métier n'existe pas encore. Ne pas forcer un métier voisin.
+- *Cantine asiatique* : la pièce `asiatique` est prête, mais ces commerces ne lui sont pas encore rattachés. C'est la tâche T1061 : ne pas le faire en passant.
+- *Pharmacie* : elles sont rangées sous d'autres commerces. **Inscrire sa clé** dans `BOUTIQUES` de `garnir_pharmacie.py` (`moderne` ou `ancien`) **avant** de poser, sinon elle devient une parfumerie. Relire la liste de la commande 2 : toute enseigne de pharmacie doit y dire `pharmacie`.
+- *Boutique d'angle* : plus rien à vérifier au plan. L'outil mesure la profondeur libre avant l'autre rue et refuse s'il manque de la place (il en faut 3 m).
+- *Mur qu'on ne peut pas ôter*, ou `LAISSÉE DE CÔTÉ` pendant `--batir` : la boutique garde sa devanture simple, la rue continue.
+- *Trop étroite ou trop large* : 2,4 à 14 m, et les trois plages de la pharmacie.
+- *Faite à la main*, *à part* : on n'y touche jamais.
+
+**Après le bâti**
+1. Regarder chaque boutique à 3 m, de face et des deux biais, HD coupée puis montrée (`__game.presZones(false|true)`), **les rues voisines affichées** (`__game.zones()` : état `ouverte`) : un mur voisin ne se voit que de biais, et si sa rue est là. Un défaut se corrige dans l'outil, jamais au cas par cas ; puis reprendre à la commande 4.
+2. `cd client`, puis `npm run check -- --lieu <lieu>` (et chaque voisin monté de version), `npx vitest run t995 garnitures t736 t758 commerces b1108`, `node test/docs.mjs`.
+3. Valider ensemble la fiche, `pres.py`, `devantures.json`, `simple.json`, les paquets et les versions des voisins.
+
+Temps mesurés : « Une nouvelle rue : temps », plus bas. Essai d'une pose sur une adresse : `python3 tools/lieux/commun/banc_metier.py --adresse <lieu> <clé>`. Un métier neuf ne s'inscrit dans aucun lieu : sa pose vient après, rue par rue.
 
 ## Décisions de l'essai
 - **Où** : lieu `havre`, trottoir s, trois devantures qui se suivent : Théma (`helmia`, 18,2 à 30,9), Edenne (`marceau`, 31,2 à 40), Paulo (`paulino`, 42 à 50,4).
@@ -1115,22 +1144,14 @@ Un local de moins de 2,4 m reste refusé par l'outil (`amcarats`, `amcordonnier`
 
 - **Un mur peint porte ses propres tableaux vides.** Celui de la boulangerie en a deux : `mur` choisit le départ et le sens pour qu'un seul se voie, sous l'ardoise écrite ; au-delà de 9,9 m il en vient un second, écrit aussi, comme dans la boutique modèle. Un autre mur peint : regarder d'abord ce qui y est dessiné.
 - **Boucle sans fin (B1487, B1490, B1492, fermées).** `salle` avance le long du mur par pas flottants ; un pas qui tombe un cheveu avant la fin du motif n'avançait plus. Les sept métiers qui déplient leur mur ainsi (`agence`, `bijoux`, `boulangerie`, `cafe`, `hotel`, `rapide`, `restaurant`) passent au motif suivant quand le reste est nul (`k + 1, 0.0`). **Un métier neuf le fait aussi** ; `garnitures-metiers.test.mjs` rejoue des départs qui bloquaient.
-- **Largeurs refusées par la pharmacie** : 2,52 à 3,07 m, 3,72 à 4,06 m, 4,91 à 5,04 m (aucun nombre de travées ne tombe à 12 % près). Aucune pharmacie relevée n'y est.
 
-### Une nouvelle rue : marche à suivre et temps
+### Une nouvelle rue : temps
 
-**Avant de commencer** : les devantures simples posées (façades de `boutiques.py`) ; les métiers prêts et leur garniture (`python3 tools/lieux/commun/garnitures.py` donne la liste) ; de la marge dans le budget du lieu.
-
-1. Relevé de la rue : `python3 tools/lieux/lieu.py <lieu> --releve`.
-2. Fiche, dans `paquet` : `"pres": []` et `"pres_coupe"` avec `entiers` (les mailles `<lieu>-boutiques-*` et le mobilier que l'on connaît ; l'outil ajoute celles qui touchent une salle, T1056, et `--batir` nomme ce qui resterait), `tailles` (vide), `fonds` (`<lieu>-sol`).
-3. `tools/lieux/<lieu>/pres.py` : `PROF, HAUT = 3.0, 2.95` et `RECETTES = {}`.
-4. `pres_auto.py <lieu>` : lire les refus. Puis `--poser --batir`.
-5. Regarder chaque boutique de face et des deux biais, HD coupée puis montrée, **les rues voisines affichées** (`__game.zones()` : état `ouverte`) : un mur voisin ne se voit que de biais, et si sa rue est là. Corriger dans l'outil, jamais au cas par cas.
-6. `npm run check -- --lieu` du lieu et des voisins montés de version, essais ciblés, documents.
+Marche à suivre : « Garnir une rue », en tête de ce document.
 
 **Mesuré le 30 déc.** (temps d'horloge)
 
-| Étape | Rue Tronchet | Rue neuve, à blanc (`mathurins`, 34 façades, 7 posées) |
+| Étape | Rue Tronchet | Rue neuve, à blanc (`mathurins`, 34 façades, 7 posées : les métiers prêts ce matin-là) |
 |---|---|---|
 | Relevé, tri, pose dans la fiche | 17 s | 19 s, plus 7 s de téléchargement |
 | Bâtir les boutiques | 2,4 s chacune, plus 10 s de métiers | 2,1 s chacune, plus 6 s |
@@ -1147,7 +1168,7 @@ Un local de moins de 2,4 m reste refusé par l'outil (`amcarats`, `amcordonnier`
 - Mesuré : la machine, par extrapolation des temps du tableau. Supposé : deux tours de correction, les documents, aucun défaut d'outil nouveau. La rue des Mathurins n'a été ni regardée en jeu ni passée aux essais.
 - **Garniture à écrire, mesuré (T1048)** : 4 min pour la première version, 55 min avec les essais, les photos et les corrections (café et restaurant ensemble : 1 h 50, sur une machine partagée à cinq, dont cinq défauts de l'outil commun qui ne reviendront pas).
 - En plus, non mesuré : un métier entier (tâche à part, `builder-interieur`), une rue qui a déjà des boutiques à la main (7 min par reconstruction au lieu d'une).
-- **Le vrai frein est le métier** : aux Mathurins, 7 façades sur 34 sont posables ; 14 attendent une garniture (café, restaurant), 11 un métier, 2 sont déjà faites côté Tronchet.
+- **Le vrai frein est le métier** : aux Mathurins, l'outil donne 21 façades posables sur 34 (6 cafés, 5 hôtels, 4 bijoutiers, 3 restaurants, une parfumerie, une restauration rapide, une pharmacie) ; 5 cantines asiatiques attendent T1061, 6 un métier, 2 croisent une salle déjà faite rue Tronchet.
 
 **Écart avec le fait main, sans fard** :
 - **L'échange se voit** : à 12 m la vitrine peinte (mannequins sur fond clair) devient la pièce d'un coup. Très net chez Savon, blanc puis brun ; enseigne, châssis et couleurs ne bougent pas. Suite : B1478.

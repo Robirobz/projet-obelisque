@@ -16,6 +16,10 @@ const python = spawnSync('python3', ['-c', 'import numpy, PIL']).status === 0, D
 const lancer = code => JSON.parse(execFileSync('python3', ['-c', `import sys, json, os, tempfile; sys.path[:0] = ['tools/lieux/commun', 'tools/map']\nimport garnitures as G\n${code}`], { cwd: DEPOT, encoding: 'utf8' }).trim().split('\n').pop());
 
 describe.skipIf(!python)('T1048 : le registre des garnitures', () => {
+  it('la liste des métiers est écrite dans l\'ordre de l\'outil : un bâti ne la réordonne pas (T1056)', () => {
+    const ordre = l => [...l].sort(), noms = Object.keys(JSON.parse(fs.readFileSync(path.join(DEPOT, 'tools/lieux/commun/metiers.json'), 'utf8'))), ts = [...fs.readFileSync(path.join(DEPOT, 'shared/lieux/metiers.ts'), 'utf8').matchAll(/^ {2}(\w+): \d+,$/gm)].map(m => m[1]);
+    expect(noms.pop()).toBe('//'); expect(noms).toEqual(ordre(noms)); expect(ts).toEqual(noms);
+  });
   it('range une boutique par son commerce, ou par sa clé quand un métier la réclame ; le reste dit pourquoi', () => {
     const r = lancer(`
 v = lambda b, c: {'boutique': b, 'commerce': c}
@@ -373,6 +377,50 @@ for nom in ('royale', 'madeleine'):
     source = F[nom]['paquet'].get('releve_de', nom); open(zones.HERE + '/data/' + source + '.osm', 'w').write('x'); setattr(zones, nom, lambda src, proj: [os.path.basename(src), proj]); r[nom + ' relevé'] = PA.constructeur(nom, F[nom])()
 print(json.dumps(r))`);
     for (const l of ['royale', 'madeleine']) { expect(r[l]).toMatch(/prêt|relevé absent, tools\/map\/data\/royale\.osm/); expect(r[l + ' relevé']).toEqual(['royale.osm', 'projection']); }
+  }, 60000);
+  it('tout lieu se relève sans lire de travers ses commerces ; sans relevé, l\'outil dit quelle commande lancer, et ce n\'est pas celle qui rebâtit le lieu', () => {
+    const r = lancer(`
+r, F = {}, fiches.fiches(); vrai = PA.constructeur
+def absent(nom, f): return lambda: open(os.path.join('tools', 'map', 'data', 'absent.json'))
+def dit(nom, f): return lambda: sys.exit('relevé absent : python3 tools/lieux/lieu.py %s --releve' % nom)
+PA.constructeur = lambda nom, f: lambda: None
+for nom in F:
+    try: PA.relever(nom)
+    except SystemExit as e: r[nom] = str(e)
+textes = {}
+for nom, c in (('mathurins', absent), ('opera', dit)):
+    PA.constructeur = c
+    try: PA.relever(nom)
+    except SystemExit as e: textes[nom] = str(e)
+import boutiques, types; boutiques.Devanture.boutique = lambda *a: None                 # une façade factice, relevée trois fois
+class E:
+    _verser = None
+    def rel(self, *a): self._verser(None, None, None, color=[[1, 1, 1]])
+ou = [0.0]; PA.constructeur = lambda nom, f: lambda: boutiques.Devanture.boutique(types.SimpleNamespace(R=types.SimpleNamespace(), E=E(), q=lambda s, *a: (s, ou[0], 0)), 0.0, 6.0, 4.0, next(iter(boutiques.BOUTIQUES)), False)
+v = PA.relever('mathurins'); c = next(iter(v)); v[c]['retrait'] = [0.4, 0.06]; json.dump(v, open(PA.fichier('mathurins'), 'w')); garde = [PA.relever('mathurins')[c].get('retrait')]
+ou[0] = 1.0; garde.append(PA.relever('mathurins')[c].get('retrait')); os.remove(PA.fichier('mathurins'))
+print(json.dumps([sorted(F), {k: v.split(' : ')[-1] for k, v in r.items()}, textes, garde]))`);
+    expect(r[3]).toEqual([[0.4, 0.06], null]);                                    // relever à blanc une rue posée garde ses cloisons, sauf si la façade a bougé
+    expect(Object.keys(r[1]).sort()).toEqual(r[0]); expect(new Set(Object.values(r[1]))).toEqual(new Set(['aucune devanture simple relevée']));      // des commerces placés [[x, y], L, clé] faisaient planter vingt lieux
+    expect(r[2].mathurins).toContain('releves.py mathurins --dossier tools/map/data --fetch'); expect(r[2].opera).toContain('releves.py haussmann --dossier'); expect(Object.values(r[2]).join()).not.toContain('--releve');
+  }, 60000);
+  it('une rue neuve se prépare toute seule : `--poser` écrit ce qui manque à sa fiche et sa recette ; rien si la clé est refusée, et `--batir` seul dit quoi faire', () => {
+    const r = lancer(`
+f = lambda n: fiches.LIEUX + '/%s/fiche.json' % n; pp = lambda n: fiches.LIEUX + '/%s/pres.py' % n; avant = {n: open(f(n)).read() for n in ('augustin', 'notredame')}; cle = 'vieverte'; vues = PA.releve('augustin'); s = io.StringIO(); refus = {}
+def essai(quoi, faire):
+    try: faire()
+    except SystemExit as e: refus[quoi] = str(e)
+PA.trier = lambda nom, v, l: [(c, 'epicerie', 'bio', None) for c in v]
+essai('batir', lambda: PA.batir('augustin')); essai('inconnue', lambda: PA.poser('augustin', ['personne'])); intacte = open(f('augustin')).read() == avant['augustin'] and not os.path.exists(pp('augustin'))
+with contextlib.redirect_stdout(s):
+    PA.poser('augustin', [cle]); un = open(f('augustin')).read(); PA.poser('augustin', [cle]); deux = open(f('augustin')).read()
+    json.dump({'essai': vues[cle]}, open(PA.fichier('notredame'), 'w')); PA.poser('notredame')
+d = {n: json.load(open(f(n))) for n in avant}; import pres_paquets as PP; recette = PP.charger('augustin'); a = json.loads(avant['augustin']); p = d['augustin']['paquet']; q = d['notredame']['paquet']
+r = dict(refus=refus, intacte=intacte, stable=un == deux, cles=[x['cle'] for x in p['pres']], coupe=p['pres_coupe'], reste={k: v for k, v in p.items() if k not in ('pres', 'pres_coupe')} == a['paquet'] and d['augustin']['catalogue'] == a['catalogue'], ajoutees=[l for l in un.split('\\n') if l not in avant['augustin'].split('\\n')][:1], recette=[recette.PROF, recette.HAUT, recette.RECETTES], voisins=[x['cle'] for x in q['pres']])
+for n, t in avant.items(): open(f(n), 'w').write(t); os.remove(pp(n))
+print(json.dumps(r))`);
+    expect(r.refus.batir).toMatch(/aucune boutique posée par l'outil : `--poser` d'abord/); expect(r.refus.inconnue).toMatch(/personne : inconnue du lieu/); expect(r.intacte).toBe(true);
+    expect(r).toMatchObject({ stable: true, cles: ['vieverte'], coupe: { entiers: [], tailles: [], fonds: ['augustin-sol'] }, reste: true, ajoutees: ['    "pres": ['], recette: [3, 2.95, {}], voisins: ['essai'] });      // `notredame` a d'autres listes `pres` dans sa fiche
   }, 60000);
   // Le chemin de `batir` sans ses photos : la coupe du lieu, puis celle des voisins. `reste` est ce que `batir` refuse de livrer.
   it('les murs et le décor d\'ici et des voisins s\'ôtent, sans rien nommer dans la fiche ; ce qui ne peut pas l\'être est dit', () => {
