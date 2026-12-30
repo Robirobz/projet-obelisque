@@ -1,4 +1,4 @@
-// T996 : un passant n'a que les solides de son paquet ; ce qu'un lieu voisin dresse sur ses pas s'écrit dans sa fiche (`catalogue.voisins`).
+// T996 : un passant n'a que les solides de son paquet ; ce qu'un lieu voisin dresse sur ses pas s'écrit dans sa fiche (`catalogue.solidesVoisins`).
 import { beforeAll, describe, expect, it } from 'vitest';
 import { charger, ZONES } from './lieu/index.mjs';
 import { garer, passagesPeints, peuplerPas } from '@shared/comportements/vie-zones';
