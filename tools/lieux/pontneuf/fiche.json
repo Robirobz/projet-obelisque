@@ -468,8 +468,13 @@
                 [
                   1732.3,
                   -38.4
+                ],
+                [
+                  1735.24,
+                  -41.54
                 ]
-              ]
+              ],
+              "assise": true
             },
             {
               "pont": 0,
@@ -647,6 +652,10 @@
             {
               "mur": [
                 [
+                  1758.31,
+                  -40.41
+                ],
+                [
                   1767,
                   -29.8
                 ],
@@ -654,7 +663,8 @@
                   1880,
                   -21.6
                 ]
-              ]
+              ],
+              "assise": true
             },
             {
               "bord": [
@@ -9547,7 +9557,7 @@
             "//": "T824, le bout des deux rues, 120 m plus haut",
             "ligne": [
               [
-                1800,
+                1835,
                 300
               ],
               [
@@ -9610,6 +9620,95 @@
             "pignons": 1,
             "mitoyens": 1,
             "bouts": "loin"
+          },
+          {
+            "//": "T824, le fond du quai, 550 m à l'est, derrière la Seine",
+            "ligne": [
+              [
+                2300,
+                -130
+              ],
+              [
+                2300,
+                55
+              ]
+            ],
+            "pied": -6.5,
+            "egout": [
+              25,
+              30
+            ],
+            "comble": [
+              4.5,
+              2.6
+            ],
+            "vers": [
+              [
+                -1,
+                0
+              ]
+            ],
+            "large": 62,
+            "socle": 0.3,
+            "baies": [
+              10,
+              5.5,
+              [
+                [
+                  10,
+                  14
+                ],
+                [
+                  17,
+                  21
+                ]
+              ]
+            ],
+            "pignons": 1
+          },
+          {
+            "//": "T824, la suite à l'ouest, en couleurs de sommet : la ligne du raccord ôte la peinture",
+            "ligne": [
+              [
+                1495,
+                312
+              ],
+              [
+                1400,
+                312
+              ]
+            ],
+            "egout": [
+              19,
+              23
+            ],
+            "comble": [
+              4.5,
+              2.6
+            ],
+            "vers": [
+              [
+                0,
+                -1
+              ]
+            ],
+            "large": 48,
+            "socle": 0.3,
+            "baies": [
+              8,
+              3.2,
+              [
+                [
+                  5,
+                  8
+                ],
+                [
+                  10.5,
+                  13.5
+                ]
+              ]
+            ],
+            "pignons": 1
           }
         ],
         "domes": [
@@ -10687,6 +10786,14 @@
           112,
           120,
           132
+        ],
+        "nuit": [
+          [
+            96,
+            102,
+            104
+          ],
+          1.3
         ]
       },
       "grain_vrai": true,
@@ -11135,7 +11242,30 @@
             7.9
           ]
         }
-      ]
+      ],
+      "caches": {
+        "creux": [
+          "loin-",
+          "porte",
+          "repli-"
+        ],
+        "aussi": [
+          "z-rue"
+        ],
+        "vus_de": [
+          "arts",
+          "orfevres"
+        ],
+        "epreuve": [
+          4000,
+          824
+        ]
+      },
+      "vue_chez": {
+        "repli": [
+          "colonnade"
+        ]
+      }
     }
   },
   "catalogue": {

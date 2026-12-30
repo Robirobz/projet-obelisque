@@ -1231,7 +1231,7 @@ class Brouillon:
             if not e['nom'].startswith('repli-') and not e['nom'].endswith('-sol'): pas = {k: min(v, self.st.get('pas', {}).get(k, v)) for k, v in pas.items()}      # T455 : ce qui vient du voisin garde ses sommets, comparés aux siens ; le sol aussi, pour ne pas faire de marche à une porte
             for k, v in e['m'].a.items():
                 if k in pas: e['m'].a[k] = (np.round(np.asarray(v) * pas[k]) / pas[k]).tolist()
-        if 'caches' in self.st: mailles = CA.retirer(nom, mailles, self.st['caches'].get('sauf', ()), self.st['caches'].get('garde', ()))      # T663 : ce qu'on ne voit de nulle part, après l'arrondi (les clefs sont celles du paquet)
+        if 'caches' in self.st: mailles = CA.retirer(nom, mailles, self.st['caches'].get('sauf', ()), self.st['caches'].get('garde', ()), aussi=self.st['caches'].get('aussi', ()))      # T663 : ce qu'on ne voit de nulle part, après l'arrondi (les clefs sont celles du paquet)
         if self.st.get('lazare'): mailles = RZ.raccorder(nom, mailles, lambda: ReliefRenvoi(self.O, (1, 1, 1), FC.RENVOI, 0.4))      # T668b : le vitrage des trois portes de la gare à part, que `lazare` masque, et leur barrière
         for t in textures if 'pas_sol' in self.st else []:                         # T455 : clarté du sol par paliers plus larges, le grain du shader les couvre
             if t['c'] == 2 and (t['nom'] in ('sol', 'repli-sol') or t['nom'].startswith('route-') and t['nom'].count('-') == 1):
@@ -1244,7 +1244,7 @@ class Brouillon:
             j = self.rl.jeu; aire = [self.rl.boite(b) for b in aire]; trottoirs = [[[round(v, 2) for v in j(*q)] for q in t] for t in trottoirs]; self.solides = [self.rl.solide(s) for s in self.solides]
             vie['garees'] = [[*(round(v, 2) for v in j(x, y)), round(h + self.rl.a, 4), *q] for x, y, h, *q in vie['garees']]; vie['mobilier'] = [[g, *(round(v, 2) for v in j(x, y)), round(h + self.rl.a, 2), *q] for g, x, y, h, *q in vie['mobilier']]
             vie['velos'] = [[*(round(v, 2) for v in j(x, y)), round(h + self.rl.a, 2)] for x, y, h in vie['velos']]
-        if 'chez_voisin' in self.st: mailles, self.solides = CV.oter(self.st['chez_voisin'], mailles, self.solides, aire, self.fiche['catalogue'].get('parent'), [p['garde'] for p in (self.st['partage'] if isinstance(self.st.get('partage'), list) else []) if 'garde' in p])      # T821
+        if 'chez_voisin' in self.st: mailles, self.solides = CV.oter(self.st['chez_voisin'], mailles, self.solides, aire, self.fiche['catalogue'].get('parent'), [p['garde'] for p in (self.st['partage'] if isinstance(self.st.get('partage'), list) else []) if 'garde' in p], self.st.get('vue_chez', {}))      # T821
         self.catalogue(aire)
         comptes = {'jeu': self.jeu, 'rangees': len(self.rangs), 'arbres': len(self.troncs), 'mobilier': len(self.mobilier), 'solides': len(self.solides), 'passages': len(self.passages)}
         return {'aire': aire, 'solides': self.solides, 'trottoirs': trottoirs}, vie, mailles, textures, mats, comptes, copies

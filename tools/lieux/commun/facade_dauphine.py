@@ -81,15 +81,15 @@ def rez(nom, teinte, h, refend, usure=0.2, coulures=0.16):
     c.pan(0, 0, 3, 0.55, 5, PIERRE * 0.74); c.pan(0, c.HT - 0.34, 3, c.HT - 0.1, 8, CLAIR); c.pan(0, c.HT - 0.1, 3, c.HT, 5, CLAIR); c.usure(usure); c.t *= (0.78 + 0.22 * np.clip(c.y / 1.3, 0, 1))[..., None]; c.coulures(c.HT - 0.34, 8, coulures); return c.fin()
 
 
-def arche(nom, genre):
-    """Le fond d'une arcade de 2,6 m : porte cochère de bois, grande baie à petits bois et éventail, ou passage sombre à grille."""
+def arche(nom, genre, bois=(36, 40, 42), verre=0.5):
+    """Le fond d'une arcade de 2,6 m : porte cochère de bois, grande baie à petits bois et éventail, ou passage sombre à grille ; `bois`, `verre` : ses deux tons (`style.facade_dauphine.nuit`)."""
     c = Champ(nom, 970 + len(nom), BOISR if genre == 'bois' else SOMBRE * 0.6); m, zs = 1.3, 2.3; r = np.hypot(c.x - m, c.y - zs)
     if genre == 'bois':
         for x in (0.12, 1.36):
             for y0, y1 in ((0.2, 1.0), (1.15, 2.1)): c.cadre(x + 0.1, y0, x + 1.02, y1, 0.05, 4, BOISR * 0.8); c.pan(x + 0.2, y0 + 0.1, x + 0.92, y1 - 0.1, 3, BOISR * 1.12)
         c.pan(m - 0.02, 0, m + 0.02, 2.2, -5, SOMBRE * 0.4); c.pan(0, 2.18, 2.6, 2.34, 6, BOISR * 1.1); [c.met((c.y > zs) & (np.abs(((np.arctan2(c.y - zs, c.x - m) / math.pi * 5) + 0.5) % 1 - 0.5) < 0.05), -3, BOISR * 0.6) for _ in (0,)]; c.pan(m - 0.5, 0.95, m - 0.42, 1.05, 6, K(196, 164, 92))
     else:
-        b = K(214, 208, 192) if genre == 'baie' else K(36, 40, 42); c.verre(c.y > 0.05, 0.325, 0.42, 0.026, VERRE * (0.8 if genre == 'baie' else 0.5), b); e = c.y > zs; a = np.arctan2(c.y - zs, c.x - m) / math.pi * 6; c.met(e, -4, VERRE * 0.9); c.v |= e
+        b = K(214, 208, 192) if genre == 'baie' else K(*bois); c.verre(c.y > 0.05, 0.325, 0.42, 0.026, VERRE * (0.8 if genre == 'baie' else verre), b); e = c.y > zs; a = np.arctan2(c.y - zs, c.x - m) / math.pi * 6; c.met(e, -4, VERRE * max(0.9, verre)); c.v |= e
         q = e & ((np.abs((a + 0.5) % 1 - 0.5) * r * math.pi / 6 < 0.028) | (np.abs(r - 0.55) < 0.03) | (np.abs(r - 0.95) < 0.025)); c.met(q, -2, b); c.pan(0, zs - 0.06, 2.6, zs + 0.06, 1, b); [c.pan(x - 0.05, 0, x + 0.05, zs, 1, b) for x in (0.05, 1.3, 2.55)]; c.pan(0, 0, 2.6, 0.42, 2, b * 0.9); c.v &= c.z < -1.9
         c.v &= ~q
     c.t *= (1 - 0.5 * np.clip((np.maximum(r, 0) - 1.0) / 0.3, 0, 1) * (c.y > zs))[..., None]; return c.fin(ao=(4, 9))
@@ -272,6 +272,7 @@ class Maisons:
         S = lambda k, P: [dict(nom=nom + '-maisons%d' % k, mat='z-rue', m=P.soleil), dict(nom=nom + '-maisons%d-dos' % k, mat='z-rue-dos', m=RI.souder(P.dos, P.ombre))]
         propres = {n: (lambda n=n, q=q: rez(n, K(*q[0]), *GRAINS_REZ[n], *q[1:])) for n, q in self.c.get('pierre_rez', {}).items()}
         if 'garage' in self.c: propres['garage'] = lambda: garage(self.c['garage'])
+        if 'nuit' in self.c: propres['h_nuit'] = lambda: arche('h_nuit', 'nuit', *self.c['nuit'])
         communs = {n: AR.FAB[n] for n in propres}
         AR.FAB.update(propres); feuilles = AR.textures(); AR.FAB.update(communs)      # la pierre de ce lieu seul : `facade_cite` peint avec les mêmes morceaux
         M, T, m = self.NU.rendre(nom); return S(1, L[0]) + S(2, L[1]) + M, feuilles + T, RU.mats()[:2] + m

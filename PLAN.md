@@ -26,8 +26,8 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 | T825 | `orfevres`: quai des Orfèvres, Palais, Sainte-Chapelle | review | builder | v10, en jeu ; raccords (i) faits ; reste (ii) |
 | T826 | `notredame` | review | builder | v10, en jeu ; reste shops, (ii) |
 | T821 | Louvre to Notre-Dame (owner, 29 Dec): five chained places, by car along the quay, on foot from the cour Carrée | doing | orchestrator | Rows `rue:` below. `ZONES_PROTO` 19 needed, so closed online until the server is redeployed by hand |
-| T822 | `arts`: quai, pont des Arts | review | builder | v12, porte est ouverte (T824) ; `details-arts.md` |
-| T824 | `pontneuf`: Pont Neuf, place Dauphine | review | builder | v10, en jeu ; raccords faits, à relire : `lieux/pontneuf.md` |
+| T822 | `arts`: quai, pont des Arts | review | builder | v13, porte est ouverte (T824) ; `details-arts.md` |
+| T824 | `pontneuf`: Pont Neuf, place Dauphine | review | builder | v11, en jeu, corrigé après relecture ; reste B1464, iPhone : `lieux/pontneuf.md` |
 | T970 | Compteur de joueurs `/stats` | review | builder | `STATS_CLE` |
 | T823 | `colonnade`: Colonnade, place du Louvre | review | builder | v11, en jeu, relue, corrigée ; reste porte sud ; image et iPhone non mesurés : `docs/lieux/colonnade.md` |
 | T789 | Raccord 2, `esplanade` (ouverte, relue) → `invalides` | review | builder | Serveur niveau 17 à redéployer. Reste `invalides` (niveau 20) |
@@ -73,7 +73,7 @@ Closed rows, each with its reason: "Backlog clos" in `PLAN-archive.md`.
 | ID | Idea |
 |---|---|
 | B1450 | (T970) Compter les lieux |
-| B1460 | (T826) `t423.test`: `pontneuf` fails, 94 poses of 1521 at the quay parapet (x 1544–1565), already on 6b02d704; try `assise` | todo |
+| B1464 | (T824) `pontneuf`: Monnaie, Mazarine, Institut, Palais and the prow of the Vert-Galant are plain shapes from the bridge | todo |
 | B1262 | (T789) `invalides`, galerie est : arrêt contre un angle (`docs/details-invalides.md`) |
 | B1272 | `limite.py` jette en silence le sol après la dernière marche de `sol` |
 | B1178 | (T702) Grand Prix board restarted empty: the track length, so its name, changed (`shared/records.ts`); full text: `PLAN-archive.md` |

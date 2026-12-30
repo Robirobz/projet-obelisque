@@ -14,7 +14,7 @@ teinte = lambda c, k: tuple(min(255.0, v * k) for v in c)
 
 HAUTEUR = 1536                                                                  # de la feuille, au lieu de 1024 : ces morceaux-ci en plus, les autres gardent leur finesse
 K = lambda *v: np.array(v, float)
-BLONDE, BRONZE, FER, ZINC, EMAIL, GOTH = K(236, 222, 194), K(92, 84, 66), K(136, 152, 160), K(126, 138, 150), K(222, 160, 62), K(206, 192, 164)
+BLONDE, BRONZE, FER, ZINC, EMAIL, GOTH = K(236, 222, 194), K(128, 118, 94), K(136, 152, 160), K(126, 138, 150), K(222, 160, 62), K(206, 192, 164)
 PIECES = {'gm_quai': (5.6, 27.0, 23), 'gm_haut': (5.6, 3.0, 23), 'gm_fer': (5.4, 20.5, 23), 'gm_zinc': (5.4, 7.2, 23), 'gm_nom': (20.0, 3.4, 17), 'g_ordre': (6.0, 18.5, 23), 'g_mans': (6.0, 8.0, 23),
           'e_porche': (22.0, 10.0, 15), 'e_pignon': (14.0, 18.0, 15), 'e_bas': (6.5, 10.6, 15), 'e_nef': (6.5, 9.4, 15), 'e_tour': (8.0, 38.0, 14), 'e_mairie': (24.0, 15.0, 13)}
 
@@ -22,14 +22,14 @@ PIECES = {'gm_quai': (5.6, 27.0, 23), 'gm_haut': (5.6, 3.0, 23), 'gm_fer': (5.4,
 # ------------------------------------------------------------------ images
 def metal(c, x0, x1, y0, y1, montants, traverse, fer, clair=1.0):
     """Une grande baie à ossature : glaces au reflet inégal, montants, une traverse basse par étage."""
-    c.verre((c.x > x0) & (c.x < x1) & (c.y > y0) & (c.y < y1), (x1 - x0) / montants, traverse, 0.05, VERRE * clair, fer); g = (c.x > x0) & (c.x < x1) & (c.y > y0) & (c.y < y1); c.t[g] *= (0.75 + 0.6 * (c.y[g, None] - y0) / (y1 - y0)); c.v &= c.z < 0
+    c.verre((c.x > x0) & (c.x < x1) & (c.y > y0) & (c.y < y1), (x1 - x0) / montants, traverse, 0.05, VERRE * clair * K(300, 318, 340), fer); g = (c.x > x0) & (c.x < x1) & (c.y > y0) & (c.y < y1); c.t[g] *= (0.75 + 0.6 * (c.y[g, None] - y0) / (y1 - y0)); c.v &= c.z < 0
 
 
 def boutiques(c, y1, mur, fer):
     """Le rez-de-chaussée : piles, glaces éclairées du dedans, imposte sombre sous la marquise."""
-    l = c.L; c.pan(0, 0, l, y1, 0, mur * 0.9); q = (c.x > 0.75) & (c.x < l - 0.75) & (c.y > 0.45) & (c.y < y1 - 1.3); c.met(q, -6, K(118, 96, 68)); y = np.clip(c.y / 3.4, 0, 1); c.t[q] *= (0.55 + 0.75 * y)[q][:, None]
-    for i in range(7): x = 0.95 + 0.55 * i; h = 0.5 + 0.9 * c.r.rand(); c.met(q & (np.abs(c.x - x) < 0.13) & (c.y > 0.5) & (c.y < 0.5 + h), -5, K(60, 54, 50) + 90 * c.r.rand())
-    c.v |= q; c.q[q] = 0.5; c.pan(0.7, y1 - 1.3, l - 0.7, y1 - 0.15, -4, fer * 0.5); [c.pan(x - 0.05, 0.4, x + 0.05, y1, -1, fer) for x in np.linspace(0.75, l - 0.75, 4)]; c.pan(0, 0, l, 0.4, 3, mur * 0.7)
+    l = c.L; c.pan(0, 0, l, y1, 0, mur * 0.9); q = (c.x > 0.75) & (c.x < l - 0.75) & (c.y > 0.45) & (c.y < y1 - 1.3); c.met(q, -6, K(176, 156, 124)); y = np.clip(c.y / 3.4, 0, 1); c.t[q] *= (0.55 + 0.75 * y)[q][:, None]
+    for i in range(7): x = 0.95 + 0.55 * i; h = 0.5 + 0.9 * c.r.rand(); c.met(q & (np.abs(c.x - x) < 0.13) & (c.y > 0.5) & (c.y < 0.5 + h), -5, K(96, 86, 78) + 0.35 * c.r.rand())
+    c.v |= q; c.q[q] = 0.5; c.pan(0.7, y1 - 1.3, l - 0.7, y1 - 0.15, -4, fer * 0.75); [c.pan(x - 0.05, 0.4, x + 0.05, y1, -1, fer) for x in np.linspace(0.75, l - 0.75, 4)]; c.pan(0, 0, l, 0.4, 3, mur * 0.7)
 
 
 def gm_quai():
@@ -194,10 +194,10 @@ def marquise(P, F, z, d, case, q):
 
 
 def lettres(P, F, z, h, d, l):
-    """Le nom debout sur le toit, en traits de tôle blanche."""
+    """Le nom debout sur le toit, en traits de pierre claire, assez grands pour se lire du pont."""
     for x0, y0, x1, y1 in traits(NOM, (F.L - l) / 2, l, z, h):
-        m = math.hypot(x1 - x0, y1 - y0); a, b = -(y1 - y0) / m * 0.17, (x1 - x0) / m * 0.17; C = ((x0 - a, y0 - b), (x1 - a, y1 - b), (x1 + a, y1 + b), (x0 + a, y0 + b)); C = C if (x1 - x0) * b - (y1 - y0) * a > 0 else C[::-1]
-        P.face([F.P(x, y, d) for x, y in C], F.v(0, 1), [AR.uv('gm_haut', 0.5, 0.92)] * 4)
+        m = math.hypot(x1 - x0, y1 - y0); a, b = -(y1 - y0) / m * 0.36, (x1 - x0) / m * 0.36; C = ((x0 - a, y0 - b), (x1 - a, y1 - b), (x1 + a, y1 + b), (x0 + a, y0 + b)); C = C if (x1 - x0) * b - (y1 - y0) * a > 0 else C[::-1]
+        P.face([F.P(x, y, d) for x, y in C], F.v(0, 1), [AR.uv('gm_quai', 0.035, 0.5)] * 4)
 
 
 def quai(P, F, q):
@@ -205,7 +205,7 @@ def quai(P, F, q):
     for j in range(n + 1): pile(P, F, min(F.L - 0.42, max(0.42, w * j)), 0.84, 0.5, 5.2, q['som'] - 0.9, 'gm_quai', (0.0, 0.2, 0.07, 0.95))
 
 
-def nom_toit(P, F, q): travees(P, F, q, 'gm_haut'); lettres(P, F, q['som'] + 0.3, 2.7, -0.4, min(F.L - 1, 25.0))
+def nom_toit(P, F, q): travees(P, F, q, 'gm_haut'); lettres(P, F, q['som'] + 0.3, 3.8, -0.4, min(F.L - 1, 33.0))
 
 
 def fer(P, F, q):
@@ -262,19 +262,19 @@ def mansarde(P, F, q):
 
 # ------------------------------------------------------------------ la colonnade, en couleurs de sommet
 def colonnade(M, a, b):
-    """Façade à colonnes jumelées de `a` à `b`, le dehors à droite : soubassement percé, galerie d'ombre, 38 colonnes à trois pans, entablement, balustrade, fronton. Cotes : docs/details-colonnade.md."""
+    """Façade à colonnes jumelées de `a` à `b`, le dehors à droite : soubassement percé, guichet ouvert au milieu (l'aire de `colonnade` y passe), galerie d'ombre, 38 colonnes à trois pans, entablement, balustrade, fronton. Cotes : docs/details-colonnade.md."""
     L = math.dist(a, b); t = ((b[0] - a[0]) / L, (b[1] - a[1]) / L); n = (t[1], -t[0]); W, O, B = (222, 211, 186), (112, 102, 86), (58, 58, 58); P = lambda s, d, z: (a[0] + t[0] * s + n[0] * d, a[1] + t[1] * s + n[1] * d, z); N = (*n, 0)
     f = lambda s0, s1, d, z0, z1, c, w=N: M.plan([P(s0, d, z0), P(s1, d, z0), P(s1, d, z1), P(s0, d, z1)], c, w); h = lambda s0, s1, d0, d1, z, c, k=1: M.plan([P(s0, d0, z), P(s1, d0, z), P(s1, d1, z), P(s0, d1, z)], c, (0, 0, k)); m, E, C = L / 2, 13.5, 14.0
     corps = ((0, E, 0.9), (E, m - C, 0.0), (m - C, m + C, 1.6), (m + C, L - E, 0.0), (L - E, L, 0.9))
     for i, (s0, s1, d) in enumerate(corps):
-        f(s0, s1, d, 0, 8.4, teinte(W, 0.93)); f(s0, s1, d + 0.3, 8.4, 9.1, teinte(W, 1.05)); h(s0, s1, d - 3.6 if i % 2 else d, d + 0.3, 9.1, teinte(W, 0.9)); k = max(1, round((s1 - s0) / 6.8)); w = (s1 - s0) / k
-        for j in range(k): c = s0 + w * (j + 0.5); f(c - 1.0, c + 1.0, d + 0.05, 1.1, 6.4, B) if i != 2 or abs(c - m) > 3.5 else None; f(c - 1.1, c + 1.1, (d - 3.5) if i % 2 else d + 0.05, 10.4, 16.6, B if i % 2 else teinte(B, 1.1)) if i != 2 else None
-        if i % 2: f(s0, s1, -3.6, 9.1, 22.5, O); h(s0, s1, -3.6, 0.1, 22.4, teinte(O, 0.75), -1)
+        [f(u, v, d, z, 8.4, teinte(W, 0.93)) for u, v, z in (((s0, m - 3, 0), (m - 3, m + 3, 6.6), (m + 3, s1, 0)) if i == 2 else ((s0, s1, 0),))]; f(s0, s1, d + 0.3, 8.4, 9.1, teinte(W, 1.05)); h(s0, s1, d - 3.6 if i % 2 else d, d + 0.3, 9.1, teinte(W, 0.9)); k = max(1, round((s1 - s0) / 6.8)) if i % 4 else 1; w = (s1 - s0) / k
+        for j in range(k): c = s0 + w * (j + 0.5); f(c - 1.0, c + 1.0, d + 0.05, 1.1, 6.4, B) if i != 2 or abs(c - m) > 3.5 else None; (f(c - 2.2, c + 2.2, d + 0.04, 9.8, 18.4, teinte(W, 1.08)), f(c - 1.7, c + 1.7, d + 0.06, 18.9, 21.4, teinte(W, 0.82))) if not i % 4 else None; f(c - 1.1, c + 1.1, (d - 3.5) if i % 2 else d + 0.05, 10.4, 16.6, B if i % 2 else teinte(B, 1.1)) if i != 2 else None
+        if i % 2: f(s0, s1, -3.6, 9.1, 22.5, O); h(s0, s1, -3.6, 0.76, 22.5, teinte(O, 0.75), -1)
         else: f(s0, s1, d, 9.1, 22.5, teinte(W, 0.97) if i != 2 else teinte(O, 1.25))
         for z0, z1, e, c in ((22.5, 24.4, 0.75, W), (24.4, 24.9, 0.75, teinte(W, 0.72)), (24.9, 25.7, 1.25, teinte(W, 1.06)), (25.7, 27.5, 0.5, teinte(W, 0.9)), (27.2, 27.5, 0.6, teinte(W, 1.06))): f(s0, s1, d + e, z0, z1, c)
         for s, k in ((s0, -1), (s1, 1)) if not i % 2 else (): M.plan([P(s, 0, 0), P(s, d + 0.5, 0), P(s, d + 0.5, 27.5), P(s, 0, 27.5)], teinte(W, 0.8), (t[0] * k, t[1] * k, 0))
-    f(m - 3, m + 3, 1.66, 0, 6.6, teinte(B, 0.8)); p = [P(m - C, 2.6, 25.8), P(m + C, 2.6, 25.8), P(m, 2.6, 31.4)]; M.plan(p, teinte(W, 1.0), N); M.plan([P(m - C + 3.4, 2.65, 26.4), P(m + C - 3.4, 2.65, 26.4), P(m, 2.65, 30.4)], teinte(W, 0.8), N)
-    g = (m - C - E) / 7.0; S = [(E + 1.1, 0.75), (m - C - 1.1, 0.75)] + [(E + g * j + e, 0.75) for j in range(1, 7) for e in (-0.875, 0.875)]; S += [(L - s, d) for s, d in S] + [(m + k * v, 2.35) for k in (-1, 1) for v in (4.4, 6.1, 10.6, 12.3)] + [(s, 1.65) for s in (1.6, E - 1.6, L - 1.6, L - E + 1.6)]
+    f(m - 3, m + 3, -19.5, 0, 6.6, teinte(O, 0.9)); h(m - 3, m + 3, -19.5, 1.6, 6.6, teinte(O, 0.7), -1); [M.plan([P(m + k * 3, -19.5, 0), P(m + k * 3, 1.6, 0), P(m + k * 3, 1.6, 6.6), P(m + k * 3, -19.5, 6.6)], teinte(O, 1.2), (-t[0] * k, -t[1] * k, 0)) for k in (-1, 1)]; p = [P(m - C, 2.6, 25.8), P(m + C, 2.6, 25.8), P(m, 2.6, 31.4)]; M.plan(p, teinte(W, 1.0), N); M.plan([P(m - C + 3.4, 2.65, 26.4), P(m + C - 3.4, 2.65, 26.4), P(m, 2.65, 30.4)], teinte(W, 0.8), N)
+    g = (m - C - E) / 7.0; S = [(E + 1.1, 0.75), (m - C - 1.1, 0.75)] + [(E + g * j + e, 0.75) for j in range(1, 7) for e in (-0.875, 0.875)]; S += [(L - s, d) for s, d in S] + [(m + k * v, 2.35) for k in (-1, 1) for v in (4.4, 6.1, 10.6, 12.3)] + [(s, 1.65) for s in (1.0, 2.8, E - 2.8, E - 1.0, L - 1.0, L - 2.8, L - E + 2.8, L - E + 1.0)]
     for s, d in S:
         q = [(-0.58, 0.0), (-0.3, 0.5), (0.3, 0.5), (0.58, 0.0)]
         for (x0, y0), (x1, y1), c in zip(q, q[1:], (1.12, 1.08, 0.86)): l = math.hypot(x1 - x0, y1 - y0); u, v = (y0 - y1) / l, (x1 - x0) / l; M.plan([P(s + x0, d - 0.4 + y0, 9.1), P(s + x1, d - 0.4 + y1, 9.1), P(s + x1 * 0.94, d - 0.4 + y1 * 0.94, 22.5), P(s + x0 * 0.94, d - 0.4 + y0 * 0.94, 22.5)], teinte(W, c), (t[0] * u + n[0] * v, t[1] * u + n[1] * v, 0))
