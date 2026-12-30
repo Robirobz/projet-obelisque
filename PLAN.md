@@ -23,8 +23,6 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 
 | ID | Task | Status | Owner | Notes |
 |---|---|---|---|---|
-| T991 | `opera` v19, `fayette` v19, `haussmann` v22: B1470 (the lone slice was a newsstand built as a 23 m block: now a kiosk), B1310 (22 doubled walls dropped), B1440 (corner copy dropped, kept in `fayette`'s stand-in). Whole places compared. Limits: rebuilding `haussmann` with today's tools moves 8 bollards/bins by 0.8 m and drops 2; night, frame time, iPhone not verified | review | builder-visual | B1473 (B1474 unused) |
-| T992 | `georgev`: B1442 (two one-storey bumps drawn 19.5 m high) | review | builder-visual | v15: both bumps now one storey (roof 10.8 m), the building behind has its façade back. Whole pack compared with v14, each change explained in `docs/lieux/georgev.md`; collisions identical; +2,480 bytes, +369 triangles, 39 calls. Far view of the Champs refreshed. `elysees` and `etoile` not rebuilt: under 400 px of 518,400 from the pavement. Not run: rendering suites, frame time, iPhone. |
 | B1455 | **Devantures de la gare, première vague (`havre`)**, ex-T971 (numéro pris aussi par la rue Tronchet) : 21 numéros du relevé T770 (cour et rue du Havre, rue Saint-Lazare, 2 rue d'Amsterdam, 43 rue Pasquier) | review | builder-devanture-simple | Un dessinateur par numéro, témoins, reprises, puis un assemblage : `havre` v27, `pepiniere` et `amsterdam` v18. Reste : relecture après fusion, puis T972. Limites : 102, 107, 108-110, 111 et 1 Havre « à confirmer » (`docs/details-havre.md`) ; aucun test de rendu, rien vu sur iPhone |
 | T972 | **Devantures de la gare, seconde vague (`pepiniere`, `amsterdam`)** : rue de Rome, place Gabriel Péri, rues de la Pépinière, du Rocher, de l'Arcade et d'Amsterdam, d'après le relevé T770 (`docs/details-havre.md`) | todo | builder-devanture-simple | Reportée par le propriétaire (29 déc.) : ne commence qu'une fois la première vague (B1455, ex-T971) en ligne, pour livrer petit à petit. Même méthode, un dessinateur par numéro |
 | T970 | Compteur de joueurs `/stats` | review | builder | `STATS_CLE` |
@@ -342,8 +340,6 @@ Owner, 23 Dec: everything about multiplayer and the server deployment is for lat
 | B1313 | (T891) `rondpoint`: large bare grey back wall (`rondpoint-murs-dos-b`) at the `elysees` gate, north side, seen from (-962; 30) heading 173° | todo |
 | B1314 | (T892) `caches.py` with `vus_de` still culls walls hidden only by the place's own closed ends (`coupes`), undrawn once that gate is open: judge each gate state; recheck the other places with a `caches.txt` | todo |
 | B1398 | (review T891) `elysees`/`georgev` gate: passage at x -1464, y 33 and beyond, ends in open sky down to the ground, from (-1470; 20) headings 80° and 100°; older | todo |
-| B1310 | (T890) `opera`'s far view of rue La Fayette still runs within 1.2 m of `opera`'s own fronts north of the crossroads (408–472 ; 1160–1208): duplicate to drop with `ecarter`? | done (T991): 22 bare walls dropped, no hole |
-| B1440 | (T960) `fayette` open: its copy of the rue Halévy corner (445–458 ; 1092–1115) is drawn over `opera`'s red shop front; drop it from `fayette` (needs its survey data) | done (T991) |
 | B1473 | (T991) `fayette` open: its closing façades cross rue Halévy, (425;1059)–(456;1093) and (464;1102)–(476;1113), up to 26 m, over `opera`'s own; nothing wrong seen on captures: compare with `opera`'s own street end | todo |
 | B1311 | (T890) `lieu.py opera --releve` fails (`releve_de: haussmann` has no `osm_bbox`); `tools/map/releves.py haussmann --dossier tools/map/data --fetch` works | todo |
 | B1320 | (T900) HD floors at z 0.10 mix with the street ground; varnished fascia mirrors the sky: fixed in `tronchet`, others not checked | todo |
@@ -360,11 +356,5 @@ Owner, 23 Dec: everything about multiplayer and the server deployment is for lat
 | B1261 | (T855) Same trap, not checked: `elysees`, `georgev` and `pepiniere` removed hidden faces with their own eyes only, though their neighbours see them; redo their `caches.txt` with `vus_de` | todo |
 | B1260 | (T854) `opera`'s far view of rue La Fayette dates from `fayette` v16: rebuild `opera` to follow v17 (+1,808 triangles, +10 KB) and compare | todo |
 | B1460 | (T980) Dame aux pigeons : index tendu peu lisible (gant bas, à la hanche), `caracteres/pigeons.ts` | todo |
-| B1442 | (T961) `georgev`: two one-storey bumps drawn 19.5 m high, (-1600; -33) and (-1713; 28), same defect as B1399 | doing (T992) |
-| B1470 | (review of T960) `opera`: lone slice of façade, one window wide, with a roof plate beside it, near (448; 1152) up to 24 m; seen from place Diaghilev, (436; 1100) heading 50. Older than v17 | done (T991): it was the newspaper kiosk, extruded 23 m; now a kiosk |
-| B1442 | (T961) `georgev`: two one-storey bumps drawn 19.5 m high, (-1600; -33) and (-1713; 28), same defect as B1399 | done (T992) |
-| B1470 | (review of T960) `opera`: lone slice of façade, one window wide, with a roof plate beside it, near (448; 1152) up to 24 m; seen from place Diaghilev, (436; 1100) heading 50. Older than v17 | doing (T991) |
-| B1442 | (T961) `georgev`: two one-storey bumps drawn 19.5 m high, (-1600; -33) and (-1713; 28), same defect as B1399 | todo |
 | B1453 | (T971 gare) `havre-pepiniere`: bare stone where the café of 43 rue Pasquier stands, seen from the forecourt towards (-281.5; 1103) | todo |
 | B1454 | (T971 gare) `photo_devanture.py` does not find the 2025 photos that exist around the station: cause to find | todo |
-| B1470 | (review of T960) `opera`: lone slice of façade, one window wide, with a roof plate beside it, near (448; 1152) up to 24 m; seen from place Diaghilev, (436; 1100) heading 50. Older than v17 | todo |
