@@ -62,3 +62,19 @@ describe('T991 : la vue de la rue La Fayette ne redouble plus les immeubles d’
     expect(trous).toEqual([]);
   });
 });
+
+describe('T991 : le coin de la rue Halévy, `fayette` ouvert (B1440)', () => {
+  /** La maison du coin et sa boutique rouge : `opera` la dessine, `fayette` en posait une copie par-dessus. */
+  const VUES = [[432, 1098], [436, 1122], [445, 1130]], CIBLES = [[446.2, 1104], [446.6, 1108], [449.5, 1113.4], [452, 1114]];
+  const coin = t => t.some(p => p[0] > 440 && p[0] < 470 && p[1] > 1086 && p[1] < 1118);
+  const rayons = VUES.flatMap(([x, y]) => CIBLES.flatMap(([a, b]) => [1.5, 3.5, 6, 10, 15].map(z => { const d = [a - x, b - y, z - 2], l = Math.hypot(...d); return [[x, y, 2], d.map(v => v / l), l]; })));
+  it('la façade et l’enseigne d’opera passent devant tout ce que dessine fayette (v18 : non)', () => {
+    const o = triangles(P.opera, n => n.startsWith('opera-')).filter(coin), f = triangles(P.fayette, n => n.startsWith('fayette-')).filter(coin), couverts = []; let vus = 0;
+    for (const [p, d, l] of rayons) { const a = touche(o, p, d); if (a > l + 2) continue; vus++; if (touche(f, p, d) < a + 1) couverts.push(p.concat(d).map(v => v.toFixed(1)).join(';')); }
+    expect(vus).toBeGreaterThan(50); expect(couverts).toEqual([]);
+  });
+  it('`opera` rendu, le coin reste bâti dans la vue de remplacement', () => {
+    const r = triangles(P.fayette, n => n.startsWith('repli-')).filter(coin);
+    for (const [x, y] of [[446.6, 1108], [451, 1114]]) for (const z of [2, 6, 12, 18]) { const d = [x - 470, y - 1150, 0], l = Math.hypot(...d); expect(touche(r, [470, 1150, z], d.map(v => v / l)), `${x};${y}/${z}`).toBeLessThan(l + 6); }
+  });
+});

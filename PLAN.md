@@ -341,7 +341,8 @@ Owner, 23 Dec: everything about multiplayer and the server deployment is for lat
 | B1314 | (T892) `caches.py` with `vus_de` still culls walls hidden only by the place's own closed ends (`coupes`), undrawn once that gate is open: judge each gate state; recheck the other places with a `caches.txt` | todo |
 | B1398 | (review T891) `elysees`/`georgev` gate: passage at x -1464, y 33 and beyond, ends in open sky down to the ground, from (-1470; 20) headings 80° and 100°; older | todo |
 | B1310 | (T890) `opera`'s far view of rue La Fayette still runs within 1.2 m of `opera`'s own fronts north of the crossroads (408–472 ; 1160–1208): duplicate to drop with `ecarter`? | done (T991): 22 bare walls dropped, no hole |
-| B1440 | (T960) `fayette` open: its copy of the rue Halévy corner (445–458 ; 1092–1115) is drawn over `opera`'s red shop front; drop it from `fayette` (needs its survey data) | doing (T991) |
+| B1440 | (T960) `fayette` open: its copy of the rue Halévy corner (445–458 ; 1092–1115) is drawn over `opera`'s red shop front; drop it from `fayette` (needs its survey data) | done (T991) |
+| B1473 | (T991) `fayette` open: its closing façades cross rue Halévy, (425;1059)–(456;1093) and (464;1102)–(476;1113), up to 26 m, over `opera`'s own; nothing wrong seen on captures: compare with `opera`'s own street end | todo |
 | B1311 | (T890) `lieu.py opera --releve` fails (`releve_de: haussmann` has no `osm_bbox`); `tools/map/releves.py haussmann --dossier tools/map/data --fetch` works | todo |
 | B1320 | (T900) HD floors at z 0.10 mix with the street ground; varnished fascia mirrors the sky: fixed in `tronchet`, others not checked | todo |
 | B1325 | (T901) `havre`, `marceau`: about 1 cm between the top of the HD front (3.45) and the wall above (3.461) (computed) | todo |
