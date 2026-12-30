@@ -320,6 +320,10 @@ Owner, 23 Dec: everything about multiplayer and the server deployment is for lat
 | B1312 | (T891) `elysees`: two beige plates hang in the sky between the buildings at (-1017; -48) and (-999; -53), z 13 (`elysees-pierre-a`), seen from (-980; -61) heading 162° | todo |
 | B1313 | (T891) `rondpoint`: large bare grey back wall (`rondpoint-murs-dos-b`) at the `elysees` gate, north side, seen from (-962; 30) heading 173° | todo |
 | B1314 | (T892) `caches.py` with `vus_de` still culls walls hidden only by the place's own closed ends (`coupes`), undrawn once that gate is open: judge each gate state; recheck the other places with a `caches.txt` | todo |
+| B1396 | (review T890) `opera`, `fayette` gate closed: far view of rue La Fayette torn, floating façade bits, pale horizon down to the ground; from (398.7; 1122.3) headings 355° and 30°, (405; 1118) heading 60°. Clean once open; same in v15 | todo |
+| B1397 | (review T890) `opera`: slit 0.7 m wide, nearly full height, in the bank's wall at (346; 1096.5), from (341.1; 1105) heading 6°; same in v15 | todo |
+| B1398 | (review T891) `elysees`/`georgev` gate: passage at x -1464, y 33 and beyond, ends in open sky down to the ground, from (-1470; 20) headings 80° and 100°; older | todo |
+| B1399 | (review T891) `elysees`: thin slice of building and chimney alone in the sky at (-1180; -34), z 22–27, from (-1233; 11.8) heading 306°; older | todo |
 | B1310 | (T890) `opera`'s far view of rue La Fayette still runs within 1.2 m of `opera`'s own fronts north of the crossroads (408–472 ; 1160–1208): duplicate to drop with `ecarter`? | todo |
 | B1311 | (T890) `lieu.py opera --releve` fails (`releve_de: haussmann` has no `osm_bbox`); `tools/map/releves.py haussmann --dossier tools/map/data --fetch` works | todo |
 | B1320 | (T900) HD floors at z 0.10 can mix with the street ground that runs under the buildings: fixed in `tronchet` (floor raised 12 mm), not checked at the other HD addresses; also the varnished fascia under an awning mirrors the sky (matt in `tronchet`), other awning shops not looked at | todo |
