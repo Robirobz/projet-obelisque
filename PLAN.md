@@ -323,9 +323,9 @@ Owner, 23 Dec: everything about multiplayer and the server deployment is for lat
 | B1314 | (T892) `caches.py` with `vus_de` still culls walls hidden only by the place's own closed ends (`coupes`), undrawn once that gate is open: judge each gate state; recheck the other places with a `caches.txt` | todo |
 | B1310 | (T890) `opera`'s far view of rue La Fayette still runs within 1.2 m of `opera`'s own fronts north of the crossroads (408–472 ; 1160–1208): duplicate to drop with `ecarter`? | todo |
 | B1311 | (T890) `lieu.py opera --releve` fails (`releve_de: haussmann` has no `osm_bbox`); `tools/map/releves.py haussmann --dossier tools/map/data --fetch` works | todo |
-| B1320 | (T900) HD floors at z 0.10 can mix with the street ground that runs under the buildings: fixed in `tronchet` (floor raised 12 mm), not checked at the other HD addresses; also the varnished fascia under an awning mirrors the sky (matt in `tronchet`), other awning shops not looked at | todo |
-| B1325 | (T901) `havre`, `marceau`: about 1 cm between the top of the HD front (3.45) and the wall above (3.461), computed, not photographed; the other HD addresses of `havre`, `vignon`, `malesherbes`, `amsterdam` are closed | todo |
-| B1385 | (T901) `bijoux` interior: the large plain blue panel behind the window (Pierre Cuvex) hides half the room and looks empty at 3 m; for `builder-interieur` | todo |
+| B1320 | (T900) HD floors at z 0.10 can mix with the street ground under the buildings; varnished fascia under an awning mirrors the sky: both fixed in `tronchet`, other HD addresses not checked | todo |
+| B1325 | (T901) `havre`, `marceau`: about 1 cm between the top of the HD front (3.45) and the wall above (3.461) (computed) | todo |
+| B1385 | (T901) `bijoux` interior: large plain blue panel (Pierre Cuvex) hides half the room; for `builder-interieur` | todo |
 | B1323 | (T901) `voiles` (`etalages_pres.py`) paints dark windows as a glass reflection: square dark patches on light walls at 3 m. `tronchet` passes `fenetre=REFLET`; the other HD places keep the dark ones | todo |
 | B1324 | (T901) One-pixel hole at the top corner of the simple fronts of Saint Jamais, Centrale and Croizel (`tronchet`), already there in v25 (place recipe) | todo |
 | B1261 | (T855) Same trap, not checked: `elysees`, `georgev` and `pepiniere` removed hidden faces with their own eyes only, though their neighbours see them; redo their `caches.txt` with `vus_de` | todo |
