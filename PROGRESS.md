@@ -10770,3 +10770,7 @@ Trois personnages dont seule la bulle se lisait (relecture de `docs/personnages-
 
 - Paquet rebâti avec les trois fichiers de T935 à T937 (37 devantures) ; trou du mur de l'hôtel de Mercy-Argenteau fermé (B1423), essai dans `t927`. Même trou au 2 bd Haussmann : B1430.
 - v6 : 1 590 220 octets, 1 185 535 téléchargés, 43 490 triangles au pire, 23 appels, 21,9 Mio. Détail : `docs/lieux/montmartre-commerces.md`, « Paquet v6 ».
+## T928 : traversées `garnier` ↔ `capucines` (30 décembre)
+
+- Défaut trouvé : jointures d'aire de 1 m = murs invisibles en voiture ; portées à 2,1 m (v9). Bout sud d'une rue de côté raccourci de 4,5 m (`t423`). `camera-coupe` à sa limite (503/503).
+- `raccord` à 0 (`--sans-bati`) ; aucune suite de rendu ; image d'un bout de rue regardée ; temps d'image et iPhone non vérifiés.

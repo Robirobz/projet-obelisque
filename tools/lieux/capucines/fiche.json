@@ -2,7 +2,7 @@
   "//": "T800 : boulevard des Capucines et début du boulevard des Italiens, de l'Opéra à la porte vers `montmartre` (783 ; 1126), docs/details-capucines.md. Raccordé à `garnier` (T924). Le bout vers `montmartre`, encore fermé : façade automatique au bord du cadre (`cadre` finit à 396 ; le remettre à 364 au raccord). `style.aire` est tenue à la main, repère du lieu (origine à la porte, y le long du boulevard, x à droite, côté sud).",
   "rang": 39,
   "paquet": {
-    "version": 8,
+    "version": 9,
     "constructeur": "boutiques_capucines",
     "releve": {
       "bbox": [
@@ -142,9 +142,9 @@
           173
         ],
         [
-          -16.9,
+          -16.75,
           167,
-          17.5,
+          17.35,
           239.5
         ],
         [
@@ -281,19 +281,19 @@
         ],
         [
           -16.9,
-          304,
+          302.9,
           17.4,
           330
         ],
         [
           -17.4,
-          329,
+          327.9,
           14.3,
           345
         ],
         [
           -17.4,
-          344,
+          342.9,
           17.2,
           361
         ],
@@ -347,10 +347,10 @@
           -27.1
         ],
         [
-          12.31,
-          110.04,
-          53.31,
-          121.04,
+          13.006,
+          111.667,
+          49.506,
+          122.667,
           -46.3
         ],
         [
@@ -1749,7 +1749,7 @@
         662.504,
         1023.879,
         36.25,
-        17.2,
+        17.05,
         40.17
       ],
       [
@@ -1907,23 +1907,23 @@
         40.17
       ],
       [
-        749.392,
-        1097.292,
-        13.0,
+        748.971,
+        1096.937,
+        13.55,
         17.15,
         40.17
       ],
       [
-        763.513,
-        1111.569,
-        8.0,
+        763.093,
+        1111.214,
+        8.55,
         15.85,
         40.17
       ],
       [
-        776.293,
-        1120.459,
-        8.5,
+        775.872,
+        1120.104,
+        9.05,
         17.3,
         40.17
       ],
@@ -1977,10 +1977,10 @@
         13.07
       ],
       [
-        616.452,
-        942.459,
+        616.693,
+        944.696,
         5.5,
-        20.5,
+        18.25,
         -6.13
       ],
       [
