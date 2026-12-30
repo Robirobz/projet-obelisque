@@ -1,18 +1,26 @@
 // Essais unitaires de la rame banlieue visitable voie 2 et du trajet cadencé Saint-Lazare ↔ Pont-Cardinet (PR 2 & PR 3).
 import { describe, expect, it } from 'vitest';
 import {
+  CARDINET_O,
   COULOIR,
   CYCLE_TRAIN,
   PORTES_Y,
+  PORTES_Y_CARDINET,
+  RAME_CARDINET,
   RAME_V2,
   TRAJET_M,
+  cardinetMonde,
   cycleTrain,
   dansRame,
+  dansRameCardinet,
   facteurTunnel,
   lazareMonde,
+  mondeCardinet,
   mondeLazare,
   presRame,
+  presRameCardinet,
   solidesRame,
+  solidesRameCardinet,
 } from '@shared/train';
 import type { BoxShape } from '@shared/world';
 
@@ -27,17 +35,23 @@ function toucheBoite(b: BoxShape, wx: number, wy: number, r = 0.35): boolean {
   return Math.abs(lx) < b.hw + r && Math.abs(ly) < b.hh + r;
 }
 
-describe('rame voie 2 et trajet Saint-Lazare ↔ Pont-Cardinet (PR 2 & PR 3)', () => {
-  it('convertit proprement entre repère local de lazare et monde', () => {
+describe('rame voie 2 et aller-retour Saint-Lazare ↔ Pont-Cardinet (PR 2 à PR 5)', () => {
+  it('convertit proprement entre repères locaux de lazare / cardinet et monde', () => {
     for (const [lx, ly] of [[0, 0], [-9.6, 57.5], [-14.0, 80.0], [14.0, 100.0]]) {
       const w = lazareMonde(lx, ly);
       const back = mondeLazare(w.x, w.y);
       expect(back.lx).toBeCloseTo(lx, 4);
       expect(back.ly).toBeCloseTo(ly, 4);
     }
+    for (const [lx, ly] of [[0, 0], [4.25, 24.0], [15.0, 65.0]]) {
+      const w = cardinetMonde(lx, ly);
+      const back = mondeCardinet(w.x, w.y);
+      expect(back.lx).toBeCloseTo(lx, 4);
+      expect(back.ly).toBeCloseTo(ly, 4);
+    }
   });
 
-  it('détecte l\'intérieur de la rame, mais pas le quai ni la voie voisine ni le niveau bas', () => {
+  it('détecte l\'intérieur de la rame à Saint-Lazare et à Pont-Cardinet, sans confondre quai ni niveau haut', () => {
     const centre = lazareMonde(RAME_V2.xVoie, PORTES_Y[1]);
     expect(dansRame(centre.x, centre.y, 3.74)).toBe(true);
     expect(dansRame(centre.x, centre.y, 0.1)).toBe(false);
@@ -48,6 +62,14 @@ describe('rame voie 2 et trajet Saint-Lazare ↔ Pont-Cardinet (PR 2 & PR 3)', (
 
     const voie3 = lazareMonde(-4.4, PORTES_Y[1]);
     expect(dansRame(voie3.x, voie3.y, 3.74)).toBe(false);
+
+    // Pont-Cardinet : intérieur rame voie 2 à z = 0,14 m, mais pas sur la passerelle à z = 3,70 m
+    const centreC = cardinetMonde(RAME_CARDINET.xVoie, PORTES_Y_CARDINET[1]);
+    expect(dansRameCardinet(centreC.x, centreC.y, RAME_CARDINET.zPlancher)).toBe(true);
+    expect(dansRameCardinet(centreC.x, centreC.y, 3.7)).toBe(false);
+    const quaiC = cardinetMonde(0.5, PORTES_Y_CARDINET[1]);
+    expect(dansRameCardinet(quaiC.x, quaiC.y, 0.1)).toBe(false);
+    expect(presRameCardinet(quaiC.x, quaiC.y, 0.1)).toBe(true);
   });
 
   it('les 3 doubles portes laissent passer à pied ouvertes, bloquent fermées, et quaiVide sécurise la voie vide', () => {
@@ -72,15 +94,21 @@ describe('rame voie 2 et trajet Saint-Lazare ↔ Pont-Cardinet (PR 2 & PR 3)', (
     expect(fixes.some(b => toucheBoite(b as BoxShape, paroiEst.x, paroiEst.y, 0.2))).toBe(true);
   });
 
-  it('enchaîne un cycle cadencé complet embarquement → alerte → aller → terminus → retour', () => {
+  it('enchaîne un cycle cadencé complet 30s Saint-Lazare → 20s aller → 30s Pont-Cardinet → 20s retour (100 s)', () => {
     const tAlerte = CYCLE_TRAIN.embarquement;
     const tAller = tAlerte + CYCLE_TRAIN.alerte;
     const tTerm = tAller + CYCLE_TRAIN.aller;
-    const tRetour = tTerm + CYCLE_TRAIN.terminus;
+    const tAlerteCard = tTerm + CYCLE_TRAIN.terminus;
+    const tRetour = tAlerteCard + CYCLE_TRAIN.alerteCardinet;
+    expect(tAller).toBe(30);
+    expect(tTerm).toBe(50);
+    expect(tRetour).toBe(80);
+    expect(CYCLE_TRAIN.total).toBe(100);
 
     const e0 = cycleTrain(5);
     expect(e0.phase).toBe('embarquement');
     expect(e0.aQuai).toBe(true);
+    expect(e0.aQuaiCardinet).toBe(false);
     expect(e0.s).toBe(0);
     expect(e0.ouverture).toBe(1);
     expect(e0.passable).toBe(true);
@@ -93,21 +121,31 @@ describe('rame voie 2 et trajet Saint-Lazare ↔ Pont-Cardinet (PR 2 & PR 3)', (
     const eAller = cycleTrain(tAller + CYCLE_TRAIN.aller * 0.5);
     expect(eAller.phase).toBe('aller');
     expect(eAller.aQuai).toBe(false);
+    expect(eAller.aQuaiCardinet).toBe(false);
     expect(eAller.s).toBeCloseTo(TRAJET_M * 0.5, 1);
     expect(eAller.v).toBeGreaterThan(20);
     expect(eAller.sCroisee).not.toBeNull();
 
-    // Halte Pont-Cardinet
-    const eTerm = cycleTrain(tTerm + 2);
+    // Halte Pont-Cardinet : portes ouvertes côté quai A (26 s + 4 s d'alerte)
+    const eTerm = cycleTrain(tTerm + 5);
     expect(eTerm.phase).toBe('terminus');
     expect(eTerm.aQuai).toBe(false);
+    expect(eTerm.aQuaiCardinet).toBe(true);
     expect(eTerm.s).toBe(TRAJET_M);
+    expect(eTerm.sCardinet).toBe(0);
+    expect(eTerm.ouvertureCardinet).toBe(1);
+    expect(eTerm.passableCardinet).toBe(true);
     expect(eTerm.v).toBe(0);
+
+    const eAlerteCard = cycleTrain(tAlerteCard + 0.5);
+    expect(eAlerteCard.phase).toBe('alerteCardinet');
+    expect(eAlerteCard.aQuaiCardinet).toBe(true);
 
     // Mi-parcours retour : vitesse négative vers Saint-Lazare
     const eRetour = cycleTrain(tRetour + CYCLE_TRAIN.retour * 0.5);
     expect(eRetour.phase).toBe('retour');
     expect(eRetour.aQuai).toBe(false);
+    expect(eRetour.aQuaiCardinet).toBe(false);
     expect(eRetour.s).toBeCloseTo(TRAJET_M * 0.5, 1);
     expect(eRetour.v).toBeLessThan(-20);
     expect(eRetour.sCroisee).not.toBeNull();
@@ -129,7 +167,6 @@ describe('rame voie 2 et trajet Saint-Lazare ↔ Pont-Cardinet (PR 2 & PR 3)', (
     const { makeWalker, stepWalker } = await import('@shared/walker');
     const { LAZARE_O } = await import('@shared/train');
     const { fixes, portes, quaiVide, aire } = solidesRame();
-    // Boîte exacte du quai 1-2 (lazare.py : x = -14,0, hw = 2,28 → bord est à -11,72)
     const cQuai = lazareMonde(-14.0, 74.65);
     const quai12: BoxShape = { kind: 'box', x: cQuai.x, y: cQuai.y, hw: 2.28, hh: 33.35, ca: LAZARE_O.ca, sa: LAZARE_O.sa, tag: 'zone-aire' };
 
@@ -141,22 +178,18 @@ describe('rame voie 2 et trajet Saint-Lazare ↔ Pont-Cardinet (PR 2 & PR 3)', (
     };
     ouvrirZone(sim, -2);
     try {
-      // Portes ouvertes et rame à quai
       poserRonds(quaiVide, false);
       poserRonds(portes, false);
 
       const cfg = { speed: 4.5, accel: 30, turn: 10, radius: 0.35 };
       const depart = lazareMonde(-13.2, PORTES_Y[0]);
       const w = makeWalker(depart.x, depart.y, 0);
-      // Marcher tout droit vers +x local (du quai 1-2 vers le centre de la rame voie 2)
       for (let i = 0; i < 60; i++) stepWalker(w, LAZARE_O.ca, LAZARE_O.sa, cfg, [], 1 / 60);
       expect(dansRame(w.x, w.y, RAME_V2.zPlancher)).toBe(true);
 
-      // Continuer tout droit vers +y local à travers les 3 voitures jusqu'à la voiture 3
       for (let i = 0; i < 600; i++) stepWalker(w, -LAZARE_O.sa, LAZARE_O.ca, cfg, [], 1 / 60);
       expect(mondeLazare(w.x, w.y).ly).toBeGreaterThan(PORTES_Y[2] - 2);
 
-      // Portes fermées : impossible d'entrer depuis le quai
       poserRonds(portes, true);
       const w2 = makeWalker(depart.x, depart.y, 0);
       for (let i = 0; i < 80; i++) stepWalker(w2, LAZARE_O.ca, LAZARE_O.sa, cfg, [], 1 / 60);
@@ -165,6 +198,44 @@ describe('rame voie 2 et trajet Saint-Lazare ↔ Pont-Cardinet (PR 2 & PR 3)', (
       poserRonds(quaiVide, true);
       poserRonds(portes, true);
       fermerZone('test-train-marche', -2);
+    }
+  });
+
+  it('permet de descendre à pied sur le quai A de Pont-Cardinet puis de remonter dans la rame retour', async () => {
+    const { ouvrirZone, fermerZone, poserRonds } = await import('@shared/world');
+    const { makeWalker, stepWalker } = await import('@shared/walker');
+    const { fixes, portes, quaiVide, aire } = solidesRameCardinet();
+    // Boîte exacte du quai A de `cardinet` (x = 0, hw = 2,40)
+    const cQuai = cardinetMonde(0.0, 29.5);
+    const quaiA: BoxShape = { kind: 'box', x: cQuai.x, y: cQuai.y, hw: 2.4, hh: 31.5, ca: CARDINET_O.ca, sa: CARDINET_O.sa, tag: 'zone-aire' };
+
+    const sim = {
+      nom: 'test-train-cardinet',
+      aire: [quaiA, aire],
+      solides: [...fixes, ...portes, ...quaiVide],
+      trottoirs: [],
+    };
+    ouvrirZone(sim, -1);
+    try {
+      poserRonds(quaiVide, false);
+      poserRonds(portes, false);
+
+      const cfg = { speed: 4.5, accel: 30, turn: 10, radius: 0.35 };
+      // Départ à l'intérieur de la rame à Pont-Cardinet → sortie vers le quai A (-x local)
+      const dedans = cardinetMonde(RAME_CARDINET.xVoie, PORTES_Y_CARDINET[1]);
+      const w = makeWalker(dedans.x, dedans.y, 0);
+      expect(dansRameCardinet(w.x, w.y, RAME_CARDINET.zPlancher)).toBe(true);
+      for (let i = 0; i < 65; i++) stepWalker(w, -CARDINET_O.ca, -CARDINET_O.sa, cfg, [], 1 / 60);
+      expect(dansRameCardinet(w.x, w.y, 0.1)).toBe(false);
+      expect(mondeCardinet(w.x, w.y).lx).toBeLessThan(2.0);
+
+      // Remontée à pied depuis le quai A (+x local) dans la rame retour
+      for (let i = 0; i < 65; i++) stepWalker(w, CARDINET_O.ca, CARDINET_O.sa, cfg, [], 1 / 60);
+      expect(dansRameCardinet(w.x, w.y, RAME_CARDINET.zPlancher)).toBe(true);
+    } finally {
+      poserRonds(quaiVide, true);
+      poserRonds(portes, true);
+      fermerZone('test-train-cardinet', -1);
     }
   });
 });
