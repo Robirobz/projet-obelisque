@@ -36,7 +36,6 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 | T874–T883, T886, T893–T899, T902–T929, T935–T939 | `capucines`, `montmartre` | doing | builders | B1240–B1433 (parts) |
 | T846, T847 | `capucines` shops check; `montmartre` drawing 1 | doing | builder | B1222–B1225 |
 | B1160 | Grand Prix, review of PR #349 | review | builder | Merged; not seen on iPhone; detail: `PLAN-archive.md`, `PROGRESS.md` |
-| T996 | **People of `fayette` avoid `opera`'s new kiosk** (review of T991): one walks through it at (448.6;1153.6) | doing | builder-gameplay | `shared/comportements/vie-zones.ts`, `opera.md` figures |
 | T740 | `paix`: the other façades | todo | builder-visual | Textures full (`docs/lieux/paix.md`) |
 | B912 | (T594) Basin rims block three faces | todo | | Owner's choice |
 | B1005 | Place Vendôme, what is left: `docs/lieux/vendome.md` | todo | | Owner decides |
