@@ -808,13 +808,13 @@ const MASQUE_LOIN = 'step(0.99, min(color.r, min(color.g, color.b)))', VITRAGE_L
 const GEL_NEAR = 9, GEL_MID = 26;
 // L'ombre d'une voiture garée de la place est cuite dans le sol (T172), qui garde la plus sombre des deux ombres : l'ombre dynamique
 // n'y apporte que son bord net, de près. Au-delà de GAREE_PORTE m, la voiture n'est donc pas dessinée dans la carte d'ombre.
+// Dans les rues, où rien n'est cuit, même règle, pour le temps d'image : au-delà, il lui reste sa tache allongée au sol.
 const GAREE_PORTE = 9;
-// Une voiture garée, intacte, à plus de ALLEGE m (T1080) est dessinée par le modèle proche allégé : à cette distance les triangles du proche
-// font moins d'un pixel et coûtent sans se voir. Elle repasse au proche entier à moins de ALLEGE - ALLEGE_HYST,
+// Une voiture garée, intacte, à plus de ALLEGE m (T1080) est dessinée par le modèle proche allégé : mêmes matières, formes
+// de l'intermédiaire. Elle repasse au proche entier à moins de ALLEGE - ALLEGE_HYST,
 // à 16 m, le seuil du modèle détaillé : une seule bascule au lieu de deux.
 export const ALLEGE = 19, ALLEGE_HYST = 3;
-// T1080 : chaque maillage de la flotte est indexé (`soudee`) : mêmes triangles, même image, deux à trois fois moins de sommets à calculer. C'est ce
-// qui paie les dix voitures proches, dont chaque coin de triangle était calculé à part.
+// T1080 : chaque maillage de la flotte est indexé (`soudee`) : mêmes triangles, même image, trois à cinq fois moins de sommets.
 const souder = (g: ModelGeo): ModelGeo => Object.fromEntries(Object.entries(g).map(([k, v]) => [k, v instanceof THREE.BufferGeometry ? soudee(v) : v])) as unknown as ModelGeo;
 // aiFrom (T39) : à partir de cet indice, les voitures de la circulation automatique, puis les voitures garées : niveau intermédiaire
 // jusqu'à MID_AI m seulement, le lointain au-delà (60 m pour les voitures partagées). C'est ce qui paie les voitures ajoutées :
