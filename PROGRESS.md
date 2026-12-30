@@ -10654,6 +10654,13 @@ Trois personnages dont seule la bulle se lisait (relecture de `docs/personnages-
 - Vu en photo de biais, par aucun essai : pierre et acier dans le même plan autour des portes de Kuiten et Cosy (triangles sombres) ; réparé, et tenu par `t931`.
 - Non fait : essais de rendu, temps d'image, vitest entier, iPhone.
 
+## T961 : Champs-Élysées, morceaux suspendus dans le ciel (B1312, B1399 ; 30 déc.)
+
+- `elysees` v16, `rondpoint` v17 ; `tools/lieux/commun/` inchangé, donc aucun autre paquet ne bouge. Causes, réglages et coûts : `docs/lieux/elysees.md` et `rondpoint.md`, « T961 ».
+- B1399 : trois vérandas d'un niveau montées à la corniche de l'immeuble derrière elles. B1312 : pignons justes, vus à travers un immeuble du Rond-Point sans mur sur deux retours. En plus : une bande de comble au-dessus de l'hôtel bas.
+- Recherche par calcul : hauteur de chaque front contre celle des murs qui le touchent, puis, hors du jeu, le ciel sous un plein dans chaque colonne de l'image (84 poses autour du passage du Rond-Point : 322 cas avant, 140 après ; les plus gros, regardés, sont des corniches et des souches).
+- `georgev` a le même défaut à deux endroits, (-1590,8 ; -32,7) à (-1608,3 ; -32,6) et (-1716,1 ; 28,1) à (-1709,9 ; 28,1) : 19,5 m pour des côtés de 7,5 m (B1442).
+- Non fait : essais de rendu, temps d'image, vitest entier, iPhone.
 ## T934 : rue Tronchet, corrections de la relecture de T931 (30 déc.)
 
 - Bandeaux de pierre de Kuiten et Cosy à la clarté des piles, N de KUITEN à trois traits égaux, un seul ton autour du nom dans la simple, bouts des corniches et flanc du voisin de Cosy fermés (`style.flancs`). Détail : `devantures-hd.md`, « Rue Tronchet ».
@@ -10676,6 +10683,15 @@ Trois personnages dont seule la bulle se lisait (relecture de `docs/personnages-
 
 - Les deux branches avaient pris le niveau 17. `main` le garde pour `esplanade` (et `invalides`, fermé) ; `arts` et `colonnade` passent à 18, `ZONES_PROTO` 18. Un serveur de niveau 17 ouvre `esplanade` et garde `arts` et `colonnade` fermés (`t822`, `t823-traversees`, `t789-traversee`). `invalides` demandera 19.
 - `brouillon.py` : `fermees`, `partage`, `sol_tenu` (T822) et `limite.vue`, repère facultatif (T789) ensemble.
+
+## T960 : `opera` v17, rue La Fayette fermée et mur de la banque (30 déc.)
+
+- Causes, réglages, coût et limites : `docs/lieux/opera.md`, « T960 ». Outils : `voisin.py` (`pixels_murs`, `grain`, `sol_loin`, `cuire_sol`), `partage.py`, `pignons.py` (`entiere`), `siege_banque.py`.
+- Comparé maille par maille au v16 : aire, solides, trottoirs, passants, voitures et mobilier identiques ; changent `opera-volumes`, `opera-est-ombre`, `opera-est-soleil` (la banque), `loin-fayette-volumes` et `loin-fayette-sol`.
+- Triangles à l'écran, rue fermée, v16 puis v17 : 84 636 et 87 860 (398,7 ; 1122,3, cap 355°), 84 370 et 87 596 (cap 30°), 98 400 et 101 624 (405 ; 1118, cap 60°) ; 45, 47 et 55 appels, inchangés.
+- Regardé dans le jeu à huit poses, rue fermée et ouverte (rendu logiciel). Temps d'image, `regression` et vitest entier non lancés ; rien vu sur iPhone.
+- Trouvé à la fusion de `main` : `opera` et `haussmann` ne se bâtissaient plus (`KeyError: 'ligne'`), `style.partage` désignant deux choses depuis T822. `brouillon.py` ne coupe à la ligne que si la fiche en donne une ; `opera` v17 refait après la fusion est identique à l'octet.
+- PR #384 rouge (`t652-raccord`) : `partage.percer`, trop largement écarté des `loin-*`, laissait dans `loin-fayette-sol` le mur de fond de la façade de fermeture, 2 triangles de 6,5 m en travers de la rue ; seuls les murs cuits en sont exemptés. v17 refait (jamais publié sur `main`) : ces 2 triangles en moins, rien d'autre ne change.
 ## T962 : rue Tronchet en HD, lot 4 : Petit Gâteau, Kikks Junior, Jacadit (30 déc.)
 
 - Recettes `gateau` (`baleine`), `kikks` (`iksolo`), `jacadit` (`jacadabra`), métier `vetements`. Petit Gâteau 5 976 triangles, 144 232 octets ; Kikks 5 958, 142 392 ; Jacadit 5 353, 139 004. Les neuf paquets HD en ligne ne changent pas.
