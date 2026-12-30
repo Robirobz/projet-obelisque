@@ -10676,6 +10676,12 @@ Consigne : garder le dessin, rendre les images. Tolérance du propriétaire (30 
 - Vus en rendu logiciel avec le paquet : gestes à 3 m, 12 m, conduite réelle à la caméra du jeu, jour et nuit.
 - Non fait : essais de rendu, temps d'image, vitest entier, iPhone, écoute des sons.
 
+## T789 (second raccord, brief 2) : serveur au niveau 18 et traversées jusqu'à la cour d'honneur
+
+- `ZONES_PROTO` 18, `proto` d'`invalides` 18 (fiche, puis `lieu.py --catalogue`) ; essais `t494` et `t695-niveau` mis à 18.
+- `t789-traversee` (23 essais) : de la place au fond de la cour et retour aux trois allures, deux lieux au plus ; porte des Invalides sur 11 m ; paquet absent, muet, coupé, lent ; joueur dans le lieu gardé face à un serveur de niveau 17 ; niveau 17 en ligne ; relais au fond de la cour.
+- Pannes provoquées, toutes vues rouges : niveau 17 (1 essai), porte réduite à 6 m (4), lieu refermé sur le joueur (3), lieux jamais rendus (14, dont « 3 au lieu de 2 »), relais qui ramène la cour sur la place (1).
+- Au banc, un saut dans le lieu avant que sa barrière soit couchée ramène le joueur au bord : artefact du saut, à pied la barrière l'arrête.
 ## T932 : un rang par personnage mémorable (30 décembre, branche `claude/eager-gates-3aswhi`)
 
 - **Fait.** `RANGS` donne un rang à chacun des 14, plus de rotation des places ; les promeneurs sans consigne contournent les personnages (`peds.ts`, `AU_LARGE` 1,4 m ; sans cela deux promeneurs emportaient un personnage à 10 à 30 m) ; `FOULE_REDUITE` 12 -> 18 ; rangs 30 et 26 réaffectés (quai sud, passage piéton) ; la foule de fond s'écarte du trépied (B1366). Le trépied n'est plus jamais seul : l'influenceur est toujours à son poste. Décision et prix : `comportements.md`, « Caractères ».
@@ -10737,6 +10743,20 @@ Trois personnages dont seule la bulle se lisait (relecture de `docs/personnages-
 
 - Les deux branches avaient pris le niveau 17. `main` le garde pour `esplanade` (et `invalides`, fermé) ; `arts` et `colonnade` passent à 18, `ZONES_PROTO` 18. Un serveur de niveau 17 ouvre `esplanade` et garde `arts` et `colonnade` fermés (`t822`, `t823-traversees`, `t789-traversee`). `invalides` demandera 19.
 - `brouillon.py` : `fermees`, `partage`, `sol_tenu` (T822) et `limite.vue`, repère facultatif (T789) ensemble.
+
+## T789, correction groupée après la relecture à pied des Invalides (30 déc.)
+
+Repère local I : `RepereLieu(-200, -965, -68.6)`. Écart = part des pixels qui changent de plus de 24 sur 255 en une image, joueur immobile.
+
+- **Aller (vue de l'hôtel, porte fermée).** `elevation.py` cuit la façade nord du vrai paquet en une image de 512 × 256 (15 186 octets, 278 triangles) : fenêtres, lucarnes, pavillons vitrés, tambour et lanterne. I(0 ; -44,7) : 2,06 → 1,22 % ; caméra à gauche 2,58 → 1,35 %, à droite 2,74 → 1,44 %.
+- **Retour (vue de l'esplanade).** Troncs et lampadaires en copies réduites (`simples`), sol pris au vrai. La bande pâle sous les arbres était le ciel : le tri par pixels ôtait le rez-de-chaussée des immeubles ; douze pans `fonds` de 4,2 m, rues laissées ouvertes. I(0 ; 66) : 2,19 → 1,55 % ; 1,25 → 0,92 et 1,07 → 0,87 % de côté. I(0 ; -150) : 0,72 → 0,24 %.
+- **Pans nus.** Porche et socles du Dôme en pierre à joints. Au-delà des murs du jardin, `invalides_abords.py` : bandes de sol, mur, 96 arbres (407 triangles). Le pignon en deux tons était le noyau d'un immeuble de l'esplanade, 6 m plus long que sa rangée : `style.pignons` le coupe et fenêtre le pignon.
+- **Pièges.** Rugosité tirée de la pierre claire : étincelles blanches et cyan, d'où une carte constante. `fonds` est dans le repère du jeu, pas celui du lieu.
+- **`t785-notables`, « postes du sud »** : il compte aussi le mur dans `loin-invalides-facade`, le pavillon y étant passé ; seuils inchangés.
+- **Coûts** : `esplanade` v12 2 052 148 octets (45 004 libres), 58 691 triangles, 39 appels ; `invalides` v7 1 472 964 octets, 59 862 triangles (138 libres), 33 appels ; `bourbon` v14 1 550 364 octets, 40 938 triangles, 36 appels. Aucun nouveau programme de shader écrit ; matériaux dérivés de ceux de la place, 0 écart.
+- **Contrôles** : `raccord` bon sur 14 et 1 avis connu (angle du parapet), tsc, 246 essais ciblés.
+- **Limites** : grands pilastres lisses du flanc du Dôme ; un reste d'écart sur les troncs et les toits lointains. Non lancés : suites de rendu, vitest entier. Non vérifié : iPhone, temps d'image.
+- **`invalides` v8 (CI de la PR 383)** : les deux premiers `fonds`, posés par erreur dans le repère du jeu (x -199,9), se dressaient dans l'aire de `champs` (`t715-murs`) ; ôtés. Porte fermée en I(0 ; 66), aucun trou de ciel ; pixels changés 1,55 → 1,56 % (côtés 0,92 → 0,86, 0,87 → 0,90), soit le bruit d'une prise à l'autre. 1 472 904 octets, 59 858 triangles. `esplanade` v12 et `bourbon` v14 inchangés à l'octet.
 
 ## T960 : `opera` v17, rue La Fayette fermée et mur de la banque (30 déc.)
 

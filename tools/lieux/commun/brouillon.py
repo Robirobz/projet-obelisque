@@ -249,6 +249,7 @@ class Brouillon:
 
     def immeubles_pierre(self):
         FA, p, rue_ = self.FA, self.p, self.genre == 'rue'; ici_ = (lambda x, y: any(PLN.dans_boite(a, x, y) for a in self.st['aire'])) if 'aire' in self.st else (lambda x, y: p.lire(p.jouable, x, y))
+        FA.pignons = self.st.get('pignons', [])
         FA.creux, FA.cadres = self.st.get('creux_baies', 0.27), self.st.get('cadres_rdc', False)      # T783 : profondeur des baies percées (m) ; T785 : encadrements de pierre au rez-de-chaussée, portes cochères plus larges et creuses, pas de baies de bureaux
         FA.flancs = self.st.get('flancs', False)                                   # T934 : les bouts des devantures en applique et de leurs corniches, fermés
         FA.variantes, FA.sobre, FA.recente = self.st.get('variantes', False), self.st.get('rdc_sobre', False), self.st.get('recente'); FA.rez_plat = FA.poser_rez_plat if FA.sobre == 'retours' else None; self.recents = {k for k, (c, _) in enumerate(p.immeubles) if any(dedans(c, *q) for q in self.st.get('recents', []))}      # T651 : hauts variés, rez-de-chaussée sans boutique inventée, immeubles récents
@@ -364,6 +365,8 @@ class Brouillon:
         for q in sorted({q for g in G for _, _, q in g[8]}) if self.rl else []:    # T385 : le noyau plein de chaque immeuble, 70 cm derrière ses façades : les angles arrondis du relevé n'en ont pas, et on voyait au travers
             c = p.immeubles[q][0]; vue = p.elargir(p.jouable, p.portee)
             if isinstance(self.st.get('repli'), dict) and all(au_voisin(g) for g in G if any(m[2] == q for m in g[8])): continue   # T402 : derrière la porte en biais, le parent dessine tout l'immeuble
+            for x, y, ux, uy in self.st.get('pignons', []):
+                if dedans(c, x - 2 * uy, y + 2 * ux) or dedans(c, x + 2 * uy, y - 2 * ux): c = VO.rogner([tuple(v[:2]) for v in c], x, y, ux, uy)      # T789
             if abs(aire_s(c)) > 100: VO.noyau(self.V, c, HA.corniche(self, q) - 0.3, lambda x, y: p.lire(vue, x, y), couvert, bas, mitoyen if self.st.get('sans_mitoyens') else None, self.pan_nu)
         deco = AD.batir(self, G, graine) if 'angle_deco' in self.st else ()                # T631 : l'immeuble d'angle Art déco dessine lui-même ses fronts
         propres = FP.batir(self, G, N) if 'facades_propres' in self.st else {}              # T739 : {front: maisons} dessinées d'après leur relevé
@@ -1213,8 +1216,10 @@ class Brouillon:
                 RA.barriere(Repere(B, q['x'] - q['nx'] * 3.45, q['y'] - q['ny'] * 3.45, math.atan2(q['ny'], q['nx']) - math.pi / 2), *self.st.get('barriere', [-g, g]), 0.0); mailles.append(dict(nom='porte', mat='vcFlat', m=B))
         for q in self.st.get('fermees', []):                                      # T822 : la barrière d'une porte dont le lieu n'est pas encore en jeu
             B = ReliefRenvoi(self.O, (1, 1, 1), FC.RENVOI, 0.4); RA.barriere(Repere(B, q['x'], q['y'], math.atan2(q['ny'], q['nx']) - math.pi / 2), *q['barriere'], 0.0); mailles.append(dict(nom='fermee-' + q['nom'], mat='vcFlat', m=B))
-        if 'limite' in self.st: mailles = LM.partager(self.st['limite'], mailles, copies, self.solides, lambda: ReliefRenvoi(self.O, (1, 1, 1), FC.RENVOI, 0.4), *([self.rl.jeu] if self.rl else []))      # T625 : ce qui est chez le parent, dans la vue de retour
-        if 'vue' in self.st.get('limite', {}): LM.vue(self, self.st['limite'], mailles, copies, textures, mats)      # T789 : ce que l'autre dessine vraiment
+        lim = self.st.get('limite', []); lim = [lim] if isinstance(lim, dict) else lim                 # T789 : une liste, pour un lieu entre son parent et son enfant
+        for l in lim: mailles = LM.partager(l, mailles, copies, self.solides, lambda: ReliefRenvoi(self.O, (1, 1, 1), FC.RENVOI, 0.4), *([self.rl.jeu] if self.rl else []))      # T625 : ce qui est chez l'autre, dans sa vue
+        for l in lim:
+            if 'vue' in l: LM.vue(self, l, mailles, copies, textures, mats)      # T789 : ce que l'autre dessine vraiment
         if 'ligne' in self.st.get('partage', {}): mailles = PQ.partager(self.st['partage'], mailles)      # T822 : la rive du parent, dans la vue de retour ; le `partage` de la T559 (`opera`) n'a pas de ligne
         if 'sol_tenu' in self.st: mailles, a = STN.tenir(self.nom, self.st['sol_tenu'], self.st['fleuve']['rives'], mailles); mats += a      # T822 : le sol qui reste quand le parapet s'ouvre
         if 'parent' in self.fiche['catalogue']: VS.elaguer(nom, mailles); mailles = [e for e in mailles if e['m'].tri()]

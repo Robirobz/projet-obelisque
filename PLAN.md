@@ -30,7 +30,7 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 | T825 | `orfevres`: quai des Orfèvres, Palais, Sainte-Chapelle | review | builder | arbres et vie faits (v7), hors jeu ; reste raccord |
 | T826 | `notredame` | review | builder | v9, hors jeu, reste shops, raccord |
 | T823 | `colonnade`: Colonnade, place du Louvre | review | builder | v11, en jeu, relue, corrigée ; reste porte sud ; image et iPhone non mesurés : `docs/lieux/colonnade.md` |
-| T789 | Raccord 2, `esplanade` (ouverte, relue) → `invalides` | review | builder | Serveur niveau 17 à redéployer. Reste `invalides` (niveau 19) |
+| T789 | Raccord 2, `esplanade` (ouverte, relue) → `invalides` | review | builder | Serveur niveau 17 à redéployer ; `invalides` demande 19. Deuxième relecture reprise (30 déc.) : silhouettes cuites sur le vrai (pixels changés à l'ouverture 2,06 → 1,22 % à l'aller, 2,19 → 1,55 % au retour), pans nus repris ; `esplanade` v12, `invalides` v8 (142 triangles libres), `bourbon` v14. Reste : pilastres lisses du flanc du Dôme. Non vérifié : suites de rendu, iPhone, temps d'image |
 | T783, T785, T787 | **Concorde → Invalides** : `docs/details-{bourbon,esplanade,invalides}.md` | review | builder-visual | `invalides` dessiné, fermé |
 | T800–T806 | **Grands Boulevards, Opéra to République** (owner, 29 Dec): seven chained places, drafts done; state, order and backlog (B1200–B1218): `docs/lieux/grands-boulevards.md` | doing | | |
 | T846, T847 | `capucines` shops check; `montmartre` drawing 1 | doing | builder | B1222–B1225 |
