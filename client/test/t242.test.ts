@@ -91,8 +91,7 @@ describe('vie ordinaire, quatre graines de cinq minutes', () => {
     expect(somme('pris')).toBeLessThanOrEqual(2);
     expect(somme('attente') / L.length).toBeLessThan(0.1);
     expect(somme('courts')).toBeLessThan(80);
-    // 21 promeneurs ordinaires sur la place (29 avant T932) : 38 servis de jour et 45 de nuit mesurés, contre 57 et 58
-    expect(somme('servis')).toBeGreaterThan(30);
+    expect(somme('servis')).toBeGreaterThan(40);
     expect(Math.max(...L.map(r => r.gens))).toBeLessThanOrEqual(GENS_MAX + 2);
   });
 });
