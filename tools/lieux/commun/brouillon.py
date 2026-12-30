@@ -41,6 +41,7 @@ import boutiques_garnier  # noqa: F401  (T622 : ses lignes entrent dans `BOUTIQU
 import garnier as GAR
 import limite as LM
 import partage_quai as PQ
+import sol_tenu as STN
 import garnier_tour as GT
 import gare as GA
 import impasse as IM
@@ -1201,6 +1202,7 @@ class Brouillon:
             B = ReliefRenvoi(self.O, (1, 1, 1), FC.RENVOI, 0.4); RA.barriere(Repere(B, q['x'], q['y'], math.atan2(q['ny'], q['nx']) - math.pi / 2), *q['barriere'], 0.0); mailles.append(dict(nom='fermee-' + q['nom'], mat='vcFlat', m=B))
         if 'limite' in self.st: mailles = LM.partager(self.st['limite'], mailles, copies, self.solides, lambda: ReliefRenvoi(self.O, (1, 1, 1), FC.RENVOI, 0.4), self.rl.jeu)      # T625 : ce qui est chez le parent, dans la vue de retour
         if 'partage' in self.st: mailles = PQ.partager(self.st['partage'], mailles)      # T822 : la rive du parent, dans la vue de retour
+        if 'sol_tenu' in self.st: mailles, a = STN.tenir(self.nom, self.st['sol_tenu'], self.st['fleuve']['rives'], mailles); mats += a      # T822 : le sol qui reste quand le parapet s'ouvre
         if 'parent' in self.fiche['catalogue']: VS.elaguer(nom, mailles); mailles = [e for e in mailles if e['m'].tri()]
         for e in mailles:
             e['plans'] = 1; f = e['mat'] in ('z-ajoure', 'z-feuilles'); pas = {'position': 64 if f else 512, 'normal': 128, 'uv': 2048 if f else 8192, 'color': 64 if f else 256}

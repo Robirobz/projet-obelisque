@@ -3,7 +3,7 @@ import type { ZoneCat } from '../zones';
 
 export const lieu: { rang: number; zone: ZoneCat } = { rang: 60, zone: {
   nom: "arts",
-  version: 8,
+  version: 9,
   octetsMax: 2097152,
   fermeture: "barriere",
   porte: -2,
@@ -17,6 +17,6 @@ export const lieu: { rang: number; zone: ZoneCat } = { rang: 60, zone: {
   remplace: ["zone-galerie-loin-arts", "zone-galerie-loin-arts-dos", "zone-galerie-loin-arts-volumes"],
   voile: [{"recul": 120, "noms": ["t163-peinture", "t244-traces", "ombres-mobilier", "bordure", "eau-bassin", "t111-quai", "t38-seine"]}, {"recul": 200, "noms": ["t64-mosaique", "t64-cabines", "t64-porte", "noel-porte-cabine", "d5-balpierre", "d5-balustres", "d5-drapeaux", "ouv-lisses", "moto-bequille"]}],
   parent: "galerie",
-  repli: ["repli", "repli-dos", "repli-sol", "repli-bordure-00", "repli-quais", "repli-seine", "repli-volumes"],
+  repli: ["repli-murs", "repli-dos", "repli-sol", "repli-bordure-00", "repli-quais", "repli-seine", "repli-volumes"],
   velos: [[1219.11, -148.14, 1.71], [1222.09, -147.73, 1.71]],
 } };

@@ -9868,6 +9868,7 @@ Relevé, portes, dimensions et reste à dessiner : `docs/details-orfevres.md`. L
 - Trois tours ratés, à ne pas refaire : barrière droite à x 1106 (la porte est en biais : l'aire finit par une boîte posée dans le repère de la porte) ; sol des deux lieux coupé à 3 m d'écart (bande blanche) ; recouvrement de deux boîtes d'aire de 0,7 m, sous le diamètre du joueur (arrêt à x 1099,6).
 - Agrandir l'aire déplace le coin de la grille des places (`peupler`) : des `style.gens` posés à 0,6 m d'un solide sautent sans rien dire. `t822.test.mjs` l'a vu.
 - Essais corrigés pour la nouvelle vérité : `t827` (95 % des plafonds au lieu de la place réservée), `t503` (coupole de l'Institut chez `arts` et dans `loin-arts*`), `t504-boucle` (trois lieux dessinés, seulement `louvre`, `galerie`, `arts`), `t822` (clôture absente jusqu'à x 1395), `b1066` (copie de `louvre` comparée aussi à `loin-arts*`), `t494` et `t695-niveau` (niveau 16).
+- `t423-rues` rouge (3 302 points sur 1 154 poses) : le banc n'acceptait que la base `sol`, et environ 150 points ne gardaient vraiment rien (trottoir sud, pied des parapets). `arts` v9 : `commun/sol_tenu.py` ; il reste 0 point. Le banc suit le rayon jusqu'aux mailles réelles. Témoins, points vides une fois retirés : l'eau 449, le sol tenu 697, un morceau de tablier 163, de trottoir 105. `t455-raccord` : `repli` devient `repli-murs`.
 
 ## T824 : `pontneuf`, étape 1, volumes, lumière et sol (29 décembre)
 
