@@ -33,8 +33,6 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 | T789 | Raccord 2, `esplanade` (ouverte, relue) → `invalides` | review | builder | Serveur niveau 17 à redéployer. Reste `invalides` (niveau 19) |
 | T783, T785, T787 | **Concorde → Invalides** : `docs/details-{bourbon,esplanade,invalides}.md` | review | builder-visual | `invalides` dessiné, fermé |
 | T800–T806 | **Grands Boulevards, Opéra to République** (owner, 29 Dec): seven chained places, drafts done; state, order and backlog (B1200–B1218): `docs/lieux/grands-boulevards.md` | doing | | |
-| T960 | `opera` v17: closed rue La Fayette whole again (B1396), slit in the bank's wall gone (B1397). `docs/lieux/opera.md` | review | builder-visual | +76 kB, worst spot 54 781 triangles; open view: `fayette`'s copy of the rue Halévy corner covers a shop (B1440) |
-| T961 | `elysees` v16, `rondpoint` v17: B1312, B1399 (pieces floating in the sky) fixed, plus a loose roof strip; `docs/lieux/elysees.md` | review | builder-visual | B1442 (B1443 unused) |
 | T846, T847 | `capucines` shops check; `montmartre` drawing 1 | doing | builder | B1222–B1225 |
 | B1160 | Grand Prix, review of PR #349 | review | builder | Merged; not seen on iPhone; detail: `PLAN-archive.md`, `PROGRESS.md` |
 | T740 | `paix`: the other façades | todo | builder-visual | Textures full (`docs/lieux/paix.md`) |
