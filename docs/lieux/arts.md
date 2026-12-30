@@ -13,7 +13,7 @@ Demande du propriétaire, 29 décembre 2026 : « mapper depuis le Louvre jusqu'�
 
 ## Ce qui est en jeu (v7)
 
-- Porte ouest (1110,5 ; -145,7), au bout est de `galerie`, qui devient un carrefour : `galerie`, `louvre` et `arts` se dessinent ensemble. En ligne : serveur de niveau 17.
+- Porte ouest (1110,5 ; -145,7), au bout est de `galerie`, qui devient un carrefour : `galerie`, `louvre` et `arts` se dessinent ensemble. En ligne : serveur de niveau 18.
 - Porte est (1500 ; -63,6) fermée par une barrière dessinée (`fermee-pontneuf`), jusqu'à l'ouverture de `pontneuf`.
 - Sur la carte : « Quai François-Mitterrand » (le nom que porte aussi `galerie`, écrit une fois à l'échelle de la ville) et « Passerelle des Arts ». Aucun repère, aucun commerce.
 

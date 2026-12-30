@@ -23,14 +23,14 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 
 | ID | Task | Status | Owner | Notes |
 |---|---|---|---|---|
-| T821 | Louvre to Notre-Dame (owner, 29 Dec): five chained places, by car along the quay, on foot from the cour Carrée | doing | orchestrator | Rows `rue:` below. `ZONES_PROTO` 17 needed, so closed online until the server is redeployed by hand |
+| T821 | Louvre to Notre-Dame (owner, 29 Dec): five chained places, by car along the quay, on foot from the cour Carrée | doing | orchestrator | Rows `rue:` below. `ZONES_PROTO` 18 needed, so closed online until the server is redeployed by hand |
 | T822 | `arts`: quai, pont des Arts | review | builder | v10, relecture corrigée ; `details-arts.md` |
 | T824 | `pontneuf`: quai du Louvre, Pont Neuf, Vert-Galant, place Dauphine | review | builder | v7, hors jeu ; reste raccords : `details-pontneuf.md` |
 | T825 | `orfevres`: quai des Orfèvres, Palais, Sainte-Chapelle | review | builder | arbres et vie faits (v7), hors jeu ; reste raccord |
 | T826 | `notredame` | review | builder | v9, hors jeu, reste shops, raccord |
 | T823 | `colonnade`: Colonnade, place du Louvre | review | builder | v11, en jeu, relue, corrigée ; reste porte sud ; image et iPhone non mesurés : `docs/lieux/colonnade.md` |
-| T788 | Raccord 1, place et `bourbon` : ouvert et relu ; corrections faites (caméra aux grilles, bassin, haie ouest), paquet v10 | review | builder-visual | Reste : `esplanade`, `invalides`. iPhone et rendu non vérifiés. `docs/lieux/bourbon.md` |
-| T783, T785, T787 | **Concorde → Invalides** : `docs/details-{bourbon,esplanade,invalides}.md` | review | builder-visual | |
+| T789 | Raccord 2, `esplanade` (ouverte, relue) → `invalides` | review | builder | Serveur niveau 17 à redéployer. Reste `invalides` (niveau 19) |
+| T783, T785, T787 | **Concorde → Invalides** : `docs/details-{bourbon,esplanade,invalides}.md` | review | builder-visual | `invalides` dessiné, fermé |
 | T800–T806 | **Grands Boulevards, Opéra to République** (owner, 29 Dec): seven chained places, drafts done; state, order and backlog (B1200–B1218): `docs/lieux/grands-boulevards.md` | doing | | |
 | T846, T847 | `capucines` shops check; `montmartre` drawing 1 | doing | builder | B1222–B1225 |
 | B1160 | Grand Prix, review of PR #349 | review | builder | Merged; not seen on iPhone; detail: `PLAN-archive.md`, `PROGRESS.md` |
@@ -56,7 +56,7 @@ One row per street being built, kept by its own branch (owner, 28 Dec). Read eve
 | rue:pontneuf (quai du Louvre, Pont Neuf, Vert-Galant, place Dauphine) | `claude/brave-brown-jrwdkw` | hors jeu | `pontneuf` → `orfevres` (1850 ; -271) n (0,886 ; -0,463) |  |
 | rue:orfevres (quai des Orfèvres, Palais, Sainte-Chapelle) | `claude/brave-brown-jrwdkw` | hors jeu | `orfevres` → `notredame` à aligner (2270 ; -360,4 d'un côté, 2262 ; -360,2 de l'autre) |  |
 | rue:notredame (parvis et cathédrale) | `claude/brave-brown-jrwdkw` | hors jeu | voir `rue:orfevres` |  |
-| rue:bourbon, esplanade, invalides | `claude/eloquent-hopper-iaxbkq` | T783 | sud | `rive-loin` |
+| rue:bourbon, esplanade, invalides | `claude/eloquent-hopper-iaxbkq` | T789 | sud | `rive-loin` |
 | rue:capucines | `claude/peaceful-carson-rl6lf8` | dessin 1 fait | `garnier` → `capucines` (507 ; 893), n (0,76 ; 0,65), voitures | `garnier` |
 | rue:montmartre | `claude/peaceful-carson-rl6lf8` | relevé et brouillon | `capucines` → `montmartre` (783 ; 1126), n (0,76 ; 0,65), voitures |  |
 | rue:poissonniere | `claude/peaceful-carson-rl6lf8` | relevé et brouillon | `montmartre` → `poissonniere` (1109 ; 1291), n (0,977 ; 0,211), voitures |  |
@@ -71,6 +71,8 @@ Closed rows, each with its reason: "Backlog clos" in `PLAN-archive.md`.
 
 | ID | Idea |
 |---|---|
+| B1262 | (T789) `invalides`, galerie est : arrêt contre un angle (`docs/details-invalides.md`) |
+| B1272 | `limite.py` jette en silence le sol après la dernière marche de `sol` |
 | B1178 | (T702) The Grand Prix board restarted empty: the track went from 3,831 to 3,827 m, so its name changed (`shared/records.ts`). Old times stay stored, not shown. The online server still lists `gp-3831-2741` only (29 Dec): new laps stay queued on the phone until it is redeployed. Owner (29 Dec): he will redeploy the server himself, later. |
 | B1157 | (T703) Rond-Point: background buildings (front near y -118) stand over the real gardens and hide the Grand Palais court and Palais d'Antin; open them, then give Antin its relief |
 | B1110 | `#recharge` (index.html) gives the whole page 60 s: a slow but live network can never reload; count time without bytes, as T754 did for jumps |

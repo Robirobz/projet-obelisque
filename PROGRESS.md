@@ -10541,6 +10541,33 @@ Depuis le socle des huit (T865), les essais qui montent la boucle avec un monde 
 - **Catalogue** : 38 lieux en jeu, 51 fiches moins 13 `HORS_JEU`. `t715-murs` : le cas connu `louvre > colonnade` a disparu, retiré de la liste.
 - `t499-chaine` : 5 délais de 60 s dépassés sous une charge de 30, 13 essais bons sur 13 relancé seul avec un délai plus long.
 - Non vérifié : iPhone, temps d'image, nuit, neige, jeu en ligne ; aucune suite de rendu, pas de vitest entier.
+## T789, brief 2 : traversées du raccord `bourbon` → `esplanade` (29 déc.)
+
+- `client/test/t789-traversee.test.mjs` : 11 essais verts et 1 `it.fails` (défaut ci-dessous). Cassé exprès puis rétabli, chaque garde a rougi : approche coupée (9 rouges), lieux jamais libérés (3), réseau toujours bon (3), `esplanade` ouverte aux voitures (2), `proto` 17 (2), poussées hors des bacs (1), mur « corrigé » (l'`it.fails` rougit).
+- Banc : les arbres et le mobilier des paquets sont des copies, la scène d'essai doit porter `bois-arbre` et `vcFlat-efface` en instances ; `bourbon` ne se charge que depuis sa porte nord (on n'y pose pas un marcheur directement sur le quai).
+- **Défaut** (géométrie, fiche non touchée) : porte ouverte, mur invisible de 5,8 à 7,6 m à droite du milieu, arrêt à s = -0,37, par exemple (-267,5 ; -445,1) ; boîte d'entrée de l'aire `esplanade` tournée de 21,4°, porte de 27,8°. Passage droit mesuré : de d = -7,2 à +5,6 m. Corrigé dans la suite v9 d'`esplanade` : boîte tournée de 27,78°, l'essai est passé en `it`.
+- `raccord -- bourbon esplanade --sans-bati` : BON sur 12 (sans l'option, échec : relevé `esplanade` absent).
+- Non vérifié : rendu, iPhone, deux joueurs ; `regression`, `multi`, `ab`, `perf` et le vitest entier non lancés.
+
+## T789, brief 3 : voisins, niveau du serveur, documents (29 déc.)
+
+- **Défaut trouvé et corrigé** : le brief 1 avait ouvert `esplanade` au niveau 16, déjà celui de `main` sans elle ; un serveur déployé entre les deux aurait ramené le piéton sur la place (B925, `reseau.md`). `esplanade` `proto` 17, `ZONES_PROTO` 17 ; `invalides` (fermé) passe à 17 pour la règle « pas sous son parent » (`lieu.mjs` rouge à 16), 18 à son ouverture. Aucun paquet changé. Essais suivis : `t789-traversee`, `t695-niveau`.
+- **Voisins** : `lieu.mjs` OK sur `royale`, `tuileries`, `champs`, `quai`, `rivoli`, `bourbon`, `esplanade`, `invalides` ; `--raccord bourbon esplanade --sans-bati` : POSSIBLE, aucun voisin à 210 m de la porte.
+- **Essais** : 53 fichiers vitest des zones, des lieux et du relais, 598 verts ; tsc et `docs.mjs` propres.
+- **Documents** : `docs/lieux/esplanade.md` (neuf), crédits de `README.md`, `zones.md` (liste des lieux ouverts, une règle), `moteur.md`, `reseau.md`, `bourbon.md`, `details-esplanade.md`, `PLAN.md` (B1262, B1272).
+- Non lancés : suites de rendu, vitest entier. Non vérifié : iPhone, deux joueurs.
+## T789, correction groupée après la relecture à pied (30 déc.)
+
+- **1 et 2, la ville changeait à l'ouverture** : `limite.py` gagne `vue`, le lointain pris dans le vrai paquet du voisin. `bourbon` v12, `esplanade` v10 ; deux tours de construction identiques.
+- **Piège repris en route** : la dernière marche de `style.limite.sol` était passée de 2 000 à 400 m, le sud de l'esplanade perdait 27 m de bordure ; `t785-volumes` l'a vu, valeur rétablie.
+- **3, arrêt au bord de la pelouse** : aucun obstacle. Dans le jeu, sept directions depuis (-154,7 ; -920,6) passent, dont une par (-151 ; -930) ; le solide le plus proche est à 9 m. La sonde de la relecture s'arrêtait à 4,5 m de sa cible.
+- **4, trait noir** : la lisse de 84 m au bord de l'aire, peinte du côté opposé au marcheur. Retournée, un poteau tous les 4 m.
+- **5, barrière** : relevée image par image, elle se couche de 0 à -1,11 m en 1,2 s dès que `bourbon` est montré, puis n'est plus dessinée. Pas un défaut.
+- **6, grand sol pâle** : non fait.
+- **Trouvé par les contrôles** : le parapet de `bourbon` (`MUR_O`) coupait en biais le quai marchable de l'esplanade sur 60 m, sans solide porte fermée (1 105 cases traversables) ; il suit maintenant ce quai. L'aile de l'aérogare, à 6 m du marcheur, passait pour une façade lointaine ; `tenu` la donne à `bourbon-palais`.
+- `t783-decor` : l'essai B1199 du mur inventé devient la comparaison fermé/ouvert (100, 75, 56 m, deux sens) ; rouge sur les anciens paquets (3 essais).
+- Non lancés : suites de rendu, vitest entier. Non vérifié : iPhone, temps d'image, deux joueurs.
+
 ## T930 : la foire des Tuileries redessinée (29 déc.)
 
 Demande : « améliore les graphismes de la fête foraine, que ça ressemble à une vraie fête foraine et pas à un truc de pixels moche », sans toucher à la logique.
@@ -10617,3 +10644,8 @@ Demande : « améliore les graphismes de la fête foraine, que ça ressemble à 
 - Autres lieux rephotographiés de force, ancien et nouveau code : paquets identiques.
 - Essai `t934` : 8 sur 8 ; les 8 échouent sur les paquets de v28. Celui qui compare les clartés demande numpy : il ne tourne pas sur GitHub.
 - Non fait : essais de rendu, temps d'image, vitest entier, iPhone.
+
+## T821 : fusion de `main` (PR 374, esplanade des Invalides) dans la PR 359 (30 décembre)
+
+- Les deux branches avaient pris le niveau 17. `main` le garde pour `esplanade` (et `invalides`, fermé) ; `arts` et `colonnade` passent à 18, `ZONES_PROTO` 18. Un serveur de niveau 17 ouvre `esplanade` et garde `arts` et `colonnade` fermés (`t822`, `t823-traversees`, `t789-traversee`). `invalides` demandera 19.
+- `brouillon.py` : `fermees`, `partage`, `sol_tenu` (T822) et `limite.vue`, repère facultatif (T789) ensemble.

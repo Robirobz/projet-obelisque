@@ -13,6 +13,7 @@ Dans le texte des rangées `-main`, les numéros sont ceux de `main` d'avant la 
 
 ## Done (one line per merged task, newest first)
 - **T827** (29 Dec): `galerie` v9, 3 675 triangles et 4 appels libérés sans perte visible, pour le raccord d'`arts`.
+- 29 déc. : T788 (PR #358, relue), raccord de la place et de `bourbon` (pont de la Concorde, palais, quai). iPhone et rendu non vérifiés ; serveur à redéployer.
 - 30 Dec: T900 (PR #373, relue), T901 : rue Tronchet en HD, six boutiques (Café Madeleine, Croizel, Saint Jamais, Centrale d'Optique, Cuvex, Caramel).
 - 30 Dec: T900 (PR #373, relue), T901 (PR #376), T931 (PR #380, relue), T934 : rue Tronchet en HD, neuf boutiques (Café Madeleine, Croizel, Saint Jamais, Centrale d'Optique, Cuvex, Caramel, Kuiten, Cosy, Village Madeleine).
 - 30 déc. : T856–T860, T865–T872, treize piétons mémorables, sur la place et dans quatre rues ou jardins (PR #368 et #372).
@@ -1910,3 +1911,4 @@ Texte entier de la ligne T900, toujours ouverte dans `PLAN.md` : T900 — **Rue 
 | B380 | After T159: the pediments' tympana are flat triangles with a baked shadow; the real ones carry sculpted groups. About ten pixels high at the game camera: try a relief painted in a small texture or vertex colours, judged at 30 m; no new draw call. |
 | B574 | Found in T260: the rue Royale zone was judged on single software captures. Frame time on the views it fills most (street at y 230, flower market, back from mid-street; 80 tree copies, 206 solids) and a night look are not done: ask the owner |
 | B1078 | (T710) `havre` v21 and `haussmann` v21: rebuilding them with unchanged tools gives another pack (neighbour views and some posts older than the tools; `haussmann` also has `opera` v14 to pick up): rebuild both with `--tours`, bump, compare | todo |
+| T788 | Raccord 1, place et `bourbon` : ouvert et relu ; corrections faites (caméra aux grilles, bassin, haie ouest), paquet v10 | review | builder-visual | Reste : `esplanade`, `invalides`. iPhone et rendu non vérifiés. `docs/lieux/bourbon.md` |

@@ -256,18 +256,18 @@ describe('arts : traversées (T822)', () => {
     }
   }, 240_000);
 
-  it(`serveur d'avant le niveau ${17} : la porte ouest reste fermée, à pied et en voiture ; au niveau ${17}, elle s'ouvre`, async () => {
-    expect(ZONES_PROTO).toBeGreaterThanOrEqual(17);
+  it(`serveur d'avant le niveau ${18} : la porte ouest reste fermée, à pied et en voiture ; au niveau ${18}, elle s'ouvre`, async () => {
+    expect(ZONES_PROTO).toBeGreaterThanOrEqual(18);
     const P = [...GALERIE, ...ouest.slice(ouest.porte, ouest.porte + 31)];
     try {
-      for (const niveau of [15, 16, 17]) {
+      for (const niveau of [15, 16, 17, 18]) {
         H.niveau = niveau;
         for (const o of [{ pied: true, v: 6, allure: SPRINT.v }, { v: 14 }]) {
           const t = await trajet(enSD(P, o.v), 'galerie', o);
-          expect(t.arrive, `niveau ${niveau}`).toBe(niveau >= 17);
-          expect(t.ouverte !== null, `niveau ${niveau}`).toBe(niveau >= 17);
+          expect(t.arrive, `niveau ${niveau}`).toBe(niveau >= 18);
+          expect(t.ouverte !== null, `niveau ${niveau}`).toBe(niveau >= 18);
           // fermée : on reste devant la porte
-          if (niveau < 17) expect(versPorte(p, ...t.fin)[0]).toBeLessThan(1);
+          if (niveau < 18) expect(versPorte(p, ...t.fin)[0]).toBeLessThan(1);
         }
       }
     } finally { H.niveau = Infinity; }

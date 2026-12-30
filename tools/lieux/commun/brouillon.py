@@ -597,6 +597,7 @@ class Brouillon:
             r2 = np.random.RandomState(9); w = np.asarray(Image.fromarray((r2.rand(max(2, int(Fe.LY / 9)), max(2, int(Fe.LX / 9))) * 255).astype(np.uint8)).resize((Fe.W, Fe.H), Image.BICUBIC), float) / 255
             Fe.rgb *= 1 + ((w - 0.5) * sable)[..., None] * np.array([0.12, 0.15, 0.24])
         ch = L(p.chaussee); pave = L(p.ruban([(r['l'], p.largeur(r) + 3) for r in p.rues if r.get('surface') in ('sett', 'paving_stones', 'cobblestone')])) & ch
+        if 'paves_hors' in self.st: pave &= ~L(p.ruban([(r['l'], p.largeur(r)) for r in p.rues if r.get('name') in self.st['paves_hors']]))      # T789 : les pavés d'une rue s'arrêtent au bord de la chaussée qu'elle rejoint
         if 'paves' in self.st:
             X, Y = self.rl.jeu(Fe.x, Fe.y) if self.rl else (Fe.x, Fe.y); pave = ch & (Y >= self.st['paves'][0]) & (Y <= self.st['paves'][1]) & (np.abs(X) < 15 if self.rl else True)   # T389 : en mètres du jeu, dans l'axe de la porte
         if 'paves_lieu' in self.st: pave = ch & (Fe.y >= self.st['paves_lieu'][0]) & (Fe.y <= self.st['paves_lieu'][1])      # T596 : lieu en biais, en mètres de son repère
@@ -666,11 +667,15 @@ class Brouillon:
         if self.st.get('enrobe_lisse'):                                           # T651 : le grain peint au texel faisait de grandes taches (T388) ; l'usure du profil vient après
             SR.lisser_enrobe(Fe, ch)
             if self.profil: self.profil.user(Fe, ch)
+        if 'accord' in self.st: self.accorder(Fe, ch, util & ~pave, self.st['accord'], (Fe.x - self.s['x']) * self.s['nx'] + (Fe.y - self.s['y']) * self.s['ny'] - 7)      # T789
         if isinstance(self.st.get('repli'), dict) and 'clarte' in self.st['repli']:      # T651 : à la ligne où le sol change de paquet, la clarté de celui du parent ; la sienne 30 m plus loin
             d = Fe.y - self.st['repli']['ligne'] if 'ligne' in self.st['repli'] else (Fe.x - self.s['x']) * self.s['nx'] + (Fe.y - self.s['y']) * self.s['ny'] - 7
-            # T710 : la chaussée et le trottoir chacun à la teinte du voisin (nombre ou [r, v, b]) ; le même facteur pour les deux laissait un trottoir blanc contre le sien
-            k = self.st['repli']; k = np.where(ch[..., None], k['clarte'], k.get('clarte_trottoir', k['clarte']))
-            Fe.rgb[util] *= (1 + (k - 1) * np.clip(1 - d / 30, 0, 1)[..., None])[util]
+            self.accorder(Fe, ch, util, self.st['repli'], d)
+
+    @staticmethod
+    def accorder(Fe, ch, util, k, d):
+        """T710 : la chaussée et le trottoir chacun à la teinte du voisin (nombre ou [r, v, b]), la leur 30 m plus loin ; le même facteur pour les deux laissait un trottoir blanc contre le sien."""
+        k = np.where(ch[..., None], k['clarte'], k.get('clarte_trottoir', k['clarte'])); Fe.rgb[util] *= (1 + (k - 1) * np.clip(1 - d / 30, 0, 1)[..., None])[util]
 
     def seuil(self, Fe):
         """0 à la porte, 1 à 12 m : l'usure et la chaleur propres au lieu n'y font pas de marche avec le sol du voisin."""
@@ -1208,7 +1213,8 @@ class Brouillon:
                 RA.barriere(Repere(B, q['x'] - q['nx'] * 3.45, q['y'] - q['ny'] * 3.45, math.atan2(q['ny'], q['nx']) - math.pi / 2), *self.st.get('barriere', [-g, g]), 0.0); mailles.append(dict(nom='porte', mat='vcFlat', m=B))
         for q in self.st.get('fermees', []):                                      # T822 : la barrière d'une porte dont le lieu n'est pas encore en jeu
             B = ReliefRenvoi(self.O, (1, 1, 1), FC.RENVOI, 0.4); RA.barriere(Repere(B, q['x'], q['y'], math.atan2(q['ny'], q['nx']) - math.pi / 2), *q['barriere'], 0.0); mailles.append(dict(nom='fermee-' + q['nom'], mat='vcFlat', m=B))
-        if 'limite' in self.st: mailles = LM.partager(self.st['limite'], mailles, copies, self.solides, lambda: ReliefRenvoi(self.O, (1, 1, 1), FC.RENVOI, 0.4), self.rl.jeu)      # T625 : ce qui est chez le parent, dans la vue de retour
+        if 'limite' in self.st: mailles = LM.partager(self.st['limite'], mailles, copies, self.solides, lambda: ReliefRenvoi(self.O, (1, 1, 1), FC.RENVOI, 0.4), *([self.rl.jeu] if self.rl else []))      # T625 : ce qui est chez le parent, dans la vue de retour
+        if 'vue' in self.st.get('limite', {}): LM.vue(self, self.st['limite'], mailles, copies, textures, mats)      # T789 : ce que l'autre dessine vraiment
         if 'partage' in self.st: mailles = PQ.partager(self.st['partage'], mailles)      # T822 : la rive du parent, dans la vue de retour
         if 'sol_tenu' in self.st: mailles, a = STN.tenir(self.nom, self.st['sol_tenu'], self.st['fleuve']['rives'], mailles); mats += a      # T822 : le sol qui reste quand le parapet s'ouvre
         if 'parent' in self.fiche['catalogue']: VS.elaguer(nom, mailles); mailles = [e for e in mailles if e['m'].tri()]
