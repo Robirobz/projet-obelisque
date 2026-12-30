@@ -10614,3 +10614,25 @@ Essai `t824-traversees` (15 cas, environ 4 min) et porte fermée de `t822` repri
 Carte du jeu (`carte-plan.ts`) : avec un lieu de plus, « un doigt qui tremble » échouait (place des Pyramides à l'échelle 0,098). Le défaut existait déjà, l'échelle de départ de l'essai le manquait : sur douze échelles de départ, 12 noms changeaient deux fois sans les deux noms d'`orfevres`, 17 avec. Marge pour changer de place portée de 3 (6 depuis un trait) à 8 px : il en reste 0 et 1 (B1398). Essai inchangé.
 
 Essais repris : `t824-eau` (au plus une nappe par vue de voisin, au lieu de deux en tout : `pontneuf` a maintenant deux voisins), `t825-facades` (maisons à l'ouest de la rue de Harlay passées à `pontneuf` : 18 vitrines, 2 voisines). Non lancés : suites de rendu, vitest entier, temps d'image.
+## T931 : rue Tronchet en HD, lot 3 : Kuiten, Cosy, Village Madeleine (30 déc.)
+
+- Recettes `kuiten`, `cosy`, `village` (`tools/lieux/tronchet/pres.py`). Kuiten 4 758 triangles, 94 404 octets ; Cosy 5 863, 146 472 ; Village 5 999, 189 628. Les six paquets HD déjà en ligne ne changent pas.
+- `tronchet` v28 : 1 808 568 octets (1 826 932 sans photos), 53 318 triangles, 23,831 Mio de textures, 39 appels, photos à 42,0 texels/m.
+- Vus et corrigés en jeu : store long resté noir dans la simple, dessous olive des bandeaux de pierre, fente au pied, jour bleu d'un texel en haut des joues. Détail : `devantures-hd.md`, « Rue Tronchet ».
+- La densité de toute la rue était tombée à 37,5 : `serrer` (`annexe.py`) recompresse sans perte et rend les 42,0. Ce lot a pris environ 46 Ko de la marge, il en reste 18 : le lot suivant ne tient pas à 42 texels/m.
+- Autres lieux rejoués de force avec le code commun : maillages et images identiques.
+- `t901` : la fenêtre des faces du devant passe de 0,02 à 0,015 m pour voir les jambages de pierre (plus de faces contrôlées). `t931` : bornes, garnitures, vitrines distinctes, rayures, chaises, joues des neuf adresses.
+- La liste complète des essais a trouvé quatre défauts que `t900`, `t901` et `t931` ne voyaient pas : bouts de joints ouverts (`b1108`, Kuiten et Cosy), un éclat de soleil hors borne sur la pointe d'une suspension (`t743`, Kuiten), arrêt sans rien de dessiné devant Cosy (contrôle du lieu) ; réparés dans les boutiques. `t758` photographiait encore la HD depuis 2 m : il prend le recul de l'outil.
+- Vu en photo de biais, par aucun essai : pierre et acier dans le même plan autour des portes de Kuiten et Cosy (triangles sombres) ; réparé, et tenu par `t931`.
+- Non fait : essais de rendu, temps d'image, vitest entier, iPhone.
+
+## T934 : rue Tronchet, corrections de la relecture de T931 (30 déc.)
+
+- Bandeaux de pierre de Kuiten et Cosy à la clarté des piles, N de KUITEN à trois traits égaux, un seul ton autour du nom dans la simple, bouts des corniches et flanc du voisin de Cosy fermés (`style.flancs`). Détail : `devantures-hd.md`, « Rue Tronchet ».
+- Trouvé en relisant ses propres photos : le flanc du voisin, posé sur le joint, partait avec la devanture simple ; le trou restait donc en HD. `couper` (`pres_paquets.py`) le laisse maintenant au lieu.
+- `velos` de v28 : règle B1049, appliquée à la première reconstruction complète ; prouvé en rebâtissant avec et sans. Même nombre de vélos, un potelet de moins. Rien de restauré.
+- `tronchet` v29 : 1 812 088 octets (1 829 804 sans photos), 53 718 triangles (+400), textures 23,831 Mio et 42,0 texels/m inchangés. Kuiten v2 4 758 triangles, 94 372 octets ; Cosy v2 5 845, 146 216.
+- Annexe `tronchet-vignon` v5 : la reconstruction en retire au sort le grain d'une bande de sol (même géométrie), avec l'ancien code aussi. Fichier déjà en ligne gardé, empreinte recalculée par `fiches.empreinte`.
+- Autres lieux rephotographiés de force, ancien et nouveau code : paquets identiques.
+- Essai `t934` : 8 sur 8 ; les 8 échouent sur les paquets de v28. Celui qui compare les clartés demande numpy : il ne tourne pas sur GitHub.
+- Non fait : essais de rendu, temps d'image, vitest entier, iPhone.

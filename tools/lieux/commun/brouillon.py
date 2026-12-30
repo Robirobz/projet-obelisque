@@ -251,6 +251,7 @@ class Brouillon:
     def immeubles_pierre(self):
         FA, p, rue_ = self.FA, self.p, self.genre == 'rue'; ici_ = (lambda x, y: any(PLN.dans_boite(a, x, y) for a in self.st['aire'])) if 'aire' in self.st else (lambda x, y: p.lire(p.jouable, x, y))
         FA.creux, FA.cadres = self.st.get('creux_baies', 0.27), self.st.get('cadres_rdc', False)      # T783 : profondeur des baies percées (m) ; T785 : encadrements de pierre au rez-de-chaussée, portes cochères plus larges et creuses, pas de baies de bureaux
+        FA.flancs = self.st.get('flancs', False)                                   # T934 : les bouts des devantures en applique et de leurs corniches, fermés
         FA.variantes, FA.sobre, FA.recente = self.st.get('variantes', False), self.st.get('rdc_sobre', False), self.st.get('recente'); FA.rez_plat = FA.poser_rez_plat if FA.sobre == 'retours' else None; self.recents = {k for k, (c, _) in enumerate(p.immeubles) if any(dedans(c, *q) for q in self.st.get('recents', []))}      # T651 : hauts variés, rez-de-chaussée sans boutique inventée, immeubles récents
         axe = (self.s['nx'], self.s['ny']); G = []; plein = lambda x, y, cle='relief_plein': any(a <= x <= c and b <= y <= e for a, b, c, e in self.st.get(cle, []))
         self.cotes, self.fonds_e, self.fonds_p = set(), {}, {}
@@ -826,10 +827,10 @@ class Brouillon:
                 m = next((m for m in self.G_ if m[4] * g < -0.9 and min(m[1], m[3]) < (a + b) / 2 < max(m[1], m[3]) and abs(m[0]) < self.st.get('fronts_large', 16.0) + 4), None)
                 if m is None: continue      # T616 : pas de front droit derrière ce café (pan coupé d'une rue de côté)
                 if self.st.get('sieges'): GAR.GT.terrasse(self, (m[0] + m[2]) / 2, (a + b) / 2, -g, 0.0, b - a, rangs); continue      # T706 : chaises en vrais sièges
-                x = (m[0] + m[2]) / 2; F, s, q = self.boite(math.pi if g < 0 else 0.0)(x, (a + b) / 2); Commerces(F, s, q).terrasse(0.0, 1, -(b - a) / 2 + 0.7, (b - a) / 2 - 0.7, None, rangs); self.pris += [(x - g * 1.4, k, 1.5) for k in np.arange(a, b + 0.1, 1.5)]
+                x = (m[0] + m[2]) / 2; F, s, q = self.boite(math.pi if g < 0 else 0.0)(x, (a + b) / 2); Commerces(F, s, q).terrasse(0.0, 1, -(b - a) / 2 + 0.7, (b - a) / 2 - 0.7, None, rangs, BO.BOUTIQUES[cle]['chaises']); self.pris += [(x - g * 1.4, k, 1.5) for k in np.arange(a, b + 0.1, 1.5)]
         for x, y, nx, ny, l, rangs in self.BO.tables if self.BO else []:
             if self.st.get('sieges'): GAR.GT.terrasse(self, x, y, nx, ny, l, rangs); continue      # T624 : chaises en vrais sièges
-            F, s, q = self.boite(math.atan2(-ny, -nx))(x, y); Commerces(F, s, q).terrasse(0.0, 1, -l / 2 + 0.7, l / 2 - 0.7, None, rangs); self.pris += [(x - ny * k + nx * 1.4, y + nx * k + ny * 1.4, 1.5) for k in np.arange(-l / 2, l / 2 + 0.1, 1.5)]     # T557
+            F, s, q = self.boite(math.atan2(-ny, -nx))(x, y); Commerces(F, s, q).terrasse(0.0, 1, -l / 2 + 0.7, l / 2 - 0.7, None, rangs, self.BO.chaises.get((x, y))); self.pris += [(x - ny * k + nx * 1.4, y + nx * k + ny * 1.4, 1.5) for k in np.arange(-l / 2, l / 2 + 0.1, 1.5)]     # T557
         for x, y, nx, ny, a, b in self.BO.etals if self.BO else []: self.solide(x, y, a, b, 'zone-kiosque', 1.1, -ny, nx); self.prendre(x, y, a)
         n_t = 0; cafes = [PLN.points(t)[0] for t in self.d.get('terrasses_cafe', []) if PLN.points(t)]
         cafes.sort(key=lambda q: p.profondeur(*q)); murs = [g for i, g in enumerate(self.G_) if i not in self.civils] if self.jeu == 'pierre' else []
@@ -1122,6 +1123,7 @@ class Brouillon:
         if 'vitrines' in self.st: boutiques_garnier.calmer(self.BO, *self.st['vitrines'])      # T624
         if self.jeu == 'pierre': self.FA.BO = self.BO                             # un parc n'a pas de maisons
         if self.BO and 'glace' in self.st: self.BO.glace = self.st['glace']
+        if self.BO: self.BO.flancs = self.st.get('flancs', False)                 # T934
         if self.BO and 'fronts_large' in self.st: self.BO.axe_max = self.st['fronts_large'] + 4      # T616 : sur une avenue, les fronts sont à plus de 32 m de l'axe      # T616 : glaces plus hautes sous un rez-de-chaussée haut
         self.BE = BE.Est(ReliefRenvoi(self.O, (1, 1, 1), FC.RENVOI, 0.4), self.O, self.st['commerces_est'], self.EM) if 'commerces_est' in self.st else None; self.commerces = [b for b in (self.BO, self.BE) if b]      # T569
         self.EA = Bassins(self.T if self.jeu == 'parc' else self.F, self.solide)
