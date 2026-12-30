@@ -29,7 +29,10 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 | T821 | Louvre to Notre-Dame (owner, 29 Dec): five chained places, by car along the quay, on foot from the cour Carrée | doing | orchestrator | Rows `rue:` below. `ZONES_PROTO` 21 needed, so closed online until the server is redeployed by hand |
 | T822 | `arts`: quai, pont des Arts | review | builder | v13, porte est ouverte (T824) ; `details-arts.md` |
 | T824 | `pontneuf`: Pont Neuf, place Dauphine | review | builder | v11, niveau 21, corrigé ; reste B1464, iPhone : `lieux/pontneuf.md` ; fluidité (`arts` et `colonnade` aussi) mesurée après la fusion de la PR 394, un défaut donne une PR dédiée (propriétaire, 30 déc.) |
-| T972 | **Devantures de la gare, seconde vague (`pepiniere`, `amsterdam`)** : rues et relevé T770 (`docs/details-havre.md`) | todo | builder-devanture-simple | Reportée par le propriétaire (29 déc.) : seulement une fois B1455 en ligne. Un dessinateur par numéro |
+| T1040 | **Aperçu d'une façade seule en 4 s** (couleurs, lettres, forme), avec poids et règles `t553` du numéro, sans rebâtir le lieu ni lancer le jeu | doing | builder | Mesuré le 30 déc. : 147 min par devanture, dont 6 de dessin ; prototype essayé sur 3 façades |
+| T1041 | Captures et contrôles d'un dessinateur : capture fiable et plus courte, un seul contrôle court du quartier, T722 lit `numeros/` | doing | builder-gameplay | 57 captures sur 200 perdues au délai de 180 s |
+| T1042 | Essai chronométré : une devanture neuve de bout en bout avec T1040 et T1041 ; décide aussi si le cache de construction (125 s → 30 s) vaut ses 220 lignes | todo | builder-devanture-simple | Avant T972 |
+| T972 | **Devantures de la gare, seconde vague (`pepiniere`, `amsterdam`)** : rues et relevé T770 (`docs/details-havre.md`) | todo | builder-devanture-simple | Reportée par le propriétaire (29 déc.) : après T1040 à T1042 (30 déc.). Un dessinateur par numéro |
 | T970 | Compteur de joueurs `/stats` | review | builder | `STATS_CLE` |
 | T823 | `colonnade`: Colonnade, place du Louvre | review | builder | v11, en jeu, relue, corrigée ; reste porte sud ; image et iPhone non mesurés : `docs/lieux/colonnade.md` |
 | T800–T806 | **Grands Boulevards, Opéra to République** (owner, 29 Dec): seven chained places, drafts done; state, order and backlog (B1200–B1218): `docs/lieux/grands-boulevards.md` | doing | | |
