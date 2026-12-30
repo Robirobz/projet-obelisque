@@ -402,12 +402,12 @@ OMBRE_AU_SOL, TON_SOL = 0.55, 0.75                                              
 
 def cuire_sol(B, F, P, q, y):
     """T960 : le sol du voisin passé `y` m de la porte, cuit en couleurs de sommet : sa feuille range la luminance et l'ombre portée (`sol`), et à
-    demi-taille les deux chrominances (`sol-c`, sur les axes `AX`) ; morceaux de 6 m au moins, il ne se voit que de loin et de biais. L'ombre est celle de la feuille,
+    demi-taille les deux chrominances (`sol-c`, sur les axes `AX`) ; morceaux de 12 m au moins, il ne se voit que de loin et de biais. L'ombre est celle de la feuille,
     pas celle que cherche le relief d'ici."""
     T = {t['nom']: t for t in P.doc['tex']}; nom = P.doc['nom'] + '-sol'; A, idx = P.maille(nom); m = Maille({k: v.shape[1] for k, v in A.items()}); m.a = {k: v.reshape(-1).tolist() for k, v in A.items()}; m.idx = idx.tolist(); m = fendre(q, m, y)[1]
     Y, om = np.moveaxis(P.image(T['sol']).astype(float) / 255, 2, 0); c1, c2 = np.moveaxis(P.image(T['sol-c']).astype(float) / 255 - 0.50196, 2, 0); cb, cr = AX[0] * c1 + AX[1] * c2, AX[1] * c1 - AX[0] * c2; cb, cr = (c.repeat(2, 0).repeat(2, 1)[:Y.shape[0], :Y.shape[1]] for c in (cb, cr))
     im = np.clip(np.stack([Y + 1.402 * cr, Y - 0.344136 * cb - 0.714136 * cr, Y + 1.772 * cb], 2), 0, 1); im = np.where(im <= 0.04045, im / 12.92, ((im + 0.055) / 1.055) ** 2.4) * TON_SOL * (1 - OMBRE_AU_SOL * om)[..., None]
-    cuire(B, F, P, 'z-sol', m, q, 6.0, 25, im)
+    cuire(B, F, P, 'z-sol', m, q, 12.0, 12, im)
 
 
 def raccorder(B, mailles, textures, mats, nom, porte, pre, sens, r):
