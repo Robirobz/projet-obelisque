@@ -41,12 +41,12 @@ def images():
 
 
 def salle(F, a, b, z0, portants, lampes):
-    """La salle derrière une baie : fond sombre, portants (centres, en part de la baie) et lampes chaudes. Sans la glace de série : son reflet blanchissait
-    la baie vue de face."""
+    """La salle derrière une baie : fond sombre, portants (centres, en part de la baie) et lampes chaudes."""
     aplat(F, a, b, z0, ZH, -PROF, 'hav013-fond'); F.plat(a, b, -PROF, 0.06, z0, SOL); F.plat(a, b, -PROF, 0.06, ZH, NOIR, False)
     for x, g in ((a, 1), (b, -1)): F.joue(x, -PROF, 0.06, z0, ZH, FOND, g)
     for t in portants: m = a + t * (b - a); F.mur(m - 0.5, m + 0.5, z0 + 0.02, min(z0 + 1.75, ZH - 0.3), -0.5, 'hav013-portant')
     for t in lampes: m = a + t * (b - a); F.mur(m - 0.13, m + 0.13, ZH - 0.56, ZH - 0.3, -0.62, 'hav013-lampe')
+    F.verre(a, b, z0, ZH, 0.0, False, PROF)
 
 
 def mode(F, s0, s1, H):
