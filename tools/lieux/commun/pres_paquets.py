@@ -150,6 +150,11 @@ def couper(nom, fiche, doc, binaire, chemin):
         A = {k: AN.tableau(binaire, o, n, '<f4', 4 * c if pl else 0).reshape(-1, c) for k, (o, n, c) in m['att'].items()}; idx = AN.tableau(binaire, *m['idx'], '<u%d' % size, size if pl else 0).astype(int).reshape(-1, 3)
         bouts, o = [], len(idx) - sum(n for _, n in m.get('coupes', [])); tete = [idx[:o]]
         for c, n in m.get('coupes', []): (tete if c.startswith('pres/') else bouts).append(idx[o:o + n] if c.startswith('pres/') else (c, idx[o:o + n])); o += n
+        for v in (autos[p['cle']] for p in fiche['paquet']['pres'] if p.get('auto') and m['nom'] in regle['entiers']):      # B1484 : la coupe d'une porte voisine emportait un triangle de fond de vitrine, et la simple s'ouvrait sur la rue d'à côté
+            r = pres_auto.pieces(nom, {'v': v})['v']; dedans = lambda i: ((q := pres_auto.au_mur(A['position'][:, :3][i], r))[..., 0] > 0.1).all(1) & (q[..., 0] < r[3] - 0.1).all(1) & (q[..., 1] < 0.1).all(1) & (q[..., 1] > -1.2).all(1) & (q[..., 1].min(1) < -0.3) & (q[..., 2] > 0.1).all(1) & (q[..., 2] < v['zh'] + 0.1).all(1)
+            for k, (c, i) in enumerate(bouts):
+                if len(i) and (w := dedans(i)).any(): tete.append(i[w]); bouts[k] = (c, i[~w])
+        bouts = [x for x in bouts if len(x[1])]
         reste, neuves = [list(f) for f in np.concatenate(tete)], []                 # des faces convexes, remises en triangles à la fin
         for p in fiche['paquet']['pres']:
             a, b = coins(p); t = (b - a) / np.linalg.norm(b - a); n = np.array((p['nx'], p['ny']))

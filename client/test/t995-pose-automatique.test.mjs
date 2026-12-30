@@ -46,7 +46,7 @@ describe('T995 : pose automatique des intérieurs', () => {
   });
   it('B1477 : aucun mur caché, d\'ici ou d\'un voisin, ne traverse une pièce posée ; le voisin le reprend quand le lieu est fermé', async () => {
     // Des segments tirés dans la pièce, de la vitrine au fond et d'un bout à l'autre, contre tout ce que les lieux dessinent encore quand la boutique est montrée.
-    const S = CAS.flatMap(([nom, z, p]) => { const L = 2 * p.demi, h = Math.min(2.95, p.haut) - 0.1, l = []; for (const e of [0.5, 1.4, h - 0.01]) { for (let s = 0.35; s < L - 0.3; s += 0.4) l.push([[s, -0.35, e], [0, -2.35, 0], true]); for (const d of [-0.45, -1, -1.7, -2.4]) l.push([[0.35, d, e], [L - 0.7, 0, 0], false]); } return [{ nom, z, p, L, l }]; });
+    const S = CAS.flatMap(([nom, z, p]) => { const L = 2 * p.demi, l = []; for (const e of [0.5, 1.4, 2.85, 2.93]) { for (let s = 0.35; s < L - 0.3; s += 0.4) l.push([[s, -0.35, e], [0, -2.35, 0], true]); for (const d of [-0.45, -1, -1.7, -2.4]) l.push([[0.35, d, e], [L - 0.7, 0, 0], false]); } return [{ nom, z, p, L, l }]; });
     const croix = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], point = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], moins = (a, b) => a.map((x, i) => x - b[i]), gris = [], rendus = [];
     for (const z of ZONES) {
       if (!fs.existsSync(new URL(`../public/zones/${nomPaquet(z)}`, import.meta.url))) continue;
