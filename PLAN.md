@@ -24,8 +24,8 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 | ID | Task | Status | Owner | Notes |
 |---|---|---|---|---|
 | T821 | Louvre to Notre-Dame (owner, 29 Dec): five chained places, by car along the quay, on foot from the cour Carrée | doing | orchestrator | Rows `rue:` below. `ZONES_PROTO` 17 needed, so closed online until the server is redeployed by hand |
-| T822 | `arts`: quai, pont des Arts | review | builder | v10, relecture corrigée ; `details-arts.md` |
-| T824 | `pontneuf`: quai du Louvre, Pont Neuf, Vert-Galant, place Dauphine | review | builder | v7, hors jeu ; reste raccords : `details-pontneuf.md` |
+| T822 | `arts`: quai, pont des Arts | review | builder | v11, porte est ouverte (T824) ; `details-arts.md` |
+| T824 | `pontneuf`: quai du Louvre, Pont Neuf, Vert-Galant, place Dauphine | review | builder | v8, en jeu ; raccord (i) avec `arts` fait, à relire ; reste (ii), (iii), `orfevres` : `details-pontneuf.md` |
 | T825 | `orfevres`: quai des Orfèvres, Palais, Sainte-Chapelle | review | builder | arbres et vie faits (v7), hors jeu ; reste raccord |
 | T826 | `notredame` | review | builder | v9, hors jeu, reste shops, raccord |
 | T823 | `colonnade`: Colonnade, place du Louvre | review | builder | v11, en jeu, relue, corrigée ; reste porte sud ; image et iPhone non mesurés : `docs/lieux/colonnade.md` |
@@ -52,9 +52,9 @@ One row per street being built, kept by its own branch (owner, 28 Dec). Read eve
 
 | Rue | Branche | Fait | Portes (x ; y) et raccord | Touche aussi |
 |---|---|---|---|---|
-| rue:arts (quai François-Mitterrand, pont des Arts) | `claude/brave-brown-jrwdkw` | en jeu (v7) | `galerie` → `arts` (1110,5 ; -145,7) n (0,994 ; 0,11), voitures ; `arts` → `pontneuf` (1500 ; -63,6) n (0,967 ; 0,254) | `galerie`, `louvre` |
+| rue:arts (quai François-Mitterrand, pont des Arts) | `claude/brave-brown-jrwdkw` | en jeu (v11) | `galerie` → `arts` (1110,5 ; -145,7) n (0,994 ; 0,11), voitures ; `arts` → `pontneuf` (1500 ; -63,6) n (0,9672 ; 0,2541) | `galerie`, `louvre` |
 | rue:colonnade (Colonnade, place du Louvre) | `claude/brave-brown-jrwdkw` | en jeu (v10) | `carree` → `colonnade` (1464,6 ; 53,19) n (0,99305 ; 0,11771), à pied ; `colonnade`, sud vers `pontneuf` (1549,1 ; -36,4) n (0,118 ; -0,993) | `carree` |
-| rue:pontneuf (quai du Louvre, Pont Neuf, Vert-Galant, place Dauphine) | `claude/brave-brown-jrwdkw` | hors jeu | `pontneuf` → `orfevres` (1850 ; -271) n (0,886 ; -0,463) |  |
+| rue:pontneuf (quai du Louvre, Pont Neuf, Vert-Galant, place Dauphine) | `claude/brave-brown-jrwdkw` | en jeu (v8) | `pontneuf` → `orfevres` (1850 ; -271) n (0,886 ; -0,463) | `arts` |
 | rue:orfevres (quai des Orfèvres, Palais, Sainte-Chapelle) | `claude/brave-brown-jrwdkw` | hors jeu | `orfevres` → `notredame` à aligner (2270 ; -360,4 d'un côté, 2262 ; -360,2 de l'autre) |  |
 | rue:notredame (parvis et cathédrale) | `claude/brave-brown-jrwdkw` | hors jeu | voir `rue:orfevres` |  |
 | rue:bourbon, esplanade, invalides | `claude/eloquent-hopper-iaxbkq` | T783 | sud | `rive-loin` |

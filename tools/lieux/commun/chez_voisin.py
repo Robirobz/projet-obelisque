@@ -19,13 +19,15 @@ def dans(boites, P):
     return r
 
 
-def oter(lieux, mailles, solides, aire):
-    """(maillages, solides) sans ce qui est chez `lieux` ; `aire` : celle du brouillon, repère du jeu."""
-    F = fiches.fiches(); B = [b for n in lieux for b in F[n]['catalogue']['aire']]
+def oter(lieux, mailles, solides, aire, parent=None):
+    """(maillages, solides) sans ce qui est chez `lieux` ; `aire` : celle du brouillon, repère du jeu.
+    T824 : une vue qu'un voisin éteint (`loin-<voisin>…`, `repli…` pour le parent) garde ce qu'elle montre chez lui."""
+    F = fiches.fiches()
     u = np.linspace(0, 1, 17); W = np.array([(a, b, 1 - a - b) for a in u for b in u if a + b <= 1 + 1e-9])
     for e in mailles:
         m = e['m']
-        if e.get('modele') or not m.idx or e['nom'] in ['fermee-' + n for n in lieux]: continue      # la barrière qui ferme leur porte est à nous
+        if e.get('modele') or not m.idx or e['nom'] in [k + n for n in lieux for k in ('fermee-', 'porte-')]: continue      # la barrière qui ferme leur porte est à nous
+        nom = e['nom']; B = [b for n in lieux for b in F[n]['catalogue']['aire'] if not (nom.startswith('loin-' + n) or n == parent and nom.startswith('repli'))]
         P = np.asarray(m.a['position'], float).reshape(-1, 3); T = np.asarray(m.idx).reshape(-1, 3); Q = P[T]
         sol = np.stack([Q[:, :, 0], -Q[:, :, 2]], 2)
         chez = dans(B, np.einsum('pk,tkc->tpc', W, sol).reshape(-1, 2)).reshape(len(T), len(W)).any(1)
@@ -33,6 +35,7 @@ def oter(lieux, mailles, solides, aire):
         if len(garde) == len(T): continue
         sert, idx = np.unique(garde, return_inverse=True); m.idx = idx.reshape(-1).tolist()
         for k, v in m.a.items(): m.a[k] = np.asarray(v).reshape(-1, m.attrs[k])[sert].reshape(-1).tolist()
+    B = [b for n in lieux for b in F[n]['catalogue']['aire']]
     mien = lambda s: any(abs((s['x'] - x) * math.cos(math.radians(t[0] if t else 0)) + (s['y'] - y) * math.sin(math.radians(t[0] if t else 0))) <= a
                          and abs((s['y'] - y) * math.cos(math.radians(t[0] if t else 0)) - (s['x'] - x) * math.sin(math.radians(t[0] if t else 0))) <= b for x, y, a, b, *t in aire)
     solides = [s for s in solides if mien(s) or not dans(B, np.array([[s['x'], s['y']]]))[0]]

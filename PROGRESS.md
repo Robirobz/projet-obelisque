@@ -10594,3 +10594,11 @@ Demande : « améliore les graphismes de la fête foraine, que ça ressemble à 
 - Coût : 1 970 triangles pour les deux (12 078 -> 14 048 avant l'arrivée de la gardienne et de la chaisière), aucun appel de plus dans le maillage commun ; page 4 761 229 -> 4 772 415 octets, 2 417 661 -> 2 421 603 compressée.
 - Vus en rendu logiciel avec le paquet : gestes à 3 m, 12 m, conduite réelle à la caméra du jeu, jour et nuit.
 - Non fait : essais de rendu, temps d'image, vitest entier, iPhone, écoute des sons.
+
+## T824 : `arts` – `pontneuf`, raccord (i), géométrie et budgets (30 décembre)
+
+- Porte unique (1500 ; -63,6), n (0,9672 ; 0,2541), en voiture, niveau 17 : 0,967 et 0,254 sont refusés, la normale doit être de norme 1 à 1e-4 près. Barrière 1,2 m après la porte. `pontneuf` sort de `HORS_JEU`, `style.fermees` devient `enfant: 1`. Le niveau 17 est celui d'`arts`, pas encore déployé.
+- `partage` en liste : ligne commune, vues `loin-pontneuf*` et `repli*`. `chez_voisin.oter` ôtait aussi des morceaux de ces vues dans l'aire du voisin (mur de bout, tablier de la passerelle) : corrigé pour tous.
+- Paquets, avant puis après : `arts` v10 -> v11, 44 962 -> 46 847 triangles, 35 -> 37 appels, 1044084 -> 1040524 octets ; `pontneuf` v7 -> v8, 50 949 -> 53 973 triangles, 28 -> 31 appels, 1 232 308 -> 1261412 octets. Au pire à deux lieux chargés, sur les vues de `npm run raccord` : 117 appels, 219 352 triangles (118 et 222 772 à la mesure d'avant).
+- Essais : `t822` traverse la porte dans les deux sens (en sprint, à 8 et 14 m/s), s'arrête à la barrière tant que le paquet manque, et demande la barrière éteinte une fois passé ; `t824-eau` accepte une seconde nappe seulement dans une vue du voisin ; `t824-facades` compare `uEchSol` à ce que demande chaque fiche (`paquet.style.grain_vrai`), sans nommer de lieu.
+- Non fait : temps d'image, suites de rendu, vitest entier, iPhone.

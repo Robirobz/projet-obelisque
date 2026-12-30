@@ -41,6 +41,7 @@ import boutiques_garnier  # noqa: F401  (T622 : ses lignes entrent dans `BOUTIQU
 import garnier as GAR
 import limite as LM
 import partage_quai as PQ
+import vue_lointaine as VL
 import sol_tenu as STN
 import garnier_tour as GT
 import gare as GA
@@ -1205,9 +1206,10 @@ class Brouillon:
                 q = self.fiche['catalogue']; B = ReliefRenvoi(self.O, (1, 1, 1), FC.RENVOI, 0.4); g = self.s['gorge']
                 RA.barriere(Repere(B, q['x'] - q['nx'] * 3.45, q['y'] - q['ny'] * 3.45, math.atan2(q['ny'], q['nx']) - math.pi / 2), *self.st.get('barriere', [-g, g]), 0.0); mailles.append(dict(nom='porte', mat='vcFlat', m=B))
         for q in self.st.get('fermees', []):                                      # T822 : la barrière d'une porte dont le lieu n'est pas encore en jeu
-            B = ReliefRenvoi(self.O, (1, 1, 1), FC.RENVOI, 0.4); RA.barriere(Repere(B, q['x'], q['y'], math.atan2(q['ny'], q['nx']) - math.pi / 2), *q['barriere'], 0.0); mailles.append(dict(nom='fermee-' + q['nom'], mat='vcFlat', m=B))
+            B = ReliefRenvoi(self.O, (1, 1, 1), FC.RENVOI, 0.4); RA.barriere(Repere(B, q['x'], q['y'], math.atan2(q['ny'], q['nx']) - math.pi / 2), *q['barriere'], 0.0); mailles.append(dict(nom=('porte-' if q.get('enfant') else 'fermee-') + q['nom'], mat='vcFlat', m=B))
         if 'limite' in self.st: mailles = LM.partager(self.st['limite'], mailles, copies, self.solides, lambda: ReliefRenvoi(self.O, (1, 1, 1), FC.RENVOI, 0.4), self.rl.jeu)      # T625 : ce qui est chez le parent, dans la vue de retour
-        if 'partage' in self.st: mailles = PQ.partager(self.st['partage'], mailles)      # T822 : la rive du parent, dans la vue de retour
+        for l in [self.st['partage']] if isinstance(self.st.get('partage'), dict) else self.st.get('partage', []): mailles = PQ.partager(l, mailles)      # T822 : la rive du parent, dans la vue de retour ; T824 : celle de l'enfant aussi
+        for v in self.st.get('arbres_voisin', []): copies.append(VL.arbres_loin(v['nom'], 'arbres-pres', v['pre'] + '-arbres', v['boite']))      # T824
         if 'sol_tenu' in self.st: mailles, a = STN.tenir(self.nom, self.st['sol_tenu'], self.st['fleuve']['rives'], mailles); mats += a      # T822 : le sol qui reste quand le parapet s'ouvre
         if 'parent' in self.fiche['catalogue']: VS.elaguer(nom, mailles); mailles = [e for e in mailles if e['m'].tri()]
         for e in mailles:
@@ -1228,7 +1230,7 @@ class Brouillon:
             j = self.rl.jeu; aire = [self.rl.boite(b) for b in aire]; trottoirs = [[[round(v, 2) for v in j(*q)] for q in t] for t in trottoirs]; self.solides = [self.rl.solide(s) for s in self.solides]
             vie['garees'] = [[*(round(v, 2) for v in j(x, y)), round(h + self.rl.a, 4), *q] for x, y, h, *q in vie['garees']]; vie['mobilier'] = [[g, *(round(v, 2) for v in j(x, y)), round(h + self.rl.a, 2), *q] for g, x, y, h, *q in vie['mobilier']]
             vie['velos'] = [[*(round(v, 2) for v in j(x, y)), round(h + self.rl.a, 2)] for x, y, h in vie['velos']]
-        if 'chez_voisin' in self.st: mailles, self.solides = CV.oter(self.st['chez_voisin'], mailles, self.solides, aire)      # T821
+        if 'chez_voisin' in self.st: mailles, self.solides = CV.oter(self.st['chez_voisin'], mailles, self.solides, aire, self.fiche['catalogue'].get('parent'))      # T821
         self.catalogue(aire)
         comptes = {'jeu': self.jeu, 'rangees': len(self.rangs), 'arbres': len(self.troncs), 'mobilier': len(self.mobilier), 'solides': len(self.solides), 'passages': len(self.passages)}
         return {'aire': aire, 'solides': self.solides, 'trottoirs': trottoirs}, vie, mailles, textures, mats, comptes, copies

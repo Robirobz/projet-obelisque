@@ -3,6 +3,7 @@ parapets, quais bas, escaliers, pont à arcs métalliques, volumes bâtis nus et
 (`eau-bassin` recolorée), la pierre des quais (`t111-quai`, qui trace ses joints toute seule sur la pierre claire), le relief et le mobilier du brouillon (`vcFlat`,
 versés dans ses propres blocs : aucun appel de plus). Tout est écrit dans le repère droit du lieu ; `remettre` le tourne ensuite, et les ombres avec.
 Profil commun aux quais de la rive droite (`facade_quais.py`) : eau -6,5, quai bas -5,15, tablette du parapet 1,14 (supposés, docs/details-arts.md)."""
+import importlib
 import math
 
 import numpy as np
@@ -214,11 +215,14 @@ class Fleuve:
     def rangee(self, g):
         """Une rangée d'immeubles nus derrière la ligne `ligne` (bâti à sa droite) : largeurs et hauteurs tirées une fois pour toutes."""
         L = g['ligne']; larg, (h0, h1), prof = g.get('large', 17.0), g['egout'], g.get('prof', 12.0)
+        # T824, `pignons` : aux deux bouts, `vers` ôtait le mur de côté et le comble restait en l'air, vu de biais
+        def flanc(a, b, K):
+            l = math.dist(a, b); return dict(vers=g['vers'] + [[k * (b[0] - a[0]) / l, k * (b[1] - a[1]) / l] for k in K], cotes={**g.get('cotes', {}), **{'1' if k > 0 else '3': 'pignon' for k in K}}) if K and g.get('pignons') else {}
         for a, b in zip(L, L[1:]):
             l = math.dist(a, b); n = max(1, round(l / larg)); u = ((b[0] - a[0]) / l, (b[1] - a[1]) / l); s = (u[1], -u[0])
             for i in range(n):
                 p, q = melange(a, b, i / n), melange(a, b, (i + 1) / n); k = hasard(*p); t = teinte(g.get('teinte', (214, 203, 180)), 0.9 + 0.14 * hasard(p[1], p[0]))
-                self.masse({**g, 'poly': [p, q, (q[0] + s[0] * prof, q[1] + s[1] * prof), (p[0] + s[0] * prof, p[1] + s[1] * prof)], 'egout': h0 + (h1 - h0) * k, 'teinte': t, **({'comble': g['combles'][int(hasard(p[1], i) * len(g['combles']))]} if 'combles' in g else {}), **({'cotes': {**g['cotes'], **({'3': g['bouts']} if a is L[0] and not i else {}), **({'1': g['bouts']} if b is L[-1] and i == n - 1 else {})}} if 'bouts' in g else {})})
+                self.masse({**g, 'poly': [p, q, (q[0] + s[0] * prof, q[1] + s[1] * prof), (p[0] + s[0] * prof, p[1] + s[1] * prof)], 'egout': h0 + (h1 - h0) * k, 'teinte': t, **({'comble': g['combles'][int(hasard(p[1], i) * len(g['combles']))]} if 'combles' in g else {}), **flanc(a, b, [-1] * (a is L[0] and not i) + [1] * (b is L[-1] and i == n - 1)), **({'cotes': {**g['cotes'], **({'3': g['bouts']} if a is L[0] and not i else {}), **({'1': g['bouts']} if b is L[-1] and i == n - 1 else {})}} if 'bouts' in g else {})})
 
     def dome(self, g):
         """Tambour, coupole et lanternon à seize pans."""
@@ -227,6 +231,22 @@ class Fleuve:
         for i in range(16): a = math.pi * (i + 0.5) / 8; R = Repere(M, x, y, a); R.plan([(r + 0.05, -0.9, z0 + 2), (r + 0.05, 0.9, z0 + 2), (r + 0.05, 0.9, z1 - 2), (r + 0.05, -0.9, z1 - 2)], BAIE, (1, 0, 0))
         for i in range(5): a, b = math.pi / 2 * i / 5.6, math.pi / 2 * (i + 1) / 5.6; M.prisme(x, y, r * math.cos(a), r * math.cos(b), z1 + h * math.sin(a), z1 + h * math.sin(b), 16, ARDOISE)
         zt = z1 + h * math.sin(math.pi / 2 * 5 / 5.6); M.prisme(x, y, 1.7, 1.7, zt - 0.5, zt + 3.4, 8, t); M.prisme(x, y, 1.9, 0.0, zt + 3.4, zt + 6.5, 8, ARDOISE)
+
+    def passerelle(self, g):
+        """T824 : la passerelle des Arts vue du pont voisin : tablier de bois, sept arcs d'acier minces, piles, garde-corps en deux traits et ses montants.
+        Vu à plus de 300 m, à contre-jour : acier sombre, rive et arcs un peu grossis, sinon ils tombent sous le pixel."""
+        ACIER = (52, 54, 52)
+        A, E = self.l(g['axe'][0]), self.l(g['axe'][1]); L = math.dist(A, E); R = Repere(self.B.V, *A, math.atan2(E[1] - A[1], E[0] - A[0])); W = g['large'] / 2; (t0, t1), n = g['arcs'], g['travees']; w = (t1 - t0) / n
+        R.plan([(0, -W, SLAB_H), (L, -W, SLAB_H), (L, W, SLAB_H), (0, W, SLAB_H)], (172, 144, 112), (0, 0, 1)); R.plan([(0, -W, -0.4), (L, -W, -0.4), (L, W, -0.4), (0, W, -0.4)], SOUS, (0, 0, -1))
+        for i in range(n + 1): t = t0 + w * i; R.bloc(t - 0.9, -W - 0.4, t + 0.9, W + 0.4, EAU - 0.4, -3.6, PIERRE, 'hsnoe')
+        for k in (-1, 1):
+            f = lambda a, b, za, zb, h, c: R.plan([(a, k * W, za), (b, k * W, zb), (b, k * W, zb + h), (a, k * W, za + h)], c, (0, k, 0))
+            f(0, L, -0.75, -0.75, 0.75 + SLAB_H, ACIER); f(0, L, 0.94, 0.94, 0.16, BRONZE); f(0, L, 0.3, 0.3, 0.06, BRONZE)
+            for i in range(round(L / 6) + 1): t = min(L - 0.06, i * 6.0); f(t, t + 0.06, SLAB_H, SLAB_H, 1.0, BRONZE)
+            for i in range(n):
+                z = lambda s: -3.7 + 3.0 * (1 - (2 * s - 1) ** 2)
+                for j in range(6): f(t0 + w * (i + j / 6), t0 + w * (i + (j + 1) / 6), z(j / 6), z((j + 1) / 6), 0.65, ACIER)
+                for j in (1, 7): t = t0 + w * (i + j / 8); f(t - 0.15, t + 0.15, z(j / 8), z(j / 8), -0.4 - z(j / 8), ACIER)
 
     def grille(self, g):
         """Grille de fer sur un bahut de pierre."""
@@ -374,8 +394,9 @@ class Fleuve:
         for g in c.get('masses', []): self.masse(g)
         for g in c.get('rangees', []): self.rangee(g)
         for g in c.get('domes', []): self.dome(g)
-        for g in c.get('grilles', []): self.grille(g)
+        for g in c.get('grilles', []): importlib.import_module('facade_seine').grille(self.B, [l(p) for p in g['ligne']], 2.7, 0.75, 0.42) if g.get('infante') else self.grille(g)
         for g in c.get('ponts', []): self.pont(g)
+        for g in c.get('passerelles_loin', []): self.passerelle(g)
         if 'cite' in c: self.cite = PC.Cite(self); self.cite.dessiner(c['cite'])          # T825
         for g in c.get('ponts_loin', []):
             (xa, ya), (xb, yb) = g['axe']; L = math.dist(g['axe'][0], g['axe'][1]); d = ((xb - xa) / L, (yb - ya) / L); axe = lambda t, u: l((xa + d[0] * t - d[1] * -u, ya + d[1] * t + d[0] * -u)); n = g['arches']; w = L / n

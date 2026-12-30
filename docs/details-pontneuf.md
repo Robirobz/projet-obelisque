@@ -3,7 +3,7 @@
 Quai du Louvre après le pont des Arts, Pont Neuf, statue d'Henri IV, square du Vert-Galant, place Dauphine. `horsJeu` ; étapes 1 (volumes, lumière, sol), 2 (façades, grain des pavés) et 3 (pont et statue de près) faites, vues sur six vues. Coordonnées du jeu (obélisque, x est, y nord, tourné de 25,8°). Sauf mention, mesuré sur OSM (29 déc. 2026) à environ 1 m ; **supposé** = de mémoire ou estimé.
 
 ## Portes et aire
-- Ouest, vers `arts` : (1500, -63), normale (0,968 ; 0,250), chaussée du quai du Louvre (bordures y -74,6 et -50,4 à x 1500).
+- Ouest, vers `arts` : (1500, -63,6), normale (0,9672 ; 0,2541), en voiture, niveau 17, chaussée du quai du Louvre (bordures y -74,6 et -50,4 à x 1500).
 - Est, vers `orfevres` : (1850, -271), normale (0,886 ; -0,463), quai des Orfèvres (bordures y -274,8 et -264,9, façades -262,7, parapet -278,7). L'aire s'arrête vers x 1858. Pas encore posée dans la fiche : `catalogue` n'a que la porte d'entrée.
 - Cadre x 1490 à 1880, y -330 à -10 (390 × 320 m) ; praticable en bandes étroites.
 
@@ -38,7 +38,7 @@ Choix par défaut de l'orchestrateur, non décisions du propriétaire : ne pas d
 - **Eau** : `z-seine`, dessinée par le jeu avec la Seine de la place (`docs/lieux/fiche.md`, « L'eau »).
 - **Budget (v3)** : 31 822 triangles au pire, 16 appels, 4,3 Mio de textures.
 - **Faible à l'image** : quai nu et bout de l'île vide, repris à l'étape 4.
-- **Reste** : vraies devantures (54 clefs sur 58, ci-dessous), les deux raccords. Au raccord : l'horizon double celui d'`arts` (Louvre, Institut) ; la passerelle des Arts n'est pas dessinée d'ici ; la porte est s'écrit dans la fiche d'`orfevres`.
+- **Reste** : vraies devantures (54 clefs sur 58, ci-dessous), les deux raccords. Au raccord : la porte est s'écrit dans la fiche d'`orfevres`.
 
 ## Étape 2, les façades (29 déc., paquet v4)
 - **Dessiné** (`commun/facade_dauphine.py`) : les deux pavillons d'entrée (brique orangée, chaînes et encadrements de pierre, arcades, comble d'ardoise à lucarnes), puis les maisons de la place, de sa rue et des quais : 54 fronts, 16 modèles, 7 familles de mur. Deux voisines n'ont jamais le même modèle, ni à la fois le même mur et la même croisée. Baies en retrait vrai de 0,38 m, encadrements en saillie de 0,07 m, volets, corniches, rez-de-chaussée ouverts. L'autre rive n'a qu'une peinture variée.
@@ -76,6 +76,14 @@ Choix par défaut de l'orchestrateur, non décisions du propriétaire : ne pas d
 - **Budget (v7)** : 50 949 triangles au pire (50 771 en v6), 28 appels (27), 15,5 Mio de textures (12,3), 1 232 308 octets (1 170 296).
 - **À confirmer** : le numéro de Raphaël Bedos (OpenStreetMap n'en donne pas : déduit de sa place) ; la partie à deux arcs du 19 (`dauphine-27`), peut-être au 17 ; la position du 15 dans la rangée ; le bas du côté sud du 13, caché par un échafaudage sur les photos.
 - **Faible à l'image** : le nom du store de gauche du 19 se lit du trottoir d'en face ; un peu plus loin (1819,8 ; -218,6), il se devine seulement.
+
+## Raccord (i) avec `arts` (30 déc., paquet v8, en jeu)
+- **Ligne commune** [1514,6 ; -74] à [1553 ; -300] : chacun dessine son côté, l'autre est dans une vue (`repli*` ici, `loin-pontneuf*` chez `arts`), éteinte quand le voisin est montré. Une nappe de Seine par côté, même matière, même niveau.
+- **Louvre, Institut, Monnaie** vus d'ici : leurs masses à l'emprise de celles d'`arts`, à la place des blocs de l'horizon. **Passerelle des Arts** : tablier, sept arcs, piles (`passerelles_loin`), à 320 m du terre-plein ; rive et arcs grossis et sombres, sinon ils passent sous le pixel. Elle reste petite à l'écran.
+- **Toit qui flottait** vu de (1753 ; -130) cap 40 : une file de maisons de la rive droite sans mur de bout, dont on voyait le comble par derrière ; `pignons` les ferme.
+- **Portes à venir, rien posé devant** : `orfevres`, et la porte sud de `colonnade` (x 1517 à 1558). `colonnade` a déjà `carree` pour parent : passer par `liens`.
+- **Faible à l'image** : la chaussée passe du pavé à l'enrobé d'un coup, à l'est de la porte ; une ligne fine de la barrière qui s'enfonce se voit sur les captures à la porte (éteinte une fois passé, `t822.test.mjs`) ; pignons nus.
+- **Budget** : 53 973 triangles au pire, 31 appels.
 
 ## Sources
 - **W** : Wikipédia en français, « Pont Neuf », « Place Dauphine » et « Square du Vert-Galant » (lues le 29 déc. 2026, faits seulement).

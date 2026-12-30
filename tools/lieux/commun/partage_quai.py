@@ -9,7 +9,9 @@ le moteur lit ses deux rives (T824, `client/src/zones/rives.ts`) ;
 `murs` : la fin du nom de ses murs au soleil (`-murs`) ;
 `entiers` [débuts de matériau] : jamais coupés ;
 `eau` { matériau : celui de la vue } : l'eau de la vue prend la Seine de la place, dont les rives sont celles des quais du Louvre ;
-`plat` { matériau : couleur, ou null si le maillage en porte } : versé dans les volumes de la vue, un appel de moins }. Les deux fiches disent les mêmes lignes."""
+`plat` { matériau : couleur, ou null si le maillage en porte } : versé dans les volumes de la vue, un appel de moins ;
+`sans` [débuts de matériau] : ce qui est de l'autre côté n'est pas gardé (T824) }. Les deux fiches disent les mêmes lignes. Une liste de partages : un par voisin."""
+import re
 import math
 
 from repere import RepereLieu
@@ -49,9 +51,10 @@ def partager(l, mailles):
         else: r, retour = droite(e['mat']); retour.maille(e['m']); ouest, est = trancher(e['m'], 'x', 0.0); r.maille(ouest); r.maille(est)
         moi, lui = (est, ouest) if l['cote'] > 0 else (ouest, est)
         if moi.tri(): ici.append(dict(e, m=moi))
-        if not lui.tri(): continue
-        if e['mat'] in l.get('plat', {}):
-            c = l['plat'][e['mat']]; k = lui.n(); A = {'position': 3, 'normal': 3, 'color': 3}; q = Maille(A); q.idx = lui.idx
+        if not lui.tri() or e['mat'].startswith(tuple(l.get('sans', ['-']))): continue
+        base = re.sub(r'-\d\d$', '', e['mat'])
+        if base in l.get('plat', {}):
+            c = l['plat'][base]; k = lui.n(); A = {'position': 3, 'normal': 3, 'color': 3}; q = Maille(A); q.idx = lui.idx
             q.a = {'position': lui.a['position'], 'normal': lui.a['normal'], 'color': [*lin(c)] * k if c else lui.a['color']}; lui, e = q, dict(e, mat='vcFlat')
         e = dict(e, mat=l.get('eau', {}).get(e['mat'], e['mat']))
         n = l['pre'] + (SUITE.get(e['mat'], '-' + e['mat'][2:]) or l.get('murs', ''))
