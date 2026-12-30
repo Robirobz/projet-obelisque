@@ -10229,6 +10229,23 @@ Demande : « améliore les graphismes de la fête foraine, que ça ressemble à 
 - **Page** : 4721884 → 4788255 octets, même base.
 - **Test** : `test/foire-dessin.test.ts`. Il a trouvé des poteaux de gare, des rochers et la gueule sans solide, et le crâne et les tours qui dépassaient dans le tunnel noir.
 - **Non mesuré** : temps d'image, iPhone. Suites de rendu non lancées.
+## T901 : rue Tronchet en HD, Centrale d'Optique, Pierre Cuvex, Caramel, et relecture de T900 (30 déc.)
+
+- 5 541, 5 894 et 5 328 triangles ; 62 180, 181 988 et 135 372 octets. Lieu v27 : 55 357 triangles au pire, 39 appels, 23,83 Mio, 1 804 512 octets (v26 : 1 823 768).
+- Relecture : corniches fermées (B1325), `simple_pres.py` de nouveau sans effet sur `havre`, `vignon`, `malesherbes`, `amsterdam` (rejoués, identiques), appuis et plafonds de la simple, carrés sombres (B1323). Trou d'un pixel des simples, plus ancien : B1324.
+- Fausses pistes : les nuages (deux photos à des instants différents, pas un défaut) ; la normale des plafonds (`vcFlat` recalcule la sienne : seule la matière compte).
+- `avant-photos.zon` passe de 436 731 à 1 042 146 octets (dépôt seul, jamais téléchargé) : il garde les feuilles qui cèdent.
+- Essai `t901`, 22 cas. Contre-preuves : paquets de T900, les trois cas du jour rouges ; lieu v26, les six cas du plafond et celui de l'effacement rouges.
+- Non faits : tests de rendu, temps d'image, ΔE simple / HD, vitest entier (GitHub), iPhone.
+
+### T901, correction : CI rouge de la PR #376 et relecture (30 déc.)
+
+- **t383, t389** (faîte, y 824) : fausse alerte. Murs identiques de v25 à v27, mais 288 rangées ôtées de `facade` ; l'essai écartait les lucarnes par leur rangée dans une feuille de 2048. Il reconvertit (`rangee`, `raccord.mjs`).
+- **t451** : feuille raccourcie exprès. L'attente compte les rangées ôtées, seuil d'octets inchangé. 1604 des 1760 rangées gardées, comparées avant / après : écart moyen 1,29 sur 255, 99e centile 5, finesse 9,33 → 9,28 ; pas de perte vue.
+- **t384** (y 707,8) : la salle de Caramel tourne sa normale d'éclairage vers l'ombre (B1087) ; l'essai lit maintenant le sens de tracé du triangle.
+- **t743 caramel** (0,167) : référence de l'essai trop grossière en vue rasante (0,296 au lieu de 0,412), rendue exacte. Restait 2,8 % d'écart, **vrai défaut du jeu** : `figerDedans` rangeait les matières par rugosité au 1/32. Rugosité exacte : 0 à 3 matières de plus par adresse.
+- **Relecture** : drapeau de Cuvex, dessous des stores, appuis, fente au pied corrigés dans `simple_pres.py` (`devantures-hd.md`, « Rue Tronchet »). Le nouvel essai a trouvé la fente encore ouverte chez Caramel et Cuvex (coins relus trop tôt), corrigée aussi. Lieu v27 : 53 481 triangles, 1 805 356 octets, 23,831 Mio.
+- Non faits : tests de rendu, temps d'image, vitest entier (GitHub), iPhone.
 
 ## T867b, T868b : l'allure de la dame du banc et du bouquiniste (30 déc.)
 
