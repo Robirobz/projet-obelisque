@@ -1,4 +1,4 @@
-"""T992 : l'intérieur standard du métier posé tout seul derrière une devanture simple (docs/lieux/devantures-hd.md, « Pose automatique »).
+"""T995 : l'intérieur standard du métier posé tout seul derrière une devanture simple (docs/lieux/devantures-hd.md, « Pose automatique »).
 
   python3 tools/lieux/commun/pres_auto.py <lieu>                  # relève le lieu et dit ce qu'il ferait de chaque boutique ; n'ajoute rien
   python3 tools/lieux/commun/pres_auto.py <lieu> --poser [clé …]  # inscrit ces boutiques (ou toutes les possibles) dans la fiche, `auto`
@@ -135,14 +135,15 @@ class Plan:
         return all([self.met(n, s + ds * self.sens, d0 + d, z0 + dz, a * self.sens) for n, ds, d, dz, a in g])
     def vitrines(self, groupes, z, part, jeu=0.16, marge=0.12):
         """Chaque baie reçoit des groupes à tour de rôle, à intervalles égaux ; `part` : ce que les vitrines peuvent prendre du compte de triangles, les lourds cèdent aux légers ensuite."""
-        fin = self.reste * (1 - part); k = self.v * 2; poids = lambda g: sum(self.tri[q[0]] for q in g[1]); long = sum(b - a for a, b in self.baies)
-        vus = []                                                                 # un mannequin ne revient qu'une fois tous les autres sortis : deux fois le même dans une vitrine se voit
+        fin = self.reste * (1 - part); M = [k for k, g in enumerate(groupes) if any(q[0][:5] in ('manne', 'buste') for q in g[1])] or range(len(groupes)); k = M[self.v % len(M)]; poids = lambda g: sum(self.tri[q[0]] for q in g[1]); long = sum(b - a for a, b in self.baies)
+        vus, noms, debout = [], [], lambda g: [q[0] for q in g[1] if q[0][:5] in ('manne', 'buste')]
+        # Un mannequin ne revient qu'une fois tous les autres sortis (deux fois le même dans une vitrine se voit), et un objet bas suit un objet debout.
         for a, b in self.baies:
             place, l, lim = b - a - 2 * marge, [], (self.reste - fin) * (b - a) / long; long -= b - a
             while True:
                 tient = [g for g in groupes[k % len(groupes):] + groupes[:k % len(groupes)] if g[0] + jeu * (len(l) > 0) <= place and poids(g) <= lim and g not in l[-2:]]
                 if not tient: break
-                g = min(tient, key=vus.count); vus.append(g); place -= g[0] + jeu * (len(l) > 0); lim -= poids(g); l.append(g); k = groupes.index(g) + 1
+                g = min(tient, key=lambda g: (bool(debout(g)) == bool(vus and debout(vus[-1])), max([noms.count(n) for n in debout(g)], default=0), vus.count(g))); vus.append(g); noms += debout(g); place -= g[0] + jeu * (len(l) > 0); lim -= poids(g); l.append(g); k = groupes.index(g) + 1
             e = place / (len(l) + 1); s = a + marge + e
             for w, g in l[::self.sens]: self.groupe(g, s + w / 2, z); s += w + jeu + e
     def libres(self, pris, bord=0.12):

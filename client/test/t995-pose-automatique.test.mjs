@@ -1,4 +1,4 @@
-// T992 (docs/lieux/devantures-hd.md, « Pose automatique ») : l'intérieur du métier posé tout seul derrière une devanture simple. Les faites à la main et les intérieurs à part
+// T995 (docs/lieux/devantures-hd.md, « Pose automatique ») : l'intérieur du métier posé tout seul derrière une devanture simple. Les faites à la main et les intérieurs à part
 // ne bougent jamais, le lieu garde sa feuille et ses photos, et le paquet reste léger.
 import { execFileSync, spawnSync } from 'node:child_process';
 import fs from 'node:fs';
@@ -14,7 +14,7 @@ const VERS = [-0.793, 0.507, 0.336], versSoleil = p => p.nx * VERS[0] - p.ny * V
 const LIEUX = ZONES.filter(z => autos(z.nom).size), CAS = LIEUX.flatMap(z => fichePres(z.nom).filter(p => p.auto).map(p => [`${z.nom} ${p.cle}`, z, p]));
 const vers = (p, x, y) => [(y - p.y) * p.nx - (x - p.x) * p.ny, (x - p.x) * p.nx + (y - p.y) * p.ny];
 
-describe('T992 : pose automatique des intérieurs', () => {
+describe('T995 : pose automatique des intérieurs', () => {
   it('au moins trois boutiques posées toutes seules, de deux métiers', () => { expect(CAS.length).toBeGreaterThanOrEqual(3); expect(new Set(CAS.map(c => c[2].metier)).size).toBeGreaterThanOrEqual(2); });
   it('aucune ne prend la place d\'une devanture faite à la main, ni ne se dit à part', () => {
     for (const [nom, z, p] of CAS) {

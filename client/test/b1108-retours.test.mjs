@@ -16,7 +16,7 @@ describe('B1108 : les bouts des devantures proches entrent dans la pierre', () =
     const lieu = await lire(z), dehors = locaux((await lire(paquetPres(z.nom, p))).mailles[0], p), trous = []; let vus = 0;
     const proches = lieu.mailles.filter(m => !/loin|repli|verre/.test(m.nom)).flatMap(m => locaux(m, p, m.idx.length - 3 * (m.coupes ?? []).reduce((n, [cle, k]) => n + (cle === `pres/${p.cle}` ? k : 0), 0)))
       .filter(T => T.some(q => Math.abs(q[0]) < p.demi + 1) && T.some(q => Math.abs(q[1]) < 0.3));
-    if (autos(z.nom).has(p.cle)) dehors.push(...proches);       // T992 : posée toute seule, elle garde les retours de la devanture simple, qui restent avec elle
+    if (autos(z.nom).has(p.cle)) dehors.push(...proches);       // T995 : posée toute seule, elle garde les retours de la devanture simple, qui restent avec elle
     for (const cote of [-1, 1]) {
       const bout = dehors.filter(T => T.every(q => Math.abs(q[0] - cote * p.demi) < 0.03));    // 3 cm : les bossages de Théma sont en retrait de 1 cm ; leurs joints, hauts de 2 cm, ne comptent pas pour un trou
       for (let h = 0.3; h < 3.2; h += 0.1) {

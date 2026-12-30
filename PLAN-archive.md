@@ -1820,6 +1820,12 @@ les notes ci-dessous disent l'état de chacun avant la réunion.
 | ID | Task | Status | Owner | Notes |
 |---|---|---|---|---|
 | T743 | HD trade fronts in the shade: unlit inside, light baked on arrival (not the identical picture: `devantures-hd.md`). Owner sees no difference (29 Dec). Frame time ×0.86 (one shop full screen), ×0.96 (10 m). Fresh-eyes review 29 Dec, its test and doc gaps closed. Not seen on iPhone | done | builder-devanture | T737; `devantures-hd.md` |
+## Backlog fermé le 30 déc. (T991)
+
+| ID | Sujet | État |
+|---|---|---|
+| B1451 | (T971) `tronchet`, six older west HD shops (Madeleine, Croizel, Jamais, Centrale, Kuiten, Cosy): lacquer still takes the full sun on its sides; put `a_lombre`, compare | done (T991) : posé sur les six ; Kuiten et Cosy n'avaient rien au soleil |
+
 ## Backlog fermé le 29 déc. (tri du plan, accord du propriétaire)
 
 Raison, puis ancien texte.

@@ -139,7 +139,7 @@ def ampoules(L, pas=0.5):
 
 
 def partage(b, s0, s1, H, glace):
-    """Où sont les piles, la porte et les glaces d'une boutique (T992 : lu aussi par `pres_auto.py`) : haut des glaces, hauteur et haut du bandeau, avancée des
+    """Où sont les piles, la porte et les glaces d'une boutique (T995 : lu aussi par `pres_auto.py`) : haut des glaces, hauteur et haut du bandeau, avancée des
     boiseries, largeur de la porte, bords intérieurs des piles, début de la porte, [(début, fin)] des vitrines ; aucune glace de plus de 3,2 m."""
     zh = min(glace, H - 0.8); hf = min(0.68, H - zh - 0.12); av = 0.02 if b['pierre'] else 0.1; pile = 0.5 if b['faste'] else 0.34 if b['pierre'] else 0.2
     lp = min(1.3, (s1 - s0) * 0.34) if b['porte'] is not None else 0.0; i0, i1 = s0 + pile, s1 - pile; p0 = i0 + (i1 - i0 - lp) * (b['porte'] or 0.0); p0 = i0 if p0 - i0 < 0.75 else i1 - lp if i1 - lp - p0 < 0.75 else p0

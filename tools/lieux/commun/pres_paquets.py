@@ -91,7 +91,7 @@ def assembler(nom, p, A, metiers):
 
 
 def paquet(nom, p, recettes, metiers):
-    if p.get('auto'): faire, b64, tri, gpu, compte = pres_auto.assembler(nom, p, metiers)      # T992
+    if p.get('auto'): faire, b64, tri, gpu, compte = pres_auto.assembler(nom, p, metiers)      # T995
     else: recette, plafond = recettes.RECETTES[p['cle']]; A = recette(*coins(p)); A.cuire(recettes.PROF, plafond); faire, b64, tri, gpu = assembler(nom, p, A, metiers); compte = A.compte
     fichier = lambda: '%s-pres-%s-v%d.txt' % (nom, p['cle'], p['version'])
     print('%s : %d triangles, %d octets, %.2f Mio de textures ; %s' % (p['cle'], tri, len(b64), gpu / 1048576, compte))
