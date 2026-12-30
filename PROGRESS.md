@@ -10949,6 +10949,13 @@ Ex-T776 (numéro pris sur `main` entre-temps). Résultat, budgets et limites : `
 - Essais, `t971-numeros-gare.test.mjs` : ceux des dessinateurs, réunis.
 - PR 390, deux échecs sur GitHub : `t425` (stores bas du 111 et du 117, raccourcis ; `docs/lieux/havre.md`) et `t971-numeros-gare` (pas de numpy : `client/test/lieu/python-fige.mjs` relit une sortie figée). Pour une version neuve, `lieu.py --tours` lit le paquet du même nom dès `amsterdam` : renommer d'abord l'ancien (`git mv`).
 - Non fait : essais de rendu, vitest entier, temps d'image, iPhone.
+## B1455 : devantures de la gare, reprises de la relecture (30 déc. 2026)
+
+- `t553` ne lisait que les commerces de la fiche. Étendu aux `LIGNES` et lancé sur la v27, il a trouvé : Garnier sans fond (104 tranches sur 104), Frie (54 sur 54), Bradier (16 sur 56), Tamarin (10 sur 24), le retour du 2 rue d'Amsterdam sans glace ni nom. Corrigé dans les façades, seuils inchangés.
+- `havre.test` compte les dalles d'abri par leur aire (3,68 m² par triangle) : la salle du 111, profonde de 0,62 m, tombait dessus par hasard ; ramenée à 0,60 m plutôt que de changer le compte.
+- Budgets : `docs/lieux/havre.md`. Vues comparées à celles de la v27 et aux photos.
+- Pas vus en image : Frie et le store du 101 (la barrière arrête le joueur : de loin et de biais seulement), Tamarin (14 place du Havre), le rond du 43 rue Pasquier après son dernier décalage de 23 cm.
+- Non fait : essais de rendu, temps d'image, vitest entier, iPhone, nuit.
 ## T990 : `elysees` v17 et `rondpoint` v18 (30 décembre)
 
 - La bande flottante de T961 : deux triangles de `pierre-a`, le pignon posé par `FA.comble` au bout (-1068,1 ; -36,9) du front. `sans_pignon` donne à ce bout un onglet de 1e-6 : le pignon tombe, le brisis garde sa longueur.
