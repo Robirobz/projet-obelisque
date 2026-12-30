@@ -1,4 +1,4 @@
-"""Les restaurants posés tout seuls (T1028). Contrat : `garnitures.py`. Cinq tables, une seule salle : c'est ce qu'on y sert, et le comptoir, qui les distinguent."""
+"""Les restaurants posés tout seuls (T1048). Contrat : `garnitures.py`. Cinq tables, une seule salle : c'est ce qu'on y sert, et le comptoir, qui les distinguent."""
 from garnitures import SOL, file, rampes, salle
 
 COMMERCES = {'tables': 'bistrot', 'brasserie': 'brasserie', 'restaurant': 'soignee'}

@@ -1,4 +1,4 @@
-"""Le registre des garnitures automatiques, et leurs outils communs (T1028 ; docs/lieux/devantures-hd.md, « Ajouter une garniture »).
+"""Le registre des garnitures automatiques, et leurs outils communs (T1048 ; docs/lieux/devantures-hd.md, « Ajouter une garniture »).
 
   python3 tools/lieux/commun/garnitures.py      # qui garnit quoi, et ce que les boutiques attendent encore
 

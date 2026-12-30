@@ -914,7 +914,7 @@ Lieu (`tronchet` v35, contre v33 en ligne) : +2 040 octets, +124 triangles, 31 m
 
 **Rue Tronchet** : 28 boutiques restaient. **Quatorze posées** : Andies, Falconerie, Charles Cotonay, Colombine et Arlequin, Savon, Comptoir des Cantonniers, Éden Parc, Natalyse, Veille, puis Hôtel Chavanel, Hôtel Masséna, Christine Faure, Marionneau, Café Bouton. **Une au métier prêt, garniture à écrire** : `orchange` (bijoux). **Treize sans métier** : bas, lingerie, mariée, `vapeur`, bain (deux), meubles, cuisine, rideaux, sacs, thé, couteaux, coiffure.
 
-### Ajouter une garniture (T1028)
+### Ajouter une garniture (T1048)
 
 Un métier = un fichier `tools/lieux/commun/garnir_<métier>.py`, trouvé tout seul : aucune ligne commune à modifier. Le contrat est en tête de `garnitures.py` (registre, `Plan`, `file`, `rampes`, `salle`) ; modèles : `garnir_vetements.py`, `garnir_beaute.py`, `garnir_hotel.py`.
 
@@ -923,11 +923,16 @@ Un métier = un fichier `tools/lieux/commun/garnir_<métier>.py`, trouvé tout s
 - `SAUF = {clé: ce qu'elle est}`, facultatif : une boutique de ses commerces qu'il ne garnit pas (`ongles` sous `beaute`) ; un autre fichier peut la prendre par `BOUTIQUES`.
 - `garnir(P)` pose les pièces et rend `(module du métier, fonction qui bâtit la salle, lampes, matière des estrades ou None)`.
 - Deux fichiers qui réclament la même place : l'outil s'arrête et nomme les deux. `python3 tools/lieux/commun/garnitures.py` dit qui garnit quoi et ce qui attend.
+- `P.doser(places)` partage les triangles : chaque place est une liste [le plus garni … le plus simple] de pièces `(nom, s, d, z, angle)` ; toutes reçoivent d'abord le plus simple, puis montent d'un cran à tour de rôle. Lampes et comptoir en premier : dans une grande salle, ce qui vient à la fin peut manquer.
+- La variante (`P.v`) est le rang de la boutique parmi celles de son métier dans la rue : faire changer d'abord ce qui se voit de loin (bois, banquette, table, lampe, côté du comptoir), ensuite la vaisselle.
+- **Marche à suivre** : 1. lire dans le métier `MODELE`, les cotes, `salle` et ses options ; 2. écrire les genres et leurs tables ; 3. essayer à blanc sur toutes les façades relevées, trois variantes chacune, **reflets compris** (`assembler`, pas la géométrie seule : la pièce qui brille est déplacée au dernier moment) ; 4. photographier six boutiques de largeurs différentes dans une copie de travail jetable, de face et de biais.
+- **Café** (`garnir_cafe.py`) : quatre décors, `zinc`, `brun` (cafés de quartier), `chene`, `metro` (coffee shops). **Restaurant** (`garnir_restaurant.py`) : bistrot (vichy, ardoise, carafe), brasserie (nappe et marbre, tireuse, long comptoir), table soignée (nappes blanches, bougies, aucune suspension), trattoria, cantine ; trois teintes de bois et de banquette par genre.
+- Une cantine asiatique n'est ni un café ni un bistrot : `SAUF` dans les deux, son métier est T1032.
 - Changer une garniture refait toutes les boutiques déjà posées de ce métier : toucher aux trois premières change la rue Tronchet.
 
 ### Une nouvelle rue : marche à suivre et temps
 
-**Avant de commencer** : les devantures simples posées (façades de `boutiques.py`) ; les métiers prêts et leur garniture (aujourd'hui vêtements, beauté, hôtel ; café, restaurant et bijoux ont leur métier, pas leur garniture) ; de la marge dans le budget du lieu.
+**Avant de commencer** : les devantures simples posées (façades de `boutiques.py`) ; les métiers prêts et leur garniture (`python3 tools/lieux/commun/garnitures.py` donne la liste) ; de la marge dans le budget du lieu.
 
 1. Relevé de la rue : `python3 tools/lieux/lieu.py <lieu> --releve`.
 2. Fiche, dans `paquet` : `"pres": []` et `"pres_coupe"` avec `entiers` (les mailles `<lieu>-boutiques-*` et le mobilier qui porte leur relief), `tailles` (vide), `fonds` (`<lieu>-sol`).

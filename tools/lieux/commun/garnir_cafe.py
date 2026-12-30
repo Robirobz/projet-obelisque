@@ -1,4 +1,4 @@
-"""Les cafés posés tout seuls (T1028). Contrat : `garnitures.py`. Une salle ne sert que ce que sert la boutique : une cantine n'est pas un café."""
+"""Les cafés posés tout seuls (T1048). Contrat : `garnitures.py`. Une salle ne sert que ce que sert la boutique : une cantine n'est pas un café."""
 from garnitures import SOL, file, rampes, salle
 
 COMMERCES = {'cafe': 'cafe'}
@@ -43,7 +43,7 @@ def garnir(P):
     if vieux: comptoir += [[[('tireuse', x(0.62), -1.85, C, 0)]], [[('cloche', x(0.9), -1.85, C, 0)]] if v % 2 else [[('sirops', x(0.88), -1.88, C, 0)]], *([[[('piles-tasses', x(0.43), -1.78, C, 0)], []]] if w > 2.6 else [])]
     elif w > 1.9: comptoir += [[[('vitrine-gateaux' if v % 4 < 2 else 'vitrine-viennoiseries', x(0.66), -1.85, C, 0)]], [[(('gateau-carotte', 'cloche')[v % 2], x(0.66) + 0.78 * g, -1.85, C, 0)], []] if w > 3.4 else [[]]]
     else: comptoir.append([[('cloche', x(0.75), -1.85, C, 0)]])
-    pend = [s for s, *_ in tables][::2 if L > 9 else 1] or [L / 2]; P.doser([[[(lampe, s, -0.8, 1.95, 0)]] for s in pend] + comptoir + places)
+    pend = [s for s, *_ in tables][::2 if L > 9 else 1] or [(lambda q: (q[0] + q[1]) / 2)(max(P.libres(porte, 0.1), key=lambda q: q[1] - q[0], default=(0, L)))]; P.doser([[[(lampe, s, -0.8, 1.95, 0)]] for s in pend] + comptoir + places)
 
     # ce que le compte laisse : tabourets, plantes, murs
     for s in file(bar[0], bar[1], 0.42, 0.75)[:3] if vieux else (): not (P.porte and P.porte[0] - 0.1 < s < P.porte[1] + 0.1) and P.met('tabouret', s, -1.2, SOL)

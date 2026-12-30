@@ -279,7 +279,7 @@ MODELE = [
 # ---------------------------------------------------------------- l'adresse
 def salle(A, banquettes=(), comptoir=None, ardoises=(), depart=0.0, prof=PROF, haut=HAUT, boiserie='bois', assise='moleskine'):
     """La salle à ses vraies cotes : carrelage à damier, lambris, plafond et corniche, mur du fond peint à l'échelle (8,28 m, lu depuis `depart`), banquettes
-    [(s0, s1)] adossées au fond et comptoir (s0, s1) ; `boiserie` et `assise` changent la teinte des bois et de la banquette (T1028). À appeler avant toute autre pièce : son sol doit être la première matière du maillage."""
+    [(s0, s1)] adossées au fond et comptoir (s0, s1) ; `boiserie` et `assise` changent la teinte des bois et de la banquette (T1048). À appeler avant toute autre pièce : son sol doit être la première matière du maillage."""
     if any(p for p, _ in A.de): raise SystemExit('%s : la salle se dessine avant tout le reste du dedans (son damier se cale sur la première matière)' % A.cle)
     s0, s1 = 0.06, A.L - 0.06; e = CARREAU / 128; bas = SOL + 1.12
     with A.dedans():
