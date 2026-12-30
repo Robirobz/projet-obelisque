@@ -23,6 +23,8 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 
 | ID | Task | Status | Owner | Notes |
 |---|---|---|---|---|
+| T991 | `opera` and `fayette`: B1470 (lone façade slice), B1310 (far view doubling rue La Fayette), B1440 (rue Halévy corner over the red shop front) | doing | builder-visual | B1473, B1474 |
+| T992 | `georgev`: B1442 (two one-storey bumps drawn 19.5 m high) | doing | builder-visual | B1475, B1476 |
 | T970 | Compteur de joueurs `/stats` | review | builder | `STATS_CLE` |
 | T821 | Louvre to Notre-Dame (owner, 29 Dec): five chained places, by car along the quay, on foot from the cour Carrée | doing | orchestrator | Rows `rue:` below. `ZONES_PROTO` 18 needed, so closed online until the server is redeployed by hand |
 | T822 | `arts`: quai, pont des Arts | review | builder | v10, relecture corrigée ; `details-arts.md` |
@@ -338,8 +340,8 @@ Owner, 23 Dec: everything about multiplayer and the server deployment is for lat
 | B1313 | (T891) `rondpoint`: large bare grey back wall (`rondpoint-murs-dos-b`) at the `elysees` gate, north side, seen from (-962; 30) heading 173° | todo |
 | B1314 | (T892) `caches.py` with `vus_de` still culls walls hidden only by the place's own closed ends (`coupes`), undrawn once that gate is open: judge each gate state; recheck the other places with a `caches.txt` | todo |
 | B1398 | (review T891) `elysees`/`georgev` gate: passage at x -1464, y 33 and beyond, ends in open sky down to the ground, from (-1470; 20) headings 80° and 100°; older | todo |
-| B1310 | (T890) `opera`'s far view of rue La Fayette still runs within 1.2 m of `opera`'s own fronts north of the crossroads (408–472 ; 1160–1208): duplicate to drop with `ecarter`? | todo |
-| B1440 | (T960) `fayette` open: its copy of the rue Halévy corner (445–458 ; 1092–1115) is drawn over `opera`'s red shop front; drop it from `fayette` (needs its survey data) | todo |
+| B1310 | (T890) `opera`'s far view of rue La Fayette still runs within 1.2 m of `opera`'s own fronts north of the crossroads (408–472 ; 1160–1208): duplicate to drop with `ecarter`? | doing (T991) |
+| B1440 | (T960) `fayette` open: its copy of the rue Halévy corner (445–458 ; 1092–1115) is drawn over `opera`'s red shop front; drop it from `fayette` (needs its survey data) | doing (T991) |
 | B1311 | (T890) `lieu.py opera --releve` fails (`releve_de: haussmann` has no `osm_bbox`); `tools/map/releves.py haussmann --dossier tools/map/data --fetch` works | todo |
 | B1320 | (T900) HD floors at z 0.10 mix with the street ground; varnished fascia mirrors the sky: fixed in `tronchet`, others not checked | todo |
 | B1325 | (T901) `havre`, `marceau`: about 1 cm between the top of the HD front (3.45) and the wall above (3.461) (computed) | todo |
@@ -355,5 +357,5 @@ Owner, 23 Dec: everything about multiplayer and the server deployment is for lat
 | B1261 | (T855) Same trap, not checked: `elysees`, `georgev` and `pepiniere` removed hidden faces with their own eyes only, though their neighbours see them; redo their `caches.txt` with `vus_de` | todo |
 | B1260 | (T854) `opera`'s far view of rue La Fayette dates from `fayette` v16: rebuild `opera` to follow v17 (+1,808 triangles, +10 KB) and compare | todo |
 | B1460 | (T980) Dame aux pigeons : index tendu peu lisible (gant bas, à la hanche), `caracteres/pigeons.ts` | todo |
-| B1442 | (T961) `georgev`: two one-storey bumps drawn 19.5 m high, (-1600; -33) and (-1713; 28), same defect as B1399 | todo |
-| B1470 | (review of T960) `opera`: lone slice of façade, one window wide, with a roof plate beside it, near (448; 1152) up to 24 m; seen from place Diaghilev, (436; 1100) heading 50. Older than v17 | todo |
+| B1442 | (T961) `georgev`: two one-storey bumps drawn 19.5 m high, (-1600; -33) and (-1713; 28), same defect as B1399 | doing (T992) |
+| B1470 | (review of T960) `opera`: lone slice of façade, one window wide, with a roof plate beside it, near (448; 1152) up to 24 m; seen from place Diaghilev, (436; 1100) heading 50. Older than v17 | doing (T991) |
