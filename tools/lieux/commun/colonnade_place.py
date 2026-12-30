@@ -11,6 +11,7 @@ from PIL import Image
 
 import zones_outils as ZO
 import zones_royale_platanes as PL
+import colonnade_objets as OB
 from colonnade_arcs import VERT
 from mobilier_rue import rue
 from repere import Repere
@@ -106,18 +107,22 @@ def fut(m):
 # ------------------------------------------------------------------ autocar
 def autocar(R, c, bas=None):
     """Autocar de tourisme à l'arrêt, le nez vers x, 12,6 m : flancs blancs, bande vitrée noire, pare-brise couché, rétroviseurs en cornes. Ni marque, ni numéro, ni image."""
-    bas = bas or c; noir, vert, vitre, gris = (24, 27, 30), (44, 52, 58), (32, 38, 43), (84, 88, 90); k = 1.27
+    bas = bas or c; noir, vert, vitre, gris = (24, 27, 30), (70, 84, 94), (38, 45, 51), (84, 88, 90); k = 1.27
     for s in (-1, 1):
         n = (0, s, 0); q = lambda P, col, d=0.0, f=1.0: R.plan([(x, s * (k + d), z) for x, z in P], col, n, f)
         q([(-6.3, 0.34), (6.18, 0.34), (6.3, 0.7), (6.27, 1.5), (-6.3, 1.5)], bas); q([(-6.3, 1.5), (6.27, 1.5), (5.72, 3.2), (-6.3, 3.2)], noir); q([(-6.3, 3.2), (5.72, 3.2), (5.5, 3.42), (-6.22, 3.42)], c)
         # la caisse remonte en courbe derrière la porte avant, comme sur les photos
-        q([(3.2, 1.5), (5.2, 1.5), (4.6, 1.72), (3.9, 1.95)], c, 0.004); q([(-6.3, 1.5), (-5.2, 1.5), (-5.75, 3.2), (-6.3, 3.2)], c, 0.004)
+        q([(3.0, 1.5), (5.05, 1.5), (4.85, 1.68), (4.5, 1.82), (4.1, 1.88), (3.7, 1.8), (3.3, 1.63)], c, 0.004); q([(-6.3, 1.5), (-5.2, 1.5), (-5.75, 3.2), (-6.3, 3.2)], c, 0.004)
         for i in range(5): x = -5.0 + i * 1.72; q([(x + 0.05, 1.62), (x + 1.62, 1.62), (x + 1.62, 3.08), (x + 0.05, 3.08)], vitre, 0.006); q([(x + 0.05, 1.62), (x + 1.62, 1.62), (x + 1.62, 2.05), (x + 0.05, 2.3)], vert, 0.009)
         q([(5.05, 0.5), (5.85, 0.5), (5.7, 2.9), (5.05, 2.9)], vitre, 0.008)
-        for x in (-2.6, -0.9, 0.8, 2.4): q([(x, 0.45), (x + 0.025, 0.45), (x + 0.025, 1.42), (x, 1.42)], gris, 0.005)
-        for x in (-3.75, 3.75):
-            o = lambda ray, col, d, m: q([(x + ray * math.cos(2 * math.pi * i / m), max(0.0, 0.5 + ray * math.sin(2 * math.pi * i / m))) for i in range(m)], col, d)
-            o(0.64, (14, 15, 16), 0.006, 10); o(0.5, (30, 31, 33), 0.012, 10); o(0.27, (150, 152, 152), 0.018, 8)
+        for x in (-2.55, -0.9, 0.8, 2.4): q([(x, 0.45), (x + 0.025, 0.45), (x + 0.025, 1.42), (x, 1.42)], gris, 0.005)
+        q([(-6.3, 0.34), (6.18, 0.34), (6.23, 0.46), (-6.3, 0.46)], gris, 0.004); q([(-6.3, 1.44), (6.27, 1.44), (6.27, 1.5), (-6.3, 1.5)], gris, 0.004)
+        for x in (-5.6, -1.7, 1.6): q([(x, 0.6), (x + 0.14, 0.6), (x + 0.14, 0.66), (x, 0.66)], (232, 132, 30), 0.008)
+        # deux essieux derrière, un devant (photo 879fbee0) : passage de roue, pneu, jante claire à huit jours, moyeu
+        for x in (-4.75, -3.45, 3.75):
+            o = lambda ray, col, d, m, z=0.5: q([(x + ray * math.cos(2 * math.pi * i / m), max(0.02, z + ray * math.sin(2 * math.pi * i / m))) for i in range(m)], col, d)
+            o(0.62, (10, 11, 12), 0.007, 18); o(0.49, (34, 35, 37), 0.013, 20); o(0.33, (92, 95, 96), 0.018, 16); o(0.3, (176, 178, 178), 0.022, 16); o(0.12, (108, 112, 113), 0.032, 10)
+            for i in range(8): a = math.tau * (i + 0.5) / 8; t = (-math.sin(a), math.cos(a)); m = (x + 0.21 * math.cos(a), 0.5 + 0.21 * math.sin(a)); q([(m[0] + t[0] * u + math.cos(a) * v, m[1] + t[1] * u + math.sin(a) * v) for u, v in ((0.032, 0), (0, 0.04), (-0.032, 0), (0, -0.04))], (48, 50, 52), 0.027)
         R.plan([(-6.22, s * k, 3.42), (5.5, s * k, 3.42), (5.1, s * 1.05, 3.62), (-6.0, s * 1.05, 3.62)], c, (0, s * 0.5, 1))
         R.bloc(5.7, s * 1.2 - 0.03, 6.55, s * 1.2 + 0.03, 3.04, 3.1, noir, 'hbsne'); R.bloc(6.5, s * 1.24 - 0.11, 6.6, s * 1.24 + 0.11, 2.55, 3.1, noir, 'hbsnoe')
         for x, z0, z1, cc in ((6.31, 0.78, 1.02, (246, 246, 240)), (-6.32, 0.85, 1.5, (150, 26, 24))): R.plan([(x, s * 0.78, z0), (x, s * 1.2, z0), (x, s * 1.2, z1), (x, s * 0.78, z1)], cc, (1 if x > 0 else -1, 0, 0))
@@ -181,11 +186,13 @@ class Place:
                      ((40.3, 13.4), (41.35, 13.5)), ((41.35, 13.5), (41.35, 14.35)), ((41.35, 14.35), (43.5, 14.4)), ((43.5, 14.4), (43.5, 15.4)), ((43.5, 18.4), (45.0, 18.5)), ((45.0, 18.5), (45.0, 21.3))): self.arret(a, b, 0.2, 6.0)
 
     # -------------------------------------------------------------- mobilier
+    def guimard(self, F, solide, *_): OB.guimard(F, solide)
+
     def meubler_rue(self):
         for x, y in MATS + BORNES + SOCLES: self.prendre(x, y, 0.7)
         for y in np.arange(6.3, 12.4, 0.75): self.prendre(-16.0, float(y), 0.4)
         self.prendre(-9.4, 22.2, 1.5)                                              # la borne posée d'office au coin barrait la sortie des cars
-        super().meubler_rue(); F = self.F; R = rue(F, self.solide, self.mobilier)
+        super().meubler_rue(); OB.stele(self); F = self.F; R = rue(F, self.solide, self.mobilier)
         for x, y in MATS: self.mat_noir(x, y)
         for x, y in BORNES: R.borne(x, y); self.ombre(x, y, 0.18, 0.18, 0.6, 0.6)
         self.chaine((-16.0, 6.3), (-16.0, 12.3))

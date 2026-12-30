@@ -26,6 +26,7 @@ PONT = (5.1, 14.5)                                                              
 # bord du fossé du côté du sol : au nord puis au sud du pont, de la façade à l'angle de la rue
 NORD = [(-61.9, 21.8), (-58.2, 21.8), (-56.8, 21.2), (-56.2, 19.6), (-55.3, 19.4), (-55.3, 13.4), (-46.9, 14.4), (-45.4, 14.6), (-44.8, 15.6), (-42.5, 17.8), (-40.5, 19.0), (-38.3, 19.5), (-35.9, 19.7), (-35.9, 112.7)]
 SUD = [(-61.9, -3.4), (-58.2, -3.4), (-56.8, -2.9), (-56.2, -1.3), (-55.2, -1.2), (-55.2, 5.0), (-46.9, 5.1), (-46.7, 3.9), (-45.5, 3.8), (-44.0, 1.9), (-41.8, 0.2), (-39.2, -0.9), (-35.9, -1.2), (-35.5, -94.7)]
+BOUTS = [(GAUCHE, 112.7), (GAUCHE, 96.0)], [(GAUCHE, -94.7), (GAUCHE, -77.9)]                    # le retour de l'aile, puis le mur qui ferme le fossé à l'ouest : sans lui, un rectangle de ciel [S]
 TROUS = [NORD + [(GAUCHE, 112.7), (GAUCHE, 96.0), (-61.9, 96.0)], SUD + [(GAUCHE, -94.7), (GAUCHE, -78.4), (-61.9, -78.4)]]
 
 
@@ -117,7 +118,7 @@ class Colonnade(Palais, Arcs, Eglise, Place, B.Brouillon):
     # ------------------------------------------------------------ le fossé, le pont
     def fosse(self, M):
         M.plat(-61.9, -94.7, -35.4, 112.8, FOND, 'fosse', ou='-creux', pas=13.3); M.plat(GAUCHE, 96.0, -61.9, 112.8, FOND, 'fosse', ou='-creux', pas=14.0); M.plat(GAUCHE, -94.7, -61.9, -78.0, FOND, 'fosse', ou='-creux', pas=14.0)
-        for L, sens in ((NORD + [(GAUCHE, 112.7)], 1), (SUD + [(GAUCHE, -94.7)], -1)):
+        for L, sens in ((NORD + BOUTS[0], 1), (SUD + BOUTS[1], -1)):
             for a, b in zip(L[1:], L[2:]):
                 l = math.dist(a, b); n = ((b[1] - a[1]) / l * -sens, (b[0] - a[0]) / l * sens); p = (a, b) if sens < 0 else (b, a)      # n : vers le vide
                 pont = abs(a[1] - b[1]) < 1.2 and a[0] < -50 < b[0]

@@ -12,10 +12,11 @@ Demande du propriétaire, 29 décembre 2026 : « mapper depuis le Louvre jusqu'�
 | T823 | 6. Arcs-boutants, chapelles, pelouses | fait, à relire |
 | T823 | 7. Raccord à `carree`, voisins, catalogue | fait, à relire |
 
-## Ce qui est en jeu (`carree` v7, `colonnade` v10)
+## Ce qui est en jeu (`carree` v7, `colonnade` v11)
 
-- Porte ouest (1464,6 ; 53,19), à pied, sous la voûte de la cour Carrée. En ligne : serveur de niveau 16.
+- Porte ouest (1464,6 ; 53,19), à pied, sous la voûte de la cour Carrée. En ligne : il faut un serveur au niveau de `ZONES_PROTO` (`shared/proto.ts`), que ce lieu suit.
 - Au sud, vers `pontneuf` (1549,1 ; -36,4) : pas encore ouvert.
+- Correction après relecture (v11) : bouche de métro, stèle de verre, bouts du fossé, autocars (`details-colonnade.md`, fin).
 
 ## Voisins à l'ouverture (T823, étape 7, 29 déc.)
 

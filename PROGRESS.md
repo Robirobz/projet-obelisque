@@ -10459,3 +10459,11 @@ Demande : « améliore les graphismes de la fête foraine, que ça ressemble à 
 - **Page** : 4721884 → 4788255 octets, même base.
 - **Test** : `test/foire-dessin.test.ts`. Il a trouvé des poteaux de gare, des rochers et la gueule sans solide, et le crâne et les tours qui dépassaient dans le tunnel noir.
 - **Non mesuré** : temps d'image, iPhone. Suites de rendu non lancées.
+
+## T823 : `colonnade`, correction après relecture (30 décembre)
+
+- Métro (entourage Guimard), stèle de verre, bouts du fossé, autocars, porte de l'agence de tourisme : `docs/details-colonnade.md`, dernière section. Nouveau fichier `tools/lieux/commun/colonnade_objets.py` ; `brouillon.py` laisse un lieu fournir sa bouche (`self.guimard`), `garnier_tour.guimard` inchangé pour l'Opéra.
+- Paquet v11 : 1 660 484 octets (1 634 488), maille `colonnade-mobilier2` 4 310 à 7 058 triangles, masses 24 676 à 24 740.
+- `t499-chaine` : délais restés à 60 s ; aucun délai de 400 s dans un essai de lieu qui s'y rapporte.
+- `candidats.json` relevé de nouveau : 9 candidats, 0 à remplir.
+- Vues avant et après : `lieu.mjs --vue`, six poses. Aucun test de rendu lancé, rien vérifié sur iPhone.

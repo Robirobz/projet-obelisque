@@ -12,7 +12,7 @@ Cafpy (`v_cafpy`), à confirmer : aucune photo, allure inventée
 Paris Tourisme (`v_paristourisme`)
   police : « PARIS TOURISME » en capitales bâton étroites et grasses blanches, pastille rouge à « i » blanc devant ; « France Tourisme » en petites capitales sur le store
   couleurs : panneau gris taupe, store gris plus clair, menuiseries gris brun, pierre blonde, rouge vif
-  forme en gros : deux travées entre piles de pierre, chacune panneau, petit store droit, glace sur grille ; porte dans la droite
+  forme en gros : deux travées entre piles de pierre, chacune panneau, petit store droit, glace sur grille ; porte dans la gauche (n° 9229020f, 12e268c6), les deux panneaux au même nom
   enseigne sur la rue : drapeau rouge à droite
   signes distinctifs : « Best prices in Paris » à la main sur la glace de gauche, affiche « CABARETS » à droite, grilles de fer au pied
 
@@ -123,14 +123,14 @@ def cafpy(F, s0, s1, H):
 
 
 def tourisme(F, s0, s1, H):
-    """Deux travées de pierre : panneau taupe, petit store droit, glace sur grille ; porte à droite et drapeau rouge."""
+    """Deux travées de pierre : panneau taupe, petit store droit, glace sur grille ; porte à gauche et drapeau rouge."""
     k = (s1 - s0) / 4.6; X = lambda m: s0 + m * k
     pile(F, s0, X(0.08), H); pile(F, X(2.03), X(2.53), H); pile(F, X(4.48), s1, H)
     for i, (a, b) in enumerate(((0.08, 2.03), (2.53, 4.48))):
         aplat(F, X(a), X(b), 3.62, H, 0.04, 'coligny006-pierre'); F.mur(X(a), X(b), 3.14, 3.62, 0.09, 'coligny006-paris'); F.plat(X(a), X(b), 0.0, 0.09, 3.62, TAUPE)
         F.mur(X(a), X(b), 2.62, 3.07, 0.26, 'coligny006-france'); F.plat(X(a), X(b), 0.0, 0.26, 3.07, GRIS); aplat(F, X(a), X(b), 3.07, 3.14, 0.05, 'coligny006-brun')
         aplat(F, X(a), X(b), 0, 0.08, 0.05, 'coligny006-brun')
-        if not i:
+        if i:
             baie(F, X(a), X(b), 0.62, 2.7, 'coligny006-brun'); F.mur(X(a), X(b), 0.08, 0.62, 0.04, 'coligny006-grille')
             aplat(F, X(a), X(b), 0.62, 2.7, -0.22, 'coligny006-fond'); F.mur(X(a + 0.33), X(b - 0.32), 1.05, 2.25, -0.2, 'coligny006-prices')
         else:

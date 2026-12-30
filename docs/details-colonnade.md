@@ -1,6 +1,6 @@
 # La Colonnade et la place du Louvre (`colonnade`, T823)
 
-Relevé du 29 décembre 2026. Raccordée à `carree` (étape 7, paquet v10), étapes 1 à 7 faites (palais, église et mairie, arbres, grille et mobilier, horizon sud, arcs-boutants, barrières des pelouses). `[O]` mesuré sur OpenStreetMap, `[P]` vu sur photo, `[S]` supposé, non vérifié.
+Relevé du 29 décembre 2026. Raccordée à `carree` (étape 7), corrigée après relecture (paquet v11), étapes 1 à 7 faites (palais, église et mairie, arbres, grille et mobilier, horizon sud, arcs-boutants, barrières des pelouses). `[O]` mesuré sur OpenStreetMap, `[P]` vu sur photo, `[S]` supposé, non vérifié.
 
 ## Repère et ouvertures
 
@@ -35,7 +35,11 @@ Colonnade beige ocre clair ; soubassement un peu plus gris ; église gris-beige 
 
 ## Notables hors bâtiments
 
-« Hautes Herbes », sculpture d'acier de Béatrice Guichard (2003), vers (1554 ; 64) [O] : œuvre d'une artiste vivante, avis du propriétaire avant de la dessiner. Mosaïque Invader vers (1540 ; 160) et édicule de métro Guimard vers (1537 ; 157), hors de l'aire [O].
+- **Bouche de métro Louvre-Rivoli** (« Édicule Guimard », OSM n1601500202, vers (1537 ; 157), dans l'aire) : un **entourage** Guimard, non un édicule couvert ; entrée unique, inscrite le 12 février 2016 (Wikipédia, « Louvre - Rivoli »). Dessinée depuis la v11 par `commun/colonnade_objets.py` (`guimard`) : bordure de pierre, garde-corps vert-de-gris à écussons, arceau et panneau « METROPOLITAIN », deux lampes ambrées, plan au fond ; entrée vers la rue de Rivoli [P]. Cotes [S]. Le nom au dos du panneau est supposé.
+- **« monument »** (OSM n8629879559, vers (1554 ; 98)) : stèle commémorative de verre à tête ronde, visible du trottoir [P], dessinée (`stele`), 2,5 m [S], texte illisible.
+- **« Camp de César »** (OSM n1871186494, vers (1553 ; 45)) : marque `historic=battlefield` tirée de la Guerre des Gaules, sans objet ; sol nu sur les photos `46a0a53f` et `34121372`. Rien à dessiner.
+- **« Hautes Herbes »** (Béatrice Guichard, 2003, vers (1554 ; 64)) : œuvre récente protégée, non dessinée. Choix annoncé au propriétaire, sans réponse de lui.
+- Mosaïque murale vers (1540 ; 160) [O] : non dessinée.
 
 ## Photos Panoramax regardées
 
@@ -148,3 +152,14 @@ Boutiques (le 6, rue de l'Amiral-de-Coligny est fait), trémie du parking (B1294
 - Limites : l'ouverture d'un lieu par l'autre n'est pas jugée par l'outil (déjà ouverts au départ) ; temps par image non mesuré.
 - **Coin noir** au-dessus du passage, côté cour (B1300, corrigé) : le mur d'où part la voûte va jusqu'à 2,42 m de l'axe et son image de pierre était calée sur 2 m ; à droite il lisait donc 10 % au-delà de son morceau d'atlas, là où l'atlas est noir. Image calée sur 2,6 m, et `Front.brut` refuse désormais, à la construction, une face qui sort de son morceau de plus de 4 %.
 - **Colonnes coupées en pointes** sous la voûte : ce n'était pas le plan proche. La caméra se plaçait entre les colonnes, leurs solides remplissaient l'image, le décor s'ouvrait (`devant.ts`) et tout était coupé net à la profondeur du joueur, en biais puisqu'elle regarde vers le bas. Les piles, murs et colonnes des quatre passages portent la marque `zone-pile`, qui tient la caméra (`TAGS_MUR`, `client/src/zones/camera-mur.ts`). Au banc, 2 232 poses du passage : décor ouvert de 51,7 % à 0, caméra dans un solide de 8,3 % à 0. Essai : `client/test/t823-voisins.test.mjs`.
+
+## Correction après relecture (30 décembre, paquet v11)
+
+- **Rectangle blanc aux bouts du fossé** : aucun mur ne le fermait à l'ouest (u -90), on voyait le ciel. `BOUTS` (`commun/colonnade.py`) prolonge mur et parapet, dans la pierre du fossé. Ce mur est supposé [S].
+- **Autocars** : pneus à 20 pans, jantes à huit jours, passages de roue, deux essieux derrière (photo `879fbee0`), feux de côté, bas de caisse. Toujours sans intérieur ni reflet.
+- **6, rue de l'Amiral-de-Coligny** : les deux bandeaux au même nom sont réels (photos `9229020f`, `12e268c6`, `6345e134`), gardés ; porte dans la travée de gauche, elle était à droite. Le jeu n'a pas les baies en arc de l'étage, ni la porte cochère à gauche des deux travées.
+- **Relief des boutiques** : dessiné une seule fois (116 triangles, aucun retrouvé ailleurs), l'inverse du défaut de T824.
+- **Coût** : 1 660 484 octets (79 %, 1 634 488 en v10), triangles 87 % (82 %), appels 85 % (34 sur 40), textures 97 % (inchangées, au-dessus des 95 % visés). La matière des trois objets est la couleur de sommet : aucun appel de plus.
+- **Pire mesuré à l'écran** : 189 284 triangles et 95 appels, depuis (1573 ; 66,4) cap 150, trois lieux ouverts, en v10 (relecture). Les 167 000 à 174 000 annoncés étaient trop bas ; non remesuré en v11, qui ajoute 2 700 triangles environ au plus.
+- Essai : `client/test/t823-correction.test.mjs`, cinq ; quatre rouges sur la v10, le cinquième garde le relief unique.
+- Limites : le nom du métro se lit de près ou du trottoir sud ; au nord, la barrière de Rivoli laisse peu de recul et la caméra se place au-dessus du joueur.

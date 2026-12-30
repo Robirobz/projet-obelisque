@@ -783,7 +783,7 @@ class Brouillon:
         for b in self.d.get('bouches', []) if self.rl else []:                     # T385 : les bouches d'abord (posées en dernier, 6 sur 10 ne trouvaient plus leur place), glissées de 6 m au plus entre deux arbres
             x, y = PLN.points(b)[0]
             q = next(((x + dx, y + dy) for dy in (0, 1.5, -1.5, 3, -3, 4.5, -4.5, 6, -6) for dx in (0, 0.5, -0.5) if ici(x + dx, y + dy) and all(self.ok(x + dx, y + dy + k, 1.0) for k in (-1.8, 0, 1.8))), None)
-            if q: F, s, _ = self.boite(0.0)(*q); (GT.guimard if GT.est_guimard(self, x, y) else V.bouche_metro)(F, s, 0.0, 0.0); self.pris += [(q[0], q[1] + k, 1.1) for k in (-1.8, 0, 1.8)]
+            if q: F, s, _ = self.boite(0.0)(*q); (getattr(self, 'guimard', GT.guimard) if GT.est_guimard(self, x, y) else V.bouche_metro)(F, s, 0.0, 0.0); self.pris += [(q[0], q[1] + k, 1.1) for k in (-1.8, 0, 1.8)]
         plus = [self.rl.lieu(*q) if self.rl else tuple(q) for q in self.st.get('bornes_plus', [])]
         arceaux = lambda b, cap: [(PLN.points(b)[0][0] + math.cos(cap) * k, PLN.points(b)[0][1] + math.sin(cap) * k) for k in (-1.5, -0.5, 0.5, 1.5)]
         rang = [(q, w[1]) for b in self.d.get('velos', []) for w in [self.voie(*PLN.points(b)[0])] if w for q in arceaux(b, w[1]) if ici(*q) and self.ok(*q, 0.42)]
