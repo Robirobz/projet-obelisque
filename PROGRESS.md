@@ -11062,3 +11062,9 @@ Huit points de relecture repris d'un coup ; décisions et budget dans `docs/deta
 - Abandonnées : B840 (42 ms une fois ; ouvrir le son hors du toucher ne s'éprouve que sur iPhone, au risque de le rendre muet), B867 (arceaux vides le temps du chantier d'une zone : chose ordinaire en ville).
 - Lourdes : B616 (un paquet seul n'est pas étanche, hors `madeleine` : 70 rayons sur 692 passent à `royale`, 530 sur 723 à `rondpoint` ; il faut les voisins et les maillages de la place), B816 (`hd.mjs` décrit l'ancien départ, à réécrire navigateur ouvert), B130 (`t5` rend chaque image exprès : l'alléger demande de le lancer).
 
+
+## T1024 — petites idées, lot voitures, caméra, sol (30 déc.)
+
+- B1145 : `collide` (`shared/car.ts`) ne prend que la case de chaque rond et la redemande après une poussée. Essai `b1145-grille-voiture` (40 parcours de 900 pas, au bit près, et une grande poussée qui rougit sans la nouvelle demande). Node, 30 parcours de 900 pas, 374 solides : 1,26 à 1,54 s avant, 0,14 à 0,22 s après.
+- B610 : `SolidShape.z0` (parasols, sommet − 0,45 m) lu par `obstrue` et `envahit`.
+- B321 (en partie) : tronc d'un joueur au volant en blouson sombre (partie `TRONC`, une condition au shader de sommets), manches à sa couleur. Pas regardé en jeu.
