@@ -105,10 +105,11 @@ Mesures sur des vues Panoramax redressées (Etalab 2.0 : 5 nov. 2017, nov. 2024,
 | Rythme | deux fois six travées de 3,2 ; avant-corps de 12,9 (y 273,1 à 285,9) | travées de 6,4 (relevé 6,5), piles de 1 à 1,2 |
 | Couronnement | horloge 23 à 25, corniche 29,5, fronton cintré 34, dôme carré 40 | aucun |
 
+- Égout de la BD TOPO : un seul chiffre pour l'immeuble, 34,5 m ; c'est l'avant-corps (33,7 au dessin). Les ailes suivent les photos, `t828-capucines` précisé en ce sens.
 - **Laissés de côté, exprès** : le nom gravé (bandeau nu) ; au Palais Berlitz (auteur mort en 1972), cannelures, consoles et plaques. Figures de l'horloge : masses seules.
 - **Non photographié** : les deux rues de côté du Crédit lyonnais (même ordre, prolongé à plat) et le côté rue de Hanovre du Palais Berlitz (mêmes bandeaux). Porte de banque du 31 : non vue, non dessinée.
 - **Méthode** : `Ruban` (murs bout à bout, onglets aux angles, `P(s, avancée, z)`) ; pierre et croisées de l'atlas, le reste en couleurs de sommet dans les blocs du mobilier : ni texture, ni matière, ni appel de plus. L'ombre d'un mur se lit 70 cm devant lui (`Devant`), sinon il tombe dans l'ombre de son propre immeuble. Le noyau du Crédit lyonnais est ramené à 20,7 m : l'égout du relevé (34,5) dépassait du comble.
-- **Coût** : 7 329 triangles et 4 268 (11 597 sur 12 000 permis) à la place des façades ordinaires ; au pire point de vue 35 938 → 44 023 sur 60 000 ; fichier 1 626 616 → 1 700 052 octets ; téléchargés 1 213 663 → 1 268 418 ; appels 20, textures 22,0 Mio et matériaux 15, inchangés. Temps d'image non mesuré.
+- **Coût** : 7 329 triangles et 4 268 (11 597 sur 12 000 permis) à la place des façades ordinaires ; au pire point de vue 35 938 → 44 023 sur 60 000 ; fichier 1 626 616 → 1 699 888 octets ; téléchargés 1 213 663 → 1 268 286 ; appels 20, textures 22,0 Mio et matériaux 15, inchangés. Temps d'image non mesuré.
 
 ### Ce qui se réemploie pour les six autres lieux
 - Tel quel, dans la fiche : `hauteurs`, `sans_verandas`, `trottoir_enrobe`, `pieds_ronds`, `angles_arrondis`, `sans_mitoyens`, `clarte`, `ombrage`, `pied`, `ombre_chaude`, `voisines_distinctes` ; `docs/lieux/fiche.md` décrit les nouvelles (T828) ; `ombre_chaude`, `angles_arrondis` : voir le code de `tools/lieux/commun/`.

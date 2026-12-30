@@ -30,7 +30,11 @@ const haut = (x0, x1, y0, y1) => Math.max(...pans.filter(p => p[0] > x0 && p[0] 
 
 describe('T828 : volumes de capucines', () => {
   it('les fronts montent à l\'égout mesuré, au-delà des 23 m des étages entiers', () => {
-    expect(haut(17.1, 19, 255, 306), 'sud, égout relevé à 34,5 m').toBeCloseTo(34.5, 0);
+    // T914 : l'égout relevé à 34,5 m est celui de l'avant-corps du 19 Italiens (cotes sur photo à 1 m près) ; ses ailes sont bien plus basses, le relevé n'a qu'un chiffre
+    const tout = Z.d.mailles.map(m => m.nom).filter(m => /^capucines-(murs|mobilier)/.test(m)).flatMap(m => attribut(Z, m, 'position')).map(lieu);
+    const front = (y0, y1) => Math.max(...tout.filter(p => p[0] > 16 && p[0] < 19 && p[1] > y0 && p[1] < y1).map(p => p[2]));
+    expect(Math.abs(front(273, 286) - 34.5), 'sud, avant-corps relevé à 34,5 m').toBeLessThan(1);
+    for (const [y0, y1] of [[255, 271], [288, 306]]) expect(front(y0, y1), `aile, y ${y0} à ${y1}`).toBeLessThan(25);
     expect(haut(17.1, 19, 345, 360), 'sud, égout relevé à 28 m').toBeCloseTo(28, 0);
   });
   it('aucune terrasse vitrée du relevé montée en corps de façade sur le trottoir sud', () => {

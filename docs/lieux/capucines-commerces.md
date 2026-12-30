@@ -56,7 +56,7 @@ Une clef = une devanture de `LISTE` (`tools/lieux/commun/boutiques_capucines.py`
 | 9 Capucines | `capucines_009.py` | `cap9-telephonie` |
 | 11 Capucines | `capucines_011.py` | `cap11-bijouterie` |
 | 15 Italiens | `italiens_015.py` | `ita15-cafe`, `ita15-cafe-b` |
-| 19 Italiens | `italiens_019.py` | `ita19-banque` |
+| 19 Italiens | aucun : dans le dessin de l'édifice (T914) | `ita19-banque` |
 | 22 Italiens | `italiens_022.py` | `ita22-banque` |
 | 23 Italiens | `italiens_023.py` | `ita23-bar`, `ita23-restaurant` |
 | 24 Italiens | `italiens_024.py` | `ita24-bar` |
@@ -66,7 +66,7 @@ Une clef = une devanture de `LISTE` (`tools/lieux/commun/boutiques_capucines.py`
 | 28 Italiens | `italiens_028.py` | `ita28-restaurant`, `ita28-restaurant-b` |
 | 29 Italiens | `italiens_029.py` | `ita29-restaurant`, `ita29-brasserie` |
 | 30 Italiens | `italiens_030.py` | `ita30-restaurant1`, `ita30-restaurant2` |
-| 31 Italiens | `italiens_031.py` | `ita31-banque` |
+| 31 Italiens | aucun : dans le dessin de l'édifice (T914) | `ita31-banque` |
 | 32 Italiens | `italiens_032.py` | `ita32-hotel`, `ita32-cinema` |
 | 34 Italiens | `italiens_034.py` | `ita34-rapide` |
 | 36 Italiens | `italiens_036.py` | `ita36-rapide` |

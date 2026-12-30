@@ -33,10 +33,12 @@ class Ruban:
             u, w = self.n[max(0, i - 1)], self.n[min(n - 2, i)]; f = 1 / (1 + u[0] * w[0] + u[1] * w[1]); self.m.append(((u[0] + w[0]) * f, (u[1] + w[1]) * f))
 
     def face(self, pts, c, n, k, av):
-        """Face d'un mur : le fond d'une baie (av < -0,1) garde l'ombre de son tableau."""
+        """Face d'un mur : le fond d'une baie (av < -0,1) garde l'ombre de son tableau. Un ton très sombre est posé en gris exact :
+        au pas de 1/64 du paquet, ses trois composantes s'arrondissaient chacune de leur côté et la glace virait au violet."""
         V = self.V; o = V.o
         if o is not None and av > -0.1 and abs(n[0]) + abs(n[1]) > 0.9: V.o = Devant(o, n)
-        V.plan(pts, c, n, k); V.o = o
+        V.plan(pts, c, n, k); V.o = o; C = V.a['color']; t = C[-3:]
+        if max(t) < 0.08: C[-3 * len(pts):] = [max(2, round(sum(t) / 3 * 64)) / 64] * (3 * len(pts))
 
     def seg(self, s): return next((i for i in range(len(self.l) - 1) if s < self.s[i + 1] - 1e-6), len(self.l) - 1)
 

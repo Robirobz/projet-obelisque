@@ -9,7 +9,8 @@ const b = inflateSync(Buffer.from(readFileSync(f, 'utf8'), 'base64').subarray(4)
 const remettre = (a, pas) => { const n = a.length / pas, r = Buffer.alloc(a.length); for (let i = 0; i < pas; i++) for (let k = 0; k < n; k++) r[k * pas + i] = a[i * n + k]; return r; };
 const attribut = (m, cle) => { const [de, n, t] = m.att[cle], b = o.subarray(de, de + 4 * n), v = m.plans ? remettre(b, 4 * t) : b; return Array.from({ length: n / t }, (_, i) => Array.from({ length: t }, (_, k) => v.readFloatLE(4 * (i * t + k)))); };
 const a = 40.17 * Math.PI / 180, lieu = ([X, h, z]) => { const dx = X - 507, dy = -z - 893; return [dx * Math.sin(a) - dy * Math.cos(a), dx * Math.cos(a) + dy * Math.sin(a), h]; };
-const P = d.mailles.filter(m => /^capucines-(murs|mobilier)/.test(m.nom)).flatMap(m => attribut(m, 'position')).map(lieu);
+const M = d.mailles.filter(m => /^capucines-(murs|mobilier)/.test(m.nom));
+const P = M.flatMap(m => attribut(m, 'position')).map(lieu);
 const boite = (x0, x1, y0, y1, z0 = -1, z1 = 99) => P.filter(([x, y, z]) => x > x0 && x < x1 && y > y0 && y < y1 && z > z0 && z < z1);
 const haut = q => q.reduce((m, p) => Math.max(m, p[2]), 0);
 /** Repère de la rue Louis-le-Grand : le long du front depuis la proue, et en retrait de lui. */
@@ -40,4 +41,11 @@ describe('T914 : Palais Berlitz', () => {
     // le second retrait est à 3,1 m du nu : aucun sommet du dernier étage en avant de 2,8 m
     expect(rue.filter(p => p[2] > 25.2 && p[1] < 2.8)).toHaveLength(0);
   });
+});
+
+it('T914 : aucune glace sombre ne vire au violet sur les deux édifices', () => {
+  const T = M.filter(m => m.att.color).flatMap(m => { const p = attribut(m, 'position').map(lieu); return attribut(m, 'color').map((c, i) => [p[i], c]); })
+    .filter(([[x, y]]) => x > 16 && x < 53 && ((y > 241 && y < 318) || (y > 103 && y < 151)));
+  expect(T.length).toBeGreaterThan(5000);
+  expect(T.filter(([, c]) => Math.max(...c) < 0.13 && Math.min(c[0], c[2]) > c[1] * 1.3).length).toBe(0);
 });
