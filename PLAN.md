@@ -23,11 +23,13 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 
 | ID | Task | Status | Owner | Notes |
 |---|---|---|---|---|
-| T825 | `orfevres`: quai des Orfèvres, Palais, Sainte-Chapelle | review | builder | v12, corrigée après relecture (vues nord et est fermées, terrasse, crédits) ; raccords (i), (ii) faits ; iPhone non vérifié |
-| T826 | `notredame` | review | builder | v11, bouts ouverts ; reste shops, (ii) |
+| T825 | `orfevres`: quai des Orfèvres, Palais, Sainte-Chapelle | review | builder | v12, niveau 20, corrigée après relecture ; raccords faits ; reste B1471, iPhone |
+| T826 | `notredame` | review | builder | v11, niveau 20, corrigé : bouts ouverts, raccord fait ; 59 349 triangles, au-dessus des 95 % visés (57 000), sous la règle de 60 000 ; reste commerces, B1471, iPhone |
 | T821 | Louvre to Notre-Dame (owner, 29 Dec): five chained places, by car along the quay, on foot from the cour Carrée | doing | orchestrator | Rows `rue:` below. `ZONES_PROTO` 20 needed, so closed online until the server is redeployed by hand |
 | T822 | `arts`: quai, pont des Arts | review | builder | v13, porte est ouverte (T824) ; `details-arts.md` |
-| T824 | `pontneuf`: Pont Neuf, place Dauphine | review | builder | v11, en jeu, corrigé après relecture ; reste B1464, iPhone : `lieux/pontneuf.md` |
+| T824 | `pontneuf`: Pont Neuf, place Dauphine | review | builder | v11, niveau 20, corrigé, fusionné avec main ; reste B1464, iPhone : `lieux/pontneuf.md` |
+| B1455 | **Devantures de la gare, première vague (`havre`)**, ex-T971 (numéro pris aussi par la rue Tronchet) : 21 numéros du relevé T770 (cour et rue du Havre, rue Saint-Lazare, 2 rue d'Amsterdam, 43 rue Pasquier) | review | builder-devanture-simple | Un dessinateur par numéro, témoins, reprises, puis un assemblage : `havre` v27, `pepiniere` et `amsterdam` v18. Reste : relecture après fusion, puis T972. Limites : 102, 107, 108-110, 111 et 1 Havre « à confirmer » (`docs/details-havre.md`) ; aucun test de rendu, rien vu sur iPhone |
+| T972 | **Devantures de la gare, seconde vague (`pepiniere`, `amsterdam`)** : rue de Rome, place Gabriel Péri, rues de la Pépinière, du Rocher, de l'Arcade et d'Amsterdam, d'après le relevé T770 (`docs/details-havre.md`) | todo | builder-devanture-simple | Reportée par le propriétaire (29 déc.) : ne commence qu'une fois la première vague (B1455, ex-T971) en ligne, pour livrer petit à petit. Même méthode, un dessinateur par numéro |
 | T970 | Compteur de joueurs `/stats` | review | builder | `STATS_CLE` |
 | T823 | `colonnade`: Colonnade, place du Louvre | review | builder | v11, en jeu, relue, corrigée ; reste porte sud ; image et iPhone non mesurés : `docs/lieux/colonnade.md` |
 | T800–T806 | **Grands Boulevards, Opéra to République** (owner, 29 Dec): seven chained places, drafts done; state, order and backlog (B1200–B1218): `docs/lieux/grands-boulevards.md` | doing | | |
@@ -35,7 +37,7 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 | B1160 | Grand Prix, review of PR #349 | review | builder | Merged; not seen on iPhone; detail: `PLAN-archive.md`, `PROGRESS.md` |
 | T740 | `paix`: the other façades | todo | builder-visual | Textures full (`docs/lieux/paix.md`) |
 | B912 | (T594) Basin rims block three faces | todo | | Owner's choice |
-| B1005 | Place Vendôme, what is left: `docs/lieux/vendome.md` | todo | | Owner decides |
+| B1005 | Place Vendôme, what is left: `docs/lieux/vendome.md`; on the map its name flips twice at scale 0.09 | todo | | Owner decides |
 | T457 | **Heavy bakes off the main thread** (ground, wall, clouds, hair), same pixels | todo | builder | After T444 |
 | T700, T704, T705 | **Champs-Élysées jusqu'à l'Étoile**, la suite : `docs/lieux/champs-reste.md` | todo | | T700: rendering run, ask the owner |
 | T72 | **Realistic people, then the square** (owner, 22 Dec: "pedestrians look really bad"; he likes cars, fluidity and gameplay) | doing | orchestrator | Stay on WebGL2. Limits: judged on a recent iPhone; same start, at most 25 MB loaded after play starts; crowd size stays, far detail gives way first; no character customisation; MIT files allowed if needed; reference shots never enter the repo. Now: T295 (daylight), independent look |
@@ -349,8 +351,7 @@ Owner, 23 Dec: everything about multiplayer and the server deployment is for lat
 | B1311 | (T890) `lieu.py opera --releve` fails (`releve_de: haussmann` has no `osm_bbox`); `tools/map/releves.py haussmann --dossier tools/map/data --fetch` works | todo |
 | B1320 | (T900) HD floors at z 0.10 mix with the street ground; varnished fascia mirrors the sky: fixed in `tronchet`, others not checked | todo |
 | B1325 | (T901) `havre`, `marceau`: about 1 cm between the top of the HD front (3.45) and the wall above (3.461) (computed) | todo |
-| B1470 | map: Place Vendôme flips twice at scale 0.09 | todo |
-| B1471 | (T824) gate `orfevres`/`notredame`: the same façades are drawn by both packs once open, near (2253 to 2273 ; -236) and (2270 ; -353) (`maisons2`, `volumes2` over `murs`), about 360 m² coplanar; seen by computation, not in the game; older than `orfevres` v12 | todo |
+| B1471 | (T824) gate `orfevres`/`notredame`: façades drawn by both packs, measured on the packs, not in the game: 67 m² (y -236), 29 m² (x 2273), 19 m² (y -353) left. Removing them would open a hole: the corner pavilion rises to 36.7 m, the `orfevres` roof to 25 m | todo |
 | B1397 | `passage.mjs` `libre` ignores box and long solids | todo |
 | B1385 | (T901) `bijoux` interior: plain blue panel (Pierre Cuvex) hides half the room; for `builder-interieur` | todo |
 | B1382 | (T934) Thin N in EDENNE and LAND&DONKEYS (HD): `francs='N'` | todo |
@@ -365,5 +366,6 @@ Owner, 23 Dec: everything about multiplayer and the server deployment is for lat
 | B1260 | (T854) `opera`'s far view of rue La Fayette dates from `fayette` v16: rebuild `opera` to follow v17 (+1,808 triangles, +10 KB) and compare | todo |
 | B1460 | (T980) Dame aux pigeons : index tendu peu lisible (gant bas, à la hanche), `caracteres/pigeons.ts` | todo |
 | B1442 | (T961) `georgev`: two one-storey bumps drawn 19.5 m high, (-1600; -33) and (-1713; 28), same defect as B1399 | todo |
+| B1453 | (T971 gare) `havre-pepiniere`: bare stone where the café of 43 rue Pasquier stands, seen from the forecourt towards (-281.5; 1103) | todo |
+| B1454 | (T971 gare) `photo_devanture.py` does not find the 2025 photos that exist around the station: cause to find | todo |
 | B1470 | (review of T960) `opera`: lone slice of façade, one window wide, with a roof plate beside it, near (448; 1152) up to 24 m; seen from place Diaghilev, (436; 1100) heading 50. Older than v17 | todo |
-| B1471 | (T824) gate `orfevres`/`notredame`: the same façades are drawn by both packs once open, near (2253 to 2273 ; -236) and (2270 ; -353) (`maisons2`, `volumes2` over `murs`), about 360 m² coplanar; seen by computation, not in the game; older than `orfevres` v12 | todo |

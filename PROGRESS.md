@@ -9695,6 +9695,17 @@ toutes rouges. `check -- --lieu` : filtre gardé, les bassins protègent le lieu
 - Part non lissée : saut maximal mesuré 0,86 en un pas (le relecteur disait 0,92) ; la lisser changerait l'équilibre des courses. `shared/drs.ts` : commentaire seul, rien à redéployer.
 - Page : 4 586,60 → 4 587,34 ko (gzip 2 361,93 → 2 362,10). Regard : course forcée au départ sans les lieux (la sonde ne les monte pas), 844×390 en français, signe allumé de lui-même à 2,5 s ; 568×320 en allemand, signe forcé.
 
+## T770 : relevé des devantures autour de la gare Saint-Lazare (29 déc. 2026)
+
+Relevé seul, ni code ni paquet touché. Résultat : tableau « Devantures autour de la gare » de `docs/details-havre.md`, 59 lignes numérotées dans l'ordre de visibilité estimé d'après le plan. Méthode : commerces des fiches `havre`, `amsterdam`, `pepiniere` rapprochés des adresses, état actuel par OpenStreetMap et registre Sirene (`qui_est_la`), vues Panoramax regardées et non copiées, sources déjà écrites dans `details-havre.md` (T552) et `details-pepiniere.md`. HD (non redessinées) : 3 et 5 rue du Havre. Changés : 102 Saint-Lazare, 4 Amsterdam, 6 Havre (travaux). Les arcades de l'hôtel (`paquet.style`, clés `painjour`, `pharmacie`, `quai`, `verres`) ne sont pas dans la liste `commerces` de la fiche `havre`. Non vérifié : ordre de visibilité en jeu, lignes marquées « à confirmer ».
+
+## T769 : un fichier par numéro à `havre`, `pepiniere` et `amsterdam` (29 déc.)
+- `boutiques_numeros.py` (nouveau) : `module(lieu)` rend `boutiques` lui-même sans fichier de numéro, sinon une classe dérivée ; `brouillon.py` l'appelle pour tout lieu sans `style.boutiques` ni `style.boulevard`. `boutiques.py` : `poser` passe par `dessiner`, seul changement. `numeros/__init__.py` : lignes en table (`regler`), `LIEU` pour deux lieux (`vue`).
+- Identité : même relevé, même base, code d'avant et d'après, `lieu.py pepiniere amsterdam havre vignon`. Les 64 paquets de `client/public/zones`, `shared/` et les fichiers de `tools/lieux/<lieu>/` sont identiques octet pour octet. Rien de rebâti n'est poussé.
+- Reconstruire `havre` ou `amsterdam` change leur paquet en ligne (v26, v17), avec l'ancien code comme avec le nouveau.
+- Deux essais jetables bâtis et regardés à la caméra du jeu, puis retirés : `quai` renommé, une boutique neuve sous les arcades 7 et 8, `mandarine` redessinée ; quatre commerces ajoutés (111 et 119 vus en jeu, 105 et 102 bâtis mais cachés ou hors cadre). Le premier a montré qu'une `place` loin de tout mur disparaissait sans un mot : la construction s'arrête maintenant.
+- Budgets, part par devanture, clefs et repère : `docs/lieux/havre.md`, « Devantures : ce qu'un dessinateur doit savoir ».
+- Non fait : aucun test de rendu, vitest entier laissé à GitHub, rien sur iPhone.
 ## T776 : un métier sans adresse, et son banc (29 déc.)
 
 Préalable à T777–T780. Détail d'usage : `docs/lieux/devantures-hd.md`, « Un métier sans adresse ».
@@ -10857,6 +10868,21 @@ Repère local I : `RepereLieu(-200, -965, -68.6)`. Écart = part des pixels qui 
 - Agent : au bout d'`ATTENTE`, hors de portée (6 m, 11 m d'une auto) il renonce, avant le geste du sifflet comme avant le carnet ; la faute ne compte pas. Le geste « Circulez » sur les bandes n'est pas touché.
 - Essais : 21 cas vus rouges sur l'ancien code. `caracteres-zones` : l'ancien « à 18 m en vue à l'ouverture, personne » est devenu le cas du pas manqué (mêmes bornes, plus « sur ses pieds » et « de dos à 18 m »). Page : +226 octets.
 
+## T971 : devantures de la gare Saint-Lazare, assemblage de la première vague (30 déc. 2026)
+
+Après la fusion de main, l'essai `t553` plus strict a trouvé deux entrées au fond trop près de la glace (1 rue du Havre 0,25 m, 109 rue Saint-Lazare 0,45 m), creusées à 0,60 m ; il lit aussi désormais les fonds unis de la maille du mobilier.
+
+Ligne du plan : B1455, le numéro T971 ayant aussi servi à la rue Tronchet (deux branches en parallèle) ; fichiers et tests gardent `t971`.
+
+Ex-T776 (numéro pris sur `main` entre-temps). Résultat, budgets et limites : `docs/lieux/havre.md`, « T971 ». Marques : `docs/lieux/commerces.md` ; relevé : `docs/details-havre.md`.
+
+- **Relecture des enseignes d'un seul coup**, contre les quasi-copies : « FRIE » en capitales droites au lieu d'une cursive rouge ; Tamarin en lettres détachées ; M du 119 crème et non jaune ; emblème du 2 rue d'Amsterdam réduit à un sandwich, sans le nom entre deux pains ; trois jetons dorés pour la banque du 1 rue du Havre ; « frying tiger » sans sa seconde ligne, qui touchait les jambages.
+- « Frée » est refusé par la règle des marques (un accent ne compte pas) : le nom de la table, « Frie », est gardé.
+- Versions : `lieu.py` monte seul celle de `havre` et d'`amsterdam`, pas celle de `pepiniere` ni des annexes ; montées à la main dans les fiches.
+- `t769-numeros-havre` : son banc oublie les commerces de la fiche qui n'existent que par un fichier de numéro.
+- Essais, `t971-numeros-gare.test.mjs` : ceux des dessinateurs, réunis.
+- PR 390, deux échecs sur GitHub : `t425` (stores bas du 111 et du 117, raccourcis ; `docs/lieux/havre.md`) et `t971-numeros-gare` (pas de numpy : `client/test/lieu/python-fige.mjs` relit une sortie figée). Pour une version neuve, `lieu.py --tours` lit le paquet du même nom dès `amsterdam` : renommer d'abord l'ancien (`git mv`).
+- Non fait : essais de rendu, vitest entier, temps d'image, iPhone.
 ## T990 : `elysees` v17 et `rondpoint` v18 (30 décembre)
 
 - La bande flottante de T961 : deux triangles de `pierre-a`, le pignon posé par `FA.comble` au bout (-1068,1 ; -36,9) du front. `sans_pignon` donne à ce bout un onglet de 1e-6 : le pignon tombe, le brisis garde sa longueur.
@@ -10895,4 +10921,4 @@ Huit points de relecture repris d'un coup ; décisions et budget dans `docs/deta
 - **Paquets rebâtis** (`arts` v13, `pontneuf` v11, `orfevres` v12, `notredame` v10) : identiques à l'octet, aucune version montée.
 - **Correction d'`orfevres` (v12, 70e38daa)** fusionnée ensuite. À la porte de `pontneuf`, aucune façade n'est dessinée deux fois ; entre `orfevres` et `notredame`, si, et déjà avec la v11 : B1471.
 - **Page** : 4 892 577 octets contre 4 891 950 pour `main`.
-- **Ancien B1398 en double** : la bascule de « Place Vendôme » devient B1470.
+- **Ancien B1398 en double** : la bascule de « Place Vendôme » sur la carte rejoint B1005 (B1470, pris un moment, est à `opera` sur `main`).
