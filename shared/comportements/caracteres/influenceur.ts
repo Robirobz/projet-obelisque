@@ -1,16 +1,22 @@
 // L'influenceur (T870a, docs/personnages-memorables.md §6) : la même photo, « naturelle ». Trois pas devant son trépied, il court voir l'écran,
 // recommence. Passer entre lui et le téléphone : « On la refait. », puis « Encore une. » et le trépied déplacé d'un doigt. La troisième fois,
 // la seule bonne photo est celle où vous êtes : « En fait… restez. » ; vous partez, il vous suit avec le trépied, puis rentre.
+// Le trépied ne se traverse pas : qui le touche (vous à pied ou au volant, un promeneur) le renverse, et il vient le relever.
 import * as det from '../../maths';
-import type { Ped } from '../../peds';
+import { CAR_OFF, CAR_R } from '../../car';
+import { BODY_R, type Ped } from '../../peds';
+import { WALKER_R } from '../../walker';
 import { staticGap, STATICS } from '../../world';
-import { cap, type Caractere, type Caracteres, type Conduite, cran, dire, type Entree, etape, geste, PAS, tourne, V_PIED, va } from './etat';
+import { cap, type Caractere, type Caracteres, type Conduite, cran, dire, type Entree, etape, geste, PAS, tourne, V_PIED, V_TROTT, va } from './etat';
 import { INFLUENCEUR, POSTES } from './postes';
 import { G, P } from './textes';
 
-// Étapes (c.e). Le trépied : (c.ax, c.ay), cap c.ah (vers lui ; 0 : pas encore posé), c.cas 1 : il le porte. c.reste : la chute est faite (il se
+// Étapes (c.e). Le trépied : (c.ax, c.ay), cap c.ah (vers lui ; 0 : pas encore posé), c.cas 1 : il le porte, 2 : renversé (vers c.note). c.reste : la chute est faite (il se
 // calme) ; (c.k, c.note) : où vous étiez quand il a dit de rester.
-export const INIT = 0, RETOUR = 1, MARCHE = 2, COURT = 3, VERIFIE = 4, REFAIT = 5, TREPIED = 6, RESTE = 7, SUIT = 8, RENTRE = 9;
+export const INIT = 0, RETOUR = 1, MARCHE = 2, COURT = 3, VERIFIE = 4, REFAIT = 5, TREPIED = 6, RESTE = 7, SUIT = 8, RENTRE = 9, RELEVE = 10;
+export const PORTE = 1, A_TERRE = 2;
+/** Ce qu'un corps doit approcher du pied pour le renverser : la pointe d'une jambe (m). */
+export const JAMBES = 0.22;
 const POSTE = POSTES[INFLUENCEUR];
 /** Sa pose devant la fontaine : d'où il part, où il arrive, d'où il lit l'écran, et le trépied. */
 export const DEPART = { x: POSTE.x + 1.7, y: POSTE.y - 0.8 }, FIN = { x: POSTE.x - 1.1, y: POSTE.y - 0.8 };
@@ -38,14 +44,46 @@ function gene(c: Caractere, p: Ped, e: Entree): boolean {
   const t = ((e.x - c.ax) * ux + (e.y - c.ay) * uy) / l;
   return t > 0.1 && t < 0.85 && det.hypot(e.x - c.ax - ux * t, e.y - c.ay - uy * t) < (e.vehicule === V_PIED ? 0.6 : 1.4);
 }
+/** Qui est dans les jambes du trépied debout ou couché (lui excepté) : son cap vers le trépied ; null : personne. */
+function heurt(c: Caractere, p: Ped, e: Entree, tous: readonly Ped[]): number | null {
+  const touche = (x: number, y: number, r: number): boolean => det.hypot(c.ax - x, c.ay - y) < r + JAMBES;
+  if (e.vehicule === V_PIED || e.vehicule === V_TROTT) { if (touche(e.x, e.y, WALKER_R)) return det.atan2(c.ay - e.y, c.ax - e.x); }
+  else {
+    const fx = det.cos(e.h) * CAR_OFF, fy = det.sin(e.h) * CAR_OFF;
+    for (let k = -1; k <= 1; k++) if (touche(e.x + fx * k, e.y + fy * k, CAR_R)) return det.atan2(c.ay - e.y - fy * k, c.ax - e.x - fx * k);
+  }
+  for (let i = 0; i < tous.length; i++) { const q = tous[i]; if (q !== p && !q.absent && touche(q.st.x, q.st.y, BODY_R)) return det.atan2(c.ay - q.st.y, c.ax - q.st.x); }
+  return null;
+}
+/** À chaque pas, qu'il soit debout, à terre ou pris : debout au sol (pas dans sa main), le trépied tombe sous qui le touche. */
+export function heurtTrepied(c: Caractere, p: Ped, e: Entree, tous: readonly Ped[]): void {
+  if (!c.ah || c.cas) return;
+  const h = heurt(c, p, e, tous); if (h !== null) { c.cas = A_TERRE; c.note = h; }
+}
 function reprend(c: Caractere): void { etape(c, RETOUR); marche(c, DEPART.x, DEPART.y, PAS); }
 
-export const conduiteInfluenceur: Conduite = (s: Caracteres, c: Caractere, p: Ped, e: Entree) => {
+export const conduiteInfluenceur: Conduite = (s: Caracteres, c: Caractere, p: Ped, e: Entree, _dt: number, tous: readonly Ped[]) => {
   if (c.temps === 0) c.reste = 0;
   c.pivot = 5;
+  // renversé : il lâche ce qu'il faisait
+  if (c.cas === A_TERRE && c.e !== RELEVE) { etape(c, RELEVE); geste(c, G.REPOS); }
+  if (c.e === RELEVE) {
+    c.face = cap(p, c.ax, c.ay);
+    // le temps de le voir, puis il y va ; tant que quelqu'un reste dans les jambes, il attend
+    if (c.te < 0.6 && c.geste !== G.TREPIED) { va(c, p.st.x, p.st.y); return; }
+    const la = aPortee(c, p, c.ax, c.ay, COURSE);
+    if (c.geste !== G.TREPIED) {
+      geste(c, G.REPOS);
+      if (la && tourne(c, p) && heurt(c, p, e, tous) === null) { geste(c, G.TREPIED); c.te = 0; }
+      return;
+    }
+    va(c, p.st.x, p.st.y);
+    if (c.te > 1) { c.cas = 0; geste(c, G.REPOS); reprend(c); }
+    return;
+  }
   if (c.e === INIT) {
     // au début, ou après un câlin : le trépied sous le bras, il le rapporte d'abord
-    if (c.ah && c.cas) { etape(c, RENTRE); aPortee(c, p, PIED.x, PIED.y, PAS); } else { pose(c, c.ah ? c.ax : PIED.x); reprend(c); }
+    if (c.ah && c.cas === PORTE) { etape(c, RENTRE); aPortee(c, p, PIED.x, PIED.y, PAS); } else { pose(c, c.ah ? c.ax : PIED.x); reprend(c); }
     return;
   }
   if (c.e === MARCHE && !c.reste && gene(c, p, e)) {
@@ -111,18 +149,18 @@ export const conduiteInfluenceur: Conduite = (s: Caracteres, c: Caractere, p: Pe
   if (c.e === SUIT) {
     const dx = e.x - p.st.x, dy = e.y - p.st.y, d = det.hypot(dx, dy);
     // il va d'abord prendre le trépied
-    if (!c.cas && aPortee(c, p, c.ax, c.ay, COURSE)) c.cas = 1;
-    if (c.cas) { c.ax = p.st.x; c.ay = p.st.y; c.ah = p.st.h; geste(c, G.TREPIED_PORTE); } else geste(c, G.REPOS);
+    if (!c.cas && aPortee(c, p, c.ax, c.ay, COURSE)) c.cas = PORTE;
+    if (c.cas === PORTE) { c.ax = p.st.x; c.ay = p.st.y; c.ah = p.st.h; geste(c, G.TREPIED_PORTE); } else geste(c, G.REPOS);
     // il ne vous suit ni trop loin (la chaussée est au-delà), ni derrière le bassin, ni au volant
     if (c.te > SUIT_S || e.y > SUIT_Y || det.hypot(e.x - PIED.x, e.y - PIED.y) > SUIT_MAX || (e.vehicule !== V_PIED && e.v > 2)) {
       c.reste = 1; etape(c, RENTRE); return;
     }
-    if (!c.cas) return;
+    if (c.cas !== PORTE) return;
     if (d > SUIT_ECART + (c.marche ? 0 : 0.8)) marche(c, e.x - dx / d * SUIT_ECART, e.y - dy / d * SUIT_ECART, 1.8);
     else { va(c, p.st.x, p.st.y); c.face = cap(p, e.x, e.y); }
     return;
   }
   const la = aPortee(c, p, PIED.x, PIED.y, PAS);
-  if (c.cas) { c.ax = p.st.x; c.ay = p.st.y; c.ah = p.st.h; geste(c, G.TREPIED_PORTE); }
+  if (c.cas === PORTE) { c.ax = p.st.x; c.ay = p.st.y; c.ah = p.st.h; geste(c, G.TREPIED_PORTE); }
   if (la || c.te > 25) { pose(c, PIED.x); reprend(c); }
 };

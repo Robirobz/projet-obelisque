@@ -2,7 +2,7 @@
 import { describe, expect, it } from 'vitest';
 import { V_PIED, V_VOITURE, SOL_BANDES, SOL_CHAUSSEE } from '@shared/comportements/caracteres/etat';
 import { AGENT, POSTES } from '@shared/comportements/caracteres/postes';
-import { APAISE, CIRCULE, PROCES, RECUL, RELIT, SIFFLET } from '@shared/comportements/caracteres/agent';
+import { APAISE, CIRCULE, PRES, PROCES, RECUL, RELIT, SIFFLET } from '@shared/comportements/caracteres/agent';
 import { solDe } from '@shared/comportements/caracteres/sol';
 import { G } from '@shared/comportements/caracteres/textes';
 import { surfaceAt } from '@shared/world';
@@ -97,5 +97,25 @@ describe('mêmes règles que tout le monde', () => {
   it('coupé en plein sifflet : il reprend de zéro, sans rester planté', () => {
     const b = neuf(); va(b, FAUTE); b.attend(() => b.c.e === SIFFLET, 3); b.cogne(); va(b, TERRE); b.run(20);
     expect(b.c.e).toBe(CIRCULE); expect(V_PIED).toBe(b.e.vehicule);
+  });
+});
+
+describe('il vient à vous, et vous fait face', () => {
+  /** Angle entre son corps et vous (rad). */
+  const dos = (b: B): number => { const a = Math.atan2(b.e.y - b.p.st.y, b.e.x - b.p.st.x) - b.p.st.h; return Math.abs(Math.atan2(Math.sin(a), Math.cos(a))); };
+  const d = (b: B): number => Math.hypot(b.e.x - b.p.st.x, b.e.y - b.p.st.y);
+  /** Jamais sur une chaussée hors des bandes. */
+  const sec = (b: B): void => { expect(solDe(b.p.st.x, b.p.st.y)).not.toBe(SOL_CHAUSSEE); };
+  it('troisième faute, à 17 m : il vient à 4 ou 5 m sans descendre, et verbalise tourné vers vous', () => {
+    const b = neuf(); faute(b); faute(b); va(b, FAUTE); b.attend(() => b.c.e === PROCES, 3);
+    b.attend(() => b.c.geste === G.PROCES, 9, () => sec(b));
+    expect(d(b)).toBeLessThan(PRES + 1.5); expect(d(b)).toBeGreaterThan(PRES - 1.5);
+    b.run(1.5, () => sec(b)); expect(dos(b)).toBeLessThan(0.5);
+    b.attend(() => b.c.geste === G.POUR_MOI, 17); b.run(1.5);
+    expect(dos(b)).toBeLessThan(0.5); expect(d(b)).toBeLessThan(8); expect(solDe(b.p.st.x, b.p.st.y)).toBe(SOL_CHAUSSEE);
+  });
+  it('vous sur les bandes : il peut s\'y engager, sans couper par la chaussée', () => {
+    const b = neuf(); va(b, BANDES); let pres = 99; b.run(12, () => { sec(b); pres = Math.min(pres, d(b)); });
+    expect(pres).toBeLessThan(PRES + 1.5);
   });
 });

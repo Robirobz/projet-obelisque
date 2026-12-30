@@ -243,7 +243,8 @@ Boulistes et serveur ne sont pas déplacés : leur conduite cite encore la place
 | T865a, T867a, T868a, T871a | Conduite des quatre d'ailleurs : gardienne, banc, bouquiniste, chaisière | fait (allure à faire) |
 | T866b, T869b | Allure du cycliste et de l'agent | fait (jamais vus sur iPhone, sons jamais écoutés) |
 | T870b, T872b | Allure de l'influenceur et de la dame aux pigeons | fait (vus en émulation, jour et nuit ; pas sur iPhone, son jamais écouté) |
-| T865b, T867b, T868b, T871b | Allure des quatre d'ailleurs | après leur conduite |
+| T865b, T871b | Allure de la gardienne et de la chaisière | fait, à juger à l'œil sur iPhone |
+| T867b, T868b | Allure de la dame du banc et du bouquiniste | fait (vus en émulation, jour et nuit ; pas sur iPhone, sons jamais écoutés) |
 
 Gestes sans paroles, pour tous : épaules levées et paumes ouvertes avec « pff » ; « mon œil » ; la main molle de « oh là là » ; la main à plat au-dessus de la tête, « j'en ai marre » ; la bise à deux.
 

@@ -1,21 +1,26 @@
 // L'agent au sifflet (T869a, docs/personnages-memorables.md §6) : il règle une circulation qui ne le regarde pas. Vous traversez à côté des
 // bandes : sifflet, doigt sur vous puis sur le passage ; la fois d'après « Revenez. On recommence. » En voiture sur le trottoir ou le
 // terre-plein : la main qui arrête. Sur les bandes, il retient pour vous une file imaginaire. La troisième faute, il dresse la contravention,
-// recule pour la relire, se retrouve sur la chaussée hors du passage, se siffle et se la donne. Où marche le joueur : `Entree.sol` (sol.ts).
+// recule pour la relire, se retrouve sur la chaussée hors du passage, se siffle et se la donne. Tout cela à quelques mètres de vous et
+// tourné vers vous : à pied, il vous rejoint sans quitter le terre-plein, la place ou les bandes. Où marche le joueur : `Entree.sol` (sol.ts).
 import * as det from '../../maths';
 import type { Ped } from '../../peds';
 import { surfaceAt } from '../../world';
-import { alea, CALME, cap, type Caractere, type Caracteres, chezLui, type Conduite, cran, dire, type Entree, etape, geste, oublier, SOL_BANDES, SOL_CHAUSSEE, SOL_TROTTOIR, tourne, V_COURSE, V_MOTO, V_PIED, V_VOITURE, va } from './etat';
+import { alea, CALME, cap, type Caractere, type Caracteres, chezLui, type Conduite, cran, dire, type Entree, etape, geste, oublier, PAS, SOL_BANDES, SOL_CHAUSSEE, SOL_TROTTOIR, tourne, V_COURSE, V_MOTO, V_PIED, V_VOITURE, va } from './etat';
 import { POSTES, AGENT } from './postes';
 import { G, P } from './textes';
 
 // Étapes (c.e). c.cas : sa faute (1 : en voiture) ; c.k : déjà sifflé, il attend qu'on en sorte ; c.reste : secondes sans faute ; c.note : la
-// file de cette traversée est faite ; c.klaxons compte les coups de sifflet (pour le son) ; (c.ax, c.ay) : où il va.
+// file de cette traversée est faite ; c.n : quand il a commencé à verbaliser ; c.klaxons compte les coups de sifflet (pour le son) ; (c.ax, c.ay) : où il va.
 export const CIRCULE = 0, SIFFLET = 1, FILE = 2, PROCES = 3, RELIT = 4, POUR_MOI = 5, APAISE = 6;
 export const PORTEE = 28;                // m : de lui, les fautes qu'il voit
 const SORTI = 1.5;                       // s hors de faute avant qu'il puisse resiffler
-const PRET = 10;                         // m : plus loin, il s'approche, sans quitter le terre-plein
+/** À pied, il vient à PRES m de vous (plus loin que PRES + 0,8, il se remet en route) ; en voiture il reste à distance, sur le terre-plein. */
+export const PRES = 4.5;
+const PRET = 10, PRESSE = 2.6;           // m : d'une voiture ; m/s : son pas pour vous rejoindre
 const APPROCHE = { x0: -22, x1: -12, y0: 26, y1: 44 };
+/** Où il peut venir à pied : la place et le terre-plein (x à partir de `x0`), et les bandes (y de `b0` à `b1`) jusqu'à `ouest`. */
+export const SUR = { x0: -23.5, x1: -8, y0: 22, y1: 48, ouest: -27, b0: 29, b1: 37 };
 /** Où il recule pour relire : sur la chaussée, à côté des bandes (y de 28 à 38), hors de la file des voitures (x = -29). */
 export const RECUL = { x: -26.5, nord: 41, sud: 25 };
 const POSTE = POSTES[AGENT];
@@ -30,10 +35,31 @@ function faute(p: Ped, e: Entree): number {
   return e.sol === SOL_TROTTOIR || surfaceAt(e.x, e.y) === 'island' ? 2 : 0;
 }
 function siffle(c: Caractere): void { geste(c, G.SIFFLE); c.tg = 0; c.klaxons++; }
-function rentre(c: Caractere): void { etape(c, CIRCULE); chezLui(c); }
-/** S'approche du fautif sans descendre sur la chaussée. */
-function approche(c: Caractere, p: Ped, e: Entree): void {
-  if (det.hypot(e.x - p.st.x, e.y - p.st.y) > PRET) { c.ax = borne(e.x, APPROCHE.x0, APPROCHE.x1); c.ay = borne(e.y, APPROCHE.y0, APPROCHE.y1); va(c, c.ax, c.ay); }
+function chez(c: Caractere): void { c.allure = PAS; chezLui(c); }
+function rentre(c: Caractere): void { etape(c, CIRCULE); chez(c); }
+/** S'approche du fautif sans descendre sur la chaussée ; vrai : il est encore en chemin. */
+function approche(c: Caractere, p: Ped, e: Entree): boolean {
+  const d = det.hypot(e.x - p.st.x, e.y - p.st.y);
+  if (e.vehicule !== V_PIED) {
+    if (d > PRET) { c.ax = borne(e.x, APPROCHE.x0, APPROCHE.x1); c.ay = borne(e.y, APPROCHE.y0, APPROCHE.y1); va(c, c.ax, c.ay); }
+    return false;
+  }
+  if (d <= PRES + 0.8 && c.marche === false) return false;
+  let y = borne(e.y + (p.st.y - e.y) * PRES / (d || 1), SUR.y0, SUR.y1), x = e.x + (p.st.x - e.x) * PRES / (d || 1);
+  const bandes = (v: number): boolean => v >= SUR.b0 && v <= SUR.b1;
+  x = borne(x, bandes(y) && bandes(p.st.y) ? SUR.ouest : SUR.x0, SUR.x1);
+  // des bandes vers la place : d'abord tout droit hors de la chaussée, jamais en biais
+  if (p.st.x < SUR.x0 - 0.3 && !bandes(y)) { x = SUR.x0; y = p.st.y; }
+  c.ax = x; c.ay = y; c.allure = PRESSE; va(c, x, y);
+  return det.hypot(x - p.st.x, y - p.st.y) > 0.8;
+}
+/** Où relire : sur la chaussée hors des bandes, au plus près de lui sans vous marcher dessus. */
+function recul(p: Ped, e: Entree): number {
+  let y = RECUL.nord, mieux = Infinity;
+  for (const v of [RECUL.nord, RECUL.nord + 3, RECUL.sud, RECUL.sud - 3]) {
+    const d = Math.abs(v - p.st.y); if (d < mieux && det.hypot(RECUL.x - e.x, v - e.y) >= 3) { mieux = d; y = v; }
+  }
+  return y;
 }
 
 export const conduiteAgent: Conduite = (s: Caracteres, c: Caractere, p: Ped, e: Entree, dt: number) => {
@@ -45,7 +71,7 @@ export const conduiteAgent: Conduite = (s: Caracteres, c: Caractere, p: Ped, e: 
   if (c.e === CIRCULE || c.e === FILE) {
     if (f && !c.k) {
       c.k = 1; c.cas = f - 1; cran(s, c);
-      if (c.temps >= 3) etape(c, PROCES); else { etape(c, SIFFLET); siffle(c); }
+      if (c.temps >= 3) { etape(c, PROCES); c.n = 0; } else { etape(c, SIFFLET); siffle(c); }
       return;
     }
   }
@@ -61,10 +87,10 @@ export const conduiteAgent: Conduite = (s: Caracteres, c: Caractere, p: Ped, e: 
   if (c.e === APAISE) { c.face = POSTE.h; if (c.geste !== G.CIRCULATION) geste(c, G.CIRCULATION); return; }
   if (c.e === FILE) {
     // face au nord : la file qu'il retient n'existe pas
-    approche(c, p, e); c.face = Math.PI / 2; geste(c, G.FILE);
+    const enChemin = approche(c, p, e); c.face = Math.PI / 2; geste(c, G.FILE);
     const dit = c.derniere === P.CIRCULEZ && s.t - c.dite <= c.te;
     if (!dit && (tourne(c, p) || c.te > 1)) dire(s, c, P.CIRCULEZ, p, e);
-    if (c.te > (dit ? 3.5 : 9)) rentre(c);
+    if (c.te > (dit && !enChemin ? 3.5 : 9)) rentre(c);
     return;
   }
   if (c.e === SIFFLET) {
@@ -82,17 +108,20 @@ export const conduiteAgent: Conduite = (s: Caracteres, c: Caractere, p: Ped, e: 
     return;
   }
   if (c.e === PROCES) {
-    approche(c, p, e); c.face = cap(p, e.x, e.y); geste(c, G.PROCES);
-    if (c.te > 3.5) { etape(c, RELIT); c.ax = RECUL.x; c.ay = p.st.y > 33 ? RECUL.nord : RECUL.sud; va(c, c.ax, c.ay); }
+    c.face = cap(p, e.x, e.y);
+    // il vous rejoint d'abord (8 s au plus), puis il écrit
+    if (approche(c, p, e) && c.te < 8) { geste(c, G.REPOS); c.n = c.te; return; }
+    geste(c, G.PROCES);
+    if (c.te - c.n > 3.5) { etape(c, RELIT); c.allure = PAS; c.ax = RECUL.x; c.ay = recul(p, e); va(c, c.ax, c.ay); }
     return;
   }
   if (c.e === RELIT) {
-    geste(c, G.RELIT); va(c, c.ax, c.ay); c.face = cap(p, c.ax + 4, c.ay);
+    geste(c, G.RELIT); va(c, c.ax, c.ay); c.face = cap(p, e.x, e.y);
     if (det.hypot(p.st.x - c.ax, p.st.y - c.ay) < 0.6) { etape(c, POUR_MOI); va(c, p.st.x, p.st.y); siffle(c); geste(c, G.POUR_MOI); }
     // empêché d'y aller : il la relira chez lui
-    else if (c.te > 16) { etape(c, APAISE); chezLui(c); }
+    else if (c.te > 16) { etape(c, APAISE); chez(c); }
     return;
   }
-  geste(c, G.POUR_MOI); va(c, c.ax, c.ay); dire(s, c, P.C_EST_POUR_MOI, p, e);
-  if (c.te > 4) { etape(c, APAISE); chezLui(c); }
+  geste(c, G.POUR_MOI); va(c, c.ax, c.ay); c.face = cap(p, e.x, e.y); dire(s, c, P.C_EST_POUR_MOI, p, e);
+  if (c.te > 4) { etape(c, APAISE); chez(c); }
 };

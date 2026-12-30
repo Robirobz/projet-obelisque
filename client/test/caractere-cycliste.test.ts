@@ -100,3 +100,18 @@ describe('mêmes règles que tout le monde', () => {
     expect(x1 - x0).toBeGreaterThan(40); expect(V_PIED).toBe(b.e.vehicule);
   });
 });
+
+describe('devant vous, il se range de côté', () => {
+  /** Vous à pied sur la piste, la caméra derrière vous, tournée vers (cdx, cdy) ; son écart en travers de la vue (m) une fois arrêté. */
+  const arret = (cdx: number, cdy: number): number => {
+    const b = neuf(); b.run(1); versOuest(b, 4); Object.assign(b.e, { x: 4, y: PISTE.y, cdx, cdy });
+    b.attend(() => b.c.e === ARRET, 8); b.run(3); expect(b.c.e).toBe(ARRET); expect(Math.hypot(b.p.st.vx, b.p.st.vy)).toBeLessThan(0.1);
+    expect(Math.hypot(b.p.st.x - 4, b.p.st.y - PISTE.y)).toBeLessThan(2.5);
+    b.run(3); expect(b.c.e).toBe(ARRET);
+    b.e.y = -35; b.attend(() => b.c.e === ROULE, 3);
+    return Math.abs((b.p.st.y - PISTE.y) * cdx - (b.p.st.x - 4) * cdy);
+  };
+  it('face à lui comme de dos à lui : plus d\'un mètre à côté de vous', () => {
+    for (const s of [1, -1]) expect(arret(s, 0)).toBeGreaterThan(1.1);
+  });
+});

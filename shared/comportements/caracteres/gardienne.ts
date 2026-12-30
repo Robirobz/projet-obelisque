@@ -1,7 +1,8 @@
 // La gardienne qui vient de laver (T865) : son seuil mouillé. Qui marche dessus y laisse des traces ; elle les suit des yeux, les efface derrière
-// lui, et à la troisième fois s'assied sur son seau. Qui fait le tour est remercié. Elle ne quitte pas son trottoir. Comme la foule, les traces
+// lui, et à la troisième fois s'assied sur son seau, à côté de vous dans le champ de la caméra, jamais derrière votre dos. Qui fait le tour est remercié. Elle ne quitte pas son trottoir. Comme la foule, les traces
 // sont propres à ce téléphone.
 import * as det from '../../maths';
+import { STATICS, staticGap } from '../../world';
 import type { Ped } from '../../peds';
 import { CALME, cap, type Caractere, type Caracteres, chezLui, type Conduite, cran, dire, type Entree, etape, geste, oublier, PAS, peutDire, tourne, V_PIED, va } from './etat';
 import { GARDIENNE, POSTES } from './postes';
@@ -65,7 +66,7 @@ function suit(m: Memoire, s: Caracteres, e: Entree, dt: number): boolean {
   return tour;
 }
 /** La plus ancienne trace à effacer, à portée de son trottoir ; null : plus rien. */
-function aEffacer(m: Memoire, s: Caracteres): Trace | null {
+function aEffacer(m: Memoire): Trace | null {
   let best: Trace | null = null;
   for (let i = 0; i < N_TRACES; i++) {
     const t = m.traces[i];
@@ -75,9 +76,26 @@ function aEffacer(m: Memoire, s: Caracteres): Trace | null {
   }
   return best;
 }
+/** Celle qu'elle vise en ce moment, pour le dessin de sa serpillière ; null : aucune. */
+export const viseTrace = (c: Caractere): Trace | null => aEffacer(memoire(c));
 /** Va près de ce point sans quitter son trottoir. */
 const vaSurTrottoir = (c: Caractere, x: number, y: number): void => va(c, Math.max(TROTTOIR.x0, Math.min(TROTTOIR.x1, x)), Math.max(TROTTOIR.y0, Math.min(TROTTOIR.y1, y)));
 
+/** Son seau, la troisième fois (m) : de côté et un peu au-delà de vous, vu de la caméra, pour que votre corps ne la cache pas. */
+export const SEAU_COTE = 1.5, SEAU_LONG = 0.8;
+// la porte cochère dans son dos : elle ne s'assied pas devant
+const devantPorte = (x: number, y: number): boolean => x > 12.9 && Math.abs(y - POSTES[GARDIENNE].y) < 1.2;
+const PT = { x: 0, y: 0 };
+/** Des deux côtés de vous, ramenés sur son trottoir, celui qui reste le plus décalé ; la porte et les pleins comptent contre. */
+function seau(e: Entree): typeof PT {
+  let mieux = -1e9;
+  for (let k = -SEAU_COTE; k <= SEAU_COTE; k += 2 * SEAU_COTE) {
+    const x = Math.max(TROTTOIR.x0, Math.min(TROTTOIR.x1, e.x + e.cdx * SEAU_LONG - e.cdy * k)), y = Math.max(TROTTOIR.y0, Math.min(TROTTOIR.y1, e.y + e.cdy * SEAU_LONG + e.cdx * k));
+    const vu = Math.abs((y - e.y) * e.cdx - (x - e.x) * e.cdy) - (devantPorte(x, y) ? 0.6 : 0) - (STATICS.every(o => staticGap(o, x, y) > 0.35) ? 0 : 2);
+    if (vu > mieux) { mieux = vu; PT.x = x; PT.y = y; }
+  }
+  return PT;
+}
 /** Au repos : elle lave ici, là, recule à sa porte, admire, voit une trace, recommence. */
 const RONDE: readonly { x: number; y: number; g: number; s: number }[] = [
   { x: 12.4, y: 231.3, g: G.LAVE, s: 5 }, { x: 12.1, y: 229.6, g: G.LAVE, s: 5 }, { x: POSTES[GARDIENNE].x, y: POSTES[GARDIENNE].y, g: G.ADMIRE, s: 3 }, { x: 11.5, y: 230.8, g: G.FROTTE, s: 2.5 },
@@ -114,7 +132,7 @@ export const conduiteGardienne: Conduite = (s: Caracteres, c: Caractere, p: Ped,
     return;
   }
   if (c.e === EFFACE) {
-    const t = aEffacer(m, s);
+    const t = aEffacer(m);
     if (!t) {
       // plus une trace : elle attend un instant et rentre
       va(c, p.st.x, p.st.y); geste(c, G.ADMIRE);
@@ -129,11 +147,10 @@ export const conduiteGardienne: Conduite = (s: Caracteres, c: Caractere, p: Ped,
     return;
   }
   if (c.e === PLANTE) {
-    // devant vous, là où vous allez, sans descendre du trottoir
-    const x = e.x + det.cos(e.h) * 0.9, y = e.y + det.sin(e.h) * 0.9;
-    if (c.te < 0.05 || det.hypot(c.bx - p.st.x, c.by - p.st.y) > 0.45) vaSurTrottoir(c, x, y);
+    // elle plante sa serpillière à côté de vous (c.ax, c.ay : où vous étiez quand elle a choisi l'endroit)
+    if (c.te < 0.05 || det.hypot(e.x - c.ax, e.y - c.ay) > 0.5) { const q = seau(e); c.ax = e.x; c.ay = e.y; va(c, q.x, q.y); }
     c.face = cap(p, e.x, e.y); geste(c, G.EFFACE);
-    if (det.hypot(c.bx - p.st.x, c.by - p.st.y) <= 0.45 || c.te > 4) { va(c, p.st.x, p.st.y); etape(c, SEAU); }
+    if (det.hypot(c.bx - p.st.x, c.by - p.st.y) <= 0.25 || c.te > 4) { va(c, p.st.x, p.st.y); etape(c, SEAU); }
     return;
   }
   // SEAU : la serpillière plantée, assise sur son seau, bras croisés

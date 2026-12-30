@@ -3,7 +3,7 @@
 import * as THREE from 'three';
 import { declencheur } from '../../audio';
 import { box, colored, cyl } from '../../decor/outils';
-import { PIED, POUSSE, RESTE } from '@shared/comportements/caracteres/influenceur';
+import { A_TERRE, PIED, PORTE, POUSSE, RESTE } from '@shared/comportements/caracteres/influenceur';
 import { G } from '@shared/comportements/caracteres/textes';
 import { hypot } from '@shared/maths';
 import { groundAt } from '@shared/world';
@@ -21,6 +21,8 @@ const poche = (p: Posture): void => gauche(p, 0.05, 0.92, 0.21, 0.9);
 export const coupDoeil = (tg: number): number => { const u = tg % 2.6; return sm(1.45, 1.6, u) * (1 - sm(1.85, 2.0, u)); };
 /** Trépied poussé : le doigt s'arme, touche, pousse (la conduite l'y met à la fin de la seconde). */
 const TOUCHE = 0.4, LACHE = 0.95;
+/** Ce que `vise` dit quand il est renversé ; l'angle du trépied couché (rad). */
+const COUCHE = 3, COUCHE_RAD = 1.42;
 
 const gestes: Record<number, GesteVise> = {
   // il court : une main tient le chapeau
@@ -47,6 +49,8 @@ const gestes: Record<number, GesteVise> = {
   [G.REFAIT]: (p, tg) => { const a = tg * 8.5, k = sm(0.1, 0.4, tg); droite(p, 0.33 + 0.02 * k, 1.5 + 0.075 * Math.cos(a) * k, 0.24 + 0.075 * Math.sin(a) * k, 0.5, 0, -0.2); gauche(p, 0.02, 1.0, 0.24, 1); buste(p, -0.04, 0, 0.06); tete(p, 0.06, 0, 0.16); },
   // du bout du doigt, sur le montant : il vise, il touche, il pousse
   [G.TREPIED]: (p, tg, _t, v) => {
+    // renversé : il se baisse, les deux mains en bas, et le relève
+    if (v.cas === COUCHE) { const b = sm(0, 0.45, tg) * (1 - sm(0.8, 1.1, tg)); droite(p, 0.3 + 0.25 * b, 1.1 - 0.45 * b, 0.14); gauche(p, 0.25 + 0.25 * b, 1.05 - 0.45 * b, 0.14); recul(p, 0.16 * b); buste(p, 0.95 * b); tete(p, 0.2 * b); return; }
     const k = sm(0, TOUCHE, tg), l = hypot(v.x, v.z) || 1, loin = Math.min(0.2, Math.max(0, l - 0.62)), r = Math.min(0.62 + loin, l - 0.2) - 0.1 * (1 - k); droite(p, v.x / l * r, 1.26, v.z / l * r, 0.35); gauche(p, 0.02, 1.0, 0.24, 1);
     recul(p, 0.05 * k); buste(p, (0.2 + 2 * loin) * k); tete(p, 0.05, vers(v.x, v.z) * 0.6, 0.2 * k);
   },
@@ -106,12 +110,13 @@ export const influenceur: Allure = {
   gestes,
   vise(c, p, _s, out) {
     out.x = pied.la ? pied.x : c.ax; out.y = pied.la ? pied.y : c.ay; out.z = MOYEU + TEL;
-    return c.e === RESTE ? VOUS : hypot(p.st.vx, p.st.vy) < 0.2 ? ARRET : 0;
+    return c.cas === A_TERRE ? COUCHE : c.e === RESTE ? VOUS : hypot(p.st.vx, p.st.vy) < 0.2 ? ARRET : 0;
   },
   fixes(a) {
     const J = [0, 1, 2].map(() => a.objet(jambe())), col = a.objet(colonne()), tel = telephone().map(g => a.objet(g));
     const F = new THREE.Matrix4(), M = new THREE.Matrix4(), R = new THREE.Matrix4(), L = new THREE.Matrix4(), T = new THREE.Quaternion(), Q = new THREE.Quaternion(), U = new THREE.Vector3(1, 1, 1), D = new THREE.Vector3(), E = new THREE.Euler(0, 0, 0, 'YXZ'), P = new THREE.Vector3();
-    let en = 0, cap = Math.PI / 2;
+    let en = 0, cap = Math.PI / 2, penche = 0, vite = 0, sens = 0;
+    const axe = new THREE.Vector3(), H = new THREE.Matrix4();
     trepied.poser = (dt, main, lui) => {
       // debout et ouvert (en = 0), ou plié dans la main (en = 1)
       en += Math.max(-dt / 0.45, Math.min(dt / 0.45, (main ? 1 : 0) - en)); const k = en * en * (3 - 2 * en);
@@ -121,7 +126,11 @@ export const influenceur: Allure = {
       if (k > 0) {
         E.set(0, trepied.h, 0.42); T.setFromEuler(E); Q.slerp(T, k); P.lerp(D.set(0, PRISE, 0).applyQuaternion(T).add(trepied.p), k);
       }
-      F.compose(P, Q, U); col.poser(F);
+      if (main) penche = 0;
+      F.compose(P, Q, U);
+      // il bascule autour du point du sol sous lui, vers le cap `sens`
+      if (penche > 0) { axe.set(-Math.sin(sens), 0, -Math.cos(sens)); H.makeRotationAxis(axe, penche); F.premultiply(L.makeTranslation(-P.x, MOYEU - P.y, -P.z)).premultiply(H).premultiply(L.makeTranslation(P.x, P.y - MOYEU, P.z)); }
+      col.poser(F);
       for (let i = 0; i < 3; i++) { R.makeRotationY(i * 2.0944 + 0.5); L.makeRotationZ(ECART * (1 - k) + 0.03 * k); J[i].poser(M.copy(F).multiply(R).multiply(L)); }
       // la tête du trépied le suit : l'écran est toujours de son côté
       R.makeRotationY(cap - trepied.h * k); M.copy(F).multiply(L.makeTranslation(0, TEL, 0)).multiply(R); for (const o of tel) o.poser(M);
@@ -130,12 +139,15 @@ export const influenceur: Allure = {
     };
     return (c, dt) => {
       if (!c.ah || c.rang < 0) { pied.la = false; return; }
-      if (c.cas) return;
-      const pousse = c.geste === G.TREPIED ? sm(TOUCHE, LACHE, c.tg) * (c.ax === PIED.x ? POUSSE : -POUSSE) : 0, x = c.ax + pousse, dx = x - pied.x, dy = c.ay - pied.y, saut = !pied.la || (en === 0 && hypot(dx, dy) > 1.5);
+      if (c.cas === PORTE) return;
+      const pousse = !c.cas && c.geste === G.TREPIED ? sm(TOUCHE, LACHE, c.tg) * (c.ax === PIED.x ? POUSSE : -POUSSE) : 0, x = c.ax + pousse, dx = x - pied.x, dy = c.ay - pied.y, saut = !pied.la || (en === 0 && hypot(dx, dy) > 1.5);
       if (saut || en > 0) { pied.x = x; pied.y = c.ay; } else { const l = hypot(dx, dy), m = Math.min(1, 1.3 * dt / (l || 1)); pied.x += dx * m; pied.y += dy * m; }
       pied.la = true;
       // vers lui ; au moment de « restez », il se tourne vers vous
       const vous = c.e === RESTE && c.geste === G.RESTEZ && c.tg > 0.5;
+      // renversé, il tombe de plus en plus vite ; relevé, il remonte sous la main
+      if (c.cas === A_TERRE) { vite += 14 * dt; penche = Math.min(COUCHE_RAD, penche + vite * dt); sens = c.note; }
+      else { vite = 0; penche = Math.max(0, penche - 3 * dt); }
       trepied.poser(dt, null, vous ? Math.atan2(c.note - pied.y, c.k - pied.x) : trepied.lui ?? c.ah); trepied.lui = null;
     };
   },
@@ -158,7 +170,7 @@ export const influenceur: Allure = {
       // les lunettes glissent au bout du nez devant l'écran
       const v = c.geste === G.ECRAN ? sm(0.3, 0.6, c.tg) : 0; baisse += Math.max(-4 * dt, Math.min(4 * dt, v - baisse));
       lun.poser(N.multiplyMatrices(k.os(B.head), L.makeTranslation(0.016 * baisse, -0.024 * baisse, 0)));
-      if (c.cas && c.ah) { k.main(true, main.p, av); main.h = p.st.h; pied.la = true; if (trepied.poser(dt, main, p.st.h + Math.PI)) { pied.x = p.st.x; pied.y = p.st.y; } }
+      if (c.cas === PORTE && c.ah) { k.main(true, main.p, av); main.h = p.st.h; pied.la = true; if (trepied.poser(dt, main, p.st.h + Math.PI)) { pied.x = p.st.x; pied.y = p.st.y; } }
       else trepied.lui = Math.atan2(p.st.y - pied.y, p.st.x - pied.x);
     };
   },

@@ -1,8 +1,8 @@
 // L'influenceur (T870a) : sa prise qu'il recommence, le trépied qui n'est jamais dans un solide, vous dans le champ, et vous qu'il suit.
 import { describe, expect, it } from 'vitest';
-import { V_PIED } from '@shared/comportements/caracteres/etat';
+import { V_PIED, V_VOITURE } from '@shared/comportements/caracteres/etat';
 import { INFLUENCEUR, POSTES } from '@shared/comportements/caracteres/postes';
-import { COURT, MARCHE, PIED, PORTEE, RENTRE, RESTE, SUIT, SUIT_ECART, SUIT_MAX, VERIFIE, DEPART, FIN } from '@shared/comportements/caracteres/influenceur';
+import { COURT, MARCHE, PIED, A_TERRE, PORTE, PORTEE, RENTRE, RESTE, SUIT, SUIT_ECART, SUIT_MAX, VERIFIE, DEPART, FIN } from '@shared/comportements/caracteres/influenceur';
 import { G } from '@shared/comportements/caracteres/textes';
 import { staticGap, STATICS } from '@shared/world';
 import { banc } from './banc-caracteres';
@@ -47,8 +47,8 @@ describe('la même photo, encore', () => {
     const b = neuf(); let pousse = 0, pris = 0, rendu = 0, cas = 0; const d = (x: number, y: number): number => Math.hypot(b.p.st.x - x, b.p.st.y - y);
     let ax = PIED.x, ay = PIED.y; const suis = (): void => {
       if (b.c.geste === G.TREPIED) { pousse++; expect(d(b.c.ax, b.c.ay)).toBeLessThan(PORTEE + 0.05); }
-      if (b.c.cas && !cas) { pris++; expect(d(ax, ay)).toBeLessThan(PORTEE + 0.05); }
-      if (!b.c.cas && cas) { rendu++; expect(d(b.c.ax, b.c.ay)).toBeLessThan(PORTEE + 0.05); }
+      if (b.c.cas === PORTE && cas !== PORTE) { pris++; expect(d(ax, ay)).toBeLessThan(PORTEE + 0.05); }
+      if (b.c.cas !== PORTE && cas === PORTE) { rendu++; expect(d(b.c.ax, b.c.ay)).toBeLessThan(PORTEE + 0.05); }
       cas = b.c.cas; ax = b.c.ax; ay = b.c.ay;
     };
     passe(b); b.run(8); passe(b); b.run(14, suis); b.attend(() => b.c.e === MARCHE && b.c.te > 0.5, 40);
@@ -101,5 +101,28 @@ describe('mêmes règles que tout le monde', () => {
     const b = neuf(); passe(b); b.run(8); expect(b.c.temps).toBe(1);
     b.enlace(); b.run(7); expect(b.c.temps).toBe(0); expect(b.gestes).toContain(G.RESTEZ);
     b.attend(() => b.c.e === VERIFIE, 30); expect(V_PIED).toBe(b.e.vehicule);
+  });
+});
+describe('le trépied ne se traverse pas', () => {
+  /** Attend qu'il soit loin de son trépied, au début d'une prise. */
+  const debout = (): B => { const b = neuf(); b.attend(() => b.c.e === MARCHE && b.c.te > 0.5, 30); return b; };
+  const releve = (b: B): void => { b.attend(() => b.c.cas === 0, 30); expect(b.c.geste).not.toBe(G.TREPIED); libre(b); };
+  it('vous à pied dedans : il tombe, attend que vous sortiez, puis le relève à portée de main', () => {
+    const b = debout(); Object.assign(b.e, { x: b.c.ax + 0.3, y: b.c.ay }); b.pas();
+    expect(b.c.cas).toBe(A_TERRE); expect(Math.cos(b.c.note)).toBeLessThan(-0.9);
+    b.run(12); expect(b.c.cas).toBe(A_TERRE);
+    b.e.x = 8; b.e.y = 44;
+    let main = 9; b.attend(() => b.c.cas === 0, 30, () => { if (b.c.geste === G.TREPIED) main = Math.min(main, Math.hypot(b.c.ax - b.p.st.x, b.c.ay - b.p.st.y)); });
+    expect(main).toBeLessThan(PORTEE);
+  });
+  it('un promeneur, et votre voiture : la même chose ; à un mètre, rien', () => {
+    const loin = debout(); loin.fixes.push([loin.passant(), loin.c.ax + 1, loin.c.ay]); loin.run(1); expect(loin.c.cas).toBe(0);
+    const b = debout(); const i = b.passant(); b.fixes.push([i, b.c.ax - 0.3, b.c.ay]); b.run(0.2); expect(b.c.cas).toBe(A_TERRE);
+    b.fixes.length = 0; b.peds[i].st.y = 30; releve(b);
+    const v = debout(); Object.assign(v.e, { x: v.c.ax + 2, y: v.c.ay, h: 0, vehicule: V_VOITURE }); v.run(0.1); expect(v.c.cas).toBe(A_TERRE);
+  });
+  it('dans sa main, il ne tombe sur personne', () => {
+    const b = troisieme(); b.va(-8, 47, 1.4); b.run(2); expect(b.c.cas).toBe(PORTE);
+    b.e.x = b.p.st.x + 0.3; b.e.y = b.p.st.y; b.run(0.5); expect(b.c.cas).toBe(PORTE);
   });
 });

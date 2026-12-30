@@ -1,11 +1,13 @@
 // Le cycliste furieux (T866a, docs/personnages-memorables.md §6) : il va et vient sur sa piste et sonne même vide. Quelqu'un ou quelque chose
 // devant lui : arrêt net, pied à terre, la sonnette de plus en plus vite, « La piste ! » ; il n'a pas l'idée de passer à côté. La troisième
 // fois, il descend, contourne en poussant son vélo et remonte plus loin. À vélo vous aussi : « Ah ! Enfin. » De quoi rouler : velo.ts.
+// Devant vous à pied, il ne s'arrête pas nez à nez : il se range de côté par rapport à votre caméra, qui sinon le cacherait derrière vous.
 import { CAR_OFF, CAR_R } from '../../car';
 import * as det from '../../maths';
 import type { Ped } from '../../peds';
-import { cap, type Caractere, type Caracteres, type Conduite, cran, dire, type Entree, etape, geste, V_COURSE, V_VOITURE } from './etat';
-import { EN_SELLE, freiner, PISTE, POUSSE, pousser, rouler } from './velo';
+import { staticGap, STATICS } from '../../world';
+import { cap, type Caractere, type Caracteres, type Conduite, cran, dire, type Entree, etape, geste, V_COURSE, V_PIED, V_VOITURE } from './etat';
+import { EN_SELLE, freiner, PISTE, POUSSE, pousser, rouler, V_VELO } from './velo';
 import { G, P } from './textes';
 
 // Étapes (c.e). c.n : son sens (1 : vers l'est) ; (c.ax, c.ay) : ce qui le gêne, c.note : sa demi-longueur ; c.cas : la chute est faite (il se
@@ -17,6 +19,8 @@ export const ROULE = 0, ARRET = 1, CONTOURNE = 2, REMONTE = 3;
 export const X0 = -20, X1 = 32;
 const VOIT = 3, LACHE = 3.8;             // m devant lui : il freine en deçà du premier (arrêt vers 1,5 m), repart au-delà du second
 const COTE = 0.9, COTE_AUTO = 1.4;       // m : demi-largeur de ce qui le gêne, personne, voiture
+/** Devant vous à pied : il se range à partir de VUE m, à COTE_VU m de côté et LONG_VU m plus loin que vous vu de la caméra. */
+export const VUE = 6, COTE_VU = 1.5, LONG_VU = 0.8;
 const LIBRE = 0.8, PATIENCE = 8;         // s : voie libre avant de repartir ; au même arrêt, un cran de plus toutes les PATIENCE
 
 // le regard de devant() : d'où il regarde, vers où, et le plus proche trouvé (aucune allocation par pas)
@@ -37,6 +41,16 @@ function devant(c: Caractere, p: Ped, bx: number, e: Entree, tous: readonly Ped[
   return mieux;
 }
 function sonne(c: Caractere, dt: number, pas: number): void { if ((c.reste -= dt) <= 0) { c.klaxons++; c.reste = pas; } }
+/** La place où se ranger, à côté de vous ; le côté où il est déjà, l'autre si un obstacle y est. */
+function range(p: Ped, e: Entree): typeof PT {
+  const long = (p.st.x - e.x) * e.cdx + (p.st.y - e.y) * e.cdy > 0 ? LONG_VU : -LONG_VU;
+  let k = (p.st.y - e.y) * e.cdx - (p.st.x - e.x) * e.cdy >= 0 ? COTE_VU : -COTE_VU;
+  for (let i = 0; i < 2; i++, k = -k) {
+    PT.x = e.x + e.cdx * long - e.cdy * k; PT.y = e.y + e.cdy * long + e.cdx * k;
+    if (STATICS.every(o => staticGap(o, PT.x, PT.y) > 0.6)) break;
+  }
+  return PT;
+}
 const salue = (c: Caractere, e: Entree, p: Ped): boolean => e.cycle && c.pres && Math.abs(e.y - PISTE.y) < 2 && det.hypot(e.x - p.st.x, e.y - p.st.y) < 8;
 /** Les trois points du détour : à côté, au-delà, puis de retour sur la piste. */
 const PT = { x: 0, y: 0 };
@@ -58,8 +72,10 @@ export const conduiteCycliste: Conduite = (s: Caracteres, c: Caractere, p: Ped, 
     if (c.velo === POUSSE) { etape(c, REMONTE); return; }
     if (Math.abs(p.st.x - bout) < 0.6) { c.n = -c.n; return; }
     if (salue(c, e, p) && !c.vu) { c.vu = 1; geste(c, G.SALUT_VELO); c.tg = 0; dire(s, c, P.ENFIN, p, e); }
-    if (devant(c, p, bout, e, tous) < VOIT) {
-      etape(c, ARRET); c.ah = 0; c.reste = 0.8; freiner(c, p); c.velo = EN_SELLE;
+    const loin = devant(c, p, bout, e, tous), vous = e.vehicule === V_PIED && c.ax === e.x && c.ay === e.y;
+    if (loin < (vous ? VUE : VOIT)) {
+      // k 0 : il lui reste à se ranger à côté de vous
+      etape(c, ARRET); c.ah = 0; c.reste = 0.8; c.k = vous ? 0 : 1; freiner(c, p); c.velo = EN_SELLE;
       if (!c.cas && !salue(c, e, p)) cran(s, c);
       return;
     }
@@ -72,9 +88,18 @@ export const conduiteCycliste: Conduite = (s: Caracteres, c: Caractere, p: Ped, 
     return;
   }
   if (c.e === ARRET) {
-    freiner(c, p);
-    c.ah = devant(c, p, bout, e, tous) < LACHE ? 0 : c.ah + dt;
+    // rangé, vous n'êtes plus dans son couloir : tant que vous restez où il vous a vu (c.ax, c.ay), la piste est prise
+    const tient = c.ax === e.x && c.ay === e.y || e.vehicule === V_PIED && !c.note && det.hypot(e.x - c.ax, e.y - c.ay) < 1;
+    const ax = c.ax, ay = c.ay, note = c.note, loin = devant(c, p, bout, e, tous);
+    c.ah = loin < LACHE || tient ? 0 : c.ah + dt;
+    if (loin >= LACHE) { c.ax = ax; c.ay = ay; c.note = note; }
     if (c.ah > LIBRE) { etape(c, ROULE); return; }
+    freiner(c, p);
+    if (!c.k) {
+      const q = range(p, e), d = det.hypot(q.x - p.st.x, q.y - p.st.y);
+      if (d > 0.35 && c.te < 3) { rouler(c, p, q.x, q.y); c.allure = Math.min(V_VELO, 0.8 + d * 1.6); geste(c, G.PEDALE); return; }
+      c.k = 1; c.te = 0.5;
+    }
     if (c.ah === 0) c.face = cap(p, c.ax, c.ay);
     if (salue(c, e, p)) {
       // un confrère : il attend sans un coup de sonnette
