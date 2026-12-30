@@ -10746,3 +10746,6 @@ B1386 : cinq bancs du parvis remis ; `t826-arbres` exige leur place, leur siège
 - Store du 13 : « BEDOS » entier. Rue d'entrée de la place Dauphine : devantures sombres éclaircies (`nuit`). « Square du Vert-Galant » au square sur la carte.
 - Photos : Wikimedia Commons et Panoramax ont limité les demandes ; proportions fines du grand magasin supposées.
 - Non fait : essais de rendu, temps d'image, vitest entier, iPhone, nuit.
+## T825 : `pontneuf` – `orfevres`, raccord (ii), traversées (30 décembre)
+
+`client/test/t825-traversees.test.mjs` : d'`arts` au bout du parvis à pied et en sprint, voies à 8 et 14 m/s, bords, porte, bout est, voitures garées. Trouvé dans la v10 : deux débouchés sans rien de dessiné (rue de Harlay, rue de Lutèce) et une voiture garée coincée contre une borne ; corrigés en v11. Mutations vues échouer : paquet jamais reçu (traversées), monde sans solides (bords), paquet jamais livré (porte), niveau non appliqué (essai de niveau 18). Aucun essai de rendu.

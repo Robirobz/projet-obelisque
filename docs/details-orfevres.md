@@ -84,6 +84,12 @@ Pierre #736a5c, pavillon gris #626157, toit de la chapelle #808483, flèche #5c6
 - **Budget** : 43 052 triangles, 38 appels, 1 123 804 octets, 16,5 Mio de textures (v8 : 40 171 triangles, 36 appels, 1 084 416 octets).
 - **Faible** : vue fermée, un grand pignon beige et nu ferme la rive gauche à x 2313-2330 ; 38 appels sur 38, plus rien à ajouter sans fondre.
 
+## Raccord (ii) : traversées (T825, 30 déc., paquet v11)
+
+- **Murs invisibles fermés** par des barrières dessinées (`style.fermees`) : débouchés de la rue de Harlay (`harlay`) et de la rue de Lutèce (`lutece`), où l'on s'arrêtait devant 7 à 17 m de vide. Une voiture garée qui chevauchait une borne est déplacée de 0,5 m.
+- **Essai** `t825-traversees` (chemins : `lieu/route.mjs`, partagé avec `t824-traversees`) : trottoirs et voies d'`arts` au bout du parvis, bords, voitures garées, portes. Un arrêt au bord de l'aire doit avoir quelque chose de dessiné à 2,5 m au plus (baies en retrait : jusqu'à 1,85 m).
+- **Limite** : à pied, contre la barrière de `notredame` pas encore reçu, le marcheur qui pousse droit glisse vers l'angle nord.
+
 ## À dessiner à la main (vu du brouillon ; 1 à 5 faits, 6 en volume)
 1. Parapet, mur de quai, eau, berge : `tools/lieux/commun/quais.py` (matières `t111-quai`, `t38-seine`, candélabres, bouquinistes).
 2. Pont Saint-Michel.
