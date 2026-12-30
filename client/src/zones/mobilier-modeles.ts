@@ -106,6 +106,44 @@ function metro(): Modele {
   const images = [b.pierre, ...b.images].map((g, k) => adapter(g.index ? g.toNonIndexed() : g, k > 0 && k < 5));
   return { metal: mergeVertices(user(mergeGeometries([adapter(mparts(b.fonte.slice(0, -4))), adapter(mparts(b.fonte.slice(-4)), true)])!, 0.4), 1e-3), images: mergeVertices(mergeGeometries(images)!) };
 }
+/** Corbeille de rue à sac apparent : poteau sur platine, cerceau, sac de plastique vert pendu, son bord retourné par-dessus. `n` (0 à 1) : la copie
+ *  (tour, plis, remplissage, penchant). Le sac est opaque, dans la classe du verre dépoli (`glow` : sans métal, reflet doux, un reste de clarté) ;
+ *  ce qui le fait croire translucide est dans ses couleurs : clair là où il est vide, sombre et tacheté là où l'on devine le contenu. */
+function corbeille(n = 0.5): Modele {
+  const N = 16, H = 0.9, h = (i: number, k: number) => bruit(i + 31 * n, k + 7.3) * 2 - 1, plein = 0.42 + 0.2 * h(1, 90), V = 0x2f7a48;
+  type Rang = (i: number, c: number, s: number) => number[];
+  // une nappe de rangs de N points [x, y, z, r, v, b], du haut vers le bas, vue du dehors (`dedans` : du dedans, le troisième rang réduit à un point)
+  const nappe = (rangs: Rang[], dedans = false): MP => {
+    const p: number[] = [], c: number[] = [], I: number[] = [];
+    rangs.forEach((f, q) => { for (let i = 0; i < N; i++) {
+      const a = i * 2 * PI / N, [x, y, z, ...t] = f(i, cos(a), sin(a)); p.push(x, y, z); c.push(...t, glow);
+      if (q) { const j = (i + 1) % N, u = q * N, v = u - N, t = [v + i, v + j, u + j, v + i, u + j, u + i]; I.push(...dedans ? t.slice(0, q > 1 ? 3 : 6).reverse() : t); }
+    } });
+    const g = new THREE.BufferGeometry().setAttribute('position', new THREE.Float32BufferAttribute(p, 3)).setAttribute('color', new THREE.Float32BufferAttribute(c, 4)); g.setIndex(I); g.computeVertexNormals(); return [g, -1, glow];
+  };
+  // un pli sur deux rentre, inégal
+  const pli = (i: number) => (i % 2 ? -1 : 1) * (0.65 + 0.35 * h(i, 1));
+  // hauteur, rayon, force des plis, aplatissement (le bas finit en couture)
+  const sac = ([[0.88, 0.215, 0.022, 1], [0.69, 0.188, 0.03, 1], [0.5, 0.198, 0.02, 1], [0.36, 0.202, 0.014, 0.88], [0.25, 0.145, 0.016, 0.52], [0.205, 0.09, 0, 0.1]] as const).map(([y, r, f, e], q): Rang => (i, c, s) => {
+    const b = 1 - y / H, R = r + f * pli(i) + 0.014 * h(i, q + 10) * (q ? 1 : 0), bas = lisse(plein + 0.1, plein - 0.06, y);
+    // vide : clair, un pli sur l'autre, quelques arêtes presque blanches ; plein : sombre, puis papiers clairs et cartons bruns derrière le vert
+    const k = (0.8 + 12 * f * pli(i) + 0.12 * h(i, q + 20) + 0.5 * Math.max(0, h(i, 8) - 0.45)) * (1 - 0.6 * bas), t = h(i, q + 40), w = bas * 0.8 * Math.max(0, t - 0.15), m = bas * 0.12 * Math.max(0, -t);
+    return [c * R + 0.05 * b * h(3, 3), y + 0.05 * b * b * (c * h(5, 5) + s * h(6, 6)), s * R * e + 0.05 * b * h(4, 4), k * 0.3 + w + m, k * 0.62 + w * 1.1 + m * 0.4, k * 0.24 + w * 0.7];
+  });
+  const P: MP[] = [
+    nappe(sac),
+    // le bord retourné : il bouffe sous le cerceau, son ourlet ondule
+    nappe([(_, c, s) => [c * 0.232, 0.918, s * 0.232, 0.38, 0.72, 0.34], (i, c, s) => { const R = 0.258 + 0.028 * h(i, 2), k = 0.82 + 0.35 * pli(i); return [c * R, 0.785 + 0.045 * h(i, 4), s * R, 0.3 * k, 0.62 * k, 0.26 * k]; }]),
+    // l'élastique qui le serre
+    nappe([(_, c, s) => [c * 0.25, 0.888, s * 0.25, 0.012, 0.03, 0.018], (_, c, s) => [c * 0.254, 0.868, s * 0.254, 0.012, 0.03, 0.018]]),
+    // la bouche : le sac vu du dedans, de plus en plus sombre
+    nappe([(_, c, s) => [c * 0.232, 0.918, s * 0.232, 0.32, 0.62, 0.28], (i, c, s) => { const R = 0.19 + 0.015 * pli(i), k = 0.8 + 0.25 * pli(i); return [c * R, 0.76, s * R, 0.1 * k, 0.24 * k, 0.12 * k]; }, () => [0, 0.6, 0, 0.03, 0.05, 0.03]], true),
+    [new THREE.CylinderGeometry(0.03, 0.03, 0.95, 8, 1, true).translate(0.27, 0.575, 0), V, 0.3], [new THREE.CircleGeometry(0.03, 8).rotateX(-PI / 2).translate(0.27, 1.05, 0), V, 0.3],
+    [box(0.07, 0.09, 0.05, 0.245, 0.9, 0), V, 0.3],
+    [new THREE.CylinderGeometry(0.13, 0.135, 0.02, 8, 1, true).translate(0.2, DALLE + 0.01, 0), V, stone], [new THREE.CircleGeometry(0.13, 8).rotateX(-PI / 2).translate(0.2, DALLE + 0.02, 0), V, stone],
+  ];
+  const g = finir(P, 0.7, 0.3); g.rotateY(0.2 * h(2, 2)); return { metal: g };
+}
 /** Grille de fonte au pied d'un arbre : trois rangs de lames rayonnantes dans un cadre carré, la terre dessous. */
 function grille(): Modele {
   const p: number[] = [], N = 28, y = DALLE + 0.022;
@@ -118,7 +156,7 @@ function grille(): Modele {
   for (let k = 0; k < 4; k++) P.push([box(1.44, 0.035, 0.06, 0.03, DALLE + 0.012, 0.72).rotateY(k * PI / 2), 0x94866c, 0.1]);
   return { metal: finir(P, 0.35, 0.1) };
 }
-export const MODELES = { borne, potelet, feu, mat, candelabre, kiosque, metro, grille };
+export const MODELES = { borne, potelet, feu, mat, candelabre, kiosque, metro, grille, corbeille };
 export type Genre = keyof typeof MODELES;
 
 // ---------- Platane proche ----------
