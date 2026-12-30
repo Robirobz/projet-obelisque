@@ -11,7 +11,7 @@ L'enseigne en potence porte le nom sur deux lignes (sur la photo, une ligne trop
 import math
 
 import boutiques as BO
-from devantures_outils import SUR, Panneau, aplat, drapeau, uni
+from devantures_outils import Panneau, aplat, drapeau, uni
 from enseignes_rue import ecrire, large
 
 LIEU = 'havre'
