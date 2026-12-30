@@ -47,7 +47,7 @@ def embleme(p, x, z, c):
 
 
 def images():
-    r = {'hav001-beige': uni(BEIGE), 'hav001-creme': uni(CREME)}
+    r = {'hav001-beige': uni(BEIGE), 'hav001-nuit': uni((13, 13, 16)), 'hav001-creme': uni(CREME)}
     t = Panneau(0.4 * len(COULEURS), 0.4, 20, NOIR)
     for k, c in enumerate(COULEURS.values()): t.rect(0.4 * k, 0, 0.4 * k + 0.4, 0.4, c)
     r['hav001-teintes'] = t.fini()
@@ -72,7 +72,7 @@ def salle(F, cle, a, b, z0, z1):
     """La boutique gardée derrière sa glace, fond et joues sombres."""
     import boutiques as BO
     q = BO.BOUTIQUES[cle]; _, sol, _, pieces = BO.garnir(q); prof = BO.PROF[q['rang']]
-    F.boite(a, b, z0, z1, prof, 'f-noir', sol, (46, 40, 38)); F.etaler(a, b, z0, prof, pieces, q['rang'], 0); F.verre(a, b, z0, z1, 0.0, False, prof)
+    F.boite(a, b, z0, z1, prof, 'hav001-nuit', sol, (46, 40, 38)); F.etaler(a, b, z0, prof, pieces, q['rang'], 0); F.verre(a, b, z0, z1, 0.0, False, prof)
 
 
 def banque(F, s0, s1, H):
@@ -88,7 +88,7 @@ def banque(F, s0, s1, H):
     c = (a + b) / 2; F.mur(c - LB / 2, c + LB / 2, zb + 0.19, zb + 0.19 + HB, 0.1, 'hav001-banque')
     drapeau(F, X(6.4), zb + 0.08, 'hav001-carre', 0.5, 0.5, BEIGE, 0.12)
     creux(F, a, b, SLAB_H, zb, 0.62, (12, 12, 14), (10, 10, 12)); F.verre(a, b, SLAB_H, zb, -0.05, False)
-    for x, y in ((a, c), (c, b)): F.mur(x, y, SLAB_H, zb, -0.6, 'f-noir')                  # le fond sombre de la salle
+    for x, y in ((a, c), (c, b)): F.mur(x, y, SLAB_H, zb, -0.6, 'hav001-nuit')                  # le fond sombre de la salle
     for x in (a, X(2.2), b - 0.07): P(F, x, x + 0.07, 0.0, zb, 0.02, 'anthracite')
     # les distributeurs : corps sombre, écran, fronton clair
     for m in (4.0, 5.0):
