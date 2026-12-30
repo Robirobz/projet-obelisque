@@ -181,6 +181,12 @@ describe('T341 : descendre d\'une margelle', () => {
       expect(0.7 * (a.kt - b.kt)).toBeLessThan(0.045); expect(a.levee - b.levee).toBeLessThan(0.05); expect(a.recul - b.recul).toBeLessThan(0.05); a = b; }
     expect([a.kt, a.recul, a.assise, a.levee]).toEqual([0, 0, 0, 0]);
   });
+  it('la margelle est ronde : on glisse assis dessus, sans la quitter', () => {
+    const R = 7.2; for (const tr of [1.05, -2.8]) { let pire = 0;
+      for (let u = 0; u <= 0.4; u += 0.02) { const d = descenteCote(1.05, u, tr, R); pire = Math.max(pire, Math.abs(Math.hypot(R - d.creux, tr * (1 - d.kt)) - R)); }
+      expect(pire).toBeLessThan(1e-9); expect(descenteCote(1.05, 1, tr, R).creux).toBe(0); }
+    expect(descenteCote(1.05, 0.4, -2.8, R).creux).toBeGreaterThan(0.5);
+  });
 });
 
 describe('T341 : initiatives du public et places du concert', () => {
