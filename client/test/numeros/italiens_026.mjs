@@ -12,14 +12,18 @@ for cle, w in (('ita26-restaurant', 4.3), ('ita26-cafe', 10.0)):
     tri = 2 * (F.mur.call_count + F.plat.call_count + F.verre.call_count + F.E.rel.call_count + F.E._verser.call_count) + 10 * F.bloc.call_count
     noms = [(n, a, b, z0, z1, list(im[n][0].shape[:2])) for n, a, b, z0, z1 in poses if n.endswith('-nom')]
     fonds = sorted({c.args[5] for c in F.mur.call_args_list + F.plat.call_args_list if len(c.args) > 5 and isinstance(c.args[5], str)})
-    out.append([cle, w, tri, noms, fonds])
+    coffres = [(a, b) for n, a, b, z0, z1 in poses if n == 'italiens028-angle']
+    out.append([cle, w, tri, noms, fonds, coffres])
 print(json.dumps(out))
 `;
 
 export const essais = ({ it, expect, lancer, tenir }) => {
   it('le nom entier au café, aucun sur la suite du restaurant, triangles sous le plafond', () => {
     const attendus = { 'ita26-restaurant': ['italiens026-nom'], 'ita26-cafe': [] };
-    for (const [cle, w, tri, noms, fonds] of lancer()) {
+    for (const [cle, w, tri, noms, fonds, coffres] of lancer()) {
+      // T912 : le coffre d'angle est au coin de la rue des Italiens (bord ouest du café), pas 11 m plus loin
+      expect(coffres.length).toBe(cle === 'ita26-cafe' ? 1 : 0);
+      if (cle === 'ita26-cafe') expect(coffres[0][0]).toBeLessThanOrEqual(0.1);
       if (cle === 'ita26-restaurant') {
         // les globes et le bandeau à lettres floues remplacent les lampes jaunes en rectangles
         expect(fonds).toEqual(expect.arrayContaining(['italiens026-globe', 'italiens026-cartouche', 'italiens026-vif']));

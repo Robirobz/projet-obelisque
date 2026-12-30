@@ -14,7 +14,7 @@ Café vietnamien (`ita26-restaurant`)
 Restaurant italien, l'angle (`ita26-cafe`), suite du 28
   police : aucune (le grand nom est au 28, il n'est pas répété)
   couleurs : toile crème, bord et joues rouge orangé, pierre claire, bois blond, fond sombre
-  forme en gros : à l'angle une porte à petits bois, puis le même store long et profond jusqu'au 28
+  forme en gros : au coin de la rue, un coffre en saillie à corniche verte sur une porte à petits bois (nom au 28), puis le même store long et profond jusqu'au 28
   enseigne sur la rue : aucune
   signes distinctifs : le bord rouge du store
 Vitrines : fonds sombres sans salle. La façade sur la rue des Italiens n'est pas à ce dessin."""
@@ -28,6 +28,7 @@ NOM = 'HANOÏ CÀ PHO'
 GRIS, ROUGE, FRONT, OCRE, PIERRE, BRUN = (150, 144, 136), (182, 46, 30), (112, 32, 26), (176, 146, 104), (200, 188, 166), (58, 32, 22)
 CREME, ORANGE, BOIS, SOMBRE, LUEUR, LETTRE = (238, 224, 190), (204, 70, 40), (192, 160, 112), (34, 26, 22), (232, 156, 66), (255, 247, 226)
 VIF, CLAIR, BEIGE, GLOBE, COEUR = (232, 74, 28), (252, 230, 204), (190, 154, 108), (255, 140, 30), (255, 214, 130)
+VERT = (44, 62, 50)
 
 # les deux lignes sont élargies jusqu'aux murs : l'angle de chaque côté de la rue des Italiens (LISTE leur donnait 3,6 et 9,2 m)
 LIGNES = {'ita26-restaurant': ('N', 237.45, 4.3, 'ita26-restaurant', '', 'tables', 'T', 'rouge', dict(c=(112, 32, 26), pieces=('table1',), fond='f-feuilles')),
@@ -122,21 +123,23 @@ def cafe(F, s0, s1, H):
 
 
 def angle(F, s0, s1, H):
-    """Suite du restaurant du 28 : porte à petits bois à l'angle, puis le même long store, jusqu'à la porte du 28 (1 m au-delà de sa ligne)."""
-    b = s1 + 1.0
+    """Suite du restaurant du 28 : au coin de la rue, le coffre en saillie sur sa porte à petits bois ; puis le même long store, jusqu'à la porte du 28 (1 m au-delà de sa ligne)."""
+    b = s1 + 1.0; k = s0 + 3.0
     a(F, s0, b, 0.0, 2.6, -0.12, 'sombre')
     a(F, s0, b, ZM, H, 0.03, 'pierre')
-    for u, z, l in ((0.22, 1.78, 0.34), (0.31, 1.6, 0.2), (0.5, 1.84, 0.3), (0.73, 1.66, 0.38), (0.9, 1.8, 0.22)):
+    for u, z, l in ((0.31, 1.6, 0.2), (0.5, 1.84, 0.3), (0.73, 1.66, 0.38), (0.9, 1.8, 0.22)):
         s = s0 + (b - s0) * u; a(F, s, s + l, z, z + 0.17, -0.11, 'lueur')
     F.verre(s0 + 0.1, b - 0.1, 0.45, 2.6, 0.0, False)
-    k = s0 + 1.8
-    for s in (s0 + 0.08, s0 + 0.65, s0 + 1.2, k): a(F, s - 0.05, s + 0.05, 0.0, 2.6, 0.07, 'bois')
-    for z in (1.35, 2.15): a(F, s0, k, z, z + 0.07, 0.065, 'bois')
+    for s in (s0 + 0.08, s0 + 0.95, s0 + 1.5, s0 + 2.05, k - 0.08): a(F, s - 0.05, s + 0.05, 0.0, 2.6, 0.07, 'bois')
+    for z in (1.35, 2.2): a(F, s0, k, z, z + 0.07, 0.065, 'bois')
     a(F, s0, b, 0.0, 0.42, 0.05, 'bois')
     for z in (0.95, 1.55): a(F, k, b, z, z + 0.07, 0.04, 'bois')
     for i in range(1, 4):
         s = k + (b - k) * i / 3; a(F, s - 0.2 if i == 3 else s - 0.1, s if i == 3 else s + 0.1, 0.0, 2.6, 0.08, 'creme')
-    store(F, s0 + 0.08, b, 'creme', 'orange', 2.18)
+    # le coffre : crème, lettres rouges du 28, corniche vert sombre
+    F.bloc(s0, k, 0.0, 0.5, 2.64, 3.5, CREME, 'gd'); F.plat(s0, k, 0.0, 0.5, 2.64, CREME, False); F.mur(s0 + 0.05, k - 0.05, 2.64, 3.5, 0.51, 'italiens028-angle')
+    aplat(F, s0 - 0.02, k + 0.02, 3.5, 3.66, 0.62, 'italiens028-vert'); F.plat(s0 - 0.02, k + 0.02, 0.0, 0.62, 3.66, VERT); F.plat(s0 - 0.02, k + 0.02, 0.0, 0.62, 3.5, VERT, False)
+    store(F, k + 0.05, b, 'creme', 'orange', 2.18)
 
 
 FACADES = {'ita26-restaurant': cafe, 'ita26-cafe': angle}
