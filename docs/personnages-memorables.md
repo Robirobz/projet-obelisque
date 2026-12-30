@@ -260,6 +260,8 @@ Trouvé en route :
 - **B1238** : file des crêpes, défaut ancien vu à T856d : la tête et le second peuvent se croiser (le second debout entre la tête et le comptoir, à sa propre place) et se bloquer pour de bon ; vu avec le joueur tenu 2,8 m en retrait, 3 graines sur 80 (8, 20, 75) servent 15 crêpes ou moins en 10 min.
 - **B1343** : les conduites ne voient ni les joueurs des autres téléphones ni votre auto garée (`Entree` n'a que le joueur local) : le cycliste ne freine pas devant eux.
 - **B1366** : le trépied de l'influenceur se renverse devant vous, un promeneur ou une auto, mais la foule de fond et les joueurs des autres téléphones le traversent encore.
+- **T932** (relecture du 30 déc.) : dix personnages de la place pour six rangs, et un poste ne paraît que caché, à plus de 60 m du joueur. En marchant droit vers chacun, un sur deux manquait (50 arrivées sur 108), dont le cycliste, le touriste et le voiturier ; un trépied sans influenceur reste dessiné et se traverse.
+- **T933** (même relecture) : à la caméra du jeu, le doigt sur les lunettes de la dame du banc, les gestes de l'agent et le comptage de la dame aux pigeons ne se lisent pas ; seules leurs bulles se lisent.
 
 ## 7. Sources sur Paris
 
