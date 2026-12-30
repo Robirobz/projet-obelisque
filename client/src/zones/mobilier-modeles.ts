@@ -4,6 +4,7 @@
 import * as THREE from 'three';
 import { mergeGeometries, mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
 import { box, cyl, lathe } from '../decor/outils';
+import { borneNoire, feuTricolore } from '../decor/mobilier';
 import { boucheMetro, image, ouvertureBouche } from '../decor/mobilier-pres';
 import { candelabra, MAT, mparts, type MP } from '../ornements';
 
@@ -16,12 +17,12 @@ export const bruit = (a: number, b: number) => { const s = sin(a * 12.9898 + b *
 const deplacer = (g: THREE.BufferGeometry, f: (p: THREE.Vector3) => void) => { const p = g.attributes.position, v = new THREE.Vector3(); for (let i = 0; i < p.count; i++) { f(v.fromBufferAttribute(p, i)); p.setXYZ(i, v.x, v.y, v.z); } return g; };
 /** Défauts d'usage, dans les couleurs de sommet : pied sali d'éclaboussures, coulures verticales, taches ; `force` 0 à 1. Le verre et les lampes restent propres. */
 function user(g: THREE.BufferGeometry, force: number, haut = 0.45): THREE.BufferGeometry {
-  const p = g.attributes.position, c = g.attributes.color;
-  for (let i = 0; i < p.count; i++) {
-    if (c.getW(i) > 0.9) continue;
-    const x = p.getX(i), y = p.getY(i), z = p.getZ(i), a = Math.round(Math.atan2(z, x) * 5), n = bruit(a, Math.round(y * 9)), pied = 1 - lisse(DALLE, DALLE + haut * (0.6 + 0.8 * bruit(a, 3)), y);
+  const p = g.attributes.position.array, c = g.attributes.color.array;
+  for (let i = 0, j = 0; i < p.length; i += 3, j += 4) {
+    if (c[j + 3] > 0.9) continue;
+    const y = p[i + 1], a = Math.round(Math.atan2(p[i + 2], p[i]) * 5), n = bruit(a, Math.round(y * 9)), pied = 1 - lisse(DALLE, DALLE + haut * (0.6 + 0.8 * bruit(a, 3)), y);
     const k = 1 - force * (0.5 * pied + 0.32 * n);
-    c.setXYZ(i, c.getX(i) * k, c.getY(i) * k * (1 - 0.06 * pied), c.getZ(i) * k * (1 - 0.14 * pied));
+    c[j] *= k; c[j + 1] *= k * (1 - 0.06 * pied); c[j + 2] *= k * (1 - 0.14 * pied);
   }
   return g;
 }
@@ -29,16 +30,30 @@ const finir = (parts: MP[], force: number, haut?: number) => mergeVertices(user(
 
 /** Borne de granit tournée à tête de fonte. */
 const borne = (): Modele => ({ metal: finir([
-  [lathe([[0.2, 0], [0.2, 0.14], [0.176, 0.44], [0.162, 0.485], [0.12, 0.505]], 12), 0x9c9382, stone],
+  [lathe([[0.2, 0], [0.2, 0.14], [0.17, 0.45], [0.15, 0.5]], 12), 0x9c9382, stone],
   [lathe([[0.125, 0.5], [0.13, 0.52], [0.115, 0.585], [0.09, 0.64], [0.045, 0.672], [0, 0.68]], 10), 0x35302a, 0.2],
 ], 0.8, 0.25) });
-/** Potelet de fonte brune à bague et boule. */
-const potelet = (): Modele => ({ metal: finir([[lathe([[0.075, 0], [0.075, 0.17], [0.058, 0.21], [0.045, 0.82], [0.06, 0.845], [0.06, 0.875], [0.036, 0.9], [0.056, 0.96], [0.03, 1.04], [0, 1.06]], 9), 0x45352b, 0.3]], 0.6)});
-/** Mât moderne de 7 m : platine boulonnée, gaine à trappe, fût rond conique, crosse et tête plate à diodes vers +x. */
+/** Potelet : la borne noire de la place, à la hauteur et au pied de celui des rues. */
+const potelet = (): Modele => ({ metal: finir(borneNoire(10).map(([g, c]): MP => [g.scale(0.72, 1.17, 0.72), c, 0.25]), 0.6) });
+/** Feu : les caissons de celui de la place, tête ramenée à 3,4 m ; fût rond sur embase évasée, lentilles bombées sous visières rondes ; le vert allumé. */
+function feu(): Modele {
+  const P: MP[] = [[lathe([[0.14, 0], [0.14, 0.14], [0.08, 0.55], [0.05, 0.62], [0.05, 2.65]], 12), 0x3a3d3b, 0.3]];
+  // ni le fût ni les visières plates ; ce qui a moins de 6 cm d'épaisseur est une lentille (ou le bouton)
+  feuTricolore().forEach(([g, c], k) => {
+    g.computeBoundingBox(); const b = g.boundingBox!, m = b.getCenter(new THREE.Vector3()), r = (b.max.y - b.min.y) * 0.58, y = m.y > 2.4 ? -0.4 : 0, s = Math.sign(m.x), devant = m.y > 3 && m.x > 0.1, tourner = (q: THREE.BufferGeometry, x: number) => q.rotateZ(-s * PI / 2).translate(m.x + s * x, m.y + y, 0);
+    if (k < 2 || c === 0x16181a) return;
+    if (b.max.x - b.min.x > 0.06) return void P.push([g.translate(0, y, 0), c, 0.2]);
+    P.push([tourner(lathe([[r, 0], [r * 0.7, r * 0.35], [0, r * 0.5]], 14), -0.015), c, k === 5 ? MAT.ecran : 0.3]);
+    // visière : demi-tube, dehors puis dedans (le miroir retourne ses faces)
+    if (devant) for (const z of [1, -1]) P.push([tourner(new THREE.CylinderGeometry(0.115, 0.115, 0.14, 10, 1, true, PI, PI).scale(1, 1, z), 0.05), 0x16181a, 0.2]);
+  });
+  return { metal: finir(P, 0.7, 0.6) };
+}
+/** Mât moderne de 7 m : platine boulonnée, gaine, fût rond conique, crosse et tête plate à diodes vers +x. */
 function mat(): Modele {
   const gris = 0x4a4f53, sombre = 0x383c40, P: MP[] = [
-    [box(0.38, 0.03, 0.38, 0, DALLE + 0.012, 0), sombre, 0.3], [lathe([[0.16, 0.1], [0.155, 0.19], [0.135, 0.21], [0.13, 1.02], [0.105, 1.1], [0.1, 1.12], [0.08, 3.4], [0.06, 6.9], [0.066, 6.96], [0, 7]], 14), gris, 0.35],
-    [box(0.02, 0.34, 0.11, -0.128, 0.68, 0), sombre, 0.3],
+    [box(0.38, 0.03, 0.38, 0, DALLE + 0.012, 0), sombre, 0.3], [lathe([[0.16, 0.1], [0.155, 0.19], [0.135, 0.21], [0.13, 1.02], [0.1, 1.12], [0.08, 3.4], [0.06, 6.9], [0.066, 6.96], [0, 7]], 14), gris, 0.35],
+    
     [cyl(0.17, 0.12, 0.09, 14).scale(2.05, 1, 0.82).translate(0.4, 6.945, 0), sombre, 0.35], [box(0.44, 0.012, 0.17, 0.43, 6.894, 0), 0xf0ead2, glow],
   ];
   for (let k = 0; k < 4; k++) P.push([cyl(0.02, 0.022, 0.045, 6, 0.155, DALLE + 0.045, 0.155).rotateY(k * PI / 2), 0x9a9c9a, bronze]);
@@ -53,7 +68,7 @@ function candelabre(): Modele {
 function kiosque(): Modele {
   const V = 0x28543f, C = 0x3a6b53, Q = PI / 8, F = 0.3, P: MP[] = [], I: THREE.BufferGeometry[] = [];
   const pans = (rt: number, rb: number, y0: number, y1: number, c: number) => { const g = cyl(rt, rb, y1 - y0, 8, 0, (y0 + y1) / 2).rotateY(Q).toNonIndexed(); g.computeVertexNormals(); P.push([g, c, F]); };
-  pans(1.46, 1.48, 0, 0.24, 0x1d3d2f); pans(1.38, 1.38, 0.24, 0.86, V); pans(1.5, 1.42, 0.84, 0.92, C); pans(1.34, 1.34, 0.92, 2.24, 0x1a2420); pans(1.6, 1.44, 2.2, 2.32, C); pans(1.86, 1.86, 2.32, 2.5, V); pans(1.72, 1.96, 2.5, 2.6, C);
+  pans(1.46, 1.48, 0, 0.24, 0x1d3d2f); pans(1.38, 1.38, 0.24, 0.86, V); pans(1.5, 1.42, 0.84, 0.92, C); pans(1.34, 1.34, 0.92, 2.24, 0x1a2420); pans(1.86, 1.86, 2.32, 2.5, V); pans(1.72, 1.96, 2.5, 2.6, C);
   // les quatre affiches de la bande (`ZONES.bande`, 512 × 288 px en haut à gauche de la texture) : début et largeur
   const A = [[0, 156], [156, 106], [264, 154], [420, 92]];
   for (let k = 0; k < 8; k++) {
@@ -61,20 +76,20 @@ function kiosque(): Modele {
     const a = k * PI / 4, pose = (g: THREE.BufferGeometry) => g.rotateY(a), d = 1.38 * cos(Q), e = 1.34 * cos(Q);
     for (const [w, h, y, z, c] of [[0.9, 0.48, 0.55, 0.012, C], [0.78, 0.36, 0.55, 0.024, V]] as const) P.push([pose(box(w, h, 0.03, 0, y, d + z)), c, F]);
     P.push([cyl(0.05, 0.06, 1.34, 8, 1.39 * sin(a + Q), 1.57, 1.39 * cos(a + Q)), C, F]);
-    for (const [w, h, x, y] of [[0.98, 0.05, 0, 0.95], [0.98, 0.09, 0, 2.17], [0.04, 1.24, -0.46, 1.56], [0.04, 1.24, 0.46, 1.56]]) P.push([pose(box(w, h, 0.05, x, y, e + 0.02)), V, F]);
+    for (const [w, h, x, y] of [[0.98, 0.05, 0, 0.95], [0.04, 1.24, -0.46, 1.56], [0.04, 1.24, 0.46, 1.56]]) P.push([pose(box(w, h, 0.05, x, y, e + 0.02)), V, F]);
     if (k % 2) {
       // affiche
       const [u, w] = A[(k >> 1) % 4]; I.push(pose(image(0.86, 1.14, [u, 2, w, 284]).translate(0, 1.555, e + 0.008)));
     } else for (let r = 0; r < 3; r++) {
       // présentoir : trois rangs de couvertures, morceaux des mêmes images
       P.push([pose(box(0.88, 0.025, 0.09, 0, 1.0 + r * 0.38, e + 0.045)), C, F]);
-      for (let j = 0; j < 4; j++) { const n = k * 12 + r * 4 + j; I.push(pose(image(0.19, 0.26, [bruit(n, 1) * 450, bruit(n, 2) * 206, 58, 78]).rotateX(-0.12).translate(-0.33 + j * 0.22, 1.155 + r * 0.38, e + 0.04))); }
+      for (let j = 0; j < 4; j++) { const n = k * 12 + r * 4 + j; I.push(pose(image(0.19, 0.26, [bruit(n, 1) * 450, bruit(n, 2) * 206, 58, 78]).translate(-0.33 + j * 0.22, 1.155 + r * 0.38, e + 0.04))); }
     }
   }
-  // festons de la marquise : la jupe suit les huit pans, son bord ondule
-  P.push([deplacer(new THREE.CylinderGeometry(1, 1, 1, 96, 1, true), p => { const a = Math.atan2(p.x, p.z), r = 1.88 * cos(Q) / cos(a - Math.round(a / 2 / Q) * 2 * Q); p.set(sin(a) * r, p.y > 0 ? 2.34 : 2.25 - 0.05 * Math.abs(cos(a * 16)), cos(a) * r); }), C, F]);
+  // festons de la marquise : une jupe ronde au bord ondulé
+  P.push([deplacer(new THREE.CylinderGeometry(1.88, 1.88, 0.1, 96, 1, true).translate(0, 2.29, 0), p => { if (p.y < 2.3) p.y -= 0.05 * Math.abs(cos(Math.atan2(p.x, p.z) * 16)); }), C, F]);
   // dôme : entre deux arêtes la toiture se bombe
-  const dome = lathe([[1.8, 2.58], [1.66, 2.72], [1.52, 2.9], [1.36, 3.05], [1.08, 3.26], [0.76, 3.42], [0.5, 3.5]], 48);
+  const dome = lathe([[1.8, 2.58], [1.66, 2.72], [1.36, 3.05], [1.08, 3.26], [0.76, 3.42], [0.5, 3.5]], 48);
   deplacer(dome, p => { const m = Math.abs(sin((Math.atan2(p.x, p.z) - Q) * 4)), r = 0.93 + 0.07 * Math.sqrt(m); p.x *= r; p.z *= r; }); dome.computeVertexNormals(); P.push([dome, 0x4a7362, 0.34]);
   P.push([lathe([[0.54, 3.48], [0.42, 3.6], [0.42, 3.72], [0.5, 3.76], [0.12, 3.92], [0.07, 3.98], [0.12, 4.07], [0, 4.3]], 14), V, F]);
   return { metal: finir(P, 0.75, 0.8), images: mergeGeometries(I)! };
@@ -103,32 +118,35 @@ function grille(): Modele {
   for (let k = 0; k < 4; k++) P.push([box(1.44, 0.035, 0.06, 0.03, DALLE + 0.012, 0.72).rotateY(k * PI / 2), 0x94866c, 0.1]);
   return { metal: finir(P, 0.35, 0.1) };
 }
-export const MODELES = { borne, potelet, mat, candelabre, kiosque, metro, grille };
+export const MODELES = { borne, potelet, feu, mat, candelabre, kiosque, metro, grille };
 export type Genre = keyof typeof MODELES;
 
 // ---------- Platane proche ----------
-// Le fût et les charpentières de tools/map/zones_royale_platanes.py (`FUT`, `CHARP`, `_ton`, `vers_modele`) : mêmes chemins, plus de côtés et de rangs.
-const FUT = [[0, 0.4, 0, 0], [0.22, 0.3, 0, 0], [0.5, 0.275, 0.01, 0], [0.9, 0.262, 0.03, 0], [1.6, 0.25, 0.1, 0.02], [2.4, 0.238, 0.17, 0.07], [3.2, 0.235, 0.17, 0.13], [3.8, 0.27, 0.13, 0.16], [4.3, 0.23, 0.12, 0.16], [4.8, 0.02, 0.12, 0.16]];
-const F0 = [0.12, 0.16, 3.9], CHARP: [number[][], number][] = [[[F0, [0.9, 0.5, 6.2], [1.3, 0.5, 8.8], [2, 0.8, 11.4]], 0.15], [[F0, [-0.6, 0.8, 6.5], [-1.2, 1.4, 9.2], [-1.3, 1.9, 12.3]], 0.14],
-  [[F0, [-0.2, -0.7, 6], [-0.7, -1.6, 8.4], [-0.5, -2.2, 10.7]], 0.13], [[F0, [0.35, 0.1, 6.8], [0.1, -0.25, 10.5], [0.3, -0.2, 14.2]], 0.14]];
-const ECORCE = [[0.74, 0.68, 0.5], [0.12, 0.13, 0.075], [0.42, 0.3, 0.15]];
-const versModele = (z: number) => z + Math.min(0.95, Math.max(0, z - 3) * 0.95 / 1.95);
-export function platanePres(): { position: Float32Array; normal: Float32Array; color: Float32Array; index: Uint16Array } {
+// Mêmes chemins que le modèle du paquet (tools/map/zones_royale_platanes.py, `bois` : un fût de 7 anneaux à 8 côtés, puis 4 charpentières de 4 anneaux
+// à 3 côtés), relus dans ses sommets ; plus de côtés et de rangs. Les hauteurs sont celles que le shader du bois attend (`vers_modele`).
+const ECORCE = [[0.74, 0.68, 0.5], [0.12, 0.13, 0.075], [0.42, 0.3, 0.15]], BOIS = [0.47, 0.41, 0.28];
+export const SOMMETS_PLATANE = 104;
+export function platanePres(p: ArrayLike<number>): { position: Float32Array; normal: Float32Array; color: Float32Array; index: Uint16Array } {
   const P: number[] = [], N: number[] = [], C: number[] = [], I: number[] = [];
+  const anneaux = (k0: number, m: number, n: number) => Array.from({ length: m }, (_, q) => {
+    const c = [0, 0, 0], o = (k0 + q * n) * 3; for (let i = 0; i < n * 3; i++) c[i % 3] += p[o + i] / n;
+    return [...c, Math.hypot(p[o] - c[0], p[o + 2] - c[2])];
+  });
   const tube = (rangs: number[][], n: number, pente: number) => rangs.forEach(([x, y, z, r], q) => {
-    const k0 = P.length / 3, e = q / (rangs.length - 1);
+    const k0 = P.length / 3;
     for (let i = 0; i < n; i++) {
-      const t = 2 * PI * i / n + q * 0.35, f = sin(2 * t + 2.9 * z + 0.5) + sin(3 * t - 4.3 * z + 2) + 0.5 * sin(t + 7.1 * z), b = r * (1 + 0.06 * sin(3 * t + 1.7 * z) + 0.04 * sin(5 * t - 2.3 * z));
+      const t = 2 * PI * i / n + q * 0.35, f = sin(2 * t + 2.9 * y + 0.5) + sin(3 * t - 4.3 * y + 2) + 0.5 * sin(t + 7.1 * y), b = r * (1 + 0.06 * sin(3 * t + 1.7 * y) + 0.04 * sin(5 * t - 2.3 * y));
       // vers la cime, les plaques se fondent dans la teinte moyenne du bois : la tuile d'écorce s'efface à la fourche (B650) sans que le ton saute
-      const k = (1 - pente * e) * (0.6 + 0.4 * Math.min(1, z / 0.9)), m = 0.55 * lisse(2.6, 4.4, z), c = ECORCE[f > 0.1 ? 0 : f < -0.7 ? 1 : 2];
-      P.push(x + b * cos(t), versModele(z), -(y + b * sin(t))); N.push(cos(t), 0, -sin(t)); for (let j = 0; j < 3; j++) C.push(k * (c[j] + ([0.47, 0.41, 0.28][j] - c[j]) * m));
+      const k = (1 - pente * q) * (0.6 + 0.4 * Math.min(1, y / 0.9)), m = 0.55 * lisse(2.6, 5, y), c = ECORCE[f > 0.1 ? 0 : f < -0.7 ? 1 : 2];
+      P.push(x + b * cos(t), y, z - b * sin(t)); N.push(cos(t), 0, -sin(t)); C.push(...c.map((v, j) => k * (v + (BOIS[j] - v) * m)));
       if (q) { const j = (i + 1) % n, a = k0 - n; I.push(a + i, a + j, k0 + j, a + i, k0 + j, k0 + i); }
     }
   });
-  tube(FUT.map(([z, r, x, y]) => [x, y, z, r]), 10, 0);
-  for (const [pts, r0] of CHARP) {
-    const v = pts.map(p => new THREE.Vector3(...p as [number, number, number])), ligne = new THREE.CatmullRomCurve3([v[0].clone().setZ(3.45), ...v]), rangs = Array.from({ length: 9 }, (_, q) => { const e = (q / 8) ** 1.25, p = ligne.getPoint(e); return [p.x, p.y, p.z, r0 * (1.08 - 0.96 * e ** 0.8) + Math.max(0, 0.07 - 0.35 * e)]; });
-    tube(rangs, 6, 0.32);
+  const fut = anneaux(0, 7, 8), [x, y, z] = fut[6]; tube([...fut, [x, y + 0.5, z, 0.02]], 10, 0);
+  for (let c = 0; c < 4; c++) {
+    // la charpentière naît dans le fût et en sort élargie
+    const l = anneaux(56 + c * 12, 4, 3), v = l.map(([x, y, z]) => new THREE.Vector3(x, y, z)), ligne = new THREE.CatmullRomCurve3([v[0].clone().setY(3.6), ...v]);
+    tube(Array.from({ length: 9 }, (_, q) => { const e = (q / 8) ** 1.25, o = ligne.getPoint(e); return [o.x, o.y, o.z, l[0][3] * (1.08 - 0.96 * e ** 0.8) + Math.max(0, 0.07 - 0.35 * e)]; }), 6, 0.04);
   }
   return { position: new Float32Array(P), normal: new Float32Array(N), color: new Float32Array(C), index: new Uint16Array(I) };
 }

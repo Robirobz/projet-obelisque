@@ -30,7 +30,7 @@ import { LUM } from '../personnages/lum';
 import { hdBase } from '../hd';
 import { rives } from './rives';
 import { LIEUX_MOBILIER, monterMobilier, type Mobilier } from './mobilier';
-import { platanePres } from './mobilier-modeles';
+import { platanePres, SOMMETS_PLATANE } from './mobilier-modeles';
 import { VITRE_LEVEE, VITRE_REFLET, vitreSansPalais } from '../decor/vitrages';
 
 /** Un paquet nomme ses matériaux ; ce sont ceux de la place, retrouvés par leur nom sur un maillage simple déjà dans la scène
@@ -271,15 +271,15 @@ function partVue(a: Active, g: THREE.BufferGeometry, ordre: number, transparent:
  *  absent, le lieu garde le sien. */
 let feuilles: Promise<THREE.Texture> | null = null;
 async function feuillesFines(a: Active, h: Hote): Promise<void> {
-  const m = a.mats.get('z-feuilles') as THREE.MeshBasicMaterial | undefined, essai = a.essai; if (!m || location.protocol === 'file:') return;
+  const m = a.mats.get('z-feuilles') as THREE.MeshBasicMaterial | undefined; if (!m || location.protocol === 'file:') return;
   try {
     const t = await (feuilles ??= (async () => {
       const p = { tex: [{ nom: 'f', c: 0, type: 'image/webp', aniso: 4, srgb: true, data: deBase64(await (await fetch('tex/feuilles-1.txt', { credentials: 'same-origin' })).text()) } as TexZone] } as PaquetZone, im = new Map<string, ImageBitmap>();
       await decoder(p, im, () => false, () => {}); const x = textureDe(p.tex[0], im.get('f'));
       h.renderer.initTexture(x); return x;
     })());
-    if (a.essai === essai) { a.tex.get('feuilles')?.dispose(); m.map = t; }
-  } catch { feuilles = null; }
+    m.map?.dispose(); m.map = t;
+  } catch { /* le lieu garde son atlas */ }
 }
 /** Le chantier : une étape par texture (envoyée à la carte graphique avec ses mipmaps), une par maillage, puis les programmes, puis une image où tout est dessiné à taille nulle. */
 function* chantier(a: Active): Generator<true | void, void, void> {
@@ -304,7 +304,7 @@ function* chantier(a: Active): Generator<true | void, void, void> {
   for (const m of p.mailles) {
     if (!m.modele && !mats.has(m.mat)) mats.set(m.mat, materiau(h.scene, m.mat));
     const mat = mats.get(m.mat); if (!mat && !m.modele) throw new Error(`matériau inconnu : ${m.mat}`);
-    if (m.modele && m.nom === 'platane' && commun) { const { index, ...att } = platanePres(); m.idx = index; for (const k in att) m.att[k] = { a: att[k as keyof typeof att], t: 3 }; }
+    if (m.modele && m.nom === 'platane' && commun && m.att.position.a.length === 3 * SOMMETS_PLATANE) { const { index, ...att } = platanePres(m.att.position.a); m.idx = index; for (const k in att) m.att[k] = { a: att[k as keyof typeof att], t: 3 }; }
     const g = geometrieDe(m), traiter = traiteur(a, m, p.mats);
     if (m.mat === 'z-seine' || m.mat === 't38-seine') rives(g, m.mat === 'z-seine');
     // T783 : l'appareil de la pierre des quais se lit dans `aLocal` (T390), que le paquet n'a pas : ses positions, le même tampon

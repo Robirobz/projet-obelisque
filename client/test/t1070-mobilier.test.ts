@@ -6,7 +6,7 @@ import * as THREE from 'three';
 import { nomPaquet, ZONES } from '@shared/zones';
 import { deBase64, decompresser, lirePaquet, type PaquetZone } from '../src/zones/paquet';
 import { estPres, isoler, LIEUX_MOBILIER, MARGE, monterMobilier, percer, SEUIL, SIMPLES, type Mobilier, type Piece } from '../src/zones/mobilier';
-import { MODELES, ouvertureRue, platanePres } from '../src/zones/mobilier-modeles';
+import { MODELES, ouvertureRue, platanePres, SOMMETS_PLATANE } from '../src/zones/mobilier-modeles';
 
 const fin = <T,>(g: Generator<void, T, void>): T => { for (;;) { const r = g.next(); if (r.done) return r.value; } };
 interface Lieu { p: PaquetZone; geos: THREE.BufferGeometry[]; sol: THREE.BufferGeometry }
@@ -18,13 +18,15 @@ beforeAll(async () => {
     L[nom] = { p, geos: p.mailles.filter(m => m.mat === 'vcFlat' && !m.modele).map(geo), sol: geo(p.mailles.find(m => m.nom === `${nom}-sol`)!) };
   }
 });
-const cuites = (l: Lieu) => l.geos.map(g => ({ pos: g.attributes.position.array, nor: g.attributes.normal.array, coul: g.attributes.color.array, idx: g.index!.array, fixe: g.index!.count }));
+const cuites = (l: Lieu) => l.geos.map(g => ({ g, fixe: g.index!.count }));
 const compte = (l: Piece[]) => { const n: Record<string, number> = {}; for (const q of l) n[q.genre] = (n[q.genre] ?? 0) + 1; return n; };
 
 test('chaque pièce des deux lieux est isolée, avec les triangles de son modèle et rien d’autre', () => {
   const h = fin(isoler(L.haussmann.p, cuites(L.haussmann))), g = fin(isoler(L.garnier.p, cuites(L.garnier)));
-  expect(compte(h)).toEqual({ potelet: 31, mat: 22, kiosque: 1, borne: 19, metro: 7, grille: 48 });
-  expect(compte(g)).toEqual({ potelet: 34, candelabre: 19, borne: 48 });
+  expect(compte(h)).toEqual({ potelet: 31, feu: 9, mat: 22, kiosque: 1, borne: 19, metro: 7, grille: 48 });
+  expect(compte(g)).toEqual({ potelet: 34, feu: 15, candelabre: 19, borne: 48 });
+  // le feu (nombre libre dans le code) : les 30 triangles de ces deux paquets ; son cap est celui d'une face droite de sa caisse
+  for (const q of [...h, ...g]) if (q.genre === 'feu') expect(q.tris.length).toBe(30);
   // aucun triangle à deux pièces
   for (const l of [h, g]) { const vus = l.flatMap(q => q.tris.map(t => t.join())); expect(new Set(vus).size).toBe(vus.length); }
 });
@@ -51,9 +53,12 @@ test('de près la pièce cuite est dégénérée et le modèle dessiné, de loin
   console.log('triangles proches, pire place :', pire, 'sommets', mob.mailles.map(o => o.geometry.attributes.position.count)); expect(pire).toBeLessThan(12000);
 });
 test('les modèles gardent la hauteur et le pied des pièces simples', () => {
-  const H = { borne: 0.68, potelet: 1.06, mat: 7, candelabre: 5.46, kiosque: 4.3, metro: 3.38, grille: 0.13 };
+  const H = { borne: 0.68, potelet: 1.06, feu: 3.4, mat: 7, candelabre: 5.46, kiosque: 4.3, metro: 3.38, grille: 0.13 };
   for (const k in H) { const g = MODELES[k as keyof typeof H](); g.metal.computeBoundingBox(); const b = g.metal.boundingBox!; console.log(k, (g.metal.index!.count + (g.images ? (g.images.index?.count ?? g.images.attributes.position.count) : 0)) / 3, b.max.y.toFixed(2), b.min.x.toFixed(2), b.max.x.toFixed(2), b.min.z.toFixed(2), b.max.z.toFixed(2)); expect(Math.abs(b.max.y - H[k as keyof typeof H])).toBeLessThan(0.12); expect(b.min.y).toBeGreaterThan(-0.01); }
-  const p = platanePres(); expect(p.index.length / 3).toBeLessThan(900); expect(p.color.every(v => v >= 0 && v < 1)).toBe(true);
+  const m = L.haussmann.p.mailles.find(m => m.nom === 'platane')!.att.position.a; expect(m.length).toBe(3 * SOMMETS_PLATANE);
+  const p = platanePres(m); expect(p.index.length / 3).toBeLessThan(900); expect(p.color.every(v => v >= 0 && v < 1)).toBe(true);
+  // la cime et l'aplomb du modèle du paquet
+  const boite = (a: ArrayLike<number>) => [0, 1, 2].map(c => Math.max(...Array.from(a).filter((_, i) => i % 3 === c))); boite(m).forEach((v, c) => expect(Math.abs(v - boite(p.position)[c])).toBeLessThan(0.1));
 });
 test('la trémie est percée dans le trottoir, sous le rectangle noir de la pièce simple, et nulle part ailleurs', () => {
   const { sol, p } = L.haussmann, m = fin(isoler(p, cuites(L.haussmann))).find(q => q.genre === 'metro')!, o = ouvertureRue();
