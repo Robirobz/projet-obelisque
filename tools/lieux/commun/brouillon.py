@@ -672,6 +672,9 @@ class Brouillon:
             # T710 : la chaussée et le trottoir chacun à la teinte du voisin (nombre ou [r, v, b]) ; le même facteur pour les deux laissait un trottoir blanc contre le sien
             k = self.st['repli']; k = np.where(ch[..., None], k['clarte'], k.get('clarte_trottoir', k['clarte']))
             Fe.rgb[util] *= (1 + (k - 1) * np.clip(1 - d / 30, 0, 1)[..., None])[util]
+        if 'paves_vers' in self.st:                                               # T824 : le pavé continue chez l'enfant : le sien en prend la clarté et la couleur, peu à peu, jusqu'à la ligne où le sol change de paquet
+            q = self.st['paves_vers']; X, Y = self.rl.jeu(Fe.x, Fe.y) if self.rl else (Fe.x, Fe.y); f = np.clip(1 - ((q['x'] - X) * q['nx'] + (q['y'] - Y) * q['ny']) / q['long'], 0, 1); f = (f * f * (3 - 2 * f) * (pave & util))[..., None]
+            g = Fe.rgb @ np.array([0.299, 0.587, 0.114]); Fe.rgb += (q['clarte'] * (g[..., None] + q['couleur'] * (Fe.rgb - g[..., None])) - Fe.rgb) * f
 
     def seuil(self, Fe):
         """0 à la porte, 1 à 12 m : l'usure et la chaleur propres au lieu n'y font pas de marche avec le sol du voisin."""

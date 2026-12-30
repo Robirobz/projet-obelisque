@@ -24,8 +24,8 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 | ID | Task | Status | Owner | Notes |
 |---|---|---|---|---|
 | T821 | Louvre to Notre-Dame (owner, 29 Dec): five chained places, by car along the quay, on foot from the cour Carrée | doing | orchestrator | Rows `rue:` below. `ZONES_PROTO` 17 needed, so closed online until the server is redeployed by hand |
-| T822 | `arts`: quai, pont des Arts | review | builder | v11, porte est ouverte (T824) ; `details-arts.md` |
-| T824 | `pontneuf`: Pont Neuf, place Dauphine | review | builder | v9, en jeu ; raccord (i), (ii) faits, à relire ; reste (iii) : `details-pontneuf.md` |
+| T822 | `arts`: quai, pont des Arts | review | builder | v12, porte est ouverte (T824) ; `details-arts.md` |
+| T824 | `pontneuf`: Pont Neuf, place Dauphine | review | builder | v9, en jeu ; raccords faits, à relire : `lieux/pontneuf.md` |
 | T825 | `orfevres`: quai des Orfèvres, Palais, Sainte-Chapelle | review | builder | v8, en jeu ; raccord (i) fait ; reste (ii), `notredame` |
 | T826 | `notredame` | review | builder | v9, hors jeu, reste shops, raccord |
 | T823 | `colonnade`: Colonnade, place du Louvre | review | builder | v11, en jeu, relue, corrigée ; reste porte sud ; image et iPhone non mesurés : `docs/lieux/colonnade.md` |
@@ -51,9 +51,9 @@ One row per street being built, kept by its own branch (owner, 28 Dec). Read eve
 
 | Rue | Branche | Fait | Portes (x ; y) et raccord | Touche aussi |
 |---|---|---|---|---|
-| rue:arts (quai François-Mitterrand, pont des Arts) | `claude/brave-brown-jrwdkw` | en jeu (v11) | `galerie` → `arts` (1110,5 ; -145,7) n (0,994 ; 0,11), voitures ; `arts` → `pontneuf` (1500 ; -63,6) n (0,9672 ; 0,2541) | `galerie`, `louvre` |
+| rue:arts (quai François-Mitterrand, pont des Arts) | `claude/brave-brown-jrwdkw` | en jeu (v12) | `galerie` → `arts` (1110,5 ; -145,7) n (0,994 ; 0,11), voitures ; `arts` → `pontneuf` (1500 ; -63,6) n (0,9672 ; 0,2541) | `galerie`, `louvre` |
 | rue:colonnade (Colonnade, place du Louvre) | `claude/brave-brown-jrwdkw` | en jeu (v10) | `carree` → `colonnade` (1464,6 ; 53,19) n (0,99305 ; 0,11771), à pied ; `colonnade`, sud vers `pontneuf` (1549,1 ; -36,4) n (0,118 ; -0,993) | `carree` |
-| rue:pontneuf (quai du Louvre, Pont Neuf, Vert-Galant, place Dauphine) | `claude/brave-brown-jrwdkw` | en jeu (v8) | `pontneuf` → `orfevres` (1850 ; -271) n (0,886 ; -0,463) | `arts` |
+| rue:pontneuf (quai du Louvre, Pont Neuf, Vert-Galant, place Dauphine) | `claude/brave-brown-jrwdkw` | en jeu (v9) | `pontneuf` → `orfevres` (1850 ; -271) n (0,886 ; -0,463) | `arts` |
 | rue:orfevres (quai des Orfèvres, Palais, Sainte-Chapelle) | `claude/brave-brown-jrwdkw` | hors jeu | `orfevres` → `notredame` à aligner (2270 ; -360,4 d'un côté, 2262 ; -360,2 de l'autre) |  |
 | rue:notredame (parvis et cathédrale) | `claude/brave-brown-jrwdkw` | hors jeu | voir `rue:orfevres` |  |
 | rue:bourbon, esplanade, invalides | `claude/eloquent-hopper-iaxbkq` | T783 | sud | `rive-loin` |
@@ -346,7 +346,6 @@ Owner, 23 Dec: everything about multiplayer and the server deployment is for lat
 | B1320 | (T900) HD floors at z 0.10 can mix with the street ground under the buildings; varnished fascia under an awning mirrors the sky: both fixed in `tronchet`, other HD addresses not checked | todo |
 | B1325 | (T901) `havre`, `marceau`: about 1 cm between the top of the HD front (3.45) and the wall above (3.461) (computed) | todo |
 | B1385 | (T901) `bijoux` interior: large plain blue panel (Pierre Cuvex) hides half the room; for `builder-interieur` | todo |
-| B1396 | stub barrier at `arts` door (`chez_voisin`, 0.6 m) | todo |
 | B1398 | map: Place Vendôme flips twice at scale 0.09 | todo |
 | B1397 | `passage.mjs` `libre` ignores box and long solids | todo |
 | B1382 | (T934) Thin N in EDENNE and LAND&DONKEYS (HD): `francs='N'` | todo |

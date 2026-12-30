@@ -32,7 +32,7 @@ On commence sur la place de la Concorde. Au bord, les rues s'ouvrent quand on s'
 | Direction | Lieux |
 |---|---|
 | **Vers l'ouest** | les Champs-Élysées et leurs jardins, le Rond-Point, l'avenue jusqu'à la place de l'Étoile et l'Arc de triomphe |
-| **Vers l'est** | le jardin des Tuileries (à pied, avec sa fête foraine), le Carrousel et la Cour Carrée (à pied), la Colonnade et la place du Louvre (à pied), la cour Napoléon et ses pyramides, la rue de Rivoli, le quai jusqu'à la passerelle des Arts, la place Vendôme |
+| **Vers l'est** | le jardin des Tuileries (à pied, avec sa fête foraine), le Carrousel et la Cour Carrée (à pied), la Colonnade et la place du Louvre (à pied), la cour Napoléon et ses pyramides, la rue de Rivoli, le quai, la passerelle des Arts, le Pont Neuf et la place Dauphine, la place Vendôme |
 | **Vers le nord** | la rue Royale, la Madeleine, le boulevard Haussmann et les grands magasins, l'Opéra, les rues La Fayette, Le Peletier et de Maubeuge |
 | **Vers le sud** | le pont de la Concorde, le palais Bourbon et le quai d'Orsay (à pied) |
 | **Vers le nord-ouest** | la gare Saint-Lazare et sa salle des pas perdus (à pied), la rue d'Amsterdam jusqu'à la place de Clichy, le boulevard Malesherbes, la place Saint-Augustin |
@@ -148,6 +148,8 @@ Le code et les visuels faits dans ce dépôt sont sous licence MIT (`LICENSE`). 
 **Arbres de la rue Tronchet (T382) et du boulevard Haussmann jusqu'à la place Saint-Augustin (T454)** — positions et hauteurs : © Ville de Paris, opendata.paris.fr, jeu `les-arbres`, licence ODbL ; le relevé brut n'est pas versionné.
 
 **Pont de la Concorde, palais Bourbon et quai d'Orsay (T783, T788)** — plan, emprises et voies : © les contributeurs d'OpenStreetMap (ODbL) ; arbres, bordures et mobilier relevés : © Ville de Paris, opendata.paris.fr (ODbL) ; hauteurs : © IGN, BD TOPO® (Licence Ouverte 2.0) ; le relevé brut n'est pas versionné. Photos et plaquettes regardées, aucune copiée : `docs/details-bourbon.md`.
+
+**Quais du Louvre, passerelle des Arts, Pont Neuf et place Dauphine (T822, T824)** — plan, emprises, voies et commerces : © les contributeurs d'OpenStreetMap (ODbL) ; arbres, bordures et murs : © Ville de Paris, opendata.paris.fr (ODbL) ; hauteurs : © IGN, BD TOPO®, Licence Ouverte 2.0 ; le relevé brut n'est pas versionné.
 
 **Boulevard des Capucines et des Italiens (T800)** — arbres, bordures et volumes : © Ville de Paris (ODbL) ; hauteurs : IGN BD TOPO (Licence Ouverte 2.0) ; commerces : © les contributeurs d'OpenStreetMap (ODbL).
 

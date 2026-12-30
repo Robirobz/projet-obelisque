@@ -10636,3 +10636,13 @@ Essais repris : `t824-eau` (au plus une nappe par vue de voisin, au lieu de deux
 - Autres lieux rephotographiés de force, ancien et nouveau code : paquets identiques.
 - Essai `t934` : 8 sur 8 ; les 8 échouent sur les paquets de v28. Celui qui compare les clartés demande numpy : il ne tourne pas sur GitHub.
 - Non fait : essais de rendu, temps d'image, vitest entier, iPhone.
+
+## T824 : `arts` – `pontneuf`, raccord (iii), porte, chaussée et docs (30 décembre)
+
+- **Restes de barrière (B1396)** : `chez_voisin.oter` ôte aussi, dans un maillage `-mobilier`, ce qui est entre 2 cm et 0,6 m, sauf dans l'aire du lieu lui-même. Sans cette exception, un banc à (1501,8 ; -73,2), dans les deux aires, perdait son dessin et gardait son solide (deux règles de `lieu.mjs` en défaut). 140 triangles de meuble partis, dont ceux d'une même barrière à la porte de `galerie` (x 1104). Les paquets de `pontneuf`, `orfevres` et `notredame` ont aussi 30 à 56 triangles bas de meuble dans l'aire d'un voisin (compte fait sans l'exception) : non rebâtis, à regarder à leur prochaine version.
+- **Chaussée** : mesuré dans les feuilles de sol, le pavé d'`arts` avait une clarté de 178 et un rouge de 143, celui de `pontneuf` 142 et 134, des deux côtés de la ligne commune. `style.paves_vers` y mène le premier en 60 m : 142 et 134 des deux côtés. OSM : pavés jusqu'à (1550,8 ; -51,4), donc aucun joint dessiné à la porte ; l'enrobé commence chez `pontneuf`, comme avant.
+- **Maisons vues porte fermée** (`loin-pontneuf`) : un étage de baies de plus sous la corniche. Les pignons nus de `pontneuf` lui-même ne sont pas touchés (plafond de triangles).
+- `arts` v11 -> v12 : 46 847 -> 46 835 triangles, 37 appels, 1 040 524 -> 1 039 920 octets, textures 14,0 Mio. Au pire dans `npm run raccord` : 116 -> 117 appels. `pontneuf` (v9) et `galerie` (v11) non rebâtis.
+- Essais ajoutés à `t824.test.mjs` : aucun meuble bas chez `pontneuf`, même ton des deux côtés et jamais plus de 18 en 15 m. Les deux échouent sur le paquet v11.
+- Docs : histoire du lieu dans `docs/lieux/pontneuf.md`, `docs/details-pontneuf.md` ramené aux faits, cotes et sources ; crédits du quai et du Pont Neuf ajoutés à `README.md`.
+- Non fait : temps d'image, suites de rendu, vitest entier, iPhone.
