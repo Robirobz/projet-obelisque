@@ -57,6 +57,7 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 | T1050 | Garnitures automatiques : épicerie (`bio`, 14), chocolatier (14, avec `beignets`), boulangerie (12), pharmacie | doing | builder-devanture | Métiers prêts. Des pharmacies sont rangées sous `beaute` (`am-pharma`, `pharmacie-s`…) : l'outil en ferait des parfumeries. Après le registre de T1048. B1490, B1491 |
 | T1051 | Intérieurs partagés nouveaux : agence (`banque`, 31 : banques, assurances, intérim, poste) et restauration rapide (`grill`, `rotisserie`, 23), avec leur garniture | doing | builder-interieur | Après le registre de T1048. B1492, B1493 |
 | T1052 | Intérieurs partagés nouveaux : cantine asiatique (`comptoir-japonais`, 22) et salon de thé (`salonthe`, `the`, 17), avec leur garniture | doing | builder-interieur | Après le registre de T1048. B1494, B1495 |
+| T1052 | Intérieurs partagés nouveaux : cantine asiatique (`comptoir-japonais`, 22) et salon de thé (`salonthe`, `the`, 17), avec leur garniture | review | builder-interieur | `metier_asiatique.py` (38 pièces), `metier_salonthe.py` (34), `garnir_*.py` des deux ; éprouvés à blanc de 3 à 14 m, aucune adresse posée. Boucle sans fin de `metier_cafe.salle` corrigée. `PROGRESS.md`, T1052 |
 
 ## Rues en cours
 
@@ -195,6 +196,7 @@ Closed rows, each with its reason: "Backlog clos" in `PLAN-archive.md`.
 | B1442 | (T961) `georgev`: two one-storey bumps drawn 19.5 m high, (-1600; -33) and (-1713; 28), same defect as B1399 | todo |
 | B1453 | (T971 gare) `havre-pepiniere`: bare stone where the café of 43 rue Pasquier stands, seen from the forecourt towards (-281.5; 1103) | todo |
 | B1454 | (T971 gare) `photo_devanture.py` does not find the 2025 photos that exist around the station: cause to find | todo |
+| B1494 | (T1052) `vignon`, `malesherbes` : compléter `pres_coupe.entiers` avant toute pose automatique, sinon les anciennes cartes peintes restent dans la pièce | todo |
 
 ## For later: multiplayer and server deployment
 
