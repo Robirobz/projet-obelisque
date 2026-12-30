@@ -23,6 +23,7 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 
 | ID | Task | Status | Owner | Notes |
 |---|---|---|---|---|
+| T990 | Champs-Élysées : façade de côté de l'hôtel bas perdue par T961, balcon à travers un toit bas | review | builder-visual | `elysees` v17 : façade rendue (x -1068), sans la bande flottante ; mur nu derrière le toit bas (x -1173). 58 792 triangles au pire, 1 655 564 octets, 43 appels. `rondpoint` v18 : seule sa vue de l'avenue change, 2 095 176 octets, 59 960 triangles. Essai `t990-elysees`, rouge sur la v16. Reste : essais de rendu, iPhone, vue lointaine de `georgev` non rebâtie. |
 | T970 | Compteur de joueurs `/stats` | review | builder | `STATS_CLE` |
 | T990 | `elysees` v17: T961 regressions. Bare wall and slit of sky left of the low mansion (x -1068, y -38 to -48); balcony and window through the low zinc roof near x -1178 | doing | builder-visual | Review of PR #384 |
 | T821 | Louvre to Notre-Dame (owner, 29 Dec): five chained places, by car along the quay, on foot from the cour Carrée | doing | orchestrator | Rows `rue:` below. `ZONES_PROTO` 18 needed, so closed online until the server is redeployed by hand |
@@ -39,7 +40,6 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 | T740 | `paix`: the other façades | todo | builder-visual | Textures full (`docs/lieux/paix.md`) |
 | B912 | (T594) Basin rims block three faces | todo | | Owner's choice |
 | B1005 | Place Vendôme, what is left: `docs/lieux/vendome.md` | todo | | Owner decides |
-| T930 | **La foire des Tuileries ressemble à une vraie fête foraine** (propriétaire, 29 déc. : « pas un truc de pixels moche ») | review | builder-visual | Tout le dessin refait (laque, ampoules, enseignes peintes, dragon, stands, arche, guirlandes, nuit) ; règles et réseau inchangés, solides ajoutés. Pire manège 120 appels, 348 638 triangles. Restent : temps d'image non mesuré, iPhone, enseigne des autos en partie sous les arbres. `docs/lieux/tuileries-foire.md` |
 | T457 | **Heavy bakes off the main thread** (ground, wall, clouds, hair), same pixels | todo | builder | After T444 |
 | T700, T704, T705 | **Champs-Élysées jusqu'à l'Étoile**, la suite : `docs/lieux/champs-reste.md` | todo | | T700: rendering run, ask the owner |
 | T72 | **Realistic people, then the square** (owner, 22 Dec: "pedestrians look really bad"; he likes cars, fluidity and gameplay) | doing | orchestrator | Stay on WebGL2. Limits: judged on a recent iPhone; same start, at most 25 MB loaded after play starts; crowd size stays, far detail gives way first; no character customisation; MIT files allowed if needed; reference shots never enter the repo. Now: T295 (daylight), independent look |
@@ -350,9 +350,12 @@ Owner, 23 Dec: everything about multiplayer and the server deployment is for lat
 | B1325 | (T901) `havre`, `marceau`: about 1 cm between the top of the HD front (3.45) and the wall above (3.461) (computed) | todo |
 | B1385 | (T901) `bijoux` interior: plain blue panel (Pierre Cuvex) hides half the room; for `builder-interieur` | todo |
 | B1382 | (T934) Thin N in EDENNE and LAND&DONKEYS (HD): `francs='N'` | todo |
+| B1383 | (T934) Open cornice ends show sky in other places: `style.flancs` at next rebuild | todo |
 | B1383 | (T934) Open cornice ends elsewhere: `style.flancs` at next rebuild | todo |
 | B1381 | (T931) `tronchet`: doubled wood faces at the doors of the first six HD shops, to check | todo |
 | B1444 | (T962) `tronchet`: `clair` for the older wood fascias | todo |
+| B1452 | (T971) HD shops of the other places: a simple blade sign above `haut`, or a deep awning without `devant`, may stay drawn under the HD; count as in `t971`, fix with `drapeau` or `devant` | todo |
+| B1451 | (T971) `tronchet`, six older west HD shops (Madeleine, Croizel, Jamais, Centrale, Kuiten, Cosy): lacquer still takes the full sun on its sides; put `a_lombre`, compare | todo |
 | B1323 | (T901) `voiles`: dark square patches on light walls at 3 m; `tronchet` passes `fenetre=REFLET`, other HD places do not | todo |
 | B1324 | (T901) One-pixel hole, top corner of the simple Saint Jamais, Centrale, Croizel (`tronchet`) | todo |
 | B1261 | (T855) Same trap, not checked: `elysees`, `georgev` and `pepiniere` removed hidden faces with their own eyes only, though their neighbours see them; redo their `caches.txt` with `vus_de` | todo |
