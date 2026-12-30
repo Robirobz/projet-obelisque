@@ -16,7 +16,7 @@ async function aller(v) {
   return passer({ nom: p, vers: 'capucines', chaine, points: R.slice(0, R.porte + 51).map((q, i) => [...versPorte(p, ...q), A[i]]).filter((_, i) => i % 2 === 0), v: A[0] });
 }
 describe('de la place de l\'Opéra au boulevard des Capucines, en voiture', () => {
-  it('le catalogue : ouvert, à son niveau de serveur, avec sa barrière', () => { expect([C.parent, C.proto, C.fermeture, C.porte, C.pietons, C.aCote]).toEqual(['garnier', 18, 'barriere', -2, undefined, true]); });
+  it('le catalogue : ouvert, à son niveau de serveur, avec sa barrière', () => { expect([C.parent, C.proto, C.fermeture, C.porte, C.pietons, C.aCote]).toEqual(['garnier', 19, 'barriere', -2, undefined, true]); });
   for (const v of [8, 14]) it(`à ${v} m/s : ni choc, ni frein, ni attente devant la barrière`, async () => {
     C.prendA = PREND; const t = await aller(v); expect([t.chocs, t.arrive, t.frein, t.attente, t.trop]).toEqual([[], true, 1, 0, '']);
   }, 120000);
