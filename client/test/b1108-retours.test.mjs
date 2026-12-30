@@ -11,19 +11,23 @@ const locaux = (m, p, jusque = m.idx.length) => { const P = m.att.position.a, r 
 /** Poids du point (a, b) dans un triangle vu selon les axes i et j ; rien s'il est dehors. */
 const poids = (T, i, j, a, b) => { const [A, B, C] = T, D = (B[i] - A[i]) * (C[j] - A[j]) - (C[i] - A[i]) * (B[j] - A[j]); if (Math.abs(D) < 1e-9) return null; const v = ((a - A[i]) * (C[j] - A[j]) - (C[i] - A[i]) * (b - A[j])) / D, w = ((B[i] - A[i]) * (b - A[j]) - (a - A[i]) * (B[j] - A[j])) / D; return v >= -1e-4 && w >= -1e-4 && v + w <= 1.0001 ? [1 - v - w, v, w] : null; };
 
+/** Son soubassement avance de 6 cm, son encadrement de 2,3 cm : ce n'est pas un trou, le mur continue derrière lui et le retour le touche. */
+const SOUBASSEMENTS = new Set(['christelle']);
+
 describe('B1108 : les bouts des devantures proches entrent dans la pierre', () => {
   for (const z of ZONES) for (const p of z.pres ?? []) it(`${z.nom}, ${p.cle}`, async () => {
     const lieu = await lire(z), dehors = locaux((await lire(paquetPres(z.nom, p))).mailles[0], p), trous = []; let vus = 0;
-    const proches = lieu.mailles.filter(m => !/loin|repli|verre/.test(m.nom)).flatMap(m => locaux(m, p, m.idx.length - 3 * (m.coupes ?? []).reduce((n, [cle, k]) => n + (cle === `pres/${p.cle}` ? k : 0), 0)))
+    const pris = mailles => mailles.flatMap(m => locaux(m, p, m.idx.length - 3 * (m.coupes ?? []).reduce((n, [cle, k]) => n + (cle === `pres/${p.cle}` ? k : 0), 0)))
       .filter(T => T.some(q => Math.abs(q[0]) < p.demi + 1) && T.some(q => Math.abs(q[1]) < 0.3));
-    if (autos(z.nom).has(p.cle)) dehors.push(...proches);       // T995 : posée toute seule, elle garde les retours de la devanture simple, qui restent avec elle
+    const proches = pris(lieu.mailles.filter(m => !/loin|repli|verre/.test(m.nom)));
+    // T995 : posée toute seule, elle garde les retours de la devanture simple, qui restent avec elle. Eux seuls comptent, pas le mur d'à côté : il se toucherait lui-même (T1053).
+    if (autos(z.nom).has(p.cle)) dehors.push(...pris(lieu.mailles.filter(m => /-boutiques-(ombre|soleil)|-mobilier/.test(m.nom))));
     for (const cote of [-1, 1]) {
       const bout = dehors.filter(T => T.every(q => Math.abs(q[0] - cote * p.demi) < 0.03));    // 3 cm : les bossages de Théma sont en retrait de 1 cm ; leurs joints, hauts de 2 cm, ne comptent pas pour un trou
       for (let h = 0.3; h < 3.2; h += 0.1) {
         const plans = []; let pierre = -Infinity; for (const T of proches) { const w = poids(T, 0, 2, cote * (p.demi + 0.03), h); if (w) { const d = w.reduce((s, k, i) => s + k * T[i][1], 0); if (d < 0.08) { plans.push(d); pierre = Math.max(pierre, d); } } }
         if (pierre < -0.3) continue;                                   // une porte, un passage : pas de pierre à toucher
-        // posée toute seule : un soubassement plus saillant que son encadrement ne fait pas de trou, le mur continue juste derrière lui et le retour le touche (Christine Faure, 2,3 cm contre 6)
-        const touche = autos(z.nom).has(p.cle) ? plans.filter(d => d > -0.03) : [pierre];
+        const touche = SOUBASSEMENTS.has(p.cle) && h < 0.6 ? plans.filter(d => d > -0.03) : [pierre];
         vus++; if (![h, h + 0.03].some(k => touche.some(d => bout.some(T => poids(T, 1, 2, d + 0.002, k))))) trous.push(`${cote < 0 ? 'début' : 'fin'} à ${h.toFixed(1)} m, pierre à ${pierre.toFixed(3)}`);
       }
     }
