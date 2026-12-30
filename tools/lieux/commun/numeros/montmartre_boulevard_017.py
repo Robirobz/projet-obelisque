@@ -84,8 +84,8 @@ def panneau_paname():
     fond = (112, 126, 112); t = Panneau(PAN_L, PAN_H, 54, fond)
     t.d.rectangle([*t.P(0.02, PAN_H - 0.02), *t.P(PAN_L - 0.02, 0.02)], outline=(150, 160, 146), width=round(0.025 * t.k))
     serif(t, 0.1, 0.3, 0.32, 'AU P’TIT PANAME', PAN_L - 0.2, (250, 242, 216))
-    u = 0.12; w = large('BISTRO DE BOULEVARD', 0.5, 0.14) * u
-    net(t, (PAN_L - w) / 2, 0.09, u, 'BISTRO DE BOULEVARD', (236, 230, 206), 0.14, 0.5)
+    u = 0.145; w = large('BISTRO DE BOULEVARD', 0.34, 0.21) * u; u *= min(1.0, 2.4 / w); w = large('BISTRO DE BOULEVARD', 0.34, 0.21) * u
+    net(t, (PAN_L - w) / 2, 0.075, u, 'BISTRO DE BOULEVARD', (255, 252, 240), 0.21, 0.34)
     return t.fini()
 
 
@@ -103,11 +103,10 @@ def impostes():
 
 
 def store_paname():
-    """La toile bleu canard à arches crème ; à droite le rond clair."""
-    t = Panneau(8.2, 0.64, 20, CANARD); t.rect(0.0, 0.0, 8.2, 0.08, CREME); t.rect(0.0, 0.56, 8.2, 0.64, (8, 78, 84))
-    for x in (0.34, 1.62, 2.9, 4.18, 5.46, 6.6):
-        t.rect(x, 0.0, x + 0.36, 0.56, CREME); t.rect(x + 0.11, 0.0, x + 0.25, 0.42, CANARD)
-    t.d.ellipse([*t.P(7.32, 0.52), *t.P(7.98, 0.1)], outline=(214, 204, 150), width=round(0.05 * t.k))
+    """La toile bleu canard à arches crème pâle."""
+    t = Panneau(8.2, 0.64, 20, CANARD); arche = (170, 182, 160); t.rect(0.0, 0.0, 8.2, 0.05, arche); t.rect(0.0, 0.56, 8.2, 0.64, (8, 78, 84))
+    for x in (0.38, 1.66, 2.94, 4.22, 5.5, 6.78):
+        t.rect(x, 0.0, x + 0.28, 0.46, arche); t.rect(x + 0.08, 0.0, x + 0.2, 0.34, CANARD)
     return t.fini()
 
 
@@ -123,7 +122,7 @@ def guirlande(l, fond, ampoules, halo_c):
 
 def devanture_paname():
     """8,2 × 2,6 m presque noirs : menuiseries fines, lueurs chaudes rares, l'ardoise ; la porte est à part."""
-    t = Panneau(8.2, 2.6, 12, (18, 17, 15)); r = np.random.default_rng(11)
+    t = Panneau(8.2, 2.6, 11, (18, 17, 15)); r = np.random.default_rng(11)
     for x in (0.1, 1.45, 2.8, 4.1, 6.6, 7.95): t.rect(x, 0.0, x + 0.11, 2.6, (52, 56, 44))
     t.rect(0.0, 2.0, 8.2, 2.08, (52, 56, 44)); t.rect(0.0, 0.0, 4.1, 0.5, (30, 32, 24))
     for x, z, s in ((0.7, 1.75, 0.09), (2.2, 1.55, 0.06), (3.6, 1.85, 0.05), (7.3, 1.7, 0.08), (7.55, 1.3, 0.04)):
@@ -152,13 +151,13 @@ TAB_L, TAB_H = 4.0, 0.46
 
 def lambrequin_tabac():
     t = Panneau(TAB_L, TAB_H, 48, ROUGE)
-    t.rect(0.0, 0.0, TAB_L, 0.04, ROUGE2); h, e, esp = 0.25, 0.19, 0.14; nom = 'LA TABATIERE'; w = large(nom, esp, e) * h; l = 1.3
+    t.rect(0.0, 0.0, TAB_L, 0.04, ROUGE2); h, e, esp = 0.29, 0.23, 0.22; nom = 'LA TABATIERE'; w = large(nom, esp, e) * h; l = 1.36
     k = 320; im = Image.new('L', (round((w + 0.1) * k), round((h + 0.14) * k)), 0); ecrire(ImageDraw.Draw(im), 0.05 * k, (h + 0.08) * k, h * k, nom, 255, e, esp)
-    im = im.resize((round(l * t.k), round((h + 0.14) * t.k)), Image.LANCZOS); x = 0.44 * TAB_L - l / 2; xy = t.P(x, 0.09 + h + 0.06)
-    lueur = Image.new('L', t.im.size, 0); lueur.paste(im, (round(xy[0]), round(xy[1]))); lueur = lueur.filter(ImageFilter.GaussianBlur(0.05 * t.k))
-    t.im = Image.fromarray(np.minimum(255, np.asarray(t.im, int) + (np.asarray(lueur, int)[..., None] * np.array((0.7, 0.45, 0.35)))).astype(np.uint8))
-    t.im.paste((255, 250, 244), (round(xy[0]), round(xy[1])), im); t.d = ImageDraw.Draw(t.im)
-    net(t, 0.12, 0.13, 0.2, 'CAFÉ', (246, 232, 222), 0.18, 0.14)
+    im = im.resize((round(l * t.k), round((h + 0.14) * t.k)), Image.LANCZOS).point(lambda v: min(255, v * 9 // 5)); x = 0.45 * TAB_L - l / 2; xy = t.P(x, h + 0.08 + 0.095)
+    lueur = Image.new('L', t.im.size, 0); lueur.paste(im, (round(xy[0]), round(xy[1]))); lueur = lueur.filter(ImageFilter.GaussianBlur(0.04 * t.k))
+    t.im = Image.fromarray(np.minimum(255, np.asarray(t.im, int) + (np.asarray(lueur, int)[..., None] * np.array((0.45, 0.3, 0.22)))).astype(np.uint8))
+    t.im.paste((255, 255, 255), (round(xy[0]), round(xy[1])), im); t.d = ImageDraw.Draw(t.im)
+    net(t, 0.14, 0.14, 0.17, 'CAFÉ', (214, 176, 166), 0.15, 0.14)
     return t.fini()
 
 
@@ -179,11 +178,12 @@ def lame(texte, fond, c, l, h, px):
 
 
 def vitrine_tabac():
-    """La glace du tabac : présentoirs de cartes en désordre, armoire fraîche, porte vitrée chaude, sans marque."""
+    """La glace du tabac : présentoirs de cartes en désordre, armoire fraîche, porte vitrée sombre, sans marque."""
     t = Panneau(4.0, 2.7, 16, (26, 24, 22)); r = np.random.default_rng(5)
     for x in (0.0, 1.55, 2.6, 3.86): t.rect(x, 0.0, x + 0.14, 2.7, (44, 40, 36))
     t.rect(0.0, 2.34, 4.0, 2.42, (44, 40, 36))
-    t.rect(1.7, 0.1, 2.56, 2.3, (96, 62, 34)); t.rect(1.78, 0.6, 2.48, 2.22, (164, 116, 62))                  # porte chaude
+    t.rect(1.7, 0.1, 2.56, 2.3, (62, 58, 54)); t.rect(1.78, 0.18, 2.48, 2.22, (24, 28, 32))                     # porte vitrée sombre
+    t.d.line([t.P(1.86, 1.1), t.P(2.16, 2.1)], fill=(62, 70, 78), width=round(0.07 * t.k)); t.rect(1.9, 0.55, 2.2, 0.72, (96, 78, 52))
     t.rect(2.4, 0.9, 2.45, 1.5, (210, 200, 180))
     t.rect(2.8, 0.25, 3.7, 2.25, (30, 46, 66)); [t.rect(2.88, z, 3.62, z + 0.05, (120, 160, 190)) for z in (0.7, 1.22, 1.74)]
     for z in (0.75, 1.27, 1.79):
@@ -217,20 +217,20 @@ def _hira(t, x, z, h, c):
 
 
 def bandeau_ohayo():
-    t = Panneau(BAN_L, BAN_H, 40, BOIS); r = np.random.default_rng(9)
+    t = Panneau(BAN_L, BAN_H, 48, BOIS); r = np.random.default_rng(9)
     for _ in range(26): x, z = r.uniform(0, BAN_L), r.uniform(0.02, BAN_H - 0.02); t.d.line([t.P(x, z), t.P(x + r.uniform(0.3, 1.1), z)], fill=(186, 150, 112), width=round(0.016 * t.k))
-    u = 0.38; nom = 'Ohayo'; e, esp = 0.16, 0.14; w = large(nom, esp, e) * u; x = 0.14; y = 0.2
-    net(t, x, y, u, nom, BRUN, e, esp)
-    der = large('o', 0, e) * u; t.d.line([t.P(x + w - der * 0.85, y + u * 0.86), t.P(x + w - der * 0.15, y + u * 0.86)], fill=BRUN, width=round(0.045 * t.k))   # le macron du ō
-    _hira(t, 3.15, 0.39, 0.3, BRUN)
-    s = 'Restaurant Japonais'; u = 0.17; w = large(s, 0.14, 0.15) * u; u *= min(1.0, 2.0 / w); w = large(s, 0.14, 0.15) * u
-    net(t, 3.94 - w / 2, 0.14, u, s, BRUN, 0.15, 0.14)
+    nom = 'Ohayo'; e, esp = 0.16, 0.14; u = 1.14 / large(nom, esp, e); w = 1.14; x = 0.42; y = 0.24
+    net(t, x, y, u, nom, (32, 22, 16), e, esp)
+    der = large('o', 0, e) * u; t.d.line([t.P(x + w - der * 0.85, y + u * 0.86), t.P(x + w - der * 0.15, y + u * 0.86)], fill=(32, 22, 16), width=round(0.04 * t.k))   # le macron du ō
+    _hira(t, 3.1, 0.39, 0.35, (26, 16, 10))
+    s = 'Restaurant Japonais'; u = 2.3 / large(s, 0.16, 0.17); u = min(u, 0.23); w = large(s, 0.16, 0.17) * u
+    net(t, 3.88 - w / 2, 0.09, u, s, (26, 16, 10), 0.17, 0.16)
     return t.fini()
 
 
 def vitrine_ohayo():
     """5,6 × 2,75 : porte à gauche (menu illustré), quatre baies, boules orange inégales dedans, deux menus blancs."""
-    t = Panneau(5.6, 2.75, 15, (34, 28, 22)); r = np.random.default_rng(21)
+    t = Panneau(5.6, 2.75, 14, (34, 28, 22)); r = np.random.default_rng(21)
     for x0, x1 in ((2.0, 2.78), (2.94, 3.72), (3.88, 4.66), (4.82, 5.5)): t.rect(x0, 0.35, x1, 2.62, (60, 40, 26))
     for x, z, s in ((2.3, 2.34, 0.2), (2.62, 2.02, 0.13), (3.2, 2.28, 0.24), (3.5, 1.92, 0.16), (4.14, 2.42, 0.14), (4.34, 2.06, 0.22), (5.04, 2.36, 0.19), (5.28, 2.02, 0.12)):
         disque(t, x, z, s, (240, 140, 34)); disque(t, x - s * 0.15, z + s * 0.1, s * 0.62, (255, 188, 76))
