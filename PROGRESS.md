@@ -9792,6 +9792,17 @@ Relevé, portes, dimensions et reste à dessiner : `docs/details-orfevres.md`. L
 - **Piège de capture** : juste après une téléportation, les passants manquent à l'image ; prendre d'abord la vue opposée au même point.
 - **Pas mesuré** : temps par image, iPhone, suites de rendu, vitest entier.
 
+### T826, étape 6 : le square Jean-XXIII et sa fontaine (v9, 30 déc. 2026)
+
+- **`commun/square_notredame.py`** : sol (stabilisé, pelouses, massifs, fond du bassin), clôtures en feuille de fer de 64 × 64 sur `grille-fer`, massifs dans le maillage du buis (`pan` prend une `teinte`), fontaine sur `vcFlat`, eau par `Bassins.bassin` (`z-eau`).
+- **Bord flou** : le masque du sol a moitié moins de texels que la couleur ; une bordure de pierre de 18 cm cache la limite entre stabilisé et pelouse.
+- **Aire** : sa boîte de l'est commence à x 2587,1, la grille du chevet ; les grilles sont données à `pleins`, donc ni potelet devant elles ni mur de fond.
+- **Piège** : `vie.pelouses` sort du brouillon dans le repère du lieu et rien ne le tourne ; `notredame.construire` le fait, comme `colonnade`. Sans cela `marche-poches` compte la pelouse close, et les passants y marchent.
+- **Hauteur** : 13,4 m, tirée d'angles sur des panoramas penchés ; voir ce qui est supposé dans `docs/details-notredame.md`.
+- **Coût**, v8 puis v9 (`lieu.mjs`, au pire) : triangles 52 904 puis 55 091 ; appels 30 puis 32 ; octets 1 592 860 puis 1 654 680 ; textures 20,7 Mio.
+- **Essais** : `t826-square` (6 cas ; 5 échouent sur le paquet v8, le sixième garde des passages ouverts).
+- **Pas mesuré** : temps par image, iPhone, suites de rendu, vitest entier.
+
 ## T823 : `colonnade`, étape 1, volumes, lumière et sol (29 décembre)
 
 - Constructeur `commun/colonnade.py` sur `Brouillon` : faces rangées en trois lumières (soleil, ombre, creux) d'après le soleil du lieu et les ombres portées ; façade est entièrement à l'ombre l'après-midi, d'où des gains chauds. Un dessus de pierre à l'ombre prend la normale du mur : sinon il vire au bleu du ciel.

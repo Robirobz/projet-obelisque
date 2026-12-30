@@ -26,7 +26,7 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 | T821 | Louvre to Notre-Dame (owner, 29 Dec): five chained places, by car along the quay, on foot from the cour Carrée | doing | orchestrator | Rows `rue:` below. `ZONES_PROTO` 17 needed, so closed online until the server is redeployed by hand |
 | T822 | `arts`: quai François-Mitterrand, pont des Arts | review | builder | ouvert depuis `galerie` ; `details-arts.md` |
 | T824 | `pontneuf`: quai du Louvre, Pont Neuf, Vert-Galant, place Dauphine | review | builder | v7, hors jeu ; reste raccords : `details-pontneuf.md` |
-| T826 | `notredame` | review | builder | v8, hors jeu, reste shops, raccord, square |
+| T826 | `notredame` | review | builder | v9, hors jeu, reste shops, raccord |
 | T825 | `orfevres`: quai des Orfèvres, Palais, Sainte-Chapelle | review | builder | étapes 1 à 4 faites (boutiques, v6), hors jeu ; reste raccord |
 | T823 | `colonnade`: Colonnade, place du Louvre | review | builder | v10, en jeu ; relecture en cours ; reste porte sud ; image et iPhone non mesurés : `docs/lieux/colonnade.md` |
 | T788 | Raccord 1, place et `bourbon` : ouvert et relu ; corrections faites (caméra aux grilles, bassin, haie ouest), paquet v10 | review | builder-visual | Reste : `esplanade`, `invalides`. iPhone et rendu non vérifiés. `docs/lieux/bourbon.md` |

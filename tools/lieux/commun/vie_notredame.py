@@ -5,6 +5,7 @@ import io, math
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 
+import square_notredame as SQ
 from mobilier_jardin import banc, banc_pierre
 from repere import Repere
 from zones_outils import Maille
@@ -14,9 +15,9 @@ PIERRE, DESSUS = (196, 184, 158), (212, 202, 178)
 # massifs du relevé (x0, y0, x1, y1) : deux U ouverts au sud, et une longue bande ; l'intérieur du U est bordé d'un muret où l'on s'assied
 U = [((2332.7, -355.4, 2350.9, -346.4), (2336.2, 2347.3, -350.2)), ((2354.7, -355.4, 2373.0, -346.4), (2358.2, 2369.4, -350.2))]
 BANDE = (2330.0, -337.7, 2333.1, -311.4)
-# bancs à dossier [x, y, cap] : ceux du relevé (rang du parvis, flancs nord et sud), puis ceux des jardins du chevet, à l'estime ; blocs de pierre au bord de la terre des marronniers, une dizaine de mètres entre eux, d'après photos (places à l'estime)
-DOSSIERS = [(x, -312.8, -90) for x in (2341.5, 2352.1, 2362.5, 2372.6, 2382.3)] + [(2443.7, -297.9, 90), (2476.3, -392.6, 90), (2506.0, -289.8, -90), (2520.0, -393.0, 90), (2548.0, -392.0, 90),
-                                                                                  (2600.0, -322.0, 180), (2600.0, -345.0, 180), (2632.0, -318.0, 180), (2632.0, -340.0, 180), (2612.0, -371.0, 90)]
+# bancs à dossier [x, y, cap] : ceux du relevé sur les flancs nord et sud, puis ceux du square. Les cinq que le relevé met en plein parvis (y = -312,8), hors de tout arbre, n'y sont pas : le devant reste libre
+DOSSIERS = [(2443.7, -297.9, 90), (2476.3, -392.6, 90), (2506.0, -289.8, -90), (2520.0, -393.0, 90), (2548.0, -392.0, 90)] + SQ.BANCS
+# blocs de pierre au bord de la terre des marronniers, une dizaine de mètres entre eux, d'après photos (places à l'estime)
 BLOCS = [(x, -300.4, -90) for x in (2331.6, 2341.9, 2352.0, 2363.4, 2373.5, 2383.7, 2394.1, 2404.4)]
 # terre stabilisée des deux rangs de marronniers, coupée aux passages (x) ; entre les deux, l'allée
 TERRES, PASSAGES, TERRE, KERB = ((-293.7, -290.2), (-301.2, -296.3)), (2297, 2325.0, 2328.0, 2355.6, 2359.0, 2388.0, 2390.4, 2418.5), (196, 172, 130), (176, 170, 156)
@@ -42,27 +43,27 @@ class VieParvis:
     def __init__(self, B): self.B, self.M, self.l = B, Maille({'position': 3, 'normal': 3, 'uv': 2, 'color': 3}), B.rl.lieu
 
     # ------------------------------------------------------------ buis
-    def pan(self, P, uv, k, vers):
-        """Un pan de haie : la lumière est dans la couleur (`k` par sommet), comme la sculpture de la même matière."""
+    def pan(self, P, uv, k, vers, teinte=(1, 1, 1)):
+        """Un pan de haie : la lumière est dans la couleur (`k` par sommet), comme la sculpture de la même matière ; `teinte` la nuance."""
         O = self.B.O; cx, cy, cz = (sum(p[i] for p in P) / len(P) for i in range(3)); X, Y = self.l(cx + vers[0] * 0.1, cy + vers[1] * 0.1); s = 0.5 if O.a_l_ombre(X, Y, cz + 0.1) else 1.0
         # l'ombre du ciel est froide : bleue sur le vert, elle éteint le jaune
-        c = [(v * s, v * s, v * (s if s == 1 else s * 1.25)) for v in k]; n0 = self.M.n(); self.M.face([(*self.l(p[0], p[1]), p[2]) for p in P], (*[a - b for a, b in zip(self.l(*[u + v for u, v in zip((cx, cy), vers[:2])]), self.l(cx, cy))], vers[2]), uv=[(u / METRES, v / METRES) for u, v in uv], color=c)
+        c = [(v * s * teinte[0], v * s * teinte[1], v * (s if s == 1 else s * 1.25) * teinte[2]) for v in k]; n0 = self.M.n(); self.M.face([(*self.l(p[0], p[1]), p[2]) for p in P], (*[a - b for a, b in zip(self.l(*[u + v for u, v in zip((cx, cy), vers[:2])]), self.l(cx, cy))], vers[2]), uv=[(u / METRES, v / METRES) for u, v in uv], color=c)
         m = self.M.n() - n0; self.M.a['normal'][n0 * 3:] = [0.0, 1.0, 0.0] * m
 
-    def haie(self, boite, bords, pas=1.75):
+    def haie(self, boite, bords, pas=1.75, haut=HAUT):
         """Pavé de buis taillé : dessus à peine bosselé et nuancé, arêtes rentrées de 9 cm, flancs sombres au pied. `bords` : les côtés visibles (`o`, `e`, `s`, `n`)."""
         x0, y0, x1, y1 = boite; f = lambda a, b: np.linspace(a, b, max(1, round((b - a) / pas)) + 1).tolist(); X, Y = f(x0, x1), f(y0, y1); h = lambda x, y: math.sin(x * 12.9898 + y * 78.233) * 43758.5453 % 1.0
         def som(x, y):
             dx = 0.09 * ((x == x0) * ('o' in bords) - (x == x1) * ('e' in bords)); dy = 0.09 * ((y == y0) * ('s' in bords) - (y == y1) * ('n' in bords))
-            return x + dx, y + dy, HAUT + 0.07 * (h(round(x, 2), round(y, 2)) - 0.5)
+            return x + dx, y + dy, haut + 0.07 * (h(round(x, 2), round(y, 2)) - 0.5)
         ton = lambda x, y: 0.86 + 0.34 * h(round(y, 2), round(x, 2))
         for a, b in zip(X, X[1:]):
             for c, d in zip(Y, Y[1:]): Q = [(a, c), (b, c), (b, d), (a, d)]; self.pan([som(*q) for q in Q], Q, [ton(*q) for q in Q], (0, 0, 1))
         for k, ligne, vers, clair in (('s', [(x, y0) for x in X], (0, -1, 0), 0.66), ('n', [(x, y1) for x in X], (0, 1, 0), 0.42), ('o', [(x0, y) for y in Y], (-1, 0, 0), 0.74), ('e', [(x1, y) for y in Y], (1, 0, 0), 0.40)):
             if k not in bords: continue
             for p, q in zip(ligne, ligne[1:]):
-                P = [(*p, 0.0), (*q, 0.0), som(*q), som(*p)]; s = (lambda v: v[0]) if k in 'sn' else (lambda v: v[1]); self.pan(P, [(s(p), 0.0), (s(q), 0.0), (s(q), HAUT), (s(p), HAUT)], [clair * 0.45, clair * 0.45, clair * ton(*q), clair * ton(*p)], vers)
-        self.solide((x0, y0, x1, y1), 'zone-haie', HAUT)
+                P = [(*p, 0.0), (*q, 0.0), som(*q), som(*p)]; s = (lambda v: v[0]) if k in 'sn' else (lambda v: v[1]); self.pan(P, [(s(p), 0.0), (s(q), 0.0), (s(q), haut), (s(p), haut)], [clair * 0.45, clair * 0.45, clair * ton(*q), clair * ton(*p)], vers)
+        self.solide((x0, y0, x1, y1), 'zone-haie', haut)
 
     def solide(self, q, tag, z):
         """Boîte du jeu (droite) dans le repère du lieu, tourné d'un quart de tour ou non."""
