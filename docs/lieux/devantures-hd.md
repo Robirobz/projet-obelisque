@@ -888,7 +888,7 @@ Il relève place, largeur, baies, porte et teintes en rejouant le constructeur d
 
 **Ce qu'il refuse**, avec la raison écrite :
 - une place tenue par une devanture faite à la main ou à part ; `auto` et `aPart` ensemble arrêtent l'outil. Pour refaire à la main une boutique `auto` : ôter sa ligne de la fiche, puis la méthode d'avant ;
-- un commerce sans métier prêt (`TROC`), un local vide, un bout de rue voisine, une garniture à écrire (`SANS_GARNITURE`) ;
+- un commerce qu'aucune garniture ne réclame, un métier pas encore prêt, un local vide, un bout de rue voisine ;
 - une boutique d'angle déjà en HD dans la rue voisine (`croisee`) : les deux pièces se traverseraient.
 
 **Murs cachés (B1477, réglé dans l'outil).** Un mur aveugle, souvent d'un lieu voisin, que la simple cachait, devenait une lame grise derrière la glace. Il est taillé au bord de la pièce, jusqu'au plafond (`ouvrir_maille`) :
@@ -913,6 +913,17 @@ Il relève place, largeur, baies, porte et teintes en rejouant le constructeur d
 Lieu (`tronchet` v35, contre v33 en ligne) : +2 040 octets, +124 triangles, 31 mailles avant et après, 39 appels, 23,6 Mio. `vignon` v19 : +812 octets, et ses photos passent de 34,0 à 33,1 texels/m (sa propre borne d'octets) ; `haussmann` v23 : +184. Les 18 paquets faits à la main sortent identiques.
 
 **Rue Tronchet** : 28 boutiques restaient. **Quatorze posées** : Andies, Falconerie, Charles Cotonay, Colombine et Arlequin, Savon, Comptoir des Cantonniers, Éden Parc, Natalyse, Veille, puis Hôtel Chavanel, Hôtel Masséna, Christine Faure, Marionneau, Café Bouton. **Une au métier prêt, garniture à écrire** : `orchange` (bijoux). **Treize sans métier** : bas, lingerie, mariée, `vapeur`, bain (deux), meubles, cuisine, rideaux, sacs, thé, couteaux, coiffure.
+
+### Ajouter une garniture (T1028)
+
+Un métier = un fichier `tools/lieux/commun/garnir_<métier>.py`, trouvé tout seul : aucune ligne commune à modifier. Le contrat est en tête de `garnitures.py` (registre, `Plan`, `file`, `rampes`, `salle`) ; modèles : `garnir_vetements.py`, `garnir_beaute.py`, `garnir_hotel.py`.
+
+- `COMMERCES = {commerce: genre}` : ce qu'il garnit ; le genre arrive dans `P.genre`.
+- `BOUTIQUES = {clé: genre}`, facultatif : une boutique précise rangée sous un autre commerce (une pharmacie sous `beaute`) ; passe avant son commerce.
+- `SAUF = {clé: ce qu'elle est}`, facultatif : une boutique de ses commerces qu'il ne garnit pas (`ongles` sous `beaute`) ; un autre fichier peut la prendre par `BOUTIQUES`.
+- `garnir(P)` pose les pièces et rend `(module du métier, fonction qui bâtit la salle, lampes, matière des estrades ou None)`.
+- Deux fichiers qui réclament la même place : l'outil s'arrête et nomme les deux. `python3 tools/lieux/commun/garnitures.py` dit qui garnit quoi et ce qui attend.
+- Changer une garniture refait toutes les boutiques déjà posées de ce métier : toucher aux trois premières change la rue Tronchet.
 
 ### Une nouvelle rue : marche à suivre et temps
 
