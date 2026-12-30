@@ -10949,6 +10949,13 @@ Ex-T776 (numéro pris sur `main` entre-temps). Résultat, budgets et limites : `
 - Essais, `t971-numeros-gare.test.mjs` : ceux des dessinateurs, réunis.
 - PR 390, deux échecs sur GitHub : `t425` (stores bas du 111 et du 117, raccourcis ; `docs/lieux/havre.md`) et `t971-numeros-gare` (pas de numpy : `client/test/lieu/python-fige.mjs` relit une sortie figée). Pour une version neuve, `lieu.py --tours` lit le paquet du même nom dès `amsterdam` : renommer d'abord l'ancien (`git mv`).
 - Non fait : essais de rendu, vitest entier, temps d'image, iPhone.
+## B1455 : devantures de la gare, reprises de la relecture (30 déc. 2026)
+
+- `t553` ne lisait que les commerces de la fiche. Étendu aux `LIGNES` et lancé sur la v27, il a trouvé : Garnier sans fond (104 tranches sur 104), Frie (54 sur 54), Bradier (16 sur 56), Tamarin (10 sur 24), le retour du 2 rue d'Amsterdam sans glace ni nom. Corrigé dans les façades, seuils inchangés.
+- `havre.test` compte les dalles d'abri par leur aire (3,68 m² par triangle) : la salle du 111, profonde de 0,62 m, tombait dessus par hasard ; ramenée à 0,60 m plutôt que de changer le compte.
+- Budgets : `docs/lieux/havre.md`. Vues comparées à celles de la v27 et aux photos.
+- Pas vus en image : Frie et le store du 101 (la barrière arrête le joueur : de loin et de biais seulement), Tamarin (14 place du Havre), le rond du 43 rue Pasquier après son dernier décalage de 23 cm.
+- Non fait : essais de rendu, temps d'image, vitest entier, iPhone, nuit.
 ## T990 : `elysees` v17 et `rondpoint` v18 (30 décembre)
 
 - La bande flottante de T961 : deux triangles de `pierre-a`, le pignon posé par `FA.comble` au bout (-1068,1 ; -36,9) du front. `sans_pignon` donne à ce bout un onglet de 1e-6 : le pignon tombe, le brisis garde sa longueur.
@@ -11002,6 +11009,15 @@ Huit points de relecture repris d'un coup ; décisions et budget dans `docs/deta
 - **Étude** pour finir la rue : `docs/lieux/devantures-hd.md`, « Finir la rue ».
 - **Non fait** : essais de rendu, vitest entier, temps d'image, iPhone.
 
+### T1010 : relecture à froid de T991, corrigée (30 déc.)
+
+- **Ciel par le haut des glaces** (Aubaine, Sophie-flore) : cause confirmée, `allege` ôtait le panneau posé contre le jour avec l'envers du mur ; il ne prend plus que les faces qui tournent le dos à la rue. Étame, glace plus basse, n'a pas ce panneau et ne fuyait pas ; aucune autre boutique ne passe par `allege`.
+- **Fente au-dessus des portes** : réelle, 5 mm entre le panneau et le plafond de l'embrasure, à six portes (Madeleine, Jamais, Centrale, Caramel, Aubaine, Sophie-flore) et non deux ; fermée sans un triangle.
+- **Essai `t1010`** : onze yeux sur le trottoir, tout le haut des baies des dix-huit boutiques, 6,4 s. Six échecs sur les anciens paquets, aucun ensuite. Un cas de plus pour les pyjamas d'Étame, qui échoue aussi sur l'ancien paquet.
+- **Vêtements** : bretelles, cols et ceintures suivent le buste ; manches rentrées et cintres écartés de 47 et 46 à 50 cm. 5 813, 4 098 et 5 940 triangles (5 799, 4 068, 5 920).
+- **Bascule d'Aubaine** : la simple ne montrait pas le reflet du ciel de la HD (opacité 0,42 en haut des glaces), très visible sur une pièce noire. `pres_coupe.ciel` le met dans sa photo. À 11,5 m, haut de la salle : 18, 15, 32 avant ; 51, 54, 71 après ; HD 54, 54, 65. Imposte : 13, 15, 28 ; 30, 33, 46 ; HD 41, 39, 47. Reste un peu plus bleu et plus sombre que la HD ; aucun essai ne garde cet accord, seulement les photos.
+- **Contrôles** : tsc, `docs.mjs`, 438 essais ciblés sur 26 fichiers. **Non fait** : essais de rendu, vitest entier, temps d'image, iPhone.
+
 ### T991, relecture de T971 (30 déc.)
 
 - **Fil rouge des haies** (Le Week-end, Village Madeleine) : cause confirmée, l'image repartait du bord de sa tuile au sixième pas ; reprise à l'envers et en retrait du bord. Même pose avant et après : le fil a disparu, les feuilles sont les mêmes. L'essai ajouté à `t971` échoue sur les anciens paquets des deux boutiques. La haie de Café Madeleine passe par la même fonction, sans reprise.
@@ -11014,6 +11030,30 @@ Huit points de relecture repris d'un coup ; décisions et budget dans `docs/deta
 - `a_lombre` posé dans les six recettes. Madeleine, Croizel, Jamais et Centrale avaient des normales à 0,855 à 0,875 vers le soleil (206 à 463 sommets) : à 3 m, le flanc d'un montant sur deux et l'appui des glaces étaient crème. Même pose avant et après : ils ont repris la couleur du bois, rien d'autre ne change.
 - Kuiten et Cosy : aucune normale vers le soleil, paquet identique. L'essai « côté ombre » de `t971` lit maintenant les six ; les anciens paquets des quatre autres dépassent sa borne (0,02).
 - Même nombre de triangles et de textures ; de 764 à 952 octets de plus par boutique, `tronchet` v33 au même poids.
+
+## T995 : pose automatique des intérieurs, essai rue Tronchet (30 déc., d'abord numérotée T992)
+
+- **Outil** : `tools/lieux/commun/pres_auto.py` relève les façades en rejouant le constructeur du lieu, trie, pose, bâtit. Détail et tableau : `docs/lieux/devantures-hd.md`, « Pose automatique ».
+- **Ordre** : trois boutiques d'abord (Comptoir des Cantonniers, Savon, Éden Parc), puis fusion de T991 et les neuf possibles de la rue.
+- **Lames grises** (Marionneau et l'hôtel Masséna, à 6 m de biais) : murs aveugles des paquets voisins, cachés par la façade simple. Trouvés par le calcul (`intrus`), boutiques refusées : cinq dans la rue.
+- **Éclats** : portant de Comptoir des Cantonniers à 15,2, bouton de meuble de Savon à 16,0 (borne de `t743` : 12). Le calcul du jeu est refait dans l'outil : pièce poussée, ou facette de la salle tournée vers la rue.
+- **Fausse alerte** : tout le côté est refusé d'abord, à cause d'écrans dressés d'une feuille de sol que le jeu ôte (`solPlat`).
+- **Garnitures** : le même mannequin deux fois par vitrine, puis des vitrines d'objets bas sans mannequin ; réglé par l'alternance debout / bas et le compte des modèles.
+- **Essais adaptés** : `b1108`, `t743`, `t758`, `t931`, `t934`, `t971`, `t991` supposaient toute devanture proche faite à la main ; leurs seuils n'ont pas bougé, ils lisent `pres-auto.mjs`.
+- **Coût** : lieu +892 octets, page +21 octets, 0 Mio de textures.
+- **Haut des glaces** : aucun ciel au-dessus des neuf vitrines, vu à 3 m et à 1,6 m vers le haut (la pose automatique n'appelle pas `allege`). Quatre boutiques plus hautes que la salle (2,95 m) montraient le chant du plafond devant l'imposte et un trait de jour dans les angles : un linteau les cache. Reste une bande de pierre à droite de la porte de Colombine, déjà là dans la devanture simple (B1479).
+- **Contrôles** : tsc ; `docs.mjs` ; vitest ciblé de la rue et `check --lieu tronchet` ; `havre`, `vignon`, `malesherbes`, `amsterdam` et `tronchet` rejoués avec `--pres`, aucun paquet changé. `-0` écrit pour une normale nulle : `lieux.test` rouge, corrigé dans `poser`. Sans la marque `auto` dans la fiche, `t995` échoue.
+- **Non fait** : essais de rendu, temps d'image, vitest entier, iPhone.
+
+### Suite : mise en ligne, `tronchet` v35 (30 décembre)
+
+- **Fusion** de T1010, T996 et `main` : sources des deux côtés gardées, `solidesVoisins` compris, paquet rebâti ; les 18 boutiques à la main identiques à celles de T1010. `t1010` lit maintenant aussi les baies des boutiques automatiques : aucun ciel, 32 boutiques.
+- **B1477** : murs taillés au bord de la pièce par l'outil, clé `pres/<clé>` ou `<lieu>/voisin`. Premier jet arrêté au haut de la glace : une lame grise pendait du plafond (Hôtel Masséna, Christine Faure) ; taillé jusqu'au plafond.
+- **B1484** (déjà en ligne, corrigé) : la coupe de la porte `vignon` emportait des triangles de la vitrine peinte de Café Bouton, la simple s'ouvrait sur la rue ; `couper` les lui rend.
+- **Essai à blanc sur `mathurins`**, dans une copie, rien de livré : cinq défauts d'outil (clés à tiret refusées ; coordonnées restées dans le repère tourné de la rue ; arrêt faute de photo quand aucune HD n'est faite à la main ; boutique d'angle posée deux fois ; lampe dans la réception d'un hôtel étroit).
+- **Essais touchés** : `t743`, borne de 12 gardée pour le mat, 25 pour le laiton au soleil (18,2 mesuré, 2 à 4 sommets par boutique) ; `b1108`, pour une automatique seulement, le retour peut toucher le mur derrière un soubassement plus saillant (Christine Faure, 2,3 cm contre 6,2) ; `t995`, un mur caché peut céder jusqu'au plafond. Sans les retours, `b1108` échoue sur les 14 ; sans l'ouverture, l'essai B1477 échoue.
+- **Contrôles** : tsc ; `docs.mjs` ; `check --lieu` de `tronchet`, `vignon`, `haussmann` ; 643 essais ciblés. **Non faits** : essais de rendu, temps d'image, vitest entier, iPhone.
+
 ## T992 : `georgev` v15, les deux corps bas (30 décembre)
 
 - Fiche : `fronts` coupés à 125,5 et 244,9 (repère du lieu), quatre `pans` avec `maisons_fixes` et `pieds` à z 10, `sans_souche` en (-1600,4 ; -36,4) et (-1605 ; -51). `brouillon.py` : pas de vitrine si `FA.pied`. `facades.py`, `souches()` : saute celles de `sans_souche` sans changer le tirage des suivantes.
@@ -11026,7 +11066,7 @@ Huit points de relecture repris d'un coup ; décisions et budget dans `docs/deta
 - **B1470** : la tranche isolée était le kiosque à journaux du relevé (12 m²), monté comme un immeuble. `style.kiosques_releve` (nouvelle clef de `brouillon.py`) l'ôte du bâti et pose le kiosque du jeu ; `ilots` rend le nez de trottoir.
 - **B1310** : deux contours d'`ecarter` ôtent 22 murs nus de `loin-fayette-volumes` ; 18 228 rayons tirés du sol sans une différence.
 - **B1440** : la maison du coin passe en `volumes` `voisin` dans `fayette`. Première version : `opera` rendu, 212 rayons sur 848 passaient au travers du coin de la vue de remplacement, dont `pixels` ôtait les petites pièces ; `repli.garder` les tient toutes.
-- **`haussmann` rebâti** : sa feuille de sol doit rester celle d'`opera` (942 octets d'écart sinon, 15 admis). Les comptes exacts de `t559-raccord` suivent : un kiosque de plus, deux potelets de moins. Ces deux potelets et huit déplacements viennent des outils, à l'identique sans T991.
+- **`haussmann` rebâti** : sa feuille de sol doit rester celle d'`opera` (942 octets d'écart sinon, 15 admis). Les comptes exacts de `t559-raccord` suivent : un kiosque de plus, deux potelets de moins. Ces deux potelets et huit déplacements (cinq d'environ 0,8 m ; 1,6 m en (12,85 ; 1032,87), 1,2 m en (103,12 ; 1056,06), 0,4 m en (130,71 ; 1048,12)) viennent des outils, à l'identique sans T991.
 - **Poids** : `opera` 1 856 464 puis 1 859 976 octets, `fayette` 1 582 116 puis 1 601 288, `haussmann` 1 935 080 puis 1 937 564 ; plafonds inchangés.
 - **Essai** : `t991-carrefour.test.mjs`, 7 cas sur 8 rouges sur les anciens paquets (le huitième garde les façades pleines). Aucune suite de rendu lancée.
 
@@ -11073,3 +11113,12 @@ Reprises à 16 paires (contre `royale` ; départ), autre séance : parvis +11,8 
 **Proposition (rien de fait), B1482.** Côté place du Louvre (x au-delà de ~1515, avec 3 m de marge), ne pas montrer `carree` ni `louvre`, mais la vue de remplacement `repli-carree` que `colonnade` a déjà. Gain attendu : au plus les -30 / -27 % mesurés, moins le coût du remplacement (non mesuré), soit environ +2 % et +7 % sur le départ au lieu de +46 et +47 %. Prix à l'image : la cour vue par le porche devient simplifiée (aspect non vérifié). Variante à image identique : dessiner la Colonnade avant ce qu'elle cache ; gain non mesuré.
 
 **Limites.** Rendu logiciel : il paie chaque pixel recouvert, alors qu'une puce d'iPhone en écarte une bonne part des surfaces opaques cachées ; le gain réel de B1482 sur les pixels serait plus faible, celui des appels et triangles reste. Ni iPhone, ni paquet de photos, ni gens détaillés, ni nuit, ni conduite, ni temps de chargement. Une caméra par vue, jeu arrêté (ni mouvement ni ouverture de zone). `place-nord` et le reste de Dauphine : cause non isolée. Planches : `planches/T996/` (hors Git).
+## T996 : les passants contournent ce que dresse un lieu voisin (30 décembre)
+
+- **Cause confirmée** : `peuplerPas` ne lit que les solides du paquet du lieu. Le passant de `fayette` est le numéro 7 de sa liste, en (447,4 ; 1152,3).
+- **Balayage des lieux deux à deux** (passants contre solides des autres, à moins de 0,19 m, la marge la plus courte d'un lieu avec les siens) : d'autres cas dans `augustin`, `galerie`, `havre`, `malesherbes`, `tronchet`, `vendome`, `vignon`.
+- **Règle** : `catalogue.solidesVoisins` de la fiche, sans toucher aux paquets ni aux versions ; 14 boîtes dans 8 lieux. Seuls les passants de ces 8 lieux sont retirés au sort, toujours de façon déterministe. Les voitures garées ne changent pas, et aucune ne touche un solide voisin (balayé aussi).
+- **Joueur** : seul le kiosque est `plein` (dessiné par la vue de remplacement de `fayette`). Les potelets, bornes et bancs des autres lieux ne sont pas dessinés chez celui qui les contourne : les rendre solides y aurait mis des arrêts invisibles (vu au contrôle des lieux).
+- **Essai** : `t996-voisins.test.mjs`, ses deux cas rouges sur l'ancien état ; il échoue dès qu'une reconstruction fait repasser un passant dans un solide voisin (ajouter alors l'entrée à la fiche, puis `lieu.py --catalogue`).
+- Aucun essai de rendu, rien vu à l'écran.
+
