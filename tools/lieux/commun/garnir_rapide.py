@@ -4,7 +4,7 @@ from garnitures import SOL, file, rampes, salle
 COMMERCES = {'grill': 'grill', 'rotisserie': 'roti'}
 BOUTIQUES = {**dict.fromkeys(('am-vizir', 'am-brochecoin', 'p-grill', 'beykoz'), 'grec'),
              **dict.fromkeys(('am-marquisam', 'marquis', 'marquisangle', 'marquisretour', 'mcdonard', 'cy-burger', 'cy-brioche', 'vif', 'macadams-g', 'cinqcomperes', 'crousti', 'paindodu', 'billot', 'bimbam', 'ita34-rapide'), 'burger')}
-SAUF = {'cy-mangoustan': 'cantine asiatique', 'cy-delta': 'cantine asiatique'}
+SAUF = {'cy-mangoustan': 'cantine asiatique', 'cy-delta': 'cantine asiatique', 'peio': 'charcuterie basque'}
 
 # sur le comptoir, du bout vers la porte (largeur prise) ; sur le plan de cuisine ; sièges, lampes, murs : une ligne par voisin
 STYLES = {
@@ -58,7 +58,7 @@ def garnir(P):
     bout = [(0.09, 90), (L - 0.09, -90)]; P.met('affiche-' + aff[(1 + q) % 3], bout[1 if gauche else 0][0], -1.35, 1.75, bout[1 if gauche else 0][1])
     if not four: P.met('affiche-' + aff[(2 + q) % 3], bout[0 if gauche else 1][0], -0.75, 1.8, bout[0 if gauche else 1][1])
     for s, k in tables[:2]: P.met(cloche, s, -1.25, 2.2)
-    if not tables: P.met(cloche, sum(bar) / 2, -0.75, 2.2)
+    if not tables: P.met(cloche, min(max(X(z0 + w + 0.62), 0.45), L - 0.45), -0.95, 2.2)          # au bout du comptoir : jamais devant un titre
     if plan[1] - plan[0] > 0.9: [P.met(n, s, -2.72, K, (4, -3)[k % 2]) for k, (n, s) in enumerate(zip(S['plan'][q % 2:] + S['plan'][:q % 2], file(plan[0], plan[1], 0.62 if style != 'burger' else 0.84, 0.15)))]
     if tables and L > 8: P.met('plante-haute', (L - 0.4) if gauche else 0.4, -2.6, SOL)
     return M, lambda A: salle(A, M.salle, style, bar, plan, depart=(0.0, 0.7, 1.38)[q % 3], peint=peint, ton=ton), rampes(L, (-0.8, 2.5, 1.0, 2.0), (-1.5, 2.45, 1.1, 2.0), (-2.45, 2.6, 0.9, 2.1)), None

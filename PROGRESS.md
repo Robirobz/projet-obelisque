@@ -11161,3 +11161,11 @@ Huit points de relecture repris d'un coup ; décisions et budget dans `docs/deta
 - **Types** : `npm run types` (incrémental), pris par `check` ; `build` et GitHub restent complets. Erreur glissée dans `graine.ts` puis `shared/maths.ts` : même sortie que `tsc --noEmit` complet, code 2, puis 0 une fois retirée. 18 s à vide, 3,5 s ensuite.
 - **Mesuré** (4 cœurs) : `lieu.mjs esplanade --court` 56 s contre 77 s (`IMAGES=anciennes`), mêmes appels à un près, environ 4 500 triangles d'écart (le corps du joueur, tiré au hasard), aucune erreur. `raccord bourbon esplanade --sans-bati --images` 81 s contre 106 s, « RACCORD BON sur 13, 2 avis » des deux façons. Sans `--sans-bati`, ce dossier de travail n'a pas les relevés : la partie bâtie n'est pas essayée.
 - Douze vues de l'esplanade, nuit de fête comprise : 90 s, aucune erreur, aucune attente dépassée. `CLAUDE.md` et les consignes des agents demandent `npm run types`.
+
+### T1051 (ex-T1031) : l'agence et le comptoir rapide, posés tout seuls (30 déc.)
+
+- **Livré** : `metier_agence.py`, `metier_rapide.py` (trois styles), leurs garnitures et l'essai `t1051`. Aucune adresse ne les porte encore : aucune image de devanture simple à refaire. Pièces, mesures, défauts : `docs/lieux/devantures-hd.md`.
+- **Boucle sans fin** : le mur peint avançait de `w - v` ; quand l'arrondi donne 1e-17, `s` ne bouge plus. Vu sur une façade de 8,85 m ; environ 9 % de largeurs tirées au hasard. Corrigé dans ces deux métiers. Même écriture dans `metier_boulangerie.py`, `metier_cafe.py`, `metier_restaurant.py`, pas touchés (B1492).
+- **Pièces poussées** : `pres_auto` écarte ce qui étincelle au soleil, jusqu'à 24 cm, sans regarder la voisine ; la vitrine à crudités entrait dans la broche. Métal et eau rendus plus mats (inox 0,3 à 0,5 de rugosité).
+- **Essai à blanc** : une copie jetable du dépôt, rues Vignon et Malesherbes ; `pres_coupe.entiers` doit nommer TOUTES les mailles `-boutiques-` et `-mobilier`, sinon le fond des boutiques simples reste devant la salle. À `poste`, un mur brun reste même ainsi (B1493).
+- **Pas fait** : rien vu sur un iPhone, aucun essai de rendu.
