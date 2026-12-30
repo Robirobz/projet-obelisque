@@ -88,16 +88,27 @@ describe('T995 : pose automatique des intérieurs', () => {
     for (const z of LIEUX) {
       const paq = await lire(z), sauf = new Set([...paq.mats.filter(m => m.base === 'sol').map(m => m.nom), ...vitre(paq)]), reste = [];
       for (const [nom, zp, p] of CAS) if (zp === z) {
-        const { baies, porte, zh } = releve(z, p), bords = [...baies, ...porte ? [porte] : []].flatMap(b => [b[0], b[1]]), trou = [[0, Math.min(...bords) + 0.02, Math.max(...bords) - 0.02], [1, -0.06, 0.13], [2, 0.2, zh - 0.02]];
-        for (const [q, m, cle] of pres(paq, p, sauf)) if (cle !== `pres/${p.cle}` && !BARRIERE.test(cle) && rogner(q, trou) > 0.004) reste.push(`${nom} : ${m.nom}`);
+        const { baies, porte, zh } = releve(z, p), bords = [...baies, ...porte ? [porte] : []].flatMap(b => [b[0], b[1]]), trou = [[0, Math.min(...bords) + 0.02, Math.max(...bords) - 0.02], [1, -0.06, 0.13], [2, 0.01, zh - 0.02]];      // depuis le sol : à partir de 0,20 m, un pied de mur restait à la porte de Pierrot (T1056)
+        for (const [q, m, cle] of pres(paq, p, sauf)) if (cle !== `pres/${p.cle}` && !BARRIERE.test(cle) && rogner(q, trou) > 0.001) reste.push(`${nom} : ${m.nom}`);
       }
       expect([...new Set(reste)]).toEqual([]);
     }
   });
-  it.each(CAS)('T1053 : %s, le châssis monte jusque derrière le bandeau, sans jour en haut des glaces', async (_n, z, p) => {
-    const { zh } = releve(z, p), haut = Math.max(...[...pres(await lire(paquetPres(z.nom, p)), p, new Set())].filter(([q, m]) => { const n = croix(moins(q[1], q[0]), moins(q[2], q[0])); return m.mat === 'vcFlat' && q.every(x => x[1] > 0 && x[1] < 0.1) && n[1] < -0.999 * Math.hypot(...n); }).flatMap(([q]) => q.map(x => x[2])));
-    expect(haut).toBeGreaterThan(zh + 0.002); expect(haut).toBeLessThan(zh + 0.02);
-  });
+  it('T1053, T1056 : le châssis monte de 8 à 10 mm derrière le bandeau tel qu\'il est livré, et une patte de bois ferme la fente derrière chaque pile', async () => {
+    const normale = q => { const n = croix(moins(q[1], q[0]), moins(q[2], q[0])), l = Math.hypot(...n) || 1; return n.map(x => x / l); }, dit = {};
+    for (const z of LIEUX) {
+      const paq = await lire(z), sauf = new Set([...paq.mats.filter(m => m.base === 'sol').map(m => m.nom), ...vitre(paq)]);
+      for (const [nom, zp, p] of CAS) if (zp === z) {
+        const { zh, piles } = releve(z, p), l = [...pres(await lire(paquetPres(z.nom, p)), p, new Set())].filter(([, m]) => m.mat === 'vcFlat').map(([q]) => q), milieu = (piles[0] + piles[1]) / 2;
+        const haut = Math.max(...l.filter(q => q.every(x => x[1] > 0 && x[1] < 0.1) && normale(q)[1] < -0.999).flat().map(x => x[2]));      // le devant du châssis
+        // Le bas du bandeau dessiné : ce qui passe au milieu de la vitrine, devant elle, à moins de 3 cm de la hauteur du relevé.
+        const bas = Math.min(...[...pres(paq, p, sauf)].filter(([q, , cle]) => !cle && Math.min(...q.map(x => x[0])) < milieu && Math.max(...q.map(x => x[0])) > milieu && Math.max(...q.map(x => x[1])) > 0.1).map(([q]) => Math.min(...q.map(x => x[2]))).filter(h => Math.abs(h - zh) < 0.03));
+        const patte = [piles[0] - 0.01, piles[1] + 0.01].every(s => l.some(q => q.every(x => Math.abs(x[1] + 0.02) < 0.004) && Math.min(...q.map(x => x[0])) < s - 0.008 && Math.max(...q.map(x => x[0])) > s + 0.008 && Math.max(...q.map(x => x[2])) > zh));
+        if (!(haut - bas > 0.0075 && haut - bas < 0.0115) || !patte) dit[nom] = [haut - bas, patte];
+      }
+    }
+    expect(dit).toEqual({});
+  }, 60000);
   it.each(CAS)('T1053 : %s, ses cloisons sont là où le relevé les dit', async (_n, z, p) => {
     const [g, h] = releve(z, p).retrait ?? [0.05, 0.05], murs = [...pres(await lire(paquetPres(z.nom, p)), p, new Set())].map(([q]) => q).filter(q => Math.max(...q.map(x => x[1])) > -0.2 && Math.max(...q.map(x => x[2])) > 2.4 && Math.max(...q.map(x => x[0])) - Math.min(...q.map(x => x[0])) < 0.002 && Math.min(...q.map(x => x[1])) < -0.25).map(q => q[0][0]);
     expect(Math.min(...murs)).toBeCloseTo(g + 0.01, 2); expect(Math.max(...murs)).toBeCloseTo(2 * p.demi - h - 0.01, 2);
