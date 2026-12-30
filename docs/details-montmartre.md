@@ -71,7 +71,7 @@ Relevé du 29 déc. 2026. Coordonnées en mètres du jeu. Brouillon hors jeu (`h
 - **Où** : `tools/lieux/commun/boutiques_montmartre.py`, constructeur du lieu, sur le modèle de `capucines` (T853). `MAISONS` : une ligne par maison des deux boulevards (découpe et étages lus sur photo : estimés ; corniches mesurées) ; `PATINE` : celles à la seconde pierre.
 - **Relief** : croisées du premier et baies du rez-de-chaussée sobre à 0,36 m derrière le mur (`CREUX`) ; vitrines des commerces à environ 0,2 à 0,3 m, leurs portes à 0,6 m ; encadrements, corniches, balcons en saillie. Consoles sous balcons peintes seulement. Tableaux à l'ombre quand le soleil rase le mur.
 - **Commerces** : 36 devantures sans nom, dont deux fermées et bouchées (5 It., 14 Mont.). Six places corrigées d'après les photos contre le tableau (Marivaux et son caviste, Zéphyr, Kilo Chop, Mezzencore, Ox).
-- **Laissés sobres** : musée de cire, théâtre des Variétés, passages Jouffroy et des Panoramas ; siège blanc du 16-18 It. à pilastres.
+- **Laissés sobres** : musée de cire, passage Jouffroy (le théâtre des Variétés et le passage des Panoramas sont dessinés depuis T926) ; siège blanc du 16-18 It. à pilastres.
 - **Rue Vivienne** : les barrières basses longeaient les murs parce que l'aire s'arrêtait 1,2 à 1,8 m avant eux. Deux bandes d'aire la mènent au mur, elles ne se posent plus ; celle qui ferme la rue reste, avec une borne entre elle et le mur. Trois autres bandes devant des portes en creux du boulevard (`marche-mur-invisible` : 0 case).
 - **Reste** : rez-de-chaussée répétés et plats dans les rues latérales (sobres, ils coûtaient environ 7 000 triangles) ; terrasses ôtées (`terrasses` 0) ; étages tirés de trois dessins ; ni premier rang de lucarnes ni garde-corps d'attique sur les boulevards (`lucarnes`, `maisons.py`) : `t847-montmartre` mesure l'égout au plus haut du front.
 - **Essai** : `t873-facades-montmartre`.
@@ -96,3 +96,22 @@ Relevé du 29 déc. 2026. Coordonnées en mètres du jeu. Brouillon hors jeu (`h
 
 - **Vu en jeu** (36 devantures à 8 m et 4 m, avant et après, et 22 vues de biais ; rendu logiciel, de jour) : ni devanture absente, ni trou, ni recouvrement entre voisines, ni vrai nom. Petite enseigne rouge de Chipotla : entière, au ras du bout du store.
 - **Restes à l'œil** : panneaux beiges sans rien au 9 Italiens (banque) ; des troncs cachent des noms (10, 13, 20 et 21 Montmartre), à voir aux arbres ; barrière basse devant le 5 et le 8 Montmartre, déjà là avant, à ôter au raccord ; de côté, le store du KFD cache en partie son second nom.
+
+## Théâtre des Variétés et passage des Panoramas (T926 ; `tools/lieux/commun/notables_montmartre_sud.py`)
+
+Mesures sur des vues Panoramax redressées (Etalab 2.0 : 19 févr. 2025, 29 oct. 2026), à 0,3 à 0,5 m près. Wikimedia Commons non consultée.
+
+| Hauteurs (m) | Théâtre, 7 Montmartre (large de 7,40) | Passage, 11 Montmartre (large de 4,36) |
+|---|---|---|
+| Bas | trois marches 0,46 ; colonnes lisses et piles jusqu'à 4,8 ; porche profond de 2,6 | piles de pierre grise 6,6 ; ouverture 3,36 ; couloir de 9 |
+| Milieu | nom doré 5,1 à 5,6 ; corniche 6,06 ; balustrade 6,86 ; loge profonde de 1,7 | nom 6,6 à 7,3 ; denticules, corniche et consoles jusqu'à 8,33 |
+| Haut | colonnes ioniques 10,45 ; écran 7 à 8 ; lettres rouges 9 à 9,5 ; fronton 11,4 à 12,85 | balcon filant de la maison, laissé |
+
+- **Méthode** : `Ruban` de T914, tout en couleurs de sommet dans les blocs du mobilier, lettres comprises (traits de géométrie). `Maisons.front` dessine le long front entier, puis `evider` le taille entre deux bornes : toute la hauteur au théâtre, sous le balcon au passage ; les pignons des voisines restent. Ce mur est toujours à l'ombre : le modelé des colonnes est posé dans leurs couleurs (`fut`), sinon elles se lisaient comme des planches.
+- **On n'entre ni dans l'un ni dans l'autre** : l'aire s'arrête devant. La grille du passage est donc **fermée** (repliée sur la photo) : ouverte, on butait sur rien (`marche-mur-invisible`, 6 cases).
+- **À nous** : deux affiches en aplats, écran « CE SOIR », enseignes rondes sans nom, vitrines du couloir. Aucun titre, logo ni visage repris.
+- **Déplacés** : le salon de thé du 11 glisse de 4,35 m vers l'est (`MAISONS`, `LISTE`), l'ordre des photos (boulangerie, passage, thé, wagon) ; la porte de la maison du 11 n'a plus de place et disparaît. Le théâtre prend 7,40 m au lieu de 11 : la maison du 5 gagne le reste.
+- **Supposé** : fond du couloir et de sa verrière, fond de la loge, toit de zinc, flancs des voisines au-dessus du toit.
+- **Limites** : de loin (vue simplifiée d'un autre lieu) et dans l'ombre portée, l'ancienne maison reste ; lettres dorées illisibles au-delà d'environ 10 m ; un platane cache une colonne en face ; caissons, lustres et masques réduits à des aplats.
+- **Coût** (contrôle du lieu, v4 puis rebâti ; le paquet se commite en T927) : 1 961 et 864 triangles, 165 ôtés ; au pire point de vue 32 567 puis 35 198 sur 60 000 ; fichier 1 457 900 puis 1 484 856 octets ; téléchargés 1 087 036 puis 1 106 821 ; appels 23 et textures 21,1 Mio inchangés ; aucun programme nouveau. Temps d'image non mesuré.
+- **Essai** : `t926-notables-montmartre`, qui rougit tant que le paquet commité est le v4 d'avant.

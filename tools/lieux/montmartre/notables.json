@@ -114,17 +114,17 @@
    "x": 1099,
    "y": 1267,
    "rang": 3,
-   "etat": "à faire",
+   "etat": "fait",
    "traits": [
-    "petit fronton triangulaire entre deux immeubles plus hauts",
-    "deux niveaux de colonnes",
-    "enseigne lumineuse rouge"
+    "petit fronton au médaillon, à 12,9 m, entre deux immeubles plus hauts",
+    "deux niveaux de deux colonnes rondes : porche en bas, loge à balustrade en haut",
+    "lettres rouges lumineuses en travers de la loge, écran sombre dessous"
    ],
    "sources": [
-    "Panoramax, vue à 360° du 19 févr. 2025, regardée"
+    "docs/details-montmartre.md",
+    "Panoramax (Etalab 2.0, 19 févr. 2025 et 29 oct. 2026), regardées, rien commité"
    ],
-   "tache": "T801",
-   "cout": "au plus 1 500 triangles, colonnes comprises"
+   "piece": "tools/lieux/commun/notables_montmartre_sud.py def theatre"
   },
   {
    "osm": "n253987375",
@@ -214,17 +214,17 @@
    "x": 1073,
    "y": 1269,
    "rang": 1,
-   "etat": "à faire",
+   "etat": "fait",
    "traits": [
-    "porche bas face au passage Jouffroy (connaissance générale)",
-    "verrière à l'intérieur, non à dessiner au premier paquet",
-    "enseignes suspendues (non vérifié)"
+    "ouverture haute de 6,6 m entre deux piles de pierre grise à chapiteau",
+    "nom en lettres sombres sur le bandeau, corniche à denticules et deux grosses consoles sous le balcon",
+    "couloir profond et sombre entre des boutiques éclairées, enseignes rondes pendues, grille à barreaux"
    ],
    "sources": [
-    "allée OSM ; entrée non identifiée sur les photos regardées"
+    "docs/details-montmartre.md",
+    "Panoramax (Etalab 2.0, 19 févr. 2025 et 29 oct. 2026), regardées, rien commité"
    ],
-   "tache": "T801",
-   "cout": "au plus 800 triangles"
+   "piece": "tools/lieux/commun/notables_montmartre_sud.py def passage"
   }
  ]
 }
