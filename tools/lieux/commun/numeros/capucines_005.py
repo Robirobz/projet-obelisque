@@ -4,14 +4,14 @@ Vu sur les photos Panoramax du 29 oct. 2026, regardées seulement (20 à 23 m) :
 la plaque « 5 », puis le 7 ; à sa gauche le café du 3). Mètres et parts lus sur ces vues redressées, de gauche à droite vu de la rue.
 
 Électroménager (`cap5-maison`)
-  police : capitales bâton grasses, vert vif lumineux, au milieu (un peu à droite) du bandeau, hautes de 6 % du front et larges de 19 %, dans un contour à deux
-    lobes dessus et dessous ; sur les vitrines latérales deux noms plus petits en bas de casse grasses vertes, l'un à petit signe sur la fin
+  police : capitales bâton grasses, vert vif lumineux, au milieu (un peu à droite) du bandeau, hautes de 6 % du front et larges de 19 % ; au-dessus des
+    vitrines latérales deux noms plus petits en bas de casse grasses vertes. Ni le contour ni les signes du vrai logo (interdits)
   couleurs : front noir chaud (pas bleu), piliers et soubassement plus noirs, vert vif des lettres, vitrines brun chaud éclairées, stores intérieurs crème
-  forme en gros : trois baies et une porte sombre en retrait, entre la deuxième et la troisième ; une bande sombre au-dessus de chaque baie porte son nom
-  enseigne sur la rue : une petite potence carrée noire à marque verte, en haut à droite
+  forme en gros : trois baies, celle de droite nettement plus large, et entre la deuxième et la troisième une porte en retrait à lumière chaude au fond
+  enseigne sur la rue : une petite potence noire à barre verte neutre, en haut à droite
   signes distinctifs : les lettres vertes, le grand rond blanc collé sur la baie de gauche (texte illisible : des barres), les petits projecteurs sous les stores
-  non lu : le texte du rond, la petite inscription verte à côté de lui, la porte (vide dans le dessin)
-Vitrines : fonds sombres à lueurs rondes, produits en formes floues différentes d'une baie à l'autre ; aucun nom sur eux."""
+  non lu : le texte du rond, la petite inscription verte à côté de lui, la porte (des lampes rondes au fond)
+Vitrines : fonds chauds éclairés, produits en formes rondes différentes d'une baie à l'autre ; aucun nom sur eux."""
 from PIL import ImageDraw, ImageFilter
 
 from devantures_outils import Panneau, aplat, creux, drapeau, uni
@@ -20,44 +20,40 @@ from enseignes_rue import ecrire, large
 LIEU = 'capucines'
 
 NOM, GAUCHE, DROITE = 'VORWERC', 'thermomik', 'koboll'
-FRONT, PILIER, SOCLE, MOULURE, CADRE, VERT, NOIR = (56, 51, 27), (45, 37, 13), (50, 44, 20), (77, 70, 43), (36, 27, 3), (118, 255, 150), (44, 34, 6)
+FRONT, PILIER, SOCLE, MOULURE, CADRE, VERT, NOIR = (56, 51, 27), (45, 37, 13), (50, 44, 20), (77, 70, 43), (36, 27, 3), (122, 255, 158), (44, 34, 6)
 
-# parts de la largeur (s) et de la hauteur (z) du front, relevées sur la vue redressée
-BAIES = ((0.054, 0.229), (0.308, 0.498), (0.679, 0.950))
+# parts de la largeur (s) et de la hauteur (z) du front, relevées sur la vue redressée ; les lettres sont peintes pour un front de LN × HN mètres
+BAIES = ((0.064, 0.228), (0.300, 0.498), (0.672, 0.955))
 PORTE = (0.523, 0.638)
 ZB, ZH = 0.150, 0.630   # bas et haut des baies
-NC, NZ = 0.571, 0.879                              # nom : milieu et hauteur de son milieu (part)
+LN, HN = 7.6, 3.73
+# nom : texte, milieu, hauteur du milieu, largeur et hauteur des capitales (parts)
+NOMS = {'nom': (NOM, 0.570, 0.877, 0.188, 0.062), 'gauche': (GAUCHE, 0.377, 0.695, 0.179, 0.055), 'droite': (DROITE, 0.811, 0.700, 0.120, 0.056)}
+
+
+def taille(cle):
+    """La plaque d'un nom : ses lettres et un peu de noir autour (mètres)."""
+    _, _, _, w, c = NOMS[cle]; return w * LN + 0.1, c * HN * 1.4
 
 
 def images():
-    r = {'capucines005-' + n: uni(c) for n, c in (('front', FRONT), ('pilier', PILIER), ('socle', SOCLE), ('moulure', MOULURE), ('cadre', CADRE))}
-    # le nom et son contour à deux lobes, sur le noir même du bandeau : aucun panneau visible
-    l, h = 1.62, 0.78; p = Panneau(l, h, 95, FRONT); k = p.k
-    cap = 0.27
-    mot(p, NOM, l / 2, h / 2 - cap / 2, cap, 1.43, 0.25, 0.17)
-    t = round(0.045 * k)
-    for cx in (l / 2 - 0.18, l / 2 + 0.18):   # deux arches en haut, deux en bas, qui se croisent
-        for z0, z1, a0, a1 in ((0.40, 0.72, 192, 348), (0.02, 0.34, 12, 168)):
-            p.d.arc([*p.P(cx - 0.24, z1), *p.P(cx + 0.24, z0)], a0, a1, fill=VERT, width=t)
-    r['capucines005-nom'] = p.fini()
-    for cle, nom, l, hc, w, marque in (('gauche', GAUCHE, 1.48, 0.23, 1.34, True), ('droite', DROITE, 1.04, 0.23, 0.92, False)):
-        h = 0.34; p = Panneau(l, h, 90, FRONT); k = p.k
-        mot(p, nom, l / 2, 0.04, hc, w, 0.23, 0.15)
-        if marque:   # le petit signe au-dessus de la fin du mot
-            cx, cz = (l - w) / 2 + w * large(nom[:-1], 0.15, 0.23) / large(nom, 0.15, 0.23) - 0.02, 0.305   # au-dessus du « i »
-            p.d.polygon([p.P(cx - 0.045, cz), p.P(cx, cz + 0.045), p.P(cx + 0.045, cz), p.P(cx, cz - 0.045)], fill=VERT)
+    r = {'capucines005-' + n: uni(c) for n, c in (('front', FRONT), ('pilier', PILIER), ('moulure', MOULURE))}
+    # les lettres sur le noir même du front : aucun panneau visible, aucun contour
+    for cle, (nom, _, _, w, c) in NOMS.items():
+        l, h = taille(cle); p = Panneau(l, h, 84, FRONT); cap = c * HN
+        mot(p, nom, l / 2, (h - cap) / 2, cap, w * LN, 0.26 if cle == 'nom' else 0.21, 0.2 if cle == 'nom' else 0.18)
         r['capucines005-' + cle] = p.fini()
-    # les vitrines : fond brun chaud éclairé par le haut, store crème et projecteurs, produits flous, lueurs rondes ; chaque baie la sienne
-    for i, (l, h) in enumerate(((1.33, 2.0), (1.44, 2.0), (2.06, 2.0))):
-        r[f'capucines005-baie{i}'] = vitrine(i, l, h)
-    # la porte : noir profond, quelques lueurs chaudes au bord droit, une poignée
-    p = Panneau(0.87, 2.6, 34, NOIR); k = p.k
-    lueurs(p, ((0.71, 1.95, 0.08, (210, 118, 56)), (0.78, 1.55, 0.06, (232, 140, 72)), (0.68, 1.12, 0.05, (150, 80, 40)), (0.75, 0.85, 0.04, (170, 110, 60))), 0.04)
-    p.rect(0.13, 0.9, 0.17, 1.3, (110, 104, 92))
+    # les vitrines : fond chaud éclairé, store crème et projecteurs, produits ronds, chaque baie la sienne
+    for i, (u, v) in enumerate(BAIES):
+        r[f'capucines005-baie{i}'] = vitrine(i, (v - u) * LN, (ZH - ZB) * HN)
+    # le fond de la porte : sombre en haut, lumière chaude et lampes au fond, vers la droite
+    p = Panneau(0.87, 2.4, 18, (58, 38, 22))
+    lueurs(p, ((0.62, 0.95, 0.5, (176, 108, 54)), (0.5, 0.2, 0.4, (130, 82, 46))), 0.16)
+    for x, z, a in ((0.66, 1.95, 0.11), (0.69, 1.45, 0.13), (0.61, 0.98, 0.1), (0.7, 0.6, 0.07)):
+        p.d.ellipse([*p.P(x - a, z + a), *p.P(x + a, z - a)], fill=(255, 196, 112))
     r['capucines005-porte'] = p.fini()
-    p = Panneau(0.4, 0.5, 60, CADRE); k = p.k
-    p.d.ellipse([*p.P(0.07, 0.38), *p.P(0.33, 0.12)], outline=VERT, width=round(0.04 * k))
-    p.rect(0.13, 0.23, 0.27, 0.27, VERT)
+    p = Panneau(0.5, 0.55, 32, NOIR)   # la potence : une barre verte neutre
+    p.rect(0.19, 0.09, 0.31, 0.46, VERT)
     r['capucines005-potence'] = p.fini()
     return r
 
@@ -80,57 +76,53 @@ def lueurs(p, points, flou):
 
 
 def vitrine(i, l, h):
-    p = Panneau(l, h, 34, (92, 56, 38) if i != 2 else (78, 54, 44)); k = p.k
+    p = Panneau(l, h, 19, (132, 90, 60))
     # le fond plus clair en haut, sous les projecteurs
-    lueurs(p, (((0.62, 1.4, 0.55, (168, 108, 72)),), ((0.45, 1.45, 0.6, (176, 112, 74)), (1.1, 1.3, 0.3, (150, 100, 68))), ((0.55, 1.35, 0.5, (96, 122, 134)), (1.55, 1.4, 0.55, (160, 106, 74))))[i], 0.2)
-    # des formes rondes et inégales, sourdes, à moitié fondues : (x, z, demi-largeur, demi-hauteur, teinte), d'après les masses de chaque baie
+    lueurs(p, (((l * 0.5, 1.2, 0.6, (196, 140, 96)),), ((0.45, 1.3, 0.6, (204, 146, 100)), (1.1, 1.1, 0.35, (180, 124, 84))), ((0.6, 1.15, 0.6, (112, 148, 164)), (1.6, 1.2, 0.65, (190, 134, 92))))[i], 0.18)
+    # des formes rondes et inégales : (x, z, demi-largeur, demi-hauteur, teinte), d'après les masses de chaque baie
     produits = (
-        ((0.22, 0.26, 0.15, 0.2, (196, 122, 62)), (0.55, 0.2, 0.11, 0.13, (214, 188, 150)), (0.96, 0.3, 0.19, 0.25, (164, 96, 52)), (0.4, 0.5, 0.09, 0.12, (170, 146, 122)), (1.12, 0.14, 0.1, 0.08, (206, 160, 100))),
-        ((0.72, 0.13, 0.55, 0.06, (206, 196, 180)), (0.42, 0.88, 0.22, 0.28, (182, 166, 160)), (0.82, 0.96, 0.15, 0.19, (150, 116, 108)), (1.1, 0.72, 0.13, 0.24, (68, 52, 62)),
-         (0.34, 0.36, 0.08, 0.2, (204, 148, 70)), (0.68, 0.28, 0.14, 0.11, (214, 204, 188)), (1.02, 0.3, 0.1, 0.15, (160, 72, 52))),
-        ((0.34, 0.82, 0.2, 0.4, (66, 108, 122)), (0.66, 1.06, 0.24, 0.21, (96, 140, 148)), (0.86, 0.46, 0.05, 0.42, (188, 182, 170)), (1.34, 0.86, 0.34, 0.24, (38, 40, 52)),
-         (1.3, 0.9, 0.17, 0.11, (80, 106, 160)), (1.18, 0.2, 0.13, 0.15, (196, 190, 180)), (1.58, 0.16, 0.19, 0.11, (166, 124, 92)), (1.82, 0.5, 0.05, 0.4, (182, 170, 156))))[i]
+        ((0.22, 0.24, 0.16, 0.2, (232, 146, 70)), (0.55, 0.2, 0.13, 0.15, (246, 222, 180)), (0.96, 0.3, 0.19, 0.27, (206, 112, 54)), (0.4, 0.52, 0.1, 0.13, (224, 206, 178)), (0.72, 0.42, 0.08, 0.2, (120, 74, 52))),
+        ((0.72, 0.1, 0.6, 0.07, (240, 232, 214)), (0.42, 0.82, 0.22, 0.28, (226, 214, 214)), (0.84, 0.9, 0.16, 0.2, (196, 130, 110)), (1.13, 0.68, 0.14, 0.26, (66, 44, 66)),
+         (0.3, 0.33, 0.1, 0.2, (248, 184, 78)), (0.65, 0.3, 0.15, 0.13, (250, 238, 216)), (0.98, 0.34, 0.11, 0.18, (196, 72, 52)), (1.22, 0.24, 0.1, 0.12, (240, 160, 80))),
+        ((0.34, 0.72, 0.2, 0.42, (74, 138, 160)), (0.68, 0.92, 0.25, 0.22, (130, 188, 196)), (0.9, 0.44, 0.06, 0.42, (236, 230, 216)), (1.38, 0.78, 0.36, 0.25, (40, 42, 62)),
+         (1.33, 0.82, 0.18, 0.12, (100, 130, 220)), (1.14, 0.2, 0.14, 0.17, (240, 232, 218)), (1.56, 0.17, 0.2, 0.13, (222, 158, 108)), (1.88, 0.48, 0.06, 0.44, (228, 214, 194)), (0.4, 0.17, 0.18, 0.12, (214, 130, 70))))[i]
     for x, z, rx, rz, c in produits:
+        x *= l / (1.25, 1.5, 2.13)[i]
         p.d.ellipse([*p.P(x - rx, z + rz), *p.P(x + rx, z - rz * 0.9)], fill=c); p.d.ellipse([*p.P(x - rx * 0.7, z + rz * 0.2), *p.P(x + rx * 1.1, z - rz)], fill=c)
-    p.im = p.im.filter(ImageFilter.GaussianBlur(0.035 * k)); p.d = ImageDraw.Draw(p.im)
-    # la traverse crème du store intérieur, ses consoles et ses projecteurs allumés
-    p.rect(0.04, h - 0.3, l - 0.04, h - 0.04, (176, 158, 130)); p.rect(0.04, h - 0.34, l - 0.04, h - 0.3, (226, 214, 190))
+    # la traverse crème du store intérieur et ses projecteurs allumés
+    p.rect(0.04, h - 0.3, l - 0.04, h - 0.04, (214, 196, 166)); p.rect(0.04, h - 0.35, l - 0.04, h - 0.3, (248, 238, 214))
     n = (3, 3, 4)[i]
     for j in range(n):
         x = l * (j + 0.5 + 0.12 * ((j + i) % 2 - 0.5)) / n
-        p.rect(x - 0.05, h - 0.45, x + 0.05, h - 0.34, (228, 220, 204)); p.d.ellipse([*p.P(x - 0.045, h - 0.44), *p.P(x + 0.045, h - 0.53)], fill=(255, 236, 196))
+        p.d.ellipse([*p.P(x - 0.07, h - 0.38), *p.P(x + 0.07, h - 0.52)], fill=(255, 240, 204))
     if i == 0:   # le grand rond blanc collé sur la glace, au texte illisible (des barres)
-        cx, cz, r = 0.66, 0.88, 0.50
-        p.d.ellipse([*p.P(cx - r, cz + r), *p.P(cx + r, cz - r)], fill=(22, 20, 18), outline=(238, 236, 228), width=round(0.055 * k))
-        for z, mots, c in ((1.13, ((-0.24, 0.02), (0.07, 0.26)), 0.05), (0.97, ((-0.39, -0.2), (-0.14, 0.14), (0.2, 0.38)), 0.09), (0.82, ((-0.38, 0.02), (0.08, 0.4)), 0.09), (0.66, ((-0.2, 0.22),), 0.05)):
-            for a, b in mots: p.rect(cx + a, z - c / 2, cx + b, z + c / 2, (226, 224, 216))
+        cx, cz, r = l / 2, 0.84, l * 0.42
+        p.d.ellipse([*p.P(cx - r, cz + r), *p.P(cx + r, cz - r)], fill=(22, 20, 18), outline=(244, 242, 234), width=round(0.06 * p.k))
+        for z, a, c in ((0.2, 0.45, 0.06), (0.03, 0.7, 0.1), (-0.15, 0.72, 0.1), (-0.32, 0.4, 0.06)): p.rect(cx - a * r, cz + z - c / 2, cx + a * r, cz + z + c / 2, (232, 230, 222))
     return p.fini()
 
 
 def devanture(F, s0, s1, H):
     L = s1 - s0; X = lambda f: s0 + f * L; Z = lambda f: f * H
     a = lambda u, v, z0, z1, d, nom: aplat(F, u, v, z0, z1, d, 'capucines005-' + nom)
-    # le bandeau et la bande des deux noms, les piliers, le soubassement
+    # le bandeau, les piliers, le soubassement
     a(s0, s1, Z(ZH), H, 0.05, 'front')
     a(s0, s1, Z(0.770), Z(0.787), 0.07, 'moulure')
     for u, v in ((0.0, BAIES[0][0]), (BAIES[0][1], BAIES[1][0]), (BAIES[1][1], PORTE[0]), (PORTE[1], BAIES[2][0]), (BAIES[2][1], 1.0)):
         a(X(u), X(v), 0.0, Z(ZH), 0.07, 'pilier')
     for i, (u, v) in enumerate(BAIES):
-        a(X(u), X(v), 0.0, Z(ZB), 0.08, 'socle')
+        a(X(u), X(v), 0.0, Z(ZB), 0.07, 'pilier')
         F.mur(X(u), X(v), Z(ZB), Z(ZH), 0.02, f'capucines005-baie{i}')
         a(X(u), X(v), Z(ZB) - 0.02, Z(ZB) + 0.03, 0.09, 'moulure')
-    # la porte en retrait, sous son linteau noir
-    creux(F, X(PORTE[0]), X(PORTE[1]), 0.0, Z(0.645), 0.35, CADRE, NOIR)
-    F.mur(X(PORTE[0]), X(PORTE[1]), 0.0, Z(0.645), -0.34, 'capucines005-porte')
+    # la porte en renfoncement profond, joues et linteau éclairés par le fond
+    creux(F, X(PORTE[0]), X(PORTE[1]), 0.0, Z(0.645), 0.6, (96, 62, 38), NOIR)
+    F.mur(X(PORTE[0]), X(PORTE[1]), 0.0, Z(0.645), -0.59, 'capucines005-porte')
     a(X(PORTE[0]), X(PORTE[1]), Z(0.645), Z(0.665), 0.08, 'moulure')
-    # les lettres, non étirées, sur le noir même du front
-    def pose(c, z, nom, l, h, d):
-        F.mur(c - l / 2 * 0.93, c + l / 2 * 0.93, z - h / 2 * 0.92, z + h / 2 * 0.92, d, 'capucines005-' + nom, (0.035, 0.965), (0.04, 0.96))   # bords rentrés : la feuille bavait en filet
-    k = min(1.0, H / 4.2)   # le front plus bas : les lettres suivent sa hauteur
-    pose(X(NC), Z(NZ), 'nom', 1.62 * k, 0.78 * k, 0.075)
-    pose(X(0.403), Z(0.701), 'gauche', 1.48 * k, 0.34 * k, 0.075)
-    pose(X(0.815), Z(0.701), 'droite', 1.04 * k, 0.34 * k, 0.075)
-    drapeau(F, X(0.945), Z(0.83), 'capucines005-potence', 0.4 * k, 0.5 * k, NOIR, d0=0.1, patte=NOIR)
+    # les lettres, non étirées, bords rentrés (la feuille bavait en filet)
+    for cle, (_, c, z, _, _) in NOMS.items():
+        l, h = taille(cle); l, h = l * L / LN * 0.93, h * H / HN * 0.92
+        F.mur(X(c) - l / 2, X(c) + l / 2, Z(z) - h / 2, Z(z) + h / 2, 0.075, 'capucines005-' + cle, (0.035, 0.965), (0.04, 0.96))
+    drapeau(F, X(0.945), Z(0.80), 'capucines005-potence', 0.5, 0.55, NOIR, d0=0.12, patte=NOIR)
 
 
 FACADES = {'cap5-maison': devanture}
