@@ -10738,12 +10738,13 @@ B1386 : cinq bancs du parvis remis ; `t826-arbres` exige leur place, leur siège
 
 ## T824 : `pontneuf`, correction après relecture (30 décembre)
 
-- Relecture : « corriger d'abord ». `pontneuf` v11, `arts` v13. Budgets de `pontneuf`, v10 puis v11 : 55 462 puis 56 897 triangles au pire, 33 appels, 1 285 032 puis 1 447 068 octets, 15,5 puis 18,1 Mio.
+- Relecture : « corriger d'abord ». `pontneuf` v11, `arts` v13. Budgets de `pontneuf`, v10 puis v11 : 55 462 puis 56 895 triangles au pire, 33 appels, 1 285 032 puis 1 447 080 octets, 15,5 puis 18,1 Mio.
 - **Trous de ciel** : rayons à hauteur d'œil (1,7 m), 55° de large, un demi-degré de pas, le paquet seul sans arbres. Rayons vides juste sous l'horizon, v10 puis v11 : 77, 69, 39, 9, 7, 29 puis zéro aux six vues ; juste au-dessus : 77, 69, 75, 33, 7, 31 puis zéro. `t824-correction.test.mjs` échoue sur v10 (deux essais sur trois).
 - **Grand magasin, église, Colonnade** : `fronts_loin.py`, une feuille peinte et des reliefs simples. La Colonnade perdait son corps central à l'élagage, tenu pour caché par `colonnade`, qui n'est jamais montrée en même temps : d'où `style.vue_chez`.
 - **`t423`** (B1460, clos) : 94 poses fautives sur 1 521. `assise` ferme le dessous des murs de quai ; restaient trois poses par une fente entre le mur et la culée, aux deux coins du pont : murs prolongés jusqu'à elle. Essai inchangé.
+- **Guichet de la Colonnade** ouvert de part en part : son fond et un côté tombaient dans l'aire de `carree` et de `colonnade` (`t715-murs`).
 - **`arts` v13** : mêmes volumes que `pontneuf` porte ouverte ou fermée.
-- Store du 13 : « BEDOS » entier. Rue d'entrée de la place Dauphine : devantures sombres éclaircies (`nuit`). « Square du Vert-Galant » au square sur la carte.
+- Store du 13 : « BEDOS » entier. Rue d'entrée de la place Dauphine : devantures sombres éclaircies (`nuit`). Carte : le square est dessiné en vert à sa place ; son nom part du bord ouest de la terrasse, car un nom doit être dans l'aire (`carte.test.ts`) et on ne descend pas au square.
 - Photos : Wikimedia Commons et Panoramax ont limité les demandes ; proportions fines du grand magasin supposées.
 - Non fait : essais de rendu, temps d'image, vitest entier, iPhone, nuit.
 ## T825 : `pontneuf` – `orfevres`, raccord (ii), traversées (30 décembre)

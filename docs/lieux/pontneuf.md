@@ -15,9 +15,9 @@ Demande du propriétaire, 29 décembre 2026 : « mapper depuis le Louvre jusqu'�
 ## Ce qui est en jeu (v11)
 
 - **Portes** : ouest (1500 ; -63,6), est (1850 ; -271). En ligne : serveur de niveau 19 (`ZONES_PROTO`), à redéployer.
-- **Carte** : « Pont Neuf », « Square du Vert-Galant », « Place Dauphine ». Crédits dans `README.md`.
+- **Carte** : « Pont Neuf », « Square du Vert-Galant », « Place Dauphine ». Le square, où l'on ne va pas, est dessiné en vert ; son nom part du bord de la terrasse, faute de pouvoir être hors de l'aire. Crédits dans `README.md`.
 - **Praticable** : quai, deux bras, vingt demi-lunes, terre-plein, place et sa rue d'entrée. Le parapet arrête au-dessus de l'eau, du square et des escaliers ; la grille devant la statue.
-- **Paquet** : 56 897 triangles au pire (accordé : 57 000, plus de marge), 33 appels, 1 447 068 octets, 18,1 Mio de textures.
+- **Paquet** : 56 895 triangles au pire (accordé : 57 000, plus de marge), 33 appels, 1 447 080 octets, 18,1 Mio de textures.
 
 ## Décisions
 
