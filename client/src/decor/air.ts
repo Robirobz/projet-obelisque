@@ -20,9 +20,9 @@ export const AIR = {
   /** Distance (m) où le voile commence, et distance au-delà où il atteint la moitié : voile = x² / (x² + moitie²). */
   debut: 40, moitie: 560,
   /** Couleur d'écran du voile (et de la dernière ligne du ciel) dos au soleil, et dans l'azimut du soleil. */
-  // T1060 (essai, `?doree=brume`) : plus bleu dos au soleil, doré dans son azimut
+  // T1070 (essai, `?doree=brume`) : plus bleu dos au soleil, doré dans son azimut
   froid: (DOREE.brume ? [174, 197, 232] : [182, 201, 227]) as readonly number[], chaud: (DOREE.brume ? [252, 220, 162] : [240, 229, 204]) as readonly number[],
-  /** T1060 (essai) : part du carré de la demi-distance retirée dans l'azimut du soleil (0 : même voile partout). À 0,88 la moitié
+  /** T1070 (essai) : part du carré de la demi-distance retirée dans l'azimut du soleil (0 : même voile partout). À 0,88 la moitié
    *  du voile est atteinte à 194 m de `debut` vers le soleil (560 m ailleurs) : 24 % à 150 m, 54 % à 250 m, rien de plus dos au soleil ni de côté. */
   soleil: (DOREE.brume ? 0.88 : 0) as number,
   /** Profondeur du bleu du ciel au-dessus de la bande d'horizon (1 = la table `CIEL`). */
@@ -36,7 +36,7 @@ export const AIR_SOLEIL: readonly [number, number] = [-SH.dx / Math.hypot(SH.dx,
 
 /** Lobe chaud selon le cosinus de l'écart d'azimut avec le soleil : cos² devant, rien derrière. */
 export const lobeAir = (cos: number): number => { const a = Math.max(cos, 0); return a * a; };
-/** Part de voile à la distance `d` (m), de jour ; `cos` : cosinus de l'écart d'azimut avec le soleil (T1060 : plus dense vers lui). */
+/** Part de voile à la distance `d` (m), de jour ; `cos` : cosinus de l'écart d'azimut avec le soleil (T1070 : plus dense vers lui). */
 export const voileAir = (d: number, cos = -1): number => { const x = Math.max(d - AIR.debut, 0); return x * x / (x * x + AIR.moitie * AIR.moitie * (1 - AIR.soleil * lobeAir(cos))); };
 /** Couleur d'écran du voile (0–255) pour ce cosinus. */
 export const couleurAir = (cos: number): number[] => AIR.froid.map((v, i) => v + (AIR.chaud[i] - v) * lobeAir(cos));

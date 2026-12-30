@@ -10,11 +10,11 @@ import { ECLAIRS, ECLAIRS_GLSL, ECLAIRS_U, eclairTeinte } from './decor/eclairs'
 import { STAGE } from '@shared/concert';
 import { DOREE } from './decor/doree';
 export const JOUR = { soleil: 0xffe9c8, soleilI: 3.1, ciel: 0xc2d4f6, sol: 0xd0c0a0, hemiI: 0.5, env: 0.6 };
-/** T1060 (essai, `decor/doree.ts`) : les lumières que la scène allume de jour. Avec `?doree=lumiere`, un soleil de fin d'après-midi plus
- *  doré et un peu plus fort (sa teinte plus chaude porte moins de luminance : 3,55 × 0,748 = 3,1 × 0,844 à 1,5 % près), un ciel d'appoint plus bleu et un
- *  rebond du sol plus chaud ; la direction ne bouge pas (tout est cuit avec). `JOUR` reste ce à quoi le feuillage, la ville cuite
- *  et la nuit se rapportent : ils ne suivent pas l'essai, et la nuit et Noël gardent leurs valeurs par construction. */
-export const LUMIERES_JOUR = DOREE.lumiere ? { soleil: 0xffd9a2, soleilI: 3.55, ciel: 0xb0c8fc, sol: 0xdcc090, hemiI: 0.5, env: 0.6 } : JOUR;
+/** T1070 (essai, `decor/doree.ts`) : les lumières que la scène allume de jour. Avec `?doree=lumiere`, un soleil de fin d'après-midi plus
+ *  doré et un peu plus fort (sa teinte plus chaude porte moins de luminance : la même à 2 % près, `t1070.test.ts`), un ciel d'appoint plus bleu et un
+ *  rebond du sol plus chaud ; la direction ne bouge pas (tout est cuit avec). `JOUR` reste ce à quoi la ville cuite et la nuit
+ *  se rapportent : la nuit et Noël gardent leurs valeurs par construction ; le feuillage suit de jour par `rapportDore`. */
+export const LUMIERES_JOUR = DOREE.lumiere ? { soleil: 0xffdca2, soleilI: 3.5, ciel: 0xb0c8fc, sol: 0xdcc090, hemiI: 0.5, env: 0.6 } : JOUR;
 export const T36 = { soleil: 0xffe9c8, soleilI: 2.7, ciel: 0xd0dcf2, sol: 0xa8946e, hemiI: 0.5, env: 0.6 };
 /** Couleur sRGB (0xrrggbb) en linéaire. */
 export const lineaire = (hex: number): [number, number, number] => [hex >> 16 & 255, hex >> 8 & 255, hex & 255].map(v => { const c = v / 255;
@@ -22,6 +22,11 @@ export const lineaire = (hex: number): [number, number, number] => [hex >> 16 & 
 /** Rapport, par canal, d'une lumière du jour à ce qu'elle valait en T36 : `soleil`, `ciel` ou `sol` (les deux derniers × l'hémisphère). */
 export const rapportT36 = (k: 'soleil' | 'ciel' | 'sol'): [number, number, number] => { const a = lineaire(JOUR[k]), b = lineaire(T36[k]);
   const i = k === 'soleil' ? JOUR.soleilI / T36.soleilI : JOUR.hemiI / T36.hemiI; return a.map((v, c) => v * i / b[c]) as [number, number, number]; };
+
+/** T1070 (essai) : rapport, par canal, d'une lumière du jour doré à celle de `JOUR` ; (1, 1, 1) quand l'essai est éteint. Pour ce qui est
+ *  éclairé hors des lumières de la scène et doit suivre de jour seulement (feuillage). */
+export const rapportDore = (k: 'soleil' | 'ciel' | 'sol'): [number, number, number] => { if (LUMIERES_JOUR === JOUR) return [1, 1, 1]; const a = lineaire(LUMIERES_JOUR[k]), b = lineaire(JOUR[k]);
+  const i = k === 'soleil' ? LUMIERES_JOUR.soleilI / JOUR.soleilI : LUMIERES_JOUR.hemiI / JOUR.hemiI; return a.map((v, c) => v * i / b[c]) as [number, number, number]; };
 
 /** Étalonnage (T37, T91), sans passe plein écran : dans la fonction de tons de chaque matériau, la courbe Neutre de Three.js,
  *  puis du contraste et une teinte froide dans les ombres, à peine chaude dans les lumières.
@@ -34,7 +39,7 @@ export const rapportT36 = (k: 'soleil' | 'ciel' | 'sol'): [number, number, numbe
  *  teinte) : le shader la reconnaît à l'exposition, seul uniforme commun à tous les matériaux (nuit : `expoNuit`, sous 0,5 ;
  *  la courbe passe du dosage de nuit à celui du jour entre 0,5 et 1). */
 export const TONS = { expo: 1.54, expoNuit: 0.4536, contraste: 1, contrasteNuit: 0.1, pied: 0.34, genou: 0.3, froid: [0.94, 0.985, 1.08], chaud: [1, 0.99, 0.97], plein: 0.4,
-  /** T1060 (essai) : teinte du jour doré, ombres plus bleues et lumières plus dorées. Elle remplace `froid` et `chaud` au-dessus de
+  /** T1070 (essai) : teinte du jour doré, ombres plus bleues et lumières plus dorées. Elle remplace `froid` et `chaud` au-dessus de
    *  l'exposition 1,25 et n'y touche pas sous 1 (Noël est à 0,74 et prend 48 % de la teinte du jour : il garde celle d'avant). */
   dore: DOREE.lumiere ? { froid: [0.9, 0.98, 1.13], chaud: [1.03, 0.995, 0.92] } : null };
 const LUMA = [0.3, 0.59, 0.11];
@@ -93,7 +98,7 @@ export function ombrePlateau(p: string, soleil: string): string {
  *  Le rouge est tenu près du bleu : le pied de la courbe de tons (Neutral) retire à chaque canal une part du plus faible, ce qui
  *  bleuit et fonce les ombres à l'écran (0,15 / 0,17 / 0,22 donnait bleu / rouge = 1,56 à l'écran sur les pavés). */
 export const OMBRE_JOUR = [0.19, 0.21, 0.26], OMBRE_NUIT = [0.5, 0.54, 0.62];
-/** T1060 (essai) : l'ombre que l'uniforme du sol porte de jour, plus bleue (le ciel seul l'éclaire) et un peu plus creusée. Les ombres
+/** T1070 (essai) : l'ombre que l'uniforme du sol porte de jour, plus bleue (le ciel seul l'éclaire) et un peu plus creusée. Les ombres
  *  cuites des murs et les taches gardent `OMBRE_JOUR` pendant l'essai (adoptée, c'est `OMBRE_JOUR` qui change et tout suit). */
 export const OMBRE_DU_JOUR: readonly number[] = DOREE.lumiere ? [0.155, 0.2, 0.3] : OMBRE_JOUR;
 export const OMBRE_SOL = { value: [...OMBRE_DU_JOUR] };
@@ -134,9 +139,9 @@ export const GRANIT_ROUGE_MOINS_BLEU = 15;
 export const teinteGranit = (cible: number): [number, number, number] => { const t = Math.max(-0.15, Math.min(0.15, (GRANIT_MESURE.nu - cible) / GRANIT_MESURE.par01 * 0.1));
   return [1 - t, 1, 1 + t]; };
 export const SOL_SOLEIL_JOUR = teinteGranit(GRANIT_ROUGE_MOINS_BLEU);
-/** T1060 (essai) : la teinte que l'uniforme du sol porte de jour. Le soleil doré réchauffe déjà les dalles ; la teinte en ajoute
- *  moitié moins (cible 11 sur l'étalon d'avant), pour un granit doré mais encore gris. */
-export const SOL_SOLEIL_DU_JOUR: readonly number[] = DOREE.lumiere ? teinteGranit(11) : SOL_SOLEIL_JOUR;
+/** T1070 (essai) : la teinte que l'uniforme du sol porte de jour. Le soleil doré réchauffe déjà les dalles et leur ôte du vert (elles
+ *  tiraient au saumon, 159 / 146 / 136, avec la teinte rouge / bleu de `teinteGranit`) : ici ni rouge ajouté, un peu de vert, un peu moins de bleu. */
+export const SOL_SOLEIL_DU_JOUR: readonly number[] = DOREE.lumiere ? [0.99, 1.02, 0.985] : SOL_SOLEIL_JOUR;
 export const SOL_SOLEIL: { value: readonly number[] } = { value: [...SOL_SOLEIL_DU_JOUR] };
 /** Part gardée du reflet du soleil sur le sol, de jour (T91 : 0,6, car entier, avec le soleil et l'exposition de T91, il devenait une nappe
  *  beige de 30 m vers le soleil ; T370 : par canal, et multiplié par le ton de la pierre, 0,5 en moyenne : environ 0,76 ;

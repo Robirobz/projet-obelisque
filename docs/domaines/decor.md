@@ -328,7 +328,7 @@ Read in full before editing the paths that the table of `CLAUDE.md` sends here. 
 
 ## Files
 
-- `decor/doree.ts` (T1060: the temporary trial switch `?doree=…`, read once at load: `lireDoree`, `DOREE`; decision and the five parts in `lumiere.md`); `decor/palais.ts`, T1060 (trial, `?doree=facades`): `creuser` and `creuserAppuis` repaint the day canvases of the palaces (shadow line, rain streaks, warm foot); not visible at the game camera (B1515)
+- `decor/doree.ts` (T1070: the temporary trial switch `?doree=…`, read once at load: `lireDoree`, `DOREE`; decision and the four parts in `lumiere.md`; the façade part was tried and removed, B1525)
 - `client/src/decor/feuille-records.ts` (T775: the records sheet on the back of the Grand Prix and Christmas cabins, geometry and painting; what it says: `jeu/feuilles.ts`)
 - `client/src/decor/gp.ts` (T733: Grand Prix barriers (T734: `userData.mobile`, or the zones stop drawing them far from the square), kerbs, grid slots, start gantry and its five lights (T756: red, then green), two hidden vertex-colour meshes; T735: the racing surface `gp-ruban`; evening light), `client/src/decor/gp-public.ts` (T737b: the people behind the barriers, 232 since T759, one mesh `gp-public`), `client/src/decor/gp-drapeaux.ts` (T759: the two flag wavers, one mesh `gp-drapeaux`, waved in its vertex shader); the race's cabin is a group of its own in `cabines.ts`, drawn within 120 m; rules in `jeu.md`
 - `client/src/decor/pont-or.ts` (T562: the gilded bridge at the west end: outline in the far-city mesh, detail in `pont-dore`, shown under 320 m, 15 m margin: one more draw call near the avenue, none from the square; rules in `docs/lieux/champs.md`)

@@ -1,9 +1,9 @@
-// T1060 — interrupteur d'ESSAI « heure dorée », lu une seule fois au chargement dans l'adresse de la page.
-// Sans paramètre : rien n'est allumé et le jeu est celui d'avant, constante pour constante (`t1060.test.ts`).
-// `?doree=1` allume les cinq améliorations ; `?doree=lumiere,brume` seulement celles-là. Elles ne touchent que le jour : la nuit
+// T1070 — interrupteur d'ESSAI « heure dorée », lu une seule fois au chargement dans l'adresse de la page.
+// Sans paramètre : rien n'est allumé et le jeu est celui d'avant, constante pour constante (`t1070.test.ts`).
+// `?doree=1` allume les améliorations ; `?doree=lumiere,brume` seulement celles-là. Elles ne touchent que le jour : la nuit
 // du festival et Noël gardent leurs valeurs. L'interrupteur sert à juger sur le même build (captures, iPhone) et disparaîtra :
 // adoptée, une amélioration garde ses valeurs dorées et perd son `DOREE.x ? … : …` ; refusée, elle perd les deux.
-export const PARTS_DOREE = ['lumiere', 'brume', 'ciel', 'gens', 'facades'] as const;
+export const PARTS_DOREE = ['lumiere', 'brume', 'ciel', 'gens'] as const;
 export type PartDoree = typeof PARTS_DOREE[number];
 export type Doree = Record<PartDoree, boolean>;
 

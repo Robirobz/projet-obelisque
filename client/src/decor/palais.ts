@@ -18,7 +18,6 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { LANTERNON, lanternonGeo } from './lanternon';
 import { frontonParts } from './fronton';
 import type { Decor } from './contexte';
-import { DOREE } from './doree';
 
 const STONE = '#dfdcd3';
 function stoneBase(g: G, w: number, h: number, color = STONE, seed = 2): void { g.fillStyle = color; g.fillRect(0, 0, w, h); speckle(g, w, h, w * h / 60, 0.035, seed); }
@@ -46,26 +45,6 @@ function suivreCouleurs(g: THREE.BufferGeometry, cuire: (monde: Monde) => THREE.
 // Une travée du soubassement : bossages et arcade en plein cintre. T84 : ombre de la pile (à gauche, le soleil vient de l'ouest) et du
 // bandeau sur le mur ; derrière l'arcade, la galerie à l'ombre, sa porte à imposte et sa lanterne (mêmes cotes que le relief proche).
 // T438 : quatre travées (pierre de taille, coulures et porte différentes) et, dessous, les huit portes de `portes.ts`.
-/** T1060 (essai, `?doree=facades`, de jour seulement) : creuse une travée déjà peinte, sur son canevas, donc sans rien par image.
- *  Trait d'ombre sous le couronnement (`haut`, en pixels : un filet net puis un dégradé de 0,9 m), traînées de pluie inégales
- *  (groupées vers un côté, de 0,5 à 3 m, de forces diverses) et, si `pied`, lumière chaude renvoyée par le sol sur 1,8 m. */
-function creuser(g: G, x0: number, w: number, h: number, sy: number, graine: number, haut: number, pied: boolean): void {
-  g.save(); g.translate(x0, 0); g.beginPath(); g.rect(0, 0, w, h); g.clip();
-  const o = g.createLinearGradient(0, haut, 0, haut + 0.9 * sy); o.addColorStop(0, 'rgba(52,45,42,0.7)'); o.addColorStop(0.12, 'rgba(58,50,46,0.42)'); o.addColorStop(1, 'rgba(64,56,52,0)');
-  g.fillStyle = o; g.fillRect(0, haut, w, 0.9 * sy);
-  for (let k = 0; k < 7; k++) { const a = alea(graine * 3.1 + k * 7.7), b = alea(graine + k * 2.9), c = alea(graine * 1.7 + k * 4.3);
-    coulure(g, a * a * w, haut, 3 + 9 * b, (0.5 + 2.5 * c * c) * sy, 0.24 + 0.26 * alea(graine * 5.3 + k)); }
-  if (pied) { const p = g.createLinearGradient(0, h - 1.8 * sy, 0, h); p.addColorStop(0, 'rgba(255,212,158,0)'); p.addColorStop(1, 'rgba(255,212,158,0.5)');
-    g.globalCompositeOperation = 'overlay'; g.fillStyle = p; g.fillRect(0, h - 1.8 * sy, w, 1.8 * sy); }
-  g.restore();
-}
-/** T1060 (essai) : filet d'ombre net sous l'appui de chaque fenêtre d'une travée de l'étage noble, et sa traînée plus longue d'un côté. */
-function creuserAppuis(g: G, x0: number, graine: number): void {
-  g.save(); g.translate(x0, 0);
-  for (const [x, y, ww, hh] of LOGGIA_GLASS) { const o = g.createLinearGradient(0, y + hh + 5, 0, y + hh + 22); o.addColorStop(0, 'rgba(44,38,34,0.5)'); o.addColorStop(0.25, 'rgba(52,45,40,0.22)'); o.addColorStop(1, 'rgba(60,52,46,0)');
-    g.fillStyle = o; g.fillRect(x - 10, y + hh + 5, ww + 20, 17); coulure(g, x - 12 + alea(graine + y) * (ww + 16), y + hh + 6, 5 + 6 * alea(graine * 2 + y), 50 + 80 * alea(graine * 3 + y), 0.26); }
-  g.restore();
-}
 function arcadeTexture(): THREE.CanvasTexture {
   const t = peinteParMonde(ATLAS.w, ATLAS.h, (g, _w, _h, monde) => {
     const [w, h] = ATLAS.travee;
@@ -83,7 +62,6 @@ function traveeArcade(g: G, w: number, h: number, v: number, monde: Monde): void
     for (let k = 0; k < 5; k++) { const x = alea(v * 9 + k * 5.3) * w; coulure(g, x, 4, 7 + 12 * alea(v + k), 60 + 110 * alea(v * 3 + k * 2), 0.16 + 0.1 * alea(k + v * 2)); }
     // pile (0,9 × 0,5 m, à cheval sur le bord de la travée, saillie de 0,43 m) et bandeau de l'entresol (saillie de 0,3 m)
     ombre(g, ombreNue(monde), () => { g.rect(0, 0, (0.45 + 0.43 * OMBRE_FACADE.est) * sx, h); g.rect(0, 0, w, (0.025 + 0.3 * OMBRE_FACADE.bas) * sy); });
-    if (DOREE.facades && monde === 'jour') creuser(g, 0, w, h, sy, 70 + v, 0, true);
     const ax = w / 2, aw = 70, top = 96, arche = () => { g.beginPath(); g.moveTo(ax - aw, h); g.lineTo(ax - aw, top + aw * 0.2); g.arc(ax, top + aw * 0.2, aw, Math.PI, 0); g.lineTo(ax + aw, h); g.closePath(); };
     // fond de la galerie, à l'ombre : le même appareil, sous la lumière renvoyée par la place
     g.save(); arche(); g.clip(); g.fillStyle = css(0xe3e0d8); g.fillRect(0, 0, w, h); appareil(g, w, h, sx, sy, 60 + v, 0.5);
@@ -153,7 +131,6 @@ function loggiaTexture(): THREE.CanvasTexture {
     const d = g.createLinearGradient(0, 0, 0, h);
     for (const q of [0, 0.15, 0.5, 1]) d.addColorStop(q, css(ombrer(0xffffff, ombreLoggia(LOGGIA.haut - q * (LOGGIA.haut - LOGGIA.bas), monde))));
     g.save(); g.globalCompositeOperation = 'multiply'; g.fillStyle = d; g.fillRect(0, 0, w, h); g.restore();
-    if (DOREE.facades && monde === 'jour') VARIANTES.forEach((_, v) => { creuser(g, v * 256, 256, h, h / (LOGGIA.haut - LOGGIA.bas), 90 + v, 10, true); creuserAppuis(g, v * 256, 90 + v); });
   });
   t.wrapS = THREE.RepeatWrapping; return t;
 }
@@ -162,7 +139,6 @@ function loggiaTexture(): THREE.CanvasTexture {
 function pavillonTexture(): THREE.CanvasTexture {
   return peinteParMonde(1024, 512, (g, _w, h, monde) => {
     for (let k = 0; k < 4; k++) travee(g, k * 256, 256, h, 5 + k, '#dbd7ce', k);
-    if (DOREE.facades && monde === 'jour') for (let k = 0; k < 4; k++) { creuser(g, k * 256, 256, h, h / (LOGGIA.haut - LOGGIA.bas), 110 + k, 10, false); creuserAppuis(g, k * 256, 110 + k); }
     const sx = 768 / 14, sy = h / (LOGGIA.haut - LOGGIA.bas), X = (x: number) => (x + 7) * sx, Y = (y: number) => (LOGGIA.haut - y) * sy, { est, bas } = OMBRE_FACADE;
     const y1 = LOGGIA.plafond - 0.6 * bas, y2 = LOGGIA.plafond - 2.7 * bas;
     g.save(); g.beginPath(); g.rect(0, 0, 768, h); g.clip();

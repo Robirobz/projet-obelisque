@@ -19,7 +19,7 @@ export const HAZE = AIR_HEX;
  *  lumineuse d'environ 4°, chaude du côté du soleil, puis un bleu qui s'approfondit vite : à la caméra du jeu on ne voit que
  *  les 12 premiers degrés (mesuré : l'horizon est à 70 px du haut d'une image de 285). `AIR.ciel` règle la profondeur du bleu. Converties en couleurs de toile par `versToile`. */
 export const CIEL: readonly (readonly [number, readonly number[], readonly number[]])[] = DOREE.ciel ? [
-  // T1060 (essai, `?doree=ciel`) : la bande du côté du soleil est dorée et monte plus haut ; le côté froid ne change pas
+  // T1070 (essai, `?doree=ciel`) : la bande du côté du soleil est dorée et monte plus haut ; le côté froid ne change pas
   [0, AIR.froid, AIR.chaud], [0.012, [188, 206, 230], [250, 228, 184]], [0.035, [172, 198, 231], [246, 226, 190]], [0.065, [136, 176, 226], [226, 214, 196]],
   [0.105, [100, 150, 214], [176, 188, 208]], [0.15, [78, 130, 204], [118, 152, 204]], [0.3, [58, 108, 188], [64, 114, 190]], [1, [34, 74, 150], [34, 74, 150]]] : [
   [0, AIR.froid, AIR.chaud], [0.012, [188, 206, 230], [241, 231, 208]], [0.035, [172, 198, 231], [236, 228, 212]], [0.065, [136, 176, 226], [200, 210, 222]],
@@ -46,20 +46,20 @@ export function* accorderCiel(g: CanvasRenderingContext2D, W: number, H: number)
 }
 /** Azimut du soleil sur la toile du ciel (part de la largeur), comme `tour` ci-dessus. */
 const U_SOLEIL = 0.064;
-/** T1060 (essai) : couleurs du rééclairage des nuages de la photo, par canal : face au soleil (crème), dessous à l'ombre (mauve) ;
+/** T1070 (essai) : couleurs du rééclairage des nuages de la photo, par canal : face au soleil (crème), dessous à l'ombre (mauve) ;
  *  `garde` : part du bleu du dégradé qu'un nuage ne prend pas (il reste blanc au lieu de bleuir) ; `clair`, `sombre` : luminance (0–255) du plein soleil et du dessous. */
-export const NUAGES_DORES = { creme: [1, 0.92, 0.74], mauve: [0.8, 0.73, 0.9], garde: 0.6, sombre: 172, clair: 240 } as const;
+export const NUAGES_DORES = { creme: [0.9, 0.83, 0.68], mauve: [0.76, 0.7, 0.86], garde: 0.6, sombre: 165, clair: 245 } as const;
 /** Part de nuage d'un pixel de la photo (0 = bleu du ciel, 1 = nuage) : peu saturé et clair. */
 export const partNuage = (r: number, v: number, b: number): number => { const mx = Math.max(r, v, b), mn = Math.min(r, v, b);
-  return Math.min(1, Math.max(0, (mn / (mx + 1) - 0.5) / 0.3)) * Math.min(1, Math.max(0, (mx - 110) / 70)); };
-/** T1060 (essai) : le pixel `c` (0–255) de la photo sous le dégradé bleu `d` (0–1 par canal), à l'azimut de cosinus `cos` avec le soleil.
- *  Le bleu du ciel prend le dégradé comme avant ; un nuage n'en prend que 40 % et reçoit le soir : crème là où il est clair, mauve dessous, davantage du côté du soleil. */
+  return Math.min(1, Math.max(0, (mn / (mx + 1) - 0.42) / 0.5)) * Math.min(1, Math.max(0, (mx - 140) / 100)); };
+/** T1070 (essai) : le pixel `c` (0–255) de la photo sous le dégradé bleu `d` (0–1 par canal), à l'azimut de cosinus `cos` avec le soleil.
+ *  Le bleu du ciel prend le dégradé comme avant ; un nuage n'en prend que 40 % et reçoit le soir, toujours en dessous de son blanc (son modelé reste, rien n'écrête) : crème là où il est clair, mauve dessous, davantage du côté du soleil. */
 export function pixelDore(c: readonly number[], d: readonly number[], cos: number): number[] {
   const n = partNuage(c[0], c[1], c[2]), l = 0.3 * c[0] + 0.59 * c[1] + 0.11 * c[2], { creme, mauve, garde, sombre, clair } = NUAGES_DORES;
   const t = Math.min(1, Math.max(0, (l - sombre) / (clair - sombre))), e = t * t * (3 - 2 * t), a = Math.max(cos, 0), s = n * (0.7 + 0.3 * a * a);
   return c.map((v, i) => v * (d[i] + (1 - d[i]) * garde * n) * (1 + (mauve[i] + (creme[i] - mauve[i]) * e - 1) * s));
 }
-/** T1060 (essai) : remplace le produit par le dégradé bleu par une passe pixel à pixel, une seule fois à la pose de la photo, en
+/** T1070 (essai) : remplace le produit par le dégradé bleu par une passe pixel à pixel, une seule fois à la pose de la photo, en
  *  huit morceaux (131 000 pixels chacun) : rien par image. Le bas de la toile (au-delà de 0,955) n'est pas touché, comme avant. */
 function* relumerCiel(g: CanvasRenderingContext2D, W: number, H: number): Generator<void, void> {
   const P: [number, number[]][] = [[0, [140, 180, 236]], [0.78, [168, 202, 248]], [0.87, [184, 212, 250]], [0.92, [214, 230, 255]], [0.955, [255, 255, 255]]];
@@ -71,12 +71,12 @@ function* relumerCiel(g: CanvasRenderingContext2D, W: number, H: number): Genera
       const o = pixelDore(c, d, cos[x]); p[i] = o[0]; p[i + 1] = o[1]; p[i + 2] = o[2]; } }
     g.putImageData(im, 0, y0); yield; }
 }
-/** T1060 (essai) : lueur dorée autour de l'azimut du soleil, au-dessus de la bande d'horizon (± 72° de large, 29° de haut), en
+/** T1070 (essai) : lueur dorée autour de l'azimut du soleil, au-dessus de la bande d'horizon (± 47° de large, 19° de haut, qui décroît doucement : du bleu entre les nuages au-delà de 40°), en
  *  deux remplissages (la toile fait le tour : le second est décalé d'une largeur). */
 function lueurDoree(g: CanvasRenderingContext2D, W: number, H: number): void {
-  const r = W * 0.2; g.save(); g.globalCompositeOperation = 'screen';
+  const r = W * 0.13; g.save(); g.globalCompositeOperation = 'screen';
   for (const x of [U_SOLEIL * W, (U_SOLEIL + 1) * W]) { g.save(); g.translate(x, H); g.scale(1, 0.4); const l = g.createRadialGradient(0, 0, 0, 0, 0, r);
-    l.addColorStop(0, 'rgba(255,208,138,0.72)'); l.addColorStop(0.45, 'rgba(255,200,138,0.36)'); l.addColorStop(1, 'rgba(255,200,150,0)'); g.fillStyle = l; g.fillRect(-r, -r, 2 * r, r); g.restore(); }
+    l.addColorStop(0, 'rgba(255,206,140,0.42)'); l.addColorStop(0.4, 'rgba(255,200,140,0.17)'); l.addColorStop(1, 'rgba(255,200,150,0)'); g.fillStyle = l; g.fillRect(-r, -r, 2 * r, r); g.restore(); }
   g.restore();
 }
 /** Teinte (par canal, valeurs codées) qui ramène le ciel repeint de T80 à la moyenne de celui de T36 : posée par la carte
