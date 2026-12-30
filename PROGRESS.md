@@ -11127,3 +11127,4 @@ Huit points de relecture repris d'un coup ; décisions et budget dans `docs/deta
 - Abandonnée : B1318 (`galerie`→`arts` en voiture déjà joué par `t822.test.mjs` ; le trou de `raccord` n'a aucun effet en jeu).
 - Lourdes : B1288 (`sculpture-nd`, matière ajourée, compte comme opaque au relevé : il faut une passe non occultante dans `caches_dessin.h`, un relevé neuf et le paquet `notredame` reconstruit), B1324, B1444, B1382 (paquet `tronchet` à reconstruire, lieu en travaux ailleurs).
 - Sous charge, deux cas de `t822` ont dépassé leur temps à la première passe ; rejoués seuls, verts.
+- B321 (en partie) : tronc d'un joueur au volant en blouson sombre (partie `TRONC`, une condition au shader de sommets), manches à sa couleur. Regardé en jeu (rendu logiciel, vu par le pare-brise, avec un conducteur IA, et la visée sous un parasol de café) : aucune erreur de page ni de shader.
