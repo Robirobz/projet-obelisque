@@ -73,9 +73,10 @@ Précisions du contrat, posées par le moteur :
 | Le Week-end, rue Tronchet (T971) | 5 996 | 119 132, plus le métier (390 904) | 3,72 Mio, dont métier 2,19 | 3 |
 | Rubber D, rue Tronchet (T971) | 4 801 | 107 108, plus le métier (300 576) | 3,96 Mio, dont métier 2,43 | 3 |
 | Arthus, rue Tronchet (T971) | 5 376 | 141 476, plus le métier (370 892) | 3,84 Mio, dont métier 2,31 | 3 |
-| Étame, rue Tronchet (T991) | 5 799 | 166 764, plus le métier (370 892) | 3,84 Mio, dont métier 2,31 | 3 |
-| Aubaine, rue Tronchet (T991) | 4 068 | 152 704, plus le métier (370 892) | 3,97 Mio, dont métier 2,31 | 3 |
-| Sophie-flore, rue Tronchet (T991) | 5 920 | 193 776, plus le métier (370 892) | 3,84 Mio, dont métier 2,31 | 3 |
+| Étame, rue Tronchet (T991, T1010) | 5 813 | 167 284, plus le métier (370 892) | 3,84 Mio, dont métier 2,31 | 3 |
+| Aubaine, rue Tronchet (T991, T1010) | 4 098 | 153 468, plus le métier (370 892) | 3,97 Mio, dont métier 2,31 | 3 |
+| Sophie-flore, rue Tronchet (T991, T1010) | 5 940 | 194 252, plus le métier (370 892) | 3,84 Mio, dont métier 2,31 | 3 |
+| **Posées toutes seules** (T995), rue Tronchet, quatorze | 1 331 à 5 897 | 13 880 à 26 428, plus le métier (370 892 ou 246 932) | celles du métier : 2,31 ou 1,95 Mio | 2 |
 
 `havre` v22 : 2 017 708 octets (v21 : 2 015 724). **Éteintes, 80 triangles de plus qu'avant** (59 867 au pire endroit, 59 787 en v21) : les murs et la toile qui passent d'une boutique à l'autre sont partagés au bord de chaque pièce. L'image éteinte est celle de `origin/main` aux cinq poses : seuls passants, voitures, ombres et personnage diffèrent, comme entre deux photos de `main`.
 
@@ -832,8 +833,12 @@ Dix-huit adresses, `tools/lieux/tronchet/pres.py` : café Madeleine, Kuiten, Cro
 - **Terrasse profonde : `devant` ne s'oublie pas (T971).** Sans lui, la simple ne cède qu'à 1,3 m : au Week-end, sa toile, ses lampes et son second rang de tables restaient dessinés sous la HD (chaises brunes aux pieds des neuves). `devant: 2.9`, essai `t971`. À l'inverse, ce que la simple allume sous sa toile doit exister en HD, sinon cela s'éteint à l'échange : `spot()` pose cinq lampes à fleur, payées par des faces du lambris que la banquette cache en entier (`derriere_banquette`).
 - **Étame, Aubaine, Sophie-flore (T991)** : trois voisines du même métier (`vetements`), le seul prêt dans ce bout de rue ; ce qui les sépare est dessiné dans leur recette. Étame : une seule grande glace basse, nœud de satin d'1,30 m, trois pyjamas en ligne, rose. Aubaine : pièce noire, deux photos géantes, kimono grenat bras ouverts, éventails. Sophie-flore : la porte au milieu, quatre robes fleuries (quatre coupes, quatre imprimés), guirlandes et seaux de fleurs.
 - **Relecture de T971, corrigé par T991** : une image qui se répète le long d'un objet se reprend **à l'envers une fois sur deux et à 4 % du bord de sa tuile** (`haie`) ; reprise à 0, elle lisait la tuile voisine, un fil rouge au milieu des haies. Une carte de nom posée sur un lambrequin clair n'a pas de grain (`nom(…, grain=0)`), et le lambrequin prend le ton que la carte a à l'écran, mesuré (Kikks). Laissés au backlog, communs à d'autres lieux : dessus de tables simples gris bleu (B1471), corniche coupée au-dessus d'Arthus (B1472).
-- **`allege(A)` (T991)** ôte, après la cuisson de la lumière, les faces d'objets qu'aucun œil de la rue ne voit (`caches.c`, 0,4 à 8 m, cinq hauteurs). Il ôte aussi l'envers du mur au-dessus des glaces (d -0,08, z 2,62 à 2,95) : le jeu ne le dessine pas (il tourne le dos à la rue), mais `simple_pres.py`, qui ne regarde pas le sens des faces, le prenait pour un linteau blanc et cachait la guirlande de Sophie-flore dans la devanture simple. Autres boutiques : non regardées.
+- **`allege(A)` (T991)** ôte, après la cuisson de la lumière, les faces d'objets qu'aucun œil de la rue ne voit (`caches.c`, 0,4 à 8 m, cinq hauteurs). Il ôte aussi l'envers du mur au-dessus des glaces (d -0,08, z 2,62 à 2,95) : le jeu ne le dessine pas (il tourne le dos à la rue), mais `simple_pres.py`, qui ne regarde pas le sens des faces, le prenait pour un linteau blanc et cachait la guirlande de Sophie-flore dans la devanture simple. **Seulement les faces qui tournent le dos à la rue (T1010)** : il ôtait aussi le panneau posé contre le jour au-dessus de la salle, et le ciel passait sur 8 cm en haut des glaces. Autres boutiques : non regardées.
 - **Éclat de laiton : balayer avant de cuire (T991).** Deux suspensions sur six passaient la borne de `t743` (17,5 et 15,5 pour 12) ; un déplacement au jugé de 18 cm n'a pas suffi. Déplacer la lampe revient à déplacer l'œil à l'inverse : `lumiereDedans` appelée avec un œil décalé de ±30 cm donne la carte des bonnes places en une seconde, une cuisson en prend sept minutes.
+- **Rien ne passe au-dessus des glaces (T1010)** : l'essai `t1010` lance des rayons du trottoir par le haut de chaque baie des dix-huit boutiques, dans les faces que le jeu dessine. Au-dessus d'une porte, le panneau touche le plafond de l'embrasure (d -0,14) ; à -0,145, 5 mm de ciel passaient à six portes.
+- **Un vêtement posé sur un buste le suit (T1010)** : `ruban_corps` (col, bretelle) et `ceinture` lisent la forme du corps ; une bande droite s'y enfonce et son bord se lit en dents de scie. `torse(…, vetu=True)` rentre la peau sous le vêtement.
+- **`pres_coupe.ciel: ["<clé>"]` (T1010)** : la photo d'une boutique sombre prend aussi le reflet du ciel que la HD a dans le haut de ses glaces, mélangé sur les couleurs affichées comme à l'écran. Sans lui, Aubaine passait du noir au gris clair à l'échange. Pour les boutiques nommées seulement ; `TRACE_CIEL` est à monter quand ce code change.
+- **Place après T1010 (v34)** : 39 appels, 23,716 Mio de textures, 1 876 156 octets, 45 072 de plus que sans photos sur 51 200, 42,0 texels/m.
 - **Place qui reste (T991, `tronchet` v33)** : 39 appels sur 40 ; textures 23,716 Mio sur 24, soit 0,284 libre ; 54 698 triangles au pire sur 60 000 ; 221 252 octets libres sur 2 097 152 et 192 444 sur les 1 600 000 téléchargés ; 44 816 octets de plus que sans photos, sur les 51 200 de `octets_en_plus` (somme pour deux lots ; accord du 30 déc. : 51 200 par lot, à ajouter au suivant). **Aucun lot de trois ne tient plus à 42 texels/m** : il en faut 0,50 Mio. Suite : « Finir la rue », ci-dessous.
 - **Place qui restait (T971, `tronchet` v32)** : 39 appels sur 40 ; textures 23,216 Mio sur 24, soit 0,784 libre ; 55 005 triangles au pire sur 60 000 ; 249 436 octets libres sur 2 097 152 ; 17 012 octets de plus que sans photos, sur les 51 200 accordés. Ce lot avait pris 0,50 Mio de textures.
 - **Place qui restait (T962)** : `tronchet` v30 pèse 1 820 228 octets, 10 128 de moins que sans photos : les 51 200 accordés ne sont pas entamés. Bornes du lieu : 39 appels sur 40 (une boutique HD n'en ajoute pas), 22,716 Mio de textures sur 24, 55 126 triangles au pire sur 60 000, 276 924 octets libres sur 2 097 152.
@@ -863,6 +868,87 @@ Partager des photos **entre lieux** ne gagne rien ici : aucune boutique n'est de
 
 **Conseil : A d'abord** (neuf boutiques, sans changement visible attendu, même image à prouver aux mêmes poses), avec des boutiques au métier prêt ; **puis B** seulement si le propriétaire veut les dix-neuf dernières. À vérifier avant B : le nombre d'appels au pire endroit de chaque moitié, porte ouverte.
 
+## Pose automatique (T995, 30 déc.)
+
+**Demande du propriétaire** : une première version des intérieurs partout, sans dessin par boutique. Essai sur la rue Tronchet, à étendre rue par rue s'il lui plaît.
+
+**Principe.** La devanture simple garde piles, bandeau, enseigne, store, retours et glace. Entre les piles, ses cartes peintes cèdent à un châssis, un soubassement et une porte en relief, à ses couleurs (`vcFlat`), puis à la pièce du métier déjà partagée.
+- Pourquoi un châssis : glaces ouvertes derrière la façade telle quelle, la porte restait une carte peinte, plate à 3 m.
+- Pourquoi aucune photo de la pièce dans la simple : la mémoire d'images du lieu est pleine (0,284 Mio libre). Tout tient dans le paquet de près, sans texture ni matière à lui ; les 16 feuilles du lieu sont les mêmes à l'octet près.
+
+**Usage** (`tools/lieux/commun/pres_auto.py`, tout lieu dont les façades passent par `boutiques.py`) :
+
+```
+python3 tools/lieux/commun/pres_auto.py <lieu>                  # dit ce qu'il ferait de chaque boutique
+python3 tools/lieux/commun/pres_auto.py <lieu> --poser [clé …]  # inscrit les possibles dans la fiche, « auto »
+python3 tools/lieux/commun/pres_auto.py <lieu> --batir          # bâtit celles-là seules, refait la coupe du lieu
+```
+
+Il relève place, largeur, baies, porte et teintes en rejouant le constructeur du lieu (`devantures.json`) ; la garniture vient du commerce et d'une `variante`.
+
+**Ce qu'il refuse**, avec la raison écrite :
+- une place tenue par une devanture faite à la main ou à part ; `auto` et `aPart` ensemble arrêtent l'outil. Pour refaire à la main une boutique `auto` : ôter sa ligne de la fiche, puis la méthode d'avant ;
+- un commerce sans métier prêt (`TROC`), un local vide, un bout de rue voisine, une garniture à écrire (`SANS_GARNITURE`) ;
+- une boutique d'angle déjà en HD dans la rue voisine (`croisee`) : les deux pièces se traverseraient.
+
+**Murs cachés (B1477, réglé dans l'outil).** Un mur aveugle, souvent d'un lieu voisin, que la simple cachait, devenait une lame grise derrière la glace. Il est taillé au bord de la pièce, jusqu'au plafond (`ouvrir_maille`) :
+- du lieu même : sous `pres/<clé>`, ôté quand la HD se montre ;
+- d'un voisin : sous `<lieu>/voisin`, ôté tant que ce lieu est ouvert, rendu sinon (`ouvrir_chez`). Le voisin rebâti seul le refait de lui-même, et monte d'une version s'il est en ligne ;
+- s'il en reste un, `--batir` s'arrête et le nomme.
+
+**Une boutique que rien ne garnit** (la sonde refuse tout) est laissée de côté, `LAISSÉE DE CÔTÉ` à l'écran, et la rue continue ; si elle était déjà livrée, l'outil s'arrête.
+
+**Deux voisines du même métier** : la variante décale mannequins, meubles du fond, teinte du mur, comptoir et côté du comptoir. Un mannequin ne revient qu'une fois tous les autres sortis.
+
+**Lumière.** Au soleil, la pièce resterait éclairée par la rue : un sixième nombre, `-1`, dans la pose d'une pièce retourne ses normales (`assembler`). Page : 21 octets de plus. L'éclat du laiton est calculé avant de bâtir (`Eclats`) : la pièce fautive est poussée de 4 à 24 cm.
+
+| Mesuré rue Tronchet | Posée toute seule | Faite à la main |
+|---|---|---|
+| Octets, sans le métier | 13 880 à 26 428 | 62 948 à 193 776 |
+| Triangles, métier compris | 1 331 à 5 897 | 4 068 à 5 999 |
+| Appels | 2 | 3 |
+| Textures à elle | 0 | 1,43 à 1,66 Mio |
+| Temps d'outil | 2,3 s par boutique, plus 18 s de relevé, 7 s de métiers et 13 s de coupe par lieu | un lot de trois par agent |
+
+Lieu (`tronchet` v35, contre v33 en ligne) : +2 040 octets, +124 triangles, 31 mailles avant et après, 39 appels, 23,6 Mio. `vignon` v19 : +812 octets, et ses photos passent de 34,0 à 33,1 texels/m (sa propre borne d'octets) ; `haussmann` v23 : +184. Les 18 paquets faits à la main sortent identiques.
+
+**Rue Tronchet** : 28 boutiques restaient. **Quatorze posées** : Andies, Falconerie, Charles Cotonay, Colombine et Arlequin, Savon, Comptoir des Cantonniers, Éden Parc, Natalyse, Veille, puis Hôtel Chavanel, Hôtel Masséna, Christine Faure, Marionneau, Café Bouton. **Une au métier prêt, garniture à écrire** : `orchange` (bijoux). **Treize sans métier** : bas, lingerie, mariée, `vapeur`, bain (deux), meubles, cuisine, rideaux, sacs, thé, couteaux, coiffure.
+
+### Une nouvelle rue : marche à suivre et temps
+
+**Avant de commencer** : les devantures simples posées (façades de `boutiques.py`) ; les métiers prêts et leur garniture (aujourd'hui vêtements, beauté, hôtel ; café, restaurant et bijoux ont leur métier, pas leur garniture) ; de la marge dans le budget du lieu.
+
+1. Relevé de la rue : `python3 tools/lieux/lieu.py <lieu> --releve`.
+2. Fiche, dans `paquet` : `"pres": []` et `"pres_coupe"` avec `entiers` (les mailles `<lieu>-boutiques-*` et le mobilier qui porte leur relief), `tailles` (vide), `fonds` (`<lieu>-sol`).
+3. `tools/lieux/<lieu>/pres.py` : `PROF, HAUT = 3.0, 2.95` et `RECETTES = {}`.
+4. `pres_auto.py <lieu>` : lire les refus. Puis `--poser --batir`.
+5. Regarder chaque boutique de face et de biais, HD coupée puis montrée ; corriger dans l'outil, jamais au cas par cas.
+6. `npm run check -- --lieu` du lieu et des voisins montés de version, essais ciblés, documents.
+
+**Mesuré le 30 déc.** (temps d'horloge)
+
+| Étape | Rue Tronchet | Rue neuve, à blanc (`mathurins`, 34 façades, 7 posées) |
+|---|---|---|
+| Relevé, tri, pose dans la fiche | 17 s | 19 s, plus 7 s de téléchargement |
+| Bâtir les boutiques | 2,4 s chacune, plus 10 s de métiers | 2,1 s chacune, plus 6 s |
+| Coupe du lieu et murs des voisins | 5 min 50 s avec les photos des 18 faites à la main, 16 s si elles n'ont pas changé | 5 s (aucune photo à prendre) |
+| Photos, quatre par boutique | 23 s par boutique | non fait |
+| Essais ciblés, puis `check` de trois lieux | 2 min 45 s, puis 2 min | non fait |
+
+**Coût unique, qui ne revient pas** : l'outil (environ 2 h le matin, d'après l'heure des commits), les murs cachés (30 min, dont 20 de machine), les cinq défauts que la rue neuve a montrés (environ 15 min : clés à tiret refusées, repère d'une rue en biais, aucune HD à la main, boutique d'angle, hôtel étroit).
+
+**Estimation, travail d'agent, métiers prêts** (le nombre compte les boutiques posables, pas les façades) :
+- **15 boutiques : 30 à 45 min**, dont environ 13 min de machine ;
+- **30 boutiques : 45 min à 1 h 15**, dont environ 21 min de machine.
+- Mesuré : la machine, par extrapolation des temps du tableau. Supposé : deux tours de correction, les documents, aucun défaut d'outil nouveau. La rue des Mathurins n'a été ni regardée en jeu ni passée aux essais.
+- En plus, non mesuré : une garniture à écrire (supposé 20 à 40 min), un métier entier (tâche à part, `builder-interieur`), une rue qui a déjà des boutiques à la main (7 min par reconstruction au lieu d'une).
+- **Le vrai frein est le métier** : aux Mathurins, 7 façades sur 34 sont posables ; 14 attendent une garniture (café, restaurant), 11 un métier, 2 sont déjà faites côté Tronchet.
+
+**Écart avec le fait main, sans fard** :
+- **L'échange se voit** : à 12 m la vitrine peinte (mannequins sur fond clair) devient la pièce d'un coup. Très net chez Savon, blanc puis brun ; enseigne, châssis et couleurs ne bougent pas. Suite : B1478.
+- Porte et châssis génériques, en aplats sans usure ; enseigne plate ; aucune affiche ni objet propre à la maison.
+- Les mêmes mannequins reviennent d'une boutique à l'autre ; la boutique d'enfants a les étagères des adultes ; les petites (Andies, Colombine) n'ont qu'un mannequin.
+
 ## Reste à faire
 
 En ligne depuis la PR #322 (29 déc.). Relue à froid après la fusion : rien à annuler ; ses points sur le réseau, le téléphone qui peine et le joueur qui court sont faits (T744). Dix allers-retours sans fuite, collisions inchangées. Rien vu sur iPhone.
@@ -886,3 +972,4 @@ Défauts vus sur les photos : marchandises lisses, un peu jouet ; ardoise « PAI
 - B1444 : (T962) `tronchet`: `clair` for the older wood fascias
 - B1324 : (T901) One-pixel hole, top corner of the simple Saint Jamais, Centrale, Croizel (`tronchet`)
 - B1382 : (T934) Thin N in EDENNE and LAND&DONKEYS (HD): `francs='N'`
+- B1478 : (T995) auto shops: at 12 m the painted goods become a room at once (Savon: white to brown); photograph the room into the simple front once the place has texture room ("Finir la rue")
