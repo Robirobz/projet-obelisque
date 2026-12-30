@@ -173,9 +173,9 @@ export function placer(noms: readonly Nom[], v: Vue, large: (n: Nom) => number, 
     // 1 à 4 : à droite, à gauche, dessous, dessus ; 5 à 8 (T688) : les quatre coins ; 9 et 10 (T693) : plus loin à droite ou à gauche
     const boite = (c: number): number[] => { const coin = c > 4 && c < 9, D = coin ? d * 0.7 : c > 8 ? d + ECART : d, est = c === 1 || c === 5 || c === 7 || c === 9, ouest = c === 2 || c === 6 || c === 8 || c === 10, sud = c === 3 || c === 5 || c === 6, nord = c === 4 || c === 7 || c === 8;
       const X = est ? x + D : ouest ? x - D - w : x - w / 2, Y = sud ? y + D : nord ? y - D - 2 * h : y - h; return [X, Y, X + w, Y + 2 * h]; };
-    // 3 px de plus pour prendre une place que pour la garder ; 6 pour y revenir d'un trait (T710 : avec six lieux de plus au nord-est, le Jardin des
-    // Tuileries y revenait sous un doigt qui tremble, et la Fête foraine changeait deux fois de rond), et vers un vrai côté seulement
-    const va = ([X, Y, Z, T]: number[], q: number, m = a === undefined || q === a ? 0 : a === ANNEAU ? 6 : 3) => libre([X - m, Y - m / 2, Z + m, T + m / 2], 5) && (nom.gris || !borne || permis([X, Y, Z, T]));
+    // 8 px de plus pour changer de place que pour la garder (3, ou 6 depuis un trait, jusqu'à T825) : un nom revenu d'un trait trouvait mieux
+    // à l'appel suivant, et ses voisins avec lui, sous un doigt qui tremble
+    const va = ([X, Y, Z, T]: number[], q: number, m = a === undefined || q === a ? 0 : 8) => libre([X - m, Y - m / 2, Z + m, T + m / 2], 5) && (nom.gris || !borne || permis([X, Y, Z, T]));
     let c = -1, mieux = Infinity;
     const choisir = (essais: number[]): void => { for (const q of essais) { const b = boite(q), m = va(b, q) ? cache(b) - (q === a ? 9 : 0) : Infinity; if (m < mieux) { mieux = m; c = q; } } };
     choisir(nom.gris || (!r && nom.demi * k > w * (a === 0 ? 0.2 : 0.22) && va(boite(0), 0)) ? [0] : [1, 2, 3, 4]);

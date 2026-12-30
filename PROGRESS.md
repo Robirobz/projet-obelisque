@@ -10602,3 +10602,15 @@ Demande : « améliore les graphismes de la fête foraine, que ça ressemble à 
 - Paquets, avant puis après : `arts` v10 -> v11, 44 962 -> 46 847 triangles, 35 -> 37 appels, 1044084 -> 1040524 octets ; `pontneuf` v7 -> v8, 50 949 -> 53 973 triangles, 28 -> 31 appels, 1 232 308 -> 1261412 octets. Au pire à deux lieux chargés, sur les vues de `npm run raccord` : 117 appels, 219 352 triangles (118 et 222 772 à la mesure d'avant).
 - Essais : `t822` traverse la porte dans les deux sens (en sprint, à 8 et 14 m/s), s'arrête à la barrière tant que le paquet manque, et demande la barrière éteinte une fois passé ; `t824-eau` accepte une seconde nappe seulement dans une vue du voisin ; `t824-facades` compare `uEchSol` à ce que demande chaque fiche (`paquet.style.grain_vrai`), sans nommer de lieu.
 - Non fait : temps d'image, suites de rendu, vitest entier, iPhone.
+
+## T824 : `arts` – `pontneuf`, raccord (ii), traversées (30 décembre)
+
+Essai `t824-traversees` (15 cas, environ 4 min) et porte fermée de `t822` reprise à ±4 m de l'axe. Trouvé : encoche invisible de l'aire au quai des Orfèvres (B1396), restes d'une barrière fixe au ras du sol à la porte (chez_voisin, seuil 0,6 m), `libre` aveugle aux boîtes (B1397) ; détail dans `docs/details-pontneuf.md`. Relecture des essais de (i) : chacun échoue sous mutation (barrière non effacée, porte décalée de 1 m, seconde nappe hors vue, fiche sans `grain_vrai`), fichiers remis ensuite. Suites de rendu non lancées par choix. Incident : `node test/check.mjs --help` a lancé la vérification complète, arrêtée après environ 2 min 30, l'étape `regression` entamée.
+
+## T825 : `pontneuf` – `orfevres`, raccord (i), géométrie et budgets (30 décembre)
+
+`orfevres` v8 en jeu, `pontneuf` v9 ; détail et budgets dans `docs/details-orfevres.md` et `docs/details-pontneuf.md`. `partage_quai.py` : `separer()`, clés `ici` et `labas`. Bâtir `pontneuf`, `orfevres`, `pontneuf` : l'aire recopiée d'un voisin n'est à jour qu'au second passage. B1396 : encoche fermée, `t824-traversees` exige le passage sans choc ; son bout est recule à 5 m de la porte (l'aire s'arrête maintenant 0,8 m après, `orfevres` prend la suite).
+
+Carte du jeu (`carte-plan.ts`) : avec un lieu de plus, « un doigt qui tremble » échouait (place des Pyramides à l'échelle 0,098). Le défaut existait déjà, l'échelle de départ de l'essai le manquait : sur douze échelles de départ, 12 noms changeaient deux fois sans les deux noms d'`orfevres`, 17 avec. Marge pour changer de place portée de 3 (6 depuis un trait) à 8 px : il en reste 0 et 1 (B1398). Essai inchangé.
+
+Essais repris : `t824-eau` (au plus une nappe par vue de voisin, au lieu de deux en tout : `pontneuf` a maintenant deux voisins), `t825-facades` (maisons à l'ouest de la rue de Harlay passées à `pontneuf` : 18 vitrines, 2 voisines). Non lancés : suites de rendu, vitest entier, temps d'image.

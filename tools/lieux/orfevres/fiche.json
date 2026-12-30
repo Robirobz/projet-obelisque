@@ -1,9 +1,8 @@
 {
-  "//": "T825 : quai des Orfèvres, boulevard du Palais, pont Saint-Michel et quai du Marché-Neuf (docs/details-orfevres.md). Porte ouest sur le quai à sa sortie du Pont Neuf ; porte est vers `notredame` : (2270 ; -360,4), n (0,999 ; -0,034). Volumes, façades, Sainte-Chapelle, boutiques, arbres et vie faits (`style.fleuve`, `commun/palais_cite.py`, `commun/numeros/`, `commun/vie_cite.py`) ; reste le raccord.",
-  "horsJeu": "T825 : arbres et vie faits ; pas encore de `parent` pontneuf (ni barrière ni lien)",
+  "//": "T825 : quai des Orfèvres, boulevard du Palais, pont Saint-Michel et quai du Marché-Neuf (docs/details-orfevres.md). Porte ouest (1850 ; -271), n (0,8863 ; -0,4631), celle de `pontneuf` ; taillés à la même ligne (`style.partage`) ; porte est vers `notredame` : (2270 ; -360,4), n (0,999 ; -0,034). Volumes, façades, Sainte-Chapelle, boutiques, arbres et vie faits (`style.fleuve`, `commun/palais_cite.py`, `commun/numeros/`, `commun/vie_cite.py`).",
   "rang": 63,
   "paquet": {
-    "version": 7,
+    "version": 8,
     "constructeur": "brouillon",
     "releve": {
       "bbox": [
@@ -27,10 +26,10 @@
       "allege": 0,
       "aire": [
         [
-          -56.97,
-          49.0,
-          55.32,
-          63.35,
+          -58.45,
+          47.5,
+          56.84,
+          61.85,
           90.61
         ],
         [
@@ -257,8 +256,20 @@
             {
               "bord": [
                 [
-                  1806,
+                  2100,
                   -60
+                ],
+                [
+                  2100,
+                  -85.4
+                ],
+                [
+                  1880,
+                  -143.4
+                ],
+                [
+                  1806,
+                  -162
                 ]
               ]
             },
@@ -710,12 +721,12 @@
                 -232.4
               ],
               [
-                1753,
-                -200
+                1759,
+                -172
               ],
               [
                 1806,
-                -150
+                -162
               ]
             ],
             "z": 0.05,
@@ -791,7 +802,7 @@
           {
             "poly": [
               [
-                1806,
+                2100,
                 -60
               ],
               [
@@ -803,7 +814,7 @@
                 60
               ],
               [
-                1806,
+                2100,
                 60
               ]
             ],
@@ -1843,7 +1854,6 @@
                 0
               ]
             ],
-            "solide": 1,
             "rez": [
               206,
               196,
@@ -1854,42 +1864,7 @@
               122,
               118,
               114
-            ],
-            "cotes": {
-              "*": "pignon",
-              "0": {
-                "m": "persiennes",
-                "rez": [
-                  [
-                    "v_vert",
-                    3.0,
-                    "orfevres-7"
-                  ],
-                  [
-                    "h_bois",
-                    2.3
-                  ],
-                  [
-                    "v_creme",
-                    3.0,
-                    "orfevres-8"
-                  ],
-                  [
-                    "b_grands",
-                    1.15
-                  ]
-                ],
-                "toit": [
-                  "lucarne",
-                  4,
-                  [
-                    0.6,
-                    1.1
-                  ]
-                ],
-                "n": 5
-              }
-            }
+            ]
           },
           {
             "poly": [
@@ -1964,7 +1939,6 @@
                 0
               ]
             ],
-            "solide": 1,
             "rez": [
               214,
               204,
@@ -1975,80 +1949,7 @@
               122,
               118,
               114
-            ],
-            "cotes": {
-              "*": "pignon",
-              "0": {
-                "m": "blanche",
-                "rez": [
-                  [
-                    "v_vert",
-                    3.0,
-                    "orfevres-9"
-                  ],
-                  [
-                    "v_creme",
-                    3.0,
-                    "orfevres-10"
-                  ],
-                  [
-                    "h_bois",
-                    2.3
-                  ],
-                  [
-                    "garage",
-                    2.4
-                  ],
-                  [
-                    "b_grands",
-                    1.15
-                  ]
-                ],
-                "toit": [
-                  "lucarne",
-                  5,
-                  [
-                    0.6,
-                    1.35
-                  ]
-                ],
-                "n": 5
-              },
-              "2": {
-                "m": "blanche",
-                "rez": [
-                  [
-                    "garage",
-                    2.4
-                  ],
-                  [
-                    "b_petits",
-                    1.15
-                  ],
-                  [
-                    "porte",
-                    1.05
-                  ],
-                  [
-                    "b_grands",
-                    1.15
-                  ],
-                  [
-                    "garage",
-                    2.4
-                  ]
-                ],
-                "toit": [
-                  "lucarne",
-                  4,
-                  [
-                    0.6,
-                    1.35
-                  ]
-                ],
-                "n": 6
-              }
-            }
+            ]
           },
           {
             "poly": [
@@ -2119,7 +2020,6 @@
                 0
               ]
             ],
-            "solide": 1,
             "rez": [
               206,
               196,
@@ -2130,51 +2030,7 @@
               134,
               133,
               131
-            ],
-            "cotes": {
-              "*": "pignon",
-              "0": {
-                "m": "blonde",
-                "rez": [
-                  [
-                    "v_vert",
-                    3.0,
-                    "orfevres-5"
-                  ],
-                  [
-                    "v_creme",
-                    3.0,
-                    "orfevres-6"
-                  ],
-                  [
-                    "h_bois",
-                    2.3
-                  ],
-                  [
-                    "garage",
-                    2.4
-                  ],
-                  [
-                    "v_nuit",
-                    3.0,
-                    "orfevres-11"
-                  ],
-                  [
-                    "b_grands",
-                    1.15
-                  ]
-                ],
-                "toit": [
-                  "l_pierre",
-                  5,
-                  [
-                    0.6,
-                    1.6
-                  ]
-                ],
-                "n": 7
-              }
-            }
+            ]
           },
           {
             "poly": [
@@ -2251,65 +2107,7 @@
               134,
               133,
               131
-            ],
-            "cotes": {
-              "*": "pignon",
-              "0": {
-                "m": "haute",
-                "rez": [
-                  [
-                    "v_nuit",
-                    3.0,
-                    "orfevres-12"
-                  ],
-                  [
-                    "h_bois",
-                    2.3
-                  ],
-                  [
-                    "v_vin",
-                    3.0,
-                    "orfevres-13",
-                    "toile_vin"
-                  ],
-                  [
-                    "b_grands",
-                    1.15
-                  ],
-                  [
-                    "garage",
-                    2.4
-                  ],
-                  [
-                    "v_creme",
-                    3.0,
-                    "orfevres-14"
-                  ],
-                  [
-                    "porte",
-                    1.05
-                  ],
-                  [
-                    "v_vert",
-                    3.0,
-                    "orfevres-15"
-                  ],
-                  [
-                    "b_grands",
-                    1.15
-                  ]
-                ],
-                "toit": [
-                  "lucarne",
-                  9,
-                  [
-                    0.6,
-                    1.35
-                  ]
-                ],
-                "n": 14
-              }
-            }
+            ]
           },
           {
             "poly": [
@@ -2376,18 +2174,7 @@
               134,
               133,
               131
-            ],
-            "cotes": {
-              "*": "pignon",
-              "1": {
-                "loin": 1,
-                "n": 5
-              },
-              "0": {
-                "loin": 1,
-                "n": 8
-              }
-            }
+            ]
           },
           {
             "poly": [
@@ -3596,6 +3383,83 @@
                 -380
               ],
               [
+                1853.1,
+                -382.4
+              ]
+            ],
+            "egout": [
+              17,
+              22
+            ],
+            "comble": [
+              4.5,
+              2.6
+            ],
+            "baies": [
+              4.8,
+              1.8,
+              [
+                [
+                  0.8,
+                  3.6
+                ],
+                [
+                  5.2,
+                  7.8
+                ],
+                [
+                  9.2,
+                  11.6
+                ],
+                [
+                  13,
+                  15
+                ]
+              ]
+            ],
+            "vers": [
+              [
+                0,
+                1
+              ]
+            ],
+            "large": 18,
+            "toit": [
+              134,
+              133,
+              131
+            ],
+            "combles": [
+              [
+                4.5,
+                2.6
+              ],
+              [
+                5.6,
+                3.0
+              ],
+              [
+                3.4,
+                2.2
+              ],
+              [
+                6.4,
+                3.4
+              ],
+              [
+                4.0,
+                1.8
+              ]
+            ],
+            "pignons": 1
+          },
+          {
+            "ligne": [
+              [
+                1853.1,
+                -382.4
+              ],
+              [
                 1885.6,
                 -394.4
               ],
@@ -4565,7 +4429,7 @@
         },
         "arbres": {
           "x": [
-            1840,
+            1874,
             2092
           ],
           "pleins": 1,
@@ -5794,8 +5658,8 @@
               3
             ],
             [
-              2118.8,
-              -392,
+              2118.5,
+              -394,
               7,
               2
             ],
@@ -5833,23 +5697,91 @@
           2142.0,
           -233.2
         ]
+      ],
+      "barriere": [
+        -7.4,
+        7.9
+      ],
+      "partage": {
+        "pre": "repli",
+        "cote": 1,
+        "ligne": [
+          [
+            1910.0,
+            -145.5
+          ],
+          [
+            1848.9,
+            -400.0
+          ]
+        ],
+        "colonnes": {
+          "z-seine": 1874.0
+        },
+        "plat": {
+          "t111-quai": null,
+          "z-bordure": [
+            150,
+            146,
+            136
+          ],
+          "z-sol": [
+            150,
+            147,
+            139
+          ]
+        },
+        "sans": [
+          "z-peinture",
+          "z-rue",
+          "z-boutique",
+          "z-vitrine"
+        ],
+        "labas": [
+          [
+            1870,
+            2420,
+            -60,
+            60
+          ]
+        ]
+      },
+      "blocs_volumes": 2,
+      "sans_arceaux": [
+        [
+          1867.2,
+          -275.0,
+          2.5
+        ]
+      ],
+      "arbres_voisin": [
+        {
+          "nom": "pontneuf",
+          "pre": "repli",
+          "boite": [
+            1700,
+            1874,
+            -400,
+            -30
+          ]
+        }
       ]
     }
   },
   "catalogue": {
     "octetsMax": 2097152,
-    "fermeture": "lisses",
-    "porte": -1,
-    "proto": 2,
-    "x": 1850,
-    "y": -270.8,
-    "nx": 0.883,
-    "ny": -0.469,
+    "fermeture": "barriere",
+    "porte": -2,
+    "proto": 17,
+    "x": 1850.0,
+    "y": -271.0,
+    "nx": 0.8863,
+    "ny": -0.4631,
     "aire": [
       [
-        1900.0,
-        -296.418,
-        56.145,
+        1898.666,
+        -295.732,
+        57.645,
         7.175,
         -27.36
       ],
@@ -5945,7 +5877,10 @@
         ]
       ]
     },
-    "remplace": [],
+    "remplace": [
+      "zone-pontneuf-loin-orfevres-volumes",
+      "zone-pontneuf-loin-orfevres-seine"
+    ],
     "voile": [
       {
         "recul": 120,
@@ -5989,6 +5924,12 @@
         "demi": 1.2,
         "z": 2.55
       }
+    ],
+    "parent": "pontneuf",
+    "repli": [
+      "repli-volumes",
+      "repli-seine",
+      "repli-arbres"
     ]
   }
 }

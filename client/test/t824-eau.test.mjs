@@ -8,6 +8,7 @@ import { Decor } from '../src/decor/contexte';
 import { rives } from '../src/zones/rives';
 import { eauDuLieu, materiau, variante } from '../src/zones/zones';
 import { charger } from './lieu/index.mjs';
+import { ZONES } from '@shared/zones';
 
 const LIEUX = ['arts', 'colonnade', 'notredame', 'orfevres', 'pontneuf'];
 let scene, seine, bassin;
@@ -44,8 +45,9 @@ const trame = m => { const f = pente(m), P = Array.from({ length: 160 }, (_, i) 
 describe.each(LIEUX)('%s', nom => {
   it('porte la Seine de la place, et chaque colonne d\'eau connaît ses deux rives', async () => {
     const { paquet } = await charger(nom), d = paquet.mats.find(m => m.nom === 'z-seine'), eau = paquet.mailles.filter(m => m.mat === 'z-seine'); expect(d).toBeTruthy();
-    // T824 : la nappe du lieu, et au plus une dans une vue de son voisin (`loin-…`, `repli-…`), éteinte quand il est montré
-    expect(eau.filter(m => !/^(loin|repli)-/.test(m.nom)).length).toBe(1); expect(eau.length).toBeLessThanOrEqual(2);
+    // T824 : la nappe du lieu, et au plus une par vue d'un voisin (`repli-…` du parent, `loin-<enfant>-…`), éteinte quand il est montré
+    expect(eau.filter(m => !/^(loin|repli)-/.test(m.nom)).length).toBe(1); const vues = eau.map(m => m.nom).filter(n => /^(loin|repli)-/.test(n)), voisins = ZONES.filter(z => z.parent === nom).map(z => `loin-${z.nom}-seine`);
+    expect(new Set(vues).size).toBe(vues.length); for (const v of vues) expect(['repli-seine', ...voisins]).toContain(v);
     expect(eauDuLieu(scene, d)).toBe(seine);
     for (const n of eau) {
       const g = new THREE.BufferGeometry(), p = n.att.position.a; g.setAttribute('position', new THREE.BufferAttribute(p, 3)); g.setAttribute('uv', new THREE.BufferAttribute(new Float32Array(n.att.uv.a), 2)); rives(g, true);

@@ -10,7 +10,9 @@ le moteur lit ses deux rives (T824, `client/src/zones/rives.ts`) ;
 `entiers` [débuts de matériau] : jamais coupés ;
 `eau` { matériau : celui de la vue } : l'eau de la vue prend la Seine de la place, dont les rives sont celles des quais du Louvre ;
 `plat` { matériau : couleur, ou null si le maillage en porte } : versé dans les volumes de la vue, un appel de moins ;
-`sans` [débuts de matériau] : ce qui est de l'autre côté n'est pas gardé (T824) }. Les deux fiches disent les mêmes lignes. Une liste de partages : un par voisin."""
+`sans` [débuts de matériau] : ce qui est de l'autre côté n'est pas gardé (T824) ;
+`ici`, `labas` [[x0, x1, y0, y1]] (T825) : ce qui tient entier dans une de ces boîtes, de l'autre côté de la ligne, reste ici (l'autre lieu ne le dessine
+pas), ou part entier dans la vue (l'autre lieu le garde) }. Les deux fiches disent les mêmes lignes. Une liste de partages : un par voisin."""
 import re
 import math
 
@@ -38,6 +40,20 @@ def colonne(m, x):
     return r
 
 
+def separer(m, boites):
+    """(dans une des boîtes [x0, x1, y0, y1], le reste) : par faces entières, un quadrilatère d'eau ou de mur n'est jamais ouvert."""
+    P = m.a['position']; r = (Maille(m.attrs, m.fixes), Maille(m.attrs, m.fixes)); vu = ({}, {}); i0 = m.idx[:6]
+    nappe = m.n() % 4 == 0 and m.idx == [k + 4 * q for q in range(m.n() // 4) for k in i0]; pas = 6 if nappe else 3
+    for i in range(0, len(m.idx), pas):
+        t = m.idx[i:i + pas]; c = 0 if any(all(a <= P[3 * j] <= b and u <= -P[3 * j + 2] <= v for j in t) for a, b, u, v in boites) else 1; q = r[c]
+        for j in sorted(set(t)):
+            if j in vu[c]: continue
+            vu[c][j] = q.n()
+            for n, w in m.attrs.items(): q.a[n] += m.a[n][j * w:j * w + w]
+        q.idx += [vu[c][j] for j in t]
+    return r
+
+
 def partager(l, mailles):
     """Les maillages (repère du jeu, avant l'arrondi), l'autre côté de la ligne rangé dans la vue, un maillage par matière."""
     def droite(mat):
@@ -47,9 +63,15 @@ def partager(l, mailles):
     for e in mailles:
         if e.get('modele') or e['nom'].startswith(('porte', 'repli', 'loin-')) or e['mat'].startswith(tuple(l.get('entiers', ['-']))): ici.append(e); continue
         x = next((v for k, v in l.get('colonnes', {}).items() if e['mat'].startswith(k)), None)
-        if x is not None: ouest, est = colonne(e['m'], x)
+        ailleurs = {}
+        for k in ('ici', 'labas'):
+            if k in l: ailleurs[k], reste = separer(e['m'], l[k]); e = dict(e, m=reste)
+        if not e['m'].tri(): ouest, est = Maille(e['m'].attrs, e['m'].fixes), Maille(e['m'].attrs, e['m'].fixes)
+        elif x is not None: ouest, est = colonne(e['m'], x)
         else: r, retour = droite(e['mat']); retour.maille(e['m']); ouest, est = trancher(e['m'], 'x', 0.0); r.maille(ouest); r.maille(est)
         moi, lui = (est, ouest) if l['cote'] > 0 else (ouest, est)
+        for k, q in ailleurs.items():
+            if q.tri(): joindre(moi if k == 'ici' else lui, q, False)
         if moi.tri(): ici.append(dict(e, m=moi))
         if not lui.tri() or e['mat'].startswith(tuple(l.get('sans', ['-']))): continue
         base = re.sub(r'-\d\d$', '', e['mat'])
