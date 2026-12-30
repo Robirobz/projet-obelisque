@@ -1,6 +1,6 @@
 {
  "paquet": {
-  "version": 26,
+  "version": 28,
   "constructeur": "brouillon",
   "releve": {
    "bbox": [
@@ -1724,7 +1724,7 @@
    {
     "cle": "madeleine",
     "metier": "cafe",
-    "version": 1,
+    "version": 2,
     "x": -11.558,
     "y": 679.0,
     "nx": 0.999972,
@@ -1736,7 +1736,7 @@
    {
     "cle": "croizel",
     "metier": "chocolatier",
-    "version": 1,
+    "version": 2,
     "x": -14.3,
     "y": 696.8,
     "nx": 1,
@@ -1747,18 +1747,86 @@
    {
     "cle": "jamais",
     "metier": "vetements",
-    "version": 1,
+    "version": 2,
     "x": -14.3,
     "y": 706.3,
     "nx": 1,
     "ny": 0,
     "demi": 4.5,
     "haut": 3.88
+   },
+   {
+    "cle": "centrale",
+    "metier": "opticien",
+    "version": 1,
+    "x": -14.3,
+    "y": 713.35,
+    "nx": 1,
+    "ny": 0,
+    "demi": 2.15,
+    "haut": 3.88
+   },
+   {
+    "cle": "cuvex",
+    "metier": "bijoux",
+    "version": 1,
+    "x": 14.199,
+    "y": 706.4,
+    "nx": -0.999996,
+    "ny": 0.002857,
+    "demi": 4.4,
+    "haut": 3.57
+   },
+   {
+    "cle": "caramel",
+    "metier": "chaussures",
+    "version": 1,
+    "x": 14.219,
+    "y": 714.6,
+    "nx": -0.999997,
+    "ny": 0.0025,
+    "demi": 3.4,
+    "haut": 3.85
+   },
+   {
+    "cle": "kuiten",
+    "metier": "vetements",
+    "version": 1,
+    "x": -14.3,
+    "y": 689.4,
+    "nx": 1.0,
+    "ny": 0.0,
+    "demi": 2.5,
+    "haut": 3.39
+   },
+   {
+    "cle": "cosy",
+    "metier": "vetements",
+    "version": 1,
+    "x": -14.3,
+    "y": 748.5,
+    "nx": 1.0,
+    "ny": 0.0,
+    "demi": 5.3,
+    "haut": 3.78
+   },
+   {
+    "cle": "village",
+    "metier": "cafe",
+    "version": 1,
+    "x": 14.4491,
+    "y": 794.95,
+    "nx": -0.999996,
+    "ny": 0.00285,
+    "demi": 3.75,
+    "haut": 3.37,
+    "devant": 2.9
    }
   ],
   "pres_coupe": {
    "entiers": [
     "tronchet-boutiques-ombre",
+    "tronchet-boutiques-soleil",
     "tronchet-boutiques-verre",
     "tronchet-mobilier1"
    ],
@@ -1768,19 +1836,28 @@
    ],
    "cede": [
     "eglise",
-    "magasins"
-   ]
+    "magasins",
+    "facade",
+    "sol"
+   ],
+   "bords": "glace"
   }
  },
- "sha256": "59decef2410b216b8e0e00d07301af2fd7e07739f1470fa930b621e196e6e820",
+ "sha256": "22b349496b5a062b865451aae93e46660d75749e72f4927ef5f0a76eccfa524e",
  "annexes": {
   "tronchet-mathurins-v4.txt": "a005358026d32158302187372011ecd0f1135f5953665ed281364e29538d2d04",
   "tronchet-vignon-v5.txt": "551863c963a35ca00b53958326a61e3e9b7c9713e2331bf5c95ee4ebc86152a0",
   "tronchet-vignon-vignon-v3.txt": "171c70321e05226860da3758cd09125064f4fc1abca81c05a7fd74808bc27c03"
  },
  "pres": {
-  "tronchet-pres-madeleine-v1.txt": "58aea134d1ad574ab6c8a054d6b7aca6b1a455c658962e8522bd54f5f6d893cb",
-  "tronchet-pres-croizel-v1.txt": "a794faf1254a70bc2d230b3d2ab15afd62cba3a7a9455a86cceddcdbb8c15f21",
-  "tronchet-pres-jamais-v1.txt": "b62a23330194dce198f34347fb15cde6a01ca71d017dc25de22ce94fc2ca64df"
+  "tronchet-pres-madeleine-v2.txt": "982059df7a155969c02accaaef9651e067b830e38d7d44c27eb2d57d5a06d720",
+  "tronchet-pres-croizel-v2.txt": "46857a3e75aa6f382147988dc3015c2f45074a8355a4e3b8030404f9c449c8b8",
+  "tronchet-pres-jamais-v2.txt": "602d31eb9dea7f110e3abaad9212ef62d00b908146d84f0ead4120dc03c0818b",
+  "tronchet-pres-centrale-v1.txt": "28cc6572ef7d3f9de3c40d6435c390e47c45b365765abd6fbfb9b3a8c027ce65",
+  "tronchet-pres-cuvex-v1.txt": "3c6cd330d7e36913c926b7455d84f37afc0dc7f3ef142959a89e68fddac9339f",
+  "tronchet-pres-caramel-v1.txt": "906a431a524ab612446edd100f89dcf5fef0b79d8ca6fae58e0f4dd723b6ad74",
+  "tronchet-pres-kuiten-v1.txt": "09cd07b771db92ba7a419f2272e5fed2d3beb6f1c2a9edf031125a83d9780978",
+  "tronchet-pres-cosy-v1.txt": "018332dda7bbd72feb950d08c5d50ec51ba1ef7a4c256e7a6ab963deacebd5c6",
+  "tronchet-pres-village-v1.txt": "d649bedb0857334f7b872f52c25f6eed46d8c8493af25e2d910e66b1d093d91e"
  }
 }
