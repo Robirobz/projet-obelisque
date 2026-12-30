@@ -35,7 +35,7 @@ describe('T991 : Étame, Aubaine, Sophie-flore', () => {
   });
   it.skipIf(special('etamine'))('Étame : le grand nœud de satin, entier, et les trois pyjamas sur leur tringle', () => {
     const n = dans('etamine', 0.72, 2.12, -0.85, -0.2, 1.5, 2.75); expect(n.length).toBeGreaterThan(350); expect(hauteur(n)).toBeGreaterThan(0.6);
-    for (const s of [3.02, 3.5, 3.96]) { const l = dans('etamine', s - 0.3, s + 0.3, -0.75, -0.45, 0.55, 2.0); expect(l.length, `${s}`).toBeGreaterThan(80); expect(hauteur(l), `${s}`).toBeGreaterThan(1.1); }
+    for (const s of [2.99, 3.49, 3.99]) { const l = dans('etamine', s - 0.3, s + 0.3, -0.75, -0.45, 0.55, 2.0); expect(l.length, `${s}`).toBeGreaterThan(80); expect(hauteur(l), `${s}`).toBeGreaterThan(1.1); }
   });
   it.skipIf(special('serenade'))('Aubaine : le kimono bras ouverts, ses deux grandes photos et ses éventails', () => {
     const k = dans('serenade', 3.75, 5.5, -0.75, -0.35, 0.5, 2.05), S = k.flat().map(x => x[0]); expect(k.length).toBeGreaterThan(150); expect(Math.max(...S) - Math.min(...S)).toBeGreaterThan(1.2);

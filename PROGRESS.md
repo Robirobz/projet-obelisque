@@ -10912,6 +10912,15 @@ Ex-T776 (numéro pris sur `main` entre-temps). Résultat, budgets et limites : `
 - **Étude** pour finir la rue : `docs/lieux/devantures-hd.md`, « Finir la rue ».
 - **Non fait** : essais de rendu, vitest entier, temps d'image, iPhone.
 
+### T1010 : relecture à froid de T991, corrigée (30 déc.)
+
+- **Ciel par le haut des glaces** (Aubaine, Sophie-flore) : cause confirmée, `allege` ôtait le panneau posé contre le jour avec l'envers du mur ; il ne prend plus que les faces qui tournent le dos à la rue. Étame, glace plus basse, n'a pas ce panneau et ne fuyait pas ; aucune autre boutique ne passe par `allege`.
+- **Fente au-dessus des portes** : réelle, 5 mm entre le panneau et le plafond de l'embrasure, à six portes (Madeleine, Jamais, Centrale, Caramel, Aubaine, Sophie-flore) et non deux ; fermée sans un triangle.
+- **Essai `t1010`** : onze yeux sur le trottoir, tout le haut des baies des dix-huit boutiques, 6,4 s. Six échecs sur les anciens paquets, aucun ensuite. Un cas de plus pour les pyjamas d'Étame, qui échoue aussi sur l'ancien paquet.
+- **Vêtements** : bretelles, cols et ceintures suivent le buste ; manches rentrées et cintres écartés de 47 et 46 à 50 cm. 5 813, 4 098 et 5 940 triangles (5 799, 4 068, 5 920).
+- **Bascule d'Aubaine** : la simple ne montrait pas le reflet du ciel de la HD (opacité 0,42 en haut des glaces), très visible sur une pièce noire. `pres_coupe.ciel` le met dans sa photo. À 11,5 m, haut de la salle : 18, 15, 32 avant ; 51, 54, 71 après ; HD 54, 54, 65. Imposte : 13, 15, 28 ; 30, 33, 46 ; HD 41, 39, 47. Reste un peu plus bleu et plus sombre que la HD ; aucun essai ne garde cet accord, seulement les photos.
+- **Contrôles** : tsc, `docs.mjs`, 438 essais ciblés sur 26 fichiers. **Non fait** : essais de rendu, vitest entier, temps d'image, iPhone.
+
 ### T991, relecture de T971 (30 déc.)
 
 - **Fil rouge des haies** (Le Week-end, Village Madeleine) : cause confirmée, l'image repartait du bord de sa tuile au sixième pas ; reprise à l'envers et en retrait du bord. Même pose avant et après : le fil a disparu, les feuilles sont les mêmes. L'essai ajouté à `t971` échoue sur les anciens paquets des deux boutiques. La haie de Café Madeleine passe par la même fonction, sans reprise.
