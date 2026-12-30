@@ -2061,3 +2061,11 @@ Ses mots : garder ce qui demande beaucoup de travail, faire tout de suite ce qui
 | B618 | T294: truck's baked ground shadow is its old box; awning and sign cast none | Déjà réglée (T1021, 30 déc.) : calculé : l'ombre de l'auvent et de l'enseigne tombe déjà dans celle du camion |
 | B617 | T294: `vcMetal` ties gloss to metalness: dark paint cannot shine; a glossy non-metal class | Fermée sans suite (T1021, 30 déc.) : aucun objet actuel n'a besoin d'un sombre brillant |
 | B283 | After T111: the loggia glass mask (1024 × 512) could be stored at half width (about −1.4 MB of GPU memory) if soft glass edges on the pavilions hold up close; each pavilion flank repeats one bay variant three times. | Fermée sans suite (T1021, 30 déc.) : petits-bois de 3 pixels dans le masque, ils baveraient |
+| B792 | MONTER shows for half a second when sprinting past a car (T433) | Faite (T1026, 30 déc.) : MONTER est caché pendant le sprint près d'une voiture |
+| B773 | File 1 stays away while a car is left in the corner exit: another way back | Fermée sans suite (T1026, 30 déc.) : la file ne manque que tant qu'une voiture bloque vraiment la sortie ; un autre point apparaîtrait à vue |
+| B780 | T410: passers-by walk through the crêpe queue | Faite (T1026, 30 déc.) : les passants contournent la file du camion à crêpes |
+| B771 | Walkers cross a scuffling pair | Faite (T1026, 30 déc.) : les passants contournent une bagarre à deux |
+| B770 | No strike or hug on a kick scooter rider (`meBody.lock`, T413) | Faite (T1026, 30 déc.) : le joueur en trottinette peut être frappé, plaqué ou étreint ; un coup l'en fait descendre |
+| B697 | T353 : suiveur collé à son meneur (< 0,3 m) jusqu'à 20 s ; empreintes à refaire | Faite (T1026, 30 déc.) : collage au meneur : 22 s au pire avant, 4,6 s maintenant |
+| B690 | T350: zone passers-by given loop 4 (`vie-zones.ts`) keep one frozen image beyond 14 m: give them a turn of talk | Fermée sans suite (T1026, 30 déc.) : au loin ils se tiennent comme tout passant à l'attente |
+| B784 | T412: zone strollers only use the seats of those seated at load (28, 8), other chairs stay empty; no walker spawns near the Madeleine, so the same sitters return in a long session | Fermée sans suite (T1026, 30 déc.) : choix de T412 ; des chaises vides ne gênent pas |

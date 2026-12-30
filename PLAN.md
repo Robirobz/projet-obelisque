@@ -152,26 +152,18 @@ Closed rows, each with its reason: "Backlog clos" in `PLAN-archive.md`.
 | B375 | Public-repo guard (T157): file contents of old commits read for `origin/main` only, not other branches. Detail: `PLAN-archive.md` |
 | B378 | Carried things in a hug or a hold (T158): they fade out for both people instead of being avoided; make the partner's hands land on the backpack (the hug's trunk template of `calin.ts` grown by the bag) so the bag can stay |
 | B379 | Patterns and carried things on the ten fallback profiles (T158: pack bodies only; without the pack nobody has a pattern or an object, nor the player his jersey) |
-| B627 | T316: reserve passers-by of a zone and seated people who saw a blow do not step away | later |
-| B690 | T350: zone passers-by given loop 4 (`vie-zones.ts`) keep one frozen image beyond 14 m: give them a turn of talk |
-| B691 | T350: listeners turn only the head, never step or turn the body to the new speaker |
-| B697 | T353 : suiveur collé à son meneur (< 0,3 m) jusqu'à 20 s ; empreintes à refaire |
-| B771 | Walkers cross a scuffling pair | later |
-| B770 | No strike or hug on a kick scooter rider (`meBody.lock`, T413) | later |
+| B627 | T316: reserve passers-by of a zone and seated people who saw a blow do not step away. Regardée le 30 déc. (T1026) : demande une mémoire par passant et un comportement pour se lever |
+| B691 | T350: listeners turn only the head, never step or turn the body to the new speaker. Regardée le 30 déc. (T1026) : un cap à part ferait sauter les mains : travail de pose à juger à l'œil |
 | B772 | T194: hide the rue Royale lane end from the crossing and the last 45 m of the street too (deeper cross street: move the separators, extend the area) | todo |
-| B773 | File 1 stays away while a car is left in the corner exit: another way back | todo |
-| B780 | T410: passers-by walk through the crêpe queue | later |
 | B702 | Leaf bits in the sky; rue Royale planes (blind gables done, T438) | later |
-| B784 | T412: zone strollers only use the seats of those seated at load (28, 8), other chairs stay empty; no walker spawns near the Madeleine, so the same sitters return in a long session | later |
-| B786 | Rue du Havre is asked for only once the gate of rue Tronchet is out of sight: up to 7 s of wait at its barrier | todo |
-| B792 | MONTER shows for half a second when sprinting past a car (T433) | later |
+| B786 | Rue du Havre is asked for only once the gate of rue Tronchet is out of sight: up to 7 s of wait at its barrier. Regardée le 30 déc. (T1026) : avancer le Havre impose de céder Tronchet plus tôt ou de dépasser la mémoire |
 | B380 | After T159: flat pediment tympana: try a relief in a small texture, no new draw call. Detail: `PLAN-archive.md` |
 | B541 | `camion-porte.test.ts` takes 40 s, fails under load: shorten or split its runs, do not raise the limit (full text: `PLAN-archive.md`) |
 | B574 | T260: rue Royale: frame time on its fullest views and a night look not done: ask the owner. Detail: `PLAN-archive.md` |
 | B575 | Rue Royale: windows in relief north of the crossing (trees done, T271) |
 | B819 | (T510) Christmas with the people pack not measured (400k triangles); hatched rink snow bank; grey stadium side walls; biathlon knock-down while aiming not handled | todo |
 | B900 | (T570) Shops left out: Café Grenat, rue Auber, works at s 110–165 | todo |
-| B908 | (T575) Sit on the six `Salon` seats | todo |
+| B908 | (T575) Sit on the six `Salon` seats. Regardée le 30 déc. (T1026) : paquet des Champs à regénérer, chaque pose à juger |
 | B901 | `caches.py` for the full packs that lack a `caches.txt` (eight have one) | todo |
 | B923 | (T715) `fayette` first box must turn 31° from `opera`'s gate; Le Peletier photos missing | todo |
 | B898 | (T569) `brouillon.py`: shop on a wall under 7 m opens a hole (`vides` stale), fixed for `commerces_est` only | todo |
