@@ -10684,6 +10684,19 @@ Trois personnages dont seule la bulle se lisait (relecture de `docs/personnages-
 - Essai `t934` : 8 sur 8 ; les 8 échouent sur les paquets de v28. Celui qui compare les clartés demande numpy : il ne tourne pas sur GitHub.
 - Non fait : essais de rendu, temps d'image, vitest entier, iPhone.
 
+## T826 : `orfevres` – `notredame`, raccord (i), géométrie et budgets (30 décembre)
+
+`notredame` v10 en jeu, `orfevres` v10 (v9 : la livraison T824) ; détail et budgets dans `docs/details-orfevres.md` et `docs/details-notredame.md`. Nouveau : `monument_loin.py` (`style.monuments_loin`), `style.clarte_porte`. Ôté : la silhouette de Notre-Dame de `palais_cite.py` et ses deux aides. Bâtir `notredame`, `orfevres`, puis recommencer jusqu'à octets stables.
+
+Défauts vus sur les planches et corrigés : relief de la préfecture resté devant le quai (vue absente du `repli`) ; pavillons d'angle coupés par la ligne ; marche de clarté du sol à la porte (140 contre 168, sur 255 ; 139 contre 142 après) ; vue de la rive gauche laissée allumée sur la vraie, un nom mal écrit dans `remplace` que `npm run raccord` ne signalait pas. `t826-raccord` compare donc `remplace` et `repli` aux noms des paquets, dans les deux sens.
+
+Parapet : `chez_voisin` ôtait celui d'`orfevres` dès x 2265, `notredame` ne commence qu'à la ligne, donc 4,6 m sans mur (vu par `t423-rues`) ; `partage[].garde` le rend. Le `socle` de 55 cm qui le remplaçait est ôté de `fleuve.py` ; `assise` ferme le dessous du parapet, où trois poses dos au quai voyaient le vide par l'ouverture de la caméra. `notables.json` de `notredame` : 49 défauts à l'entrée en jeu, corrigés (rang 3 pour ce qui ne se voit pas, pièces nommées) ; restent à faire Jean-Paul II et Goldoni.
+
+Vu sur la dernière planche : le relief est du pavillon d'angle de la préfecture (`orfevres`) perçait la façade que `notredame` dessine au même plan ; cette face est ôtée d'`orfevres`, et `t826-raccord` compte zéro triangle devant elle (43 avant).
+
+Fusion de `6b02d704` : niveau serveur 19, barrière en `enfant: 1`. Sur la carte, l'arrivée de `notredame` faisait changer « Place du Louvre » de côté sous un doigt qui tremble (`carte.test`) : « Quai des Orfèvres » déplacé de 10 m sur le quai.
+
+B1386 : cinq bancs du parvis remis ; `t826-arbres` exige leur place, leur siège et leur devant libre. Non lancés : suites de rendu, vitest entier, temps d'image, iPhone.
 ## T824 : `arts` – `pontneuf`, raccord (iii), porte, chaussée et docs (30 décembre)
 
 - **Restes de barrière (B1396)** : `chez_voisin.oter` ôte aussi, dans un maillage `-mobilier`, ce qui est entre 2 cm et 0,6 m, sauf dans l'aire du lieu lui-même. Sans cette exception, un banc à (1501,8 ; -73,2), dans les deux aires, perdait son dessin et gardait son solide (deux règles de `lieu.mjs` en défaut). 140 triangles de meuble partis, dont ceux d'une même barrière à la porte de `galerie` (x 1104). Les paquets de `pontneuf`, `orfevres` et `notredame` ont aussi 30 à 56 triangles bas de meuble dans l'aire d'un voisin (compte fait sans l'exception) : non rebâtis, à regarder à leur prochaine version.

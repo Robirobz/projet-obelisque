@@ -350,7 +350,7 @@
    "x": 2420,
    "y": -400,
    "rang": 1,
-   "etat": "à faire",
+   "etat": "fait",
    "traits": [
     "deux tours carrées de pierre claire, 69 m",
     "rose ouest entre elles",
@@ -359,8 +359,9 @@
    "sources": [
     "Panoramax 528d6a17"
    ],
-   "tache": "T825",
-   "cout": "décor lointain, à partager avec le lieu notredame"
+   "tache": "T826",
+   "cout": "décor lointain, à partager avec le lieu notredame",
+   "piece": "tools/lieux/commun/monument_loin.py poser"
   }
  ]
 }

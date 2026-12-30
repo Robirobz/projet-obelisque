@@ -26,6 +26,7 @@ import siege_banque as SB
 import caches as CA
 import raccord_lazare as RZ
 import raccord as RA
+import monument_loin as MO
 import voisin as VS
 import raccord_loin as RL
 import sol_lieu as SL
@@ -669,9 +670,10 @@ class Brouillon:
             SR.lisser_enrobe(Fe, ch)
             if self.profil: self.profil.user(Fe, ch)
         if 'accord' in self.st: self.accorder(Fe, ch, util & ~pave, self.st['accord'], (Fe.x - self.s['x']) * self.s['nx'] + (Fe.y - self.s['y']) * self.s['ny'] - 7)      # T789
-        if isinstance(self.st.get('repli'), dict) and 'clarte' in self.st['repli']:      # T651 : à la ligne où le sol change de paquet, la clarté de celui du parent ; la sienne 30 m plus loin
-            d = Fe.y - self.st['repli']['ligne'] if 'ligne' in self.st['repli'] else (Fe.x - self.s['x']) * self.s['nx'] + (Fe.y - self.s['y']) * self.s['ny'] - 7
-            self.accorder(Fe, ch, util, self.st['repli'], d)
+        rp = self.st.get('clarte_porte') or self.st.get('repli')                       # T826, `style.clarte_porte` : les mêmes `clarte` et `clarte_trottoir`, pour une porte sans `style.repli`
+        if isinstance(rp, dict) and 'clarte' in rp:      # T651 : à la ligne où le sol change de paquet, la clarté de celui du parent ; la sienne 30 m plus loin
+            d = Fe.y - rp['ligne'] if 'ligne' in rp else (Fe.x - self.s['x']) * self.s['nx'] + (Fe.y - self.s['y']) * self.s['ny'] - 7
+            self.accorder(Fe, ch, util, rp, d)
         if 'paves_vers' in self.st:                                               # T824 : le pavé continue chez l'enfant : le sien en prend la clarté et la couleur, peu à peu, jusqu'à la ligne où le sol change de paquet
             q = self.st['paves_vers']; X, Y = self.rl.jeu(Fe.x, Fe.y) if self.rl else (Fe.x, Fe.y); f = np.clip(1 - ((q['x'] - X) * q['nx'] + (q['y'] - Y) * q['ny']) / q['long'], 0, 1); f = (f * f * (3 - 2 * f) * (pave & util))[..., None]
             g = Fe.rgb @ np.array([0.299, 0.587, 0.114]); Fe.rgb += (q['clarte'] * (g[..., None] + q['couleur'] * (Fe.rgb - g[..., None])) - Fe.rgb) * f
@@ -1220,6 +1222,7 @@ class Brouillon:
         if 'limite' in self.st: mailles = LM.partager(self.st['limite'], mailles, copies, self.solides, lambda: ReliefRenvoi(self.O, (1, 1, 1), FC.RENVOI, 0.4), *([self.rl.jeu] if self.rl else []))      # T625 : ce qui est chez le parent, dans la vue de retour
         if 'vue' in self.st.get('limite', {}): LM.vue(self, self.st['limite'], mailles, copies, textures, mats)      # T789 : ce que l'autre dessine vraiment
         for l in [self.st['partage']] if isinstance(self.st.get('partage'), dict) else self.st.get('partage', []): mailles = PQ.partager(l, mailles)      # T822 : la rive du parent, dans la vue de retour ; T824 : celle de l'enfant aussi
+        for q in self.st.get('monuments_loin', []): MO.poser(q, mailles)      # T826
         for v in self.st.get('arbres_voisin', []): copies.append(VL.arbres_loin(v['nom'], 'arbres-pres', v['pre'] + '-arbres', v['boite']))      # T824
         if 'sol_tenu' in self.st: mailles, a = STN.tenir(self.nom, self.st['sol_tenu'], self.st['fleuve']['rives'], mailles); mats += a      # T822 : le sol qui reste quand le parapet s'ouvre
         if 'parent' in self.fiche['catalogue']: VS.elaguer(nom, mailles); mailles = [e for e in mailles if e['m'].tri()]
@@ -1241,7 +1244,7 @@ class Brouillon:
             j = self.rl.jeu; aire = [self.rl.boite(b) for b in aire]; trottoirs = [[[round(v, 2) for v in j(*q)] for q in t] for t in trottoirs]; self.solides = [self.rl.solide(s) for s in self.solides]
             vie['garees'] = [[*(round(v, 2) for v in j(x, y)), round(h + self.rl.a, 4), *q] for x, y, h, *q in vie['garees']]; vie['mobilier'] = [[g, *(round(v, 2) for v in j(x, y)), round(h + self.rl.a, 2), *q] for g, x, y, h, *q in vie['mobilier']]
             vie['velos'] = [[*(round(v, 2) for v in j(x, y)), round(h + self.rl.a, 2)] for x, y, h in vie['velos']]
-        if 'chez_voisin' in self.st: mailles, self.solides = CV.oter(self.st['chez_voisin'], mailles, self.solides, aire, self.fiche['catalogue'].get('parent'))      # T821
+        if 'chez_voisin' in self.st: mailles, self.solides = CV.oter(self.st['chez_voisin'], mailles, self.solides, aire, self.fiche['catalogue'].get('parent'), [p['garde'] for p in (self.st['partage'] if isinstance(self.st.get('partage'), list) else []) if 'garde' in p])      # T821
         self.catalogue(aire)
         comptes = {'jeu': self.jeu, 'rangees': len(self.rangs), 'arbres': len(self.troncs), 'mobilier': len(self.mobilier), 'solides': len(self.solides), 'passages': len(self.passages)}
         return {'aire': aire, 'solides': self.solides, 'trottoirs': trottoirs}, vie, mailles, textures, mats, comptes, copies

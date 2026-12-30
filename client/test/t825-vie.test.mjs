@@ -15,7 +15,9 @@ const autour = (x, y, r) => chaises.filter(c => Math.hypot(c.x - x, c.y - y) < r
 
 describe('orfevres, les arbres et la vie', () => {
   it('deux jeunes platanes du relevé devant L’Annexe, petits, et plus aucun platane de l’ancien modèle', () => {
-    expect(paquet.inst.some(i => i.modele === 'platane')).toBe(false); expect(arbres.length).toBeGreaterThanOrEqual(100);
+    expect(paquet.inst.some(i => i.modele === 'platane')).toBe(false); expect(arbres.length).toBeGreaterThanOrEqual(90);
+    // T826 : quatorze arbres du parvis, à l'est de la ligne commune, sont maintenant à `notredame` seul
+    expect(arbres.filter(a => a.x > 2270)).toEqual([]);
     for (const [x, y] of [[2133, -256.5], [2131.9, -264.3]]) { const a = arbres.find(a => Math.hypot(a.x - x, a.y - y) < 0.1); expect(a, `${x} ${y}`).toBeDefined(); expect(a.e).toBeLessThan(0.8); expect(libre(a.x, a.y)).toBe(false); }
   });
   it('trois silhouettes et des tailles variées, tous inclinés, aucun houppier à hauteur de tête', () => {
