@@ -879,3 +879,10 @@ En ligne depuis la PR #322 (29 déc.). Relue à froid après la fusion : rien à
 | B1129 | Devanture simple : pas de parallaxe de biais (affiches sur la glace : faites, T758) | si l'échange se voit encore |
 
 Défauts vus sur les photos : marchandises lisses, un peu jouet ; ardoise « PAINS » en double chez Paulo, une suspension cache son titre ; lettres en relief d'Edenne dédoublées vues de biais ; drapeau de Théma, sac en simple et panier en HD ; voisins restés simples plus pauvres à côté. Paulo du boulevard Malesherbes : pas de terrasse et store qui ne tourne pas au coin, contrairement à la vraie boutique ; marchandise basse dans la vitrine ; un réverbère passe devant l'enseigne vue de face ; même mur de pain que les Paulo ; mur de droite nu.
+
+## Petits restes (rue Tronchet)
+
+- B1381 : (T931) `tronchet`: doubled wood faces at the doors of the first six HD shops, to check
+- B1444 : (T962) `tronchet`: `clair` for the older wood fascias
+- B1324 : (T901) One-pixel hole, top corner of the simple Saint Jamais, Centrale, Croizel (`tronchet`)
+- B1382 : (T934) Thin N in EDENNE and LAND&DONKEYS (HD): `francs='N'`
