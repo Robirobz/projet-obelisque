@@ -10297,3 +10297,14 @@ Paquet rebâti avec les 18 fichiers de `numeros/` (27 devantures sur 36 clefs). 
 - Trois pièges : le tirage de l'orientation suit la place du tronc, un arbre glissé de 0,3 m peut présenter ses plans de feuilles par la tranche (platane sud 43,9 : décalage changé) ; un toit d'abri à 2,4 m coupe la caméra du piéton (`camera-coupe` à 40,8 pour mille, 39,8 à 2,72 m) ; les clefs de `LAMPES` sont arrondies à la façon de Python.
 - Essai `client/test/t921-arbres-capucines.test.mjs` : cinq de ses six cas échouent sur la v6 (`T921_PAQUET`).
 - Non faits : tests de rendu, temps d'image, vitest entier (GitHub), iPhone.
+## T931 : rue Tronchet en HD, lot 3 : Kuiten, Cosy, Village Madeleine (30 déc.)
+
+- Recettes `kuiten`, `cosy`, `village` (`tools/lieux/tronchet/pres.py`). Kuiten 4 758 triangles, 94 404 octets ; Cosy 5 863, 146 472 ; Village 5 999, 189 628. Les six paquets HD déjà en ligne ne changent pas.
+- `tronchet` v28 : 1 808 568 octets (1 826 932 sans photos), 53 318 triangles, 23,831 Mio de textures, 39 appels, photos à 42,0 texels/m.
+- Vus et corrigés en jeu : store long resté noir dans la simple, dessous olive des bandeaux de pierre, fente au pied, jour bleu d'un texel en haut des joues. Détail : `devantures-hd.md`, « Rue Tronchet ».
+- La densité de toute la rue était tombée à 37,5 : `serrer` (`annexe.py`) recompresse sans perte et rend les 42,0. Ce lot a pris environ 46 Ko de la marge, il en reste 18 : le lot suivant ne tient pas à 42 texels/m.
+- Autres lieux rejoués de force avec le code commun : maillages et images identiques.
+- `t901` : la fenêtre des faces du devant passe de 0,02 à 0,015 m pour voir les jambages de pierre (plus de faces contrôlées). `t931` : bornes, garnitures, vitrines distinctes, rayures, chaises, joues des neuf adresses.
+- La liste complète des essais a trouvé quatre défauts que `t900`, `t901` et `t931` ne voyaient pas : bouts de joints ouverts (`b1108`, Kuiten et Cosy), un éclat de soleil hors borne sur la pointe d'une suspension (`t743`, Kuiten), arrêt sans rien de dessiné devant Cosy (contrôle du lieu) ; réparés dans les boutiques. `t758` photographiait encore la HD depuis 2 m : il prend le recul de l'outil.
+- Vu en photo de biais, par aucun essai : pierre et acier dans le même plan autour des portes de Kuiten et Cosy (triangles sombres) ; réparé, et tenu par `t931`.
+- Non fait : essais de rendu, temps d'image, vitest entier, iPhone.
