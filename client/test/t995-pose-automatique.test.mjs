@@ -1,8 +1,6 @@
 // T995 (docs/lieux/devantures-hd.md, « Pose automatique ») : l'intérieur du métier posé tout seul derrière une devanture simple. Les faites à la main et les intérieurs à part
 // ne bougent jamais, le lieu garde sa feuille et ses photos, et le paquet reste léger.
-import { execFileSync, spawnSync } from 'node:child_process';
 import fs from 'node:fs';
-import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import { nomPaquet, paquetMetier, paquetPres, ZONES } from '@shared/zones';
 import { deBase64, decompresser, lirePaquet } from '../src/zones/paquet';
@@ -105,29 +103,5 @@ describe('T995 : pose automatique des intérieurs', () => {
   it('deux boutiques posées du même métier ne portent pas la même garniture', async () => {
     const vues = new Map(); for (const [nom, z, p] of CAS) { const q = await lire(paquetPres(z.nom, p)), g = `${p.metier} ${q.pieces.map(e => e[0]).sort()}`; expect(vues.get(g), nom).toBeUndefined(); vues.set(g, nom); }
   });
-  const python = spawnSync('python3', ['-c', 'import numpy, PIL']).status === 0, DEPOT = fileURLToPath(new URL('../..', import.meta.url));
-  it.skipIf(!python)('l\'outil refuse une boutique faite à la main, à part ou sans métier prêt, et n\'écrit rien', () => {
-    const f = new URL('../../tools/lieux/tronchet/fiche.json', import.meta.url), avant = fs.readFileSync(f, 'utf8');
-    const s = execFileSync('python3', ['-c', `
-import sys, json; sys.path[:0] = ['tools/lieux/commun', 'tools/map']
-import pres_auto as PA, fiches
-ecrits = []; fiches.ecrire = lambda f, t: ecrits.append(t)
-def essai(cles):
-    try: PA.poser('tronchet', cles); return 'pose'
-    except SystemExit as e: return str(e)
-r = {c: essai([c]) for c in ('temple', 'colonnade', 'filacier', 'bout-ferme2', 'nulle-part')}; r['ecrits'] = len(ecrits)
-vrai = [p for p in fiches.fiches()['tronchet']['paquet']['pres'] if not p.get('auto')]
-v = PA.releve('tronchet'); r['mains'] = sum(1 for c in v if PA.prise(v[c], vrai)); r['vraies'] = len(vrai)
-PA.poser('tronchet'); apres = json.loads(ecrits[-1])['paquet']['pres']; r['gardees'] = [p for p in apres if not p.get('auto')] == vrai
-r['ajoutees'] = [c for c in (p['cle'] for p in apres if p.get('auto')) if PA.prise(v[c], vrai)]
-r['part'] = 'ok'
-r['croise'] = {c: PA.croisee('mathurins', v[c]) for c in ('marionnette', 'pierrot')}; r['chez'] = [c for c in r['croise'] if PA.croisee('tronchet', v[c])]      # la même boutique d'angle, relevée depuis l'autre rue
-PA.retirer('tronchet', 'cafelin'); r['ote'] = [p['cle'] for p in apres if p not in json.loads(ecrits[-1])['paquet']['pres']]
-q = json.loads(ecrits[-1]); a = next(p for p in q['paquet']['pres'] if p.get('auto')); a['aPart'] = {'demande': 'essai', 'date': '2026-12-30'}
-try: fiches.verifier_pres({'tronchet': q}); r['part'] = 'accepté'
-except SystemExit: pass
-print('\\n' + json.dumps(r))`], { cwd: DEPOT, encoding: 'utf8' }), r = JSON.parse(s.trim().split('\n').pop());
-    expect(r.temple).toMatch(/faite à la main \(village\)/); expect(r.colonnade).toMatch(/faite à la main/); expect(r.filacier).toMatch(/aucun métier prêt/); expect(r['bout-ferme2']).toMatch(/rue voisine/); expect(r['nulle-part']).toMatch(/inconnue/);
-    expect(r).toMatchObject({ ecrits: 0, gardees: true, ajoutees: [], part: 'ok', croise: { marionnette: 'marionnette, tronchet', pierrot: 'pierrot, tronchet' }, chez: [], ote: ['cafelin'] }); expect(r.mains).toBe(r.vraies); expect(fs.readFileSync(f, 'utf8')).toBe(avant);
-  }, 180000);
+  // le refus de l'outil Python est dans garnitures-metiers.test.mjs
 });
