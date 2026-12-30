@@ -10986,7 +10986,7 @@ Huit points de relecture repris d'un coup ; décisions et budget dans `docs/deta
 - **`brouillon.py`** : `limite` est une liste (main), `partage` un objet ou une liste (la chaîne), une entrée sans `ligne` est ignorée (`opera`).
 - **Paquets rebâtis** (`arts` v13, `pontneuf` v11, `orfevres` v12, `notredame` v10) : identiques à l'octet, aucune version montée.
 - **Correction d'`orfevres` (v12, 70e38daa)** fusionnée ensuite. À la porte de `pontneuf`, aucune façade n'est dessinée deux fois ; entre `orfevres` et `notredame`, si, et déjà avec la v11 : B1471.
-- **Page** : 4 892 604 octets contre 4 891 950 pour `main` (6d661f025).
+- **Page** : 4 894 267 octets contre 4 893 613 pour `main` (7092061e).
 - **Niveau 21** : `main` (7092061e, Grands Boulevards, T924) a pris 20 pendant les contrôles ; `pontneuf`, `orfevres` et `notredame` montent à 21, essais compris (un serveur de niveau 20 les garde fermés).
 - **Ancien B1398 en double** : la bascule de « Place Vendôme » sur la carte rejoint B1005 (B1470, pris un moment, est à `opera` sur `main`).
 - **Seconde fusion** (`main` à 6d661f025, devantures de la rue du Havre ; `notredame` v11 de f5da22a78) : sans conflit. Les quatre lieux rebâtis (`--tours`) : `arts` v13, `pontneuf` v11 et `notredame` v11 identiques à l'octet ; `orfevres` passe en v13 (1 190 228 octets, 1 190 308 en v12), car il cuit une copie lointaine de `notredame`, passé en v11 : 30 triangles de `loin-notredame-volumes` et un potelet près de (2271,5 ; -353,8) en moins, rien d'autre. `havre`, `pepiniere` et `amsterdam` non rebâtis avec le code commun de la chaîne (relevés absents de la machine).
