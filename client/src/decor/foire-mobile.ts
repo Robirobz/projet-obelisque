@@ -36,7 +36,7 @@ export function nacelleGeo(grain = 1): Moule {
   // volant central, montants cintrés, dais
   t.fin(() => { t.en(ACIER, CHROME).tube([[0, h, 0], [0, h + 0.62, 0]], 0.03, 5); t.tour([0, h + 0.62, 0], [[0.2, 0], [0.235, 0.02], [0.2, 0.04], [0, 0.03]], 10); }); for (const x of [-1, 1]) for (const z of [-1, 1]) t.en(OR, DORE).tube(Array.from({ length: 4 }, (_, k): V => { const q = k / 3; return [x * (0.83 + 0.05 * Math.sin(q * Math.PI)), h + 0.84 + q * 1.14, z * (0.56 + 0.05 * Math.sin(q * Math.PI))]; }), 0.024, 4);
   const m = 16, bord = (a: number, b: number): V => { const k = Math.cos(b * Math.PI / 2), c = 1 + 0.06 * (1 - b) ** 3; return [Math.cos(a) * 1.2 * k * c, h + 1.97 + 0.44 * Math.sin(b * Math.PI / 2) ** 1.25, -Math.sin(a) * 1 * k * c]; };
-  for (let k = 0; k < m; k++) { t.en(k % 2 ? CREME : 0xffffff, k % 2 ? TOILE : TEINTEE); for (const inv of [false, true]) t.nappe((a, b) => bord((k + a) / m * TAU, b), 1, inv ? 1 : 3, { inv }); const a = bord(k / m * TAU, 0), b = bord((k + 1) / m * TAU, 0); t.sansOmbre(() => t.feston(a, b, 0.17, 1, k % 2 ? CREME : 0xffffff, 0, k % 2 ? TOILE : TEINTEE)); }
+  for (let k = 0; k < m; k++) { t.en(k % 2 ? CREME : 0xffffff, k % 2 ? TOILE : TEINTEE); for (const inv of [false, true]) t.nappe((a, b) => bord((k + a) / m * TAU, b), 1, inv ? 1 : 3, { inv }); const a = bord(k / m * TAU, 0), b = bord((k + 1) / m * TAU, 0); t.feston(a, b, 0.17, 1, k % 2 ? CREME : 0xffffff, 0, k % 2 ? TOILE : TEINTEE); }
   t.en(OR, DORE).boule([0, h + 2.44, 0], 0.07, 0.1, 0.07, 6, 4); return t;
 }
 /** Wagon : origine au plancher, avant vers +x ; `tete` : le wagon de tête et sa figure de dragon. */

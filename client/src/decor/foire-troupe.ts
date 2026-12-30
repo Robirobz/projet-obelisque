@@ -11,7 +11,7 @@ export class Troupe {
   /** Combien d'objets existent cette image (les premiers). */
   n: number;
   constructor(t: Moule, mat: THREE.Material, max: number, private seuil: number, teinte: (i: number) => number) {
-    const g = t.geo(), [, , tout, l] = g.userData.parts as number[], gl = new THREE.BufferGeometry();
+    const g = t.geo(), [, tout, l] = g.userData.parts as number[], gl = new THREE.BufferGeometry();
     // mêmes tampons de sommets, une autre part de l'index
     for (const k of Object.keys(g.attributes)) gl.setAttribute(k, g.attributes[k]); gl.setIndex(g.index); gl.setDrawRange(tout, l); g.setDrawRange(0, tout); gl.boundingBox = g.boundingBox; gl.boundingSphere = g.boundingSphere;
     this.pres = new THREE.InstancedMesh(g, mat, max); this.loin = new THREE.InstancedMesh(gl, mat, max); this.n = max; this.r = g.boundingSphere!.radius; this.c.copy(g.boundingSphere!.center);

@@ -22,6 +22,8 @@ const VUES = {
     'roue-pleine': { manege: 0, pas: 1200 }, 'roue-descente': { manege: 0, pas: 2400 },
     'autos-nord': { manege: 1, auto: [367, 141, 1.57] }, 'autos-sud-ouest': { manege: 1, auto: [367, 141, 3.93] },
     'marche-est': { x: 400, y: 134, h: 0 }, 'marche-ouest': { x: 400, y: 134, h: 3.14 },
+    // qui passe à 20 m de la foire (poteaux de l'allée à y 135) : la longer, la regarder, lui tourner le dos
+    'passe-longe': { x: 367, y: 115, h: 0 }, 'passe-face': { x: 367, y: 115, h: 1.57 }, 'passe-dos': { x: 367, y: 115, h: 4.71 },
   },
 };
 const args = process.argv.slice(2), opt = n => { const i = args.indexOf(n); return i < 0 ? null : args.splice(i, 2)[1]; };
