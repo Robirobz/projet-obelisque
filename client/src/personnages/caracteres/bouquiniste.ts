@@ -100,7 +100,7 @@ export const bouquiniste: Allure = {
     a.vetement({ large: 15, haut: 5, os: [B.spine_03, B.neck_01], coudre: col([{ y: 0.085, r: 0.068 }, { y: 0.075, r: 0.094 }, { y: 0.035, r: 0.112 }, { y: 0.0, r: 0.115 }, { y: -0.025, r: 0.095 }]), couleur: (_i, j) => j === 2 ? FRANGE : ECHARPE });
     for (const [s, long] of [[1, 0.5], [-1, 0.36]]) a.vetement({ large: 3, haut: 8, os: [B.spine_03, B.spine_01], coudre: bout(s, long), couleur: (_i, j) => j > 5 ? FRANGE : ECHARPE });
     const M = new THREE.Matrix4(), L = new THREE.Matrix4(), p = new THREE.Vector3(), d = new THREE.Vector3(), av = new THREE.Vector3(), cote = new THREE.Vector3(), Y = new THREE.Vector3(0, 1, 0), X = new THREE.Vector3(), N = new THREE.Vector3(), chute = new THREE.Vector3(), droit = new THREE.Quaternion();
-    let bas = 0, tour = 0;
+    let bas = 0, tour = 0, tombe = false;
     return (c, k, p_, dt) => {
       const t = k.os(B.head); k.place(B.head, p); L.copy(t).invert(); p.applyMatrix4(L);
       lun.poser(M.multiplyMatrices(t, L.makeRotationZ(0.45).setPosition(p.x + 0.1, p.y + 0.155, 0)));
@@ -117,8 +117,9 @@ export const bouquiniste: Allure = {
       const leve = c.geste === G.INDEX ? sm(0.2, 0.45, c.tg) : c.geste === G.DIVULGUE ? 1 - sm(1.7, 2, c.tg) : 0;
       if (leve > 0) { k.main(true, chute, d); chute.addScaledVector(d, 0.005).addScaledVector(av, 0.012); d.lerp(Y, 0.6).normalize(); doigt.poser(M.makeRotationFromQuaternion(droit.setFromUnitVectors(Y, d)).scale(X.set(1, leve, 1)).setPosition(chute)); }
       // le marque-page : tout ce qui en tombe
-      if (c.geste === G.SECOUE && c.tg > 1.7) {
-        const q = c.tg - 1.7; if (q < 0.1) chute.copy(p).addScaledVector(Y, -0.12).addScaledVector(av, 0.03);
+      const chu = tombe; tombe = c.geste === G.SECOUE && c.tg > 1.7;
+      if (tombe) {
+        const q = c.tg - 1.7; if (!chu) chute.copy(p).addScaledVector(Y, -0.12).addScaledVector(av, 0.03);
         const sol = k.place(B.foot_r, d).y - 0.075;
         // il tournoie, puis reste à plat
         signet.poser(M.makeRotationY(p_.st.h + 2 * Math.min(q, 1.1)).multiply(L.makeRotationZ(1.3 * (1 - sm(0.7, 1, q)) * Math.cos(q * 9))).setPosition(chute.x + 0.06 * Math.sin(q * 6) * Math.max(0, 1.1 - q), Math.max(sol, chute.y - 0.9 * q * q - 0.4 * q), chute.z));

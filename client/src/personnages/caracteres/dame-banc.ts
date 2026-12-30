@@ -33,14 +33,15 @@ const gestes: Record<number, GesteVise> = {
   [G.PINCE]: (p, tg, _t, v) => { mains(p, v); toutDroit(p, v); const k = sm(0.15, 0.55, tg); p[14] -= 0.07 * k; p[17] -= 0.26 * k; p[18] -= 0.75 * k * (v.z > 0 ? -1 : 1); },
   // des chaussures à la tête, par-dessus les verres
   [G.TOISE]: (p, tg, _t, v) => {
-    mainGauche(p, v); const b = sm(0.3, 0.6, tg) * (1 - sm(0.75, 1.3, tg)), a = vers(v), doigt = baissees(G.TOISE, tg);
-    if (tg < 1.65) droite(p, 0.23 + 0.12 * b, 1.64 - 0.03 * doigt - 0.09 * b, 0.11 - 0.12 * a, 0.75, 0, 0.35); else mainDroite(p, v);
-    buste(p, 0.15 * b - 0.05, 0.25 * a); tete(p, -0.05 + 0.55 * b, 0.75 * a, 0.05);
+    mainGauche(p, v); const b = sm(0.3, 0.6, tg) * (1 - sm(0.75, 1.3, tg)), a = vers(v) * 0.75, doigt = baissees(G.TOISE, tg), x = 0.18 + 0.06 * b, z = 0.11 + 0.05 * Math.max(0, a), c = Math.cos(a), n = Math.sin(a);
+    // le buste prend plus de la moitié du tour : le bras tourne avec le visage et ne le barre pas
+    if (tg < 1.65) droite(p, x * c + z * n, 1.64 - 0.03 * doigt - 0.14 * b, z * c - x * n, 0.75, 0, 0.35); else mainDroite(p, v);
+    buste(p, 0.15 * b - 0.05, 0.6 * a); tete(p, -0.05 + 0.55 * b, 0.4 * a, 0.05);
   },
   // trois petites tapes sur les lattes, puis elle vous regarde
   [G.TAPOTE]: (p, tg, _t, v) => {
     const u = tg % 2.2, tape = u < 1.1 ? Math.abs(Math.sin(u / 1.1 * Math.PI * 3)) : 0.25 * sm(1.1, 1.3, u), cote = aGauche(v) ? 1 : -1, k = 1 - sm(1.1, 1.4, u) + sm(2, 2.2, u);
-    if (aGauche(v)) { mainDroite(p, v); gauche(p, 0.12, 0.9 + 0.1 * tape, 0.47, 0.4, 0, -0.5); } else { mainGauche(p, v); droite(p, 0.12, 0.9 + 0.1 * tape, 0.47, 0.4, 0, -0.5); }
+    if (aGauche(v)) { mainDroite(p, v); gauche(p, 0, 0.92 + 0.1 * tape, 0.47, 0.4, 0, -0.5); } else { mainGauche(p, v); droite(p, 0, 0.92 + 0.1 * tape, 0.47, 0.4, 0, -0.5); }
     buste(p, 0.06, 0.12 * cote, -0.2 * cote); tete(p, -0.08 + 0.3 * k, 0.65 * cote * k + 0.75 * vers(v) * (1 - k), 0.12 * cote);
   },
   // penchée vers sa voisine de banc, la main devant la bouche : « et celui-là, alors »

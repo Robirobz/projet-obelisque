@@ -23,7 +23,7 @@ beforeAll(async () => { bc = await banc(20); await chargerPaquet(bc, true); for 
 /** La pose donnée par le jeu (allures.ts) : à la part `u` assise, reculée vers son siège ; `cas` : 1 assise, plus 2 place libre à gauche. */
 const elle = (geste: number, tg: number, u: number, gauche = true, x = 0): Partial<Pose> => {
   const q = { x, y: 0, h: 0, phase: 0, speed: 0 } as Pose; if (u > 0) poseAsseoir(q, u, -0.85, 0, SIEGE_BANC.z);
-  return { ...q, carac: BANC, geste, gesteT: tg, maintien: u > 0 ? 0 : APPUI, viseX: 4, viseY: 1, viseZ: 0.5, viseCas: (u > 0.5 ? 1 : 0) + (gauche ? 2 : 0) };
+  return { ...q, carac: BANC, geste, gesteT: tg, maintien: u > 0 ? 0 : APPUI, viseX: 4, viseY: 0, viseZ: -1, viseCas: (u > 0.5 ? 1 : 0) + (gauche ? 2 : 0) };
 };
 const lui = (geste: number, tg: number): Partial<Pose> => ({ carac: BOUQUINISTE, geste, gesteT: tg, maintien: APPUI });
 /** Os `os` après `s` secondes : devant, haut, sa droite, depuis l'aplomb du bassin. */
@@ -41,6 +41,10 @@ describe('dame du banc', () => {
   });
   it('assise, le bras du geste ne retombe pas sur la cuisse', () => {
     for (const i of DAME) { const [m, t] = apres(i, 1, k => elle(G.TOISE, k, 1), B.hand_r, B.head); expect(t[1] - m[1]).toBeLessThan(0.2); expect(Math.hypot(m[0] - t[0], m[2] - t[2])).toBeLessThan(0.4); }
+  });
+  it('visage tourné vers le passant, la main reste du côté droit de la figure, sans la barrer', () => {
+    const de = (y: number): number => { const [m, c] = apres(0, 1, k => ({ ...elle(G.TOISE, k, 1), viseZ: -y }), B.hand_r, B.neck_01); return Math.atan2(-(m[2] - c[2]), m[0] - c[0]) - 0.75 * Math.atan2(y, 4); };
+    const face = de(0); for (const y of [-4, -2, 2, 4]) expect(Math.abs(de(y) - face), `${y}`).toBeLessThan(0.15);
   });
   it('elle tapote la place libre, du bon côté, à hauteur des lattes', () => {
     for (const i of DAME) for (const g of [true, false]) {
