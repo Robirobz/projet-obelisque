@@ -64,8 +64,8 @@ Précisions du contrat, posées par le moteur :
 | Centrale d'Optique, rue Tronchet (T901) | 5 541 | 62 180, plus le métier (245 008) | 3,96 Mio, dont métier 2,43 | 3 |
 | Pierre Cuvex, rue Tronchet (T901) | 5 894 | 181 988, plus le métier (300 576) | 3,96 Mio, dont métier 2,43 | 3 |
 | Caramel, rue Tronchet (T901) | 5 328 | 135 372, plus le métier (236 440) | 3,99 Mio, dont métier 2,56 | 3 |
-| Kuiten, rue Tronchet (T931) | 4 758 | 94 404, plus le métier (370 892) | 3,84 Mio, dont métier 2,31 | 3 |
-| Cosy, rue Tronchet (T931) | 5 863 | 146 472, plus le métier (370 892) | 3,84 Mio, dont métier 2,31 | 3 |
+| Kuiten, rue Tronchet (T931, T934) | 4 758 | 94 372, plus le métier (370 892) | 3,84 Mio, dont métier 2,31 | 3 |
+| Cosy, rue Tronchet (T931, T934) | 5 845 | 146 216, plus le métier (370 892) | 3,84 Mio, dont métier 2,31 | 3 |
 | Village Madeleine, rue Tronchet (T931) | 5 999 | 189 628, plus le métier (390 904) | 3,72 Mio, dont métier 2,19 | 3 |
 
 `havre` v22 : 2 017 708 octets (v21 : 2 015 724). **Éteintes, 80 triangles de plus qu'avant** (59 867 au pire endroit, 59 787 en v21) : les murs et la toile qui passent d'une boutique à l'autre sont partagés au bord de chaque pièce. L'image éteinte est celle de `origin/main` aux cinq poses : seuls passants, voitures, ombres et personnage diffèrent, comme entre deux photos de `main`.
@@ -773,7 +773,7 @@ Bornes du banc : 6 000 triangles dont 4 500 au plus dedans, 4 Mio dont 1,4 laiss
 | Land&Donkeys | 21,8 → 11,2 | 13,5 → 12,4 | 40,4 | `amsterdam` v17 : 1 617 764 (−684), 46 680 (−32) |
 | Le Roi du Pot-au-Feu | 24,1 → 11,1 | 10,7 → 7,7 | 34,0 | `vignon` v18 : 1 640 476 (−432), 55 900 (−68) |
 | Paulo, bd Malesherbes | 11,3 → 6,5 | 12,1 → 9,4 | 37,6 | `malesherbes` v15 : 1 839 668 (−4 276), 43 524 (−13) |
-| Les neuf de la rue Tronchet (T900, T901, T931) | non mesuré | non mesuré | 42,0 | `tronchet` v28 : 1 808 568 (−18 364), 53 318 (−727) |
+| Les neuf de la rue Tronchet (T900, T901, T931) | non mesuré | non mesuré | 42,0 | `tronchet` v29 : 1 812 088 (−17 716), 53 718 (−727) |
 
 ΔE mesurés à la première livraison. Refaites depuis le lieu bâti, les six devantures donnent le même écart qu'elle, à 0,4 près au plus (mêmes poses, même cadre pour les deux, un peu plus large que celui du tableau). Textures décodées : 13 312 octets de moins (`havre`), 16 384 de moins (`malesherbes`), autant qu'avant ailleurs. Appels de la vue, devanture simple, mêmes poses au Roi du Pot-au-Feu : 14, 16, 16, 15 avant comme après. Voisins : la feuille `boutiques` est encodée une seule fois de plus que le lieu bâti, quel que soit le nombre de reprises : sur les texels que lisent les autres boutiques, 3,4 à 4,4 sur 255 d'écart moyen au canal le plus touché, 62 au pire.
 
@@ -781,7 +781,7 @@ Bornes du banc : 6 000 triangles dont 4 500 au plus dedans, 4 Mio dont 1,4 laiss
 
 **La nuit** : aucune boutique de ces lieux n'est dessinée, ni simple ni HD : tous les lieux sont fermés (`client/src/jeu/zones.ts`, `toutFermer`). Il n'y a donc pas d'échange de nuit.
 
-## Rue Tronchet (T900, T901, T931)
+## Rue Tronchet (T900, T901, T931, T934)
 
 Neuf adresses, `tools/lieux/tronchet/pres.py` : café Madeleine, Kuiten, Croizel, Saint Jamais, Centrale d'Optique, Cosy côté ouest (ombre), Cuvex, Caramel et Village Madeleine côté est (soleil) ; premières rues de leurs six métiers. Largeurs de la devanture simple (12, 8,8 et 9 m), pas celles du relevé (15, 8 et 10), sinon l'échange se voit.
 
@@ -802,6 +802,13 @@ Neuf adresses, `tools/lieux/tronchet/pres.py` : café Madeleine, Kuiten, Croizel
 - **Jour bleu en haut des joues (T931)** : photo d'un texel trop courte par arrondi quand la densité baisse. Avec `bords`, l'outil descend aussi quand l'arrondi **ajoute** un texel. L'essai `t931` regarde les neuf adresses.
 - **`serrer` (`annexe.py`, T931)** : chaque tableau du paquet compressé avec son meilleur réglage, mêmes octets une fois ouvert (l'outil le vérifie). Environ 42 Ko de moins : la rue était tombée à 37,5 texels/m, elle revient à 42,0. Seulement avec `bords`.
 - **Ce que T931 change ailleurs : rien.** `havre`, `vignon`, `malesherbes` et `amsterdam` rejoués de force : maillages et images identiques, octet pour octet.
+- **Bandeau de pierre à la clarté des piles (T934, Kuiten et Cosy)** : il cuisait dans la teinte `c-pierre`, plus sombre que la pierre taillée des piles, et l'ombre de la corniche s'étalait sur toute sa hauteur (une seule face). `taillee` lui donne la teinte des piles ; `facade_pierre` le coupe en trois hauteurs, l'ombre s'arrête à 10 cm de la corniche. Photo à 6 m, bas du bandeau de Cosy : 101, 96, 92 → 143, 132, 128 (piles 142, 132, 123).
+- **N de KUITEN (T934)** : `lettres(francs='N')` (`devanture_pres.py`) le dessine en trois pièces d'égale épaisseur ; le contour courant l'affinait en pointe. Sur demande : EDENNE et LAND&DONKEYS ont le même N maigre et ne changent pas ici (B1382).
+- **Un seul ton de pierre autour du nom, dans la simple (T934)** : `unir` lisait un texel à gauche et un autre à droite. Les deux côtés lisent maintenant le même carré, à la teinte du bord de la carte du nom.
+- **`style.flancs` (T934, fiche)** : ferme les bouts ouverts, où l'on voyait le ciel : corniche des devantures simples (`boutiques.py`, triangle bleu) et devantures peintes des maisons, en applique de 10 cm (`maisons.py`, trou à gauche de Cosy). Une face posée sur le joint et tournée **vers** la boutique est le flanc de la voisine : `couper` ne la cède plus, sinon le trou se rouvrait dès que la HD se montrait (vu en photo ; la simple seule paraissait réparée). 400 triangles pour toute la rue. Les autres lieux gardent leurs bouts ouverts jusqu'à leur prochaine reconstruction (B1383).
+- **Les vélos de v28 (T934)** : aucun effet caché de T931. v28 était la première reconstruction complète depuis la règle B1049 (`hors_rang` : 0,95 m entre un poteau et un rang de vélos), qui décale le tirage du mobilier. Vérifié en rebâtissant sans cette règle : les six places de v27, exactement ; avec elle, celles de v28. Six vélos avant et après ; gardé.
+- **Ce que T934 change ailleurs : rien.** `havre`, `vignon`, `malesherbes` et `amsterdam` rephotographiés de force avec l'ancien et le nouveau code : paquets identiques, octet pour octet.
+- **Place qui reste (T934)** : marge avant de peser plus que sans photos 17 716 octets (18 364 en v28) ; 53 718 triangles, textures et 42,0 texels/m inchangés. La suite vaut pour v28.
 - **Place qui reste (T931)** : appels 39 sur 40, textures 23,831 Mio sur 24, 53 318 triangles sur 60 000, paquet 1 808 568 sur 2 097 152. **Premier blocage : le poids des photos de la simple.** Le lieu ne doit pas peser plus que sans photos ; il reste 18 Ko, et ce lot en a pris environ 46 (marge de 20,5 Ko en v27, dépassée de 25,7 Ko avant `serrer`). À ce rythme **aucun lot de trois ne tient plus à 42 texels/m** : toute la rue perdrait en finesse, sauf octets gagnés ailleurs ou règle changée par le propriétaire (le plafond du paquet, lui, laisse 288 Ko).
 - **`TRACE_GLACE`** (`simple_pres.py`) : à monter quand le code de `bords` change, sinon l'outil répond « à jour » et ne refait rien. `TRACE` seul referait tous les lieux.
 - **`otees`** (`simple.json`) : rangées ôtées de `facade` par `bandes` (288 sur 2048). Les essais des murs (`test/lieu/raccord.mjs`, t451) les relisent pour retrouver la bonne rangée.

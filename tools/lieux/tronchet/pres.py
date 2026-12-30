@@ -63,7 +63,8 @@ def facade_pierre(A, baies, porte, Z, V, corniche, meneaux=1, imposte=2.12, bout
     for a, b in ((max(b for _, b in baies if b <= p0 + 1e-6), p0), (p1, min(a for a, _ in baies if a >= p1 - 1e-6))): gauche = b == p0; A.bloc(a, b, -0.16, 0.06, SOL - 0.02, V, 'bois', 'fg' if gauche else 'fd', 0.7); A.joue(b if gauche else a, 0.05, 0.06, SOL - 0.02, V, 'bois', 1 if gauche else -1, 0.7)
     # Côté porte, `porte` pose sa joue d'acier dans le plan de la pile, et son plafond dans celui du linteau : la pierre s'arrête à leur bord, sinon les deux clignotent en triangles sombres (T931).
     E.porte(A, p0, p1, V, 'metal', 'c-laiton', imposte=imposte, soub=0.16)
-    A.part = 'linteau'; A.pan(0, L, V, z0 + 0.02, 0.14, 'c-pierre', 0.9); [A.plat(a, b, c, 0.14, V, 'c-pierre', False, 1.2) for a, b, c in ((0, p0, -0.16), (p0, p1, 0.05), (p1, L, -0.16))]; [A.joue(x, -0.03, 0.14, V, z1, 'c-pierre', g) for x, g in ((0, -1), (L, 1))]
+    # le linteau en trois hauteurs : d'un seul pan, l'ombre de la corniche descendait jusqu'en bas et le noircissait (T934)
+    A.part = 'linteau'; [A.pan(0, L, a, b, 0.14, 'c-pierre') for a, b in ((V, z0 - 0.2), (z0 - 0.2, z0 - 0.1), (z0 - 0.1, z0 + 0.02))]; [A.plat(a, b, c, 0.14, V, 'c-pierre', False, 1.2) for a, b, c in ((0, p0, -0.16), (p0, p1, 0.05), (p1, L, -0.16))]; [A.joue(x, -0.03, 0.14, V, z1, 'c-pierre', g) for x, g in ((0, -1), (L, 1))]
     P = [(0.14, z0), (0.2, z0 + 0.012), (0.24, z0 + 0.03), (0.24, z1 - 0.01), (0.05, z1), (0.02, haut)]; A.moulure(0, L, P, 'c-pierre', fin=1.2); [A.face([(x, *P[i]) for i in (0, 2, 3)] + [(x, 0.14, z1 - 0.004)], 'c-pierre', (g, 0, 0)) for x, g in ((0, -1), (L, 1))]
     [A.face([(x, -0.03, z1), (x, 0.05, z1), (x, 0.02, haut), (x, -0.03, haut)], 'c-pierre', (g, 0, 0)) for x, g in ((0, -1), (L, 1))]
 def estrade(A, a, b, Z, mat, k=0.7):
@@ -108,9 +109,9 @@ def store(A, d1, z0, z1, h, bras, n, large, d0=0.15, bord=0.05, lampes=(), raye=
     for s in bras: b_ = sous(0.12) - 0.55; A.face([(s - 0.015, 0.1, b_), (s + 0.015, 0.1, b_), (s + 0.015, d1 - 0.04, sous(d1 - 0.04)), (s - 0.015, d1 - 0.04, sous(d1 - 0.04))], 'use', (0, 0, -1)); [A.face([(s + g * 0.015, 0.1, b_), (s + g * 0.015, d1 - 0.04, sous(d1 - 0.04)), (s + g * 0.015, d1 - 0.04, sous(d1 - 0.04) + 0.03), (s + g * 0.015, 0.1, b_ + 0.03)], 'use', (g, 0, 0)) for g in (-1, 1)]
     for s in lampes: d = d1 - 0.3; A.tour(s, d, sous(d) - 0.05, [(0.045, 0), (0.05, 0.05)], 'metal', 6); A.plat(s - 0.035, s + 0.035, d - 0.035, d + 0.035, sous(d) - 0.049, 'c-lampe', False, k=2.6)
     A.part = 'nom'; x = (A.L - large) / 2; E.affiche(A, 'nom', x, z1 - h, large, h, d1 + 0.03); A.pan(x, x + large, z1 - h, z1 - h + 0.022, d1 + 0.034, 'c-ourlet')      # l'ourlet ne s'arrête pas au nom
-def enseigne(A, cle, k, V, d=0.14):
+def enseigne(A, cle, k, V, d=0.14, francs=''):
     """Le nom en relief sur un bandeau sans store, capitales de `k` au milieu de ses 68 cm, à la largeur qu'il a sur la devanture simple."""
-    texte, _, _, genre, e, esp, *_ = ER.RUE[cle]; A.part = 'nom'; A.lettres(texte, A.L / 2, V + 0.34 - k / 2, d, k, 'c-lettre', 'c-tranche', e, esp, genre, 0.022)
+    texte, _, _, genre, e, esp, *_ = ER.RUE[cle]; A.part = 'nom'; A.lettres(texte, A.L / 2, V + 0.34 - k / 2, d, k, 'c-lettre', 'c-tranche', e, esp, genre, 0.022, francs=francs)
 def drapeau(A, cle, s, z=3.06, h=0.6):
     """L'enseigne en drapeau de la devanture simple, à lire du trottoir : panneau de tôle peint des deux côtés, sa potence de fer."""
     f, fond, c = ER.DRAPEAUX[cle]; A.part = 'drapeau'; d0, d1 = 0.24, 0.24 + h
@@ -355,20 +356,25 @@ GARNI_KUITEN = [
     ('suspension-laiton', 2.5, -1.5, 2.15), ('suspension-laiton', 1.15, -0.72, 2.15, 15), ('suspension-laiton', 3.95, -0.62, 2.15)]      # la première à 10 cm du milieu de sa glace : au milieu, l'abat-jour renvoyait le soleil droit dans l'œil (17 ; t743 arrête à 12)
 
 
+def taillee(c):
+    """La teinte claire des piles : le linteau et la corniche sont de la même pierre (T934)."""
+    r, g, b = c; return int(r * 1.13), int(g * 1.12), int(b * 1.11)
+
+
 def pierre_acier(teinte_, acier=(72, 76, 80), autre=(150, 34, 36), tissu='tresse'):
     """La palette d'une façade de pierre à châssis d'acier : 'toile' y est libre (pas de store), prise par une étoffe que le métier n'a pas."""
-    r, g, b = teinte_; return {**matieres(teinte_, autre, (int(r * 0.84), int(g * 0.84), int(b * 0.85))), 'bois': ((int(r * 1.13), int(g * 1.12), int(b * 1.11)), 'pierre', 0.16, 0.95, 0.0, 0), 'use': ((int(r * 0.84), int(g * 0.84), int(b * 0.85)), 'pierre', 0.3, 0.95, 0.0, 1), 'toile': (autre, tissu, 0.14, 0.95, 0.0, 2), 'metal': (acier, 'brosse', 0.1, 0.55, 0.3, 3)}
+    r, g, b = teinte_; return {**matieres(teinte_, autre, (int(r * 0.84), int(g * 0.84), int(b * 0.85))), 'bois': (taillee(teinte_), 'pierre', 0.16, 0.95, 0.0, 0), 'use': ((int(r * 0.84), int(g * 0.84), int(b * 0.85)), 'pierre', 0.3, 0.95, 0.0, 1), 'toile': (autre, tissu, 0.14, 0.95, 0.0, 2), 'metal': (acier, 'brosse', 0.1, 0.55, 0.3, 3)}
 
 
 def kuiten(a, b):
     """Pierre à bossages, capitales noires sur le linteau, deux glaces étroites : une maille chacune, l'écrue sur jupe rouille, la rouge sur jupe marine, et des murs de lainages pliés."""
-    A = Atelier('kuiten', a, b, pierre_acier(PIERRE_K), {'c-pierre': (*PIERRE_K, 0.95), 'c-joint': (128, 119, 104, 0.95), 'c-lettre': NOIR, 'c-tranche': (52, 48, 48), 'c-laiton': (196, 156, 88, 0.4)}, LAMPES_KUITEN, VE.AMBIANCE, VE.CHAUD, metier=VE.palette(), **LARGE)
+    A = Atelier('kuiten', a, b, pierre_acier(PIERRE_K), {'c-pierre': (*taillee(PIERRE_K), 0.95), 'c-joint': (128, 119, 104, 0.95), 'c-lettre': NOIR, 'c-tranche': (52, 48, 48), 'c-laiton': (196, 156, 88, 0.4)}, LAMPES_KUITEN, VE.AMBIANCE, VE.CHAUD, metier=VE.palette(), **LARGE)
     def papier(d, l, h):
         for i in range(9): x = l * (0.14 + 0.09 * i); [d.line([(x - l * 0.04, h * y), (x, h * (y + 0.04)), (x + l * 0.04, h * y)], fill=(150, 34, 36), width=3) for y in (0.1, 0.17, 0.24, 0.31)]
         [mot(d, l / 2, h * y, h * q, t, NOIR, 0.15) for t, y, q in (('LAINES', 0.55, 0.1), ('CACHEMIRES', 0.7, 0.07), ('MÉRINOS', 0.84, 0.07))]
     A.tuile('papier', feuille(80, 88, (244, 240, 230), papier)); E.horaires(A, encre=NOIR); E.voiles(A, fenetre=REFLET); baies, porte = ((0.34, 1.75), (3.25, 4.66)), (1.85, 3.15)
     salle(A, VE.salle, ('chemises', 'niches'), sol='chene', mur='c-sable', meuble='chene'); [estrade(A, x - 0.28 * (x < 1), y + 0.28 * (y > 4), ZK, 'chene') for x, y in baies]; teintes(A, TEINTES_KUITEN); VE.poser(A, debout(GARNI_KUITEN))
-    facade_pierre(A, baies, porte, ZK, 2.54, (3.22, 3.31)); enseigne(A, 'kujtali', 0.435, 2.54)
+    facade_pierre(A, baies, porte, ZK, 2.54, (3.22, 3.31)); enseigne(A, 'kujtali', 0.435, 2.54, francs='N')
     A.part = 'papiers'; E.affiche(A, 'papier', 2.52, 1.2, 0.36, 0.396, -0.035); E.pied(A, 0, A.L)
     return A
 
@@ -390,7 +396,7 @@ GARNI_COSY = [
 
 def cosy(a, b):
     """Pierre et grande glace à montants d'acier fins, plancher presque au trottoir ; une salle blanche et vide, cinq silhouettes longues : ivoire, gris, marine, vert, gris de flanelle."""
-    A = Atelier('cosy', a, b, pierre_acier(PIERRE_C), {'c-pierre': (*PIERRE_C, 0.95), 'c-joint': (128, 119, 104, 0.95), 'c-lettre': NOIR, 'c-tranche': (52, 48, 48), 'c-laiton': (196, 156, 88, 0.4)}, LAMPES_COSY, VE.AMBIANCE, VE.CHAUD, metier=VE.palette(), **LARGE)
+    A = Atelier('cosy', a, b, pierre_acier(PIERRE_C), {'c-pierre': (*taillee(PIERRE_C), 0.95), 'c-joint': (128, 119, 104, 0.95), 'c-lettre': NOIR, 'c-tranche': (52, 48, 48), 'c-laiton': (196, 156, 88, 0.4)}, LAMPES_COSY, VE.AMBIANCE, VE.CHAUD, metier=VE.palette(), **LARGE)
     def papier(d, l, h): d.rectangle([l * 0.05, h * 0.04, l * 0.95, h * 0.96], outline=NOIR, width=2); [mot(d, l / 2, h * y, h * q, t, NOIR, 0.13) for t, y, q in (('HIVER', 0.36, 0.12), ('MANTEAUX', 0.56, 0.07), ('ET LAINES', 0.7, 0.07))]
     A.tuile('papier', feuille(80, 88, (246, 244, 238), papier)); E.horaires(A, encre=NOIR); E.voiles(A, fenetre=REFLET); baies, porte = ((0.34, 4.55), (6.05, 10.26)), (4.65, 5.95)
     salle(A, VE.salle, (None, None, 'costumes', None, 'robes'), sol='c-sable', mur='c-laque', meuble='c-laque'); [estrade(A, x - 0.28 * (x < 1), y + 0.28 * (y > 9), ZC, 'c-gris') for x, y in baies]; teintes(A, TEINTES_COSY); VE.poser(A, debout(GARNI_COSY))

@@ -10217,6 +10217,33 @@ Depuis le socle des huit (T865), les essais qui montent la boucle avec un monde 
 - Sonde `--adresse` : rien aux trois. Essai `t900` : rouge avec le catalogue d'avant.
 - Non faits : tests de rendu, temps d'image, ΔE simple / HD, vitest entier (GitHub), iPhone.
 
+## T789, brief 2 : traversées du raccord `bourbon` → `esplanade` (29 déc.)
+
+- `client/test/t789-traversee.test.mjs` : 11 essais verts et 1 `it.fails` (défaut ci-dessous). Cassé exprès puis rétabli, chaque garde a rougi : approche coupée (9 rouges), lieux jamais libérés (3), réseau toujours bon (3), `esplanade` ouverte aux voitures (2), `proto` 17 (2), poussées hors des bacs (1), mur « corrigé » (l'`it.fails` rougit).
+- Banc : les arbres et le mobilier des paquets sont des copies, la scène d'essai doit porter `bois-arbre` et `vcFlat-efface` en instances ; `bourbon` ne se charge que depuis sa porte nord (on n'y pose pas un marcheur directement sur le quai).
+- **Défaut** (géométrie, fiche non touchée) : porte ouverte, mur invisible de 5,8 à 7,6 m à droite du milieu, arrêt à s = -0,37, par exemple (-267,5 ; -445,1) ; boîte d'entrée de l'aire `esplanade` tournée de 21,4°, porte de 27,8°. Passage droit mesuré : de d = -7,2 à +5,6 m. Corrigé dans la suite v9 d'`esplanade` : boîte tournée de 27,78°, l'essai est passé en `it`.
+- `raccord -- bourbon esplanade --sans-bati` : BON sur 12 (sans l'option, échec : relevé `esplanade` absent).
+- Non vérifié : rendu, iPhone, deux joueurs ; `regression`, `multi`, `ab`, `perf` et le vitest entier non lancés.
+
+## T789, brief 3 : voisins, niveau du serveur, documents (29 déc.)
+
+- **Défaut trouvé et corrigé** : le brief 1 avait ouvert `esplanade` au niveau 16, déjà celui de `main` sans elle ; un serveur déployé entre les deux aurait ramené le piéton sur la place (B925, `reseau.md`). `esplanade` `proto` 17, `ZONES_PROTO` 17 ; `invalides` (fermé) passe à 17 pour la règle « pas sous son parent » (`lieu.mjs` rouge à 16), 18 à son ouverture. Aucun paquet changé. Essais suivis : `t789-traversee`, `t695-niveau`.
+- **Voisins** : `lieu.mjs` OK sur `royale`, `tuileries`, `champs`, `quai`, `rivoli`, `bourbon`, `esplanade`, `invalides` ; `--raccord bourbon esplanade --sans-bati` : POSSIBLE, aucun voisin à 210 m de la porte.
+- **Essais** : 53 fichiers vitest des zones, des lieux et du relais, 598 verts ; tsc et `docs.mjs` propres.
+- **Documents** : `docs/lieux/esplanade.md` (neuf), crédits de `README.md`, `zones.md` (liste des lieux ouverts, une règle), `moteur.md`, `reseau.md`, `bourbon.md`, `details-esplanade.md`, `PLAN.md` (B1262, B1272).
+- Non lancés : suites de rendu, vitest entier. Non vérifié : iPhone, deux joueurs.
+## T789, correction groupée après la relecture à pied (30 déc.)
+
+- **1 et 2, la ville changeait à l'ouverture** : `limite.py` gagne `vue`, le lointain pris dans le vrai paquet du voisin. `bourbon` v12, `esplanade` v10 ; deux tours de construction identiques.
+- **Piège repris en route** : la dernière marche de `style.limite.sol` était passée de 2 000 à 400 m, le sud de l'esplanade perdait 27 m de bordure ; `t785-volumes` l'a vu, valeur rétablie.
+- **3, arrêt au bord de la pelouse** : aucun obstacle. Dans le jeu, sept directions depuis (-154,7 ; -920,6) passent, dont une par (-151 ; -930) ; le solide le plus proche est à 9 m. La sonde de la relecture s'arrêtait à 4,5 m de sa cible.
+- **4, trait noir** : la lisse de 84 m au bord de l'aire, peinte du côté opposé au marcheur. Retournée, un poteau tous les 4 m.
+- **5, barrière** : relevée image par image, elle se couche de 0 à -1,11 m en 1,2 s dès que `bourbon` est montré, puis n'est plus dessinée. Pas un défaut.
+- **6, grand sol pâle** : non fait.
+- **Trouvé par les contrôles** : le parapet de `bourbon` (`MUR_O`) coupait en biais le quai marchable de l'esplanade sur 60 m, sans solide porte fermée (1 105 cases traversables) ; il suit maintenant ce quai. L'aile de l'aérogare, à 6 m du marcheur, passait pour une façade lointaine ; `tenu` la donne à `bourbon-palais`.
+- `t783-decor` : l'essai B1199 du mur inventé devient la comparaison fermé/ouvert (100, 75, 56 m, deux sens) ; rouge sur les anciens paquets (3 essais).
+- Non lancés : suites de rendu, vitest entier. Non vérifié : iPhone, temps d'image, deux joueurs.
+
 ## T930 : la foire des Tuileries redessinée (29 déc.)
 
 Demande : « améliore les graphismes de la fête foraine, que ça ressemble à une vraie fête foraine et pas à un truc de pixels moche », sans toucher à la logique.
@@ -10266,4 +10293,15 @@ Demande : « améliore les graphismes de la fête foraine, que ça ressemble à 
 - `t901` : la fenêtre des faces du devant passe de 0,02 à 0,015 m pour voir les jambages de pierre (plus de faces contrôlées). `t931` : bornes, garnitures, vitrines distinctes, rayures, chaises, joues des neuf adresses.
 - La liste complète des essais a trouvé quatre défauts que `t900`, `t901` et `t931` ne voyaient pas : bouts de joints ouverts (`b1108`, Kuiten et Cosy), un éclat de soleil hors borne sur la pointe d'une suspension (`t743`, Kuiten), arrêt sans rien de dessiné devant Cosy (contrôle du lieu) ; réparés dans les boutiques. `t758` photographiait encore la HD depuis 2 m : il prend le recul de l'outil.
 - Vu en photo de biais, par aucun essai : pierre et acier dans le même plan autour des portes de Kuiten et Cosy (triangles sombres) ; réparé, et tenu par `t931`.
+- Non fait : essais de rendu, temps d'image, vitest entier, iPhone.
+
+## T934 : rue Tronchet, corrections de la relecture de T931 (30 déc.)
+
+- Bandeaux de pierre de Kuiten et Cosy à la clarté des piles, N de KUITEN à trois traits égaux, un seul ton autour du nom dans la simple, bouts des corniches et flanc du voisin de Cosy fermés (`style.flancs`). Détail : `devantures-hd.md`, « Rue Tronchet ».
+- Trouvé en relisant ses propres photos : le flanc du voisin, posé sur le joint, partait avec la devanture simple ; le trou restait donc en HD. `couper` (`pres_paquets.py`) le laisse maintenant au lieu.
+- `velos` de v28 : règle B1049, appliquée à la première reconstruction complète ; prouvé en rebâtissant avec et sans. Même nombre de vélos, un potelet de moins. Rien de restauré.
+- `tronchet` v29 : 1 812 088 octets (1 829 804 sans photos), 53 718 triangles (+400), textures 23,831 Mio et 42,0 texels/m inchangés. Kuiten v2 4 758 triangles, 94 372 octets ; Cosy v2 5 845, 146 216.
+- Annexe `tronchet-vignon` v5 : la reconstruction en retire au sort le grain d'une bande de sol (même géométrie), avec l'ancien code aussi. Fichier déjà en ligne gardé, empreinte recalculée par `fiches.empreinte`.
+- Autres lieux rephotographiés de force, ancien et nouveau code : paquets identiques.
+- Essai `t934` : 8 sur 8 ; les 8 échouent sur les paquets de v28. Celui qui compare les clartés demande numpy : il ne tourne pas sur GitHub.
 - Non fait : essais de rendu, temps d'image, vitest entier, iPhone.
