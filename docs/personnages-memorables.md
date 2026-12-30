@@ -176,7 +176,7 @@ Quatorze personnes en tout, mais **six au plus tenues à la fois** : les plus pr
 - **Obsession** : votre style. **Objet** : ses lunettes noires. **Silhouette** : tailleur, foulard, sac sur les genoux.
 - **Quand on ne fait rien** : elle suit un passant des yeux et fait non de la tête.
 - **Le jeu** : elle juge ce que vous faites et portez, jamais votre corps. Vous marchez : « Hm. » Vous courez : « On court, maintenant. » En trottinette : « À cette heure-ci ? » La batte en main : « Avec ces chaussures ? »
-- **Geste signature** : elle ôte ses lunettes et les tient à bout de bras, se penche sur vos chaussures, remonte lentement jusqu'à la tête, les remet (T933 : un doigt qui les baissait ne se voyait pas).
+- **Geste signature** : elle remonte ses lunettes sur le foulard, se penche sur vos chaussures, remonte lentement jusqu'à la tête, les rabaisse (T933 : un doigt qui les baissait ne se voyait pas ; tenues devant elle, elles avaient l'air d'une arme). Monture ivoire, deux verres noirs ; le bras reste toujours plié.
 - **Chute** : au troisième passage, elle se pousse et tapote le banc. Asseyez-vous : elle juge les autres avec vous. « Et celui-là, alors. »
 
 ### Le bouquiniste qui raconte la fin (T868) : quai, devant le Louvre
