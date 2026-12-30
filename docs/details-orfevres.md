@@ -1,6 +1,6 @@
 # Orfèvres : de la sortie du Pont Neuf au parvis (T825, en jeu depuis la v8)
 
-29 déc. 2026. Lieu `orfevres`, en jeu, parent `pontneuf`, serveur de niveau 19. Repère du jeu en mètres (obélisque, x est, y nord, tourné de 25,8°). « OSM » : OpenStreetMap ; « Ville » : données de la Ville de Paris ; « (s) » : supposé ; le reste mesuré sur ces données.
+29 déc. 2026. Lieu `orfevres`, en jeu, parent `pontneuf`, serveur de niveau 20. Repère du jeu en mètres (obélisque, x est, y nord, tourné de 25,8°). « OSM » : OpenStreetMap ; « Ville » : données de la Ville de Paris ; « (s) » : supposé ; le reste mesuré sur ces données.
 
 ## Portes (milieu de chaussée)
 - **Ouest**, quai des Orfèvres : (1850 ; -271), normale (0,8863 ; -0,4631), la même des deux côtés. Le quai commence au Pont Neuf, (1748 ; -218,6) : jusqu'à la porte, il est à `pontneuf`.

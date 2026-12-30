@@ -19,8 +19,8 @@ const est = ([x, y]) => x - (2280.2 + (y + 60) * (2280.2 - 2265.9) / (480 - 60))
 const vues = (z, pre) => z.paquet.mailles.map(m => m.nom).filter(n => n.startsWith(pre));
 
 describe('raccord orfevres – notredame (T826)', () => {
-  it('une porte de normale unitaire, enfant d\'`orfevres`, au niveau 19', () => {
-    expect([q.parent, q.proto, q.x, q.y]).toEqual(['orfevres', 19, 2270, -360.4]); expect(Math.hypot(q.nx, q.ny)).toBeCloseTo(1, 6);
+  it('une porte de normale unitaire, enfant d\'`orfevres`, au niveau 20', () => {
+    expect([q.parent, q.proto, q.x, q.y]).toEqual(['orfevres', 20, 2270, -360.4]); expect(Math.hypot(q.nx, q.ny)).toBeCloseTo(1, 6);
   });
   it('la barrière se dresse 1,2 m après la porte, en travers du quai', () => {
     const p = maille(O, 'porte-notredame').att.position.a, U = [], V = [];
@@ -60,6 +60,14 @@ describe('raccord orfevres – notredame : traversées', () => {
     finally { vi.stubGlobal('fetch', reseau); }
     for (const vers of ['notredame', 'orfevres']) { const t = await aller(vers, pied); expect(t.arrive, `vers ${vers}, arrêt ${t.fin.map(Math.round)}`).toBe(true); }
     for (const v of [8, 14]) { const t = await aller('notredame', { v }); expect(t.arrive, `voiture, ${v} m/s`).toBe(false); expect(u(t) + ecartV({}) + rayonV({})).toBeLessThan(0.5); expect(u(t)).toBeGreaterThan(-8); }
+  }, 240_000);
+  it('un serveur de niveau 19 laisse `notredame` fermé ; au niveau 20, il s\'ouvre', async () => {
+    for (const niveau of [19, 20]) {
+      const t = await aller('notredame', { ...pied, niveau }); H.niveau = Infinity;
+      expect(t.arrive, `niveau ${niveau}, arrêt ${t.fin.map(Math.round)}`).toBe(niveau >= 20);
+      // au niveau 19, on reste à la porte, même si les données du lieu sont déjà là
+      if (niveau < 20) expect(Math.abs(u(t))).toBeLessThan(8);
+    }
   }, 240_000);
   it('devant les bornes, la voiture a la place de faire demi-tour', async () => {
     for (const w of [3, 5]) { const t = await passer({ nom: 'notredame', vers: 'notredame', chaine: chaine('orfevres'), points: [[-40, 0], [-22, -4], [-14, -5], [-9, 0], [-14, 4], [-22, 3], [-40, 1]].map(k => [...k, w]), v: w }); expect([t.arrive, t.chocs], `${w} m/s, arrêt ${t.fin.map(Math.round)}`).toEqual([true, []]); }
