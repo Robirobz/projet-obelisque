@@ -67,12 +67,12 @@ One row per street being built, kept by its own branch (owner, 28 Dec). Read eve
 | rue:colonnade (Colonnade, place du Louvre) | `claude/brave-brown-jrwdkw` | en jeu (v11) | `carree` → `colonnade` (1464,6 ; 53,19) n (0,99305 ; 0,11771), à pied ; `colonnade`, sud vers `pontneuf` (1549,1 ; -36,4) n (0,118 ; -0,993) | `carree` |
 | rue:pontneuf (quai du Louvre, Pont Neuf, Vert-Galant, place Dauphine) | `claude/brave-brown-jrwdkw` | en jeu (v11) | `pontneuf` → `orfevres` (1850 ; -271) n (0,886 ; -0,463) | `arts` |
 | rue:capucines | `claude/peaceful-carson-rl6lf8` | raccordé (T924) | `garnier` → `capucines` (507 ; 893), n (0,76 ; 0,65), voitures | `garnier` |
-| rue:montmartre | `claude/peaceful-carson-rl6lf8` | façades faites | `capucines` → `montmartre` (783 ; 1126), n (0,76 ; 0,65), voitures |  |
-| rue:poissonniere | `claude/peaceful-carson-rl6lf8` | brouillon | `montmartre` → `poissonniere` (1109 ; 1291), n (0,977 ; 0,211) |  |
-| rue:bonnenouvelle | `claude/peaceful-carson-rl6lf8` | brouillon | `poissonniere` → `bonnenouvelle` (1466 ; 1366), n (0,979 ; 0,203) |  |
-| rue:saintdenis | `claude/peaceful-carson-rl6lf8` | brouillon | `bonnenouvelle` → `saintdenis` (1797 ; 1416,5), n (0,996 ; 0,091) |  |
-| rue:saintmartin | `claude/peaceful-carson-rl6lf8` | brouillon | `saintdenis` → `saintmartin` (2128,6 ; 1458), n (0,993 ; 0,121) |  |
-| rue:republique | `claude/peaceful-carson-rl6lf8` | brouillon | `saintmartin` → `republique` (2550 ; 1553,5), n (0,977 ; 0,215) |  |
+| rue:montmartre | `claude/peaceful-carson-rl6lf8` | raccordé (T941 à T944), relu, corrigé (T945) | `capucines` → `montmartre` (783 ; 1126), n (0,76 ; 0,65), voitures | `capucines` |
+| rue:poissonniere | `claude/peaceful-carson-rl6lf8` | brouillon, en pause (propriétaire, 30 déc.) | `montmartre` → `poissonniere` (1109 ; 1291), n (0,977 ; 0,211) |  |
+| rue:bonnenouvelle | `claude/peaceful-carson-rl6lf8` | brouillon, en pause (propriétaire, 30 déc.) | `poissonniere` → `bonnenouvelle` (1466 ; 1366), n (0,979 ; 0,203) |  |
+| rue:saintdenis | `claude/peaceful-carson-rl6lf8` | brouillon, en pause (propriétaire, 30 déc.) | `bonnenouvelle` → `saintdenis` (1797 ; 1416,5), n (0,996 ; 0,091) |  |
+| rue:saintmartin | `claude/peaceful-carson-rl6lf8` | brouillon, en pause (propriétaire, 30 déc.) | `saintdenis` → `saintmartin` (2128,6 ; 1458), n (0,993 ; 0,121) |  |
+| rue:republique | `claude/peaceful-carson-rl6lf8` | brouillon, en pause (propriétaire, 30 déc.) | `saintmartin` → `republique` (2550 ; 1553,5), n (0,977 ; 0,215) |  |
 
 ## Backlog (not ordered, not started)
 

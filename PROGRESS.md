@@ -10983,6 +10983,51 @@ Ex-T776 (numéro pris sur `main` entre-temps). Résultat, budgets et limites : `
 - **Contrôles** : tsc ; 584 essais ciblés sur 56 fichiers ; `check --lieu tronchet` (487 essais). Essais neufs mis en échec : sept par un paquet reconstruit sans montre géante, bracelets, deux caleçons, `a_lombre` ni `drapeau` ; deux par le paquet d'avant `devant` et les lampes. Les autres (plafonds, copies, tables, porte, densité) n'ont pas été mis en échec. Photos de face et à 45° des deux côtés à 3, 6 et 12 m, simple et HD, sur la version finale.
 - **Non fait** : essais de rendu, vitest entier, iPhone. Le dessous de la toile est un peu plus brun et l'appui des glaces plus gris dans la simple (défauts déjà connus). Drapeaux et terrasses des autres lieux non regardés : B1452.
 
+## T939 : arbres et vie de `montmartre` (paquet v7, 30 déc.)
+
+- 21 troncs décalés, trottoirs de la rue de Marivaux rebouchés, huit terrasses à vraies chaises, abris, kiosques, colonnes, bancs, réverbères ; ciel du 2 bd Haussmann fermé (B1430). Choix, coûts et limites : `docs/details-montmartre.md`, « Arbres et vie ».
+- Fausse piste : « kiosque sans place » au 41 des Italiens venait de la chaussée qui débordait sur le trottoir, pas du kiosque.
+- `boutiques_capucines` ne s'importe que dans `meubler_rue` : en tête de module, il chargeait les numéros du lieu voisin et `t873` rougissait.
+- Vingt-quatre mêmes vues avant et après regardées (rendu logiciel). Aucune suite de rendu ; vitest entier, temps d'image et iPhone non vérifiés.
+
+## T941 : raccord de `montmartre` (v8) avec `capucines` (v11), géométrie et budgets (30 déc.)
+
+- Détail : `docs/details-montmartre.md` et `docs/details-capucines.md`, « Raccord ». Clefs neuves `repli.sol_garde` et `voisin.sol_sans` : `docs/lieux/fiche.md`.
+- Fausse piste : la coupe du sol de l'enfant (`repli.sol[1]` = -2) tombe à y +2, l'axe est retourné. Des boîtes arrêtées à -2 laissaient une bande de ciel de 4 m en travers de la rue de Marivaux.
+- Mêmes vues sur le commit de départ : le mur proche qui manque rue de Marivaux y manquait déjà.
+- Essais suivis, sans tolérance élargie : `t828` contrôle l'égout de 28 m dans `montmartre`, qui dessine désormais cet immeuble, et 27,5 m dans `capucines` ; `t921` et `t939` retirent du relevé les arbres à moins de 20 m de la porte (consigne du brief).
+- Étapes de chantier (`t550-conduite`) : `montmartre` 1 130, `capucines` 1 735. `camera-coupe` : 39,1 et 27,4 pour mille (`capucines`, `montmartre`).
+- Raccord bon sur 18 (un avis, redan en (766,5 ; 1138,4)) ; au pire 119 appels et 260 770 triangles.
+- Aucune suite de rendu ; vitest entier, temps d'image et iPhone non vérifiés.
+
+## T943 : voisins, catalogue et documents de `montmartre` (30 déc.)
+
+- Catalogue : `montmartre` était déjà hors de `HORS_JEU` depuis T941 (42 lieux ouverts) ; rien à changer dans `shared/`. README (42 lieux, direction nord, crédits OSM, Ville de Paris et IGN, photos), `zones.md`, `docs/lieux/montmartre.md` (nouveau), `capucines.md`, `grands-boulevards.md`, `details-montmartre.md`.
+- Voisins : plus rien, dans les lieux en jeu, ne dit `montmartre` fermé ; `poissonniere` (hors jeu) garde son nom de carte « Boulevard Montmartre ».
+- **Défaut trouvé, non corrigé** (B1479) : `t423-rues` rouge sur `capucines` v11, 88 points sans sol sur 1 167 poses, de (780 ; 1062,6) à (771 ; 1086,6), caps 135 à 270 ; vert sur 7092061ea (avant T941), mesuré dans un arbre de travail à part. C'est la bande où `voisin.sol_sans` ôte le sol du parent. Correction : fiche et paquet, hors de ce brief.
+- B1243 et B1244 : introuvables (documents, plans, branches distantes) ; B1246 désigne les trottoirs du pont de `bourbon` (T788) : non ajouté. B1248, B1218 et B1430 étaient déjà notés faits.
+- Non faits : tests de rendu, temps d'image, vitest entier (GitHub), iPhone, `relais*` (`ws` absent).
+
+## T944 : sol et façades de la rue de Marivaux, `montmartre` v9 et `capucines` v12 (30 déc.)
+
+- **B1479, sol** : `voisin.sol_sans` ôtait le sol de `capucines` jusqu'à y −40 du repère de la porte, alors que le dessin de `montmartre` commence à son `cadre`, y −35 : 5 m vides. Limite commune ramenée à y −25 (`sol_sans` et `repli.sol_garde`), sous l'immeuble plein. `t423-rues` : 88 points sans sol sur 1 167 poses avant, vert après, essai et seuils inchangés.
+- **B1475, façades** : l'aire finissait aux bornes (y ≈ 1090) ; la caméra en sortait, et `dehors()` (`client/src/decor/devant.ts`) ouvre alors tout ce qui est devant le joueur. Moteur non touché : boîte d'aire de 5,5 m de plus, `sans_fermeture`, et `bornes_liees` (`brouillon.py`, nouveau) qui garde l'arrêt du joueur.
+- **Essai** : `t944-marivaux` (le joueur ne passe pas les bornes ; dos aux bornes, caméra dans l'aire et façades entières). Sur la v8 (`T944_PAQUET=…-v8.txt`), le second échoue : 9 010 défauts sur 735 poses. Il écarte les poses à moins d'un mètre d'une façade : la caméra lui rentre dedans et elle s'ouvre, comme dans tout le jeu.
+- **Coût** (contrôle du lieu, avant puis après) : `montmartre` 47 950 → 47 988 triangles, 1 691 320 → 1 691 180 octets, 31 appels, `camera-coupe` 27,4 ‰ ; `capucines` 52 587 → 52 598, 1 864 056 → 1 864 164 octets, 33 appels, 39,1 ‰. Page du jeu : seuls deux catalogues changent, taille non mesurée.
+- **Contrôles** : `raccord` `capucines montmartre --images` et `garnier capucines --sans-bati` à 0 ; liste ciblée, 392 essais verts. Vues regardées : trois rue de Marivaux, deux rue de côté.
+- Non faits : suites de rendu, temps d'image, vitest entier (GitHub), iPhone, `relais*` (`ws` absent).
+## T945 : relecture de `montmartre` corrigée, v10 et `capucines` v13 (30 déc.)
+
+- **Bouts de rue (points 1 et 4)** : ni `bornes_liees` ni les murs effacés au bord de l'image ; l'aire finissait à la clôture, la caméra en sortait et `dehors()` ouvrait les façades (comme T944). `Brouillon.recul` prolonge l'aire de 5,5 m derrière chaque clôture et remplit la bande d'un solide de 0,9 m, sans quoi `marche-poches` compte 624,8 m² de poches. `t945-bouts` : huit bouts verts, huit échecs avec la v9.
+- **`t423`** : 5 poses sans sol restaient au nord du bd Haussmann, au bord ouest de la feuille ; `cadre` de -75 à -79 et `sols_plus` au-delà. Vert.
+- **`velos`** : engin de (1059,9 ; 1225,69) retiré (`sans_velos`) ; fichier entier vert, l'échec suivant en découlait.
+- **Bout est** : `commun/prolonge.py`. Des platanes en copies coûtaient 11 000 triangles et entraient dans la vue lointaine de `capucines` ; remplacés par des cartes légères et des troncs à deux faces. `t715` refusait ces murs dans l'aire de `poissonniere` et, au fond, de `bonnenouvelle` : longueur ramenée à 355 m et triangles rangés sous `poissonniere/voisin` (`prolonge.ceder`, mécanisme de T854), sans exception ajoutée.
+- **Notables** : 36 rue Saint-Marc et galerie des Panoramas ont leur ligne. `notables.py` écrit « immeuble de bureaux » pour une banque ou un assureur, donc la relance ne remet pas de vrai nom.
+- **Bancs** : trois ; `t939` attend maintenant cinq bancs au lieu de deux, toujours à l'unité près. Un banc mal placé supprimait un réverbère ou n'avait pas le devant libre : places choisies pour l'éviter.
+- **Coût, avant puis après** : `montmartre` 47 988 → 49 747 triangles, 1 691 180 → 1 728 568 octets, 31 → 32 appels, 22,1 → 22,5 Mio, `camera-coupe` 27,4 → 27,3 ‰ ; `capucines` 52 598 → 52 604 triangles, 1 864 164 → 1 863 948 octets.
+- **Pas corrigé** : (871 ; 1270) cap 131 (B1500), Favart et poteau (B1499). Les vues d'après des bouts de rue sont prises à quelques mètres de celles de la relecture, là où le joueur tient.
+- **Non faits** : suites de rendu, temps d'image, vitest entier, iPhone, `relais*`.
+
 ## T825 : `orfevres` v12, correction après relecture (30 décembre)
 
 Huit points de relecture repris d'un coup ; décisions et budget dans `docs/details-orfevres.md`, « Correction après relecture ». Les fonds sont des `masses` et des `rangees` de `style.fleuve`, coupés par `style.partage` (`repli` et `loin-notredame`), sans matière nouvelle. L'essai de la terrasse pousse le marcheur 4 s à 31 caps depuis cinq points et refuse moins de 2,5 m parcourus : 103 arrêts sur 155 dans la v11, aucun dans la v12. `README.md` cite désormais `orfevres` et `notredame`. Non fait : suites de rendu, mesure du temps par image, iPhone.
