@@ -173,6 +173,10 @@ import json, sys
 sys.path[:0] = [sys.argv[1] + '/commun', sys.argv[1] + '/../map']
 from unittest.mock import MagicMock
 import numeros.dauphine_019 as N
+chasses, serif = [], N.serif
+def note(p, x0, x1, z, h, texte, c, esp=0.07, *a):
+    chasses.append([texte, (x1 - x0) / h / (sum(N.SERIF[q][0] for q in texte) + esp * (len(texte) - 1))]); serif(p, x0, x1, z, h, texte, c, esp, *a)
+N.serif = note
 images, r = N.images(), {}
 for cle, store in (('dauphine-27', 'dauphine019-store2'), ('dauphine-28', 'dauphine019-store1')):
     F = MagicMock(); F.R.uv.return_value = (0, 1, 0, 1); F.jour = (0, 1); F.q.side_effect = lambda s, d, z: (s, d, z)
@@ -183,9 +187,15 @@ for cle, store in (('dauphine-27', 'dauphine019-store2'), ('dauphine-28', 'dauph
     lunes = [(c.args[1], c.kwargs['uv']) for c in F.E._verser.call_args_list]
     r[cle] = dict(n=len(m), s=(a, b), z=(z0, z1), px=(l / (b - a), h / (z1 - z0)), uv=m[0].args[6:], lunes=lunes,
                   tri=2 * (F.mur.call_count + F.plat.call_count + F.joue.call_count + F.E._verser.call_count), loin=cle in N.LOIN)
-print(json.dumps(r))`;
-const lancer = () => lu(python(code, outils));
+print(json.dumps(dict(r=r, chasses=chasses)))`;
+let sortie;
+const tout = () => (sortie ??= lu(python(code, outils))), lancer = () => tout().r;
 
+  it('aucun nom n’est écrasé : chaque ligne garde au moins 80 % de sa chasse normale', () => {
+    const { chasses } = tout();
+    expect(new Set(chasses.map(q => q[0]))).toEqual(new Set(['LE CAVEAU DU PALAIS', 'RESTAURANT - CAFE']));
+    for (const [texte, k] of chasses) { expect(k, texte).toBeGreaterThan(0.8); expect(k, texte).toBeLessThan(1.05); }
+  });
   it('chaque store porte son nom à l’endroit, sans étirement, à 80 texels par mètre au moins', () => {
     for (const { n, s, z, px, uv, loin } of Object.values(lancer())) {
       expect(loin).toBe(true);
@@ -236,9 +246,7 @@ def contraste(a):\n    from PIL import Image\n    im = Image.fromarray(a)
     return q(0.995) - q(0.005)
 print(json.dumps({k: [contraste(v[0] if isinstance(v, tuple) else v), len(re.findall("'%s'" % k, src))] for k, v in I.items()}))`);
     for (const [k, [c, n]] of Object.entries(r)) { expect(k).toMatch(/^pontneuf013-/); expect(n, `${k} déclarée et posée`).toBeGreaterThan(1); }
-    for (const k of ['arc', 'porte', 'cafe', 'petite']) expect(r[`pontneuf013-${k}`][0], k).toBeGreaterThan(80);
-    // lettres gris pâle sur la toile claire, comme sur la photo : le seuil est plus bas, le nom reste peint
-    expect(r['pontneuf013-bedos'][0], 'bedos').toBeGreaterThan(40);
+    for (const k of ['arc', 'porte', 'cafe', 'petite', 'bedos']) expect(r[`pontneuf013-${k}`][0], k).toBeGreaterThan(80);
   });
 });
 
@@ -372,6 +380,39 @@ print(json.dumps(r))`;
       // La guérite du café dépasse du tronçon de 0,72 m au plus.
       expect(a).toBeGreaterThanOrEqual(10 - 0.7); expect(b).toBeLessThanOrEqual(10 + l + 0.75); expect(z0).toBeGreaterThan(1.9);
       expect(w / (b - a)).toBeGreaterThan(80); expect((w / (b - a)) / (h / (z1 - z0))).toBeCloseTo(1, 1);
+    }
+  });
+});
+
+// T825 : Stratto et Le Soleil d'or (`numeros/palais_015.py`) : chaque inscription à l'endroit, dans la travée, non étirée et nette ; chaque clef a sa forme au loin.
+describe.skipIf(!present)('les devantures de Stratto et du Soleil d\'or (T825)', () => {
+const code = `
+import json, math, sys
+sys.path[:0] = [sys.argv[1] + '/commun', sys.argv[1] + '/../map']
+from unittest.mock import MagicMock
+import numeros.palais_015 as N
+images, r = N.images(), dict(loin=sorted(N.LOIN) == sorted(N.FACADES), plaques={})
+for cle in N.FACADES:
+    s0 = 0.83 if cle == 'marche-1' else 10.0
+    F = MagicMock(); F.L = s0 + 4.3; F.q = lambda s, d, z: (s, d, z); F.R.uv.side_effect = lambda n, u0, u1, v0, v1: (u0, u1, v0, v1)
+    N.FACADES[cle](F, s0, s0 + 3.2, 3.45)
+    for n, v in zip(F.R.uv.call_args_list, F.E._verser.call_args_list):
+        nom, P, uv = n.args[0][10:], v.args[1], v.kwargs['uv']
+        if nom in ('stratto', 'service', 'nom', 'aperitivo', 'angle', 'quai', 'pizze', 'pasta'):
+            h, w = images['palais015-' + nom][0].shape[:2]
+            r['plaques'][nom] = dict(s=[P[0][0], P[1][0]], z=[P[0][2], P[3][2]], uv=uv, travee=[s0, s0 + 3.2, F.L], texels=[w / math.dist(P[0], P[1]), h / math.dist(P[0], P[3])])
+print(json.dumps(r))`;
+
+  it('les huit inscriptions se lisent à l\'endroit, sur leur devanture, nettes (80 texels par mètre) et sans étirement', () => {
+    const { loin, plaques } = lu(python(code, outils));
+    expect(loin).toBe(true);
+    expect(Object.keys(plaques).sort()).toEqual(['angle', 'aperitivo', 'nom', 'pasta', 'pizze', 'quai', 'service', 'stratto']);
+    for (const [nom, { s, z, uv, travee: [s0, s1, L], texels: [h, v] }] of Object.entries(plaques)) {
+      expect(s[1], nom).toBeGreaterThan(s[0]); expect(z[1], nom).toBeGreaterThan(z[0]);
+      expect(uv[1][0], nom).toBeGreaterThan(uv[0][0]); expect(uv[3][1], nom).toBeGreaterThan(uv[0][1]);
+      // Le nom du quai court sur les deux travées ; les autres restent sur la leur, à l'auvent près.
+      expect(s[0], nom).toBeGreaterThanOrEqual(nom === 'quai' ? 0 : s0 - 0.8); expect(s[1], nom).toBeLessThanOrEqual(nom === 'quai' ? s0 + 8.6 : Math.max(s1 + 0.8, L));
+      expect(Math.min(h, v), nom).toBeGreaterThanOrEqual(80); expect(h / v, nom).toBeGreaterThan(0.8); expect(h / v, nom).toBeLessThan(1.25);
     }
   });
 });
