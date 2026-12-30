@@ -47,6 +47,8 @@ One command runs the checks and prints a short summary with each step's time (lo
 
 **`--lieu <nom> [<nom>…]` (T364; several names since T506, `lieu/noms.mjs`):** the loop while building a place (its control, the zone tests, tsc, docs; under a minute, no browser). The filter `<nom>.` also takes the tests named after the place, so for `louvre` and `carrousel` their basins (`t1084-`, `b1091-`): kept, because moving an edge there can trap a player, and the whole command still takes 46 s for each (measured alone on 4 cores, 29 Dec). The whole vitest runs on GitHub only (owner, 27 Dec: it ran three times per task, 10 to 20 minutes each); `--fast` stays for a failure to reproduce.
 
+**`npm run apercu -- <place> <number file>` (T1040; `apercu.mjs`, `apercu/`, `tools/lieux/apercu.py`):** draws one shop front on the built pack without building the place, and prints its weight and the `t553` rules for that number alone. Nothing of it enters the page or the pack. Use, limits: `docs/lieux/devantures.md`, « L'aperçu ». `t1040-apercu.test.mjs` tests its rules on small hand-made meshes (no Python, no browser).
+
 **`npm run raccord -- <parent> <child>` (T720b; `raccord.mjs`, logic in `lieu/passage.mjs`):** builds and judges the join of two neighbouring places, one line per check; no browser without `--images`. Use it instead of writing join scripts: `docs/lieux/controle.md`, "Raccord".
 
 **Default since 27 Dec (owner): tsc, `docs.mjs` and the tests of what changed; the whole vitest (`--fast`) on GitHub only.** Everything below that opens a browser is a rendering test and runs only after the owner's yes (`CLAUDE.md` §7), except the mini-measurement of a big visual overhaul (30 Dec: `performance.md`, "Measuring frame time").

@@ -72,6 +72,7 @@ if (!O['sans-image']) {
   const planche = O.planche || O.photo.length > 0 || O.avant.length > 0, avant = O.avant.length ? O.avant.map(ou) : planche ? (await envoyer({ ...demande, sortie: nom + '-avant' })).images : [], r = await envoyer({ ...demande, greffe, sortie: nom });
   if (planche) { const photos = O.photo.map(ou), colonnes = [...(photos.length ? ['photo'] : []), O.avant.length ? 'avant' : `avant (paquet bâti ${R.paquet})`, 'aperçu']; await envoyer({ planche: { colonnes, lignes: r.images.map((f, i) => [...(photos.length ? [photos[i] ?? null] : []), avant[i] ?? null, f]), sortie: nom + '-planche.jpg' } }); }
   r.images.forEach((f, i) => console.log(`image ${f}  (--vue ${vues[i].join(',')})`)); if (planche) console.log(`planche ${nom}-planche.jpg`);
+  if (r.manque.length) console.log(`non montré par l'aperçu : ${r.manque.join(', ')}`);
   if (r.erreurs.length) { casse = true; console.log('ERREUR de la page : ' + r.erreurs.join(' ; ')); }
 }
 console.log(`${fautes.length + regle.length ? `${fautes.length + regle.length} à corriger${fautes.length ? ' ; poids : ' + fautes.join(', ') : ''}` : 'rien à corriger'} ; ${((Date.now() - t0) / 1000).toFixed(1)} s`);

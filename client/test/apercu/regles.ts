@@ -34,7 +34,7 @@ function ancienne(nom: string, b: Boite, c: P3): boolean {
 /** Le polygone gardé d'un côté d'un plan : `f` positif reste. */
 function trancher(P: number[][], f: (q: number[]) => number): [number[][], number[][]] {
   const de: number[][] = [], hors: number[][] = [];
-  P.forEach((a, i) => { const b = P[(i + 1) % P.length], u = f(a), v = f(b); (u >= 0 ? de : hors).push(a); if (u * v < 0) { const m = a.map((q, k) => q + (b[k] - q) * u / (u - v)); de.push(m); hors.push(m); } });
+  P.forEach((a, i) => { const b = P[(i + 1) % P.length], u = f(a), v = f(b); if (u >= 0) de.push(a); if (u <= 0) hors.push(a); if (u * v < 0) { const m = a.map((q, k) => q + (b[k] - q) * u / (u - v)); de.push(m); hors.push(m); } });
   return [de, hors];
 }
 export interface Prepare { att: MailleZone['att']; idx: MailleZone['idx']; otes: number }
@@ -155,7 +155,7 @@ export function poids(r: Releve, L: Poids, sortis: number): { lignes: string[]; 
     if (n.texture > maxX) fautes.push(`${cle} : ${mio(n.texture - maxX)} Mio de texture de trop`);
   }
   const apres = L.tri - sortis + tri; lignes.push(`Lieu ${r.lieu}, paquet bâti ${r.paquet} : ${mil(L.tri)} triangles au pire sur ${mil(PLAFONDS.lieu.tri)} ; avec ce numéro environ ${mil(apres)}, reste ${mil(PLAFONDS.lieu.tri - apres)}`);
-  lignes.push(`  reste ${mil(r.octetsMax - L.octets)} octets et ${mio(PLAFONDS.lieu.texture - L.texture)} Mio de texture au paquet bâti ; ce numéro, face à la devanture de série : ${dO < 0 ? '−' : '+'}${mil(Math.abs(dO))} octets et ${dT < 0 ? '−' : '+'}${mio(Math.abs(dT))} Mio (approché)`);
+  lignes.push(`  reste ${mil(r.octetsMax - L.octets)} octets et ${mio(PLAFONDS.lieu.texture - L.texture)} Mio de texture au paquet bâti ; ce numéro, face à la devanture de série : ${dO < 0 ? '−' : '+'}${mil(Math.abs(dO))} octets et ${dT < 0 ? '−' : '+'}${mio(Math.abs(dT))} Mio (à 8 ko près : le mur et les voisines changent aussi)`);
   if (apres > PLAFONDS.lieu.tri) fautes.push(`lieu : ${mil(apres - PLAFONDS.lieu.tri)} triangles de trop au pire endroit`);
   return { lignes, fautes };
 }
