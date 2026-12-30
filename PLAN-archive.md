@@ -12,6 +12,8 @@ dans nos T20 (coup de pied), T19 (riposte), T16 (détails) et T17 (conduite au j
 Dans le texte des rangées `-main`, les numéros sont ceux de `main` d'avant la fusion.
 
 ## Done (one line per merged task, newest first)
+- 30 déc. : T1053, corrections de relecture de T995 (`tronchet` v36) ; relue, défauts restants repris par T1056.
+- 30 déc. : T995, intérieurs automatiques : quatorze boutiques rue Tronchet, posées par `pres_auto.py`. Restent B1478 et les boutiques sans métier.
 - 30 déc. : T1055 (Colonnade ; ferme B1482), devant la Colonnade du Louvre, `carree` et `louvre` ne se dessinent plus que par ce que montre le porche, à image égale. Mesures : `PROGRESS.md`, « T1055 (Colonnade) ». Non vérifiés : iPhone, `regression`, `multi`, `perf`.
 - 30 déc. : T1054 (mesure de fluidité), temps par image d'`arts` à `notredame` contre des lieux jugés fluides, rien de corrigé. Suite : T1055 (Colonnade).
 - 30 déc. : T824, T825, T826 (PR 394), `pontneuf`, `orfevres` et `notredame`, du Pont Neuf à Notre-Dame. Reste : B1464, T993 (façades en double), iPhone.
@@ -2137,3 +2139,8 @@ Ses mots : garder ce qui demande beaucoup de travail, faire tout de suite ce qui
 | T825 | `orfevres`: quai des Orfèvres, Palais, Sainte-Chapelle | done | builder | v13, niveau 21, corrigée après relecture ; raccords faits ; reste façades en double (T993), iPhone ; fluidité : comme T824 |
 | T826 | `notredame` | done | builder | v11, niveau 21, bouts ouverts, raccord (i) fait ; 59 349 triangles, au-dessus des 95 % visés (57 000), sous la règle de 60 000 ; reste commerces, raccord (ii), façades en double (T993), iPhone ; fluidité : comme T824 |
 | T824 | `pontneuf`: Pont Neuf, place Dauphine | done | builder | v11, niveau 21, corrigé ; reste B1464, iPhone : `lieux/pontneuf.md` ; fluidité (`arts` et `colonnade` aussi) mesurée après la fusion de la PR 394, un défaut donne une PR dédiée (propriétaire, 30 déc.) |
+| B1487 | (T1048) boucle sans fin du mur du fond, `metier_boulangerie.py` | Faite (fermée par T1056, 30 déc.) : garde dans les sept métiers, essai `t1050` |
+| B1489 | (T1049) `entiers` incomplet, murs voisins, `finchley`, `KeyError`, `royale` | Faite (fermée par T1056, 30 déc.), essai `t1056` |
+| B1494 | (T1052) `vignon`, `malesherbes` : `pres_coupe.entiers` à compléter | Faite (fermée par T1056, 30 déc.) : règle générale, rien à écrire dans les fiches |
+| B1512 | (T1048) mur d'un voisin dans la vitrine, `parche`, `azur`, `pasta` | Faite (fermée par T1056, 30 déc.) : ôté, ou boutique refusée (`parche`) |
+| B1497 | (T1053) coin de Marionneau ouvert sur la salle, vu de la rue des Mathurins ; Café Bouton | Faite (fermée par T1056, 30 déc.) : `garder` dans les fiches de `mathurins` et `vignon` |

@@ -11363,3 +11363,17 @@ Ferme B1482. Règle et raisons : `docs/lieux/moteur.md`, « What a façade with 
 - **Pièces poussées** : `pres_auto` écarte ce qui étincelle au soleil, jusqu'à 24 cm, sans regarder la voisine ; la vitrine à crudités entrait dans la broche. Métal et eau rendus plus mats (inox 0,3 à 0,5 de rugosité).
 - **Essai à blanc** : une copie jetable du dépôt, rues Vignon et Malesherbes ; `pres_coupe.entiers` doit nommer TOUTES les mailles `-boutiques-` et `-mobilier`, sinon le fond des boutiques simples reste devant la salle. À `poste`, un mur brun reste même ainsi (B1493).
 - **Pas fait** : rien vu sur un iPhone, aucun essai de rendu.
+
+## T1056 : pose automatique, murs voisins et relecture de T1053 (30 décembre ; d'abord numérotée autrement)
+
+- **Murs et décor cachés, règle générale.** `intrus` regarde la salle **et** l'ouverture entre les piles, dans tous les lieux, mailles de `entiers` comprises. `regle_de` ajoute à la règle du lieu ses mailles `<lieu>-boutiques…` et `<lieu>-mobilier…` : fini l'oubli de `vignon` et de `malesherbes`. Un voisin sans HD s'ouvre aussi (`ouvrir_lieu`).
+- **Un triangle n'a qu'une rangée** (`m['coupes']`) : un mur déjà rangé pour une troisième rue ne peut pas l'être pour celle-ci. La boutique est alors refusée avec ce motif, ou laissée de côté par `batir` si cela ne se voit qu'après la coupe ; une boutique déjà livrée arrête l'outil.
+- **`percer`** situait une face déjà taillée par ses trois premiers sommets : il restait des éclats (`parche`, dans `augustin`). Il lit maintenant tout l'éventail.
+- **Angle aigu** : `fond_libre` mesure, contre les aires de jeu de tous les lieux, la profondeur avant l'autre rue. `finchley` 1,2 m, refusée. La salle moins profonde demandée n'est pas faite : aucune façade relevée n'y gagnait.
+- **Relecture de T1053** : le pied de mur de Colombine et Arlequin est ôté (la baie se mesure depuis 1 cm du sol, seuil 0,001 m²) ; le châssis dépasse de 9 mm derrière le bandeau tel que livré (0,1 à 0,9 mm avant, à cause de l'arrondi au 1/128 m) ; une patte de bois de 2 cm ferme la fente derrière chaque pile. `t995` : deux rouges sur les paquets d'avant, 36 verts après.
+- **Refus d'une boutique neuve** : plus de `KeyError`, elle est laissée de côté et la rue continue. **`royale`** : `relever` appelle le constructeur de `zones.py` et dit quel relevé OSM manque ; essayé avec un faux relevé seulement, le vrai n'est pas téléchargeable d'ici.
+- **Boucles sans fin** : garde posée dans `metier_bijoux.py`, le seul qui restait ; `franc` retiré des deux garnitures (1 320 appels rejoués, 64 décalés d'au plus 0,01 mm, tous à l'épicerie). Sans la garde du café, `t1050` ne finit pas.
+- **Lanterne de papier (T1052)** : papier chaud (`c-mie`), plus clair au niveau de l'ampoule, au lieu d'un blanc brûlé. Même nombre de triangles ; aucune adresse ne la porte encore.
+- **À blanc, dans une copie, avant la fusion des quatre métiers nouveaux** : `vignon` 62 posables, `malesherbes` 33, `mathurins` 20, `pepiniere` 29 : après la coupe, plus aucun mur ni décor dans une salle, sauf `parche` et `pmidorel`, refusées. APRES_FUSION
+- **Temps** (machine partagée) : rue Tronchet, 14 boutiques en 36 s, métiers 10 s, coupe du lieu et des voisins avec photos 5 min 37 s ; sonde à blanc d'une rue entière, 191 s (`vignon`) et 222 s (`malesherbes`).
+- **Non faits** : essais de rendu, temps d'image, vitest entier, iPhone.

@@ -54,6 +54,39 @@ describe.skipIf(!python)('T1056 : murs voisins, angles, pieds de mur', () => {
     expect(r.vignon.finchley).toMatch(/sort de l'immeuble dans la rue d'à côté : 1\.\d m de fond/); expect(r.fond[0]).toBeLessThan(1); expect(r.fond[1]).toBeLessThan(2); expect(r.fond[2]).toBe(3); expect(r.augustin.vieverte ?? '').not.toMatch(/trop large/);
     for (const [l, c] of [['vignon', 'faubourgs'], ['vignon', 'azur'], ['malesherbes', 'meve'], ['malesherbes', 'mroddys'], ['pepiniere', 'psentiment']]) expect(r[l][c] ?? null, c).toBeNull();
   }, 120000);
+  it('une boutique neuve refusée, ou qu\'un mur traverse encore, est laissée de côté : la rue continue ; déjà livrée, l\'outil s\'arrête', () => {
+    const r = lancer(`
+import pres_paquets as PP
+vues = PA.releve('vignon'); f = fiches.LIEUX + '/vignon/fiche.json'; texte = open(f).read(); poses = lambda: [p['cle'] for p in json.load(open(f))['paquet']['pres'] if p.get('auto')]
+def essai(cles, livrees=()):
+    F = json.loads(texte); F['paquet']['pres'] = [p for p in F['paquet'].get('pres', []) if not p.get('auto')] + [PA.entree(c, PA.ranger(vues[c])[0], vues[c], 0) for c in cles]; json.dump(F, open(f, 'w'))
+    chemin = lambda c: PA.paquet_de('vignon', next(p for p in json.load(open(f))['paquet']['pres'] if p['cle'] == c)); fichiers = {c: chemin(c) for c in cles}; [open(fichiers[c], 'w').close() for c in livrees]
+    def paquet(nom, p, *a):
+        if p['cle'] == 'azur': raise PA.Refus('azur : trop de triangles')
+        open(fichiers[p['cle']], 'w').close()
+    PP.paquet = paquet; PP.metier = lambda n: None; PA.degager = lambda nom, l: {p['cle']: vues[p['cle']] for p in l}; PA.intrus = lambda nom, v: {c: ['augustin'] for c in v if c == 'pasta'}
+    PA.retraits = PA.oubliees_du_lieu = lambda *a: {}; fiches.generer = lambda *a: None; fiches.empreinte = lambda *a: None; fiches.verifier_versions = lambda *a: None; s = io.StringIO(); arret = None
+    try:
+        with contextlib.redirect_stdout(s): PA.batir('vignon')
+    except (SystemExit, PA.Refus) as e: arret = str(e)
+    q = poses(), [c for c in cles if os.path.exists(fichiers[c])], [l for l in s.getvalue().split('\\n') if 'LAISS' in l], arret; [os.remove(x) for x in fichiers.values() if os.path.exists(x)]; open(f, 'w').write(texte); return q
+print(json.dumps([essai(['azur', 'pasta', 'jambon']), essai(['pasta'], ['pasta']), essai(['azur'], ['azur'])]))`);
+    expect(r[0].slice(0, 2)).toEqual([['jambon'], ['jambon']]); expect(r[0][2]).toHaveLength(2); expect(r[0][2].join()).toMatch(/azur : trop de triangles.*pasta : un mur traverse encore sa salle \(augustin\)/); expect(r[0][3]).toBeNull();
+    expect(r[1][3]).toMatch(/un mur caché traverse encore/); expect(r[2][3]).toMatch(/azur : trop de triangles/);
+  }, 60000);
+  it('`royale` et `madeleine` se relèvent par leur propre constructeur, ou disent quel relevé manque', () => {
+    const r = lancer(`
+import zones, tempfile
+F = fiches.fiches(); r = {}
+for nom in ('royale', 'madeleine'):
+    try: PA.constructeur(nom, F[nom]); r[nom] = 'prêt'
+    except SystemExit as e: r[nom] = str(e)
+zones.HERE = tempfile.mkdtemp(); os.mkdir(zones.HERE + '/data'); zones.projection = lambda: 'projection'
+for nom in ('royale', 'madeleine'):
+    source = F[nom]['paquet'].get('releve_de', nom); open(zones.HERE + '/data/' + source + '.osm', 'w').write('x'); setattr(zones, nom, lambda src, proj: [os.path.basename(src), proj]); r[nom + ' relevé'] = PA.constructeur(nom, F[nom])()
+print(json.dumps(r))`);
+    for (const l of ['royale', 'madeleine']) { expect(r[l]).toMatch(/prêt|relevé absent, tools\/map\/data\/royale\.osm/); expect(r[l + ' relevé']).toEqual(['royale.osm', 'projection']); }
+  }, 60000);
   // Le chemin de `batir` sans ses photos : la coupe du lieu, puis celle des voisins. `reste` est ce que `batir` refuse de livrer.
   it('les murs et le décor d\'ici et des voisins s\'ôtent, sans rien nommer dans la fiche ; ce qui ne peut pas l\'être est dit', () => {
     fs.writeFileSync(path.join(tmp, 'cles.json'), JSON.stringify(CLES));
