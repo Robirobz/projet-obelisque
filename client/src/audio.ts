@@ -345,6 +345,10 @@ export function coupDeSifflet(volume = 1): void {
 }
 /** Tasse posée sur le marbre (T856b) : soucoupe, puis cuillère. */
 export function tasse(volume = 1, retard = 0): void { if (!ctx || volume <= 0.04) return; cloche(1900, 0.05 * volume, 0.1, retard); cloche(3150, 0.03 * volume, 0.22, retard + 0.07); }
+// Une page qu'on tourne, un livre qu'on secoue (T868) : papier froissé, puis la page qui retombe.
+export function papier(volume = 1, retard = 0): void { if (!ctx || volume <= 0.04) return; bruit(0.22, u => Math.sin(Math.PI * u) * (0.5 + 0.5 * Math.random()), 'bandpass', 2400, 5200, 0.3 * volume, retard); bruit(0.05, u => (1 - u) ** 2, 'lowpass', 1500, 600, 0.35 * volume, retard + 0.2); }
+// La paume sur les lattes d'un banc (T867).
+export function tapote(volume = 1, retard = 0): void { if (!ctx || volume <= 0.04) return; bruit(0.07, u => (1 - u) ** 3, 'lowpass', 520, 190, 0.8 * volume, retard); }
 /** Boule de pétanque qui tombe dans le sable (T859b) ; `choc` : elle en a touché une autre, acier contre acier. */
 export function boule(volume = 1, choc = false): void { if (!ctx || volume <= 0.04) return; bruit(0.12, u => (1 - u) ** 3, 'lowpass', 420, 120, 0.9 * volume); if (choc) { cloche(2150, 0.11 * volume, 0.16); cloche(2830, 0.08 * volume, 0.12, 0.012); } }
 /** Un cahot de valise à roulettes sur le pavé (T857b) : deux petites roues dures, jamais tout à fait pareilles. */

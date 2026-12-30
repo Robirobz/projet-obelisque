@@ -2,6 +2,7 @@
 // corps affiché, cheveux compris, et portée par l'os de la tête : elle suit chaque hochement et ne laisse rien dépasser.
 import { B } from '../squelette';
 import type { Atelier, Mesures } from './allure';
+import { sm } from './coutures';
 
 /** Tête d'un corps : sommet, et ellipse de la tête à la hauteur du bord (milieu, demi-axes). */
 interface Tour { haut: number; x: number; a: number; b: number }
@@ -37,4 +38,14 @@ export function casquette(at: Atelier, teinte: number, visiere: number): void {
 /** Bob : calotte droite, ruban, bord qui tombe tout autour. */
 export function bob(at: Atelier, teinte: number, ruban: number): void {
   coiffe(at, [{ r: 0.02, y: 0.03 }, { r: 0.7, y: 0.028 }, { r: 0.98, y: 0.008 }, { r: 1.05, y: -0.045 }, { r: 1.07, y: -0.05 }, { r: 1.09, y: -0.078 }, { r: 1.1, y: -0.08 }, { r: 1.42, y: -0.118 }, { r: 1.68, y: -0.162 }], j => j === 4 || j === 5 ? ruban : teinte);
+}
+/** Foulard noué sous le menton : le tissu suit le crâne en arrière du front, descend le long des joues, `bord` au premier rang. */
+export function foulard(at: Atelier, teinte: number, bord: number): void {
+  const LARGE = 19, HAUT = 7;
+  at.vetement({ large: LARGE, haut: HAUT, os: [B.head], couleur: (_i, j) => j < 2 ? bord : teinte, coudre(m, i, j, out, w) {
+    const t = tour(m), u = (i / (LARGE - 1)) * 2 - 1, th = u * 2.62, bas = sm(0.45, 1, Math.abs(u)), k = j < 2 ? j * 0.12 : 0.12 + 0.88 * (j - 1) / (HAUT - 2);
+    // de face : une ellipse de la calotte au menton ; de profil : le bord avant recule en haut, laisse voir une mèche, et avance sous la mâchoire
+    const devant = 0.3 + 0.34 * bas, phi = devant + (-1.45 - devant) * k, r = Math.cos(phi) / Math.cos(Math.max(0, devant) * (1 - k));
+    out.set(t.x + (t.a + 0.018) * Math.sin(phi), t.haut - 0.115 + 0.135 * Math.cos(th) * r, -(t.b + 0.016) * Math.sin(th) * r); w[0] = 1;
+  } });
 }
