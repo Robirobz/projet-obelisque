@@ -10290,3 +10290,10 @@ Paquet rebâti une fois avec toutes les devantures de `numeros/` (33 dessinées,
 ## T923 : lieu montmartre assemblé (paquet v4, 30 déc.)
 
 Paquet rebâti avec les 18 fichiers de `numeros/` (27 devantures sur 36 clefs). B1400 expliqué par deux constructions de contrôle : l'écart vient des seules devantures, pas du relevé ni d'un défaut. Porte du 11 creusée de 0,27 à 0,31 m : `t873` rougissait sur le paquet rebâti. Budgets, partage du reste et vues : `docs/details-montmartre.md`, « Lieu assemblé ». Non fait : essais de rendu, temps d'image, vues de nuit, iPhone, vitest entier.
+## T921 : arbres et vie de capucines (paquet v7, 30 déc.)
+
+- Deux essences teintées, 35 troncs décalés de 2 m au plus, un retiré, huit réverbères glissés, terrasses à vraies chaises, abris, kiosques, colonnes : choix, coûts et limites dans `docs/details-capucines.md`, « Arbres et vie ». Code : bloc « T921 » de `tools/lieux/commun/boutiques_capucines.py`.
+- Décalages trouvés par programmation dynamique, un côté à la fois : part de chaque nom cachée depuis l'axe et la file opposée, écart minimal gardé entre troncs, passages piétons évités.
+- Trois pièges : le tirage de l'orientation suit la place du tronc, un arbre glissé de 0,3 m peut présenter ses plans de feuilles par la tranche (platane sud 43,9 : décalage changé) ; un toit d'abri à 2,4 m coupe la caméra du piéton (`camera-coupe` à 40,8 pour mille, 39,8 à 2,72 m) ; les clefs de `LAMPES` sont arrondies à la façon de Python.
+- Essai `client/test/t921-arbres-capucines.test.mjs` : cinq de ses six cas échouent sur la v6 (`T921_PAQUET`).
+- Non faits : tests de rendu, temps d'image, vitest entier (GitHub), iPhone.

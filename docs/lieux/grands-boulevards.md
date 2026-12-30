@@ -20,6 +20,7 @@ Ordre par lieu : volumes et sol, commerces recoupés, façades, devantures (un n
 |---|---|
 | B1200 | `brouillon.py` (about line 120): `genre: boulevard` with `repere` loses the hand-kept `aire` and buildings; the new places use `genre: rue` (T800, T801, T805) |
 | B1217, B1226 | `capucines`: 13 glazed terraces (tried as plain volumes in T853: opaque boxes, removed; positions in `capucines-commerces.md`) and the open-air tables, removed too, to put back in front of the real cafés |
+| B1410 | `capucines`, cinema at no. 2 (T922; recognised blind, "probable"): the real glazed canopy covers the whole front and turns the corner (ours is a flat olive band); widen the entrance beyond 4.6 m; light, warm glazing and tight white doors instead of near-black panes; larger poster boxes; cream stone. "PALACE" was not read on the photo |
 | B1248 | `capucines`: the far façade of rue de Marivaux (T865) floats 0 to 20 m beyond the end of the ground: extend the ground before `capucines` opens alone, remove façade and ground when `montmartre` is connected |
 | B1261 | `boutiques_capucines.py` and `boutiques_montmartre.py` share duplicated code: one common file |
 | B1262 | `montmartre`: side streets repeat their ground floors (about 7,000 triangles to vary them), no dormers on the boulevards (t847 should measure at the cornice); thin slit of sky between two houses at 8 bd Montmartre; 16-18 Italiens reads as an ordinary house, the real one is white with tall pilasters |
