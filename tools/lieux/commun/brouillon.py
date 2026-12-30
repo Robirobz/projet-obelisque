@@ -999,6 +999,7 @@ class Brouillon:
                 print('commerces du voisin, porte fermée : %d' % len(aplats.poser(self.BO, *self.st['aplats_voisin'])))
             for u, w in self.jointes(self.a_fermer): self.fermer_rue(u, w)
             for q in self.st.get('bornes', []): self.borne(*q)
+            if self.st.get('bornes_liees'): self.lier_bornes()
             if self.rl:                                                           # T386 : un passage que la fermeture couperait n'est pas peint, ni ses feux : personne ne le traverse
                 self.traits = [t for t in self.traits if not (t[3] and any(dist(q, t[0], t[1]) < 0.6 for q in self.barres))]
             return
@@ -1058,6 +1059,14 @@ class Brouillon:
         u, w = self.rl.lieu(x, y) if self.rl else (x, y)
         if self.st.get('ceinture'): GAR.GT.borne(Repere(self.V, u, w, 0.0)); return
         self.poses.setdefault('potelet', []).extend([round(u, 2), 0.0, round(-w, 2), 0.0, 1.0]); self.solide(u, w, 0.07, 0.07, 'zone-potelet', 1.05)
+
+    def lier_bornes(self, pas=2.0):
+        """T944, `style.bornes_liees` : la rangée de `bornes` ferme la rue à elle seule (un solide bas d'une borne à la suivante, à moins de `pas` m), et l'aire
+        peut se prolonger derrière elle : la caméra y recule sans en sortir, donc sans ouvrir les façades des deux côtés."""
+        B = [self.rl.lieu(*q) if self.rl else tuple(q) for q in self.st['bornes']]
+        for (xa, ya), (xb, yb) in zip(B, B[1:]):
+            L = math.dist((xa, ya), (xb, yb))
+            if L < pas: self.solide((xa + xb) / 2, (ya + yb) / 2, L / 2, 0.07, 'zone-barriere', 1.05, (xb - xa) / L, (yb - ya) / L)
 
     def fermer_rue(self, u, w):
         """T386 : barrières basses et potelets de u à w, pas de haies en bacs."""

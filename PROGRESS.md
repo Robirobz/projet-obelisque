@@ -10925,3 +10925,12 @@ Ex-T776 (numéro pris sur `main` entre-temps). Résultat, budgets et limites : `
 - **Défaut trouvé, non corrigé** (B1479) : `t423-rues` rouge sur `capucines` v11, 88 points sans sol sur 1 167 poses, de (780 ; 1062,6) à (771 ; 1086,6), caps 135 à 270 ; vert sur 7092061ea (avant T941), mesuré dans un arbre de travail à part. C'est la bande où `voisin.sol_sans` ôte le sol du parent. Correction : fiche et paquet, hors de ce brief.
 - B1243 et B1244 : introuvables (documents, plans, branches distantes) ; B1246 désigne les trottoirs du pont de `bourbon` (T788) : non ajouté. B1248, B1218 et B1430 étaient déjà notés faits.
 - Non faits : tests de rendu, temps d'image, vitest entier (GitHub), iPhone, `relais*` (`ws` absent).
+
+## T944 : sol et façades de la rue de Marivaux, `montmartre` v9 et `capucines` v12 (30 déc.)
+
+- **B1479, sol** : `voisin.sol_sans` ôtait le sol de `capucines` jusqu'à y −40 du repère de la porte, alors que le dessin de `montmartre` commence à son `cadre`, y −35 : 5 m vides. Limite commune ramenée à y −25 (`sol_sans` et `repli.sol_garde`), sous l'immeuble plein. `t423-rues` : 88 points sans sol sur 1 167 poses avant, vert après, essai et seuils inchangés.
+- **B1475, façades** : l'aire finissait aux bornes (y ≈ 1090) ; la caméra en sortait, et `dehors()` (`client/src/decor/devant.ts`) ouvre alors tout ce qui est devant le joueur. Moteur non touché : boîte d'aire de 5,5 m de plus, `sans_fermeture`, et `bornes_liees` (`brouillon.py`, nouveau) qui garde l'arrêt du joueur.
+- **Essai** : `t944-marivaux` (le joueur ne passe pas les bornes ; dos aux bornes, caméra dans l'aire et façades entières). Sur la v8 (`T944_PAQUET=…-v8.txt`), le second échoue : 9 010 défauts sur 735 poses. Il écarte les poses à moins d'un mètre d'une façade : la caméra lui rentre dedans et elle s'ouvre, comme dans tout le jeu.
+- **Coût** (contrôle du lieu, avant puis après) : `montmartre` 47 950 → 47 988 triangles, 1 691 320 → 1 691 180 octets, 31 appels, `camera-coupe` 27,4 ‰ ; `capucines` 52 587 → 52 598, 1 864 056 → 1 864 164 octets, 33 appels, 39,1 ‰. Page du jeu : seuls deux catalogues changent, taille non mesurée.
+- **Contrôles** : `raccord` `capucines montmartre --images` et `garnier capucines --sans-bati` à 0 ; liste ciblée, 392 essais verts. Vues regardées : trois rue de Marivaux, deux rue de côté.
+- Non faits : suites de rendu, temps d'image, vitest entier (GitHub), iPhone, `relais*` (`ws` absent).

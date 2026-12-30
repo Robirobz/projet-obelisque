@@ -1,6 +1,6 @@
 {
  "paquet": {
-  "version": 11,
+  "version": 12,
   "constructeur": "boutiques_capucines",
   "releve": {
    "bbox": [
@@ -1780,7 +1780,7 @@
      "sol_sans": [
       [
        25,
-       -40,
+       -25,
        60,
        2
       ]
@@ -1789,5 +1789,5 @@
    ]
   }
  },
- "sha256": "b3c9764213cd77b4d8a4bfe3e0c1e584b454bf507fde937a259082c120693dc8"
+ "sha256": "e3230e20bb87b550e47ebc3ba2291ef8c6193558871fba67db1d0d2cf7c0e4d2"
 }
