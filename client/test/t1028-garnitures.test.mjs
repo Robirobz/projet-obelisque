@@ -26,4 +26,37 @@ print(json.dumps(r))`);
     const r = lancer(`print(json.dumps({n: [m.COMMERCES, getattr(m, 'BOUTIQUES', {})] for n, m in G.lire().items()}))`);
     expect(Object.keys(r)).toEqual(expect.arrayContaining(['vetements', 'beaute', 'hotel'])); expect(r.vetements[0].mode).toBe('femme');
   });
+  it('cafés et restaurants : la sonde ne trouve rien, le compte tient, les genres et les voisins se distinguent', () => {
+    const r = lancer(`
+import math, collections, pres_auto as PA, pres_paquets as PP, annexe as AN, fiches
+V = PA.releve('tronchet'); vrai = PA.Plan; sortie = {}
+def tri(n): d, _ = AN.lire(os.path.join(fiches.SORTIE, fiches.nom_metier(n, fiches.metiers()[n]['version']))); return {m['nom']: m['idx'][1] // 3 for m in d['mailles']}
+class Muet:
+    def eteindre(s, l, m=()): return l
+def poser(cle, metier, genre, k):
+    v = V[cle]; p = PA.entree(cle, metier, v, k); a, b = PP.coins(p); plans = []
+    PA.Plan = lambda *q: plans.append(vrai(*q)) or plans[-1]
+    A = PA.recette(p, v, a, b, T[metier], genre, Muet()); return {'essais': len(plans) // 2, 'tri': sum(len(f[0]) - 2 for f in A.F), 'L': A.L, 'poses': dict(collections.Counter(q[0] for q in A.poses))}
+T = {n: tri(n) for n in ('cafe', 'restaurant')}
+print(json.dumps({'range': {**{c: G.ranger(V[c])[:2] for c in ('temple', 'bout-marmite')}, 'cantine': G.ranger({'boutique': 'rizroule', 'commerce': 'cafe'})[0]}, 'cafe': [poser('temple', 'cafe', 'cafe', k) for k in range(2)], 'genres': {g: poser('bout-marmite', 'restaurant', g, 0) for g in ('bistrot', 'brasserie', 'soignee')}}))`);
+    expect(r.range).toMatchObject({ temple: ['cafe', 'cafe'], 'bout-marmite': ['restaurant', 'brasserie'] }); expect(r.range.cantine).not.toBe('cafe');      // une cantine asiatique n'est pas un café
+    for (const q of [...r.cafe, ...Object.values(r.genres)]) { expect(q.tri).toBeLessThanOrEqual(5900); expect(q.essais).toBe(1); }
+    expect(Object.keys(r.cafe[0].poses).sort()).not.toEqual(Object.keys(r.cafe[1].poses).sort());
+    const { bistrot, brasserie, soignee } = r.genres;
+    expect(bistrot.poses['table-vichy']).toBeGreaterThan(0); expect(brasserie.poses.tireuse).toBe(1); expect(brasserie.poses['table-vichy']).toBeUndefined();
+    expect(soignee.poses['table-nappe']).toBeGreaterThan(2); expect(soignee.poses.bougie).toBeGreaterThan(2); expect(soignee.poses.suspension).toBeUndefined();
+  }, 60000);
+  it('`doser` sert chaque place au plus simple avant d\'en garnir une', () => {
+    const r = lancer(`
+P = G.Plan.__new__(G.Plan); P.tri = {'table': 10, 'vase': 10}; P.mis = []; P.reste = 45
+t, v = (lambda s: ('table', s, 0, 0, 0)), (lambda s: ('vase', s, 0, 1, 0)); P.doser([[[t(k), v(k)], [t(k)]] for k in range(3)]); print(json.dumps([[q[0], q[1]] for q in P.mis]))`);
+    expect(r.filter(q => q[0] === 'table').map(q => q[1])).toEqual([0, 1, 2]); expect(r.filter(q => q[0] === 'vase')).toHaveLength(1);
+  });
+  it('une pièce accrochée ne quitte pas son mur pour éteindre un éclat', () => {
+    const r = lancer(`
+import pres_auto as PA
+E = PA.Eclats.__new__(PA.Eclats); E.piece = lambda n, s, d, z, a: 9 if abs(s) < 0.1 and abs(d) < 0.1 else 0
+print(json.dumps([E.eteindre([('cadre', 0, 0, 1, a)], ('cadre',))[0][1:3] for a in (90, 0)] + [E.eteindre([('pied', 0, 0, 1, 90)], ('cadre',))[0][1:3]]))`);
+    expect(r[0][0]).toBeCloseTo(0); expect(r[0][1]).toBeLessThan(0); expect(r[1][1]).toBeCloseTo(0); expect(r[1][0]).not.toBe(0); expect(r[2]).not.toEqual([0, 0]);
+  });
 });

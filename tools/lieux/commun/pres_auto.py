@@ -211,9 +211,9 @@ class Eclats:
     def piece(self, nom, s, d, z, angle):
         P, N, uv = self.pieces[nom]; c, w = math.cos(math.radians(angle)), math.sin(math.radians(angle)); tourne = lambda V: np.stack([V[:, 0] * c + V[:, 2] * w, V[:, 1], V[:, 2] * c - V[:, 0] * w], 1)
         return float(self.pire(tourne(P) + (s, z, d), tourne(N) * self.sens, uv).max(initial=0))
-    def eteindre(self, l):
-        """La garniture sans étoile : la pièce fautive est poussée, au plus près, le long de la rue ou vers le fond."""
-        pas = sorted([(x, y) for x in np.arange(-0.24, 0.25, 0.04) for y in (0, -0.06, -0.12)], key=lambda q: math.hypot(*q)); return [(n, *min(((s + x, d + y) for x, y in pas if self.piece(n, s + x, d + y, z, a) < ECLAT), key=lambda q: math.hypot(q[0] - s, q[1] - d), default=(s, d)), z, a) for n, s, d, z, a in l]
+    def eteindre(self, l, murales=()):
+        """La garniture sans étoile : la pièce fautive est poussée, au plus près, le long de la rue ou vers le fond ; une pièce accrochée glisse le long de son mur, sans le quitter."""
+        pas = sorted([(x, y) for x in np.arange(-0.24, 0.25, 0.04) for y in (0, -0.06, -0.12)], key=lambda q: math.hypot(*q)); return [(n, *min(((s + x, d + y) for x, y in pas if (n not in murales or abs(x * math.cos(math.radians(a - 90)) + y * math.sin(math.radians(a - 90))) < 1e-6) and self.piece(n, s + x, d + y, z, a) < ECLAT), key=lambda q: math.hypot(q[0] - s, q[1] - d), default=(s, d)), z, a) for n, s, d, z, a in l]
 
 
 # ---------------------------------------------------------------- le châssis, aux teintes de la boutique simple
@@ -248,7 +248,7 @@ def recette(p, v, a, b, tri, genre, eclats):
                 with A.dedans():
                     A.part = 'estrade'; [(A.bloc(x, y, -0.95, -0.06, P.Z - 0.05, P.Z, meuble, 'ha', 0.7), A.pan(x, y, SOL, P.Z - 0.05, -0.95, meuble, dos=True)) for x, y in v['baies']]
             chassis(A, v); reste = TRI_MAX - sum(len(f[0]) - 2 for f in A.F)
-        M.poser(A, eclats.eteindre(debout(P.mis))); vus = sonde_metier.sonder(M, A, [v['porte']] if v['porte'] else []); fautes.append(vus)
+        M.poser(A, eclats.eteindre(debout(P.mis), getattr(M, 'MURALES', ()))); vus = sonde_metier.sonder(M, A, [v['porte']] if v['porte'] else []); fautes.append(vus)
         if not vus: return A
     raise Refus('%s : aucune garniture ne passe la sonde : %s' % (p['cle'], fautes[-1][:4]))
 
@@ -293,7 +293,7 @@ def batir(nom):
     for p in list(l):
         try: PP.paquet(nom, p, None, m)
         except Refus as e:                                                          # neuve : laissée de côté, la rue continue ; déjà livrée : on s'arrête
-            if os.path.exists(os.path.join(fiches.SORTIE, fiches.nom_paquet('%s-pres-%s' % (nom, p['cle']), p))): raise
+            if os.path.exists(os.path.join(fiches.SORTIE, fiches.nom_paquet('%s-pres-%s' % (nom, p['cle']), {'paquet': p}))): raise
             print('LAISSÉE DE CÔTÉ : %s' % e); l.remove(p); retirer(nom, p['cle'])
     fin = time.time(); PP.construire(nom, paquets=False)
     lieu = time.time(); vues = {c: v for c, v in releve(nom).items() if c in {p['cle'] for p in l}}

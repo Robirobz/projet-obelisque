@@ -55,6 +55,17 @@ class Plan:
         """Un groupe entier ou rien : [(pièce, ds, d, dz, angle)] autour de `s`, retourné si la boutique l'est."""
         if sum(self.tri[q[0]] for q in g) > self.reste: return False
         return all([self.met(n, s + ds * self.sens, d0 + d, z0 + dz, a * self.sens) for n, ds, d, dz, a in g])
+    def doser(self, places):
+        """Chaque place reçoit un groupe entier ou rien. `places` : [[du plus riche au plus simple]], chacun [(pièce, s, d, z, angle)] ; toutes prennent d'abord le plus simple, puis montent d'un cran à tour de rôle tant que le compte de triangles le permet."""
+        cout = lambda g: sum(self.tri[q[0]] for q in g); choix, libre = [], self.reste
+        for l in places:
+            k = len(l) - 1 if cout(l[-1]) <= libre else None; libre -= cout(l[k]) if k is not None else 0; choix.append(k)
+        while True:
+            monte = [i for i, k in enumerate(choix) if k and cout(places[i][k - 1]) - cout(places[i][k]) <= libre]
+            if not monte: break
+            i = max(monte, key=lambda i: choix[i] / len(places[i])); libre -= cout(places[i][choix[i] - 1]) - cout(places[i][choix[i]]); choix[i] -= 1
+        for l, k in zip(places, choix): k is not None and [self.met(*q) for q in l[k]]
+        return choix
     def vitrines(self, groupes, z, part, jeu=0.16, marge=0.12):
         """Chaque baie reçoit des groupes à tour de rôle, à intervalles égaux ; `part` : ce que les vitrines peuvent prendre du compte de triangles, les lourds cèdent aux légers ensuite."""
         fin = self.reste * (1 - part); M = [k for k, g in enumerate(groupes) if any(q[0][:5] in ('manne', 'buste') for q in g[1])] or range(len(groupes)); k = M[self.v % len(M)]; poids = lambda g: sum(self.tri[q[0]] for q in g[1]); long = sum(b - a for a, b in self.baies)
