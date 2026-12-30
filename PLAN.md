@@ -89,7 +89,6 @@ Closed rows, each with its reason: "Backlog clos" in `PLAN-archive.md`.
 | B425 | T184: a detail-level change is still a pop per person: give it the screen-door dissolve. Detail: `PLAN-archive.md` |
 | B130 | `t5` needs ~20–25 min (renders every frame on purpose; cap 40 min): make it cheaper. Regardée le 30 déc. (T1020) : l'essai rend chaque image exprès ; l'alléger demande de le lancer |
 | B172 | Shadows beyond the ground and kerbs (T81): lawns, gardens, far ground, cars, people and barriers do not receive the dynamic shadow; none is nearly free (T115). Whole text in `PLAN-archive.md` |
-| B644 | T313: no closed fist on the ten fallback profiles (their simplified fingers turn inside out); needs a hand with more rings baked in `tools/humans/` |
 | B775 | Triangles over 350,000 (T160, B543, B615, B713, B790): concert from the stage 460,000, inside the audience 368,000 to 408,000, night obelisk at 30 m 372,000, Tuileries near the limit; ideas: far shapes for `ornements`, fewer crowd details |
 | B779 | T425: ground under an opened building is one flat colour; zone generators still write the T284 screens; church gate posts (±5, 492) have no solid |
 | B237 | Crowd hair still a helmet beyond the 40 nearest people (T371, T398 done). T97 dropped by the owner; its code: 562efb25 |
@@ -98,7 +97,6 @@ Closed rows, each with its reason: "Backlog clos" in `PLAN-archive.md`.
 | B445 | T288, T381 done. From a zone, still drawn at any distance: pigeons, scooters, balloons, truck, booths; street throat (y < 200) at 134 to 137 calls (`moteur.md`) |
 | B442 | (T191) Opening rue Royale: atlas upload is one step of 182 to 270 ms (software; limit 30): iPhone first. Detail: `PLAN-archive.md` |
 | B443 | rue Royale: church steps cannot be climbed; night look (B570). Regardée le 30 déc. (T1024) : demande des surfaces praticables dans `shared/` et dans le paquet |
-| B590 | (T272) Fallback profiles: no painted volume, wash nor sneakers |
 | B591 | (T272) Stance: asymmetric feet, a step at each leg change; bake in `retarget.py` |
 | B496 | (T230) Winged groups of the garden gate: rider hidden, wing reads as a blade; remodel both. Detail: `PLAN-archive.md` |
 | B497 | (T230) Seen from outside a pair at about 35° off its pedestal's axis, a horse group is head-on and reads as a narrow column; give the head-on view a silhouette (forelegs spread sideways, croup and shoulders at different yaws) |
@@ -148,7 +146,6 @@ Closed rows, each with its reason: "Backlog clos" in `PLAN-archive.md`.
 | B870 | (T490) notables marked B870 (`notables.json`): Olympic cauldron, Mort de Laïs, caryatids, pediments | todo |
 | B1151 | (B961) `rdc_sobre` "retours" in `peletier` and `maubeuge1` to `4`: their side-street returns still paint arcades and shops | todo |
 | B378 | Carried things in a hug or a hold (T158): they fade out for both people instead of being avoided; make the partner's hands land on the backpack (the hug's trunk template of `calin.ts` grown by the bag) so the bag can stay |
-| B379 | Patterns and carried things on the ten fallback profiles (T158: pack bodies only; without the pack nobody has a pattern or an object, nor the player his jersey) |
 | B627 | T316: reserve passers-by of a zone and seated people who saw a blow do not step away. Regardée le 30 déc. (T1026) : demande une mémoire par passant et un comportement pour se lever |
 | B691 | T350: listeners turn only the head, never step or turn the body to the new speaker. Regardée le 30 déc. (T1026) : un cap à part ferait sauter les mains : travail de pose à juger à l'œil |
 | B772 | T194: hide the rue Royale lane end from the crossing and the last 45 m of the street too (deeper cross street: move the separators, extend the area) | todo |
@@ -164,7 +161,6 @@ Closed rows, each with its reason: "Backlog clos" in `PLAN-archive.md`.
 | B923 | (T715) `fayette` first box must turn 31° from `opera`'s gate; Le Peletier photos missing | todo |
 | B1021 | T710: between `opera` and `garnier`, seen from (415 ; 1055) towards 40°, a dark façade slab whose foot is cut on the slant stands in front of the corner building (already there before the merge) | todo |
 | B1027 | T720b: 10 joins of 30 blocked (`PROGRESS.md`): `pepiniere` (-351 ; 1025) a car sticks; `haussmann`, `augustin`, `havre`, `opera`/`garnier`, `louvre` with `rohan`, `carrousel` | todo |
-| B1098 | (B1070) mâts du pont du Carrousel (`pylone`, `quais.py`) : plus sombres que le vert-de-gris des photos ; `galerie` puis `louvre` à rebâtir | todo |
 | B1120 | (T580) Night at the Louvre: never looked at (courtyard, shop windows, quays) | todo |
 | B1121 | (T580) Cour Carrée: caryatids illegible, three identical pediments | todo |
 | B1122 | (T580) Louvre quays: lower walkers stand still; no bus stops or terraces | todo |
@@ -199,7 +195,6 @@ Closed rows, each with its reason: "Backlog clos" in `PLAN-archive.md`.
 | B1452 | (T971) HD shops elsewhere: simple blade sign above `haut` or deep awning without `devant` may stay under the HD; count as in `t971` | todo |
 | B1323 | (T901) `voiles`: dark squares on light walls at 3 m; `fenetre=REFLET` only in `tronchet` | todo |
 | B1261 | (T855) Same trap, not checked: `elysees`, `georgev` and `pepiniere` removed hidden faces with their own eyes only, though their neighbours see them; redo their `caches.txt` with `vus_de` | todo |
-| B1260 | (T854) `opera`'s far view of rue La Fayette dates from `fayette` v16: rebuild `opera` to follow v17 (+1,808 triangles, +10 KB) and compare | todo |
 | B1460 | (T980) Dame aux pigeons : index tendu peu lisible (gant bas, à la hanche), `caracteres/pigeons.ts` | todo |
 | B1471 | (T991) Café terraces, everywhere: simple tables blue-grey (72,77,97), HD cream (190,171,164), tint jumps; `commun/commerces.py` | todo |
 | B1472 | (T991) `tronchet`, above Arthus: a house's cornice stops dead at the next one; shared façade code, check elsewhere | todo |
