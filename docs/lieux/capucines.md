@@ -33,4 +33,5 @@ Grands Boulevards, premier tronçon (boulevard des Capucines, début du boulevar
 
 - Le `fonds` de la rue de Marivaux est ôté, `style.cadre` revenu à 364 et `capucines > montmartre` sorti de `CONNUS` (`t715-murs`) : B1248 et B1218 fermés.
 - Le sol change de lieu à 2 m passé la porte. La rue de Marivaux repart en arrière : `montmartre` y garde son sol (`repli.sol_garde`), `capucines` ôte le sien (`voisin.sol_sans`).
-- Traversées, voisins et catalogue : briefs suivants.
+- Voisins, catalogue et documents : T943 (`montmartre.md`) ; traversées : T942.
+- `t423-rues` rouge depuis ce raccord : 88 points sans sol sur 1 167 poses au bord est de la rue de côté (B1479, `montmartre.md`).
