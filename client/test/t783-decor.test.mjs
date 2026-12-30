@@ -50,21 +50,35 @@ it('trois péniches au ras de l’eau, au nord du quai, leur timonerie plus haut
 
 const triangles = m => { const P = suite(m.att.position.a, 3); return suite(m.idx.a ?? m.idx, 3).map(t => t.map(i => P[i])); };
 
-it('B1199 : l’immeuble du bout ouest est fermé à son décroché (le ciel se voyait au travers)', () => {
-  // T789 : le mur est passé, avec tout l'immeuble, dans `loin-esplanade-volumes` : montré tant qu'`esplanade` est fermée
-  const pres = p.mailles.flatMap(triangles).filter(t => t.every(([x, , z]) => x > -263.1 && x < -261.4 && -z > -505.4 && -z < -504.5)), dans = (k, f) => f(...pres.flat().map(q => q[k]));
-  expect(pres.length).toBe(2); expect(dans(1, Math.min)).toBeLessThan(0.05); expect(dans(1, Math.max)).toBeGreaterThan(9);
-  expect(dans(0, Math.min)).toBeLessThan(-262.8); expect(dans(0, Math.max)).toBeGreaterThan(-261.75);
-});
-
-it('B1199, porte ouverte : l’immeuble d’`esplanade` ferme le même endroit, du sol à 9 m', async () => {
-  const e = (await charger('esplanade', true)).paquet;
-  const vus = [...p.mailles.filter(m => !m.nom.startsWith('loin-esplanade')), ...e.mailles.filter(m => !m.modele && !m.nom.startsWith('repli-'))].flatMap(triangles);
-  /** Un triangle coupe-t-il la ligne nord-sud (x, h), entre y = -500 et y = -510 ? */
-  const ferme = (x, h) => vus.some(([a, b, c]) => {
-    const n = (p, q) => (q[0] - p[0]) * (h - p[1]) - (q[1] - p[1]) * (x - p[0]), u = n(b, c), v = n(c, a), w = n(a, b), s = u + v + w;
-    if (Math.abs(s) < 1e-6 || Math.min(u / s, v / s, w / s) < 0) return false;
-    const y = -(u * a[2] + v * b[2] + w * c[2]) / s; return y < -500 && y > -510;
-  });
-  for (const x of [-262.8, -262.25, -261.75]) for (const h of [0.05, 1, 3, 5, 7, 9]) expect(ferme(x, h), `${x} à ${h} m`).toBe(true);
+// B1199, puis T789 : l'immeuble inventé du bout ouest n'existe plus. Ce que chaque lieu montre de l'autre porte fermée doit couvrir le même
+// ciel que l'autre lieu ouvert : ni mur en trop, ni jour au travers. Feuillages et copies à part (leur image est ajourée).
+const LOIN = { bourbon: /^loin-esplanade-/, esplanade: /^repli-/ };
+/** Par colonne d'un demi-degré, de -24° à 24° autour de `cap`, les hauteurs d'œil (0,1°, de -4° à 30°) couvertes par la face des triangles. */
+function couvert(mailles, [ox, oy], cap) {
+  const T = mailles.filter(m => !m.modele && !/feuille|platane|arbre|tilleul|porte|sol$|fond$|seine/.test(m.nom)).flatMap(triangles), N = 340, col = [];
+  for (let d = -24; d <= 24; d += 0.5) {
+    const c = Math.cos(cap + d * Math.PI / 180), s = Math.sin(cap + d * Math.PI / 180), pris = new Uint8Array(N);
+    for (const t of T) {
+      const q = t.map(([x, h, z]) => [(x - ox) * c + (-z - oy) * s, -(x - ox) * s + (-z - oy) * c, h - 2.2]), bords = [];
+      for (let i = 0; i < 3; i++) { const a = q[i], b = q[(i + 1) % 3]; if (a[1] > 0 !== b[1] > 0) { const k = a[1] / (a[1] - b[1]); bords.push([a[0] + k * (b[0] - a[0]), a[2] + k * (b[2] - a[2])]); } }
+      if (bords.length < 2 || bords[0][0] < 3 || bords[1][0] < 3) continue;
+      const [a, b, e] = q, n = [(b[1] - a[1]) * (e[2] - a[2]) - (b[2] - a[2]) * (e[1] - a[1]), (b[2] - a[2]) * (e[0] - a[0]) - (b[0] - a[0]) * (e[2] - a[2]), (b[0] - a[0]) * (e[1] - a[1]) - (b[1] - a[1]) * (e[0] - a[0])];
+      if (n[0] * a[0] + n[1] * a[1] + n[2] * a[2] >= 0) continue;
+      const g = bords.map(([r, h]) => (Math.atan2(h, r) * 180 / Math.PI + 4) * 10).sort((x, y) => x - y);
+      for (let i = Math.max(0, Math.ceil(g[0])); i <= Math.min(N - 1, g[1]); i++) pris[i] = 1;
+    }
+    col.push(pris);
+  }
+  return col;
+}
+/** Degrés de ciel, en moyenne par colonne, où l'image porte fermée et l'image porte ouverte ne s'accordent pas. */
+function ecart(ici, la, nomIci, nomLa, oeil, cap) {
+  const F = couvert(ici.mailles, oeil, cap), O = couvert([...ici.mailles.filter(m => !LOIN[nomIci].test(m.nom)), ...la.mailles.filter(m => !LOIN[nomLa].test(m.nom))], oeil, cap);
+  return F.reduce((s, f, k) => s + f.reduce((n, v, i) => n + (v !== O[k][i]), 0), 0) / 10 / F.length;
+}
+it.each([100, 75, 56])('B1199, T789 : à %i m de la porte, porte fermée ou ouverte, les mêmes façades montent aussi haut, dans les deux sens', async d => {
+  const e = (await charger('esplanade', true, process.env.T789_PAQUET && { fichier: process.env.T789_PAQUET, version: Number(process.env.T789_VERSION) })).paquet, cap = Math.atan2(SORTIE[1], SORTIE[0]);
+  const aller = ecart(p, e, 'bourbon', 'esplanade', [OUEST[0] - d * SORTIE[0], OUEST[1] - d * SORTIE[1]], cap), retour = ecart(e, p, 'esplanade', 'bourbon', [OUEST[0] + d * SORTIE[0], OUEST[1] + d * SORTIE[1]], cap + Math.PI);
+  // mesuré : 0,06 à 1,00° en moyenne ; avec l'ancienne vue (bourbon v11, esplanade v9), 2,79 à 5,80°
+  for (const [n, q] of Object.entries({ aller, retour })) expect(q, n).toBeLessThan(1.5);
 });

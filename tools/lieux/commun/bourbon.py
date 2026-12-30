@@ -26,7 +26,7 @@ EAU_SUD = -344.94                                                               
 CULEES, TRAVEES, PILE = (-182.1, -337.9), (25.0, 28.0, 31.0, 28.0, 25.0), 4.0
 NAISSANCE, CLEF, PAS_ARC = -2.35, -0.55, 12
 # mur de la rue et arête du port, de l'est à l'ouest (relevé ; au-delà de x = -300, prolongés dans le même alignement)
-MUR_O = [(-19.0, -338.0), (-91.0, -338.0), (-113.1, -353.6), (-151.4, -373.8), (-186.4, -392.0), (-300.0, -452.05), (-420.0, -515.5)]
+MUR_O = [(-19.0, -338.0), (-91.0, -338.0), (-113.1, -353.6), (-151.4, -373.8), (-186.4, -392.0), (-300.0, -452.05), (-352.37, -479.74), (-423.15, -507.48)]      # T789 : puis le long du quai d'`esplanade`, 0,9 m devant sa barrière (tout droit, le mur coupait ce quai en biais)
 MUR_E = [(108.0, -338.0), (19.0, -338.0)]
 ARETE = [(-91.0, -338.0), (-102.6, -338.9), (-110.3, -341.5), (-145.5, -360.1), (-179.3, -377.8), (-300.0, -441.6), (-420.0, -505.05)]
 GRILLES = [[(-227.7, -449.4), (-169.1, -424.3), (-149.8, -416.1), (-71.7, -382.7), (-65.8, -381.1), (-59.6, -380.4), (-31.7, -380.6)], [(-28.5, -379.8), (-21.1, -379.7)],
@@ -83,7 +83,7 @@ BAIE = 7.6                                                                      
 class Bourbon(BR.Brouillon):
     def __init__(self, nom, fiche, d):
         super().__init__(nom, fiche, d); p = self.p; x0, x1, y0, _ = p.cadre
-        self.rive = [(x0, y0), (x1, y0), (x1, RIVE), *MUR_E[1:], *MUR_O[:-1]]      # la rive gauche, jusqu'au milieu du parapet
+        self.rive = [(x0, y0), (x1, y0), (x1, RIVE), *MUR_E[1:], *MUR_O[:6]]      # la rive gauche, jusqu'au milieu du parapet
         pont = lambda e: p.masque([[(-e, RIVE - 7), (e, RIVE - 7), (e, NORD), (-e, NORD)]])
         self.terre = p.masque([self.rive]) | pont(NU + 0.4); p.chaussee = (p.chaussee & p.masque([self.rive])) | pont(ROUTE)
         p.bati |= ~self.terre; p.libre &= self.terre

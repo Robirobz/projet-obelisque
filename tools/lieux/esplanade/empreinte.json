@@ -1,6 +1,6 @@
 {
  "paquet": {
-  "version": 9,
+  "version": 10,
   "constructeur": "esplanade",
   "releve": {
    "bbox": [
@@ -94,7 +94,115 @@
      "z-bordure-11",
      "z-peinture-11",
      "z-mur-dos"
-    ]
+    ],
+    "vue": {
+     "nom": "bourbon",
+     "yeux": [
+      [
+       6,
+       -5
+      ],
+      [
+       6,
+       5
+      ],
+      [
+       20,
+       -5
+      ],
+      [
+       20,
+       5
+      ],
+      [
+       40,
+       -5
+      ],
+      [
+       40,
+       5
+      ],
+      [
+       56,
+       -5
+      ],
+      [
+       56,
+       5
+      ],
+      [
+       75,
+       -5
+      ],
+      [
+       75,
+       5
+      ],
+      [
+       100,
+       -5
+      ],
+      [
+       100,
+       5
+      ]
+     ],
+     "caps": [
+      -28,
+      0,
+      28
+     ],
+     "pixels": 10,
+     "plafond": 2800,
+     "modeles": [
+      [
+       "platane-loin",
+       "platanes"
+      ],
+      [
+       "reverbere-loin",
+       "i-reverbere"
+      ]
+     ],
+     "sans": [
+      "bourbon-peinture",
+      "bourbon-fers"
+     ],
+     "sol": [
+      -300,
+      -100
+     ],
+     "cuits": [
+      "z-monument-fronts",
+      "z-monument-portique",
+      "z-mur",
+      "z-mur-dos",
+      "z-mur-ombre"
+     ],
+     "siens": [
+      "z-feuilles"
+     ],
+     "entiers": [
+      "bourbon-seine"
+     ],
+     "portee": {
+      "volumes": 100,
+      "feuilles": 102
+     },
+     "zone": [
+      -299,
+      -495,
+      2000,
+      2000
+     ],
+     "tenu": [
+      "esplanade-volumes1",
+      -480,
+      -560,
+      -299,
+      -430
+     ]
+    }
    },
    "genre": "rue",
    "repere": [
@@ -292,7 +400,10 @@
    "caches": {
     "vus_de": [
      "bourbon"
-    ]
+    ],
+    "dessin": {
+     "SEUIL": 4
+    }
    },
    "accord": {
     "clarte": 0.79,
@@ -303,5 +414,5 @@
    ]
   }
  },
- "sha256": "2488491777f872ba8c50e7f69b8430ffed306cb51aeef70e01e09970ab59d47f"
+ "sha256": "58f3f720d3f76e0955b38c256df9c775349ab51a95136715db47a0954b766d6f"
 }

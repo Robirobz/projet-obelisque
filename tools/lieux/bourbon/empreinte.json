@@ -1,6 +1,6 @@
 {
  "paquet": {
-  "version": 11,
+  "version": 12,
   "constructeur": "bourbon",
   "releve": {
    "bbox": [
@@ -98,7 +98,107 @@
      "z-monument-quai",
      "t38-seine"
     ],
-    "tronc": 8.0
+    "tronc": 8.0,
+    "vue": {
+     "tenu": [
+      "bourbon-palais",
+      -253.5,
+      -470.5,
+      -224,
+      -449
+     ],
+     "nom": "esplanade",
+     "yeux": [
+      [
+       6,
+       -5
+      ],
+      [
+       6,
+       5
+      ],
+      [
+       20,
+       -5
+      ],
+      [
+       20,
+       5
+      ],
+      [
+       40,
+       -5
+      ],
+      [
+       40,
+       5
+      ],
+      [
+       56,
+       -5
+      ],
+      [
+       56,
+       5
+      ],
+      [
+       75,
+       -5
+      ],
+      [
+       75,
+       5
+      ],
+      [
+       100,
+       -5
+      ],
+      [
+       100,
+       5
+      ]
+     ],
+     "caps": [
+      -28,
+      0,
+      28
+     ],
+     "pixels": 8,
+     "plafond": 6500,
+     "modeles": [
+      [
+       "platane-loin",
+       "platanes"
+      ],
+      [
+       "tilleul-loin",
+       "tilleuls"
+      ],
+      [
+       "reverbere-loin",
+       "i-reverbere"
+      ]
+     ],
+     "sans": [
+      "esplanade-peinture",
+      "esplanade-boutiques"
+     ],
+     "garde": [
+      "sol",
+      "bordure-00",
+      "peinture-00"
+     ],
+     "siens": [
+      "z-mur",
+      "z-mur-dos",
+      "z-mur-ombre",
+      "z-feuilles"
+     ],
+     "sol": [
+      -480,
+      -300.2
+     ]
+    }
    },
    "genre": "rue",
    "gorge": 6.4,
@@ -236,5 +336,5 @@
    ]
   }
  },
- "sha256": "3d1ad36cd67dcec5536ae5f0779e82100337f50a87227b22da00395f43cd90a7"
+ "sha256": "b61af5f964160032157732b7b9f28f8950400652496a0930d7cddfd9ce108fd9"
 }
