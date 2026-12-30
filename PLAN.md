@@ -24,7 +24,6 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 | ID | Task | Status | Owner | Notes |
 |---|---|---|---|---|
 | T970 | Compteur de joueurs `/stats` | review | builder | `STATS_CLE` |
-| T971 | Rue Tronchet HD, lot 5, et relecture du lot 4 | review | builder-devanture | Deux commits locaux, rien de poussé. 1 : grain du sol à 2,72 m, montants crème, `t553` par tranches, annexes des feuilles rognées. 2 : Le Week-end, Rubber D, Arthus en HD, leurs simples refaites, `tronchet` v32 (1 847 716 octets, 42 texels/m) ; enseigne en drapeau double corrigée (Arthus, Petit Gâteau). Essais ciblés seulement ; aucun essai de rendu, pas vu sur iPhone |
 | T821 | Louvre to Notre-Dame (owner, 29 Dec): five chained places, by car along the quay, on foot from the cour Carrée | doing | orchestrator | Rows `rue:` below. `ZONES_PROTO` 18 needed, so closed online until the server is redeployed by hand |
 | T822 | `arts`: quai, pont des Arts | review | builder | v10, relecture corrigée ; `details-arts.md` |
 | T824 | `pontneuf`: quai du Louvre, Pont Neuf, Vert-Galant, place Dauphine | review | builder | v7, hors jeu ; reste raccords : `details-pontneuf.md` |
