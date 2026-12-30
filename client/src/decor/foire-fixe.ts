@@ -57,25 +57,25 @@ export function* voie(t: Moule, L: Lampions): Generator<void, void, void> {
   for (const l of rangsVoie()) {
     const P = l.map(repere); t.en(ROUGE, LAQUE); for (const s of [-0.55, 0.55]) t.tube(P.map(r => sur(r, s, -0.18)), 0.075, 3); t.spectral(() => t.tube(P.map(r => sur(r, 0, -0.62)), 0.19, 3));
     // épine : la rampe à chaîne est dorée
-    let d = 0; for (let k = 1; k <= l.length; k++) if (k === l.length || (v.genre[l[k]] === V_CHAINE) !== (v.genre[l[d]] === V_CHAINE)) { const c = v.genre[l[d]] === V_CHAINE; t.en(c ? OR : CREME, LAQUE).tube(P.slice(d, Math.min(l.length, k + 1)).map(r => sur(r, 0, -0.62)), 0.19, 5, false, true); d = k; }
+    let d = 0; for (let k = 1; k <= l.length; k++) if (k === l.length || (v.genre[l[k]] === V_CHAINE) !== (v.genre[l[d]] === V_CHAINE)) { const c = v.genre[l[d]] === V_CHAINE; t.en(c ? OR : CREME, LAQUE).tube(P.slice(d, Math.min(l.length, k + 1)).map(r => sur(r, 0, -0.62)), 0.19, 4, false, true); d = k; }
   }
   yield;
-  for (let i = 2, n = 0; i < v.n - 2; i += 7, n++) {
+  for (let i = 2, n = 0; i < v.n - 2; i += 10, n++) {
     if (v.genre[i] === V_AIR) continue; const r = repere(i), pt = (s: number, h: number, f: number): V => sur(r, s, h, f);
     // éclisse : une tôle en V de l'épine aux rails, vue des deux côtés
     t.en(BLEU, LAQUE); { t.pan(pt(-0.55, -0.24, -0.05), pt(-0.1, -0.52, -0.09), pt(-0.1, -0.52, 0.09), pt(-0.55, -0.24, 0.05), null, true); t.pan(pt(0.1, -0.52, -0.09), pt(0.55, -0.24, -0.05), pt(0.55, -0.24, 0.05), pt(0.1, -0.52, 0.09), null, true); }
     if (v.genre[i] !== V_CHAINE && !(r.o[0] > NOIR.x0 && r.o[0] < NOIR.x1 && -r.o[2] > NOIR.y0)) for (const s of [-1, 1]) L.pose(pt(s * 0.2, -0.74, 0), 0.055, TEINTES_AMP[n % 6], (n % 6) / 6);
     // passerelle de service le long de la montée, et la chaîne
-    if (v.genre[i] === V_CHAINE && r.o[1] > 3) { t.en(0x5a616c, ACIER_M); t.pan(pt(0.75, -0.5, -0.7), pt(1.35, -0.5, -0.7), pt(1.35, -0.5, 0.7), pt(0.75, -0.5, 0.7), null, true); t.en(CREME, LAQUE).tube([pt(1.35, -0.5, 0), add(pt(1.35, -0.5, 0), Y, 0.95)], 0.025, 3); const q = v.genre[i + 7] === V_CHAINE ? repere(i + 7) : r; t.tube([add(pt(1.35, -0.5, 0), Y, 0.95), add(sur(q, 1.35, -0.5), Y, 0.95)], 0.025, 3); if (n % 2) L.pose(add(pt(1.35, -0.5, 0), Y, 1.02), 0.06, CHAUD, (n % 8) / 8); }
+    if (v.genre[i] === V_CHAINE && r.o[1] > 3) { t.en(0x5a616c, ACIER_M); t.pan(pt(0.75, -0.5, -0.7), pt(1.35, -0.5, -0.7), pt(1.35, -0.5, 0.7), pt(0.75, -0.5, 0.7), null, true); t.en(CREME, LAQUE).tube([pt(1.35, -0.5, 0), add(pt(1.35, -0.5, 0), Y, 0.95)], 0.025, 3); const q = v.genre[i + 10] === V_CHAINE ? repere(i + 10) : r; t.tube([add(pt(1.35, -0.5, 0), Y, 0.95), add(sur(q, 1.35, -0.5), Y, 0.95)], 0.025, 3); if (n % 2) L.pose(add(pt(1.35, -0.5, 0), Y, 1.02), 0.06, CHAUD, (n % 8) / 8); }
   }
   yield; const F = piedsVoie();
   for (const [x, y, z] of F) {
-    t.en(BETON, MAT).bloc(x, y, 0, 0.3, 1.1, 1.1); t.en(ACIER, ACIER_M).tour(R(x, y, 0.3), [[0.42, 0], [0.42, 0.05], [0.26, 0.05], [0.24, 0.3]], 6); t.fin(() => { for (let k = 0; k < 4; k++) { const a = Math.PI * (k / 2 + 0.25); t.tour(R(x + Math.cos(a) * 0.34, y + Math.sin(a) * 0.34, 0.34), [[0.045, 0], [0, 0.07]], 4); } });
-    t.en(BLANC, LAQUE).tube([R(x, y, 0.3), R(x, y, z)], q => 0.23 - 0.05 * q, 6); t.spectral(() => t.tube([R(x, y, 0.3), R(x, y, z)], 0.21, 3)); { if (z > 3) { t.en(BLEU, LAQUE).tour(R(x, y, 0.3), [[0.25, 0], [0.245, 1.5]], 8); t.en(OR, DORE).tour(R(x, y, 1.8), [[0.25, -0.05], [0.32, 0], [0.25, 0.05]], 6); } t.en(BLANC, LAQUE); for (let k = 1; k < z / 7; k++) t.tour(R(x, y, k * 7), [[0.32, -0.06], [0.32, 0.06]], 6); }
+    t.en(BETON, MAT).bloc(x, y, 0, 0.3, 1.1, 1.1); t.en(ACIER, ACIER_M).tour(R(x, y, 0.3), [[0.42, 0], [0.42, 0.05], [0.26, 0.05], [0.24, 0.3]], 5); t.fin(() => { for (let k = 0; k < 4; k++) { const a = Math.PI * (k / 2 + 0.25); t.tour(R(x + Math.cos(a) * 0.34, y + Math.sin(a) * 0.34, 0.34), [[0.045, 0], [0, 0.07]], 4); } });
+    t.en(BLANC, LAQUE).tube([R(x, y, 0.3), R(x, y, z)], q => 0.23 - 0.05 * q, 5); t.spectral(() => t.tube([R(x, y, 0.3), R(x, y, z)], 0.21, 3)); { if (z > 3) { t.en(BLEU, LAQUE).tour(R(x, y, 0.3), [[0.25, 0], [0.245, 1.5]], 6); t.en(OR, DORE).tour(R(x, y, 1.8), [[0.25, -0.05], [0.32, 0], [0.25, 0.05]], 6); } t.en(BLANC, LAQUE); for (let k = 1; k < z / 7; k++) t.tour(R(x, y, k * 7), [[0.32, -0.06], [0.32, 0.06]], 6); }
     t.en(ROUGE, LAQUE).tour(R(x, y, z - 0.2), [[0.27, -0.45], [0.32, 0], [0.32, 0.12], [0, 0.12]], 6);
   }
   // croisillons entre les poteaux voisins de la montée, au-dessus des têtes
-  { t.en(BLANC, LAQUE); for (let k = 1; k < F.length; k++) { const a = F[k - 1], b = F[k], h = Math.min(a[2], b[2]) - 1; if (Math.abs(a[1] - b[1]) > 0.1 || Math.abs(a[0] - b[0]) > 9 || a[0] > 458 || h < 6) continue; const n = Math.max(1, Math.round((h - 4) / 6)); for (let j = 0; j < n; j++) { const z0 = 4 + (h - 4) * j / n, z1 = 4 + (h - 4) * (j + 1) / n; t.tube([R(a[0], a[1], z0), R(b[0], b[1], z1)], 0.055, 4); t.tube([R(a[0], a[1], z1), R(b[0], b[1], z0)], 0.055, 4); t.tube([R(a[0], a[1], z1), R(b[0], b[1], z1)], 0.07, 4); } } }
+  { t.en(BLANC, LAQUE); for (let k = 1; k < F.length; k++) { const a = F[k - 1], b = F[k], h = Math.min(a[2], b[2]) - 1; if (Math.abs(a[1] - b[1]) > 0.1 || Math.abs(a[0] - b[0]) > 9 || a[0] > 458 || h < 6) continue; const n = Math.max(1, Math.round((h - 4) / 6)); for (let j = 0; j < n; j++) { const z0 = 4 + (h - 4) * j / n, z1 = 4 + (h - 4) * (j + 1) / n; t.tube([R(a[0], a[1], z0), R(b[0], b[1], z1)], 0.055, 3); t.tube([R(a[0], a[1], z1), R(b[0], b[1], z0)], 0.055, 3); t.tube([R(a[0], a[1], z1), R(b[0], b[1], z1)], 0.07, 3); } } }
   // au bord de chaque vol : butée rayée et grand cerceau d'ampoules que le train traverse
   for (const [s0, s1] of vols()) for (const s of [s0, s1]) {
     const r = repere(Math.round(s / PAS_VOIE)), n = 24; for (let k = 0; k < 6; k++) t.en(k % 2 ? OR : NOIRC, LAQUE).boite(sur(r, -0.6 + k * 0.24, -0.34), fois(r.d, 0.12), fois(r.u, 0.13), fois(r.f, 0.1));
@@ -194,15 +194,19 @@ export function noir(t: Moule, S: Moule, L: Lampions): void {
   for (let k = 0; k <= n; k++) if (k) tour(k === n ? x1 - 0.8 : x0 + k * l, 7.8, k % 2 ? 0x7a1a3a : 0x3a1a78); tour(x0 + 0.8, 7.8, 0x3a1a78);
   { for (let k = 0; k < 47; k++) { const a = x0 + 0.75 + k * 1.5; for (const j of [0, 1]) { t.en([0x6b6078, 0x7c7088, 0x5c526c][(k + j * 2) % 3], MAT); const e = y0 - 0.24 - (k % 3) * 0.03, z0 = 0.015 + j * 0.34, P = (q: number, w: number, h: number): V => R(a + j * 0.7 - 0.35 + q * 0.72, w, z0 + h); t.pan(P(-1, e, 0), P(1, e, 0), P(1, e, 0.33), P(-1, e, 0.33)); t.pan(P(-1, e, 0.33), P(1, e, 0.33), P(1, y0, 0.33), P(-1, y0, 0.33)); } } }
   // créneaux découpés, coulures de bave verte, lanternes
-  t.en(0x5a4878, MAT); for (let k = 0; k < 35; k++) if (Math.abs(x0 + 1 + k * 2 - (x0 + x1) / 2) > 8.2) t.bloc(x0 + 1 + k * 2, y0 + 0.2, z, z + 0.9 + (k * 7 % 3) * 0.18, 1.15, 0.45, 0.07); t.en(0x7d6a9a, MAT).bloc((x0 + x1) / 2, y0 + 0.1, z - 0.12, z + 0.12, x1 - x0, 0.75, 0.06);
+  t.en(0x5a4878, MAT); for (let k = 0; k < 35; k++) if (Math.abs(x0 + 1 + k * 2 - (x0 + x1) / 2) > 8.2) t.bloc(x0 + 1 + k * 2, y0 + 0.2, z, z + 0.9 + (k * 7 % 3) * 0.18, 1.15, 0.45, 0); t.en(0x7d6a9a, MAT).bloc((x0 + x1) / 2, y0 + 0.1, z - 0.12, z + 0.12, x1 - x0, 0.75, 0.06);
   t.en(0x6fd23a, [1, 0, 0.12, 0.5]); { for (let k = 0; k < 40; k++) { const a = x0 + 1.4 + k * 1.72, q = 0.5 + (k * 13 % 7) * 0.2; t.nappe((u, b) => { const f = 1 - b, r = 0.13 * (0.35 + 0.65 * f ** 3) + 0.09 * Math.exp(-(((b - 0.9) / 0.1) ** 2)); return R(a - Math.cos(u * Math.PI) * r * (1 + 1.6 * f ** 6), y0 - 0.3 - Math.sin(u * Math.PI) * r * 0.6, z + 0.05 - b * q); }, 2, 4, { inv: true }); } }
   enseigne(t, L, 'tunnel', R((x0 + x1) / 2, y0 - 0.35, z + 0.1), 15.6, 3.9, X, 0.34, 0.42); for (let k = 0; k < n; k++) L.rang(R(x0 + k * l + 1.1, y0 - 0.2, 7.2), R(x0 + (k + 1) * l - 1.1, y0 - 0.2, 7.2), 0.6, 0.065, [0x9dff4a, 0xb05aff, 0xff7a2a], 6);
   // retour de la façade à l'est, au pied de la gueule
   t.en(0xffffff, [0.2, 0, 0.55, 0.55]).pan(R(x1 + 0.05, y0 + 0.9, 0.7), R(x1 + 0.05, ye - 3.7, 0.7), R(x1 + 0.05, ye - 3.7, z - 0.05), R(x1 + 0.05, y0 + 0.9, z - 0.05), part(ZONE.fresqueA, 0.62, 0, 0.8, 1));
-  // (le bas du crâne s'arrête au mur : le plafond du tunnel reste noir)
-  { const d = t.p.length; gueule(t, x1, ye); for (let k = d; k < t.p.length; k += 3) if (t.p[k + 1] < z + 0.1) t.p[k] = Math.max(t.p[k], x1); }
   // sortie : arche de voussoirs
   for (let k = 0; k < 13; k++) { const a = Math.PI * k / 12, c = R(x0 - 0.12, yo + Math.cos(a) * 2.6, 2.6 + Math.sin(a) * 2.9), d: V = [0, Math.sin(a), -Math.cos(a)], q: V = [0, Math.cos(a), Math.sin(a)]; t.en(k % 2 ? 0x7c7088 : 0x655a78, MAT).boite(c, [0.3, 0, 0], fois(d, 0.42), fois(q, 0.36), 0.05); } for (const s of [-1, 1]) for (let k = 0; k < 4; k++) t.en(k % 2 ? 0x655a78 : 0x7c7088, MAT).bloc(x0 - 0.12, yo + s * 2.6, k * 0.65, (k + 1) * 0.65, 0.6, 0.84, 0.05);
+}
+/** La gueule à sa place, dans sa propre maille : loin d'elle, le reste du tunnel garde ses détails sans elle. */
+export function gueuleTunnel(t: Moule): void {
+  const { x1, z } = NOIR; gueule(t, x1, laVoie().p[3 * Math.round(tunnel()[0] / PAS_VOIE) + 1]);
+  // le bas du crâne s'arrête au mur : le plafond du tunnel reste noir
+  for (let k = 0; k < t.p.length; k += 3) if (t.p[k + 1] < z + 0.1) t.p[k] = Math.max(t.p[k], x1);
 }
 /** La gueule du tunnel : une tête de monstre moulée ; le train entre entre ses dents (elle regarde vers l'est, d'où il arrive). */
 function gueule(t: Moule, x1: number, ye: number): void {

@@ -133,11 +133,15 @@ export function imageFoire(t: number): void {
     const fl = hypot(q.f[0], q.f[1]) || 1, fx = q.f[0] / fl, fy = q.f[1] / fl;
     M.makeRotationY(Math.atan2(-fy, -fx) + tour).scale(S.set(ech, k === 0 ? Math.max(0.001, ech) : ech, ech)).setPosition(q.x - fy * cote, Math.max(0, z), -(q.y + fx * cote)); poser(o, M);
   }
-  f.gerbe.visible = gerbeT >= 0; if (gerbeT >= 0) { poser(f.gerbe, M.identity()); f.gerbe.visible = poserGerbe(f.gerbe, gerbeT, gerbeX, Math.max(BASSIN.x0 + 2, Math.min(gerbeX, p.x + 1)), (BASSIN.y0 + BASSIN.y1) / 2, camera.position); }
   const dx = Math.max(0, QUAIS[0].x - 20 - camera.position.x, camera.position.x - 420), dy = Math.max(0, 130 + camera.position.z); orgueForain(Math.max(0, 1 - hypot(dx, dy) / 70) * (abord === M_HUIT ? 0.25 * (1 - dedans) : 1));
 }
+/** La gerbe se règle sur la caméra de cette image-ci : posée avant elle, les filets les plus proches barraient l'écran. */
+function gerbeVue(cam: THREE.Camera): void {
+  const f = foire; if (!f) return; f.gerbe.visible = montree && gerbeT >= 0 && cam.position.x > 90; if (!f.gerbe.visible) return;
+  poser(f.gerbe, M.identity()); f.gerbe.visible = poserGerbe(f.gerbe, gerbeT, gerbeX, Math.max(BASSIN.x0 + 2, Math.min(gerbeX, p.x + 1)), (BASSIN.y0 + BASSIN.y1) / 2, cam.position);
+}
 /** Caméra posée, juste avant le tracé : ce qui est dans le champ, de près ou de loin. */
-export function trierFoire(cam: THREE.PerspectiveCamera): void {
+export function trierFoire(cam: THREE.PerspectiveCamera): void { gerbeVue(cam);
   if (!foire || !montree) return; for (const t of [foire.nacelles, foire.passagers, foire.caisses, foire.pilotes]) t.trier(cam);
   enseigne = enseigneVue(-cam.position.z, enseigne, abord === M_AUTOS); foire.enseigne.visible &&= enseigne; foire.ampoules.geometry.setDrawRange(0, enseigne ? Infinity : foire.fixes);
 }

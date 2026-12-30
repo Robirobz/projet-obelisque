@@ -89,6 +89,7 @@ export class Moule {
   }
   /** Boîte de centre c et de demi-axes u, v, w (directs) ; `bi` : arêtes adoucies, en mètres. */
   boite(c: V, u: V, v: V, w: V, bi = 0): void {
+    if (this.grain < 1) bi = 0;
     const A = [u, v, w], l = A.map(a => Math.hypot(...a) || 1), N = A.map(unit), coin = (i: number, j: number, k: number, f: number): V => { const s = [i, j, k]; let q = c; for (let x = 0; x < 3; x++) q = add(q, N[x], s[x] * (l[x] - (x === f ? 0 : Math.min(bi, l[x] * 0.8)))); return q; };
     const id: number[][] = []; for (let f = 0; f < 3; f++) for (const s of [-1, 1]) { const a = (f + 1) % 3, b = (f + 2) % 3, e: number[] = []; for (const [x, y] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) { const q = [0, 0, 0]; q[f] = s; q[a] = x; q[b] = y; e[(x + 1) / 2 + (y + 1)] = this.som(coin(q[0], q[1], q[2], f), fois(N[f], s)); }
       id.push(e); this.i.push(...(s > 0 ? [e[0], e[1], e[3], e[0], e[3], e[2]] : [e[0], e[3], e[1], e[0], e[2], e[3]])); }
@@ -127,10 +128,10 @@ export class Moule {
 }
 
 const oeil = new THREE.Vector3();
-/** Parts de l'index (T930) : à plus de `loin` m de `boite` (2,5 m de marge entre les deux sens) les menus détails se taisent. */
+/** Parts de l'index (T930) : à plus de `loin` m de `boite` (2,5 m de marge entre les deux sens) les menus détails se taisent, ou la version de loin (`avecLoin`) prend la place de tout. */
 export function paliers(o: THREE.Mesh, loin: number, boite: THREE.Box3): void {
-  const g = o.geometry, [reste, tout, , s] = g.userData.parts as [number, number, number, number]; let pres = true; g.setDrawRange(s, tout);
-  o.onBeforeRender = (_r, _s, cam) => { const d = boite.distanceToPoint(oeil.setFromMatrixPosition(cam.matrixWorld)); if (pres ? d > loin + 1.25 : d < loin - 1.25) pres = !pres; g.setDrawRange(s, pres ? tout : reste); };
+  const g = o.geometry, [reste, tout, l, s] = g.userData.parts as [number, number, number, number]; let pres = true; g.setDrawRange(s, tout);
+  o.onBeforeRender = (_r, _s, cam) => { const d = boite.distanceToPoint(oeil.setFromMatrixPosition(cam.matrixWorld)); if (pres ? d > loin + 1.25 : d < loin - 1.25) pres = !pres; if (pres || !l) g.setDrawRange(s, pres ? tout : reste); else g.setDrawRange(s + tout, l); };
 }
 /** L'ombre n'a que faire de la planche, que Three.js recopie de la laque : sans elle, c'est le programme d'ombre de la place, sans lecture d'image. */
 const mOmbre = Object.defineProperty(new THREE.MeshDepthMaterial(), 'map', { get: () => null, set: () => undefined });

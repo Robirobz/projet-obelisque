@@ -9,8 +9,8 @@ import { ACIER, BLANC, BLEU, CREME, NOIRC, OR, ROUGE } from './foire-fixe';
 const TAU = Math.PI * 2, DORE: Matiere = [0.9, 0.85, 0, 0.5];
 
 /** La roue dans son plan, moyeu à l'origine : deux couronnes en treillis, haubans, étoile du moyeu. */
-export function roueMobile(t: Moule, L: Lampions): void {
-  const n = 40, r = ROUE.r, b0 = r - 2.2, at = (k: number, q: number, z: number): V => [Math.sin(k / n * TAU) * q, -Math.cos(k / n * TAU) * q, z], anneau = (q: number, z: number, e: number, m = 50, s = 5): void => t.tube(Array.from({ length: m }, (_, k): V => [Math.sin(k / m * TAU) * q, -Math.cos(k / m * TAU) * q, z]), e, s, true);
+export function roueMobile(t: Moule, L: Lampions, cercle = 50): void {
+  const n = 40, r = ROUE.r, b0 = r - 2.2, at = (k: number, q: number, z: number): V => [Math.sin(k / n * TAU) * q, -Math.cos(k / n * TAU) * q, z], anneau = (q: number, z: number, e: number, m = cercle, s = 5): void => t.tube(Array.from({ length: m }, (_, k): V => [Math.sin(k / m * TAU) * q, -Math.cos(k / m * TAU) * q, z]), e, s, true);
   for (const s of [-1, 1]) {
     const y = s * 1.35; t.en(BLANC, LAQUE); anneau(r, y, 0.13); t.en(ROUGE, LAQUE); anneau(b0, y, 0.085); t.en(BLEU, LAQUE); anneau(r * 0.45, y * 1.06, 0.06, 40, 5);
     t.en(BLANC, LAQUE); for (let k = 0; k < n; k++) { t.tube([at(k, r, y), at(k + (k % 2 ? 1 : -1), b0, y)], 0.045, 4); if (k % 2) continue; t.tube([at(k, 1.3, y * 1.2), at(k, b0, y)], 0.055, 5); }
@@ -25,17 +25,17 @@ export function roueMobile(t: Moule, L: Lampions): void {
 const ovale = (a: number, ax: number, az: number, p: number, h: number, dx = 0): V => { const c = Math.cos(a), s = Math.sin(a); return [dx + Math.sign(c) * Math.abs(c) ** p * ax, h, -Math.sign(s) * Math.abs(s) ** p * az]; };
 /** Une nacelle, origine à son axe : baquet galbé, filets dorés, banquettes capitonnées, dais rayé. */
 export function nacelleGeo(grain = 1): Moule {
-  const t = new Moule(grain), h = -ROUE.pend, P = 0.5, prof: [number, number][] = [[0.45, -0.14], [0.82, -0.1], [0.97, 0.06], [1.02, 0.4], [1, 0.72], [1.04, 0.84]], flanc = (b: number, k: number): [number, number] => { const q = b * (prof.length - 1), i = Math.min(prof.length - 2, Math.floor(q)), f = q - i; return [(prof[i][0] + (prof[i + 1][0] - prof[i][0]) * f) * k, prof[i][1] + (prof[i + 1][1] - prof[i][1]) * f]; };
+  const t = new Moule(grain), pas = grain < 1 ? 1 : 3, h = -ROUE.pend, P = 0.5, prof: [number, number][] = [[0.45, -0.14], [0.82, -0.1], [0.97, 0.06], [1.02, 0.4], [1, 0.72], [1.04, 0.84]], flanc = (b: number, k: number): [number, number] => { const q = b * (prof.length - 1), i = Math.min(prof.length - 2, Math.floor(q)), f = q - i; return [(prof[i][0] + (prof[i + 1][0] - prof[i][0]) * f) * k, prof[i][1] + (prof[i + 1][1] - prof[i][1]) * f]; };
   t.en(0xffffff, TEINTEE).nappe((a, b) => { const [q, z] = flanc(b, 1); return ovale(a * TAU, 0.95 * q, 0.75 * q, P, h + z); }, 18, 5, { ferme: true });
   t.en(0x7a4a2c, CUIR).nappe((a, b) => ovale(a * TAU, 0.93 * (1 - 0.02 * b), 0.72, P, h + 0.02 + 0.82 * b), 14, 1, { ferme: true, inv: true }); t.en(0x6a4a34, CUIR).nappe((a, b) => ovale(a * TAU, 0.93 * (1 - b), 0.72 * (1 - b), P, h + 0.02), 14, 1, { ferme: true });
-  t.en(OR, DORE).tube(Array.from({ length: 20 }, (_, k) => ovale(k / 20 * TAU, 0.985, 0.78, P, h + 0.85)), 0.037, 3, true); t.fin(() => t.tube(Array.from({ length: 20 }, (_, k) => ovale(k / 20 * TAU, 0.985, 0.785, P, h + 0.42)), 0.02, 3, true)); t.boule([0, h - 0.18, 0], 0.13, 0.1, 0.13, 8, 4);
+  t.en(OR, DORE).tube(Array.from({ length: 20 }, (_, k) => ovale(k / 20 * TAU, 0.985, 0.78, P, h + 0.85)), 0.037, 3, true); t.fin(() => t.tube(Array.from({ length: 20 }, (_, k) => ovale(k / 20 * TAU, 0.985, 0.785, P, h + 0.42)), 0.02, 3, true)); if (grain === 1) t.boule([0, h - 0.18, 0], 0.13, 0.1, 0.13, 8, 4);
   // médaillon sur chaque flanc
   t.fin(() => { for (const s of [-1, 1]) { t.en(CREME, LAQUE).tour([0, h + 0.62, s * 0.765], [[0.16, 0], [0.13, 0.025], [0, 0.025]], 12, [0, 0, s]); t.en(ROUGE, LAQUE); for (let k = 0; k < 5; k++) { const a = k / 5 * TAU + Math.PI / 2, o: V = [0, h + 0.62, s * 0.793], q = (u: number, r: number): V => add(o, [Math.cos(u) * r, Math.sin(u) * r, 0]); t.pan(q(a - 0.63, 0.045), q(a, 0.115), q(a + 0.63, 0.045), o, null, true); } } });
   // banquettes : assise, dossier, boutons
   for (const s of [-1, 1]) { t.en(0xa01c2c, CUIR); t.boite([s * 0.64, h + 0.36, 0], [0.24, 0, 0], [0, 0.085, 0], [0, 0, 0.6]); t.boite([s * 0.85, h + 0.63, 0], [0.05, 0.02 * s, 0], [-0.02 * s, 0.22, 0], [0, 0, 0.56]); t.fin(() => { t.en(OR, DORE); for (let k = -1; k <= 1; k++) t.boule([s * 0.795, h + 0.66, k * 0.3], 0.02, 0.02, 0.02, 4, 2); }); }
   // volant central, montants cintrés, dais
-  t.fin(() => { t.en(ACIER, CHROME).tube([[0, h, 0], [0, h + 0.62, 0]], 0.03, 5); t.tour([0, h + 0.62, 0], [[0.2, 0], [0.235, 0.02], [0.2, 0.04], [0, 0.03]], 10); }); for (const x of [-1, 1]) for (const z of [-1, 1]) t.en(OR, DORE).tube(Array.from({ length: 4 }, (_, k): V => { const q = k / 3; return [x * (0.83 + 0.05 * Math.sin(q * Math.PI)), h + 0.84 + q * 1.14, z * (0.56 + 0.05 * Math.sin(q * Math.PI))]; }), 0.024, 4);
-  const m = 16, bord = (a: number, b: number): V => { const k = Math.cos(b * Math.PI / 2), c = 1 + 0.06 * (1 - b) ** 3; return [Math.cos(a) * 1.2 * k * c, h + 1.97 + 0.44 * Math.sin(b * Math.PI / 2) ** 1.25, -Math.sin(a) * 1 * k * c]; };
+  t.fin(() => { t.en(ACIER, CHROME).tube([[0, h, 0], [0, h + 0.62, 0]], 0.03, 5); t.tour([0, h + 0.62, 0], [[0.2, 0], [0.235, 0.02], [0.2, 0.04], [0, 0.03]], 10); }); for (const x of [-1, 1]) for (const z of [-1, 1]) t.en(OR, DORE).tube(Array.from({ length: pas + 1 }, (_, k): V => { const q = k / pas; return [x * (0.83 + 0.05 * Math.sin(q * Math.PI)), h + 0.84 + q * 1.14, z * (0.56 + 0.05 * Math.sin(q * Math.PI))]; }), 0.024, 4);
+  const m = grain < 1 ? 8 : 16, bord = (a: number, b: number): V => { const k = Math.cos(b * Math.PI / 2), c = 1 + 0.06 * (1 - b) ** 3; return [Math.cos(a) * 1.2 * k * c, h + 1.97 + 0.44 * Math.sin(b * Math.PI / 2) ** 1.25, -Math.sin(a) * 1 * k * c]; };
   for (let k = 0; k < m; k++) { t.en(k % 2 ? CREME : 0xffffff, k % 2 ? TOILE : TEINTEE); for (const inv of [false, true]) t.nappe((a, b) => bord((k + a) / m * TAU, b), 1, inv ? 1 : 3, { inv }); const a = bord(k / m * TAU, 0), b = bord((k + 1) / m * TAU, 0); t.feston(a, b, 0.17, 1, k % 2 ? CREME : 0xffffff, 0, k % 2 ? TOILE : TEINTEE); }
   t.en(OR, DORE).boule([0, h + 2.44, 0], 0.07, 0.1, 0.07, 6, 4); return t;
 }

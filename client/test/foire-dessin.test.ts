@@ -21,7 +21,7 @@ let f: Foire; const parts = (o: THREE.Mesh) => (o.geometry.userData.parts as num
 beforeAll(async () => { const { monterFoire } = await import('../src/decor/foire'), g = monterFoire(); let r = g.next(); while (!r.done) r = g.next(); f = r.value; });
 /** (les marches de la gare, qu'on monte, mises à part) Sommets fixes à hauteur de corps (0,35 à 1,7 m) à plus de `m` d'un solide de la liste. */
 const nus = (l: ReturnType<typeof solidesFoire>, m: number): string[] => {
-  const o = new Set<string>(); for (const n of ['pied-roue', 'piste', 'baraques', 'guirlandes', 'tunnel', 'huit', 'plancher', 'enseigne']) { const g = piece(n).geometry, a = g.attributes.position.array, vus = new Set(Array.from(g.index!.array as Uint16Array).slice((g.userData.parts as number[] | undefined)?.[3] ?? 0)); for (let k = 0; k < a.length; k += 3) { if (!vus.has(k / 3)) continue; const x = a[k], y = -a[k + 2]; if (n === 'tunnel' && x > 403.6 && x < 407.4 && y < 135.6) continue; if (a[k + 1] > 0.35 && a[k + 1] < 1.7 && !l.some(s => staticGap(s as never, x, y) <= m)) o.add(`${n} ${x.toFixed(0)},${y.toFixed(0)}`); } } return [...o];
+  const o = new Set<string>(); for (const n of ['pied-roue', 'piste', 'baraques', 'guirlandes', 'tunnel', 'gueule', 'huit', 'plancher', 'enseigne']) { const g = piece(n).geometry, a = g.attributes.position.array, vus = new Set(Array.from(g.index!.array as Uint16Array).slice((g.userData.parts as number[] | undefined)?.[3] ?? 0)); for (let k = 0; k < a.length; k += 3) { if (!vus.has(k / 3)) continue; const x = a[k], y = -a[k + 2]; if (n === 'piste' && x > 403.6 && x < 407.4 && y < 135.6) continue; if (a[k + 1] > 0.35 && a[k + 1] < 1.7 && !l.some(s => staticGap(s as never, x, y) <= m)) o.add(`${n} ${x.toFixed(0)},${y.toFixed(0)}`); } } return [...o];
 };
 describe('foire dessinée', () => {
   it('rien de fixe à hauteur de corps qu’on traverserait, et chaque baraque, mât ou arche compte', () => {
@@ -38,11 +38,11 @@ describe('foire dessinée', () => {
     for (const q of QUAIS) for (const [x, y, a, b] of habits) expect(Math.hypot(Math.max(0, Math.abs(q.x - x) - a), Math.max(0, Math.abs(q.y - y) - b)), `${q.nom} et ${x},${y}`).toBeGreaterThan(1.5);
   });
   it('rien ne dépasse de la façade dans le noir du tunnel', () => {
-    const a = piece('tunnel').geometry.attributes.position.array, o = new Set<string>(); for (let k = 0; k < a.length; k += 3) { const x = a[k], z = a[k + 1], y = -a[k + 2]; if (x > NOIR.x0 + 0.3 && x < NOIR.x1 - 0.3 && z < NOIR.z - 0.2 && y > NOIR.y0 + 0.16 && y < NOIR.y1 - 0.16) o.add(`${x.toFixed(0)},${y.toFixed(0)},${z.toFixed(0)}`); } expect([...o]).toEqual([]);
+    const o = new Set<string>(); for (const a of ['tunnel', 'gueule'].map(n => piece(n).geometry.attributes.position.array)) for (let k = 0; k < a.length; k += 3) { const x = a[k], z = a[k + 1], y = -a[k + 2]; if (x > NOIR.x0 + 0.3 && x < NOIR.x1 - 0.3 && z < NOIR.z - 0.2 && y > NOIR.y0 + 0.16 && y < NOIR.y1 - 0.16) o.add(`${x.toFixed(0)},${y.toFixed(0)},${z.toFixed(0)}`); } expect([...o]).toEqual([]);
   });
   it('les enseignes ont toutes leurs lettres', () => { for (const m of ['GRAND HUIT', 'GRANDE ROUE', 'TUNNEL DE LA PEUR', 'AUTOS TAMPONNEUSES', 'BARBE À PAPA', 'PÊCHE AUX CANARDS', 'LOTERIE', 'CAISSE', 'GAUFRES']) for (const c of m.replace(/ /g, '')) expect(mot(c).larg, `${c} de ${m}`).toBeGreaterThan(0.2); });
   it('budget : triangles de près, de loin et dans l’ombre ; une seule pièce porte l’ombre', () => {
-    const fixes = ['huit', 'piste', 'pied-roue', 'tunnel', 'baraques', 'guirlandes'].map(n => parts(piece(n))), som = (k: number) => fixes.reduce((s, q) => s + q[k], 0);
+    const fixes = ['huit', 'piste', 'pied-roue', 'tunnel', 'gueule', 'baraques', 'guirlandes'].map(n => parts(piece(n))), som = (k: number) => fixes.reduce((s, q) => s + q[k], 0);
     expect(som(0)).toBeLessThan(BUDGET.reste); expect(som(1)).toBeLessThan(BUDGET.tout); expect(som(3)).toBeGreaterThan(1000); expect(som(3)).toBeLessThan(BUDGET.ombre); expect(f.mailles.filter(o => o.castShadow).map(o => o.name)).toEqual(['zone-tuileries-foire-huit']);
     const loin = (t: Troupe) => parts(t.pres)[2]; expect(loin(f.nacelles) * ROUE.n + (loin(f.caisses) + loin(f.pilotes)) * AUTO.n).toBeLessThan(BUDGET.loin); expect(parts(f.passagers.pres)[1] * TRAIN.wagons * 2).toBeLessThan(8000);
     expect(new Set(f.mailles.map(o => (o.material as THREE.Material))).size).toBe(5); expect(f.mailles.length).toBeLessThan(31);
