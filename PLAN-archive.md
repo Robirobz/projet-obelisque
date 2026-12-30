@@ -12,6 +12,7 @@ dans nos T20 (coup de pied), T19 (riposte), T16 (détails) et T17 (conduite au j
 Dans le texte des rangées `-main`, les numéros sont ceux de `main` d'avant la fusion.
 
 ## Done (one line per merged task, newest first)
+- 30 déc. : T1027, outils de contrôle plus rapides : les planches de lieu et de raccord ne dessinent que les images photographiées, `npm run types` est incrémental (`IMAGES=anciennes` pour l'ancienne façon). Le jeu ne change pas. Reste : B1485.
 - 30 Dec: T996, no passer-by walks through a neighbouring place's furniture any more (opera's newsstand and ten other spots, eight places). Not seen in game; no rendering test.
 - 30 déc. : B1455 (ex-T971 ; PR #390, relue, puis reprises), 21 devantures autour de la gare Saint-Lazare : `havre` v28, `pepiniere` v19, `amsterdam` v18. Suite : T972. Reste : B1453, B1454. Non vérifiés : iPhone, nuit, temps d'image, essais de rendu.
 - **T873** (29 déc.) : `montmartre`, façades : une ligne par maison, 36 devantures ordinaires sans nom, `numeros/` branché, rue Vivienne ouverte jusqu’aux murs ; +12 011 triangles, +198 076 octets. Reste : B1261, B1262. Non vu sur iPhone.
