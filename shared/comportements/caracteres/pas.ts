@@ -8,8 +8,9 @@ import type { Prop } from '../../world';
 import { deloger, pasAssis } from './assis';
 import { cap, CALME, type Caractere, type Caracteres, chezLui, type Conduite, dire, type Entree, etape, geste, LOIN, LOIN_OUT, oublier, PARLE, PAS, PRES, PRES_OUT } from './etat';
 import { detour } from './detour';
+import { heurtTrepied } from './influenceur';
 import { cache, MONTEE, stepPlaces } from './places';
-import { poser, RANGS } from './postes';
+import { INFLUENCEUR, poser, RANGS } from './postes';
 import { CONDUITES } from './registre';
 import { EN_SELLE, POUSSE } from './velo';
 import { APRES, APRES_ORDINAIRE, G } from './textes';
@@ -29,7 +30,7 @@ const GOS: PedGo[] = RANGS.map(() => ({ dx: 0, dy: 0, speed: 0, fh: 0, sep: true
 export function stepCaracteres(s: Caracteres, peds: Ped[], shown: number, go: (PedGo | null)[], e: Entree, dt: number, conduites: readonly Conduite[] = CONDUITES, props: readonly Prop[] = AUCUN): void {
   s.t += dt; stepPlaces(s, peds, e);
   if (s.parleur >= 0) { const c = s.c[s.parleur]; if (c.phrase < 0 || c.tp >= PARLE) s.parleur = -1; }
-  for (let q = 0; q < s.c.length; q++) { const c = s.c[q]; if (c.rang >= 0 && c.rang < shown) go[c.rang] = pas(s, c, peds[c.rang], e, dt, conduites[q], props, peds); }
+  for (let q = 0; q < s.c.length; q++) { const c = s.c[q]; if (c.rang >= 0 && c.rang < shown) { if (q === INFLUENCEUR) heurtTrepied(c, peds[c.rang], e, peds); go[c.rang] = pas(s, c, peds[c.rang], e, dt, conduites[q], props, peds); } }
 }
 
 function pas(s: Caracteres, c: Caractere, p: Ped, e: Entree, dt: number, conduite: Conduite, props: readonly Prop[], tous: readonly Ped[]): PedGo | null {
