@@ -12,14 +12,17 @@ Demande du propriétaire, 29 décembre 2026 : « mapper depuis le Louvre jusqu'�
 | T823 | 6. Arcs-boutants, chapelles, pelouses | fait, à relire |
 | T823 | 7. Raccord à `carree`, voisins, catalogue | fait, à relire |
 
-## Ce qui est en jeu (@VC)
+## Ce qui est en jeu (`carree` v7, `colonnade` v10)
 
 - Porte ouest (1464,6 ; 53,19), à pied, sous la voûte de la cour Carrée. En ligne : serveur de niveau 16.
 - Au sud, vers `pontneuf` (1549,1 ; -36,4) : pas encore ouvert.
 
 ## Voisins à l'ouverture (T823, étape 7, 29 déc.)
 
-@VOISINS
+- `louvre` (v13) : rebâti avec la cour Carrée d'aujourd'hui. Sa maille lointaine `loin-carree-carree` ne montre plus la grille fermée du passage est.
+- `carree` (v7) : coin noir du passage et colonnes coupées corrigés (`details-colonnade.md`, étape 7).
+- `galerie` et `arts` : non rebâtis.
+- Résultats des bancs : `PROGRESS.md`, « T823 : `colonnade`, étape 7, voisins, catalogue et docs ».
 
 ## Limites
 

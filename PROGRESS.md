@@ -10408,3 +10408,14 @@ Essais : `client/test/t788-traversee.test.mjs` (échoue avec le paquet v7 pour l
 - **Pierre** : `facade_dauphine.pierre_rez` repeint les cases `z_refend` et `z_enduit` pour ce lieu seul, puis rend les teintes d'origine, que `orfevres` partage. Premier ton trop jaune au soleil sur le pavillon, adouci.
 - Vues avant et après : `lieu.mjs --vue`, six poses ; appels 41 à 48 contre 40 à 47 ; triangles 76 092 à 95 129 contre 75 914 à 94 951. Sur la dernière prise, le pavillon est sous l'ombre d'un nuage du jeu (vérifié : d'une prise à l'autre, seule la feuille des devantures a changé dans le paquet).
 - Non fait : tests de rendu, temps d'image, vitest entier, iPhone.
+
+## T823 : `colonnade`, étape 7, voisins, catalogue et docs (30 décembre)
+
+- **Voisins** : `louvre` v12 → v13, rebâti avec la cour Carrée d'aujourd'hui. Quatre éléments changent sur 75 : `loin-carree-carree` (337 → 333 triangles, plus de grille fermée), `loin-carree-sol`, leur atlas, et dans l'atlas `palais` l'image du fond de la cour. Sa voûte est, ouverte, y devenait noire (rayons perdus) : `passage_horloge.py` y met la place au soleil. `caches.txt` recalculé (770 triangles jamais vus sur 43 060) : identique. `galerie` et `arts` non rebâtis.
+- **Coin noir** : le mur autour de la voûte lisait l'atlas 10 % hors du morceau « pierre », sur le noir. `cour_carree.py` refuse maintenant toute lecture hors du morceau.
+- **Colonnes coupées** : pas le plan de coupe proche. La caméra se tenait entre les colonnes, le décor s'ouvrait devant elle (`devant.ts`). Piles marquées `zone-pile`, qui arrêtent la caméra (`camera-mur.ts`) : sur 2 232 poses du passage, décor ouvert 51,7 % → 0, caméra dans une pile 8,3 % → 0. Essai `t823-voisins.test.mjs`, avec son témoin.
+- **Paquets** : `carree` v7 1 611 220 octets, `colonnade` v10 1 634 488, `louvre` v13 1 918 428 (v12 : 1 919 344). Budgets inchangés.
+- **Carte** : le nom « Colonnade » (1500 ; 70) tombait hors de l'aire, déplacé sur l'axe du passage (1494 ; 57).
+- **Catalogue** : 38 lieux en jeu, 51 fiches moins 13 `HORS_JEU`. `t715-murs` : le cas connu `louvre > colonnade` a disparu, retiré de la liste.
+- `t499-chaine` : 5 délais de 60 s dépassés sous une charge de 30, 13 essais bons sur 13 relancé seul avec un délai plus long.
+- Non vérifié : iPhone, temps d'image, nuit, neige, jeu en ligne ; aucune suite de rendu, pas de vitest entier.

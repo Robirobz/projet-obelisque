@@ -27,7 +27,7 @@ Captures de la place et de ses alentours immédiats, telles quelles, interface c
 
 ## Où l'on va
 
-On commence sur la place de la Concorde. Au bord, les rues s'ouvrent quand on s'en approche ; 37 lieux se suivent aujourd'hui, à pied et en voiture sauf mention contraire.
+On commence sur la place de la Concorde. Au bord, les rues s'ouvrent quand on s'en approche ; 38 lieux se suivent aujourd'hui, à pied et en voiture sauf mention contraire.
 
 | Direction | Lieux |
 |---|---|
