@@ -103,9 +103,9 @@ def the(F, s0, s1, H):
         F.mur(X(a), X(b), 0.0, Z(2.1), 0.03, n)
         F.joue(X(a), 0.03, 0.1, 0.0, Z(2.1), FRONT, 1); F.joue(X(b), 0.03, 0.1, 0.0, Z(2.1), FRONT, -1)
     # porte en retrait
-    F.mur(pa, pb, 0.0, Z(2.1), -0.27, 'mon011-porte')
-    for s, g in ((pa, 1), (pb, -1)): F.joue(s, -0.27, 0.1, 0.0, Z(2.1), FRONT, g)
-    F.plat(pa, pb, -0.27, 0.1, Z(2.1), OMBRE, False)
+    F.mur(pa, pb, 0.0, Z(2.1), -0.31, 'mon011-porte')
+    for s, g in ((pa, 1), (pb, -1)): F.joue(s, -0.31, 0.1, 0.0, Z(2.1), FRONT, g)
+    F.plat(pa, pb, -0.31, 0.1, Z(2.1), OMBRE, False)
     # le store rentré : bandeau qui avance, ses deux barres claires, ses joues
     a, b = X(0.07), X(4.9)
     F.mur(a, b, Z(2.63), Z(3.07), 0.22, 'mon011-bande'); F.plat(a, b, 0.0, 0.22, Z(2.63), BANDE, False)

@@ -10286,3 +10286,7 @@ Paquet rebâti une fois avec toutes les devantures de `numeros/` (33 dessinées,
 - Essai `client/test/t914-notables-capucines.test.mjs` : cinq de ses six cas échouent sur le paquet v5 ; le sixième (rien n'avance au sol) garde une limite.
 - Le cinéma du 2 Capucines reste « à faire » : un pan de vitrine sombre, ni enseigne ni marquise.
 - Non faits : tests de rendu, temps d'image, vitest entier (GitHub), iPhone.
+
+## T923 : lieu montmartre assemblé (paquet v4, 30 déc.)
+
+Paquet rebâti avec les 18 fichiers de `numeros/` (27 devantures sur 36 clefs). B1400 expliqué par deux constructions de contrôle : l'écart vient des seules devantures, pas du relevé ni d'un défaut. Porte du 11 creusée de 0,27 à 0,31 m : `t873` rougissait sur le paquet rebâti. Budgets, partage du reste et vues : `docs/details-montmartre.md`, « Lieu assemblé ». Non fait : essais de rendu, temps d'image, vues de nuit, iPhone, vitest entier.

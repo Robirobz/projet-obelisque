@@ -1,6 +1,6 @@
 # `montmartre` : fin du bd des Italiens, carrefour Richelieu-Drouot, bd Montmartre (T801)
 
-Relevé du 29 déc. 2026. Coordonnées en mètres du jeu. Brouillon hors jeu (`horsJeu`), paquet v3 depuis T873.
+Relevé du 29 déc. 2026. Coordonnées en mètres du jeu. Brouillon hors jeu (`horsJeu`), paquet v4 depuis T923.
 
 ## Cadre et portes
 
@@ -43,7 +43,7 @@ Relevé du 29 déc. 2026. Coordonnées en mètres du jeu. Brouillon hors jeu (`h
 
 ## Reste
 
-- Façades notables (`tools/lieux/montmartre/notables.json`) ; devantures propres (`docs/lieux/montmartre-commerces.md`).
+- Façades notables (`tools/lieux/montmartre/notables.json`) ; sept commerces des 15, 18 et 23 sans dessin propre (B1412).
 - Raccord sur `capucines` ; voisins `peletier` et `fayette` non modifiés.
 
 ## Volumes, lumière et sol (T847, paquet v2)
@@ -76,3 +76,23 @@ Relevé du 29 déc. 2026. Coordonnées en mètres du jeu. Brouillon hors jeu (`h
 - **Reste** : rez-de-chaussée répétés et plats dans les rues latérales (sobres, ils coûtaient environ 7 000 triangles) ; terrasses ôtées (`terrasses` 0) ; étages tirés de trois dessins ; ni premier rang de lucarnes ni garde-corps d'attique sur les boulevards (`lucarnes`, `maisons.py`) : `t847-montmartre` mesure l'égout au plus haut du front.
 - **Essai** : `t873-facades-montmartre`.
 - **Coût** (contrôle du lieu, v2 puis v3) : 1 158 492 puis 1 356 568 octets ; 863 353 puis 1 010 492 téléchargés ; 23 079 puis 35 090 triangles au pire ; 22 puis 23 appels ; textures 17,9 puis 19,1 Mio ; aucun programme nouveau.
+
+## Lieu assemblé (T923, paquet v4)
+
+- **Devantures** : 36 clefs, toutes posées ; 27 dessinées par les 18 fichiers `numeros/montmartre_*.py`. Neuf restent ordinaires, faute de fichier : `mon14-ferme` (fermée, bouchée exprès), `mon16-livres` (non lue sur photo), et sept commerces des 15, 18 et 23 jamais commandés (B1412). Musée du 10 : notable, sans clef.
+- **B1400, l'écart de 67 320 octets** : pas un défaut. Sur un relevé frais et sans aucun fichier de `numeros/`, le paquet est identique à l'octet au v3 commité (1 356 568) ; avec les 11 fichiers déjà là avant le 11 Montmartre, il fait 1 423 888, soit l'écart exact. Le relevé n'y est pour rien : le paquet n'avait pas été rebâti depuis T873.
+- **Un défaut d'assemblage corrigé** : la porte du 11 Montmartre n'était en creux que de 0,27 m ; portée à 0,31, comme au 13 (`t873-facades-montmartre` exige 0,3 et rougissait).
+- **Budgets** (contrôle du lieu, v3 puis v4) : fichier 1 356 568 puis 1 457 900 octets sur 2 097 152 ; téléchargés 1 010 492 puis 1 087 036 sur 1 600 000 ; triangles au pire 35 090 puis 32 567 sur 60 000 ; appels 23 puis 23 sur 40 ; textures 19,1 puis 21,1 Mio sur 24 ; aucun programme nouveau.
+- **Reste, et partage proposé** (non mesuré) :
+
+| Suite | Triangles | Fichier | Téléchargés | Textures | Appels |
+|---|---|---|---|---|---|
+| Notables (musée de cire, Variétés, deux passages) | 12 000 | 250 000 | 200 000 | 1,2 Mio | 6 |
+| Sept commerces restants (B1412) | 840 | 28 672 | 25 000 | 0,5 Mio | 0 |
+| Arbres et vie | 5 000 | 60 000 | 50 000 | 0,3 Mio | 3 |
+| Raccord et rue suivante | 4 000 | 63 488 | 55 000 | 0,3 Mio | 6 |
+| Marge | 5 593 | 237 092 | 182 964 | 0,6 Mio | 2 |
+| Total restant | 27 433 | 639 252 | 512 964 | 2,9 Mio | 17 |
+
+- **Vu en jeu** (36 devantures à 8 m et 4 m, avant et après, et 22 vues de biais ; rendu logiciel, de jour) : ni devanture absente, ni trou, ni recouvrement entre voisines, ni vrai nom. Petite enseigne rouge de Chipotla : entière, au ras du bout du store.
+- **Restes à l'œil** : panneaux beiges sans rien au 9 Italiens (banque) ; des troncs cachent des noms (10, 13, 20 et 21 Montmartre), à voir aux arbres ; barrière basse devant le 5 et le 8 Montmartre, déjà là avant, à ôter au raccord ; de côté, le store du KFD cache en partie son second nom.
