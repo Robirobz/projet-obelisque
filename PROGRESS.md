@@ -10815,3 +10815,12 @@ Repère local I : `RepereLieu(-200, -965, -68.6)`. Écart = part des pixels qui 
 - Essai T992 lancé sur d'autres paquets : v14 6 échecs sur 10 ; premier jet 3 (boutiques en double, souches) ; sans les souches ôtées 2 ; sans `pieds` 3 ; v15 0.
 - `caches.txt` refait : 1 002 triangles jamais vus sur 40 229, les voisins en gardent 50, la contre-épreuve 117. Deux constructions de suite donnent le même fichier.
 - Piège : `octets()` rend déjà les plans remis en ordre pour la texture `sol` ; la relire par plans place une fausse bande d'ombre au nord. Lue en (1408, 576, 2), elle s'accorde avec le masque d'ombre pris dans la construction.
+
+## T991 : `opera`, `fayette` et `haussmann`, trois restes du carrefour La Fayette (30 décembre)
+
+- **B1470** : la tranche isolée était le kiosque à journaux du relevé (12 m²), monté comme un immeuble. `style.kiosques_releve` (nouvelle clef de `brouillon.py`) l'ôte du bâti et pose le kiosque du jeu ; `ilots` rend le nez de trottoir.
+- **B1310** : deux contours d'`ecarter` ôtent 22 murs nus de `loin-fayette-volumes` ; 18 228 rayons tirés du sol sans une différence.
+- **B1440** : la maison du coin passe en `volumes` `voisin` dans `fayette`. Première version : `opera` rendu, 212 rayons sur 848 passaient au travers du coin de la vue de remplacement, dont `pixels` ôtait les petites pièces ; `repli.garder` les tient toutes.
+- **`haussmann` rebâti** : sa feuille de sol doit rester celle d'`opera` (942 octets d'écart sinon, 15 admis). Les comptes exacts de `t559-raccord` suivent : un kiosque de plus, deux potelets de moins. Ces deux potelets et huit déplacements viennent des outils, à l'identique sans T991.
+- **Poids** : `opera` 1 856 464 puis 1 859 976 octets, `fayette` 1 582 116 puis 1 601 288, `haussmann` 1 935 080 puis 1 937 564 ; plafonds inchangés.
+- **Essai** : `t991-carrefour.test.mjs`, 7 cas sur 8 rouges sur les anciens paquets (le huitième garde les façades pleines). Aucune suite de rendu lancée.

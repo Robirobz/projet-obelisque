@@ -23,7 +23,7 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 
 | ID | Task | Status | Owner | Notes |
 |---|---|---|---|---|
-| T991 | `opera` and `fayette`: B1470 (lone façade slice), B1310 (far view doubling rue La Fayette), B1440 (rue Halévy corner over the red shop front) | doing | builder-visual | B1473, B1474 |
+| T991 | `opera` v19, `fayette` v19, `haussmann` v22: B1470 (the lone slice was a newsstand built as a 23 m block: now a kiosk), B1310 (22 doubled walls dropped), B1440 (corner copy dropped, kept in `fayette`'s stand-in). Whole places compared. Limits: rebuilding `haussmann` with today's tools moves 8 bollards/bins by 0.8 m and drops 2; night, frame time, iPhone not verified | review | builder-visual | B1473 (B1474 unused) |
 | T992 | `georgev`: B1442 (two one-storey bumps drawn 19.5 m high) | review | builder-visual | v15: both bumps now one storey (roof 10.8 m), the building behind has its façade back. Whole pack compared with v14, each change explained in `docs/lieux/georgev.md`; collisions identical; +2,480 bytes, +369 triangles, 39 calls. Far view of the Champs refreshed. `elysees` and `etoile` not rebuilt: under 400 px of 518,400 from the pavement. Not run: rendering suites, frame time, iPhone. |
 | T970 | Compteur de joueurs `/stats` | review | builder | `STATS_CLE` |
 | T821 | Louvre to Notre-Dame (owner, 29 Dec): five chained places, by car along the quay, on foot from the cour Carrée | doing | orchestrator | Rows `rue:` below. `ZONES_PROTO` 18 needed, so closed online until the server is redeployed by hand |
