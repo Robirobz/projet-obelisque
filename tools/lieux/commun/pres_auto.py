@@ -335,7 +335,7 @@ def batir(nom):
     import time, pres_paquets as PP
     l = [p for p in fiches.fiches()[nom]['paquet']['pres'] if p.get('auto')]; noms = sorted({p['metier'] for p in l})
     for n in noms: fiches.verifier_versions(n)
-    debut = time.time(); m = {n: PP.metier(n) for n in noms}; milieu = time.time(); [PP.paquet(nom, p, None, m) for p in l]; fin = time.time(); PP.construire(nom, paquets=False)
+    debut = time.time(); m = {n: PP.metier(n) for n in noms}; milieu = time.time(); [PP.paquet(nom, p, None, m) for p in l]; fin = time.time(); PP.construire(nom, paquets=False); fiches.generer(); fiches.empreinte(nom, fiches.fiches()[nom])
     print('%s : %d boutiques auto en %.0f s (métiers %.0f s, coupe du lieu %.0f s)' % (nom, len(l), fin - milieu, milieu - debut, time.time() - fin))
 
 

@@ -899,7 +899,7 @@ Il relève place, largeur, baies, porte et teintes en rejouant le constructeur d
 | Textures à elle | 0 | 1,43 à 1,66 Mio |
 | Temps d'outil | 2,3 s par boutique, plus 18 s de relevé, 7 s de métiers et 13 s de coupe par lieu | un lot de trois par agent |
 
-Lieu : +892 octets, 34 mailles avant et après, textures égales. Les paquets faits à la main sortent identiques.
+Lieu (`tronchet` v34, v33 étant en ligne) : +892 octets, 34 mailles avant et après, textures égales. Les paquets faits à la main sortent identiques.
 
 **Rue Tronchet** : 28 boutiques restaient. **Neuf posées** : Andies, Falconerie, Charles Cotonay, Colombine et Arlequin, Savon, Comptoir des Cantonniers, Éden Parc, Natalyse, Veille. **Cinq au métier prêt, barrées par un mur caché** : `celadon`, `marechal`, `christelle`, `marionnette`, `cafelin`. **Une au métier prêt, garniture à écrire** : `orchange` (bijoux). **Treize sans métier** : bas, lingerie, mariée, `vapeur`, bain (deux), meubles, cuisine, rideaux, sacs, thé, couteaux, coiffure.
 

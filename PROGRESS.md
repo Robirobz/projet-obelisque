@@ -10917,7 +10917,7 @@ Ex-T776 (numéro pris sur `main` entre-temps). Résultat, budgets et limites : `
 - **Fil rouge des haies** (Le Week-end, Village Madeleine) : cause confirmée, l'image repartait du bord de sa tuile au sixième pas ; reprise à l'envers et en retrait du bord. Même pose avant et après : le fil a disparu, les feuilles sont les mêmes. L'essai ajouté à `t971` échoue sur les anciens paquets des deux boutiques. La haie de Café Madeleine passe par la même fonction, sans reprise.
 - **Kikks Junior** : la carte du nom, sans grain, et le lambrequin relevé se confondent : 201, 196, 202 contre 198 à 203, 194 à 198, 200 à 205 à 5 m (avant : 200, 195, 200 contre 193, 186, 188). Le HD rejoint aussi la simple.
 - **Essai « Rubber D : la porte »** : cherche maintenant le bois tous les 2 cm du dormant au bout de la façade, sur trois hauteurs, et les deux montants à 1 m ; il échoue quand la porte est ôtée. « 42 texels par mètre » est parti de `t971` : `t991` le mesure sur le paquet.
-- **Backlog** : B1471 tables simples, B1472 corniche au-dessus d'Arthus, B1473 trois portes de l'avenue George V.
+- **Backlog** : B1471 tables simples, B1472 corniche au-dessus d'Arthus, B1481 (ex-B1473) trois portes de l'avenue George V.
 
 ### T991, B1451 : laque au soleil des six anciennes boutiques ouest (30 déc.)
 
@@ -10937,3 +10937,18 @@ Ex-T776 (numéro pris sur `main` entre-temps). Résultat, budgets et limites : `
 - **Coût** : lieu +892 octets, page +21 octets, 0 Mio de textures.
 - **Contrôles** : tsc ; `docs.mjs` ; vitest ciblé de la rue et `check --lieu tronchet` ; `havre`, `vignon`, `malesherbes`, `amsterdam` et `tronchet` rejoués avec `--pres`, aucun paquet changé. `-0` écrit pour une normale nulle : `lieux.test` rouge, corrigé dans `poser`. Sans la marque `auto` dans la fiche, `t995` échoue.
 - **Non fait** : essais de rendu, temps d'image, vitest entier, iPhone.
+## T992 : `georgev` v15, les deux corps bas (30 décembre)
+
+- Fiche : `fronts` coupés à 125,5 et 244,9 (repère du lieu), quatre `pans` avec `maisons_fixes` et `pieds` à z 10, `sans_souche` en (-1600,4 ; -36,4) et (-1605 ; -51). `brouillon.py` : pas de vitrine si `FA.pied`. `facades.py`, `souches()` : saute celles de `sans_souche` sans changer le tirage des suivantes.
+- Essai T992 lancé sur d'autres paquets : v14 6 échecs sur 10 ; premier jet 3 (boutiques en double, souches) ; sans les souches ôtées 2 ; sans `pieds` 3 ; v15 0.
+- `caches.txt` refait : 1 002 triangles jamais vus sur 40 229, les voisins en gardent 50, la contre-épreuve 117. Deux constructions de suite donnent le même fichier.
+- Piège : `octets()` rend déjà les plans remis en ordre pour la texture `sol` ; la relire par plans place une fausse bande d'ombre au nord. Lue en (1408, 576, 2), elle s'accorde avec le masque d'ombre pris dans la construction.
+
+## T991 : `opera`, `fayette` et `haussmann`, trois restes du carrefour La Fayette (30 décembre)
+
+- **B1470** : la tranche isolée était le kiosque à journaux du relevé (12 m²), monté comme un immeuble. `style.kiosques_releve` (nouvelle clef de `brouillon.py`) l'ôte du bâti et pose le kiosque du jeu ; `ilots` rend le nez de trottoir.
+- **B1310** : deux contours d'`ecarter` ôtent 22 murs nus de `loin-fayette-volumes` ; 18 228 rayons tirés du sol sans une différence.
+- **B1440** : la maison du coin passe en `volumes` `voisin` dans `fayette`. Première version : `opera` rendu, 212 rayons sur 848 passaient au travers du coin de la vue de remplacement, dont `pixels` ôtait les petites pièces ; `repli.garder` les tient toutes.
+- **`haussmann` rebâti** : sa feuille de sol doit rester celle d'`opera` (942 octets d'écart sinon, 15 admis). Les comptes exacts de `t559-raccord` suivent : un kiosque de plus, deux potelets de moins. Ces deux potelets et huit déplacements viennent des outils, à l'identique sans T991.
+- **Poids** : `opera` 1 856 464 puis 1 859 976 octets, `fayette` 1 582 116 puis 1 601 288, `haussmann` 1 935 080 puis 1 937 564 ; plafonds inchangés.
+- **Essai** : `t991-carrefour.test.mjs`, 7 cas sur 8 rouges sur les anciens paquets (le huitième garde les façades pleines). Aucune suite de rendu lancée.
