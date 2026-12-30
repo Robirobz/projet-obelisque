@@ -4,17 +4,17 @@ Mètres depuis le bord gauche vu de la rue (le nord) et depuis le trottoir.
 
 Le tabac-souvenirs (`palais-8`), sans nom
   police : la carotte rouge, « TABAC » en bâtons blancs l'un sous l'autre ; aucun nom de boutique lu
-  couleurs : rideau gris clair à lames, graffitis rouge, vert vif et violet, marquise ardoise à lambrequin bleu, piliers de pierre
+  couleurs : rideau gris clair à lames, graffitis inventés (grosses lettres sans mot, cernées de sombre) rouge éteint, vert vif et violet éteint, marquise ardoise à lambrequin bleu, piliers de pierre
   forme en gros : une seule travée étroite sous une marquise de fer à consoles, rideau baissé entre deux piliers
-  enseigne sur la rue : la carotte à gauche ; au-dessus, une oriflamme rouge et blanche « TABAC » / « SOUVENIRS »
+  enseigne sur la rue : au bord gauche, la carotte et, au-dessus, une oriflamme rouge et blanche « TABAC » / « SOUVENIRS »
   signes distinctifs : la marquise, le rideau tagué, la carotte
 
 L'Annexe (`palais-9`)
-  police : « L'ANNEXE » en capitales à empattements, grasses et étroites, dorées, au milieu d'un bandeau sombre (un tiers de sa largeur) ; « l'annexe » en petite anglaise brune sur le lambrequin crème
-  couleurs : bandeau vert noir, store taupe clair, lambrequin crème festonné, joue orangée à droite et crème à gauche, menuiseries bois sombre, vitres noires
+  police : « L'ANNEXE » en capitales à empattements, grasses et étroites, dorées, au milieu d'un bandeau sombre (30 % de sa largeur) ; « l'annexe » en petite anglaise brune sur le lambrequin crème
+  couleurs : bandeau vert noir, store taupe clair, lambrequin crème festonné, joue crème évasée à droite, menuiseries noires, intérieur chaud de bois et de lampes
   forme en gros : devanture large : bandeau haut, store sur toute la longueur, terrasse vitrée à montants noirs dessous
-  enseigne sur la rue : les deux petites toiles en bout de store
-  signes distinctifs : les lettres d'or sur le bandeau sombre, la guirlande verte sous le store
+  enseigne sur la rue : les deux joues de toile crème en bout de store
+  signes distinctifs : les lettres d'or sur le bandeau sombre, la guirlande de feuillage sous le store, les chaises cannées derrière le paravent
 """
 import math
 
@@ -23,7 +23,7 @@ from devantures_outils import Panneau, aplat, souple, uni
 LIEU = 'orfevres'
 
 # teintes des photos (soir), éclaircies
-FOND, BOIS, NOIR, TOILE, CREME, ORANGE, OR, BRUN, VERT = (74, 68, 32), (104, 70, 44), (34, 28, 20), (168, 154, 126), (232, 220, 184), (196, 116, 64), (232, 184, 72), (110, 76, 52), (66, 98, 52)
+FOND, BOIS, NOIR, TOILE, CREME, JOUE, OR, BRUN, VERT = (74, 68, 32), (104, 70, 44), (34, 28, 20), (168, 154, 126), (232, 220, 184), (232, 204, 146), (255, 232, 92), (110, 76, 52), (66, 98, 52)
 PIERRE, LAME, ARDOISE, BLEU, ROUGE, BLANC = (214, 194, 160), (204, 204, 200), (62, 70, 82), (38, 78, 128), (190, 36, 40), (240, 238, 232)
 
 # capitales à empattements, à nous : (largeur, pleins en polygones, case de 1 de haut)
@@ -58,30 +58,59 @@ def capitales(t, x0, x1, z, h, texte, c, esp=0.1):
 
 def images():
     """Les plaques, pour la feuille des boutiques."""
-    r = {'palais005-' + n: uni(c) for n, c in (('fond', FOND), ('noir', NOIR), ('creme', CREME), ('orange', ORANGE), ('bleu', BLEU), ('ardoise', ARDOISE))}
-    # le vitrage de L'Annexe (on s'arrête à la vitre) : montants de bois, soubassement et traverse noirs, la guirlande en haut ; 0 à 3 m
-    t = Panneau(4.6, 3.0, 45, NOIR)
-    for x, y in zip(MONTANTS, MONTANTS[1:]): t.d.polygon([t.P(x + 0.25, 0.42), t.P(x + 0.4, 0.42), t.P(y - 0.1, 2.0), t.P(y - 0.25, 2.0)], fill=(52, 44, 36))
-    for x in MONTANTS: t.rect(x - 0.05, 0.0, x + 0.05, 2.5, BOIS)
-    t.rect(0, 0, 4.6, 0.42, (20, 18, 14)); t.rect(0.05, 1.12, 1.78, 1.2, NOIR); t.rect(2.72, 1.12, 4.55, 1.2, NOIR)
-    for i in range(230):
-        x, z = (i * 0.618) % 1 * 4.6, 2.02 + (i * 0.414) % 1 * 0.13; t.d.ellipse([*t.P(x, z + 0.05), *t.P(x + 0.09, z)], fill=((66, 98, 52), VERT, (44, 70, 40))[i % 3])
+    r = {'palais005-' + n: uni(c) for n, c in (('fond', FOND), ('noir', NOIR), ('creme', CREME), ('joue', JOUE), ('jouebas', (204, 176, 122)), ('bleu', BLEU), ('ardoise', ARDOISE))}
+    # le vitrage de L'Annexe (on s'arrête à la vitre), 0 à 3 m, peint clair car le rendu assombrit : boiseries, lampes ambrées, porte, chaises cannées derrière le paravent bas, guirlande
+    t = Panneau(4.6, 3.0, 45, (84, 56, 38))
+    def rond(x, z, rx, rz, c): t.d.ellipse([*t.P(x - rx, z + rz), *t.P(x + rx, z - rz)], fill=c)
+    for x0, x1 in ((0.15, 0.95), (2.15, 2.75), (2.95, 3.55), (3.8, 4.45)):              # panneaux de bois et miroirs éclairés
+        t.rect(x0, 0.45, x1, 1.85, (146, 98, 56)); t.rect(x0 + 0.13, 1.05, x1 - 0.13, 1.7, (212, 154, 84))
+    for x, z in ((0.55, 1.95), (1.95, 1.8), (2.85, 1.55), (3.7, 1.9), (4.3, 1.45), (0.3, 1.4)):
+        rond(x, z, 0.17, 0.15, (190, 120, 62)); rond(x, z, 0.08, 0.07, (255, 226, 166))
+    # la porte, à gauche du centre : cadre, vitre chaude, poignées claires
+    t.rect(1.1, 0.0, 1.9, 2.3, NOIR); t.rect(1.18, 0.08, 1.82, 2.2, (128, 84, 48)); t.rect(1.27, 0.75, 1.73, 2.08, (206, 148, 80))
+    for x in (1.46, 1.54): t.rect(x - 0.015, 0.85, x + 0.015, 1.45, (244, 232, 204))
+    # les chaises : dossier en arceau au jonc rouge orangé, cannage clair
+    for k, x in enumerate((0.3, 0.75, 2.22, 2.66, 3.1, 3.54, 3.98, 4.36)):
+        z = 0.95 + 0.09 * (k % 2)
+        for d, c in ((0.19, (214, 104, 60)), (0.13, (246, 214, 148))):                    # l'arceau, puis le cannage qu'il cerne
+            rond(x, z, d, d, c); t.rect(x - d, z - 0.2, x + d, z, c)
+        for u in (-0.06, 0.02): t.rect(x + u, z - 0.18, x + u + 0.035, z + 0.09, (188, 128, 76))
+        t.rect(x - 0.22, z - 0.3, x + 0.22, z - 0.21, (222, 150, 88))                     # l'assise et les pieds
+        for u in (-0.19, 0.15): t.rect(x + u, 0.55, x + u + 0.04, z - 0.3, (214, 104, 60))
+    # le paravent vitré bas, à droite de la porte et au bout gauche : montants et lisse noirs
+    for x0, x1 in ((0.05, 1.0), (2.0, 4.55)):
+        t.rect(x0, 0.0, x1, 0.55, (26, 24, 22)); t.rect(x0, 1.3, x1, 1.38, (30, 40, 48))
+    for x in (0.52, 2.44, 2.88, 3.32, 3.76, 4.18): t.rect(x - 0.03, 0.0, x + 0.03, 1.38, NOIR)
+    for x in (0.05, 1.0, 2.0, 4.55): t.rect(x - 0.05, 0.0, x + 0.05, 2.5, NOIR)
+    # la guirlande : des touffes de grosseurs et de hauteurs inégales, quelques brins qui pendent
+    for i in range(420):
+        x = (i * 0.618034) % 1 * 4.6
+        haut = 2.2 + 0.07 * math.sin(3.1 * x) + 0.04 * math.sin(11 * x)
+        chute = max(0.07, 0.2 + 0.13 * math.sin(5.3 * x + 1) + 0.09 * math.sin(13.7 * x))
+        z = haut - chute * ((i * 0.754877) % 1) ** 1.4
+        ang = i * 2.4; dx, dz = 0.075 * math.cos(ang), 0.075 * math.sin(ang)
+        t.d.polygon([t.P(x - dx, z - dz), t.P(x - dz * 0.45, z + dx * 0.45), t.P(x + dx, z + dz), t.P(x + dz * 0.45, z - dx * 0.45)], fill=((74, 110, 56), (108, 144, 76), (46, 76, 44), (140, 164, 104))[i * 7 % 4])
     r['palais005-vitrage'] = t.fini()
     # L'Annexe : le bandeau 4,6 × 0,5, les lettres d'or au tiers de la largeur, hautes de 27 cm
     t = Panneau(4.6, 0.5, 100, FOND); t.rect(0.12, 0.05, 4.48, 0.065, (74, 72, 58)); t.rect(0.12, 0.435, 4.48, 0.45, (74, 72, 58))
-    capitales(t, 1.46, 3.3, 0.11, 0.29, "L'ANNEXE", OR)
+    capitales(t, 1.61, 2.99, 0.14, 0.22, "L'ANNEXE", OR)
     r['palais005-annexe'] = t.fini()
     # le lambrequin à festons (un feston tous les 15 cm), l'anglaise entre deux points
     t = Panneau(3.6, 0.3, 100, CREME); t.rect(0, 0.27, 3.6, 0.3, TOILE); t.rect(0, 0, 3.6, 0.06, NOIR)
     for k in range(24): x = 0.15 * k; t.d.ellipse([*t.P(x + 0.004, 0.11), *t.P(x + 0.146, 0.012)], fill=CREME)
-    t.plume(1.34, 2.26, 0.09, 0.15, "l'annexe", BRUN, e=0.12, pente=0.3, alphabet=MAIN)
-    for x in (1.22, 2.36): t.d.ellipse([*t.P(x, 0.175), *t.P(x + 0.04, 0.135)], fill=BRUN)
+    t.plume(1.43, 2.17, 0.1, 0.125, "l'annexe", BRUN, e=0.12, pente=0.3, alphabet=MAIN)
+    for x in (1.33, 2.23): t.d.ellipse([*t.P(x, 0.175), *t.P(x + 0.04, 0.135)], fill=BRUN)
     r['palais005-lambrequin'] = t.fini()
     # la toile : trois coutures claires, comme sur la photo
     t = Panneau(3.6, 0.5, 30, TOILE)
     for x in (0.7, 1.75, 2.8): t.d.polygon([t.P(x, 0), t.P(x + 0.035, 0), t.P(x + 0.2, 0.5), t.P(x + 0.165, 0.5)], fill=(210, 200, 174))
     r['palais005-store'] = t.fini()
-    t = Panneau(0.55, 0.5, 40, ORANGE); t.d.ellipse([*t.P(0.18, 0.34), *t.P(0.38, 0.14)], fill=(226, 210, 184)); r['palais005-joue'] = t.fini()
+    # la rive ajourée de la marquise, et sa petite plaque du numéro
+    t = Panneau(2.2, 0.21, 60, BLEU); t.rect(0, 0.17, 2.2, 0.21, (120, 150, 188))
+    for k in range(14): x = 0.16 * k + 0.05; t.d.ellipse([*t.P(x, 0.13), *t.P(x + 0.08, 0.05)], fill=(150, 178, 210))
+    t.rect(0.93, 0.015, 1.27, 0.195, BLANC); t.rect(0.95, 0.03, 1.25, 0.18, (30, 60, 130))
+    t.d.line([t.P(1.14, 0.165), t.P(1.06, 0.165), t.P(1.06, 0.11), t.P(1.13, 0.11), t.P(1.14, 0.06), t.P(1.11, 0.045), t.P(1.06, 0.045)], fill=BLANC, width=2)
+    r['palais005-rive'] = t.fini()
     # le tabac : le rideau à lames et ses graffitis (des taches et des traits à nous, sans un mot)
     t = Panneau(3.2, 3.0, 60, LAME)
     for k in range(25): t.rect(0.42, 0.1 * k, 2.78, 0.1 * k + 0.016, (146, 146, 146))
@@ -89,17 +118,18 @@ def images():
     for x in (0.0, 2.78):                                                              # les piliers et leurs joints
         t.rect(x, 0, x + 0.42, 3.0, PIERRE)
         for i in range(1, 8): t.rect(x, 0.42 * i, x + 0.42, 0.42 * i + 0.025, (132, 120, 100))
-    def tache(cx, cz, rx, rz, c, graine):
-        t.d.polygon([t.P(0.45 + cx + rx * (0.8 + 0.28 * math.sin(graine + 5 * a)) * math.cos(a), cz + rz * (0.8 + 0.28 * math.cos(graine + 3 * a)) * math.sin(a)) for a in (i * math.tau / 40 for i in range(40))], fill=c)
-    def trait(P, c, e): t.d.line([t.P(0.45 + x, z) for x, z in P], fill=c, width=round(e * t.k), joint='curve')
-    tache(1.12, 1.34, 1.0, 0.5, (30, 34, 28), 1.0); tache(1.12, 1.35, 0.93, 0.44, (118, 196, 44), 1.0)
-    tache(1.14, 0.46, 1.04, 0.4, (146, 122, 196), 4.0)
-    for x in (0.28, 0.66, 1.04, 1.42, 1.8):
-        j = 0.05 * math.sin(7 * x)                                        # des boucles toutes différentes : un tag, pas des lettres
-        trait(souple([(x, 0.2 + j), (x + 0.1, 0.72), (x + 0.2 + j, 0.34), (x + 0.34, 0.66 - j), (x + 0.26, 0.18)]), (44, 36, 80), 0.05)
-        trait(souple([(x + 0.02, 1.14 - j), (x + 0.24, 1.6 + j), (x + 0.3 + j, 1.34), (x + 0.04, 1.3), (x + 0.3, 1.1 + j)]), (32, 56, 24), 0.04)
-    for x in (0.48, 0.86, 1.24):
-        tache(x + 0.16, 2.04, 0.2, 0.2, (48, 30, 30), x * 9); trait([(x + 0.04, 1.92), (x + 0.1, 2.16), (x + 0.26, 1.96), (x + 0.28, 2.14)], (196, 60, 52), 0.045)
+    def trait(P, c, e): t.d.line([t.P(x, z) for x, z in P], fill=c, width=round(e * t.k), joint='curve')
+    # des formes de lettres à nous, qui n'écrivent rien : (traits dans une case 1 × 1)
+    F_ = ([(0.1, 0), (0.15, 1), (0.8, 0.85), (0.3, 0.5), (0.9, 0)], [(0.85, 0.9), (0.15, 0.75), (0.8, 0.45), (0.85, 0.15), (0.1, 0.05)],
+          [(0.1, 1), (0.85, 0.9), (0.2, 0.1), (0.9, 0.2)], [(0.5, 1), (0.1, 0.55), (0.35, 0.05), (0.85, 0.3), (0.7, 0.9), (0.5, 1)])
+    def rang(x0, x1, z, h, c, formes):
+        pas = (x1 - x0) / len(formes)
+        chemins = [[(x0 + pas * k + u * pas * 1.05, z + v * h + 0.05 * (k % 2)) for u, v in F_[q]] for k, q in enumerate(formes)]
+        for P in chemins: trait(P, (26, 24, 30), 0.19)
+        for P in chemins: trait(P, c, 0.105)
+    rang(0.62, 2.5, 1.95, 0.34, (160, 86, 78), (2, 0, 3))
+    rang(0.52, 2.62, 0.96, 0.72, (118, 182, 62), (1, 3, 0, 2))
+    rang(0.52, 2.62, 0.18, 0.52, (130, 114, 156), (0, 2, 1, 3, 0))
     r['palais005-rideau'] = t.fini()
     # la carotte et l'oriflamme
     t = Panneau(0.36, 0.95, 130, ROUGE)
@@ -138,7 +168,10 @@ def annexe(F, s0, s1, H):
     m0, m1 = a + 0.5, b - 0.55
     pente(F, m0, m1, 0.95, 2.62, 0.1, 2.97, 'palais005-store'); F.mur(m0, m1, 2.32, 2.62, 0.95, 'palais005-lambrequin')
     pente(F, a, m0, 0.7, 2.66, 0.1, 2.97, 'palais005-creme'); F.mur(a, m0, 2.52, 2.66, 0.7, 'palais005-creme')
-    pente(F, m1, b, 0.8, 2.42, 0.1, 2.95, 'palais005-joue'); F.mur(m1, b, 2.28, 2.42, 0.8, 'palais005-orange')
+    # la joue de droite, en toile crème : elle s'évase vers le bas
+    u0, u1, v0, v1 = F.R.uv('palais005-joue', 0, 1, 0, 1)
+    F.E._verser(F.E.rasant, [F.q(m1, 0.95, 2.34), F.q(b, 0.95, 2.34), F.q(b - 0.22, 0.1, 2.97), F.q(m1, 0.1, 2.97)], (*F.jour, 0), None, uv=[(u0, v0), (u1, v0), (u1, v1), (u0, v1)])
+    F.mur(m1, b, 2.22, 2.34, 0.95, 'palais005-jouebas')
 
 
 def tabac(F, s0, s1, H):
@@ -146,7 +179,7 @@ def tabac(F, s0, s1, H):
     a, b = s0 + 0.42, s1 - 0.42
     F.mur(s0, s1, 0.0, 3.0, 0.02, 'palais005-rideau')
     pente(F, s0 + 0.05, s1 - 0.05, 1.05, 3.12, 0.06, 3.42, 'palais005-ardoise')
-    F.mur(s0 + 0.05, s1 - 0.05, 3.03, 3.12, 1.05, 'palais005-noir'); F.mur(s0 + 0.1, s1 - 0.1, 2.82, 3.03, 0.98, 'palais005-bleu')
+    F.mur(s0 + 0.05, s1 - 0.05, 3.03, 3.12, 1.05, 'palais005-noir'); F.mur(s0 + 0.1, s1 - 0.1, 2.82, 3.03, 0.98, 'palais005-rive')
     for s in (a, b):
         panneau_de_cote(F, s, [(0.05, 2.15), (0.12, 2.15), (0.92, 3.05), (0.8, 3.05)], 'palais005-noir', [(0.3, 0.3), (0.7, 0.3), (0.7, 0.7), (0.3, 0.7)])
     # la carotte : un losange allongé, perpendiculaire au mur, à gauche
@@ -155,7 +188,7 @@ def tabac(F, s0, s1, H):
                        ([(1.0, 2.72), (1.36, 2.72), (1.36, 3.22), (1.0, 3.22)], [(0, 0.23), (1, 0.23), (1, 0.77), (0, 0.77)]),
                        ([(1.0, 3.22), (1.36, 3.22), (1.18, 3.45), (1.18, 3.45)], [(0, 0.77), (1, 0.77), (0.5, 1), (0.5, 1)])):
         panneau_de_cote(F, s, pts, 'palais005-carotte', coins)
-    panneau_de_cote(F, s0 + 0.9, [(0.1, 3.55), (0.72, 3.55), (0.72, 4.8), (0.1, 4.8)], 'palais005-oriflamme', [(0, 0), (1, 0), (1, 1), (0, 1)])
+    panneau_de_cote(F, s, [(0.1, 3.55), (0.72, 3.55), (0.72, 4.8), (0.1, 4.8)], 'palais005-oriflamme', [(0, 0), (1, 0), (1, 1), (0, 1)])
 
 
 FACADES = {'palais-8': tabac, 'palais-9': annexe}
