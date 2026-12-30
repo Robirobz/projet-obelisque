@@ -5,7 +5,7 @@ import json
 from unittest.mock import MagicMock
 import numeros
 N = numeros.charger('montmartre'); G = N.facades['mon21-rapide'].__globals__
-im = G['images'](); noms = ('mon021-nom', 'mon021-f1', 'mon021-f2')
+im = G['images'](); noms = ('mon021-nom', 'mon021-plaque')
 poses, tri = [], {}
 for cle, l in (('mon21-rapide', 6.0), ('mon21-banque', 9.0)):
     F = MagicMock(); F.t, F.jour = (0, 1), (1, 0); F.q.side_effect = lambda s, d, z: (s, d, z); F.R.uv.side_effect = lambda n, *a: (0, 1, 0, 1)
@@ -19,7 +19,7 @@ print(json.dumps([[[*p, list(im[p[0]][0].shape[:2])] for p in poses], tri]))
 export const essais = ({ it, expect, lancer, tenir }) => {
   it('lettres entières, non étirées, à leur place', () => {
     const [r] = lancer();
-    expect(r.map((p) => p[0]).sort()).toEqual(['mon021-f1', 'mon021-f2', 'mon021-nom']);
+    expect(r.map((p) => p[0]).sort()).toEqual(['mon021-nom', 'mon021-plaque', 'mon021-plaque']);
     for (const [nom, a, b, z0, z1, L, [h, l]] of r) {
       tenir([a, b, z0, z1], [l, h], { densite: 25, ecart: 0.06 });
       expect(a, nom).toBeGreaterThanOrEqual(0); expect(b, nom).toBeLessThanOrEqual(L);
