@@ -54,7 +54,9 @@ Teintes : pierre nettoyée (214, 201, 176) (supposé ; médiane mesurée sur la 
 - **À confirmer** : « L'anal Souvenirs » (nom d'OpenStreetMap, faute probable) ; stores, bois et enseignes des douze autres commerces ; Au Jongleur et La Rosace d'après des photos du 25 juillet 2025.
 - **Refaire `caches.txt`** (`caches.py notredame`, puis `lieu.py`) après tout changement de volume : périmé, il ne fait pas de trou mais ne rend plus ses triangles.
 - Faible : verre des arcades très sombre ; préfecture nue ; devantures de remplissage voisines des commerces, un peu semblables ; deux pignons aveugles au renfoncement du Cloître (x 2499 et 2512).
-- Reste : arbres, douze vraies boutiques, monument à Jean-Paul II, raccord.
+- **Étape 5 (arbres et vie, v8), dessinée** : `commun/vie_notredame.py`. Arbres du relevé, copies du modèle du hub (`fleuve.arbres`) : marronniers, tilleuls étroits, cerisiers larges et plus clairs ; deux bandes de terre stabilisée avec bordure sous les rangs du parvis. Massifs de buis taillés, pleins. Huit blocs de pierre côté Hôtel-Dieu (y -300,4), quinze bancs verts à dossier ; ceux du chevet sont à des places estimées. File d'attente, groupes et curieux (`style.gens`), comptés dans les 150 passants.
+- Faible : un seul modèle d'arbre à trois largeurs, dessous sombre ; le moteur ne montre que les 75 passants les plus proches, loin de la foule des photos ; square dallé partout, sans pelouse ni allée ; fontaine de la Vierge réduite à une flaque sans margelle.
+- Reste : douze vraies boutiques, monument à Jean-Paul II, raccord, sol et fontaine du square.
 
 ## Sources
 Panoramax (instance OpenStreetMap France, photos de 2025) : 0ca5d80e, 174b5861, 9f84e93c, 8cf17a79, 35db8e7c, 7e4a7e2c, dcab37ce, bc3059b1, aef7fa2b. © les contributeurs d'OpenStreetMap (ODbL), Ville de Paris (ODbL), OpenCities.

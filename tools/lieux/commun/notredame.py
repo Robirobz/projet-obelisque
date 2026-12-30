@@ -11,8 +11,10 @@ import cathedrale_sculpture as CS
 import facade_parvis as FCT
 import facades as FC
 import ile_cite as IC
+import vie_notredame as VN
 from croisee import FeuilleCroisee
 from repere import Repere, dedans
+from sol_jardin import GRAIN_SABLE
 from zones_outils import SLAB_H, Maille, ReliefRenvoi
 
 # teintes finales, posées après la `clarte` du brouillon : dalles du parvis (gris clair et beige sur les photos de 2025), pavés de l'ancienne rue et traits sombres des maisons disparues (supposés)
@@ -44,7 +46,8 @@ class NotreDame(B.Brouillon):
         else: super().volume_nu(v)
 
     def meubler_rue(self):
-        super().meubler_rue()
+        # les massifs d'abord : candélabres et corbeilles les évitent
+        self.VP = VN.VieParvis(self); self.VP.poser(); self.st = {**self.st, 'gens': VN.gens()}; super().meubler_rue()
         if 'point_zero' in self.st: self.point_zero(*self.rl.lieu(*self.st['point_zero']))
 
     def point_zero(self, x, y):
@@ -96,6 +99,7 @@ class NotreDame(B.Brouillon):
         # le passage : traces plus sombres du fil des visiteurs, de la porte aux portails
         fil = np.clip(1 - np.abs(Y + 345 - (X - 2300) * 0.11) / 7, 0, 1) * (0.5 + nappe(4.0)); k = k * (1 - 0.07 * np.clip(fil, 0, 1))
         a = flou(dal, 0.6)[..., None] * self.seuil(Fe)[..., None]; Fe.rgb += (T * k[..., None] - Fe.rgb) * a; Fe.masque[dal] = (0, 0, 255, 255); Fe.masque[dal & rue] = (0, 255, 0, 255)
+        terre, bord, q = VN.terres(X, Y, dal); Fe.rgb[terre] = (np.array(VN.TERRE) * q[..., None])[terre]; Fe.rgb[bord] = VN.KERB; Fe.masque[terre] = (0, 0, GRAIN_SABLE, 0); Fe.masque[bord] = 0
         # l'ombre du ciel tirait au bleu sur la pierre claire
         Fe.rgb *= 1 + (flou(Fe.ombre, 1.5) * dal)[..., None] * np.array([0.10, 0.02, -0.12])
 
@@ -105,6 +109,7 @@ class NotreDame(B.Brouillon):
         salir(self.PI); mailles.append(dict(nom='cathedrale', mat='z-cathedrale', m=self.PI)); copies.append(dict(nom='i-cathedrale', modele='cathedrale', mat='z-cathedrale', poses=self.ND.poses()))
         mats += CS.MATS; textures += CS.textures()
         s, v = self.ND.S.mailles(Maille, self.ND.R, CT.Z0, CT.ECH); mailles += [dict(nom='sculpture-nd', mat='z-nd-sculpture', m=s, modele=True), dict(nom='verre-nd', mat='z-nd-verre', m=v)]; copies.append(dict(nom='i-sculpture-nd', modele='sculpture-nd', mat='z-nd-sculpture', poses=self.ND.poses()))
+        self.VP.rendre(mailles, textures, mats, copies)
 
 
 def salir(m):
