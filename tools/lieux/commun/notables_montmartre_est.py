@@ -99,8 +99,9 @@ def lucarne(R, m, l, z, h, c, o, ronde, av=-0.15, prof=2.4):
 
 
 # --------------------------------------------------------------- les pièces
-def mercy(R, H, libre):
-    """Un hôtel long et bas : pied à refends et portail au milieu, balcon filant, très hautes portes-fenêtres, deux étages sobres, attique, lucarnes rondes."""
+def mercy(R, H, libre, haut):
+    """Un hôtel long et bas : pied à refends et portail au milieu, balcon filant, très hautes portes-fenêtres, deux étages sobres, attique, lucarnes rondes.
+    `libre`, `haut` : la place et le haut de la devanture gardée ; le mur reprend juste au-dessus (B1423)."""
     L = R.L; n = 13; w = L / n; C = [w * (j + 0.5) for j in range(n)]; c, k, o = CALCAIRE, CALCAIRE_C, CALCAIRE_O; e = H / 21.0; zb = 5.3; P = 5
     # --- pied : une porte de bois à gauche, des baies rectangulaires, le portail ; rien devant le commerce
     a, b = libre
@@ -117,7 +118,7 @@ def mercy(R, H, libre):
                     for y0, y1 in ((0.35, 1.25), (1.5, 2.8)): R.bande(x - 0.33, x + 0.33, y0, y1, -0.31, (112, 76, 52))
             s = m + l
         R.pierre(s, v, 0.0, zb); R.bloc(u, v, 0.0, 0.5, 0.07, o, 'hj'); R.bloc(u, v, zb - 0.5, zb - 0.3, 0.08, k)
-    R.pierre(a, b, H_VIT, zb); m = C[P]
+    R.pierre(a, b, haut, zb); m = C[P]
     for v in (-1.45, 1.05): R.bloc(m + v, m + v + 0.4, 0.0, 4.3, 0.3, k, 'j'); R.bloc(m + v - 0.05, m + v + 0.45, 4.0, 4.3, 0.38, k, 'bj')
     R.bloc(m - 1.5, m + 1.5, 4.3, zb - 0.24, 0.42, c, 'bj')
     # --- balcon, portes-fenêtres
@@ -249,7 +250,7 @@ class Est:
     def front(self, g, avant, y, m, commerces):
         """`y` : l'y de marche du début du front ; `m` : ses maisons ; `commerces` : les places gardées."""
         haut = lambda s: next(q[2] for q in m if q[0] <= s <= q[1]); libre = lambda a, b: next(((max(u - a, 0.0), min(v - a, b - a)) for u, v, *_ in commerces if a < (u + v) / 2 < b), (0.0, 0.0)); ici = lambda k: math.dist(g[:2], RIVES[k]) < 0.2
-        if ici('MN'): a, b = MERCY[0] - y, MERCY[1] - y; self.poser('hôtel de Mercy-Argenteau', lambda R: mercy(R, HAUT_MERCY, libre(a, b)), g, avant, a, b, 0.0, 99.0)
+        if ici('MN'): a, b = MERCY[0] - y, MERCY[1] - y; bas = next(h for u, v, h, _ in self.B.FA.vides if a < (u + v) / 2 < b); self.poser('hôtel de Mercy-Argenteau', lambda R: mercy(R, HAUT_MERCY, libre(a, b), bas), g, avant, a, b, 0.0, 99.0)
         elif ici('IS'): a, b = y - BUREAUX[1], y - BUREAUX[0]; self.poser('bureaux des Italiens', lambda R: bureaux(R, haut((a + b) / 2)), g, avant, a, b, H_VIT, 99.0)
         elif ici('HN'):
             u, fin = -COIN[0], math.dist(g[:2], g[2:4]); L = fin - COIN[1]; H = haut(L / 2); evider(self.B.FA, avant, g, L, fin, H + 0.05, H_VIT, 8.0); self.poser('2 boulevard Haussmann', lambda R: haussmann(R, H, libre(u, L)), g, avant, u, L, 0.0, H + 0.05, 8.0)

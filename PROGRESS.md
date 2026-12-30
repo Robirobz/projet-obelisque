@@ -10765,3 +10765,8 @@ Trois personnages dont seule la bulle se lisait (relecture de `docs/personnages-
 - Personnage de zone (`places.ts`) : au pas où la zone s'ouvre, il paraît debout avec le décor sauf à moins de 2 m (`SUR_LUI`) ; `DOS` et `LOIN_VUE` inchangés ensuite. Vraie boucle, joueur à x = -103 (16,7 m de la dame) : avant, banc vide ; après, assise. Le banc n'est pas dessiné avant l'ouverture : rien ne surgit sur un banc déjà vu.
 - Agent : au bout d'`ATTENTE`, hors de portée (6 m, 11 m d'une auto) il renonce, avant le geste du sifflet comme avant le carnet ; la faute ne compte pas. Le geste « Circulez » sur les bandes n'est pas touché.
 - Essais : 21 cas vus rouges sur l'ancien code. `caracteres-zones` : l'ancien « à 18 m en vue à l'ouverture, personne » est devenu le cas du pas manqué (mêmes bornes, plus « sur ses pieds » et « de dos à 18 m »). Page : +226 octets.
+
+## T938 : `montmartre` v6, 15, 18 et 23 boulevard Montmartre (30 déc.)
+
+- Paquet rebâti avec les trois fichiers de T935 à T937 (37 devantures) ; trou du mur de l'hôtel de Mercy-Argenteau fermé (B1423), essai dans `t927`. Même trou au 2 bd Haussmann : B1430.
+- v6 : 1 590 220 octets, 1 185 535 téléchargés, 43 490 triangles au pire, 23 appels, 21,9 Mio. Détail : `docs/lieux/montmartre-commerces.md`, « Paquet v6 ».

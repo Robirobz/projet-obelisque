@@ -1,6 +1,6 @@
 {
  "paquet": {
-  "version": 5,
+  "version": 6,
   "constructeur": "boutiques_montmartre",
   "releve": {
    "bbox": [
@@ -910,6 +910,14 @@
     ],
     [
      [
+      13.03,
+      259.54
+     ],
+     11.8,
+     "mon18-indiano"
+    ],
+    [
+     [
       27.47,
       285.84
      ],
@@ -1093,5 +1101,5 @@
    }
   }
  },
- "sha256": "9e654b4f2c0cb8a36395f1bcb0caf663f43519cbbe77edd71f143d80b5e4af58"
+ "sha256": "a437d4171b0fba71b2fd496c7fc767047c7c8c19ec3500a34476fc10cc6add31"
 }
