@@ -23,11 +23,11 @@ Status values: `todo`, `doing`, `blocked`, `done`, `dropped`.
 
 | ID | Task | Status | Owner | Notes |
 |---|---|---|---|---|
-| T821 | Louvre to Notre-Dame (owner, 29 Dec: "mapper depuis le Louvre jusqu'à l'église Notre-Dame de Paris"): five chained places, by car along the quay, on foot from the cour Carrée | doing | orchestrator | Rows `rue:` below. `ZONES_PROTO` 17 needed, so closed online until the server is redeployed by hand |
+| T821 | Louvre to Notre-Dame (owner, 29 Dec): five chained places, by car along the quay, on foot from the cour Carrée | doing | orchestrator | Rows `rue:` below. `ZONES_PROTO` 17 needed, so closed online until the server is redeployed by hand |
 | T822 | `arts`: quai François-Mitterrand, pont des Arts | review | builder | ouvert depuis `galerie` ; `details-arts.md` |
-| T824 | `pontneuf`: quai du Louvre, Pont Neuf, Vert-Galant, place Dauphine | review | builder | étapes 1 à 4 et 4 vraies devantures faites (v7), hors jeu ; square non praticable ; restent 54 devantures, raccords : `details-pontneuf.md` |
+| T824 | `pontneuf`: quai du Louvre, Pont Neuf, Vert-Galant, place Dauphine | review | builder | v7, hors jeu ; reste raccords : `details-pontneuf.md` |
 | T826 | `notredame` | review | builder | v8, hors jeu, reste shops, raccord, square |
-| T823 | `colonnade`: survey and draft (Colonnade, place du Louvre) | review | builder | étapes 1 à 7 faites, raccordée à `carree` (v9) ; reste traversées complètes, voisins éloignés, boutiques, temps par image |
+| T823 | `colonnade`: survey and draft (Colonnade, place du Louvre) | review | builder | raccordée à `carree` ; reste relecture, temps par image |
 | T825 | `orfevres`: quai des Orfèvres, Palais, Sainte-Chapelle | review | builder | étapes 1 à 3 faites, hors jeu ; reste boutiques, raccord |
 | T788 | Raccord 1, place et `bourbon` : ouvert et relu ; corrections faites (caméra aux grilles, bassin, haie ouest), paquet v10 | review | builder-visual | Reste : `esplanade`, `invalides`. iPhone et rendu non vérifiés. `docs/lieux/bourbon.md` |
 | T783, T785, T787 | **Concorde → Invalides** : `docs/details-{bourbon,esplanade,invalides}.md` | review | builder-visual | |
