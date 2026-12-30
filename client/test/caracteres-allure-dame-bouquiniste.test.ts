@@ -6,7 +6,12 @@ import { BANC, BOUQUINISTE } from '@shared/comportements/caracteres/postes';
 import { G } from '@shared/comportements/caracteres/textes';
 import { asseoir } from '@shared/comportements/assis';
 import type { ZoneSim } from '@shared/zones';
-import { baissees } from '../src/personnages/caracteres/dame-banc';
+import * as THREE from 'three';
+import type { Atelier } from '../src/personnages/caracteres/allure';
+import type { Caractere } from '@shared/comportements/caracteres/etat';
+import type { Ped } from '@shared/peds';
+import { lecteur } from '../src/personnages/caracteres/objets';
+import { otees } from '../src/personnages/caracteres/dame-banc';
 import { page, retourne } from '../src/personnages/caracteres/bouquiniste';
 import { APPUI } from '../src/personnages/caracteres/allure';
 import { ALLURES } from '../src/personnages/caracteres/registre';
@@ -39,8 +44,8 @@ describe('dame du banc', () => {
       expect(bassin[1], `${g}`).toBeGreaterThan(SIEGE_BANC.z + 0.03); expect(bassin[1]).toBeLessThan(SIEGE_BANC.z + 0.2); expect(genou[0]).toBeGreaterThan(0.3); expect(pied[1]).toBeGreaterThan(0.03); expect(pied[1]).toBeLessThan(0.16);
     }
   });
-  it('assise, le bras du geste ne retombe pas sur la cuisse', () => {
-    for (const i of DAME) { const [m, t] = apres(i, 1, k => elle(G.TOISE, k, 1), B.hand_r, B.head); expect(t[1] - m[1]).toBeLessThan(0.2); expect(Math.hypot(m[0] - t[0], m[2] - t[2])).toBeLessThan(0.4); }
+  it('assise, le bras tendu tient les lunettes loin du visage et bien au-dessus des genoux', () => {
+    for (const i of DAME) { const [m, t, g] = apres(i, 2.3, k => elle(G.TOISE, k, 1), B.hand_r, B.head, B.calf_r); expect(m[1]).toBeGreaterThan(g[1] + 0.4); expect(Math.hypot(m[0] - t[0], m[2] - t[2]), `${i}`).toBeGreaterThan(0.3); }
   });
   it('visage tourné vers le passant, la main reste du côté droit de la figure, sans la barrer', () => {
     const de = (y: number): number => { const [m, c] = apres(0, 1, k => ({ ...elle(G.TOISE, k, 1), viseZ: -y }), B.hand_r, B.neck_01); return Math.atan2(-(m[2] - c[2]), m[0] - c[0]) - 0.75 * Math.atan2(y, 4); };
@@ -48,9 +53,26 @@ describe('dame du banc', () => {
   });
   it('elle tapote la place libre, du bon côté, à hauteur des lattes', () => {
     for (const i of DAME) for (const g of [true, false]) {
-      const [q] = apres(i, 2.93, k => elle(G.TAPOTE, k, 1, g), g ? B.hand_l : B.hand_r); expect(q[2] * (g ? -1 : 1)).toBeGreaterThan(0.3); expect(q[1]).toBeGreaterThan(SIEGE_BANC.z + 0.02); expect(q[1]).toBeLessThan(SIEGE_BANC.z + 0.24); }
+      const [q] = apres(i, 4.5, k => elle(G.TAPOTE, k, 1, g), g ? B.hand_l : B.hand_r); expect(q[2] * (g ? -1 : 1)).toBeGreaterThan(0.3); expect(q[1]).toBeGreaterThan(SIEGE_BANC.z + 0.02); expect(q[1]).toBeLessThan(SIEGE_BANC.z + 0.24);
+      const [h] = apres(i, 4.1, k => elle(G.TAPOTE, k, 1, g), g ? B.hand_l : B.hand_r); expect(h[1] - q[1], 'le bras se lève').toBeGreaterThan(0.35); }
   });
-  it('les lunettes descendent le temps de toiser, puis remontent avant la fin du geste', () => { expect([baissees(G.TOISE, 0.2), baissees(G.TOISE, 1), baissees(G.TOISE, 1.6), baissees(G.GUETTE, 1)]).toEqual([0, 1, 0, 0]); });
+  it('elle ôte ses lunettes et les remet : les doigts les touchent aux deux bouts, elles ne sautent jamais, même coupées', () => {
+    expect([otees(G.TOISE, 0.4), otees(G.TOISE, 1), otees(G.TOISE, 2.5), otees(G.TOISE, 3.1), otees(G.GUETTE, 1)]).toEqual([0, 1, 1, 0, 0]);
+    for (const hz of [60, 120]) for (const coupe of [9, 1.2]) for (const i of DAME) {
+      const m = marcheur(bc, i, i, hz), k = lecteur((n, b, o, r) => bc.P.os(n, b, o, r)), mats: THREE.Matrix4[] = [];
+      const maj = ALLURES[BANC].objets!({ objet() { const n = mats.push(new THREE.Matrix4()) - 1; return { poser(q: THREE.Matrix4) { mats[n] = q.clone(); } }; }, vetement() { /* cousu ailleurs */ } } as unknown as Atelier);
+      const c = { geste: G.GUETTE, tg: 0, assis: 1 } as Caractere, main = new THREE.Vector3(), dir = new THREE.Vector3(), l = new THREE.Vector3(); let avant: THREE.Vector3 | null = null, saut = 0, loin = 0;
+      const joue = (geste: number, s: number): void => { for (let n = 0; n < Math.round(s * hz); n++) {
+        c.geste = geste; c.tg = n / hz; m.pas('', 1, 0, 4, () => elle(geste, c.tg, 1)); expect(k.lire(i)).toBe(true); maj(c, k, {} as Ped, 1 / hz, { s: { t: 0 } as never, volume: 0 }); l.setFromMatrixPosition(mats[0]);
+        k.main(true, main, dir);
+        if (avant) saut = Math.max(saut, avant.distanceTo(l)); avant = l.clone();
+        // quand elles quittent le nez et quand elles y reviennent
+        if (geste === G.TOISE && (Math.abs(c.tg - 0.45) < 0.01 || Math.abs(c.tg - 3.02) < 0.01)) loin = Math.max(loin, main.distanceTo(l));
+      } };
+      joue(G.GUETTE, 1); joue(G.TOISE, Math.min(3.4, coupe)); joue(G.PINCE, 1);
+      const ou = `${hz} ${coupe} ${i} ${saut.toFixed(3)} ${loin.toFixed(3)}`; expect(saut, ou).toBeLessThan(hz === 60 ? 0.08 : 0.045); expect(loin, ou).toBeLessThan(0.09);
+    }
+  });
   it('changer de geste, s\'asseoir, se lever ou être coupée ne fait sauter ni main ni pied (60 et 120 images/s)', () => {
     for (const hz of [60, 120]) {
       const m = marcheur(bc, 0, 0, hz), n = hz / 60, X = 0; let u = 0;

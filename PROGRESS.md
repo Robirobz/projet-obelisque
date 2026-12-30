@@ -10238,3 +10238,14 @@ Demande : « améliore les graphismes de la fête foraine, que ça ressemble à 
 - Coût : 1 970 triangles pour les deux (12 078 -> 14 048 avant l'arrivée de la gardienne et de la chaisière), aucun appel de plus dans le maillage commun ; page 4 761 229 -> 4 772 415 octets, 2 417 661 -> 2 421 603 compressée.
 - Vus en rendu logiciel avec le paquet : gestes à 3 m, 12 m, conduite réelle à la caméra du jeu, jour et nuit.
 - Non fait : essais de rendu, temps d'image, vitest entier, iPhone, écoute des sons.
+
+## T933 : des gestes qui se lisent à la caméra du jeu
+
+Trois personnages dont seule la bulle se lisait (relecture de `docs/personnages-memorables.md` §6). Mesuré en 844 x 390, joueur mené par la vraie conduite, avant puis après, de jour et de nuit.
+
+- **Distance du geste** : dame du banc 6,2 à 4,6 m avant, 4,1 à 1,2 m après (joueur au pas, qui continue d'avancer) ; agent 21,7 à 16,8 m avant, 4,9 m après ; dame aux pigeons 5,3 m avant, 3,2 m après.
+- **Dame du banc** : le jugement part sur la distance prévue dans 0,7 s, sinon dès qu'on s'éloigne de 0,5 m. Le doigt sur les lunettes est remplacé par des lunettes ôtées, tenues à bout de bras. Première version : main levée haut, lue comme un doigt pointé, et lunettes noires perdues sur la haie ; tenues plus bas et grossies 2,1 fois. La main était à 19 à 31 cm des lunettes au départ et au retour : elle part et rentre maintenant avant elles, 5 à 6 cm mesurés au contact. Tapes à 2 Hz mangées par le lissage : 0,8 s par tape.
+- **Agent** : le geste attend qu'il soit arrêté à moins de 6 m, 8 s au plus. Lancé en marchant, il tournait jusqu'à 0,74 rad à côté de vous.
+- **Dame aux pigeons** : une paume et cinq doigts posés dans le maillage commun à la place d'un gant ouvert ; l'index repart du vol, que la conduite garde en `ax`, `ay`.
+- **Coût** : 0 appel ; objets de la dame aux pigeons 1 028 à 1 246 triangles, les autres inchangés ; page 4 872 208 à 4 873 735 octets (+1 527), +804 compressés (gzip -9). Temps d'image non mesuré.
+- **Essais** : quatre nouveaux essais de conduite échouent sur l'ancienne conduite (vérifié en la remettant). Essais de rendu non lancés.

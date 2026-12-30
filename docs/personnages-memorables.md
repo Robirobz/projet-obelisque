@@ -176,7 +176,7 @@ Quatorze personnes en tout, mais **six au plus tenues à la fois** : les plus pr
 - **Obsession** : votre style. **Objet** : ses lunettes noires. **Silhouette** : tailleur, foulard, sac sur les genoux.
 - **Quand on ne fait rien** : elle suit un passant des yeux et fait non de la tête.
 - **Le jeu** : elle juge ce que vous faites et portez, jamais votre corps. Vous marchez : « Hm. » Vous courez : « On court, maintenant. » En trottinette : « À cette heure-ci ? » La batte en main : « Avec ces chaussures ? »
-- **Geste signature** : un doigt baisse les lunettes, le regard va des chaussures à la tête, les lunettes remontent.
+- **Geste signature** : elle ôte ses lunettes et les tient à bout de bras, se penche sur vos chaussures, remonte lentement jusqu'à la tête, les remet (T933 : un doigt qui les baissait ne se voyait pas).
 - **Chute** : au troisième passage, elle se pousse et tapote le banc. Asseyez-vous : elle juge les autres avec vous. « Et celui-là, alors. »
 
 ### Le bouquiniste qui raconte la fin (T868) : quai, devant le Louvre
@@ -191,7 +191,7 @@ Quatorze personnes en tout, mais **six au plus tenues à la fois** : les plus pr
 
 - **Obsession** : le passage piéton. **Objet** : le sifflet à roulette. **Silhouette** : képi, gants blancs, bâton blanc ; aucun insigne réel.
 - **Quand on ne fait rien** : il règle à grands gestes une circulation qui ne le regarde pas.
-- **Le jeu** : vous traversez à côté du passage : sifflet, doigt sur vous, doigt sur les bandes. « Et le passage ? » Puis : « Revenez. On recommence. » En voiture sur le trottoir : « C'est un trottoir, ça ? » Sur les bandes : il arrête pour vous une file imaginaire. « Circulez ! »
+- **Le jeu** : vous traversez à côté du passage : sifflet ; il vient à vous et, de tout le bras, montre les bandes. « Et le passage ? » Puis : « Revenez. On recommence. » En voiture sur le trottoir : « C'est un trottoir, ça ? » Sur les bandes : il arrête pour vous une file imaginaire. « Circulez ! »
 - **Geste signature** : la main gantée qui arrête tout, même quand il n'y a rien.
 - **Chute** : il remplit une contravention, recule pour la relire et se retrouve sur la chaussée, hors du passage. Il se siffle lui-même et se la donne. « C'est pour moi. »
 
@@ -215,7 +215,7 @@ Quatorze personnes en tout, mais **six au plus tenues à la fois** : les plus pr
 
 - **Obsession** : ses pigeons, qui ont tous un prénom. **Objet** : un sac de miettes. **Silhouette** : manteau et chapeau assortis, très élégante.
 - **Quand on ne fait rien** : elle sème des miettes. « Gérard, laisse Monique. »
-- **Le jeu** : quelqu'un les fait s'envoler. Elle se tourne lentement vers le coupable, qui n'est pas toujours vous. « Gérard avait pas fini. » Au retour du vol, elle compte sur ses doigts : « Il manque Monique. »
+- **Le jeu** : quelqu'un les fait s'envoler. Elle se tourne lentement vers le coupable, qui n'est pas toujours vous. « Gérard avait pas fini. » Elle vient devant vous et, au retour du vol, compte sur ses doigts, la main levée près du visage ; le cinquième retombe : « Il manque Monique. »
 - **Geste signature** : l'index qui compte les pigeons un à un et s'arrête sur vous.
 - **Chute** : elle jette ses miettes à vos pieds. Tout le vol vous suit pendant 30 secondes. « Bon courage. »
 
@@ -261,7 +261,7 @@ Trouvé en route :
 - **B1343** : les conduites ne voient ni les joueurs des autres téléphones ni votre auto garée (`Entree` n'a que le joueur local) : le cycliste ne freine pas devant eux.
 - **B1366** : le trépied de l'influenceur se renverse devant vous, un promeneur ou une auto, mais la foule de fond et les joueurs des autres téléphones le traversent encore.
 - **T932** (relecture du 30 déc.) : dix personnages de la place pour six rangs, et un poste ne paraît que caché, à plus de 60 m du joueur. En marchant droit vers chacun, un sur deux manquait (50 arrivées sur 108), dont le cycliste, le touriste et le voiturier ; un trépied sans influenceur reste dessiné et se traverse.
-- **T933** (même relecture) : à la caméra du jeu, le doigt sur les lunettes de la dame du banc, les gestes de l'agent et le comptage de la dame aux pigeons ne se lisent pas ; seules leurs bulles se lisent.
+- **T933** (même relecture, fait, à relire) : à la caméra du jeu, les gestes de la dame du banc, de l'agent et de la dame aux pigeons ne se lisaient pas ; ils partent plus près, face à vous, plus grands et plus longs. Reste : de nuit, on voit la main qui compte mais mal combien de doigts ; droit devant vous, votre propre dos peut cacher la dame du banc.
 
 ## 7. Sources sur Paris
 
